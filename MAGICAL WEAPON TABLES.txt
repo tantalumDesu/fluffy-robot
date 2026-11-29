@@ -1,0 +1,187 @@
+MAGICAL WEAPON TABLES
+
+Table: WEAPONS
+Weapon Bonus	Base Price
+1	2,000 gp
+2	8,000 gp
+3	18,000 gp
+4	32,000 gp
+5	50,000 gp
+6	72,000 gp
+7	98,000 gp
+8	128,000 gp
+9	162,000 gp
+10	200,000 gp
+This price is also for 50 arrows, crossbow bolts, or sling bullets.
+A weapon can’t actually have a bonus higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
+
+Table: COMMON MELEE WEAPONS
+Weapon	Weapon Cost
+Dagger	+302 gp
+Greataxe	+320 gp
+Greatsword	+350 gp
+Kama	+302 gp
+Longsword	+315 gp
+Mace, light	+305 gp
+Mace, heavy	+312 gp
+Nunchaku	+302 gp
+Quarterstaff	+600 gp
+Rapier	+320 gp
+Scimitar	+315 gp
+Shortspear	+302 gp
+Siangham	+303 gp
+Sword, bastard	+335 gp
+Sword, short	+310 gp
+Waraxe, dwarven	+330 gp
+Masterwork double weapons incur double the masterwork cost to account for each head (+300 gp masterwork cost per head for a total of +600 gp). Double weapons have separate magical bonuses for their different heads.
+
+Table: COMMON RANGED WEAPONS
+Arrows (50)	+350 gp
+Bolts, crossbow (50)	+350 gp
+Bullets, sling (50)	+350 gp
+Axe, throwing	+308 gp
+Crossbow, heavy	+350 gp
+Crossbow, light	+335 gp
+Dart	+300 gp 5 sp
+Javelin	+301 gp
+Shortbow	+330 gp
+Shortbow, composite (+0 Str bonus)	+375 gp
+Shortbow, composite (+1 Str bonus)	+450 gp
+Shortbow, composite (+2 Str bonus)	+525 gp
+Sling	+300 gp
+Longbow	+375 gp
+Longbow, composite	+400 gp
+Longbow, composite (+1 Str bonus)	+500 gp
+Longbow, composite (+2 Str bonus)	+600 gp
+Longbow, composite (+3 Str bonus)	+700 gp
+Longbow, composite (+4 Str bonus)	+800 gp
+
+Table: UNCOMMON WEAPONS
+Weapon	Weapon Cost
+Axe, orc double	+660 gp
+Battleaxe	+310 gp
+Chain, spiked	+325 gp
+Club	+300 gp
+Crossbow, hand	+400 gp
+Crossbow, repeating	+550 gp
+Dagger, punching	+302 gp
+Falchion	+375 gp
+Flail, dire	+690 gp
+Flail, heavy	+315 gp
+Flail, light	+308 gp
+Gauntlet	+302 gp
+Gauntlet, spiked	+305 gp
+Glaive	+308 gp
+Greatclub	+305 gp
+Guisarme	+309 gp
+Halberd	+310 gp
+Halfspear	+301 gp
+Hammer, gnome hooked	+620 gp
+Hammer, light	+301 gp
+Handaxe	+306 gp
+Kukri	+308 gp
+Lance	+310 gp
+Longspear	+305 gp
+Morningstar	+308 gp
+Net	+320 gp
+Pick, heavy	+308 gp
+Pick, light	+304 gp
+Ranseur	+310 gp
+Sap	+301 gp
+Scythe	+318 gp
+Shuriken	+301 gp
+Sickle	+306 gp
+Sword, two-bladed	+700 gp
+Trident	+315 gp
+Urgrosh, dwarven	+650 gp
+Warhammer	+312 gp
+Whip	+301 gp
+Masterwork double weapons incur double the masterwork cost to account for each head (+300 gp masterwork cost per head for a total of +600 gp). Double weapons have separate magical bonuses for their different heads.
+
+Special Ability	Base Price Modifier	Special
+Bane	+1 bonus	—
+Defending	+1 bonus	—
+Flaming	+1 bonus	—
+Frost	+1 bonus	—
+Shock	+1 bonus	—
+Ghost touch	+1 bonus	—
+Keen	+1 bonus	Piercing or slashing weapons only.
+Ki Focus	+1 bonus	—
+Merciful	+1 bonus	—
+Mighty cleaving	+1 bonus	—
+Spell storing	+1 bonus	—
+Throwing	+1 bonus	—
+Thundering	+1 bonus	—
+Vicious	+1 bonus	—
+Anarchic	+2 bonus	—
+Axiomatic	+2 bonus	—
+Disruption	+2 bonus	Bludgeoning weapons only.
+Flaming burst	+2 bonus	—
+Icy burst	+2 bonus	—
+Holy	+2 bonus	—
+Shocking burst	+2 bonus	—
+Unholy	+2 bonus	—
+Wounding	+2 bonus	—
+Speed	+3 bonus	—
+Brilliant energy	+4 bonus	—
+Dancing	+4 bonus	—
+Vorpal	+5 bonus	Slashing weapons only.
+Add base price modifier to enhancement bonus on Table: Weapons to determine total market price.
+
+Table: RANGED WEAPON SPECIAL ABILITIES
+Special Ability	Base Price Modifier
+Bane	+1 bonus
+Distance	+1 bonus
+Flaming	+1 bonus
+Frost	+1 bonus
+Merciful	+1 bonus
+Returning	+1 bonus
+Shock	+1 bonus
+Seeking	+1 bonus
+Thundering	+1 bonus
+Anarchic	+2 bonus
+Axiomatic	+2 bonus
+Flaming burst	+2 bonus
+Holy	+2 bonus
+Icy burst	+2 bonus
+Shocking burst	+2 bonus
+Unholy	+2 bonus
+Speed	+3 bonus
+Brilliant energy	+4 bonus
+Add base price modifier to enhancement bonus on Table: Weapons to determine total market price.
+
+Specific Weapon	Market Price
+Sleep arrow	132 gp
+Screaming bolt	267 gp
+Silver dagger, masterwork	322 gp
+Cold iron longsword, masterwork	330 gp
+Javelin of lightning	1,500 gp
+Slaying arrow	2,282 gp
+Adamantine dagger	3,002 gp
+Adamantine battleaxe	3,010 gp
+Slaying arrow (greater)	4,057 gp
+Shatterspike	4,315 gp
+Dagger of venom	8,302 gp
+Trident of warning	10,115 gp
+Assassin’s dagger	10,302 gp
+Shifter’s sorrow	12,780 gp
+Trident of fish command	18,650 gp
+Flame tongue	20,715 gp
+Luck blade (0 wishes)	22,060 gp
+Sword of subtlety	22,310 gp
+Sword of the planes	22,315 gp
+Nine lives stealer	23,057 gp
+Sword of life stealing	25,715 gp
+Oathbow	25,600 gp
+Mace of terror	38,552 gp
+Life-drinker	40,320 gp
+Sylvan scimitar	47,315 gp
+Rapier of puncturing	50,320 gp
+Sun blade	50,335 gp
+Frost brand	54,475 gp
+Dwarven thrower	60,312 gp
+Luck blade (1 wish)	62,360 gp
+Mace of smiting	75,312 gp
+Luck blade (2 wishes)	102,660 gp
+Holy avenger	120,630 gp
+Luck blade (3 wishes)	142,960 gp

@@ -1,0 +1,95 @@
+MAGICAL ARMOR TABLES
+
+Table: ARMOR AND SHIELDS
+Item	Base Price
++1 armor/shield	1,000 gp
++2 armor/shield	4,000 gp
++3 armor/shield	9,000 gp
++4 armor/shield	16,000 gp
++5 armor/shield	25,000 gp
++6 armor/shield	36,000 gp
++7 armor/shield	49,000 gp
++8 armor/shield	64,000 gp
++9 armor/shield	81,000 gp
++10 armor/shield	100,000 gp
+Armor and shields can’t actually have bonuses higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
+
+
+Table: ARMOR/SHIELD TYPE
+Masterwork Armor/Shield	Cost
+Padded	+155 gp
+Leather	+160 gp
+Studded leather	+175 gp
+Chain shirt	+250 gp
+Hide	+165 gp
+Scale mail	+200 gp
+Chainmail	+300 gp
+Breastplate	+350 gp
+Splint mail	+350 gp
+Banded mail	+400 gp
+Half-plate	+750 gp
+Full plate	+1,650 gp
+Buckler	+165 gp
+Shield, light, wooden	+153 gp
+Shield, light, steel	+159 gp
+Shield, heavy, wooden	+157 gp
+Shield, heavy, steel	+170 gp
+Shield, tower	+180 gp
+
+Table: ARMOR SPECIAL ABILITIES
+Special Ability	Base Price Modifier
+Arrow catching	+1 bonus
+Bashing	+1 bonus
+Blinding	+1 bonus
+Fortification, light	+1 bonus
+Arrow deflection	+2 bonus
+Animated	+2 bonus
+Spell resistance (13)	+2 bonus
+Acid resistance	+18,000 gp
+Cold resistance	+18,000 gp
+Electricity resistance	+18,000 gp
+Fire resistance	+18,000 gp
+Sonic resistance	+18,000 gp
+Ghost touch	+3 bonus
+Fortification, moderate	+3 bonus
+Spell resistance (15)	+3 bonus
+Wild	+3 bonus
+Acid resistance, improved	+42,000 gp
+Cold resistance, improved	+42,000 gp
+Electricity resistance, improved	+42,000 gp
+Fire resistance, improved	+42,000 gp
+Sonic resistance, improved	+42,000 gp
+Spell resistance (17)	+4 bonus
+Undead controlling	+49,000 gp
+Fortification, heavy	+5 bonus
+Reflecting	+5 bonus
+Spell resistance (19)	+5 bonus
+Acid resistance, greater	+66,000 gp
+Cold resistance, greater	+66,000 gp
+Electricity resistance, greater	+66,000 gp
+Fire resistance, greater	+66,000 gp
+Sonic resistance, greater	+66,000 gp
+Add bonus to enhancement bonus on Table: Weapons to determine total market price.
+
+Table: SPECIFIC ARMORS/SHIELDS
+Specific Armor/Shield	Market Price
+Mithral shirt	1,100 gp
+Dragonhide plate	3,300 gp
+Elven chain	4,150 gp
+Rhino hide	5,165 gp
+Adamantine breastplate	10,200 gp
+Dwarven plate	16,500 gp
+Banded mail of luck	18,900 gp
+Celestial armor	22,400 gp
+Plate armor of the deep	24,650 gp
+Breastplate of command	25,400 gp
+Mithral full plate of speed	26,500 gp
+Demon armor	52,260 gp
+Darkwood buckler	205 gp
+Darkwood shield	257 gp
+Mithral heavy shield	1,020 gp
+Caster’s shield	3,153 gp
+Spined shield	5,580 gp
+Lion’s shield	9,170 gp
+Winged shield	17,257 gp
+Absorbing shield	50,170 gp
