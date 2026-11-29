@@ -97,3 +97,11 @@ class FeatSelectionTest(unittest.TestCase):
                      classLevels={'wizard': 2}, abilityScores={'int': 14}, knownWizardSpellIds=['grease', 'shield'])
         self.assertEqual(self.status('spell-mastery', facts, choices={'spellIds': ['grease', 'shield']}), 'eligible')
         self.assertEqual(self.status('spell-mastery', facts, choices={'spellIds': ['grease', 'fireball']}), 'ineligible')
+
+    def test_monster_feat_prerequisites(self):
+        for feat in ('flyby-attack', 'wingover'):
+            self.assertEqual(self.status(feat, {'flySpeedFt': 40, 'feats': []}), 'eligible')
+            self.assertEqual(self.status(feat, {'flySpeedFt': 0, 'feats': []}), 'ineligible')
+            self.assertEqual(self.status(feat, {}), 'needs-review')
+        self.assertEqual(self.status('multiattack', {'naturalAttackCount': 3, 'feats': []}), 'eligible')
+        self.assertEqual(self.status('multiattack', {'naturalAttackCount': 2, 'feats': []}), 'ineligible')

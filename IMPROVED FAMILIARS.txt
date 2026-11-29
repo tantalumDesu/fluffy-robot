@@ -1,7 +1,7 @@
 IMPROVED FAMILIARS
 These familiars require the Improved Familiar feat. 
 
-Familiar	Alignment	Minimum Wizard Level	Minimum BAB
+Familiar	Alignment	Minimum Effective Arcane Caster Level	Minimum BAB
 Air elemental, small	N	5	— 
 Badger	N	3	— 
 Blink dog	LG	5 	5
@@ -66,6 +66,8 @@ CHA
     11
 Fort / Ref / Will
     +0 / +6 / +0
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     1
 Alignment
@@ -129,69 +131,9 @@ An elemental in whirlwind form cannot make slam attacks and does not threaten th
 
 Badger
 
-Small Animal — CR 0.5
-
-Hit Dice
-    1d8+2 (6 hp)
-Initiative
-    +3
-Speed
-    Land 30 ft
-Armor Class
-    15, touch 14, flat-footed 12
-Base Attack / Grapple
-    +0/-5
-Attack
-    Claw +4 melee (1d2-1)
-Full Attack
-    2 claws +4 melee (1d2-1) and bite -1 melee (1d3-1)
-STR
-    8
-DEX
-    17
-CON
-    15
-INT
-    2
-WIS
-    12
-CHA
-    6
-Fort / Ref / Will
-    +4 / +5 / +1
-Challenge Rating
-    0.5
-Alignment
-    Always Neutral
-Organization
-    Solitary, pair, or cete (3–5)
-Treasure
-    None
-Environment
-    Forests
-Level Adjustment
-    —
-
-Special Abilities
-Rage
-Low-Light Vision
-Scent
-
-Feats
-Agile
-Track
-Weapon Finesse
-
-Description
-
-The badger is a furry animal with a squat, powerful body. Its strong forelimbs are armed with long claws for digging. An adult badger is 2 to 3 feet long and weighs 25 to 35 pounds.
-Combat
-
-Badgers attack with their sharp claws and teeth.
-
-Rage (Ex): A badger that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 to Strength, +4 to Constitution, and −2 to Armor Class. The creature cannot end its rage voluntarily.
-
-Skills: A badger has a +4 racial bonus on Escape Artist checks.
+Base Creature: badger
+Minimum Effective Arcane Caster Level
+    3
 
 Blink Dog
 
@@ -225,6 +167,8 @@ CHA
     11
 Fort / Ref / Will
     +4 / +7 / +4
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     2
 Alignment
@@ -299,6 +243,8 @@ CHA
     11
 Fort / Ref / Will
     +0 / +4 / +0
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     1
 Alignment
@@ -377,6 +323,8 @@ CHA
     9
 Fort / Ref / Will
     +3 / +4 / +2
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     0.5
 Alignment
@@ -459,6 +407,8 @@ CHA
     6
 Fort / Ref / Will
     +5 / +5 / +4
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     3
 Alignment
@@ -540,6 +490,8 @@ CHA
     8
 Fort / Ref / Will
     +6 / +5 / +2
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     2
 Alignment
@@ -618,6 +570,8 @@ CHA
     8
 Fort / Ref / Will
     +7 / +8 / +7
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -701,6 +655,8 @@ CHA
     13
 Fort / Ref / Will
     +3 / +5 / +1
+Minimum Effective Arcane Caster Level
+    3
 Challenge Rating
     1
 Alignment
@@ -776,6 +732,8 @@ Fort / Ref / Will
     +3 / +6 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -862,6 +820,8 @@ Fort / Ref / Will
     +3 / +6 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -948,6 +908,8 @@ Fort / Ref / Will
     +4 / +2 / +3
 Caster Level
     6
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1036,6 +998,8 @@ Fort / Ref / Will
     +3 / +4 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1122,6 +1086,8 @@ Fort / Ref / Will
     +3 / +6 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1208,6 +1174,8 @@ Fort / Ref / Will
     +3 / +4 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1296,6 +1264,8 @@ Fort / Ref / Will
     +4 / +3 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1384,6 +1354,8 @@ Fort / Ref / Will
     +4 / +2 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1472,6 +1444,8 @@ Fort / Ref / Will
     +3 / +4 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1560,6 +1534,8 @@ Fort / Ref / Will
     +4 / +3 / +3
 Caster Level
     3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     3
 Alignment
@@ -1646,6 +1622,8 @@ CHA
     2
 Fort / Ref / Will
     +2 / +2 / +0
+Minimum Effective Arcane Caster Level
+    2
 Challenge Rating
     0.25
 Alignment
@@ -1705,6 +1683,8 @@ CHA
     2
 Fort / Ref / Will
     +4 / +0 / +0
+Minimum Effective Arcane Caster Level
+    3
 Challenge Rating
     0.5
 Alignment
@@ -1771,6 +1751,8 @@ CHA
     2
 Fort / Ref / Will
     +2 / +3 / +0
+Minimum Effective Arcane Caster Level
+    4
 Challenge Rating
     0.5
 Alignment
@@ -1853,6 +1835,8 @@ Fort / Ref / Will
     +4 / +5 / +4
 Spell Resistance
     19
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     1
 Alignment
@@ -1942,6 +1926,8 @@ Fort / Ref / Will
     +3 / +6 / +4
 Caster Level
     6
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     2
 Alignment
@@ -2030,6 +2016,8 @@ CHA
     6
 Fort / Ref / Will
     +4 / +5 / +1
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     2
 Alignment
@@ -2117,6 +2105,8 @@ CHA
     6
 Fort / Ref / Will
     +2 / +6 / +1
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     0.5
 Alignment
@@ -2186,6 +2176,8 @@ CHA
     8
 Fort / Ref / Will
     +3 / +3 / +3
+Minimum Effective Arcane Caster Level
+    6
 Challenge Rating
     2
 Alignment
@@ -2236,65 +2228,9 @@ Poison (Ex): Injury, Fortitude DC 12 or be unable to heal the vargouille’s bit
 
 Snake, Viper Medium
 
-Medium Animal — CR 1
-
-Hit Dice
-    2d8 (9 hp)
-Initiative
-    +7
-Speed
-    Land 20 ft
-Armor Class
-    16, touch 13, flat-footed 13
-Base Attack / Grapple
-    +1/+0
-Attack
-    Bite +4 melee (1d4-1 plus poison)
-Full Attack
-    Bite +4 melee (1d4-1 plus poison)
-STR
-    8
-DEX
-    17
-CON
-    11
-INT
-    1
-WIS
-    12
-CHA
-    2
-Fort / Ref / Will
-    +3 / +6 / +1
-Challenge Rating
-    1
-Alignment
-    Always Neutral
-Organization
-    Solitary
-Treasure
-    None
-Environment
-    Marshes
-Level Adjustment
-    —
-
-Special Abilities
-Poison
-Scent
-
-Feats
-Improved Initiative
-Weapon Finesse
-
-Description
-
-These creatures range widely in size. They are not particularly aggressive, but will often lash out with a bite attack before attempting to retreat.
-Combat
-
-Viper snakes rely on their venomous bite to kill prey and defend themselves.
-
-Poison (Ex): A viper snake has a poisonous bite that deals initial and secondary damage of 1d6 Con. The save DC is 11 (Constitution-based).
+Base Creature: snake-viper-medium
+Minimum Effective Arcane Caster Level
+    3
 
 Water Elemental, Small
 
@@ -2328,6 +2264,8 @@ CHA
     11
 Fort / Ref / Will
     +4 / +0 / +0
+Minimum Effective Arcane Caster Level
+    5
 Challenge Rating
     1
 Alignment
@@ -2424,6 +2362,8 @@ CHA
     10
 Fort / Ref / Will
     +8 / +6 / +3
+Minimum Effective Arcane Caster Level
+    7
 Challenge Rating
     5
 Alignment
@@ -2513,6 +2453,8 @@ CHA
     10
 Fort / Ref / Will
     +6 / +6 / +3
+Minimum Effective Arcane Caster Level
+    3
 Challenge Rating
     2
 Alignment

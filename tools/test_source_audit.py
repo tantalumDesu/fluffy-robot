@@ -10,7 +10,7 @@ class SourceAuditTest(unittest.TestCase):
         core = json.loads(PATH.read_bytes())
         report = audit_source(core)
         for category in ('unmatchedSpell', 'spellSummary', 'spellDescription', 'conditionDescription',
-                         'featDescription', 'raceTraitDescription', 'specialAbilityParagraph'):
+                         'featDescription', 'classAbilityDescription', 'raceTraitDescription', 'specialAbilityParagraph'):
             self.assertFalse(report['findings'].get(category), category)
         ward = next(s for s in core['magic']['spells'] if s['id'] == 'protection-from-energy')
         self.assertIn('same absorption pool', ward['longDescription'])

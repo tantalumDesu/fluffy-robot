@@ -4,6 +4,10 @@ A druid of sufficiently high level can select her animal companion from one of t
 
 4th Level or Higher (Level -3)
 
+Table: Shared Creature Options
+Option ID	Creature ID	Role	Minimum Effective Level	Level Adjustment
+crocodile-alternative	crocodile	animal-companion	4	-3
+
 Ape
 
 Large Animal
@@ -36,6 +40,10 @@ CHA
     7
 Fort / Ref / Will
     +6 / +6 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -100,6 +108,10 @@ CHA
     11
 Fort / Ref / Will
     +3 / +7 / +4
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -177,6 +189,10 @@ CHA
     6
 Fort / Ref / Will
     +5 / +4 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -239,6 +255,10 @@ CHA
     6
 Fort / Ref / Will
     +5 / +7 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -311,6 +331,10 @@ CHA
     4
 Fort / Ref / Will
     +7 / +4 / +1
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -372,6 +396,10 @@ CHA
     2
 Fort / Ref / Will
     +8 / +5 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -435,6 +463,10 @@ CHA
     4
 Fort / Ref / Will
     +6 / +3 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -496,6 +528,10 @@ CHA
     2
 Fort / Ref / Will
     +8 / +7 / +3
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -563,6 +599,10 @@ CHA
     6
 Fort / Ref / Will
     +5 / +7 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -629,6 +669,10 @@ CHA
     2
 Fort / Ref / Will
     +4 / +6 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -662,73 +706,6 @@ Constrict (Ex): On a successful grapple check, a constrictor snake deals 1d3+4 p
 
 Improved Grab (Ex): To use this ability, a constrictor snake must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
 
-Crocodile
-
-Medium Animal — CR 2
-
-Hit Dice
-    3d8+9 (22 hp)
-Initiative
-    +1
-Speed
-    Land 20 ft
-Armor Class
-    15, touch 11, flat-footed 14
-Base Attack / Grapple
-    +2/+6
-Attack
-    Bite +6 melee (1d8+6) or tail slap +6 melee (1d12+6)
-Full Attack
-    Bite +6 melee (1d8+6) or tail slap +6 melee (1d12+6)
-STR
-    19
-DEX
-    12
-CON
-    17
-INT
-    1
-WIS
-    12
-CHA
-    2
-Fort / Ref / Will
-    +6 / +4 / +2
-Challenge Rating
-    2
-Alignment
-    Always Neutral
-Organization
-    Solitary or colony (6–11)
-Treasure
-    None
-Environment
-    Marshes
-Level Adjustment
-    —
-
-Special Abilities
-Improved Grab
-Hold Breath
-Low-Light Vision
-
-Feats
-Alertness
-Skill Focus
-
-Description
-
-Crocodiles are aggressive predators 11 to 12 feet long. They lie mostly submerged in rivers or marshes, with only their eyes and nostrils showing, waiting for prey to come within reach.
-Combat
-
-Improved Grab (Ex): To use this ability, a crocodile must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, the crocodile establishes a hold on the opponent with its mouth and drags it into deep water, attempting to pin it to the bottom.
-
-Hold Breath (Ex): A crocodile can hold its breath for a number of rounds equal to 4 x its Constitution score before it risks drowning.
-
-Skills: A crocodile has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
-
-A crocodile gains a +4 racial bonus on Hide checks when in the water. Further, a crocodile can lie in the water with only its eyes and nostrils showing, gaining a +10 cover bonus on Hide checks.
-
 Snake, Viper Large
 
 Large Animal — CR 2
@@ -761,6 +738,10 @@ CHA
     2
 Fort / Ref / Will
     +3 / +6 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -823,6 +804,10 @@ CHA
     10
 Fort / Ref / Will
     +7 / +6 / +4
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -895,6 +880,10 @@ CHA
     10
 Fort / Ref / Will
     +7 / +5 / +2
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -959,6 +948,10 @@ CHA
     6
 Fort / Ref / Will
     +7 / +10 / +6
+Minimum Effective Druid Level
+    4
+Companion Level Adjustment
+    -3
 Challenge Rating
     2
 Alignment
@@ -1033,6 +1026,10 @@ CHA
     6
 Fort / Ref / Will
     +9 / +6 / +3
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1099,6 +1096,10 @@ CHA
     10
 Fort / Ref / Will
     +8 / +7 / +6
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     3
 Alignment
@@ -1173,6 +1174,10 @@ CHA
     10
 Fort / Ref / Will
     +8 / +7 / +5
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1244,6 +1249,10 @@ CHA
     9
 Fort / Ref / Will
     +15 / +9 / +4
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     7
 Alignment
@@ -1322,6 +1331,10 @@ CHA
     2
 Fort / Ref / Will
     +9 / +6 / +3
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1390,6 +1403,10 @@ CHA
     6
 Fort / Ref / Will
     +6 / +7 / +2
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     3
 Alignment
@@ -1461,6 +1478,10 @@ CHA
     10
 Fort / Ref / Will
     +8 / +6 / +2
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     3
 Alignment
@@ -1544,6 +1565,10 @@ CHA
     2
 Fort / Ref / Will
     +11 / +6 / +3
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1610,6 +1635,10 @@ CHA
     7
 Fort / Ref / Will
     +6 / +6 / +5
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     3
 Alignment
@@ -1683,6 +1712,10 @@ CHA
     2
 Fort / Ref / Will
     +6 / +7 / +3
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     3
 Alignment
@@ -1746,6 +1779,10 @@ CHA
     8
 Fort / Ref / Will
     +8 / +5 / +8
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1818,6 +1855,10 @@ CHA
     6
 Fort / Ref / Will
     +8 / +7 / +3
+Minimum Effective Druid Level
+    7
+Companion Level Adjustment
+    -6
 Challenge Rating
     4
 Alignment
@@ -1890,6 +1931,10 @@ CHA
     6
 Fort / Ref / Will
     +9 / +6 / +3
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     4
 Alignment
@@ -1961,6 +2006,10 @@ CHA
     2
 Fort / Ref / Will
     +11 / +9 / +6
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     4
 Alignment
@@ -2029,6 +2078,10 @@ CHA
     10
 Fort / Ref / Will
     +9 / +8 / +7
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     5
 Alignment
@@ -2111,6 +2164,10 @@ CHA
     2
 Fort / Ref / Will
     +8 / +10 / +4
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     5
 Alignment
@@ -2178,6 +2235,10 @@ CHA
     10
 Fort / Ref / Will
     +10 / +8 / +4
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     6
 Alignment
@@ -2262,6 +2323,10 @@ CHA
     6
 Fort / Ref / Will
     +11 / +8 / +5
+Minimum Effective Druid Level
+    10
+Companion Level Adjustment
+    -9
 Challenge Rating
     5
 Alignment
@@ -2338,6 +2403,10 @@ CHA
     10
 Fort / Ref / Will
     +12 / +9 / +9
+Minimum Effective Druid Level
+    13
+Companion Level Adjustment
+    -12
 Challenge Rating
     7
 Alignment
@@ -2412,6 +2481,10 @@ CHA
     3
 Fort / Ref / Will
     +7 / +8 / +3
+Minimum Effective Druid Level
+    13
+Companion Level Adjustment
+    -12
 Challenge Rating
     8
 Alignment
@@ -2490,6 +2563,10 @@ CHA
     7
 Fort / Ref / Will
     +12 / +7 / +6
+Minimum Effective Druid Level
+    13
+Companion Level Adjustment
+    -12
 Challenge Rating
     7
 Alignment
@@ -2560,6 +2637,10 @@ CHA
     10
 Fort / Ref / Will
     +14 / +13 / +12
+Minimum Effective Druid Level
+    16
+Companion Level Adjustment
+    -15
 Challenge Rating
     9
 Alignment
@@ -2641,6 +2722,10 @@ CHA
     7
 Fort / Ref / Will
     +19 / +9 / +6
+Minimum Effective Druid Level
+    16
+Companion Level Adjustment
+    -15
 Challenge Rating
     9
 Alignment
@@ -2723,6 +2808,10 @@ CHA
     10
 Fort / Ref / Will
     +13 / +12 / +11
+Minimum Effective Druid Level
+    16
+Companion Level Adjustment
+    -15
 Challenge Rating
     8
 Alignment
@@ -2805,6 +2894,10 @@ CHA
     10
 Fort / Ref / Will
     +16 / +12 / +8
+Minimum Effective Druid Level
+    16
+Companion Level Adjustment
+    -15
 Challenge Rating
     8
 Alignment
@@ -2895,6 +2988,10 @@ CHA
     2
 Fort / Ref / Will
     +9 / +11 / +5
+Minimum Effective Druid Level
+    16
+Companion Level Adjustment
+    -15
 Challenge Rating
     9
 Alignment

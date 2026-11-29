@@ -66,7 +66,7 @@ Each animal contributes five times its heavy-load limit. Add the team capacities
 apply any DM-selected terrain multiplier, and subtract the empty vehicle and
 passenger weights to find the cargo allowance. A separately sourced vehicle
 payload rating can cap it further; current catalog entries have no such rating.
-Do not count the pulling animals or their personal loads as vehicle cargo.
+Do not count the pulling animals or their personal loads as vehicle cargo. Subtract each pound carried directly by a puller from its pulling allowance.
 Wheeled vehicles assume reasonably passable ground; there is no invented default
 penalty for hills, rough ground, or sleds. Supply a multiplier when appropriate.
 
@@ -294,15 +294,15 @@ Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC 
 
 ## Improved Familiar
 
-`IMPROVED FAMILIARS.txt` supplies the listed acquisition options, including each option’s minimum **Wizard class level**, any minimum BAB, and alignment. `companions.improvedFamiliarOptionsById` retains the stat blocks as source text; it does not automatically create an actor. The Vargouille option specifically excludes Kiss.
+`IMPROVED FAMILIARS.txt` supplies the listed acquisition options, including each option’s minimum **effective arcane caster level**, any minimum BAB, and alignment. `companions.improvedFamiliarOptionsById` retains distinct stat blocks or references a shared base definition; it does not automatically create an actor. The Vargouille option specifically excludes Kiss.
 
-Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat. At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed feat ownership, `canAcquireFamiliar`, `classLevels`, `alignmentId`, and `baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
+Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat. At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed feat ownership, `canAcquireFamiliar`, `effectiveArcaneCasterLevel`, `alignmentId`, and `baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
 
 ## Companion stat blocks on the sheet
 
 Pass confirmed companion links to `derive_sheet` as `companion_links=[{'instanceId': ..., 'definitionId': ...}]`. The returned `companions` entries contain the entire source stat block and base fields alongside the projected numbers and cumulative feature names. Keep current damage, chosen tricks, feats, skill ranks, and other mutable state on the linked actor. Purchased animals do not use these advancement tables.
 
-Familiar progression uses Wizard class levels; animal companion progression uses Druid class levels, including the listed alternative companion adjustments. Pass any independently confirmed stacking contribution as `otherEligibleClassLevels`. Familiar HP uses half of `master_max_hp` (exclude temporary HP), and its attack and save calculations use the master’s class combat progression where the familiar rules call for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in `bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
+Familiar progression uses the qualifying familiar advancement track, separate from Improved Familiar acquisition. Animal companion progression combines Druid levels with half Ranger levels and uses the alternative creature’s listed threshold and adjustment. Familiar HP uses half of `master_max_hp` (exclude temporary HP), and its attack and save calculations use the master’s class combat progression where the familiar rules call for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in `bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
 
 The projection does not acquire a companion, allocate feats or skills, choose tricks, or execute special abilities. Attack routines project attack bonuses where the source notation supports it and preserve source damage text for review. The source stat block is reference data, not a second set of bonuses to apply.
 
@@ -400,7 +400,7 @@ those claws as well as to the normal claw routine.
 ## Mount and barding projection
 
 Link each creature instance once in `companion_links`; purchase definitions can
-use the `beasts-of-burden:*` records. Use `acquiredByClassId` for a Ranger or
+use the base creature records referenced by `inventory.packAnimalsById`. Use `acquiredByClassId` for a Ranger or
 Sorcerer acquisition and save the animal's completed Handle Animal state as
 `training`. Supply `mount_link` on the rider sheet with that same `instanceId`,
 `rider_weight_lb`, and `rider_inventory_lb`. Optional inputs include saddle
@@ -413,7 +413,7 @@ remains independent of the rider's current assignment. The armor's listed price
 and weight already include size multipliers. Normal saddlebags hold up to a light
 load, but their payload is not an extra allowance above total carrying capacity.
 
-The three `war-mounts:*` definitions come from `WAR MOUNTS.txt`. A purchase uses
+The three war-mount definitions come from `WAR MOUNTS.txt`. A purchase uses
 the ordinary base sheet and its combat-riding acquisition training. Set
 `acquiredByClassId='paladin'` only for a creature actually acquired via that class,
 and supply recorded `bonusHitDieRolls`. The helper projects the Paladin package
@@ -422,10 +422,9 @@ for the heavy warhorse and warpony; other sourced war mounts require
 combat-trained mount to attack, the rider’s own attacks use the separate DC 10
 Ride check, not the DC 20 check to control an untrained mount in battle.
 
-The `unusual-mounts:*` sheets come from `UNUSUAL MOUNTS.txt`. Standard
+The unusual mount sheets come from `UNUSUAL MOUNTS.txt`. Standard
 mounted projection uses their listed land and flying movement separately.
-`flightStatus` leaves flight load eligibility for confirmation; medium or heavy
-barding still prevents flight. For griffon, pegasus, and giant owl, supply a
+`flightStatus` blocks flight above light load; medium or heavy barding also prevents flight. `mechanics.aerialMovement` describes maneuverability, stalls and dives; aerial paths and airborne feat actions are still table-resolved. For griffon, pegasus, and giant owl, supply a
 fitted exotic rider saddle. Use `plan_training` with `friendly_confirmed=True`
 only after the table confirms attitude; their source-specific combat-riding
 plan uses DC 25 and six weeks. A successful plan records combat readiness
@@ -441,8 +440,12 @@ campaign’s DC 5 Ride check when a climb speed is listed.
 `vehicleItemId`, and `pullerInstanceIds`, plus optional `passenger_weight_lb`,
 `cargo_weight_lb`, and `terrain_multiplier`. `draftByInstanceId` holds vehicle
 load and Work command projections. Only sourced pack-animal profiles are
-supported; one puller cannot be assigned to two vehicles or simultaneously
-ridden and assigned to draft work in this projection.
+supported; one puller cannot be assigned to two vehicles. Ordinary riding can
+coexist with pulling, but combat riding cannot. For unmounted pullers use
+`carried_weight_lb_by_instance` for cargo and tack, excluding any pack saddle
+listed separately in `pack_saddle_by_instance`. A pack saddle blocks all riding.
+For ridden pullers the mounted load supplies rider, tack, and cargo weight;
+do not enter that load again on the draft link.
 
 Ordinary riding is class-independent. `riding` and `combat-riding` are separate
 Handle Animal general purposes. Only a creature explicitly acquired through
@@ -479,3 +482,205 @@ instead flags fall position and damage for a ruling. Map movement, charge
 paths, unusual movement and load, and the mount’s ability to act still need
 confirmation. Mounted feat exceptions, mounted spell timing, and automatic
 unconscious-rider checks are not resolved by these helpers.
+
+### Animal companion selection and replacement
+
+`animal_companion_choices(core, history, aquatic_campaign=...)` lists the
+eligible options and reasons for blocked choices. The effective Druid level is
+Druid levels plus half Ranger levels (rounded down) once either class grants the
+feature. Ranger 4 is required to qualify through Ranger alone, not to contribute
+Ranger levels to a character who qualifies through Druid. Check the unadjusted total against each alternative list’s minimum;
+then apply the chosen creature’s adjustment to read the progression table.
+Both classes advance the same companion, regardless of which granted the
+original link.
+
+Persist the result of `acquire_animal_companion` as the character’s
+`animal_companion_state` and pass it to `derive_sheet`. `release_animal_companion`
+ends the active link and records dismissal or death. A replacement uses a new
+instance ID and requires confirmation of 24 uninterrupted hours of prayer.
+Keep former creature records separate; they do not transfer choices or gear
+to the replacement. Ordinary mounts and familiars do not consume this slot.
+
+`featureFlags['animal-companion']` reports class access, independently of
+whether the slot is occupied. `animalCompanionFeature` reports the current
+class contributions and effective Druid level. Dismissal or death does not
+reduce it; a replacement's own list adjustment is the only creature-specific
+level adjustment. Class thresholds and divisors, alternative list thresholds,
+replacement requirements, and the progression tables live in `dnd-core.json`.
+
+Animal companion choices expose `mountCandidate` and the same `mountProfile`
+used by the mount projection; selection never confirms a pairing. Use
+`assign_bonus_trick` for immutable progression-granted picks and store
+`companionBonusTrickIds` in the individual’s training state. These picks have
+no Handle Animal check or time cost, do not consume normal slots, and are
+suppressed if the active progression no longer grants enough bonus slots.
+Store confirmed bonus-HD picks in `bonusHdChoices` keyed by `bonusHdIndex`;
+records contain `skills` (`skillId`, `points`, `ranks`) and an optional
+`featChoice`. The sheet exposes active added ranks and feat choices without
+inferring baseline ranks from skill totals or certifying feat prerequisites.
+
+`companionFeatures` contains Link, Share Spells, conditional Devotion, the
+current evasion rule, and Multiattack when active. Helpers in
+`tools.animal_companions` use confirmed command, spell, and save facts.
+Track the ongoing spell and any broken sharing link externally. The
+natural-attack projection handles parseable Multiattack routines, including
+the extra primary attack at −5; unusual primary/secondary groups need review.
+
+`CREATURE ROLES.txt` is the canon role index for the stat-block files. Every
+creature definition, including Improved Familiar options, carries its
+`roleFlags` and a source anchor in core. The table gives independent yes/no
+eligibility for mounts, beasts of burden, familiars, and animal companions;
+Paladin alternatives separately require DM approval. Use
+`creature_options_by_role` for catalogue filters. Familiar and companion
+options still apply their acquisition prerequisites. A purchase must match a
+catalogue item for the same eligible mount or beast of burden. A mount flag
+does not waive checks for the rider, tack, load, or training.
+
+Light horse, heavy horse, and pony share their ordinary base definitions
+across purchase, draft work, and animal companionship. A link with a matching
+`purchaseItemId` and no class package uses the ordinary racial-HD stats and
+purchase training. An approved Paladin option uses its separate advancement
+package, without changing the creature definition or mount compatibility.
+
+Hawk, owl, badger, and Medium viper share one base definition each across their
+familiar and companion options. The two crocodile acquisition options share
+one base too: the aquatic starter option and the level-gated alternative
+retain different eligibility and progression. Shared choices carry `creatureId`;
+use `acquisitionOptionId` on the link alongside the canonical `definitionId`
+to select the appropriate package. The character sheet reports both IDs.
+
+Creature definition IDs name the base creature or variant, such as `horse-light`,
+`warhorse-light`, and `pegasus`. Source files are recorded separately. A named
+acquisition option such as `hawk-familiar` points to a base definition; it is
+not another creature.
+
+An explicit `beast-of-burden` role grants `defaultTrickIds: ["work"]` on the
+base definition. Creature projection adds Work to existing training without
+changing its training purpose or consuming a companion bonus-trick choice.
+Being driven is a vehicle assignment under a driver, not an automatic result
+of knowing Work. A trained Work command is normally a move action at DC 10.
+
+Set `driverInstanceId` on a `draft_links` entry to distinguish a driven team
+from an unstaffed draft assignment. The vehicle projection reports
+`driverInstanceId`, `drivenPullerInstanceIds`, and each puller's Work command.
+This records the assignment, not a successful check or vehicle movement.
+One driver cannot drive two vehicles at once or also be assigned as a puller.
+
+Draft projections also expose `workDialoguesByInstanceId`. See
+[Rule dialogues](rule-dialogues.md) for the encounter resolver and other
+places where the existing wiring can support structured prompts.
+
+### Paladin special mount service
+
+Pass `paladin_mount_state` (initially `{}`), `game_seconds`, a caller-defined
+campaign `day_id`, and any `fallen_class_ids` to `derive_sheet`. The sheet
+reports `paladinMountService` and excludes an absent mount from active creature,
+ride, and draft projections. Legacy callers that do not opt in still get the
+stat-block projection. Use `tools.paladin_mount.transition_mount` for `call`,
+`dismiss`, `sync`, and `death`. In encounters supply the encounter and Paladin
+actor ID; the caller confirms adjacent space and uses a consistent encounter
+clock. Synchronize on expiry or loss of service. The transition detaches
+encounter riders and reports any required draft cleanup or dropped gear;
+placement and fall consequences remain caller decisions. Gaining a Paladin level
+ends the replacement lockout early; the attack and weapon-damage penalty lasts
+the stated thirty days. Use `update_mount_gear`
+while present; it records gear, not a general ownership transfer.
+
+For ledger-backed sheets, use `transition_mount_inventory` rather than the
+legacy per-mount gear list. See [Item custody design](item-custody-design.md).
+
+### Mundane purchases and character generation
+
+`inventory.purchaseRules` points to existing prices in copper; no separate
+price list is maintained. Use `tools.item_purchase.quote_purchase` to preview
+cost and affordability (`item-purchase` tooltip), and `purchase_items` to
+validate a paid receipt and resulting balance. Quantities count catalogue
+units, so one unit of `weapon:arrows-20` buys a bundle of twenty. For a persistent ledger, use `tools.item_custody.buy_items` to debit the
+purse and mint item instances in the same transaction. The lower-level
+receipt helper alone does not mutate custody. Items without a listed price cannot be bought
+through this helper.
+
+Pass `initial_generation=True, character_level=1` to use the curated starting
+shortlist. It does not restrict ordinary shopping, replace class-granted gear,
+or check proficiency. Starting money is supplied by the caller.
+
+### Persistent item ledger
+
+`tools.item_custody.new_inventory` creates campaign state, separate from the
+catalogue. `buy_items` applies funds and mints instances in the same returned
+state; `add_item` registers grants or discoveries. Persist the returned state
+atomically. Use `move_item` for custody changes (including pickup),
+`transfer_item` for ownership changes, and `equip_item` / `unequip_item` for
+slot assignments. Confirm access externally before moves. `drop_item` leaves a
+visible Dropped entry and clears obsolete assignments; `leave_behind` removes
+it permanently and requires confirmation for a container with contents.
+`replace_item_definition` preserves instance ID, ownership, and state but
+clears equipment assignment so the new form can be equipped and validated.
+
+Call `derive_sheet(..., inventory_state=ledger, actor_id=...)` instead of
+passing equipment and weight independently. Linked creatures get their own
+inventory views. Use `transition_mount_inventory` for ledger-backed Paladin
+mounts: sync expiry and conduct state before inventory actions. It toggles
+carrier access and requires a confirmed world location for gear left on death.
+Vehicle cargo, detailed container capacity, reach, and mounted tack resolution
+still use caller-confirmed inputs; the ledger does not guess them.
+
+### Purse and mundane sales
+
+Sheet inventory exposes `purse` with a copper balance and pp/gp/sp/cp display.
+The denominations are display only: the purse has no physical weight or exact
+change rules. Purchases, sales, and confirmed `adjust_purse` awards or expenses
+all use the same balance. `quote_sale` previews the standard half-price offer
+(rounded down per item). `sell_items` requires confirmation, transfers the
+existing instances to a merchant, clears obsolete equipment assignments, and
+credits the seller in one returned state. Empty containers first and retrieve
+dropped gear before selling. Barter, trade goods, and merchant funds are not
+modeled by this helper.
+
+### Tracked world storage
+
+Use `store_item` for a tracked cache rather than `leave_behind`. Stored and
+Dropped entries are distinct on the sheet and neither counts toward load.
+Move gear between an accessible carried container and either kind of tracked
+world container with `move_item(..., access_confirmed=True)`. Use
+`preview_leave_behind` before confirming permanent removal; it lists every
+nested instance that will be removed. An abandoned container is no longer a
+valid destination. These operations do not move or change purse coinage.
+
+### Composed magic items in combat
+
+`attacks` exposes typed bypass tags, conditional attack/damage totals, extra
+hit or critical dice, and special-event descriptors. Pass
+`attack_context.targetAlignmentTags` and `targetBaneFoeIds` to qualify bonuses;
+missing facts produce review IDs, not speculative damage. Extra dice are not
+part of multiplied base damage. The caller confirms hits/critical results and
+supplies rolled damage. Use `command_weapon_property` to toggle a supported
+weapon command with the encounter's action budget. `fullAttackOptions` shows
+one noncumulative speed/haste extra-attack option and the applicable
+single-weapon and two-weapon bonuses; it does not roll or spend a full attack.
+
+Fitted armor and shields contribute to `itemDefenses`; the damage helper uses
+item energy resistance per attack and applies damage reduction normally. A
+confirmed critical or sneak attack can be checked using `fortification_check`
+before rolling damage. Spell resistance is reported for the spell resolver or
+caller; it is not automatically checked on every spell in this pass.
+
+A referee may register reference-only properties on loot using
+`manual_properties_confirmed=True`. They appear as `manualPropertyIds` in
+`inventory.magicItemsByInstanceId`, with their full descriptions available in
+core. They grant no automated numeric or encounter effects. Specific named
+item descriptions and the remaining special material rules are still separate.
+
+For a contextual skill result pass `skill_tool_uses` keyed by skill ID. Each
+entry names the carried/equipped `instanceIds` being used and any check facts
+(e.g. `valuedByWeight` for a scale), or confirms `improvisedTools`. The sheet
+returns `toolCheckModifiersBySkillId` for the tooltip. A generic masterwork
+tool only contributes on `appropriateMasterworkTool=True`; carrying it is
+not enough. An alchemist's lab applies to the `alchemy` Craft specialty.
+
+Weapon attack lines separate `strengthDamageModifier` from
+`weaponDamageModifier` (other typed modifiers), and report their sum as
+`totalWeaponDamageModifier`. Composite bow rating and mundane masterwork can
+be recorded on instance `state`. For spell failure with composed armor pass
+the IDs from `wornEquipment` and `inventory_state` to `plan_cast`; prices and
+custody are unchanged by the casting preview.

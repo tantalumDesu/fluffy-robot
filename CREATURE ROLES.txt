@@ -1,0 +1,130 @@
+CREATURE ROLES
+
+One row per base creature. Yes means the creature can be used in that role;
+no means it is not eligible for that role. The familiar and companion choices
+still apply their individual class, level, feat, and campaign requirements.
+Paladin mount: yes is a default choice; approval means DM approval is required.
+Mount eligibility alone does not establish fit, load, training, or willingness
+for a particular rider. Purchase is available only for a mount or beast of
+burden with a matching entry in the equipment catalogue; purchase uses base
+creature stats, not a class advancement package.
+
+A creature explicitly eligible as a beast of burden starts with the Handle
+Animal Work trick. This does not grant the Heavy Labor training purpose or
+assign it to a vehicle. A driven animal is one assigned to pull a vehicle
+under a driver’s direction.
+
+Table: Creature Role Flags
+Creature	Definition ID	Mount	Beast of burden	Familiar	Animal companion	Paladin mount
+Air elemental, small	air-elemental-small	no	no	yes	no	no
+Ape	ape	yes	no	no	yes	no
+Ape, Dire	ape-dire	yes	no	no	yes	no
+Badger	badger	yes	no	yes	yes	no
+Badger, Dire	badger-dire	yes	no	no	yes	no
+Bat	bat	no	no	yes	no	no
+Bat, Dire	bat-dire	yes	no	no	yes	no
+Bear, Black	bear-black	yes	no	no	yes	no
+Bear, Brown	bear-brown	yes	no	no	yes	no
+Bear, Dire	bear-dire	yes	no	no	yes	no
+Bear, Polar	bear-polar	yes	no	no	yes	no
+Bison	bison	yes	no	no	yes	no
+Blink dog	blink-dog	no	no	yes	no	no
+Boar	boar	yes	no	no	yes	no
+Boar, Dire	boar-dire	yes	no	no	yes	no
+Camel	camel	yes	no	no	yes	no
+Cat	cat	no	no	yes	no	no
+Cheetah	cheetah	yes	no	no	yes	no
+Crocodile	crocodile	yes	no	no	yes	no
+Crocodile, Giant	crocodile-giant	yes	no	no	yes	no
+Dinosaur, Deinonychus	dinosaur-deinonychus	yes	no	no	yes	no
+Dinosaur, Elasmosaurus	dinosaur-elasmosaurus	yes	no	no	yes	no
+Dinosaur, Megaraptor	dinosaur-megaraptor	yes	no	no	yes	no
+Dinosaur, Triceratops	dinosaur-triceratops	yes	no	no	yes	no
+Dinosaur, Tyrannosaurus	dinosaur-tyrannosaurus	yes	no	no	yes	no
+Dog	dog	yes	no	no	yes	no
+Dog, Riding	dog-riding	yes	no	no	yes	approval
+Donkey	donkey	yes	yes	no	no	no
+Eagle	eagle	yes	no	no	yes	no
+Eagle, Giant	eagle-giant	yes	no	no	no	approval
+Elephant	elephant	yes	no	no	yes	no
+Fire elemental, small	fire-elemental-small	no	no	yes	no	no
+Formian worker	formian-worker	no	no	yes	no	no
+Giant Wasp	giant-wasp	yes	no	no	no	no
+Griffon	griffon	yes	no	no	no	approval
+Hawk	hawk	yes	no	yes	yes	no
+Hell hound	hell-hound	no	no	yes	no	no
+Hippogriff	hippogriff	yes	no	yes	no	approval
+Horse, Heavy	horse-heavy	yes	yes	no	yes	no
+Horse, Light	horse-light	yes	yes	no	yes	approval
+Howler	howler	yes	no	yes	no	no
+Krenshar	krenshar	no	no	yes	no	no
+Leopard	leopard	yes	no	no	yes	no
+Lion	lion	yes	no	no	yes	no
+Lion, Dire	lion-dire	yes	no	no	yes	no
+Lizard	lizard	no	no	yes	no	no
+Lizard, Monitor	lizard-monitor	yes	no	no	yes	no
+Mephit, Air	mephit-air	no	no	yes	no	no
+Mephit, Dust	mephit-dust	no	no	yes	no	no
+Mephit, Earth	mephit-earth	no	no	yes	no	no
+Mephit, Fire	mephit-fire	no	no	yes	no	no
+Mephit, Ice	mephit-ice	no	no	yes	no	no
+Mephit, Magma	mephit-magma	no	no	yes	no	no
+Mephit, Ooze	mephit-ooze	no	no	yes	no	no
+Mephit, Salt	mephit-salt	no	no	yes	no	no
+Mephit, Steam	mephit-steam	no	no	yes	no	no
+Mephit, Water	mephit-water	no	no	yes	no	no
+Monstrous centipede, small	monstrous-centipede-small	no	no	yes	no	no
+Monstrous scorpion, small	monstrous-scorpion-small	no	no	yes	no	no
+Monstrous Spider, Large	monstrous-spider-large	yes	no	no	no	no
+Monstrous spider, small	monstrous-spider-small	no	no	yes	no	no
+Mule	mule	yes	yes	no	no	no
+Octopus, Giant	octopus-giant	yes	no	no	yes	no
+Owl	owl	yes	no	yes	yes	no
+Owl, Giant	owl-giant	yes	no	no	no	approval
+Ox	ox	yes	yes	no	no	no
+Pegasus	pegasus	yes	no	no	no	approval
+Pony	pony	yes	yes	no	yes	no
+Porpoise	porpoise	yes	no	no	yes	no
+Pseudodragon	pseudodragon	no	no	yes	no	no
+Quasit	quasit	no	no	yes	no	no
+Rat	rat	no	no	yes	no	no
+Rat, Dire	rat-dire	yes	no	no	yes	no
+Raven	raven	no	no	yes	no	no
+Rhinoceros	rhinoceros	yes	no	no	yes	no
+Shark, Dire	shark-dire	yes	no	no	yes	no
+Shark, Huge	shark-huge	yes	no	no	yes	no
+Shark, Large	shark-large	yes	no	no	yes	approval
+Shark, Medium	shark-medium	yes	no	no	yes	no
+Shocker lizard	shocker-lizard	no	no	yes	no	no
+Snake, Constrictor	snake-constrictor	yes	no	no	yes	no
+Snake, Giant Constrictor	snake-giant-constrictor	yes	no	no	yes	no
+Snake, Viper Huge	snake-viper-huge	yes	no	no	yes	no
+Snake, Viper Large	snake-viper-large	yes	no	no	yes	no
+Snake, Viper Medium	snake-viper-medium	yes	no	yes	yes	no
+Snake, Viper Small	snake-viper-small	yes	no	no	yes	no
+Snake, Viper Tiny	snake-viper-tiny	no	no	yes	no	no
+Squid	squid	yes	no	no	yes	no
+Squid, Giant	squid-giant	yes	no	no	yes	no
+Stirge	stirge	no	no	yes	no	no
+Tiger	tiger	yes	no	no	yes	no
+Tiger, Dire	tiger-dire	yes	no	no	yes	no
+Toad	toad	no	no	yes	no	no
+Vargouille (without kiss)	vargouille-without-kiss	no	no	yes	no	no
+Warhorse, Heavy	warhorse-heavy	yes	no	no	no	yes
+Warhorse, Light	warhorse-light	yes	no	no	no	approval
+Warpony	warpony	yes	no	no	no	yes
+Water elemental, small	water-elemental-small	no	no	yes	no	no
+Weasel	weasel	no	no	yes	no	no
+Weasel, Dire	weasel-dire	yes	no	no	yes	no
+Whale, Orca	whale-orca	yes	no	no	yes	no
+Winter wolf	winter-wolf	yes	no	yes	no	no
+Wolf	wolf	yes	no	no	yes	no
+Wolf, Dire	wolf-dire	yes	no	no	yes	no
+Wolverine	wolverine	yes	no	no	yes	no
+Wolverine, Dire	wolverine-dire	yes	no	no	yes	no
+Worg	worg	yes	no	yes	no	no
+
+
+Table: Default Role Tricks
+Role ID	Trick ID
+beast-of-burden	work

@@ -11,7 +11,7 @@ class MountedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.core = json.loads(PATH.read_bytes())
-        cls.horse = cls.core['companions']['creaturesById']['beasts-of-burden:horse-light']
+        cls.horse = cls.core['companions']['creaturesById']['horse-light']
 
     def test_all_barding_prices_fit_and_light_load_saddlebags(self):
         core = self.core
@@ -22,7 +22,7 @@ class MountedTest(unittest.TestCase):
         def project(**changes):
             args = dict(rider_size_id='medium', rider_weight_lb=100, rider_inventory_lb=20,
                         saddle={'itemId': 'gear:saddle-military', 'sizeId': 'large'},
-                        barding_id=plate['id'], saddlebags_payload_lb=150, charging=True, weapon_id='weapon:lance')
+                        training={'purposeId': 'riding'}, barding_id=plate['id'], saddlebags_payload_lb=150, charging=True, weapon_id='weapon:lance')
             return project_mount(core, self.horse, **(args | changes))
         sheet = project()
         self.assertEqual((sheet['mountedLoadLb'], sheet['landSpeedFt'], sheet['runMultiplier']), (408, 40, 3))
@@ -40,7 +40,7 @@ class MountedTest(unittest.TestCase):
     def test_riding_uses_one_ranger_companion_sheet(self):
         core = self.core
         history = replay_level_history(core, ['ranger'] * 6)
-        link = dict(instanceId='steed', definitionId='animal-companions:horse-light', acquiredByClassId='ranger',
+        link = dict(instanceId='steed', definitionId='horse-light', acquiredByClassId='ranger',
                     bonusHitDieRolls=[4, 5], training={'purposeId': 'combat-riding'})
         sheet = derive_sheet(core, history, 'human', dict(str=14, dex=12, con=12, int=10, wis=14, cha=10),
                              companion_links=[link], skill_ranks={'ride': 2},
@@ -56,10 +56,10 @@ class MountedTest(unittest.TestCase):
     def test_acquisition_seeds_training_not_species(self):
         items = self.core['inventory']['itemsById']
         self.assertEqual(items['gear:warpony']['trainingPurposeId'], 'combat-riding')
-        self.assertEqual(acquisition_training(self.core, self.horse)['purposeId'], 'riding')
+        self.assertEqual(acquisition_training(self.core, self.horse, purchase_item_id='gear:horse-light')['purposeId'], 'riding')
         creatures = self.core['companions']['creaturesById']
-        self.assertIsNone(acquisition_training(self.core, creatures['animal-companions:horse-light'])['purposeId'])
-        self.assertEqual(acquisition_training(self.core, creatures['animal-companions:dog-riding'])['purposeId'], 'combat-riding')
+        self.assertIsNone(acquisition_training(self.core, creatures['horse-light'])['purposeId'])
+        self.assertEqual(acquisition_training(self.core, creatures['dog-riding'])['purposeId'], 'combat-riding')
 
     def test_default_saddle_size_tracks_current_creature_size(self):
         args = dict(creature_sheet={'sizeId': 'huge'}, rider_size_id='medium', rider_weight_lb=120)
@@ -84,7 +84,7 @@ class MountedTest(unittest.TestCase):
 
         core = self.core
         history = replay_level_history(core, ['paladin'] * 8)
-        link = dict(instanceId='mount', definitionId='war-mounts:warhorse-heavy')
+        link = dict(instanceId='mount', definitionId='warhorse-heavy')
         ordinary = project_creature(core, history, link)
         self.assertEqual((ordinary['role'], ordinary['maxHp'], ordinary['landSpeedFt']), ('ordinary-mount', 30, 50))
         self.assertEqual(ordinary['training']['purposeId'], 'combat-riding')
@@ -104,17 +104,20 @@ class MountedTest(unittest.TestCase):
 
         core = self.core
         catalogue = core['companions']['creaturesById']
-        griffon = catalogue['unusual-mounts:griffon']
+        griffon = catalogue['griffon']
         self.assertEqual(griffon['flight'], {'speedFt': 50, 'maneuverability': 'average'})
         self.assertEqual(griffon['carryingCapacity']['lightLb'], 300)
         self.assertNotIn('dragLb', griffon['carryingCapacity'])
-        self.assertNotIn('flight', catalogue['unusual-mounts:giant-wasp'])
-        self.assertIsNone(catalogue['unusual-mounts:giant-wasp']['abilityScores']['int'])
-        self.assertEqual(catalogue['unusual-mounts:eagle-giant']['mountProfile']['saddleFamily'], 'exotic')
+        self.assertNotIn('flight', catalogue['giant-wasp'])
+        self.assertIsNone(catalogue['giant-wasp']['abilityScores']['int'])
+        self.assertEqual(catalogue['eagle-giant']['mountProfile']['saddleFamily'], 'exotic')
         args = dict(rider_size_id='medium', rider_weight_lb=140)
         self.assertEqual(project_mount(core, griffon, **args)['status'], 'blocked')
         saddle = dict(itemId='gear:saddle-exotic-riding', sizeId='large')
-        self.assertEqual(project_mount(core, griffon, saddle=saddle, **args)['flightStatus'], 'confirm-load-and-flight')
+        self.assertEqual(project_mount(core, griffon, saddle=saddle, **args)['flightStatus'], 'available')
+        heavy_flight = project_mount(core, griffon, saddle=saddle, rider_size_id='medium', rider_weight_lb=400)
+        self.assertEqual(heavy_flight['flightStatus'], 'blocked-by-load')
+        self.assertTrue(heavy_flight['flightBlocked'])
         self.assertTrue(project_mount(core, griffon, saddle=saddle, barding_id='barding:large:hide', **args)['flightBlocked'])
         training = core['skills']['animalTraining']
         state = acquisition_training(core, griffon)
@@ -131,7 +134,7 @@ class MountedTest(unittest.TestCase):
     def test_large_spider_is_an_unconfirmed_mount_candidate(self):
         from tools.companion_sheet import project_creature
 
-        key = 'unusual-mounts:monstrous-spider-large'
+        key = 'monstrous-spider-large'
         base = self.core['companions']['creaturesById'][key]
         sheet = project_creature(self.core, {}, dict(instanceId='spider', definitionId=key))
         self.assertEqual((sheet['sizeId'], sheet['landSpeedFt'], sheet['maxHp']), ('large', 30, 22))
@@ -157,20 +160,20 @@ class MountedTest(unittest.TestCase):
         catalogue = self.core['companions']['creaturesById']
         for creature, speed in (('ape-dire', 15), ('snake-giant-constrictor', 20), ('weasel-dire', None)):
             with self.subTest(creature=creature):
-                base = catalogue['alternative-animal-companions:' + creature]
+                base = catalogue[creature]
                 mounted = project_mount(self.core, base, rider_size_id='small', rider_weight_lb=40)
                 if speed is None:
                     self.assertIsNone(mounted['mountedClimbing'])
                 else:
                     self.assertEqual(mounted['mountedClimbing']['climbSpeedFt'], speed)
                     self.assertEqual(mounted['mountedClimbing']['stayMountedRideDc'], 5)
-        self.assertEqual(catalogue['alternative-animal-companions:snake-giant-constrictor']['swimSpeedFt'], 20)
+        self.assertEqual(catalogue['snake-giant-constrictor']['swimSpeedFt'], 20)
 
     def test_existing_mounts_use_base_sheets_without_class_packages(self):
         from tools.companion_sheet import project_creature
 
         core = self.core
-        for key in ('worg', 'howler', 'hippogriff', 'alternative-animal-companions:ape-dire'):
+        for key in ('worg', 'howler', 'hippogriff', 'ape-dire'):
             with self.subTest(key=key):
                 sheet = project_creature(core, {}, dict(instanceId='mount', definitionId=key, acquisition='ordinary'))
                 self.assertEqual(sheet['role'], 'ordinary-mount')
@@ -186,8 +189,8 @@ class MountedTest(unittest.TestCase):
 
         core = self.core
         history = replay_level_history(core, ['paladin'] * 8)
-        for key, speed in (('animal-companions:dog-riding', 'landSpeedFt'),
-                           ('alternative-animal-companions:shark-large', 'swimSpeedFt')):
+        for key, speed in (('dog-riding', 'landSpeedFt'),
+                           ('shark-large', 'swimSpeedFt')):
             link = dict(instanceId='mount', definitionId=key, acquiredByClassId='paladin', bonusHitDieRolls=[4] * 4)
             with self.assertRaisesRegex(ValueError, 'nonstandard'):
                 project_creature(core, history, link)
@@ -208,12 +211,59 @@ class MountedTest(unittest.TestCase):
         core = self.core
         history = replay_level_history(core, ['fighter'])
         vehicle = next(key for key, item in core['inventory']['itemsById'].items() if item.get('pulledVehicle'))
-        kwargs = dict(companion_links=[dict(instanceId='horse', definitionId='beasts-of-burden:horse-light')],
+        kwargs = dict(companion_links=[dict(instanceId='horse', definitionId='horse-light',
+                                                 acquisition='ordinary', purchaseItemId='gear:horse-light')],
                       draft_links=[dict(instanceId='cart', vehicleItemId=vehicle, pullerInstanceIds=['horse'])])
         scores = dict(str=14, dex=12, con=12, int=10, wis=14, cha=10)
         sheet = derive_sheet(core, history, 'human', scores, **kwargs)
         self.assertEqual(len(sheet['companions']), 1)
         self.assertIn('horse', sheet['draftByInstanceId']['cart']['workCommandsByInstanceId'])
-        with self.assertRaisesRegex(ValueError, 'Simultaneous'):
-            derive_sheet(core, history, 'human', scores, **kwargs,
-                         mount_link=dict(instanceId='horse', rider_weight_lb=140))
+        combined = derive_sheet(core, history, 'human', scores, **kwargs,
+                                mount_link=dict(instanceId='horse', rider_weight_lb=140))
+        self.assertEqual(combined['draftByInstanceId']['cart']['pullerCarriedWeightLb']['horse'], 140)
+        self.assertTrue(combined['mounted']['combatRidingBlocked'])
+
+    def test_special_mount_does_not_gain_celestial_template(self):
+        from tools.companion_sheet import project_creature
+
+        history = replay_level_history(self.core, ['paladin'] * 5)
+        sheet = project_creature(self.core, history, dict(instanceId='horse',
+            definitionId='warhorse-heavy', acquiredByClassId='paladin', bonusHitDieRolls=[4, 4]))
+        self.assertEqual(sheet['name'], 'Warhorse, Heavy')
+        self.assertEqual(sheet['training']['purposeId'], 'combat-riding')
+        self.assertIsNone(sheet['spellResistance'])
+        self.assertNotIn('smiteEvil', sheet)
+
+    def test_light_horse_shares_one_base_across_acquisitions(self):
+        from tools.companion_sheet import project_creature
+
+        core = self.core
+        key = 'horse-light'
+        self.assertEqual(sum(v['name'] == 'Horse, Light' for v in core['companions']['creaturesById'].values()), 1)
+        self.assertEqual(core['inventory']['packAnimalsById']['horse-light']['creatureId'], key)
+        link = dict(instanceId='horse', definitionId=key)
+        ordinary = project_creature(core, {}, dict(link, purchaseItemId='gear:horse-light'))
+        companion = project_creature(core, replay_level_history(core, ['druid'] * 3),
+                                     dict(link, acquiredByClassId='druid', bonusHitDieRolls=[4, 4]))
+        special = project_creature(core, replay_level_history(core, ['paladin'] * 5),
+                                   dict(link, acquiredByClassId='paladin', dmConfirmedSpecialMount=True,
+                                        bonusHitDieRolls=[4, 4]))
+        self.assertEqual([entry['role'] for entry in (ordinary, companion, special)],
+                         ['ordinary-mount', 'animal-companion', 'special-mount'])
+        self.assertEqual((ordinary['maxHp'], ordinary['training']['purposeId']), (19, 'riding'))
+        self.assertEqual(companion['bonusHitDice'], 2)
+        self.assertEqual(special['training']['purposeId'], 'combat-riding')
+        self.assertTrue(all(entry['definitionId'] == key and 'mount' in entry['roleFlags']
+                            for entry in (ordinary, companion, special)))
+
+    def test_mount_and_purchase_require_the_corresponding_eligibility(self):
+        from tools.companion_sheet import project_creature
+
+        core = self.core
+        bat = core['companions']['creaturesById']['bat']
+        mounted = project_mount(core, bat, rider_size_id='medium', rider_weight_lb=100, suitability='suitable')
+        self.assertIn('Creature is not eligible as a mount', mounted['blockedReasons'])
+        with self.assertRaisesRegex(ValueError, 'Purchase item must match'):
+            project_creature(core, {}, dict(instanceId='horse', definitionId=self.horse['id'], purchaseItemId='gear:pony'))
+        with self.assertRaisesRegex(ValueError, 'Ordinary stock requires'):
+            project_creature(core, {}, dict(instanceId='bat', definitionId=bat['id'], acquisition='ordinary'))

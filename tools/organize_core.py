@@ -8,6 +8,10 @@ import re
 import unicodedata
 
 if __package__:
+    from .tooltip_catalog import build_tooltips
+    from .item_skill_tools import catalog as skill_tool_catalog
+    from .item_weapon_rules import catalog as item_weapon_catalog
+    from .magic_item_catalog import catalog as magic_item_creation_catalog
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
     from .spellbooks import spellbook_catalog
@@ -31,12 +35,16 @@ if __package__:
     from .feat_selection import encode_feats
     from .natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from .negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
-    from .pack_animals import beasts
+    from .pack_animals import beasts, capacity_from_prose
     from .progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from .game_time import SECONDS, casting_timing, duration_timing
     from .spellcasting import metamagic_catalog
     from .sheet_effects import catalogs
 else:
+    from tooltip_catalog import build_tooltips
+    from item_skill_tools import catalog as skill_tool_catalog
+    from item_weapon_rules import catalog as item_weapon_catalog
+    from magic_item_catalog import catalog as magic_item_creation_catalog
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
     from spellbooks import spellbook_catalog
@@ -60,7 +68,7 @@ else:
     from feat_selection import encode_feats
     from natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
-    from pack_animals import beasts
+    from pack_animals import beasts, capacity_from_prose
     from progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from game_time import SECONDS, casting_timing, duration_timing
     from spellcasting import metamagic_catalog
@@ -125,6 +133,99 @@ def table(file, heading):
         if not text[i].strip():
             break
         yield i + 1, [cell.strip() for cell in text[i].split('\t')]
+
+
+def yes_no(value):
+    if value not in ('yes', 'no'):
+        raise ValueError(f'Expected yes/no, got {value!r}')
+    return value == 'yes'
+
+
+def draft_policies(file, training):
+    combined = 'Table: Combined Carrying and Pulling'
+    driver = 'Table: Driver Assignment'
+    (load_line, (loss, ordinary, combat, pack)), = table(file, combined)
+    (driver_line, (optional, maximum, puller, trick_id)), = table(file, driver)
+    if int(loss) < 0 or int(maximum) < 1 or trick_id not in training['tricksById']:
+        raise ValueError('Invalid draft policy')
+    return dict(
+        combinedLoad=dict(pullLbLostPerCarriedLb=int(loss), allowsOrdinaryRiding=yes_no(ordinary),
+                          allowsCombatRiding=yes_no(combat), packSaddleAllowsRider=yes_no(pack),
+                          source=source(file, line=load_line)),
+        driverAssignment=dict(optional=yes_no(optional), maxVehiclesPerDriver=int(maximum),
+                              pullerCanDrive=yes_no(puller), commandTrickId=trick_id,
+                              commandRuleId='driven-work', source=source(file, line=driver_line)))
+
+
+def creature_improvement():
+    file = 'CREATURE ADVANCEMENT.txt'
+    heading = 'Table: Creature Improvement by Type'
+    by_type = {}
+    bab_by_class = {}
+    for line, (name, die, bab, saves, skills) in table(file, heading):
+        class_id = re.search(r'\(as (\w+)\)', bab)[1]
+        ratio = re.search(r'×(\d+)/(\d+)', bab)
+        bab_by_class[class_id] = list(map(int, ratio.groups())) if ratio else [1, 1]
+        record = dict(hitDieSides=int(die[1:]), babAsClassId=class_id, baseSkillPointsPerHd=int(skills.split()[0]),
+                      goodSaveIds=[] if saves == '—' or '(' in saves else saves.lower().split(', '),
+                      source=source(file, line=line))
+        if name == 'Animal':
+            record.update(goodSaveIds=['fort', 'ref'], optionalGoodSaveIds=['will'])
+        elif name == 'Elemental':
+            record['goodSaveIdsBySubtype'] = {'air': ['ref'], 'fire': ['ref'], 'earth': ['fort'], 'water': ['fort']}
+        elif name == 'Humanoid':
+            record['variableGoodSaveChoiceCount'] = 1
+        by_type[slug(name)] = record
+    bab_by_class['druid'] = bab_by_class['cleric']
+    return dict(byTypeId=by_type, babRatioByClassId=bab_by_class, firstFeatCount=1,
+                featIntervalHd=3, minimumSkillPointsPerHd=1, mindlessGainsSkillsOrFeats=False,
+                source=source(file, heading=heading))
+
+
+def ground_movement():
+    file = 'COMBAT STATISTICS.txt'
+    heading = 'TACTICAL GROUND MOVEMENT'
+    text = lines(file)
+    start, end = text.index(heading), text.index('TACTICAL AERIAL MOVEMENT')
+    return dict(source=source(file, line=start + 1, endLine=end),
+                adjudicationText='\n'.join(text[start + 1:end]).strip(),
+                squareFt=5, diagonals=dict(alternatingSquareCosts=[1, 2], mayCutBlockingCorners=False),
+                occupiedSquares=dict(allowFriendlyTransit=True, allowFriendlyTransitOnCharge=False,
+                    allowHelplessTransit=True, helplessObstacleCostSquares=2,
+                    mayEndWithHelplessCreature=True, sizeDifferenceForTransit=3,
+                    verySmallSizeIds=['fine', 'diminutive', 'tiny'], verySmallTransitProvokes=True),
+                difficultTerrain=dict(orthogonalCostSquares=2, diagonalCostSquares=3, blocksRun=True,
+                    blocksCharge=True, exemptMovementModes=['fly'], exemptTraits=['incorporeal']),
+                obstacles=dict(passableCostSquares=2, betweenSquaresCostIsAdditional=True),
+                squeezing=dict(minWidthFraction='1/2', movementCostSquares=2, attackPenalty=-4,
+                    armorClassPenalty=-4, narrowerRequiresSkillId='escape-artist',
+                    escapeArtistProhibitsAttacks=True, escapeArtistLosesDexterityToAc=True),
+                hamperedCostDoublingsStackMultiplicatively=True,
+                minimumMovement=dict(action='full-round', distanceFt=5, provokes=True, isFiveFootStep=False))
+
+
+def aerial_movement():
+    file = 'COMBAT STATISTICS.txt'
+    heading = 'Table: Manoeuvrability'
+    def measure(cell):
+        return cell.lower() if cell in ('Any', 'No') else int(cell)
+    def turn(cell):
+        if '/' not in cell:
+            return cell.lower()
+        degrees, distance = map(int, cell.split('/'))
+        return dict(degrees=degrees, distanceFt=distance)
+    by_grade = {}
+    for line, cells in table(file, heading):
+        grade, forward, hover, backward, reverse, after_move, in_place, max_turn, up, up_speed, down, down_speed, level = cells
+        by_grade[slug(grade)] = dict(minForwardSpeedFraction='1/2' if forward == 'Half' else '0',
+            canHover=hover == 'Yes', canMoveBackward=backward == 'Yes', reverseCostFt=measure(reverse),
+            turnAfterMovement=turn(after_move), turnInPlace=turn(in_place), maximumTurnDegrees=measure(max_turn),
+            upAngleDegrees=measure(up), upSpeedMultiplier=up_speed, downAngleDegrees=measure(down),
+            downSpeedMultiplier=int(down_speed), levelDistanceAfterDescentFt=int(level), source=source(file, line=line))
+    return dict(maxLoadBand='light', runRequiresStraightLine=True, maneuverabilityById=by_grade,
+                dive=dict(minDistanceFt=30, minDescentFt=10, naturalAttackIds=['claw', 'talon'], damageMultiplier=2),
+                stall=dict(initialFallFt=150, subsequentFallFt=300, recoverySaveId='ref', recoveryDc=20),
+                source=source(file, heading=heading))
 
 
 def feats():
@@ -221,7 +322,7 @@ def creatures():
                     scores[text[j].lower()] = number(text[j + 1].strip())
                     if len(scores) == 6:
                         break
-            blocks.append((name_index, dict(id=slug(file.removesuffix('.txt')) + ':' + slug(name), name=name,
+            blocks.append((name_index, dict(id=slug(name), name=name,
                        role='familiar' if file == 'FAMILIARS.txt' else 'animal-companion',
                        classification=classification, size=classification.split()[0].lower() if classification else None, hitDiceText=text[i + 1].strip(), abilityScores=scores,
                        minimumMasterLevel=minimum, effectiveLevelAdjustment=adjustment,
@@ -230,11 +331,114 @@ def creatures():
             end = blocks[i + 1][0] if i + 1 < len(blocks) else len(text)
             record['statBlockText'] = '\n'.join(
                 line for line in text[start:end] if not re.fullmatch(r'\d+th Level or Higher \(Level -\d+\)', line)).strip()
+            if file == 'ALTERNATIVE ANIMAL COMPANIONS.txt':
+                requirements = re.search(r'^Minimum Effective Druid Level\n\s+(\d+)\nCompanion Level Adjustment\n\s+(-\d+)',
+                                         record['statBlockText'], re.M)
+                if not requirements or tuple(map(int, requirements.groups())) != (
+                        record['minimumMasterLevel'], record['effectiveLevelAdjustment']):
+                    raise ValueError(f"Alternative companion requirement conflicts with tier: {record['id']}")
+                record['minimumEffectiveDruidLevel'] = record.pop('minimumMasterLevel')
+            if record['id'] in ('horse-light', 'horse-heavy', 'pony'):
+                capacity_line = next(i for i in range(start, end) if text[i].startswith('Carrying Capacity:'))
+                record['carryingCapacity'] = dict(capacity_from_prose(text[capacity_line]),
+                                                  source=source(file, line=capacity_line + 1))
             if speed := re.search(r'^Speed\n[ \t]+([^\n]+)', record['statBlockText'], re.M):
                 for mode in ('climb', 'swim'):
                     if movement := re.search(rf'\b{mode} (\d+) ft', speed[1], re.I):
                         record[f'{mode}SpeedFt'] = int(movement[1])
             yield record
+
+
+# Explicit bounds for multi-paragraph features; unlisted end means one source line.
+CLASS_TEXT_BOUNDS = {
+    'bard': {'suggestion': ('Suggestion (Sp):', 'Inspire Greatness (Su):')},
+    'epic-sorcerer': {'familiar': ('Familiar:', None)},
+    'epic-wizard': {'familiar': ('Familiar:', None)},
+    'monk': {'diamond-soul': ('Diamond Soul (Ex):', None),
+             'quivering-palm': ('Quivering Palm (Su):', None)},
+    'archmage': {'arcane-fire': ('Arcane Fire (Su):', None)},
+    'dragon-disciple': {'claws-and-bite': ('Claws and Bite (Ex):', 'Ability Boost (Ex):')},
+    'hierophant': {'blast-infidel': ('Blast Infidel (Su):', 'Divine Reach (Su):'),
+                   'faith-healing': ('Faith Healing (Su):', None)},
+    **{key: {'weapon-and-armor-proficiency': ('Weapon and Armor Proficiency:', None)}
+       for key in ('aristocrat', 'warrior', 'arcane-archer', 'blackguard', 'dwarven-defender')},
+}
+
+
+def refresh_class_text(record):
+    bounds = CLASS_TEXT_BOUNDS.get(record['id'])
+    if not bounds:
+        return record
+    text = lines(record['file'])
+    updated = []
+    for ability in record['abilities']:
+        if ability['id'] in bounds:
+            heading, stop = bounds[ability['id']]
+            start, = (i for i, row in enumerate(text) if row.startswith(heading))
+            end = next(i for i in range(start + 1, len(text)) if text[i].startswith(stop)) if stop else start + 1
+            description = '\n'.join(text[start:end]).removeprefix(heading).strip()
+            ability = dict(ability, description=description, source=source(record['file'], line=start + 1))
+            if ability['id'] == 'weapon-and-armor-proficiency':
+                record = dict(record, proficiencies=dict(record['proficiencies'], raw=description))
+        updated.append(ability)
+    return dict(record, abilities=updated)
+
+
+def paladin_mount_service():
+    file = 'PALADIN.txt'
+    text = lines(file)
+    def extract(pattern):
+        (line, match), = ((i, match) for i, row in enumerate(text, 1)
+                         if (match := re.search(pattern, row)))
+        return line, match
+    feature_line, gate = extract(r'^Special Mount \(Sp\): Upon reaching (\d+)th level')
+    call_line, call = extract(r'^Once per day, as a (full-round) action,.*? (\d+) hours per paladin level;.*?as a (free) action')
+    death_line, death = extract(r'^Should the paladin.s mount die.*?for (thirty) days.*?takes a (-\d+) penalty')
+    recovery_line, _ = extract(r'^Special Mount Recovery \(Campaign Rule\): Dismissal or expiry clears')
+    return dict(minimumPaladinLevel=int(gate[1]), callsPerDay=1, callAction=call[1],
+                hoursPerPaladinLevel=int(call[2]), dismissAction=call[3],
+                deathLockoutDays={'thirty': 30}[death[1]], deathAttackDamagePenalty=int(death[2]),
+                source=source(file, line=call_line), featureSource=source(file, line=feature_line),
+                deathSource=source(file, line=death_line), recoverySource=source(file, line=recovery_line))
+
+
+def purchase_catalog(items):
+    file = 'STARTING EQUIPMENT.txt'
+    heading = 'Table: First-Level Equipment'
+    groups = {}
+    seen = set()
+    for line, (item_id, group) in table(file, heading):
+        if item_id in seen or items.get(item_id, {}).get('priceCp') is None:
+            raise ValueError(f'Expected a unique, priced starting item: {file}:{line}: {item_id}')
+        seen.add(item_id)
+        groups.setdefault(group, []).append(item_id)
+    return dict(priceField='priceCp', firstLevelGeneration=dict(characterLevel=1,
+                itemIdsByGroup=groups, source=source(file, heading=heading)))
+
+
+def custody_catalog(items):
+    file = 'STARTING EQUIPMENT.txt'
+    heading = 'Table: Inventory Containers'
+    ids = [key for _, (key,) in table(file, heading)]
+    if len(set(ids)) != len(ids) or not set(ids) <= items.keys():
+        raise ValueError('Invalid inventory container catalogue')
+    storage_line, = (i for i, row in enumerate(lines(file), 1) if row.startswith('World Storage (Campaign Rule):'))
+    return dict(locationKinds=['carrier', 'container', 'world'], containerItemIds=ids,
+                worldStorage=dict(source=source(file, line=storage_line)),
+                source=source(file, heading=heading))
+
+
+def trade_catalog():
+    file = 'COIN AND TRADE.txt'
+    coin_heading = 'Table: Coin Denominations'
+    sale_heading = 'Table: Standard Gear Sale'
+    coins = {coin: int(value) for _, (coin, value) in table(file, coin_heading)}
+    (line, (numerator, denominator, rounding, excluded)), = table(file, sale_heading)
+    if sorted(coins.values()) != [1, 10, 100, 1000] or not (0 < int(numerator) <= int(denominator)) or rounding != 'down-per-item':
+        raise ValueError('Invalid coin or sale policy')
+    return dict(purse=dict(denominationsCp=coins, source=source(file, heading=coin_heading)),
+                sale=dict(priceNumerator=int(numerator), priceDenominator=int(denominator),
+                          rounding=rounding, excludedCategories=[excluded], source=source(file, line=line)))
 
 
 def build(old):
@@ -246,14 +450,29 @@ def build(old):
         groups = {group: {key: old[key] for key in keys} for group, keys in GROUPS.items()}
         assert set(old) == {'meta', *(key for keys in GROUPS.values() for key in keys)}
         lookups = meta.pop('rules')
-        meta['legacySchema'] = meta.pop('schema')
-        meta['legacyValidation'] = meta.pop('validation')
-        meta['legacyCounts'] = meta.pop('counts')
         meta['title'] = 'Fluffy Robot — D&D 3.5 Rules Core'
-    meta['placeholders'] = [entry for entry in meta.get('placeholders', [])
-                            if entry.get('path') != 'spells[].description']
+    for key in ('generatedAt', 'revisedAt', 'revision', 'placeholders', 'countDefinitions',
+                'schema', 'validation', 'counts', 'legacySchema', 'legacyValidation', 'legacyCounts'):
+        meta.pop(key, None)
     meta['schemaNote'] = 'Schema version 2; see README.md for consumer paths and automation coverage.'
-    groups['mechanics']['lookups'] = lookups
+    groups['mechanics']['lookups'] = {key: value for key, value in lookups.items() if key != 'bonusSpellsTable'}
+    for rule in groups['mechanics']['rules']:
+        if rule['id'] == 'ability-modifiers-and-bonus-spells':
+            rule['source'] = {key: value for key, value in rule['source'].items() if key != 'note'}
+    # Keep the special-mount feature prose aligned with its class sources.
+    refreshed = []
+    for record in groups['progression']['classes']:
+        if record['id'] in ('paladin', 'epic-paladin'):
+            text = lines(record['file'])
+            heading = 'Special Mount (Sp):' if record['id'] == 'paladin' else 'Special Mount:'
+            start = next(i for i, line in enumerate(text) if line.startswith(heading))
+            end = (next(i for i in range(start + 1, len(text)) if text[i].startswith('Remove Disease (Sp):'))
+                   if record['id'] == 'paladin' else start + 1)
+            description = '\n'.join(text[start:end]).removeprefix(heading).strip()
+            record = dict(record, abilities=[dict(ability, description=description)
+                if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
+        refreshed.append(refresh_class_text(record))
+    groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}
     groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules']
@@ -451,10 +670,18 @@ def build(old):
     groups['mechanics']['levelLoss'] = level_loss_catalog(lines, source)
     drain_prefix = ('Negative levels remain for 24 hours', 'Energy-drain negative levels remain for 24 hours')
     drain_prose = next(line for line in lines('SPECIAL ABILITIES.txt') if line.startswith(drain_prefix))
-    groups['effects']['specialAbilities'] = [dict(ability, paragraphs=[
-        dict(paragraph, text=drain_prose) if paragraph['text'].startswith(drain_prefix) else paragraph
-        for paragraph in ability['paragraphs']]) if ability['id'] == 'energy-drain-and-negative-levels' else ability
-        for ability in groups['effects']['specialAbilities']]
+    level_loss_prose = groups['mechanics']['levelLoss']['description'].splitlines()[0]
+    special_abilities = []
+    for ability in groups['effects']['specialAbilities']:
+        if ability['id'] == 'energy-drain-and-negative-levels':
+            ability = dict(ability, paragraphs=[
+                dict(paragraph, text=drain_prose) if paragraph['text'].startswith(drain_prefix) else paragraph
+                for paragraph in ability['paragraphs']])
+        elif ability['id'] == 'level-loss':
+            first, *rest = ability['paragraphs']
+            ability = dict(ability, summary=level_loss_prose, paragraphs=[dict(first, text=level_loss_prose), *rest])
+        special_abilities.append(ability)
+    groups['effects']['specialAbilities'] = special_abilities
     groups['mechanics']['negativeLevels'] = negative_level_rules(lines)
     groups['mechanics']['alignmentsById'] = alignments
     alignment_weapon_tags = {'Good': 'good', 'Evil': 'evil', 'Lawful': 'law', 'Chaotic': 'chaos'}
@@ -477,7 +704,7 @@ def build(old):
     groups['mechanics']['abilityScoreNonability'] = dict(
         score=None, modifier=0, appliesScoreAdjustments=False,
         source=source('RULES.txt', line=nonability_line))
-    groups['mechanics']['sizeModifierPolicy'] = 'derive-from-current-size-do-not-add-legacy-racial-size-bonuses'
+    groups['mechanics']['sizeModifierPolicy'] = 'derive-from-current-size-do-not-double-count-racial-size-modifiers'
 
     groups['mechanics']['naturalWeapons'] = natural_weapon_catalog()
     races = []
@@ -529,17 +756,22 @@ def build(old):
         items[addition]['physicalDamage'] = physical_profile('Piercing')
         items[addition]['physicalDamageSource'] = source('ARMOR.txt', line=line)
 
+    groups['mechanics']['tacticalGroundMovement'] = ground_movement()
+    groups['mechanics']['aerialMovement'] = aerial_movement()
+    groups['mechanics']['creatureImprovement'] = creature_improvement()
     groups['mechanics']['mountedCombat'] = mounted_catalog(items, lines, source, table, slug)
     for name in ('horse-heavy', 'horse-light', 'pony', 'warhorse-heavy', 'warhorse-light', 'warpony'):
         items['gear:' + name]['trainingPurposeId'] = 'combat-riding' if name.startswith('war') else 'riding'
     for name in ('warhorse-heavy', 'warhorse-light', 'warpony'):
-        items['gear:' + name]['creatureId'] = 'war-mounts:' + name
+        items['gear:' + name]['creatureId'] = name
     for definition in companions.values():
         definition['mountProfile'] = mount_profile(definition)
-        if definition['id'] == 'animal-companions:dog-riding':
+        if definition['id'] == 'dog-riding':
             definition['trainingPurposeId'] = 'combat-riding'
-    pack = {name: dict(id=name, purchaseItemId='gear:' + name, creatureId='beasts-of-burden:' + name,
+    pack = {name: dict(id=name, purchaseItemId='gear:' + name, creatureId=name,
                        automation='partial') for name in ('horse-heavy', 'horse-light', 'pony', 'donkey', 'mule', 'ox')}
+    for profile in pack.values():
+        items[profile['purchaseItemId']]['creatureId'] = profile['creatureId']
     vehicle_file = 'PULLED VEHICLES.txt'
     for line, (name, running_gear) in table(vehicle_file, 'Table: Pulled Vehicles'):
         item = items['gear:' + slug(name)]
@@ -547,7 +779,10 @@ def build(old):
             raise ValueError(f'Pulled vehicle is not transport: {name}')
         item['pulledVehicle'] = dict(inventoryCarrier='vehicle', runningGear=running_gear,
                                      maxPayloadLb=None, source=source(vehicle_file, line=line))
-    vehicle_rules = dict(heavyLoadMultiplier=5, teamAggregation='sum',
+    multiplier, = (int(match[1]) for row in lines(vehicle_file)
+                   if (match := re.search(r'heavy-load capacity multiplied by (\d+)\.', row)))
+    vehicle_rules = dict(heavyLoadMultiplier=multiplier, teamAggregation='sum',
+                         **draft_policies(vehicle_file, groups['skills']['animalTraining']),
                          grossWeightComponents=['empty-vehicle', 'passengers', 'cargo'],
                          defaultTerrainMultiplier=1, terrainMultiplierRange=[0, 1],
                          wheeledGroundAssumption='reasonably-passable',
@@ -572,7 +807,19 @@ def build(old):
     shared_ids = {rule['id'] for rule in shared_rules}
     groups['mechanics']['rules'] = [r for r in groups['mechanics']['rules'] if r['id'] not in shared_ids] + shared_rules
     improved_familiars = improved_familiar_catalog(lines, source, slug)
+    shared_options = {}
+    for file in ('FAMILIARS.txt', 'ALTERNATIVE ANIMAL COMPANIONS.txt'):
+        for line, (key, creature, role, minimum, adjustment) in table(file, 'Table: Shared Creature Options'):
+            if creature not in companions or key in companions or key in shared_options:
+                raise ValueError(f'Invalid shared creature option: {key}')
+            shared_options[key] = dict(id=key, creatureId=creature, role=role,
+                minimumEffectiveDruidLevel=int(minimum) if role == 'animal-companion' else None,
+                effectiveLevelAdjustment=int(adjustment), source=source(file, line=line))
     for entry in improved_familiars.values():
+        if 'creatureId' in entry:
+            if entry['creatureId'] not in companions:
+                raise ValueError(f'Unknown shared Improved Familiar creature: {entry}')
+            continue
         classification = entry['statBlockText'].splitlines()[2]
         entry['sizeId'] = classification.split()[0].lower()
         if entry['sizeId'] not in groups['mechanics']['sizeCategoriesById']:
@@ -580,16 +827,75 @@ def build(old):
         entry['mountProfile'] = mount_profile(entry)
         entry['naturalWeapons'] = creature_roster(entry.get('statBlockText', ''))
         entry['pounceNaturalWeapons'] = pounce_roster(entry.get('statBlockText', ''))
+    id_spaces = [set(companions), set(improved_familiars), set(shared_options)]
+    if sum(map(len, id_spaces)) != len(set.union(*id_spaces)):
+        raise ValueError('Creature and acquisition option IDs must be distinct')
+    role_file = 'CREATURE ROLES.txt'
+    all_definitions = {**companions, **{key: value for key, value in improved_familiars.items() if 'creatureId' not in value}}
+    default_tricks = {}
+    known_roles = {'mount', 'beast-of-burden', 'familiar', 'animal-companion', 'paladin-mount'}
+    for line, (role, trick_id) in table(role_file, 'Table: Default Role Tricks'):
+        if role not in known_roles or trick_id not in groups['skills']['animalTraining']['tricksById']:
+            raise ValueError(f'Invalid default role trick: {role_file}:{line}')
+        default_tricks.setdefault(role, {})[trick_id] = source(role_file, line=line)
+    assigned = set()
+    for line, (display_name, definition_id, mount, work, familiar, companion, paladin) in table(role_file, 'Table: Creature Role Flags'):
+        if (definition_id not in all_definitions or definition_id in assigned
+                or display_name != all_definitions[definition_id]['name']
+                or not {mount, work, familiar, companion} <= {'yes', 'no'}
+                or paladin not in {'yes', 'no', 'approval'}
+                or paladin != 'no' and mount == 'no'):
+            raise ValueError(f'Invalid creature role row: {role_file}:{line}')
+        flags = [flag for flag, value in (('mount', mount), ('beast-of-burden', work),
+            ('familiar', familiar), ('animal-companion', companion), ('paladin-mount', paladin)) if value != 'no']
+        definition = all_definitions[definition_id]
+        trick_sources = {trick: origin for flag in flags for trick, origin in default_tricks.get(flag, {}).items()}
+        definition.update(roleFlags=flags, roleFlagsSource=source(role_file, line=line),
+                          defaultTrickIds=list(trick_sources))
+        if trick_sources:
+            definition['defaultTrickSourcesById'] = trick_sources
+        if paladin != 'no':
+            definition['paladinMountRequiresApproval'] = paladin == 'approval'
+        assigned.add(definition_id)
+    for item in items.values():
+        key = item.get('creatureId')
+        if key is not None and not {'mount', 'beast-of-burden'}.intersection(all_definitions[key]['roleFlags']):
+            raise ValueError(f"Purchase item requires a mount or beast of burden: {item['id']}")
+    if assigned != all_definitions.keys():
+        raise ValueError(f'Missing creature role rows: {sorted(all_definitions.keys() - assigned)}')
     feat_records['improved-familiar']['acquisition'] = dict(
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
-    return dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records},
-                inventory={'itemsById': items, 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
-                companions={'creaturesById': companions, 'improvedFamiliarOptionsById': improved_familiars,
+    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarAdvancement': list(advancement('FAMILIARS.txt', ('naturalArmorAdjustment', 'intelligence'))),
-                            'animalCompanionAdvancement': list(advancement('ANIMAL COMPANIONS.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthDexterityAdjustment', 'bonusTricks'))),
+                            'animalCompanionAcquisition': dict(featureFlag='animal-companion',
+                                minimumCompanionLevel=1, classesById={
+                                'druid': dict(minClassLevel=1, levelDivisor=1, source=source('DRUID.txt', heading='Animal Companion (Ex)')),
+                                'ranger': dict(minClassLevel=4, levelDivisor=2, source=source('RANGER.txt', heading='Animal Companion (Ex)'))},
+                                aquaticCampaignOnlyCreatureIds=['crocodile', 'porpoise', 'shark-medium', 'squid'],
+                                replacementPrayerHours=24, maxActive=1),
+                            'animalCompanionFeatures': dict(
+                                link=dict(handleAction='free', pushAction='move', circumstanceBonus=4,
+                                    appliesToSkillIds=['handle-animal', 'wild-empathy'], source=source('DRUID.txt', heading='Link (Ex)')),
+                                shareSpells=dict(shareRangeFt=5, selfTargetTouchInstead=True, typeRestrictionException=True,
+                                    resumesOnReturn=False, source=source('DRUID.txt', heading='Share Spells (Ex)')),
+                                devotion=dict(save='will', effectSchoolId='enchantment', bonusType='morale', amount=4,
+                                    source=source('DRUID.txt', heading='Devotion (Ex)')),
+                                evasion=dict(successNoDamage=True, failureHalfDamage=False,
+                                    source=source('DRUID.txt', heading='Evasion (Ex)')),
+                                improvedEvasion=dict(successNoDamage=True, failureHalfDamage=True,
+                                    source=source('DRUID.txt', heading='Improved Evasion (Ex)')),
+                                multiattack=dict(featId='multiattack', fallbackAttackPenalty=-5, source=source('DRUID.txt', heading='Multiattack')),
+                                bonusHitDice=dict(kind='racial', dieSides=8, babAsClassId='druid', skillProgressionTypeId='animal',
+                                    source=source('DRUID.txt', heading='Bonus HD'))),
+                            'animalCompanionEpic': dict(afterEffectiveLevel=20, interval=3, bonusHitDice=2,
+                                strengthDexterityAdjustment=1, bonusTricks=1, source=source('EPIC DRUID.txt', heading='Animal Companion')),
+                            'animalCompanionAdvancement': list(advancement('DRUID.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthDexterityAdjustment', 'bonusTricks'))),
+                            'paladinMountService': paladin_mount_service(),
                             'paladinMountAdvancement': list(advancement('PALADIN.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthAdjustment', 'intelligence'))),
                             'paladinMountInitialTrainingPurposeId': 'combat-riding',
                             'paladinMountEpic': dict(interval=5, afterLevel=20, bonusHitDice=2, naturalArmorAdjustment=2,
@@ -601,6 +907,9 @@ def build(old):
                           'automation': 'structured', 'ruleId': 'multiclass-xp-penalty',
                           'source': source('MULTICLASS CHARACTERS.txt', heading='XP FOR MULTICLASS CHARACTERS')}}},
                 sources={path.name: {'file': path.name} for path in sorted(ROOT.glob('*.txt'))})
+
+    result['ruleTooltips'] = build_tooltips(result)
+    return result
 
 
 def main():

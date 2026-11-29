@@ -63,6 +63,8 @@ def control_mount(encounter, rider, projection, *, ride_total):
     _turn(encounter, rider)
     _pair(encounter, rider, projection)
     _ready(projection)
+    if projection.get('combatRidingBlocked'):
+        raise ValueError('A creature cannot be combat ridden while pulling')
     dc = projection['controlInBattleDc']
     if dc is None:
         raise ValueError('This mount does not require the combat control check')
@@ -79,6 +81,8 @@ def control_mount(encounter, rider, projection, *, ride_total):
 
 
 def _controlled(encounter, rider, projection, in_combat):
+    if in_combat and projection.get('combatRidingBlocked'):
+        raise ValueError('A creature cannot be combat ridden while pulling')
     if in_combat and projection['controlInBattleDc'] is not None:
         check = encounter.get('mountControlByRiderId', {}).get(rider, {})
         if (check.get('round') != encounter['round'] or check.get('mountId') != projection['instanceId']
@@ -96,7 +100,9 @@ def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace
     _turn(encounter, rider)
     mount = _pair(encounter, rider, projection)
     _ready(projection)
-    _controlled(encounter, rider, projection, in_combat)
+    _controlled(encounter, rider, projection, in_combat or pace == 'charge')
+    if projection.get('draftCanPull') is False:
+        raise ValueError('The attached draft load exceeds pulling capacity')
     if not path_confirmed:
         raise ValueError('Confirm the path and mount’s ability to take this action')
     if encounter['actions'].get('blocked') or rider in encounter['pending']:

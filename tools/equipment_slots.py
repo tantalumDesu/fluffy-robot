@@ -49,6 +49,8 @@ def allocate_slots(core, equipped):
             raise ValueError(f'Duplicate equipped instance: {instance}')
         seen.add(instance)
         hand, grip, slot = entry.get('hand'), entry.get('gripHands'), entry.get('slotId')
+        if 'allowedSlotIds' in item and slot not in item['allowedSlotIds']:
+            raise ValueError('Item requires an eligible equipment slot')
         if hand is not None and hand not in hands:
             raise ValueError('Invalid equipment hand')
         if kind == 'weapon' and (grip is not None or hand is not None):
@@ -65,7 +67,7 @@ def allocate_slots(core, equipped):
         elif kind == 'shield':
             claim(rules['shieldSlotId'], instance)
             if hand is not None:
-                shields[hand] = item['id']
+                shields[hand] = item.get('baseItemId', item['id'])
                 if item['reservesGrip']:
                     claim('grip-' + hand, instance)
         elif item['id'] == 'armor:gauntlet-locked' and hand is not None:
@@ -97,7 +99,7 @@ def grip_adjustment(item, line, grip):
 def fighting_feats(core, history, feat_ids, worn_armor, ranger_style):
     feats = set(feat_ids)
     rule = core['inventory']['equipmentSlots']['rangerTwoWeaponStyle']
-    if ranger_style == 'two-weapon' and all(item['category'].lower().split()[0] in rule['allowedWornArmorBands']
+    if ranger_style == 'two-weapon' and all(item.get('effectiveArmorBand', item['category'].lower().split()[0]) in rule['allowedWornArmorBands']
                                            for item in worn_armor):
         level = history.get('classLevels', {}).get(rule['classId'], 0)
         feats.update(grant['featId'] for grant in rule['grants'] if level >= grant['minimumClassLevel'])

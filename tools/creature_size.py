@@ -62,7 +62,7 @@ def race_size_id(core, race_id):
 
 
 def size_profile(core, race_id, *, active_effects=()):
-    """Return size-derived modifiers only; do not also apply legacy racial size bonuses."""
+    """Return size-derived modifiers only; do not count racial size modifiers twice."""
     race = next(r for r in core['progression']['races'] if r['id'] == race_id)
     size = race_size_id(core, race_id)
     if size is None:
@@ -158,7 +158,7 @@ def armor_fit(core, item, wearer_size, armor_size, *, wearer_shape='humanoid', a
         raise ValueError('Expected an armor or shield definition')
     rule = core['inventory']['equipmentSizeRules']['armorBySize'][armor_size]
     shape = rule[armor_shape]
-    price = Fraction(str(item['priceCp'])) * Fraction(shape['cost'])
+    price = None if item.get('priceCp') is None else Fraction(str(item['priceCp'])) * Fraction(shape['cost'])
     weight = Fraction(str(item['weightLb'])) * Fraction(shape['weight'])
     effective_size = armor_size if effective_armor_size is None else effective_armor_size
     effective_rule = core['inventory']['equipmentSizeRules']['armorBySize'][effective_size]

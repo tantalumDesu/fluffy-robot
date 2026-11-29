@@ -1,0 +1,136 @@
+"""Extract the currently transcribed arms, armor, and materials canon."""
+import re
+
+if __package__:
+    from .magic_item_prices import price_catalog
+    from .magic_item_traits import bind_traits
+else:
+    from magic_item_prices import price_catalog
+    from magic_item_traits import bind_traits
+
+
+def catalog(lines, source, slug, items):
+    def find(file, pattern):
+        (row, match), = ((i, match) for i, text in enumerate(lines(file), 1)
+                         if (match := re.search(pattern, text)))
+        return source(file, line=row), match
+
+    creation = 'MAGIC ITEM CREATION.txt'
+    weapon = 'MAGICAL WEAPONS.txt'
+    armor = 'MAGICAL ARMOR.txt'
+    materials_file = 'SPECIAL MATERIALS.txt'
+    economy_source, denominator = find(creation, r'Magic supplies .*half .*1/(\d+)')
+    time_source, daily = find(creation, r'works for (\d+) hours each day')
+    days_source, days = find(creation, r'one day per ([\d,]+) gp')
+    double_source, _ = find(creation, r'^Creating magic double-headed weapons')
+    weapon_source, bounds = find(weapon, r'^Magic weapons have enhancement bonuses ranging from \+(\d+) to \+(\d+)')
+    armor_source, armor_max = find(armor, r'enhancement bonuses, never rise above \+(\d+)')
+    weapon_cap_source, weapon_cap = find(weapon, r'modified bonus .*higher than \+(\d+)')
+    armor_cap_source, armor_cap = find(armor, r'^In addition to an enhancement bonus, armor .*higher than \+(\d+)')
+    shield_cap_source, shield_cap = find(armor, r'^As with armor, special abilities .*higher than \+(\d+)')
+    caps = {'weapon': int(weapon_cap[1]), 'armor': int(armor_cap[1]), 'shield': int(shield_cap[1])}
+    caster_sources = [i for i, row in enumerate(lines(creation), 1)
+                      if 'at least three times the enhancement bonus' in row]
+    armor_caster, weapon_caster = caster_sources
+    recipes = {}
+    feat_rows = [i for i, row in enumerate(lines(creation), 1)
+                 if row == 'Item Creation Feat Required: Craft Magic Arms and Armor.']
+    armor_feat, weapon_feat = feat_rows
+    for key, kinds, feat_row in (('magic-weapon', ['weapon'], weapon_feat),
+                                 ('magic-armor-shield', ['armor', 'shield'], armor_feat)):
+        recipes[key] = dict(baseKinds=kinds, requiresMasterwork=True, requiresEnhancement=True,
+                            requiredFeatIds=['craft-magic-arms-and-armor'], source=source(creation, line=feat_row))
+    effects = {}
+    for kinds, limit, src in ((['weapon'], int(bounds[2]), weapon_source),
+                              (['armor', 'shield'], int(armor_max[1]), armor_source)):
+        for bonus in range(int(bounds[1]), limit + 1):
+            key = f'{kinds[0]}-enhancement-{bonus}'
+            effects[key] = dict(name=f'+{bonus} {kinds[0]} enhancement', baseKinds=kinds,
+                                group='enhancement', enhancementBonus=bonus, minimumCasterLevel=3 * bonus,
+                                source=src, casterLevelSource=source(creation, line=
+                                    weapon_caster if kinds == ['weapon'] else armor_caster))
+    for file, first, stop, kinds in (
+        (weapon, 'Magic Weapon Special Ability Descriptions', 'Specific Weapons', ['weapon']),
+        (armor, 'Magic Armor and Shield Special Ability Descriptions', 'Specific Armors', ['armor', 'shield']),
+    ):
+        text = lines(file)
+        start, end = text.index(first), text.index(stop)
+        starts = [(i, match) for i in range(start + 1, end) if
+                  (match := re.match(r'^([A-Z][\w ,’\'-]+): ', text[i])) and match[1] != 'Designated Foes']
+        for index, (i, match) in enumerate(starts):
+            limit = starts[index + 1][0] if index + 1 < len(starts) else end
+            description = '\n'.join(text[i:limit]).strip()
+            row = dict(name=match[1], baseKinds=kinds, status='reference', requiresEnhancement=True,
+                       description=description, source=source(file, line=i + 1))
+            if cl := re.search(r'\bCL (\d+)(?:st|nd|rd|th)', description):
+                row['minimumCasterLevel'] = int(cl[1])
+            if equivalent := re.search(r'Price \+(\d+) bonus\.', description):
+                row['bonusEquivalent'] = int(equivalent[1])
+            if flat := re.search(r'Price \+([\d,]+) gp\.', description):
+                row['flatPriceCp'] = int(flat[1].replace(',', '')) * 100
+            if kinds == ['weapon'] and match[1] == 'Keen':
+                if 'Only piercing or slashing weapons' not in description or 'bonusEquivalent' not in row:
+                    raise ValueError('Keen source changed; review the typed binding')
+                if 'Craft Magic Arms and Armor, keen edge;' not in description:
+                    raise ValueError('Keen craft prerequisite changed; review the typed binding')
+                row.update(status='typed', doublesThreatRange=True, requiredPhysicalDamageTypeIds=['piercing', 'slashing'],
+                           requiredSpellIds=['keen-edge'])
+            effects[f'{kinds[0]}-{slug(match[1])}'] = row
+    materials = {}
+    material_names = {'Adamantine': 'adamantine', 'Darkwood': 'darkwood', 'Dragonhide': 'dragonhide',
+                      'Iron, Cold': 'cold-iron', 'Mithral': 'mithral', 'Silver, Alchemical': 'alchemical-silver'}
+    text = lines(materials_file)
+    starts = [(i, head) for i, row in enumerate(text) if (head := row.partition(':')[0]) in material_names]
+    for index, (i, name) in enumerate(starts):
+        end = starts[index + 1][0] if index + 1 < len(starts) else len(text)
+        materials[material_names[name]] = dict(name=name, status='reference', description='\n'.join(text[i:end]).strip(),
+                                              source=source(materials_file, line=i+1))
+    # Bind the supported weapon material downside to its actual source amount.
+    silver = materials['alchemical-silver']
+    penalty = re.search(r'[–-](\d+) penalty on the damage roll', silver['description'])
+    if not penalty:
+        raise ValueError('Alchemical silver source changed; review its damage modifier')
+    silver.update(status='typed', baseKinds=['weapon'], requiredBaseFacts=['steelWeapon'],
+                  damageBypassTags=['silver'], grants=[dict(scope='wielded-weapon', modifier=dict(
+                      id='alchemical-silver-damage', operation='modifier', statId='weapon-damage',
+                      amount=-int(penalty[1]), stacking='sum'))])
+    if 'Items without metal parts cannot be made from cold iron' not in materials['cold-iron']['description']:
+        raise ValueError('Cold iron source changed; review material compatibility')
+    materials['cold-iron'].update(status='typed', baseKinds=['weapon'], requiredBaseFacts=['hasMetalParts'],
+                                  damageBypassTags=['cold-iron'])
+    for key, fact, phrase in (('darkwood', 'mostlyWood', 'weighs only half'),
+                              ('mithral', 'primarilyMetal', 'weighs half')):
+        material = materials[key]
+        if phrase not in material['description']:
+            raise ValueError(f'{key} source changed; review the weight modifier')
+        material.update(status='typed', baseKinds=['weapon'], requiredBaseFacts=[fact],
+                        weightRatio=[1, 2], masterwork=True)
+    darkwood = materials['darkwood']
+    darkwood.update(baseKinds=['weapon', 'shield'], armorCheckImprovement=int(re.search(
+        r'armor check penalty of a darkwood shield is lessened by (\d+)', darkwood['description'])[1]))
+    mithral = materials['mithral']
+    m = re.search(r'decreased by (\d+)%, maximum Dexterity bonus is increased by (\d+), and armor check penalties are lessened by (\d+)',
+                  mithral['description'])
+    mithral.update(baseKinds=['weapon', 'armor', 'shield'], spellFailureReduction=int(m[1]),
+                   maxDexIncrease=int(m[2]), armorCheckImprovement=int(m[3]),
+                   movementArmorBands={'heavy':'medium', 'medium':'light', 'light':'light'})
+    adam = materials['adamantine']
+    dr = re.search(r'damage reduction of (\d+)/[–-] if it’s light armor, (\d+)/[–-] if it’s medium armor, and (\d+)/[–-] if it’s heavy armor',
+                   adam['description'])
+    adam.update(status='typed', baseKinds=['weapon', 'armor', 'shield'], requiredBaseFacts=['primarilyMetal'],
+                masterwork=True, damageBypassTags=['adamantine'],
+                ignoreObjectHardnessBelow=int(re.search(r'ignoring hardness less than (\d+)', adam['description'])[1]),
+                armorDamageReductionByBand=dict(zip(('light','medium','heavy'), map(int, dr.groups()))))
+    materials['dragonhide'].update(status='typed', baseKinds=['armor', 'shield'], masterwork=True,
+                requiredBaseFacts=['dragonhideConstructionConfirmed'], nonmetal=True,
+                baseItemIds=['armor:' + key for key in ('hide','banded-mail','half-plate','breastplate',
+                'full-plate','shield-light-wooden','shield-light-steel','shield-heavy-wooden','shield-heavy-steel')
+                if 'armor:' + key in items])
+    bind_traits(effects, slug)
+    pricing = price_catalog(lines, source, slug, items, effects, caps)
+    return dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,
+                limits=dict(effectiveBonusCapByKind=caps, sources=[weapon_cap_source, armor_cap_source, shield_cap_source]),
+                crafting=dict(suppliesPriceRatio=[1, 2], xpBasePriceGpRatio=[1, int(denominator[1])],
+                              basePriceGpPerDay=int(days[1].replace(',', '')), minimumDays=1,
+                              workHoursPerDay=int(daily[1]), doubleWeaponAccounting='per-head',
+                              sources=[economy_source, time_source, days_source, double_source]))

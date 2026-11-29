@@ -10,8 +10,8 @@ from tools.organize_core import PATH
 class NaturalWeaponsTest(unittest.TestCase):
     def test_one_claw_pick_across_forms(self):
         core = json.loads(PATH.read_bytes())
-        bear = 'alternative-animal-companions:bear-black'
-        tiger = 'alternative-animal-companions:tiger'
+        bear = 'bear-black'
+        tiger = 'tiger'
         actor = dict(classChoices=['fighter'] * 5, xp=10000, maxHp=30,
                      abilityScores=dict(str=16, dex=12, con=12, int=10, wis=10, cha=10),
                      availableNaturalFormIds=[bear, tiger])

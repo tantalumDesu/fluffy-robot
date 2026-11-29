@@ -1,0 +1,130 @@
+import json
+import unittest
+
+from tools.derived_stats import derive_sheet
+from tools.item_custody import (preview_leave_behind, store_item, adjust_purse, purse_for, quote_sale, sell_items, add_item, buy_items, drop_item, equip_item, inventory_for, leave_behind,
+                                move_item, new_inventory, replace_item_definition, transfer_item,
+                                transition_mount_inventory)
+from tools.level_history import replay_level_history
+from tools.organize_core import PATH
+
+
+class CustodyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.core = json.loads(PATH.read_bytes())
+
+    def test_purchase_equip_drop_recover_transfer_and_leave(self):
+        core = self.core
+        original = new_inventory(balances_cp={'A7': 500})
+        state, receipt = buy_items(core, original, 'A7', {'weapon:dagger': 1},
+                                   initial_generation=True, character_level=1)
+        sword, = receipt['instanceIds']
+        self.assertTrue(sword.startswith('A7-'))
+        self.assertEqual(state['balancesCp']['A7'], 300)
+        self.assertEqual(original['balancesCp']['A7'], 500)
+        state = equip_item(core, state, 'A7', sword, hand='primary', held=True)
+        state = drop_item(core, state, sword, 'road', access_confirmed=True)
+        view = inventory_for(core, state, 'A7')
+        self.assertEqual(view['droppedInstanceIds'], [sword])
+        self.assertEqual(view['carriedWeightLb'], 0)
+        self.assertEqual(view['equipment'], [])
+        state = transfer_item(core, state, sword, 'B3', dict(kind='carrier', actorId='B3'), access_confirmed=True)
+        state = replace_item_definition(core, state, sword, 'weapon:club', access_confirmed=True)
+        self.assertEqual(state['itemsByInstanceId'][sword]['originalOwnerId'], 'A7')
+        self.assertEqual(state['itemsByInstanceId'][sword]['currentOwnerId'], 'B3')
+        self.assertEqual(state['itemsByInstanceId'][sword]['itemId'], 'weapon:club')
+        dropped = drop_item(core, state, sword, 'road', access_confirmed=True)
+        self.assertNotIn(sword, leave_behind(dropped, sword)['itemsByInstanceId'])
+        self.assertIn('weapon:club', core['inventory']['itemsById'])
+
+    def test_nested_load_mount_dismissal_recall_and_death(self):
+        core = self.core
+        history = replay_level_history(core, ['paladin'] * 5)
+        scores = dict(str=14, dex=12, con=12, int=10, wis=14, cha=14)
+        inventory, bag = add_item(core, new_inventory(), 'gear:saddlebags',
+                                  dict(kind='carrier', actorId='paladin'), owner_id='paladin')
+        inventory, contents = add_item(core, inventory, 'gear:backpack-empty',
+                                       dict(kind='container', containerInstanceId=bag), owner_id='paladin')
+        with self.assertRaisesRegex(ValueError, 'cycle'):
+            move_item(core, inventory, bag, dict(kind='container', containerInstanceId=contents), access_confirmed=True)
+        load = inventory_for(core, inventory, 'paladin')['carriedWeightLb']
+        self.assertGreater(load, 0)
+        inventory = move_item(core, inventory, bag, dict(kind='carrier', actorId='mule'), access_confirmed=True)
+        self.assertEqual(inventory_for(core, inventory, 'mule')['carriedWeightLb'], load)
+        link = dict(instanceId='steed', definitionId='warhorse-heavy', acquiredByClassId='paladin')
+        change = lambda m, i, e, **kw: transition_mount_inventory(core, history, m, i, e, **kw)
+        mount, inventory, _, _ = change({}, inventory, 'call', mount_link=link, adjacent_confirmed=True,
+                                        game_seconds=0, day_id=1)
+        inventory = move_item(core, inventory, bag, dict(kind='carrier', actorId='steed'), access_confirmed=True)
+        mount, inventory, _, _ = change(mount, inventory, 'dismiss', game_seconds=0, day_id=1)
+        self.assertFalse(inventory_for(core, inventory, 'steed')['carrierAvailable'])
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            drop_item(core, inventory, contents, 'road', access_confirmed=True)
+        mount, inventory, _, _ = change(mount, inventory, 'call', adjacent_confirmed=True, game_seconds=86400, day_id=2)
+        sheet = derive_sheet(core, history, 'human', scores, inventory_state=inventory, actor_id='paladin',
+                             paladin_mount_state=mount, game_seconds=86400, day_id=2)
+        self.assertEqual(sheet['companions'][0]['inventory']['carriedWeightLb'], load)
+        _, dropped, _, outcome = change(mount, inventory, 'death', drop_location_id='road', game_seconds=86400, day_id=2)
+        self.assertEqual(outcome['droppedInstanceIds'], [bag])
+        self.assertEqual(inventory_for(core, dropped, 'paladin')['droppedInstanceIds'], [bag, contents])
+        with self.assertRaisesRegex(ValueError, 'contents'):
+            leave_behind(dropped, bag)
+        self.assertEqual(leave_behind(dropped, bag, confirm_contents=True)['itemsByInstanceId'], {})
+
+    def test_sale_credits_the_same_purse_purchases_use_and_preserves_the_item(self):
+        core = self.core
+        original = adjust_purse(core, new_inventory(), 'seller', 1234)
+        bought, receipt = buy_items(core, original, 'seller', {'weapon:dagger': 1})
+        item, = receipt['instanceIds']
+        equipped = equip_item(core, bought, 'seller', item, hand='primary', held=True)
+        self.assertEqual(quote_sale(core, equipped, 'seller', [item])['totalCp'], 100)
+        sold, _ = sell_items(core, equipped, 'seller', 'merchant', [item], sale_confirmed=True)
+        self.assertEqual(purse_for(core, sold, 'seller'),
+                         dict(balanceCp=1134, denominations=dict(pp=1, gp=1, sp=3, cp=4)))
+        self.assertEqual(inventory_for(core, sold, 'seller')['equipment'], [])
+        self.assertEqual(sold['itemsByInstanceId'][item]['currentOwnerId'], 'merchant')
+        self.assertEqual(sold['itemsByInstanceId'][item]['originalOwnerId'], 'seller')
+        self.assertEqual(purse_for(core, equipped, 'seller')['balanceCp'], 1034)
+        with self.assertRaisesRegex(ValueError, 'current owner'):
+            sell_items(core, sold, 'seller', 'merchant', [item], sale_confirmed=True)
+
+    def test_dropped_gear_has_to_be_recovered_before_sale(self):
+        core = self.core
+        inventory, key = add_item(core, new_inventory(), 'weapon:dagger',
+                                  dict(kind='carrier', actorId='seller'), owner_id='seller')
+        dropped = drop_item(core, inventory, key, 'road', access_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'Retrieve'):
+            quote_sale(core, dropped, 'seller', [key])
+
+    def test_tracked_world_containers_can_receive_and_release_gear(self):
+        core = self.core
+        carrier = dict(kind='carrier', actorId='hero')
+        start = new_inventory(balances_cp={'hero': 1234})
+        for place, sheet_key in ((store_item, 'storedInstanceIds'), (drop_item, 'droppedInstanceIds')):
+            with self.subTest(place=place.__name__):
+                ledger, pack = add_item(core, start, 'gear:backpack-empty', carrier, owner_id='hero')
+                ledger, chest = add_item(core, ledger, 'gear:chest-empty', carrier, owner_id='hero')
+                ledger, dagger = add_item(core, ledger, 'weapon:dagger',
+                                         dict(kind='container', containerInstanceId=pack), owner_id='hero')
+                ledger = place(core, ledger, chest, 'camp', access_confirmed=True)
+                target = dict(kind='container', containerInstanceId=chest)
+                with self.assertRaisesRegex(ValueError, 'Confirm access'):
+                    move_item(core, ledger, dagger, target)
+                cached = move_item(core, ledger, dagger, target, access_confirmed=True)
+                view = inventory_for(core, cached, 'hero')
+                self.assertEqual(view['carriedInstanceIds'], [pack])
+                self.assertEqual(view[sheet_key], [chest, dagger])
+                self.assertEqual(view['purse']['balanceCp'], 1234)
+                self.assertEqual(cached['itemsByInstanceId'][dagger]['currentOwnerId'], 'hero')
+                recovered = move_item(core, cached, dagger, carrier, access_confirmed=True)
+                self.assertIn(dagger, inventory_for(core, recovered, 'hero')['carriedInstanceIds'])
+                preview = preview_leave_behind(core, cached, chest)
+                self.assertTrue(preview['requiresContentsConfirmation'])
+                self.assertEqual([item['instanceId'] for item in preview['items']], [chest, dagger])
+                with self.assertRaisesRegex(ValueError, 'Confirm leaving'):
+                    leave_behind(cached, chest)
+                abandoned = leave_behind(cached, chest, confirm_contents=True)
+                self.assertEqual(set(abandoned['itemsByInstanceId']), {pack})
+                with self.assertRaisesRegex(ValueError, 'not a recognized container'):
+                    move_item(core, abandoned, pack, target, access_confirmed=True)

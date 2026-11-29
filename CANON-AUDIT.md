@@ -9,7 +9,7 @@ The repository’s TXT files, including explicit table rulings, are the baseline
 | **Medium — transformations** | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The standalone catalogue still does not apply templates or automate full form changes. | Integrate lycanthropy and undead separately; see [template design](template-design.md). |
 | **Medium — targeted effect coverage** | Many spells and feats lack entries in the checked effect catalogs. That does not mean every one needs automation: targeting, forced behavior, and other non-sheet effects may deliberately stay with the table. | Pick a frequently used spell or feat family and compare the source to its sheet and encounter behavior before adding effects. Do not prioritize by raw missing counts alone. |
 
-**Recommended next: creature sheets and roles.** Start with one typed creature sheet and separate links for advancement, work, and riding. Then test the same creature first as an animal companion and later as that character’s confirmed mount, without creating a second creature or duplicating its bonuses.
+**Recommended next: magic-item effects.** The item definition/instance boundary and mundane custody are implemented. Prove a [passive ring and enhanced weapon](item-custody-design.md#next-priority-magic-item-effects) before tackling charged activation.
 
 ## Core data consolidation before expanding creature sheets
 
@@ -18,40 +18,33 @@ The consolidation is implemented. Keep source prose and explicit overrides even 
 | Area | Canonical data and consumer lookup |
 | --- | --- |
 | **Creature and race size** | Regular and Improved Familiar creature records use `sizeId` against `mechanics.sizeCategoriesById`. Races store explicit size once; `race_size_id` follows inheritance when absent (Drow inherits Medium from Elf). Classification and stat blocks remain source/display text. |
-| **Purchase, training, capacity** | Pack links reference creature and purchase IDs. Explicit capacity lives on the creature and is shared by mounted and vehicle load helpers. A purchase or acquisition stores only `trainingPurposeId`; `acquisition_training` instantiates the purpose’s tricks for the individual. Distinct purchased and companion stat blocks remain distinct. |
+| **Purchase, training, capacity** | Pack links reference creature and purchase IDs. Explicit capacity lives on the creature and is shared by mounted and vehicle load helpers. A purchase or acquisition stores only `trainingPurposeId`; `acquisition_training` instantiates the purpose’s tricks for the individual. Light horse, heavy horse, and pony share their ordinary definitions across purchase, draft, and class packages. Hawk, owl, badger, Medium viper, and crocodile use shared base definitions with separate acquisition options where required. Distinct base variants keep separate definitions. |
 | **Saddle fit** | Required saddle size defaults to the current creature size. A confirmed fitting exception can override it; actual saddle size and standard/exotic family still have to match. |
 | **Conditions** | Each condition carries its mechanics once. `condition_policies` builds the ID lookup used by sheet, encounter and component consumers. |
 | **Spellcasting** | Classes own track tradition, mode and spell list. `magic.castingPoliciesByClassId` contains additional behavior; `casting_profile` assembles it with the class track and derives domain support from progression. |
 
-## Next audit target: companions, familiars, working beasts, and mounts
+## Creature links, training, and mounts
 
 These roles overlap, but they do not grant the same things. A creature’s base statistics and current HP, gear, load, and conditions belong to its instance. Companion, familiar, and special-mount advancement depends on the qualifying class relationship. Pulling a vehicle or carrying a rider is a separate assignment; neither grants advancement. Do not infer training, suitability as a mount, or permission to stack advancement just because a creature appears in more than one source list.
 
-| Area | What is wired now | What is missing or needs verification |
-| --- | --- | --- |
-| **Animal companions** | The Druid projection uses adjusted effective master level, bonus HD, supplied HP rolls, Strength/Dexterity, natural armor, tricks, BAB and saves. Recognized natural attacks and pounce claws are typed. | Record bonus-HD skill and feat choices and activate them only at the appropriate HD. Finish attacks, damage modifiers, and special ability projection; verify Ranger effective progression and any other eligible master tracks rather than relying on generic caller-supplied level adjustments. Sources: `ANIMAL COMPANIONS.txt`, `ALTERNATIVE ANIMAL COMPANIONS.txt`, `DRUID.txt`, `RANGER.txt`, and epic progression. |
-| **Familiars** | Standard and Improved Familiar source records exist; the latter have 31 catalogued options and eligibility checks. Linked sheets project selected stats, half master HP, effective HD and SR; a separate helper resolves release/death XP and the replacement wait. | Verify base saves, skill ranks and adjustments rather than treating source skill totals as ranks. Type the master-side familiar bonus and Alertness with the appropriate proximity/presence facts; do not assume a projected link means the familiar is nearby. Link Familiar Spell to the actual familiar and its daily-use state. Review Wizard/Sorcerer and epic progression together. |
-| **Beasts of burden** | Purchased working beasts have their own data in `BEASTS OF BURDEN.txt`, including pack limits; training and vehicle load helpers already exist. Purchased work stock is not automatically combat-trained and does not inherit companion advancement. | Project purchased beasts as actors even without a master-linked advancement role. Feed carried tack, packs, riders, and cargo into encumbrance and movement without counting the animal’s own body weight as cargo. Keep pack load and pulled vehicle load distinct; connect confirmed training/work state rather than granting a combat routine by default. |
-| **Mounts** | The source covers Ride and mounted combat (`SKILLS.txt`, `SPECIAL ATTACKS.txt`), feats (`FEATS.txt`), and Paladin/epic special-mount progression. These are not a unified rider–mount sheet workflow. | Type ordinary and special mount relationships separately; project special-mount HD, armor, ability adjustments, and source-backed features. A confirmed mount link should identify the rider, mount, tack, training, carried rider load, and applicable Ride/feat modifiers. Keep control checks, movement decisions, and reactions table-confirmed. |
+### Implemented coverage
 
-### First implementation slice
-
-- The rider sheet now references a linked creature instance rather than building a second mount. The same entry carries its original Druid/Ranger companion, Wizard/Sorcerer familiar, or purchased working-beast package. Ranger acquisition uses half Ranger level starting at Ranger 4. Purchased working beasts have a base sheet; riding does not activate class advancement. The three war-mount purchase items link to the typed base sheets in `WAR MOUNTS.txt` and seed combat-riding training. A linked special-mount acquisition separately applies the Paladin package.
+- The rider sheet now references a linked creature instance rather than building a second mount. The same entry carries its original Druid/Ranger companion, Wizard/Sorcerer familiar, or purchased working-beast package. Ranger 4 grants access on its own; half Ranger level contributes at any Ranger level once the feature is available through Druid or Ranger. Purchased working beasts have a base sheet; riding does not activate class advancement. The three war-mount purchase items link to the typed base sheets in `WAR MOUNTS.txt` and seed combat-riding training. A linked special-mount acquisition separately applies the Paladin package.
 - The mounted projection checks relative size, confirmed suitability, carried weight and fitted saddles. It exposes Ride modifiers, the combat-control DC, and confirmed charge/lance damage metadata without executing a mounted action. Confirm unusual saddle fit. The training-choice preview uses the same prerequisites as the training planner and reports known, available, blocked, and needs-review choices. Completing Handle Animal training updates the creature's own training state; combat readiness is not inferred from owning a saddle.
 - The generated core exposes 24 source-priced barding profiles, keyed by armor and mount size. The mounted projection applies weight, listed speed reductions, flight and running restrictions, and barding AC where a base AC is available. Normal saddlebags hold at most the mount's light load; their contents, the gear itself, barding, and rider all still count toward total carried load.
 
-The `unusual-mounts:*` definitions retain their supplied stat blocks, natural weapons, and any listed flying movement. Griffon, pegasus, and giant owl carry source-backed exotic saddle requirements and a friendly-attitude, DC 25, six-week combat-riding workflow. Griffon rake projects as two extra claws on a confirmed pounce. The giant eagle’s training details remain unconfirmed. The giant wasp remains a candidate, with no fly speed, Intelligence value, or training inferred from omitted fields. Both require exotic saddles under the campaign rule.
+The unusual mount definitions retain their supplied stat blocks, natural weapons, and any listed flying movement. Griffon, pegasus, and giant owl carry source-backed exotic saddle requirements and a friendly-attitude, DC 25, six-week combat-riding workflow. Griffon rake projects as two extra claws on a confirmed pounce. The giant eagle’s training details remain unconfirmed. The giant wasp remains a candidate, with no fly speed, Intelligence value, or training inferred from omitted fields. Both require exotic saddles under the campaign rule.
 
 Encounter helpers now distinguish a projected pairing from an active mount. They spend mount/dismount actions, track the current rider and mount, apply combat control, spend the mount’s movement budget on the rider’s initiative, and prepare mounted attacks or fall outcomes from confirmed inputs. The active mount does not also take an independent initiative turn.
 
-**Open items surfaced by this slice:**
+### Open creature and mounted-action work
 
 | Area | What remains |
 | --- | --- |
-| **Mount definitions and fit** | Numeric Paladin progression is wired for the three war mounts and DM-confirmed riding dogs and Large sharks. Calling/dismissal, death/replacement tracking and remaining special-ability effects are open. Other alternate species need an explicit progression profile. The campaign assigns exotic saddles to flying and non-quadrupedal mounts, and preserves explicit exotic requirements in creature entries. Suitability and unclassified body plans still require confirmation. Define barding body fit beyond size before allowing arbitrary same-size creatures to exchange it. |
-| **Load and movement** | Flight load limits are still unconfirmed for the new aerial mounts; base carrying capacity is not proof that an animal can fly with that load. Base speeds outside the sourced barding table and higher-speed encumbrance without barding need a source-backed reduction or a ruling; the projection flags gaps. Draft links reuse sourced pack-animal instances and project vehicle loads and Work commands. Puller-carried cargo, draft barding restrictions, and simultaneous riding and pulling still need adjudication. Confirm how to handle a pack saddle that is already fitted when attempting to ride bareback. |
-| **Mounted encounter actions** | The current projection reports control, fit, charge/lance and saddle effects. It does not spend actions, resolve falls, apply mounted ranged/casting penalties, or model movement and reach. Wire confirmed event helpers and mounted feats rather than inferring reactions or terrain. Confirm multiplier interactions against the existing damage rules when adding Spirited Charge. |
-| **Advancement and familiar effects** | Companion bonus-HD skill/feat allocations, familiar master-side benefits, and bonus-HD choices for special mounts remain open. Review additional qualifying master levels rather than expanding the current caller-supplied adjustment by default. |
+| **Mount definitions and fit** | Numeric Paladin progression is wired for the three war mounts and DM-confirmed light horses, riding dogs, and Large sharks. Calling/dismissal, death/replacement tracking and remaining special-ability effects are open. Other alternate species need an explicit progression profile. The campaign assigns exotic saddles to flying and non-quadrupedal mounts, and preserves explicit exotic requirements in creature entries. Suitability and unclassified body plans still require confirmation. Define barding body fit beyond size before allowing arbitrary same-size creatures to exchange it. |
+| **Load and movement** | Mounted flight is constrained to light load; medium and heavy barding also block flight. Tactical aerial paths, stalls, dives, and flight-feat action sequencing are not resolved automatically. Base speeds outside the sourced barding table and higher-speed encumbrance without barding need a source-backed reduction or a ruling; the projection flags gaps. Draft links reuse sourced pack-animal instances and project vehicle loads and Work commands. Ordinary riding or a pack saddle can coexist with draft work; combat riding cannot. Carrying reduces pulling capacity pound for pound. Draft barding and unusual harness fit still need adjudication. |
+| **Mounted encounter actions** | Mounted spell timing, mounted feat exceptions, and unconscious-rider seat checks are not resolved. Map geometry, reach, ranged attack timing during movement, and terrain still need table input. Verify damage multiplier interactions when adding Spirited Charge. |
+| **Advancement and familiar effects** | Animal companions project recorded bonus-HD skill and feat allocations and permanent bonus trick choices. Creature-specific class skill lists, baseline ranks, feat prerequisites, and unusual attack routines still need confirmation. Familiar master-side benefits and Paladin special-mount bonus-HD choices remain open. Druid and half Ranger levels combine automatically once either class grants access for the one animal companion. Additional class sources would need an explicit contribution rule. |
 
 ### Confirmed creature and mounted combat rulings
 
@@ -61,12 +54,12 @@ Use one creature instance, one sheet calculation, and separate links for ownersh
 | --- | --- |
 | **Advancement** | The creature uses the advancement package inherited from how it was gained. Ordinary riding and draft work do not change or add a package. Combine class levels only where the source for that package allows it. |
 | **Riding suitability** | A mount must be at least one size category larger than its rider and have enough carrying capacity for the rider and all worn and carried inventory. Include the mount’s tack and other carried cargo in its total load. Size and capacity are necessary, not proof of suitable anatomy. For an otherwise possible but ill-suited pairing, apply −5 on Ride checks. |
-| **Starting training** | Creatures generally sold as riding animals start riding-trained. War ponies and warhorses start combat-riding-trained, as do riding dogs under the existing source rule. Seed these from the acquisition definition; do not infer training for a wild or work-only animal from its species alone. |
+| **Starting training** | Creatures generally sold as riding animals start riding-trained. War ponies and warhorses start combat-riding-trained, as do riding dogs under the existing source rule. Paladin special mounts start combat-trained under the campaign rule. Seed these from the acquisition definition; do not infer training for a wild or work-only animal from its species alone. |
 | **Mounted combat** | The mounted lance charge multiplier applies to a charge on any mount, not only a horse. Ordinary riding training does not waive the check to control a non-combat-trained mount in battle. |
 
 ### Saddle fit and Ride effects
 
-Each potential mount definition needs a source-backed or DM-confirmed **saddle size** and **fit family**: standard `Saddle` or `Saddle, Exotic` (see `MUNDANE ITEMS.txt`). Fit belongs to the mount’s current body, not the rider or the advancement package. Define fit separately from saddle purpose, and use the same three purposes for both families. If a source does not establish the fit, mark it unconfirmed rather than treating every mount as standard. The rider sheet should only apply saddle benefits for a fitted saddle that supports a rider.
+Each potential mount definition needs a source-backed or DM-confirmed **saddle size** and **fit family**: standard `Saddle` or `Saddle, Exotic` (see `MUNDANE ITEMS.txt`). Fit belongs to the mount’s current body, not the rider or the advancement package. Define fit separately from saddle purpose, and use the same three purposes for both families. The campaign assigns exotic saddles to flying and non-quadrupedal mounts; ordinary ground quadrupeds use standard tack unless the creature entry requires exotic tack. Leave unclassified fit for confirmation. The rider sheet should only apply saddle benefits for a fitted saddle that supports a rider.
 
 | Saddle purpose | Sheet and encounter effects |
 | --- | --- |
@@ -74,7 +67,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 | **Pack** | Carries gear, not a rider. It does not increase the mount’s carrying capacity or count as a riding saddle. Include the saddle itself in carried load. |
 | **Riding** | Supports a rider and uses the normal 50% chance to stay in the saddle when knocked unconscious. No military-saddle bonus. |
 
-**Bareback:** Apply −5 on Ride checks without a fitted rider-supporting saddle (`SKILLS.txt`). Keep that penalty separate from the ill-suited-mount penalty. A pack saddle does not seat a rider; if the DM confirms the rider can ride bareback despite the load or tack, do not grant rider-saddle benefits. Retain the mounted fall rules in `SPECIAL ATTACKS.txt` for encounter adjudication.
+**Bareback:** Apply −5 on Ride checks without a fitted rider-supporting saddle (`SKILLS.txt`). Keep that penalty separate from the ill-suited-mount penalty. A creature wearing a pack saddle cannot be ridden, including bareback. Retain the mounted fall rules in `SPECIAL ATTACKS.txt` for encounter adjudication.
 
 ### Remaining defaults and exceptions to confirm
 
@@ -82,13 +75,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 | --- | --- |
 | **Master-side benefits and presence** | Confirm presence, distance, contact, or availability separately as each familiar or companion rule requires; a saved link alone is not proof. For unsourced cases, leave benefits off until confirmed. Confirm only any house-rule overrides to those source requirements, not a new global proximity radius. |
 | **Missing statistics and replacement choices** | Keep unavailable base ranks, saves, HD rolls, or training facts explicitly unknown; don’t reverse-engineer ranks from a listed total or invent choices. Record companion bonus-HD choices once and suppress/reactivate them as master progression changes. If a companion, familiar, or special mount is replaced, its individual gear, training, choices, and damage do not transfer to the new creature. Only source-defined master benefits or restrictions carry over. Confirm any exceptions you want. |
-| **Load and concurrent assignments** | Count a rider, tack, packs, and carried cargo once against the mount; use separate draft limits for what it pulls. Use source speeds and load bands, and let the DM decide unusual fit or incompatible simultaneous jobs. A creature can have both riding and draft training without automatically doing both in the same action. Confirm only any house rules for combined carrying and pulling. |
-
-**No ruling needed to start:** source extraction for typed base sheets, standard class progression and explicit special-mount features, Ride and Handle Animal DCs/action costs, and training updates on a single creature instance. Riding training is Handle Animal DC 15 for three weeks; combat riding is DC 20 for six weeks, or three weeks to upgrade ordinary riding. Store learned and bonus tricks separately. Ordinary riding alone does not waive the DC 20 Ride check to control a non-combat-trained mount in battle. Keep rolls, handling commands, unusual suitability, and effects beyond sheet numbers table-confirmed.
-
-**Suggested first implementation slice:** a Druid companion with source-backed base stats, persistent training, and optional rider/tack/load; then reuse that sheet for a purchased working animal, a familiar with master-side effects, and a Paladin special mount. This tests the shared interfaces without requiring a complete nonstandard-mount catalogue first.
-
-**First acceptance cases:** (1) a Druid companion gains bonus HD, then loses and regains access to its exact choices with master level changes; (2) a familiar’s owner gains and loses only the bonuses that depend on its presence; (3) a pack animal’s movement changes when loaded without adding its own weight to the load; and (4) the same companion can be ridden without receiving Paladin special-mount advancement. Add an ordinary war-trained mount and a Paladin special mount as separate cases. Audit the source exceptions before declaring coverage complete; preserve adjudication prose for special abilities and interactions beyond sheet numbers.
+| **Load and concurrent assignments** | Count a rider, tack, packs, and carried cargo once against the creature’s carrying limit and subtract that weight from pulling capacity. Ordinary riding may coexist with pulling; actual combat riding may not, regardless of training. |
 
 ## Current coverage
 
@@ -106,7 +93,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 
 | Area | What remains |
 | --- | --- |
-| Class ability prose | 15 descriptions do not match a contiguous source passage. The Wizard spellbook conflict is resolved. `tools/source_audit.py` lists the records; a paraphrase or joined passage is not necessarily a rules discrepancy. |
+| Class ability prose | All retained class ability descriptions pass the source comparison. This checks prose, not the correctness or completeness of every typed mechanic. |
 | Feat eligibility | Improved Familiar uses the dedicated acquisition catalog; unlisted candidates remain a DM ruling. Familiar Spell validates known spell levels and XP components; unpriced materials are negligible; stated costs may need confirmation. |
 | Spell preparation | Spell Mastery validates selections and marks mastered spells, but does not bypass the current Wizard book requirement. The caller confirms book access and study/writing time; item-use school checks are separate from cast scheduling. |
 | Combat context | The caller supplies cover, concealment, flanking, and opportunity triggers. There is no map geometry or automatic reaction engine. Exposed-item damage on a natural 1 remains manual. For casting injury, the caller confirms the interruption and supplies the Concentration roll; the cast helper checks the DC. |
@@ -115,7 +102,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 
 ## Verification
 
-Fresh run: generated core and standalone template normalization are current; the structural audit reported no checked errors; all 153 unit tests passed. The source audit reported 15 class-ability prose findings and no findings in its other compared groups. These are structural and targeted behavioral checks, not exhaustive numeric or gameplay validation.
+Run the following checks for the current report. They verify structure, source comparisons, and targeted behavior, not exhaustive rules or gameplay coverage.
 
 ```sh
 python tools/organize_core.py --check
@@ -154,3 +141,49 @@ A cast plan can be checked against confirmed components and conditions. Blocked 
 The Large monstrous spider is catalogued separately from the Small familiar. Its hunter speed adjustment, web-spinning restrictions, and silk support rule are preserved as source prose. The supplemental SRD stat block establishes a 20 ft. climb speed. The +8 racial bonus in the Climb rule and the spider entry describes the same bonus, not two bonuses. The campaign permits mounted climbing with a climb speed and a DC 5 Ride check to stay seated. The spider requires an exotic saddle; its suitability, carrying limits, and training or control remain unconfirmed; silk support alone does not establish any of those.
 
 Training purpose suitability and attitudes without source rules still require table confirmation. Generic trick training outside the source’s Intelligence 1–2 capacity table is not automated; species-specific training follows its own rule.
+
+Share Spells checks confirmed eligibility and continued range; the caller still owns applying spell effects and recording a permanent loss of sharing after separation. Companion Link, Devotion, and Reflex-for-half outcomes use companion-specific helpers and do not alter unrelated actor checks.
+
+The creature improvement table is typed from `CREATURE ADVANCEMENT.txt`. The
+companion BAB override uses the Druid formula indexed by total companion HD,
+not the master's effective Druid level. Flyby Attack, Multiattack, and Wingover are selectable with typed prerequisites. Bonus-HD records validate those prerequisites and Improved Natural Attack where creature facts establish them; missing facts are reported. Other feat choices still require a prerequisite review.
+
+Combat movement canon: `COMBAT STATISTICS.txt` owns basic speed, double moves, running, and tactical aerial movement. Related rules for charges, mounted combat, skills, and opportunity attacks remain in their respective sources. The Tactical Ground Movement section covers diagonal costs, pass-through and stopping restrictions, terrain and obstacles, squeezing, and minimum movement. Core exposes those rules as typed data and retained adjudication text; map path validation and opportunity triggers are not automated.
+
+## Repository-wide audit pass
+
+| Area | Result / remaining work |
+| --- | --- |
+| Stale references | Replaced the obsolete creature-sheet recommendation. The structural audit now checks referenced TXT files, repeated IDs in core lists, and map keys that disagree with record IDs. The existing tooltip tests verify generated pointers. |
+| Canon drift | Restored the tower-shield exception to five class descriptions and their proficiency display text; the typed proficiency flags already excluded tower shields. Refreshed nine other class ability passages from canon, including the Dragon Disciple attack damage table and Hierophant opposed-alignment table. All 301 class ability descriptions are now checked in the local suite. |
+| Duplicated rules | The vehicle heavy-load multiplier is now parsed from its source rather than restated in the generator. Separate creature definitions, item variants, class exceptions, and explanatory prose are not duplicates merely because their effects overlap. |
+| Ambiguity and precedence | Mixed terrain and carried draft weight require a defined order: the helper applies the terrain multiplier before subtracting each puller's carried weight. That order is now explicit in the vehicle canon. Dropped items now have a manual Leave behind design rather than timed expiry; see [item lifecycle](item-lifecycle.md). |
+| Theme versus eligibility | Paladin candidate status is not the same as actual alignment or a complete advancement profile. Unusual candidates can be flagged eligible for review even when the helper cannot project their special-mount advancement. Do not infer a Celestial template or rewrite an ordinary creature's stat block to bridge that gap. |
+| Missing state and mechanics | Paladin mount service now checks the caller’s fallen-class state and separates absence, death, and recovery. The caller still supplies world placement and resolves consequences of the mount disappearing mid-action. Other gaps include map/reaction resolution, complete spell targeting and effects, and magical item activation. Mundane custody is implemented; exact container capacities, access, and vehicle payload resolution remain partly caller-adjudicated. No new mechanics were inferred from missing fields or prose-only descriptions. |
+
+The structural and retained-text checks are regression guards. Passing them does
+not establish that all typed effects match canon or that all TXT passages are
+mutually consistent; those need rule-by-rule review. In particular, the counts
+of spells and feats without typed effects are coverage indicators, not bug counts.
+
+### Item sheet pass before accessory and charged-item families
+
+- **Mundane tools:** cross-checked the Tools & Skill Kits and Musical
+  Instrument entries against `SKILLS.txt`, including tools listed elsewhere
+  (silk rope). The catalogue now links 18 definitions to check-specific
+  rules. Occupational tools and decorative goods do not get an invented
+  universal bonus. The generic masterwork tool requires task suitability and
+  actual use under the explicit ruling in `ITEM SHEET RULES.txt`.
+- **Weapons, armor, and shields:** wired the missing masterwork, Strength
+  damage, composite-bow rating, tower-shield attack penalty, and fitted material
+  adjustments. Technically fitted custom armor can now supply its actual ASF
+  to the casting planner rather than being looked up as mundane armor.
+- **Boundary:** this is not a complete combat-item resolver. Returning and
+  Dancing depend on timed encounter position/custody, Defending on a turn-local
+  allocation, and Spell Storing on a stored cast. Shield reactions and bashing,
+  Wild form interactions, named-item exceptions, ammunition/weapon batch and
+  breakage rules, object damage, material prices, and miscellaneous special
+  equipment uses still need dedicated wiring or table adjudication. Existing
+  price or description references do not confer active effects. Dragonhide's
+  nonmetal property is projected; Druid conduct and feature suppression for
+  actually wearing forbidden armor remain outside this equipment pass.

@@ -50,7 +50,7 @@ def combat_rules(lines, source):
     add('armor-class-formula', f, 'ARMOR CLASS', 'HIT POINTS', base=10,
         terms=['armor', 'shield', 'cappedDexterity', 'size', 'naturalArmor', 'dodge', 'deflection', 'otherModifiers'],
         touchExcludes=['armor', 'shield', 'naturalArmor'])
-    add('speed-and-movement-rates', f, 'SPEED', 'SAVING THROWS', doubleMove=2, run=4, heavyArmorRun=3)
+    add('speed-and-movement-rates', f, 'SPEED', 'TACTICAL GROUND MOVEMENT', doubleMove=2, run=4, heavyArmorRun=3)
     add('saving-throw-formulas', f, 'SAVING THROWS', dieSides=20,
         abilityBySave={'fort': 'con', 'ref': 'dex', 'will': 'wis'}, naturalOne='fail', naturalTwenty='succeed')
     f = 'COMBAT MODIFIERS'

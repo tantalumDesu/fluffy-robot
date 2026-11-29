@@ -1,8 +1,8 @@
 """State helpers for confirmed spell applications on a single actor.
 
-Use an encounter clock or an elapsed game-seconds clock. Legacy callers may
-use integer rounds throughout. The caller handles targeting, saves, SR, and
-the order of consumption for distinct pools.
+Use a clock dictionary for encounter or elapsed game time, or integer rounds
+consistently for round-only effects. The caller handles targeting, saves, spell
+resistance, and the order of consumption for distinct pools.
 """
 
 if __package__:

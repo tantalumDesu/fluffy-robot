@@ -3,9 +3,17 @@ from fractions import Fraction
 
 from .condition_rules import condition_policies
 from .companion_sheet import project_creature
+from .animal_companions import animal_companion_feature, is_animal_companion_link
 from .mounted import project_mount
-from .vehicle_load import evaluate_vehicle_load, validate_vehicle_assignments
+from .paladin_mount import mount_service
+from .item_custody import inventory_for
+from .composed_items import effective_item_core
+from .item_combat import weapon_properties
+from .item_skill_tools import project_tool_check
+from .item_weapon_rules import weapon_ability_damage
+from .vehicle_load import _nonnegative, evaluate_vehicle_load, validate_vehicle_assignments
 from .animal_training import work_command
+from .rule_dialogues import driven_work_dialogue
 from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
@@ -55,7 +63,7 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                  negative_levels=(), alignment_id=None, carried_weight_lb=None, attack_context=None, skill_ranks=None, damage_reduction_grants=(),
                  companion_links=(), master_max_hp=None, feat_ids=(),
                  ranger_combat_style=None, double_weapon_instance_id=None, feat_choices=(),
-                 known_spell_levels=None, verified_material_cost_gp=None, weapon_proficiencies=(), turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None, after_level_loss=False, natural_attacks=(), active_natural_form_id=None, available_natural_form_ids=(), natural_forms_by_id=None, confirmed_pounce=False, mount_link=None, draft_links=()):
+                 known_spell_levels=None, verified_material_cost_gp=None, weapon_proficiencies=(), turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None, after_level_loss=False, natural_attacks=(), active_natural_form_id=None, available_natural_form_ids=(), natural_forms_by_id=None, confirmed_pounce=False, mount_link=None, draft_links=(), animal_companion_state=None, paladin_mount_state=None, game_seconds=0, day_id=0, fallen_class_ids=(), inventory_state=None, actor_id=None, skill_tool_uses=None):
     """Derive a basic humanoid sheet, without mutating inventory or build history.
 
     Scores already include racial adjustments; equipped item instances supply
@@ -66,6 +74,15 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
     condition_ids = tuple(condition_ids)
     flags, conditions, review = condition_state(core, condition_ids, deafness_adapted=deafness_adapted)
+    inventory_view = None
+    if inventory_state is not None:
+        if not actor_id or equipment or carried_weight_lb is not None:
+            raise ValueError('Ledger-backed sheets require actor_id and no separate equipment or carried weight')
+        inventory_view = inventory_for(core, inventory_state, actor_id)
+        equipment = inventory_view['equipment']
+        carried_weight_lb = inventory_view['carriedWeightLb']
+        if carried_weight_lb is None:
+            review.append('inventory-weight-unknown')
     equipment = list(equipment)
     secured_weapons = {e.get('securedWeaponInstanceId') for e in equipment
                        if e['itemId'] == LOCKED_GAUNTLET_ID}
@@ -75,6 +92,25 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         review.append('adjudicate-drop-secured-weapon')
     equipped = [item for item in equipment if item['instanceId'] not in dropped]
     effects = list(active_effects)
+    if inventory_state is not None:
+        resolved_items = effective_item_core(core, inventory_state)['inventory']['itemsById']
+        # Keep the shared core for other ledger projections and source lookups.
+        for entry in equipped:
+            item = resolved_items[entry['itemId']]
+            if entry.get('slotId') in item.get('allowedSlotIds', ()):
+                effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
+                               for grant in item.get('itemGrants', ()) if grant['scope'] == 'worn')
+    else:
+        resolved_items = core['inventory']['itemsById']
+    paladin_service = None
+    if paladin_mount_state is not None:
+        paladin_service = mount_service(core, history, paladin_mount_state, game_seconds=game_seconds,
+                                        day_id=day_id, fallen='paladin' in fallen_class_ids
+                                        or alignment_id not in (None, 'lg'))
+        if paladin_service['deathPenalty']:
+            effects.extend((dict(id='paladin-mount-death:' + stat, operation='modifier', statId=stat,
+                                 amount=paladin_service['deathPenalty'], bonusType='untyped'), {})
+                           for stat in ('attack', 'weapon-damage'))
     feat_choices = list(feat_choices)
     weapon_proficiencies = set(weapon_proficiencies) | weapon_proficiency_grants(core, feat_choices)
     effects.extend(feat_effects(core, feat_choices, {'skill-focus', 'toughness', 'extra-turning'}))
@@ -87,8 +123,16 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     effects.extend(weapon_feat_effects)
     profile = size_profile(core, race_id, active_effects=effects)
     effects.extend((e, {}) for e in [*profile['modifiers'].values(), *conditions])
-    wielded = {item['instanceId']: item['alignmentPropertyIds'] for item in equipped
-               if item.get('held') and item.get('alignmentPropertyIds')}
+    def item_alignment_properties(entry, item):
+        return sorted(set(entry.get('alignmentPropertyIds', ())) | {
+            row['alignmentPropertyId'] for row in item.get('combatProfiles', ()) if 'alignmentPropertyId' in row})
+
+    wielded = {}
+    for entry in equipped:
+        if entry.get('held', bool(entry.get('hand') or entry.get('gripHands'))):
+            tags = item_alignment_properties(entry, resolved_items[entry['itemId']])
+            if tags:
+                wielded[entry['instanceId']] = tags
     if wielded and alignment_id is None:
         raise ValueError('Alignment is required to evaluate a wielded aligned weapon')
     levels = list(negative_levels) + (weapon_negative_levels(core, alignment_id, wielded) if wielded else [])
@@ -128,12 +172,19 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     dwarf_style = {(kind, band) for rule in race['speed']['exceptions'] for kind in ('load', 'armor')
                    for band in rule.get(kind, [])}
     fits = []
-    items = core['inventory']['itemsById']
-    slots = allocate_slots(core, equipped)
+    items = resolved_items
+    equipment_core = dict(core, inventory=dict(core['inventory'], itemsById=items))
+    slots = allocate_slots(equipment_core, equipped)
     context = dict(attack_context or {})
     feat_ids = set(feat_ids)
     weapons = []
     worn_armor = []
+    worn_equipment = []
+    weapon_rules = core['inventory']['weaponSheetRules']
+    def physical_item_state(entry):
+        return (inventory_state or {}).get('itemsByInstanceId', {}).get(entry['instanceId'], {}).get('state', {})
+    item_dr = []
+    item_defenses = dict(energyResistance={}, fortificationPercent=0, spellResistance=0, sources=[])
     for entry in equipped:
         item = items[entry['itemId']]
         if item['kind'] not in ('weapon', 'armor', 'shield'):
@@ -143,38 +194,61 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         if item['kind'] == 'weapon':
             weapons.append((entry, item, current))
             continue
-        fit = armor_fit(core, item, profile['sizeId'], manufactured, armor_shape=entry.get('shape', 'humanoid'),
+        base_armor_id = item.get('baseItemId', item['id'])
+        fit = armor_fit(core, dict(item, id=base_armor_id), profile['sizeId'], manufactured, armor_shape=entry.get('shape', 'humanoid'),
                         wearer_shape=entry.get('wearerShape', 'humanoid'), fitted_for_wearer=entry.get('fitted'),
                         effective_armor_size=current)
         fits.append(dict(instanceId=entry['instanceId'], fits=fit['fits']))
         if not fit['fits']:
             continue
+        armor_penalty = item['armorCheckPenalty'] or 0
+        if not item.get('masterwork') and physical_item_state(entry).get('masterwork', entry.get('masterwork')) is True:
+            armor_penalty = min(0, armor_penalty + weapon_rules['masterwork']['armorCheckImprovement'])
+        worn_equipment.append(dict(instanceId=entry['instanceId'], itemId=item['id'], kind=item['kind'],
+                                   armorCheckPenalty=armor_penalty, maxDexBonus=item['maxDexBonus'],
+                                   arcaneSpellFailurePercent=item['arcaneSpellFailurePercent'],
+                                   effectiveArmorBand=item.get('effectiveArmorBand', item['category'].lower().split()[0]),
+                                   nonmetalArmor=item.get('nonmetalArmor', False)))
         if item['kind'] == 'armor':
             worn_armor.append(item)
         bash_id = entry.get('bashWeaponId') if item['kind'] == 'shield' else None
         if bash_id is not None:
             if entry.get('hand') is None:
                 raise ValueError('Assign a hand to the shield before projecting a bash')
-            damage = equipment_attack_damage(core, item['id'], bash_id, addition_ids=entry.get('additionIds', ()))
+            damage = equipment_attack_damage(core, base_armor_id, bash_id, addition_ids=entry.get('additionIds', ()))
             bash = dict(items[bash_id], physicalDamage=damage)
             del bash['attackProfile']  # The equipped host has already been validated.
             slots['gripByInstance'][entry['instanceId']] = (entry['hand'],)
             weapons.append((entry, bash, current))
         suppress_shield = item['kind'] == 'shield' and (
-            item['id'] == 'armor:buckler' and entry['instanceId'] in context.get('bucklerArmUsedInstanceIds', ()) or
+            base_armor_id == 'armor:buckler' and entry['instanceId'] in context.get('bucklerArmUsedInstanceIds', ()) or
             bash_id is not None and entry['instanceId'] in context.get('shieldBashUsedInstanceIds', ())
             and 'improved-shield-bash' not in feat_ids)
+        traits = item.get('combatProfiles', ())
+        for trait in traits:
+            item_defenses['sources'].append(dict(instanceId=entry['instanceId'], propertyId=trait['propertyId']))
+            for energy, amount in trait.get('energyResistance', {}).items():
+                ratings = item_defenses['energyResistance']
+                ratings[energy] = max(ratings.get(energy, 0), amount)
+            for field in ('fortificationPercent', 'spellResistance'):
+                item_defenses[field] = max(item_defenses[field], trait.get(field, 0))
+            if 'damageReduction' in trait:
+                item_dr.append(dict(trait['damageReduction'], sourceId=entry['instanceId'], source=trait['source']))
+            if skill := trait.get('skillBonus'):
+                effects.append((dict(id=trait['propertyId'], operation='modifier', statId='skill:' + skill['skillId'],
+                                     amount=skill['amount'], bonusType=skill['bonusType'], stacking='highest-same-type'), {}))
         if not suppress_shield:
-            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'],
-                                 bonusType=item['kind'], stacking='highest-same-type'), {}))
+            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'] + item.get('enhancementBonus', 0),
+                                 bonusType=item['kind'], stacking='highest-same-type',
+                                 appliesAgainstIncorporeal=any(t.get('armorCountsAgainstIncorporeal') for t in traits)), {}))
         if item['maxDexBonus'] is not None:
             caps.append(item['maxDexBonus'])
-        armor_check += item['armorCheckPenalty'] or 0
-        band = item['category'].lower().split()[0]
+        armor_check += armor_penalty
+        band = item.get('effectiveArmorBand', item['category'].lower().split()[0])
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
             speed_candidates.append(reduced)
-    gauntlets = project_gauntlets(core, equipped, worn_armor)
+    gauntlets = project_gauntlets(equipment_core, equipped, worn_armor)
     disarm_bonuses = {g['securedWeaponInstanceId']: g['disarmDefenseBonus'] for g in gauntlets
                       if g['securedWeaponInstanceId'] is not None}
     weight_adjustment = sum(g['effectiveWeightLb'] - items[LOCKED_GAUNTLET_ID]['weightLb'] for g in gauntlets)
@@ -209,29 +283,36 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     prone_restriction = policies['prone']['operations']['prohibitedWeaponUse']
     prone = 'prone' in expand_conditions(policies, condition_ids)
     attacks = []
+    tower = weapon_rules['towerShield']
+    tower_penalty = tower['attackPenalty'] if any(
+        item['kind'] == 'shield' and items[item['itemId']].get('baseItemId', item['itemId']) == tower['itemId']
+        for item in worn_equipment) else 0
     if not weapons:
         item = items[core['inventory']['fallbackWeaponId']]
         weapons.append(({'instanceId': 'unarmed', 'proficient': True}, item, profile['sizeId']))
     for entry, item, current in weapons:
-        line = weapon_fit(core, item, profile['sizeId'], current, proficient=entry.get('proficient', item['id'] in weapon_proficiencies))
+        base_weapon_id = item.get('baseItemId', item['id'])
+        line = weapon_fit(core, item, profile['sizeId'], current, proficient=entry.get('proficient', base_weapon_id in weapon_proficiencies))
         line.update(instanceId=entry['instanceId'], itemId=item['id'], physicalDamage=item.get('physicalDamage'))
+        if 'ignoreObjectHardnessBelow' in item:
+            line['ignoreObjectHardnessBelow'] = item['ignoreObjectHardnessBelow']
         critical = critical_profile(item.get('critical'), expanded=(
-            item['id'] in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False)))
+            base_weapon_id in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False) or item.get('doublesThreatRange', False)))
         if critical:
             line['criticalProfile'] = critical
-        if item['id'] in choices_by_feat.get('rapid-reload', ()):
-            reload_rule = core['feats']['byId']['rapid-reload']['reloadByWeaponId'].get(item['id'])
+        if base_weapon_id in choices_by_feat.get('rapid-reload', ()):
+            reload_rule = core['feats']['byId']['rapid-reload']['reloadByWeaponId'].get(base_weapon_id)
             if reload_rule:
                 line['reload'] = dict(reload_rule)
-        focus = divine_focus_profile(core, item['id'], holy_weapon_id)
+        focus = divine_focus_profile(core, base_weapon_id, holy_weapon_id)
         if focus:
             line['divineFocus'] = focus
         line['damageBypassTags'] = sorted(set(entry.get('damageBypassTags', ())) |
-                                           weapon_alignment_tags(core, entry.get('alignmentPropertyIds', ())))
+                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') else set()))
         if line['status'] == 'wieldable':
-            ranged = item['category'] == 'Ranged Weapon' or entry.get('attackKind') == 'ranged'
+            ranged = entry.get('attackKind', 'ranged' if item['category'] == 'Ranged Weapon' else 'melee') == 'ranged'
             kind = 'ranged' if ranged else 'melee'
-            blocked = prone and ranged and item['id'] not in prone_restriction['exceptWeaponIds']
+            blocked = prone and ranged and base_weapon_id not in prone_restriction['exceptWeaponIds']
             if blocked:
                 line['blockedReason'] = 'prone-ranged-weapon-restriction'
             line['countsAsLightOffHand'] = item.get('gripProfile', {}).get('countsAsLightOffHand', False)
@@ -246,11 +327,40 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
             if grip:
                 line['gripHands'] = list(grip)
                 line['handRole'] = 'both' if len(grip) == 2 else grip[0]
-            attack_facts = dict(context, weaponId=item['id'], attackKind=kind, flags=flags)
+            attack_facts = dict(context, weaponId=base_weapon_id, attackKind=kind, flags=flags)
+            weapon_effects = list(effects)
+            if grip and valid and entry.get('held', True):
+                physical_state = physical_item_state(entry)
+                traits = weapon_properties(item, physical_state, context,
+                                           critical_multiplier=(critical or {}).get('multiplier'))
+                if item.get('combatProfiles'):
+                    line.update(traits)
+                    distance = traits.get('thrownRangeIncrementFt', item.get('rangeIncrementFt'))
+                    if distance is not None:
+                        line['rangeIncrementFt'] = distance * traits.get('rangeIncrementMultiplier', 1)
+                if increase := traits.get('conditionalEnhancementIncrease'):
+                    weapon_effects.extend((dict(id='bane-enhancement:' + stat, operation='modifier', statId=stat,
+                                               amount=item['enhancementBonus'] + increase,
+                                               bonusType='enhancement', stacking='highest-same-type'), {})
+                                          for stat in ('attack', 'weapon-damage'))
+                if not item.get('masterwork') and physical_state.get('masterwork', entry.get('masterwork')) is True:
+                    weapon_effects.append((dict(id='ordinary-masterwork-weapon', operation='modifier', statId='attack',
+                                           amount=weapon_rules['masterwork']['weaponAttackBonus'],
+                                           bonusType='enhancement', stacking='highest-same-type'), {}))
+                weapon_effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
+                                      for grant in item.get('itemGrants', ()) if grant['scope'] == 'wielded-weapon')
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
                          ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
-                         proficiency=line['nonproficiencyPenalty'], effects=modifier_total('attack', effects, attack_facts))
-            line['weaponDamageModifier'] = modifier_total('weapon-damage', effects, attack_facts)
+                         proficiency=line['nonproficiencyPenalty'], effects=modifier_total('attack', weapon_effects, attack_facts))
+            line['weaponDamageModifier'] = modifier_total('weapon-damage', weapon_effects, attack_facts)
+            physical_state = physical_item_state(entry)
+            line.update(weapon_ability_damage(weapon_rules, base_weapon_id, line, ability_mod['str'], ranged=ranged,
+                       grip=grip, strength_rating=physical_state.get('strengthRating', entry.get('strengthRating'))))
+            line['totalWeaponDamageModifier'] = line['strengthDamageModifier'] + line['weaponDamageModifier']
+            if tower_penalty:
+                parts['towerShield'] = tower_penalty
+            if line.get('strengthRatingAttackPenalty'):
+                parts['strengthRating'] = line['strengthRatingAttackPenalty']
             parts['grip'] = grip_penalty
             line.update(attackKind=kind, attackBonus=sum(parts.values()), breakdown=parts, canAct=not blocked and not flags.intersection({'no-actions', 'mental-actions-only', 'attention-only', 'single-move-only', 'flee-only'}))
         if entry['instanceId'] in disarm_bonuses:
@@ -263,6 +373,23 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     active_feats = fighting_feats(core, history, feat_ids, worn_armor, ranger_combat_style)
     routine = two_weapon_routine(core, slots, attacks, active_feats,
                                  double_weapon_instance_id=double_weapon_instance_id)
+    haste_extra = any(effect.get('operation') == 'extra-full-attack-attack' for effect, _ in effects)
+    extra_attack_choices = []
+    for line in attacks:
+        if not line.get('canAct') or not line.get('extraFullAttackCount'):
+            continue
+        penalty = 0
+        if routine:
+            for role in ('mainHand', 'offHand'):
+                if routine[role]['instanceId'] == line['instanceId']:
+                    penalty = routine[role + 'Penalty']
+                    break
+        extra_attack_choices.append(dict(instanceId=line['instanceId'], attackBonus=line['attackBonus'],
+                                         twoWeaponAttackBonus=line['attackBonus'] + penalty,
+                                         suppressedByHaste=haste_extra))
+    full_attack_options = dict(speedWeaponChoices=extra_attack_choices,
+                               maxNonStackingExtraAttacks=1 if extra_attack_choices or haste_extra else 0,
+                               hasteSuppliesExtraAttack=haste_extra)
     defense_pair = two_weapon_routine(core, slots, attacks, active_feats, for_defense=True,
                                       double_weapon_instance_id=double_weapon_instance_id) if 'two-weapon-defense' in active_feats else None
     if defense_pair and all(
@@ -281,7 +408,13 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         other = modifier_total('ac', effects, dict(context, flags=ac_flags, attackMode=mode))
         ac[key] = dict(total=10 + dex_part + other, base=10, dexterity=dex_part, modifiers=other)
     check_penalty = min(armor_check, load.get('checkPenalty', 0))
-    skills = {}
+    skills, tool_checks = {}, {}
+    available_tools = {entry['instanceId']: entry['itemId'] for entry in equipped}
+    if inventory_view is not None:
+        for key in inventory_view['carriedInstanceIds']:
+            if key not in dropped:
+                item_id = inventory_state['itemsByInstanceId'][key]['itemId']
+                available_tools[key] = resolved_items[item_id].get('baseItemId', item_id)
     for skill in core['skills']['skills']:
         key = skill['id']
         if skill_ranks is None or key not in skill_ranks:
@@ -292,6 +425,9 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         skill_context = dict(context, blindnessPhysicalSkillPenalty=(key != 'search' and ability in ('str', 'dex')
                              and key not in context.get('blindnessSkillExceptions', ())))
         skills[key] = skill_ranks[key] + ability_mod[ability] + modifier_total('skill:' + key, effects, skill_context)
+        if key in (skill_tool_uses or {}):
+            tool_checks[key] = project_tool_check(core, available_tools, key, skill_tool_uses[key])
+            skills[key] += tool_checks[key]['amount']
         if skill.get('armorCheckPenalty'):
             skills[key] += check_penalty * (2 if key == 'swim' else 1)
     speed = min(speed_candidates) if speed_candidates else None
@@ -328,16 +464,49 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     natural_options -= owned_types(feat_choices)
     if history['classBaseCombat']['bab'] < 4:
         natural_options.clear()
+    companion_feature = animal_companion_feature(core, history)
+    companion_flag = core['companions']['animalCompanionAcquisition']['featureFlag']
+    companion_links = tuple(companion_links)
+    absent_mount_id = None
+    if paladin_mount_state is not None:
+        if any(link.get('acquiredByClassId') == 'paladin' for link in companion_links):
+            raise ValueError('Supply the special mount through paladin_mount_state only')
+        service_link = paladin_mount_state.get('mountLink')
+        if service_link:
+            if paladin_service['active']:
+                companion_links += (service_link,)
+            else:
+                absent_mount_id = service_link['instanceId']
+    active_companion = (animal_companion_state or {}).get('activeLink')
+    if active_companion is not None:
+        if not is_animal_companion_link(core, active_companion):
+            raise ValueError('Animal companion state must link a qualifying animal companion')
+        companion_links += (active_companion,)
+    if sum(is_animal_companion_link(core, link) for link in companion_links) > core['companions']['animalCompanionAcquisition']['maxActive']:
+        raise ValueError('Only one animal companion can be active at a time')
     creatures = [project_creature(core, history, link, master_max_hp=master_max_hp,
                                   master_skill_ranks=skill_ranks, after_level_loss=after_level_loss)
                  for link in companion_links]
     by_instance = {creature['instanceId']: creature for creature in creatures}
+    if paladin_service and paladin_service['active']:
+        special = by_instance[service_link['instanceId']]
+        maximum = special['maxHp']
+        special.update(currentHp=None if maximum is None else maximum - paladin_mount_state.get('hpDamage', 0),
+                       conditionIds=list(paladin_mount_state.get('conditionIds', ())),
+                       gear=[dict(item) for item in paladin_mount_state.get('gear', ())])
+        if inventory_state is not None and special['gear']:
+            raise ValueError('Migrate legacy mount gear into the item ledger before using both')
+    if inventory_state is not None:
+        for creature in creatures:
+            creature['inventory'] = inventory_for(core, inventory_state, creature['instanceId'])
     if len(by_instance) != len(creatures):
         raise ValueError('Link each creature instance only once')
     mounted = None
     if mount_link is not None:
         args = dict(mount_link)
         instance_id = args.pop('instanceId')
+        if instance_id == absent_mount_id:
+            raise ValueError('The Paladin special mount is absent')
         creature = by_instance[instance_id]
         catalog = core['companions']
         key = creature['definitionId']
@@ -351,17 +520,32 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     draft_links = tuple(draft_links)
     profile_by_definition = {p['creatureId']: key for key, p in core['inventory']['packAnimalsById'].items()}
     assignments = {}
+    vehicles_by_driver = {}
+    driver_rules = core['inventory']['pulledVehicleRules']['driverAssignment']
     for link in draft_links:
         vehicle_id = link['instanceId']
         if vehicle_id in assignments:
             raise ValueError('Link each vehicle instance only once')
         pullers = tuple(link['pullerInstanceIds'])
+        if absent_mount_id in pullers:
+            raise ValueError('The Paladin special mount is absent')
         if len(set(pullers)) != len(pullers):
             raise ValueError('List each puller only once per vehicle')
-        if mounted and mounted['instanceId'] in pullers:
-            raise ValueError('Simultaneous riding and draft work requires separate adjudication')
+        driver = link.get('driverInstanceId')
+        if driver is None and not driver_rules['optional']:
+            raise ValueError('A driver is required for this draft assignment')
+        if driver is not None:
+            if not isinstance(driver, str) or not driver.strip():
+                raise ValueError('Driver instance ID must be a nonempty string')
+            assigned_vehicles = vehicles_by_driver.setdefault(driver, [])
+            if len(assigned_vehicles) >= driver_rules['maxVehiclesPerDriver']:
+                raise ValueError('Driver exceeds the simultaneous vehicle limit')
+            assigned_vehicles.append(vehicle_id)
         assignments[vehicle_id] = pullers
     validate_vehicle_assignments(assignments)
+    if (not driver_rules['pullerCanDrive']
+            and vehicles_by_driver.keys() & {actor for team in assignments.values() for actor in team}):
+        raise ValueError('A puller cannot also be a driver')
     for link in draft_links:
         vehicle_id = link['instanceId']
         pullers = {actor: by_instance[actor] for actor in assignments[vehicle_id]}
@@ -371,10 +555,42 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
             if profile_id is None:
                 raise ValueError('Draft assignment requires a sourced pack-animal profile')
             profiles[actor] = profile_id
-        load = evaluate_vehicle_load(core, link['vehicleItemId'], profiles, **{
+        carried = dict(link.get('carried_weight_lb_by_instance', {}))
+        pack_saddles = link.get('pack_saddle_by_instance', {})
+        if set(pack_saddles) - pullers.keys():
+            raise ValueError('Pack saddles must belong to assigned pullers')
+        for actor, item_id in pack_saddles.items():
+            item = core['inventory']['itemsById'][item_id]
+            if item.get('saddle', {}).get('purpose') != 'pack':
+                raise ValueError('Draft pack saddle must be a pack saddle item')
+            carried[actor] = (_nonnegative(carried.get(actor, 0), 'Puller carried weight')
+                              + _nonnegative(item['weightLb'], 'Pack saddle weight'))
+        if mounted and mounted['instanceId'] in pullers:
+            actor = mounted['instanceId']
+            combined = core['inventory']['pulledVehicleRules']['combinedLoad']
+            mounted.update(draftAssignmentId=vehicle_id, combatRidingBlocked=not combined['allowsCombatRiding'])
+            if actor in pack_saddles and not combined['packSaddleAllowsRider']:
+                mounted['status'] = 'blocked'
+                mounted['blockedReasons'].append('A creature wearing a pack saddle cannot be ridden')
+            if not combined['allowsOrdinaryRiding']:
+                mounted['status'] = 'blocked'
+                mounted['blockedReasons'].append('Ordinary riding is not allowed while pulling')
+            if mounted['status'] != 'blocked':
+                if actor in carried:
+                    raise ValueError('Put ridden puller cargo in mount_link to avoid counting carried weight twice')
+                carried[actor] = mounted['mountedLoadLb']
+        load = evaluate_vehicle_load(core, link['vehicleItemId'], profiles, carried_weight_lb_by_actor=carried, **{
             key: link[key] for key in ('passenger_weight_lb', 'cargo_weight_lb', 'terrain_multiplier') if key in link})
-        draft[vehicle_id] = dict(load, workCommandsByInstanceId={actor: work_command(
-            core['skills']['animalTraining'], creature['training']) for actor, creature in pullers.items()})
+        if mounted and mounted.get('draftAssignmentId') == vehicle_id:
+            mounted['draftCanPull'] = load['canPull']
+        driver = link.get('driverInstanceId')
+        draft[vehicle_id] = dict(load, driverInstanceId=driver,
+                                 drivenPullerInstanceIds=list(pullers) if driver is not None else [],
+                                 workCommandsByInstanceId={actor: work_command(
+            core['skills']['animalTraining'], creature['training'],
+            trick_id=driver_rules['commandTrickId']) for actor, creature in pullers.items()})
+        draft[vehicle_id]['workDialoguesByInstanceId'] = {
+            actor: driven_work_dialogue(draft[vehicle_id], actor) for actor in pullers}
     return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices),
                 pounceNaturalWeapons=project_natural(core, conditional, feat_choices),
                 improvedNaturalAttackChoices=sorted(natural_options), skillFocusChoices=[dict(skillId=key, name=name) for key, name in skill_names.items()
@@ -388,9 +604,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                 spellFocusChoices={key: school_choices(core, key, feat_choices)
                                    for key in ('spell-focus', 'greater-spell-focus')},
                 spellFocusGrants=focus_grants_for_sheet(core, feat_choices), knownSpells=known_spells, familiarSpellGrants=familiar_spells, familiarSpellChoices=familiar_options,
-                companions=creatures, mounted=mounted, draftByInstanceId=draft,
-                equipmentSlots=slots, twoWeaponRoutine=routine, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, armorFit=fits, loadBand=load_band, carryingLimits=limits,
+                featureFlags={companion_flag: companion_feature['enabled']},
+                animalCompanionFeature=companion_feature, paladinMountService=paladin_service, inventory=inventory_view, companions=creatures, mounted=mounted, draftByInstanceId=draft,
+                equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
+                itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 landSpeedFt=speed, armorCheckPenalty=check_penalty,
-                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), damage_reduction_grants),
+                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr]),
                 negativeLevels=drain, droppedInstanceIds=dropped, canAct='no-actions' not in flags,
                 needsReview=review)

@@ -1,6 +1,6 @@
 # Creature template design
 
-The [standalone catalogue](dnd35_templates.json) is available for pruning and is not consumed by core generation or automatically applied to character sheets. Lycanthropy and undead are the first planned integrations. The [integration guide](integration-guide.md) describes the existing sheet interfaces, including typed attack rosters for caller-supplied forms.
+The [standalone catalogue](dnd35_templates.json) is available for pruning and is not consumed by core generation or automatically applied to character sheets. Lycanthropy and undead remain priorities for general template integration. The [integration guide](integration-guide.md) describes the existing sheet interfaces, including typed attack rosters for caller-supplied forms.
 
 ## Standalone catalogue
 
