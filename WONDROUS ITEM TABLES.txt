@@ -1,0 +1,310 @@
+WONDROUS ITEM TABLES
+
+Table: MINOR WONDROUS ITEMS	
+Item	Market Price
+Feather token, anchor	50 gp
+Universal solvent	50 gp
+Elixir of love	150 gp
+Unguent of timelessness	150 gp
+Feather token, fan	200 gp
+Dust of tracelessness	250 gp
+Elixir of hiding	250 gp
+Elixir of sneaking	250 gp
+Elixir of swimming	250 gp
+Elixir of vision	250 gp
+Silversheen	250 gp
+Feather token, bird	300 gp
+Feather token, tree	400 gp
+Feather token, swan boat	450 gp
+Elixir of truth	500 gp
+Feather token, whip	500 gp
+Dust of dryness	850 gp
+Bag of tricks, gray	900 gp
+Hand of the mage	900 gp
+Bracers of armor +1	1,000 gp
+Cloak of resistance +1	1,000 gp
+Pearl of power, 1st-level spell	1,000 gp
+Phylactery of faithfulness	1,000 gp
+Salve of slipperiness	1,000 gp
+Elixir of fire breath	1,100 gp
+Pipes of the sewers	1,150 gp
+Dust of illusion	1,200 gp
+Goggles of minute seeing	1,250 gp
+Brooch of shielding	1,500 gp
+Necklace of fireballs type I	1,650 gp
+Dust of appearance	1,800 gp
+Hat of disguise	1,800 gp
+Pipes of sounding	1,800 gp
+Efficient quiver	1,800 gp
+Amulet of natural armor +1	2,000 gp
+Handy haversack	2,000 gp
+Horn of fog	2,000 gp
+Elemental gem	2,250 gp
+Robe of bones	2,400 gp
+Sovereign glue	2,400 gp
+Bag of holding type I	2,500 gp
+Boots of elvenkind	2,500 gp
+Boots of the winterlands	2,500 gp
+Candle of truth	2,500 gp
+Cloak of elvenkind	2,500 gp
+Eyes of the eagle	2,500 gp
+Scarab, golembane	2,500 gp
+Necklace of fireballs type II	2,700 gp
+Stone of alarm	2,700 gp
+Bag of tricks, rust	3,000 gp
+Bead of force	3,000 gp
+Chime of opening	3,000 gp
+Horseshoes of speed	3,000 gp
+Rope of climbing	3,000 gp
+Dust of disappearance	3,500 gp
+Lens of detection	3,500 gp
+Vestment, druid’s	3,750 gp
+Figurine of wondrous power, silver raven	3,800 gp
+Amulet of health +2	4,000 gp
+Bracers of armor +2	4,000 gp
+Cloak of Charisma +2	4,000 gp
+Cloak of resistance +2	4,000 gp
+Gauntlets of ogre power	4,000 gp
+Gloves of arrow snaring	4,000 gp
+Gloves of Dexterity +2	4,000 gp
+Headband of intellect +2	4,000 gp
+Ioun stone, clear spindle	4,000 gp
+Restorative ointment	4,000 gp
+Marvelous pigments	4,000 gp
+Pearl of power, 2nd-level spell	4,000 gp
+Periapt of Wisdom +2	4,000 gp
+Stone salve	4,000 gp
+Necklace of fireballs type III	4,350 gp
+Circlet of persuasion	4,500 gp
+Slippers of spider climbing	4,800 gp
+Incense of meditation	4,900 gp
+Bag of holding type II	5,000 gp
+Bracers of archery, lesser	5,000 gp
+Ioun stone, dusty rose prism	5,000 gp
+Helm of comprehend languages and read magic	5,200 gp
+Vest of escape	5,200 gp
+Eversmoking bottle	5,400 gp
+Sustaining spoon	5,400 gp
+Necklace of fireballs type IV	5,400 gp
+Boots of striding and springing	5,500 gp
+Wind fan	5,500 gp
+Necklace of fireballs type V	5,850 gp
+Amulet of mighty fists +1	6,000 gp
+Horseshoes of a zephyr	6,000 gp
+Pipes of haunting	6,000 gp
+Gloves of swimming and climbing	6,250 gp
+Bag of tricks, tan	6,300 gp
+Circlet of blasting, minor	6,480 gp
+Horn of goodness/evil	6,500 gp
+Robe of useful items	7,000 gp
+Boat, folding	7,200 gp
+Cloak of the manta ray	7,200 gp
+Bottle of air	7,250 gp
+Bag of holding type III	7,400 gp
+Periapt of health	7,400 gp
+	
+Table: MEDIUM WONDROUS ITEMS	
+Item	Market Price
+Boots of levitation	7,500 gp
+Harp of charming	7,500 gp
+Amulet of natural armor +2	8,000 gp
+Golem manual, flesh	8,000 gp
+Hand of glory	8,000 gp
+Ioun stone, deep red sphere	8,000 gp
+Ioun stone, incandescent blue sphere	8,000 gp
+Ioun stone, pale blue rhomboid	8,000 gp
+Ioun stone, pink and green sphere	8,000 gp
+Ioun stone, pink rhomboid	8,000 gp
+Ioun stone, scarlet and blue sphere	8,000 gp
+Deck of illusions	8,100 gp
+Necklace of fireballs type VI	8,100 gp
+Candle of invocation	8,400 gp
+Necklace of fireballs type VII	8,700 gp
+Bracers of armor +3	9,000 gp
+Cloak of resistance +3	9,000 gp
+Decanter of endless water	9,000 gp
+Necklace of adaptation	9,000 gp
+Pearl of power, 3rd-level spell	9,000 gp
+Talisman of the sphere	9,000 gp
+Figurine of wondrous power, serpentine owl	9,100 gp
+Strand of prayer beads, lesser	9,600 gp
+Bag of holding type IV	10,000 gp
+Figurine of wondrous power, bronze griffon	10,000 gp
+Figurine of wondrous power, ebony fly	10,000 gp
+Glove of storing	10,000 gp
+Ioun stone, dark blue rhomboid	10,000 gp
+Stone horse, courser	10,000 gp
+Cape of the mountebank	10,080 gp
+Phylactery of undead turning	11,000 gp
+Gauntlet of rust	11,500 gp
+Boots of speed	12,000 gp
+Goggles of night	12,000 gp
+Golem manual, clay	12,000 gp
+Medallion of thoughts	12,000 gp
+Pipes of pain	12,000 gp
+Blessed book	12,500 gp
+Belt, monk’s	13,000 gp
+Gem of brightness	13,000 gp
+Lyre of building	13,000 gp
+Cloak of arachnida	14,000 gp
+Stone horse, destrier	14,800 gp
+Belt of dwarvenkind	14,900 gp
+Periapt of wound closure	15,000 gp
+Horn of the tritons	15,100 gp
+Pearl of the sirines	15,300 gp
+Figurine of wondrous power, onyx dog	15,500 gp
+Amulet of health +4	16,000 gp
+Belt of giant Strength +4	16,000 gp
+Boots, winged	16,000 gp
+Bracers of armor +4	16,000 gp
+Cloak of Charisma +4	16,000 gp
+Cloak of resistance +4	16,000 gp
+Gloves of Dexterity +4	16,000 gp
+Headband of intellect +4	16,000 gp
+Pearl of power, 4th-level spell	16,000 gp
+Periapt of Wisdom +4	16,000 gp
+Scabbard of keen edges	16,000 gp
+Figurine of wondrous power, golden lions	16,500 gp
+Chime of interruption	16,800 gp
+Broom of flying	17,000 gp
+Figurine of wondrous power, marble elephant	17,000 gp
+Amulet of natural armor +3	18,000 gp
+Ioun stone, iridescent spindle	18,000 gp
+Bracelet of friends	19,000 gp
+Carpet of flying, 5 ft. by 5 ft.	20,000 gp
+Horn of blasting	20,000 gp
+Ioun stone, pale lavender ellipsoid	20,000 gp
+Ioun stone, pearly white spindle	20,000 gp
+Portable hole	20,000 gp
+Stone of good luck (luckstone)	20,000 gp
+Figurine of wondrous power, ivory goats	21,000 gp
+Rope of entanglement	21,000 gp
+Golem manual, stone	22,000 gp
+Mask of the skull	22,000 gp
+Mattock of the titans	23,348 gp
+Circlet of blasting, major	23,760 gp
+Amulet of mighty fists +2	24,000 gp
+Cloak of displacement, minor	24,000 gp
+Helm of underwater action	24,000 gp
+Bracers of archery, greater	25,000 gp
+Bracers of armor +5	25,000 gp
+Cloak of resistance +5	25,000 gp
+Eyes of doom	25,000 gp
+Pearl of power, 5th-level spell	25,000 gp
+Maul of the titans	25,305 gp
+Strand of prayer beads	25,800 gp
+Cloak of the bat	26,000 gp
+Iron bands of binding	26,000 gp
+Cube of frost resistance	27,000 gp
+Helm of telepathy	27,000 gp
+Periapt of proof against poison	27,000 gp
+Robe of scintillating colors	27,000 gp
+Manual of bodily health +1	27,500 gp
+Manual of gainful exercise +1	27,500 gp
+Manual of quickness in action +1	27,500 gp
+Tome of clear thought +1	27,500 gp
+Tome of leadership and influence +1	27,500 gp
+Tome of understanding +1	27,500 gp
+	
+Table: MAJOR WONDROUS ITEMS	
+Item	Market Price
+Dimensional shackles	28,000 gp
+Figurine of wondrous power, obsidian steed	28,500 gp
+Drums of panic	30,000 gp
+Ioun stone, orange	30,000 gp
+Ioun stone, pale green prism	30,000 gp
+Lantern of revealing	30,000 gp
+Robe of blending	30,000 gp
+Amulet of natural armor +4	32,000 gp
+Amulet of proof against detection and location	35,000 gp
+Carpet of flying, 5 ft. by 10 ft.	35,000 gp
+Golem manual, iron	35,000 gp
+Amulet of health +6	36,000 gp
+Belt of giant Strength +6	36,000 gp
+Bracers of armor +6	36,000 gp
+Cloak of Charisma +6	36,000 gp
+Gloves of Dexterity +6	36,000 gp
+Headband of intellect +6	36,000 gp
+Ioun stone, vibrant purple prism	36,000 gp
+Pearl of power, 6th-level spell	36,000 gp
+Periapt of Wisdom +6	36,000 gp
+Scarab of protection	38,000 gp
+Ioun stone, lavender and green ellipsoid	40,000 gp
+Ring gates	40,000 gp
+Crystal ball	42,000 gp
+Golem manual, greater stone	44,000 gp
+Orb of storms	48,000 gp
+Boots of teleportation	49,000 gp
+Bracers of armor +7	49,000 gp
+Pearl of power, 7th-level spell	49,000 gp
+Amulet of natural armor +5	50,000 gp
+Cloak of displacement, major	50,000 gp
+Crystal ball with see invisibility	50,000 gp
+Horn of Valhalla	50,000 gp
+Crystal ball with detect thoughts	51,000 gp
+Carpet of flying, 6 ft. by 9 ft.	53,000 gp
+Amulet of mighty fists +3	54,000 gp
+Wings of flying	54,000 gp
+Cloak of etherealness	55,000 gp
+Instant fortress	55,000 gp
+Manual of bodily health +2	55,000 gp
+Manual of gainful exercise +2	55,000 gp
+Manual of quickness in action +2	55,000 gp
+Tome of clear thought +2	55,000 gp
+Tome of leadership and influence +2	55,000 gp
+Tome of understanding +2	55,000 gp
+Eyes of charming	56,000 gp
+Robe of stars	58,000 gp
+Carpet of flying, 10 ft. by 10 ft.	60,000 gp
+Darkskull	60,000 gp
+Cube of force	62,000 gp
+Bracers of armor +8	64,000 gp
+Pearl of power, 8th-level spell	64,000 gp
+Crystal ball with telepathy	70,000 gp
+Horn of blasting, greater	70,000 gp
+Pearl of power, two spells	70,000 gp
+Helm of teleportation	73,500 gp
+Gem of seeing	75,000 gp
+Robe of the archmagi	75,000 gp
+Mantle of faith	76,000 gp
+Crystal ball with true seeing	80,000 gp
+Pearl of power, 9th-level spell	81,000 gp
+Well of many worlds	82,000 gp
+Manual of bodily health +3	82,500 gp
+Manual of gainful exercise +3	82,500 gp
+Manual of quickness in action +3	82,500 gp
+Tome of clear thought +3	82,500 gp
+Tome of leadership and influence +3	82,500 gp
+Tome of understanding +3	82,500 gp
+Apparatus of the crab	90,000 gp
+Mantle of spell resistance	90,000 gp
+Mirror of opposition	92,000 gp
+Strand of prayer beads, greater	95,800 gp
+Amulet of mighty fists +4	96,000 gp
+Eyes of petrification	98,000 gp
+Bowl of commanding water elementals	100,000 gp
+Brazier of commanding fire elementals	100,000 gp
+Censer of controlling air elementals	100,000 gp
+Stone of controlling earth elementals	100,000 gp
+Manual of bodily health +4	110,000 gp
+Manual of gainful exercise +4	110,000 gp
+Manual of quickness in action +4	110,000 gp
+Tome of clear thought +4	110,000 gp
+Tome of leadership and influence +4	110,000 gp
+Tome of understanding +4	110,000 gp
+Amulet of the planes	120,000 gp
+Robe of eyes	120,000 gp
+Helm of brilliance	125,000 gp
+Manual of bodily health +5	137,500 gp
+Manual of gainful exercise +5	137,500 gp
+Manual of quickness in action +5	137,500 gp
+Tome of clear thought +5	137,500 gp
+Tome of leadership and influence +5	137,500 gp
+Tome of understanding +5	137,500 gp
+Efreeti bottle	145,000 gp
+Amulet of mighty fists +5	150,000 gp
+Chaos diamond	160,000 gp
+Cubic gate	164,000 gp
+Iron flask	170,000 gp
+Mirror of mental prowess	175,000 gp
+Mirror of life trapping	200,000 gp
