@@ -13,3 +13,12 @@ record whether the rule was approved, kept manual, or dropped.
 from the design. Items remain marked **Dropped** until picked up or explicitly
 left behind. See [item lifecycle](item-lifecycle.md). Current-owner changes on
 permanent transfer are also a stated design decision, not an open question.
+
+## Later source additions: intelligent, cursed, artifact, and epic magic items
+
+- [ ] Transcribe and add the intelligent item rules and tables.
+- [ ] Transcribe and add the general cursed item rules and tables. The specific cursed item table and descriptions, plus the Sphere of Annihilation, are already included.
+- [ ] Transcribe and add the artifact rules and descriptions.
+- [ ] Transcribe and add the epic magic item rules and tables.
+
+Until those sources are included, keep unsupported mechanics reference-only rather than inferring them from ordinary magic-item rules.

@@ -1,0 +1,368 @@
+"""Spell-trigger item use: shared inventory, action budget, and spell effects."""
+from copy import deepcopy
+
+from .effect_state import apply_spell
+from .game_time import encounter_clock, seconds, spend_action
+from .item_custody import add_item, equipment_for
+from .spell_focus import focus_bonus
+
+
+def _in_hand(inventory, actor_id, instance_id):
+    return any(e['instanceId'] == instance_id and e.get('hand') and e.get('held', True)
+               for e in equipment_for(inventory, actor_id))
+
+
+def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charges, spell_level=None, caster_level=None):
+    """Found charge counts are explicit; registering loot never debits funds."""
+    item = core['inventory']['itemsById'][item_id]
+    power = item.get('itemUse', {})
+    if power.get('method') != 'spell-trigger':
+        raise ValueError('Expected a supported spell-trigger item')
+    if type(remaining_charges) is not int or not 0 <= remaining_charges <= power['initialCharges']:
+        raise ValueError('Invalid remaining charge count')
+    state = {'remainingCharges': remaining_charges}
+    if 'powersById' not in power:
+        state.update(_spell_profile(power, spell_level, caster_level, maximum_level=4))
+    elif spell_level is not None or caster_level is not None:
+        raise ValueError('Staff spell parameters are defined per power or by the wielder')
+    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+                    owner_id=actor_id, item_state=state)
+
+
+def _spell_profile(power, spell_level, caster_level, *, maximum_level):
+    """Require explicit item values where canon gives no row-specific value."""
+    fixed_level = power.get('spellLevelOverride', power.get('spellLevel'))
+    fixed_caster = power.get('casterLevel')
+    if (fixed_level is not None and spell_level not in (None, fixed_level) or
+            fixed_caster is not None and caster_level not in (None, fixed_caster)):
+        raise ValueError('Instance spell values contradict the definition')
+    level = fixed_level if fixed_level is not None else spell_level
+    caster = fixed_caster if fixed_caster is not None else caster_level
+    if type(level) is not int or not 0 <= level <= maximum_level or type(caster) is not int or caster < 1:
+        raise ValueError('Confirm valid item spell level and caster level')
+    return dict(spellLevel=level, casterLevel=caster)
+
+
+def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=(),
+                    game_seconds, target_confirmed=False, power_id=None,
+                    staff_track=None, feat_choices=(), manual_outcome=None):
+    item = inventory['itemsByInstanceId'][instance_id]
+    power = core['inventory']['itemsById'][item['itemId']].get('itemUse', {})
+    if power.get('method') != 'spell-trigger':
+        raise ValueError('Expected a supported spell-trigger item')
+    policy = core['inventory']['magicAccessoryTables']['activationTimingByMethodId'][power['method']]
+    device = power
+    is_staff = 'powersById' in device
+    if is_staff:
+        power = device['powersById'].get(power_id, {})
+        if 'spellId' not in power:
+            raise ValueError('Choose a linked staff power')
+    elif power_id is not None:
+        raise ValueError('This device has no selectable powers')
+    spell = next(s for s in core['magic']['spells'] if s['id'] == power['spellId'])
+    timing = spell['timing']['casting']
+    blockers = []
+    if not _in_hand(inventory, actor_id, instance_id):
+        blockers.append('item-not-in-hand')
+    charges = item['state'].get('remainingCharges')
+    if type(charges) is not int or not 0 <= charges <= device['initialCharges']:
+        blockers.append('charges-unknown-or-invalid')
+    elif charges < power['chargeCost']:
+        blockers.append('insufficient-charges')
+    if timing['completion'] != 'current-turn':
+        blockers.append('long-or-manual-activation-not-implemented')
+    if not target_confirmed:
+        blockers.append('target-confirmation-required')
+    shared_effect = (power['spellId'] in core['effects']['spellEffectsBySpellId']
+                     and power.get('resolution') != 'confirmed-only')
+    if not shared_effect and manual_outcome not in ('resolved-by-table', 'negated-by-table'):
+        blockers.append('table-outcome-required')
+    if manual_outcome not in (None, 'resolved-by-table', 'negated-by-table'):
+        raise ValueError('Unknown table outcome')
+    levels = {row['listId']: row['level'] for row in spell['lists']}
+    class_access = bool(set(spell_list_ids).intersection(levels))
+    if is_staff:
+        caster_level, save_dc = device['casterLevel'], None
+    else:
+        profile = _spell_profile(power, item['state'].get('spellLevel'), item['state'].get('casterLevel'), maximum_level=4)
+        caster_level, level = profile['casterLevel'], profile['spellLevel']
+        save_dc = 10 + level + level // 2
+    if is_staff:
+        track = staff_track or {}
+        track_list = track.get('spellListId')
+        ability = track.get('abilityScore')
+        actor_level = track.get('casterLevel')
+        level = levels.get(track_list)
+        if track_list not in spell_list_ids or level is None or type(ability) is not int or ability < 1 \
+                or type(actor_level) is not int or actor_level < 0:
+            blockers.append('confirmed-staff-casting-track-required')
+            save_dc = None
+        else:
+            caster_level = max(caster_level, actor_level)
+            save_dc = 10 + power.get('spellLevelOverride', level) + (ability - 10) // 2 + focus_bonus(core, spell, feat_choices)
+    skill = core['inventory']['magicAccessoryTables']['spellTriggerSkillRule']
+    lock = item['state'].get('triggerLockUntilByActorId', {}).get(actor_id, 0)
+    if not class_access and game_seconds < lock:
+        blockers.append('umd-lockout')
+    return dict(itemInstanceId=instance_id, spellId=spell['id'], casterLevel=caster_level, saveDc=save_dc, powerId=power_id,
+                sharedEffect=shared_effect, qualifierText=power.get('qualifierText'),
+                chargeCost=power['chargeCost'], remainingCharges=charges, provokes=policy['provokes'],
+                action='full-round' if timing.get('action') == 'full-round' else policy['defaultAction'],
+                activationCheck=None if class_access else dict(skillId=skill['skillId'], dc=skill['dc']),
+                blockerIds=blockers, source=power['source'])
+
+
+def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                target_id, target_effects=(), roll_die, spell_list_ids=(),
+                target_confirmed=False, umd_roll=None, power_id=None, staff_track=None, feat_choices=(),
+                manual_outcome=None):
+    """Return replacement states and a receipt. Persist all together on commit."""
+    if not isinstance(attempt_id, str) or not attempt_id or not target_id:
+        raise ValueError('Attempt and target IDs are required')
+    if attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('Item use already resolved')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the activating actor’s turn')
+    now = encounter_clock(encounter)
+    plan = preview_trigger(core, inventory, actor_id, instance_id, spell_list_ids=spell_list_ids,
+                           game_seconds=now['gameSeconds'], target_confirmed=target_confirmed, power_id=power_id,
+                           staff_track=staff_track, feat_choices=feat_choices, manual_outcome=manual_outcome)
+    if plan['blockerIds']:
+        raise ValueError(', '.join(plan['blockerIds']))
+    check = plan['activationCheck']
+    if check:
+        die, total = umd_roll if umd_roll is not None else (None, None)
+        if type(die) is not int or not 1 <= die <= 20 or type(total) is not int:
+            raise ValueError('Supply a rolled Use Magic Device result')
+    spent = spend_action(encounter, plan['action'])
+    updated = deepcopy(inventory)
+    item_state = updated['itemsByInstanceId'][instance_id]['state']
+    receipt = dict(attemptId=attempt_id, itemInstanceId=instance_id, actorId=actor_id,
+                   targetId=target_id, spellId=plan['spellId'], powerId=power_id,
+                   casterLevel=plan['casterLevel'], saveDc=plan['saveDc'], chargeSpent=0)
+    if check and total < check['dc']:
+        receipt['status'] = 'activation-check-failed'
+        if die == 1:
+            duration = core['inventory']['magicAccessoryTables']['spellTriggerSkillRule']['failedNaturalOneLock']
+            item_state.setdefault('triggerLockUntilByActorId', {})[actor_id] = now['gameSeconds'] + seconds(duration['unit'], duration['amount'])
+        effects = deepcopy(list(target_effects))
+    else:
+        effects = deepcopy(list(target_effects))
+        if manual_outcome is None:
+            effects = apply_spell(target_effects, core['effects']['spellEffectsBySpellId'], plan['spellId'],
+                                  plan['casterLevel'], now, roll_die)
+            effects[-1].update(itemInstanceId=instance_id, activationId=attempt_id)
+        item_state['remainingCharges'] -= plan['chargeCost']
+        receipt.update(status=manual_outcome or 'applied', chargeSpent=plan['chargeCost'])
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, effects, receipt
+
+
+def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level, spell_level=None):
+    """Register one inscription or dose; no market or crafting assumptions."""
+    item = core['inventory']['itemsById'][item_id]
+    power = item.get('itemUse', {})
+    method = power.get('method')
+    if method not in ('spell-completion', 'consumable'):
+        raise ValueError('Expected a scroll, potion or oil')
+    profile = _spell_profile(power, spell_level, caster_level, maximum_level=9 if method == 'spell-completion' else 3)
+    spell = next(s for s in core['magic']['spells'] if s['id'] == power['spellId'])
+    timing = spell['timing']['casting']
+    if method == 'consumable' and (timing['completion'] == 'manual' or
+            timing['completion'] == 'elapsed' and seconds(**timing['elapsed']) >= 60 or
+            timing['completion'] == 'initiative' and seconds(**timing['elapsed']) >= 60):
+        raise ValueError('Spell is not confirmed eligible for a consumable')
+    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+                    owner_id=actor_id, item_state=profile)
+
+
+def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target_confirmed=False,
+                    can_use_dose=False, unconscious_recipient=False, scroll_access=None):
+    """Describe an immediate use; explicit table facts do not waive inventory rules."""
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    power = definition.get('itemUse', {})
+    method = power.get('method')
+    if method not in ('spell-completion', 'consumable'):
+        raise ValueError('Expected a scroll, potion or oil')
+    policy = core['inventory']['magicAccessoryTables']['activationTimingByMethodId'][method]
+    spell = next(s for s in core['magic']['spells'] if s['id'] == power['spellId'])
+    profile = _spell_profile(power, item['state'].get('spellLevel'), item['state'].get('casterLevel'),
+                             maximum_level=9 if method == 'spell-completion' else 3)
+    blockers = []
+    if item['state'].get('consumed'):
+        blockers.append('already-consumed')
+    if not _in_hand(inventory, actor_id, instance_id):
+        blockers.append('item-not-in-hand')
+    if not target_id or not target_confirmed:
+        blockers.append('target-confirmation-required')
+    caster = actor_id
+    cl_check = None
+    if method == 'consumable':
+        if not can_use_dose:
+            blockers.append('confirm-swallowing-or-application')
+        if definition['family'] == 'potion':
+            caster = target_id
+        action = policy['unconsciousRecipientAction'] if unconscious_recipient else policy['defaultAction']
+    else:
+        facts = scroll_access or {}
+        if not facts.get('deciphered') or not facts.get('canRead'):
+            blockers.append('deciphered-readable-scroll-required')
+        if (facts.get('tradition') != power['tradition'] or
+                facts.get('spellListId') not in {r['listId'] for r in spell['lists']}):
+            blockers.append('compatible-scroll-casting-track-required')
+        if type(facts.get('abilityScore')) is not int or facts['abilityScore'] < 10 + profile['spellLevel']:
+            blockers.append('requisite-scroll-ability-score-required')
+        if type(facts.get('casterLevel')) is not int or facts['casterLevel'] < 0:
+            blockers.append('scroll-user-caster-level-required')
+        elif facts['casterLevel'] < profile['casterLevel']:
+            cl_check = profile['casterLevel'] + 1
+        timing = spell['timing']['casting']
+        if timing['completion'] != 'current-turn':
+            blockers.append('long-or-manual-activation-not-implemented')
+        action = 'full-round' if timing.get('action') == 'full-round' else policy['defaultAction']
+    return dict(**profile, spellId=spell['id'], method=method, itemInstanceId=instance_id,
+                effectiveCasterId=caster, targetId=target_id, action=action, provokes=policy['provokes'],
+                arcaneSpellFailureApplies=power.get('tradition') in policy.get('arcaneSpellFailureTraditionIds', ()), casterLevelCheckDc=cl_check,
+                qualifierText=power.get('qualifierText'),
+                sharedEffect=(spell['id'] in core['effects']['spellEffectsBySpellId']
+                              and power.get('resolution') != 'confirmed-only'),
+                blockerIds=blockers, source=power['source'])
+
+
+def use_single(core, inventory, encounter, actor_id, instance_id, *, attempt_id, target_id,
+               target_effects=(), roll_die, outcome, consume_on_failure=None, **facts):
+    """Commit a confirmed dose/inscription outcome without spending a spell slot.
+
+    The caller resolves provocation, disruption, ASF, caster-level checks and
+    mishaps. No unstated failure-consumption rule is imposed.
+    """
+    if outcome not in ('applied', 'resolved-by-table', 'negated-by-table', 'interrupted', 'failed', 'mishap', 'destroyed'):
+        raise ValueError('Confirm a supported activation outcome')
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the activating actor’s turn')
+    plan = single_use_plan(core, inventory, actor_id, instance_id, target_id=target_id, **facts)
+    if plan['blockerIds']:
+        raise ValueError(', '.join(plan['blockerIds']))
+    consumed = outcome in ('applied', 'resolved-by-table', 'negated-by-table', 'destroyed')
+    if not consumed:
+        if type(consume_on_failure) is not bool:
+            raise ValueError('Confirm whether the interrupted or failed use consumes the item')
+        consumed = consume_on_failure
+    if outcome == 'applied' and not plan['sharedEffect']:
+        raise ValueError('Confirm a table-resolved effect instead')
+    spent = spend_action(encounter, plan['action'])
+    effects = deepcopy(list(target_effects))
+    if outcome == 'applied':
+        effects = apply_spell(effects, core['effects']['spellEffectsBySpellId'], plan['spellId'],
+                              plan['casterLevel'], encounter_clock(encounter), roll_die)
+        effects[-1].update(itemInstanceId=instance_id, activationId=attempt_id)
+    updated = deepcopy(inventory)
+    if consumed:
+        updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    receipt = dict(**plan, status=outcome, attemptId=attempt_id, actorId=actor_id, consumed=consumed)
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, effects, receipt
+
+
+def metamagic_rod_for(core, inventory, actor_id, instance_id, *, day_id):
+    """Resolve a held rod and today's remaining uses for spell planning."""
+    if type(day_id) is not int or day_id < 0:
+        raise ValueError('Use an explicit campaign day number')
+    if not _in_hand(inventory, actor_id, instance_id):
+        raise ValueError('Metamagic rod must be held')
+    item = inventory['itemsByInstanceId'][instance_id]
+    rod = core['inventory']['itemsById'][item['itemId']].get('metamagicRod')
+    if not rod:
+        raise ValueError('Unknown metamagic rod')
+    usage = item['state'].get('metamagicRodUsage', {})
+    if usage.get('dayId', day_id) > day_id:
+        raise ValueError('Cannot move the daily usage clock backwards')
+    used = usage['uses'] if usage.get('dayId') == day_id else 0
+    if used >= rod['dailyUses']:
+        raise ValueError('Metamagic rod has no daily uses remaining')
+    return dict(rod, instanceId=instance_id, dayId=day_id, used=used)
+
+
+def begin_rod_cast(core, inventory, encounter, actor_id, spell_slots, slot_id, plan, *, day_id, **access):
+    """Spend one rod use, the actual caster slot and the encounter action together."""
+    from .spellcasting import _commit_encounter_cast
+
+    chosen = plan.get('metamagicRod')
+    if not chosen:
+        raise ValueError('Plan a metamagic rod cast first')
+    current = metamagic_rod_for(core, inventory, actor_id, chosen['instanceId'], day_id=day_id)
+    if current != chosen:
+        raise ValueError('Rod plan is stale')
+    next_encounter, next_slots, completed = _commit_encounter_cast(encounter, actor_id, spell_slots, slot_id, plan, **access)
+    out = deepcopy(inventory)
+    out['itemsByInstanceId'][chosen['instanceId']]['state']['metamagicRodUsage'] = dict(dayId=day_id, uses=current['used'] + 1)
+    return out, next_encounter, next_slots, completed
+
+
+def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                      confirmed_action):
+    """Drink a supported elixir; action timing not specified by its text is confirmed."""
+    from .game_time import expiry_at
+
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the activating actor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    dose = definition.get('timedDose')
+    if not dose or item['state'].get('consumed') or not _in_hand(inventory, actor_id, instance_id):
+        raise ValueError('An unconsumed supported elixir must be held')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent drinking the elixir')
+    spent = spend_action(encounter, confirmed_action)
+    expiry = expiry_at(encounter_clock(encounter), **dose['duration'])
+    effect = dict(itemId=item['itemId'], itemInstanceId=instance_id, activationId=attempt_id,
+                  recipientId=actor_id, expiry=expiry)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = dict(effect, status='applied')
+    return updated, spent, effect
+
+
+def active_wondrous_effects(core, effects, actor_id, clock):
+    """Resolve active item-owned modifiers for the existing sheet effect input."""
+    from .game_time import expired
+
+    items = core['inventory']['itemsById']
+    return [(items[e['itemId']]['timedDose']['modifier'], {'itemInstanceId': e['itemInstanceId']})
+            for e in effects if e['recipientId'] == actor_id and not expired(e['expiry'], clock)]
+
+
+def study_wondrous_book(core, inventory, actor_id, instance_id, *, start_seconds, end_seconds):
+    """Record one confirmed uninterrupted reading interval for a manual or tome."""
+    from .item_custody import inventory_for
+
+    if (type(start_seconds) is not int or type(end_seconds) is not int or
+            not 0 <= start_seconds < end_seconds):
+        raise ValueError('Use an increasing nonnegative reading interval')
+    if instance_id not in inventory_for(core, inventory, actor_id)['carriedInstanceIds']:
+        raise ValueError('Reader must have access to the book')
+    item = inventory['itemsByInstanceId'][instance_id]
+    profile = core['inventory']['itemsById'][item['itemId']].get('readingProfile')
+    if not profile or item['state'].get('consumed'):
+        raise ValueError('A magical, unconsumed manual or tome is required')
+    previous = item['state'].get('reading')
+    if previous and (previous['readerId'] != actor_id or start_seconds < previous['lastEndSeconds']):
+        raise ValueError('Reading intervals must not overlap or be shared between readers')
+    reading = deepcopy(previous) if previous else dict(readerId=actor_id, firstStartSeconds=start_seconds, workSeconds=0)
+    reading.update(lastEndSeconds=end_seconds, workSeconds=reading['workSeconds'] + end_seconds - start_seconds)
+    complete = (reading['workSeconds'] >= seconds(**profile['work']) and
+                end_seconds - reading['firstStartSeconds'] >= seconds(**profile['minimumSpan']))
+    updated = deepcopy(inventory)
+    target = updated['itemsByInstanceId'][instance_id]['state']
+    target['reading'] = reading
+    benefit = None
+    if complete:
+        target['consumed'] = True
+        benefit = dict(itemId=item['itemId'], itemInstanceId=instance_id, recipientId=actor_id,
+                       modifier=deepcopy(profile['benefit']))
+    return updated, benefit

@@ -3,6 +3,7 @@ import difflib
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 
 if __package__:
     from .source_text import normalized, spell_sources
@@ -17,10 +18,13 @@ else:
 def audit_source(core):
     findings = defaultdict(list)
     counts = defaultdict(int)
+    # Scope caches to this audit so subsequent runs still observe edited canon.
+    read_lines = lru_cache(maxsize=None)(lines)
+    normalize = lru_cache(maxsize=None)(normalized)
 
     def compare(category, key, actual, expected, *, contained=False):
         counts[category] += 1
-        a, e = normalized(actual), normalized(expected)
+        a, e = normalize(actual), normalize(expected)
         if (a in e and bool(a)) if contained else a == e:
             return
         if contained:
@@ -30,7 +34,7 @@ def audit_source(core):
         findings[category].append({'id': key, 'missing': ' '.join(w[2:] for w in delta if w.startswith('- '))[:300],
                                   'added': ' '.join(w[2:] for w in delta if w.startswith('+ '))[:300]})
 
-    sources = spell_sources(lines)
+    sources = spell_sources(read_lines)
     for record in core['magic']['spells']:
         key = normalized(record['name'])
         if key not in sources:
@@ -39,7 +43,7 @@ def audit_source(core):
         short, long = sources[key]
         compare('spellSummary', record['id'], record['shortDescription'], short)
         compare('spellDescription', record['id'], record['longDescription'], long)
-    txt = lines('CONDITIONS.txt')
+    txt = read_lines('CONDITIONS.txt')
     conditions = core['effects']['conditions']
     for i, record in enumerate(conditions):
         start = record['mechanics']['source']['line'] - 1
@@ -49,21 +53,21 @@ def audit_source(core):
     for record in core['feats']['byId'].values():
         src = record['source']
         block = []
-        for line in lines(src['file'])[src['line']:]:
+        for line in read_lines(src['file'])[src['line']:]:
             if re.search(r'\[(?:GENERAL|MONSTER|EPIC|ITEM CREATION|METAMAGIC|SPECIAL|DIVINE|WILD|PSIONIC)[^]]*\]\s*$', line, re.I):
                 break
             block.append(line)
         compare('featDescription', record['id'], record['text'], '\n'.join(block))
     for record in core['progression']['classes']:
-        source = '\n'.join(lines(record['file']))
+        source = '\n'.join(read_lines(record['file']))
         for ability in record.get('abilities', []):
             compare('classAbilityDescription', f"{record['id']}:{ability['id']}", ability['description'], source,
                     contained=True)
-    race_source = '\n'.join(lines('RACES.txt'))
+    race_source = '\n'.join(read_lines('RACES.txt'))
     for record in core['progression']['races']:
         for trait in record.get('traits', []):
             compare('raceTraitDescription', trait['id'], trait['text'], race_source, contained=True)
-    special_source = '\n'.join(lines('SPECIAL ABILITIES.txt'))
+    special_source = '\n'.join(read_lines('SPECIAL ABILITIES.txt'))
     for record in core['effects']['specialAbilities']:
         for i, paragraph in enumerate(record.get('paragraphs', [])):
             compare('specialAbilityParagraph', f"{record['id']}:{i + 1}", paragraph['text'], special_source,

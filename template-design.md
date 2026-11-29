@@ -1,6 +1,6 @@
 # Creature template design
 
-The [standalone catalogue](dnd35_templates.json) is available for pruning and is not consumed by core generation or automatically applied to character sheets. Lycanthropy and undead remain priorities for general template integration. The [integration guide](integration-guide.md) describes the existing sheet interfaces, including typed attack rosters for caller-supplied forms.
+The [standalone catalogue](dnd35_templates.json) is normalized separately and is not automatically applied to character sheets. The core can cite individual template rules (such as Vampire sunlight) without loading the catalogue as a character template engine. Lycanthropy and undead remain priorities for general template integration. The [integration guide](integration-guide.md) describes the existing sheet interfaces, including typed attack rosters for caller-supplied forms.
 
 ## Standalone catalogue
 
@@ -21,7 +21,7 @@ Fixed and absent ability scores have no equivalent in the current race model. Th
 | Conditional rules and traits | Distinguish unconditional changes from effects that depend on current context, and identify what they override. | Ghost retains natural armor on the Ethereal Plane but changes defenses when manifesting; Vampire sunlight exposure has consequences across rounds. |
 | Multiple templates and order | Evaluate eligibility at application time against the appropriate creature state. Represent dependencies, repeatability, and removal explicitly; don't assume overrides commute. | Evolved can repeat; Sanctified removes Fiendish if present. |
 
-**Proposed override model:** base creature → persistent template overrides → active form overrides → temporary effects for the current situation. An override can add, replace, or suppress; it need not be a numeric bonus. For mutually exclusive forms, store one active form ID per form group, not independent switches that can activate incompatible forms. Derive the current sheet from the active layers; switching forms changes the selection, not the base record. Store acquisition and removal events, choices, current form, HP, equipment, and spent uses in character state, not in the canon definition. Costs and other one-time consequences belong in those events, not in the recalculation.
+**Proposed override model (not an active runtime pipeline):** base creature → persistent template overrides → active form overrides → temporary effects for the current situation. An override can add, replace, or suppress; it need not be a numeric bonus. For mutually exclusive forms, store one active form ID per form group, not independent switches that can activate incompatible forms. Derive the current sheet from the active layers; switching forms changes the selection, not the base record. Store acquisition and removal events, choices, current form, HP, equipment, and spent uses in character state, not in the canon definition. Costs and other one-time consequences belong in those events, not in the recalculation.
 
 **Table decisions before implementation:**
 

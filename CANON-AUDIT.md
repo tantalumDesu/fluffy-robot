@@ -9,7 +9,12 @@ The repository’s TXT files, including explicit table rulings, are the baseline
 | **Medium — transformations** | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The standalone catalogue still does not apply templates or automate full form changes. | Integrate lycanthropy and undead separately; see [template design](template-design.md). |
 | **Medium — targeted effect coverage** | Many spells and feats lack entries in the checked effect catalogs. That does not mean every one needs automation: targeting, forced behavior, and other non-sheet effects may deliberately stay with the table. | Pick a frequently used spell or feat family and compare the source to its sheet and encounter behavior before adding effects. Do not prioritize by raw missing counts alone. |
 
-**Recommended next: magic-item effects.** The item definition/instance boundary and mundane custody are implemented. Prove a [passive ring and enhanced weapon](item-custody-design.md#next-priority-magic-item-effects) before tackling charged activation.
+**Current focus: connect timing, activation and discovery.** Passive rings and
+immediate spell items are already wired. Wondrous rows link to definitions and
+prose, and specific cursed items can be granted as masked loot. Prioritize
+source-backed trigger and timing gaps over treating a catalogue entry as an
+automatic grant. See [activation design](magic-item-activation-design.md) and
+[DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
 
 ## Core data consolidation before expanding creature sheets
 
@@ -187,3 +192,40 @@ of spells and feats without typed effects are coverage indicators, not bug count
   price or description references do not confer active effects. Dragonhide's
   nonmetal property is projected; Druid conduct and feature suppression for
   actually wearing forbidden armor remain outside this equipment pass.
+
+### Timing audit and remaining boundaries
+
+`/mechanics/timing` indexes known class-use periods and racial spell-like
+frequencies by ID, without copying their counts or prerequisites. The
+`cadenceCandidatesByFile` index flags prose that still needs review; it is not
+an executable daily reset rule. In particular, a daily counter, a rolling
+24-hour lockout, an encounter limit, and spell recovery are different events.
+Weekly reset anchors must not be inferred from a day index.
+
+The combat action catalogue covers movement and initiative rules and indexes
+every entry in the Special Attacks table. A reference row does not implement
+pathfinding, opportunity attacks, readied trigger insertion, or Delay's turn
+reordering. These still need encounter integration and source-specific tests.
+The summoning record identifies spells whose prose explicitly gives an immediate
+first action on the caster's turn. Placement, actor insertion, control, and
+removal are not automated. Referencing variants without this exact prose need
+inheritance or manual review, not a guessed new duration.
+
+The timing index exposes unparsed casting and duration spell IDs. A typed
+elapsed duration remains distinct from concentration, discharge, dismissal,
+and multiple alternative effects. Injury now exposes natural rest and
+nonlethal cadence; `natural_recovery` applies HP recovery for one confirmed
+rest and reports the ability-damage allowance. It does not verify sleep,
+automatically apply ability damage recovery, advance fast healing or regeneration,
+or recover spells. Those must use separate rules and state.
+
+### Wondrous and specific cursed catalogue coverage
+
+All 300 wondrous market rows link to descriptions. Supported grants include
+passive gear, timed skill elixirs and confirmed tome study. The Sphere of
+Annihilation is a specific cursed item, not an artifact; its control helper
+resolves uncontested check arithmetic, not geometry or contact. The 29 priced
+or explicitly unpriced table entries and the Sphere all support inventory
+granting; curse mechanics are not automatically applied. Concealed loot uses
+a separate allowlisted display view; raw sheet and ledger output are not safe
+for players without further filtering.

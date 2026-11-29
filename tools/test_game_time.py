@@ -85,3 +85,110 @@ class TimingTest(unittest.TestCase):
         self.assertEqual(recover_slots(self.core, divine, start_seconds=100, end_seconds=3700)['lastRecovery']['day'], 0)
         self.assertEqual(recover_slots(self.core, divine, start_seconds=0, end_seconds=3600,
                                       scheduled_second_of_day=0)['lastRecovery']['day'], 0)
+
+
+class CampaignClockTest(unittest.TestCase):
+    def test_large_chunks_pause_at_all_tied_deadlines_and_resume_exactly(self):
+        from tools.game_time import (advance_time, advance_to, expiry_at, new_campaign_clock,
+                                     queue_deadline, remove_deadline)
+
+        clock = new_campaign_clock(game_seconds=86390)
+        for key, minutes in (('b', 1), ('a', 1), ('later', 2)):
+            clock = queue_deadline(clock, key, expiry_at(clock, 'minute', minutes), subject_id=key, kind='item-use')
+        advanced, report = advance_time(clock, 'hour', 1)
+        self.assertEqual(clock['gameSeconds'], 86390)
+        self.assertEqual((report['dayId'], report['secondsIntoDay'], report['remainingSeconds']), (1, 50, 3540))
+        self.assertEqual([r['deadlineId'] for r in report['dueDeadlines']], ['a', 'b'])
+        advanced = remove_deadline(json.loads(json.dumps(advanced)), 'b')
+        self.assertEqual(advance_to(advanced, report['requestedGameSeconds'])[1]['elapsedSeconds'], 0)
+        advanced = remove_deadline(advanced, 'a')
+        _, resumed = advance_to(advanced, report['requestedGameSeconds'])
+        self.assertEqual([r['deadlineId'] for r in resumed['dueDeadlines']], ['later'])
+        self.assertEqual(resumed['elapsedSeconds'], 60)
+
+    def test_initiative_and_unfinished_tasks_do_not_leak_into_elapsed_time(self):
+        from tools.game_time import advance_time, expiry_at, new_campaign_clock, queue_deadline, remove_deadline
+
+        clock = new_campaign_clock()
+        fight, _ = start_next_turn(new_encounter(['actor']))
+        with self.assertRaisesRegex(ValueError, 'Initiative'):
+            queue_deadline(clock, 'turn', expiry_at(encounter_clock(fight), 'round', 1),
+                           subject_id='actor', kind='spell')
+        clock = queue_deadline(clock, 'rest', expiry_at(clock, 'hour', 8), subject_id='actor', kind='rest')
+        with self.assertRaisesRegex(ValueError, 'due'):
+            remove_deadline(clock, 'rest')
+        clock = remove_deadline(clock, 'rest', cancelled=True)
+        self.assertFalse(advance_time(clock, 'day', 1)[1]['dueDeadlines'])
+
+    def test_encounters_started_at_the_same_time_have_independent_initiative(self):
+        from tools.game_time import expired, expiry_at
+
+        one, _ = start_next_turn(new_encounter(['actor']))
+        two, _ = start_next_turn(new_encounter(['actor']))
+        expiry = expiry_at(encounter_clock(one), 'round', 1)
+        other_clock = dict(encounter_clock(two), round=2)
+        self.assertFalse(expired(expiry, other_clock))
+        self.assertTrue(expired(expiry, dict(other_clock, gameSeconds=6)))
+
+    def test_temporary_hp_value_does_not_set_spell_duration(self):
+        core = json.loads(PATH.read_bytes())
+        result = apply_spell([], core['effects']['spellEffectsBySpellId'], 'false-life', 3,
+                             {'gameSeconds': 60}, lambda _: 7)[0]
+        self.assertEqual(list(result['temporaryHp'].values()), [10])
+        self.assertEqual(result['expiry']['gameSeconds'], 60 + 3 * 3600)
+
+    def test_natural_healing_does_not_reuse_overlapping_rest(self):
+        from tools.injury import natural_recovery
+
+        core = json.loads(PATH.read_bytes())
+        result = natural_recovery(core, {'hp': 3, 'maxHp': 20}, 5,
+                                  start_seconds=0, end_seconds=28800, mode='nightlyRest')
+        self.assertEqual((result['state']['hp'], result['abilityDamageRecoveryPerScore']), (8, 1))
+        with self.assertRaisesRegex(ValueError, 'overlaps'):
+            natural_recovery(core, result['state'], 5, start_seconds=0, end_seconds=86400,
+                             mode='completeBedRest')
+
+    def test_campaign_encounter_pauses_before_crossing_deadline_and_keeps_round_boundary(self):
+        from tools.game_time import (advance_time, campaign_next_turn, close_campaign_encounter,
+                                     expiry_at, new_campaign_clock, open_campaign_encounter,
+                                     queue_deadline, remove_deadline)
+
+        clock = new_campaign_clock(game_seconds=100)
+        clock = queue_deadline(clock, 'due', {'kind': 'elapsed', 'gameSeconds': 104},
+                               subject_id='actor', kind='effect')
+        clock, fight = open_campaign_encounter(clock, ['actor', 'other'])
+        with self.assertRaisesRegex(ValueError, 'active encounter'):
+            advance_time(clock, 'minute', 1)
+        for _ in range(2):
+            clock, fight, _, report = campaign_next_turn(clock, fight)
+            self.assertTrue(report['turnStarted'])
+            self.assertEqual(clock['gameSeconds'], 100)
+            fight, _ = end_turn(fight)
+        stopped, unchanged, completed, report = campaign_next_turn(clock, fight)
+        self.assertEqual((stopped['gameSeconds'], unchanged, completed), (104, fight, []))
+        self.assertFalse(report['turnStarted'])
+        self.assertEqual(report['dueDeadlines'][0]['deadlineId'], 'due')
+        stopped = remove_deadline(stopped, 'due')
+        clock, fight, _, report = campaign_next_turn(stopped, fight)
+        self.assertEqual((clock['gameSeconds'], encounter_clock(fight)['gameSeconds']), (106, 106))
+        self.assertEqual(report['endedRound'], {'encounterId': fight['encounterId'], 'round': 1})
+        fight, _ = end_turn(fight)
+        clock, report = close_campaign_encounter(clock, fight, end_seconds=107)
+        self.assertTrue(report['encounterClosed'])
+        self.assertEqual(advance_time(clock, 'minute', 1)[0]['gameSeconds'], 167)
+
+    def test_campaign_encounter_does_not_silently_discard_pending_cast(self):
+        from tools.game_time import (campaign_next_turn, close_campaign_encounter, new_campaign_clock,
+                                     open_campaign_encounter)
+
+        clock, fight = open_campaign_encounter(new_campaign_clock(), ['actor'])
+        clock, fight, _, _ = campaign_next_turn(clock, fight)
+        core = json.loads(PATH.read_bytes())
+        plan = plan_cast(core, 'wizard', 'summon-monster-i', 14)
+        fight, _ = schedule_cast(fight, 'actor', plan)
+        fight, _ = end_turn(fight)
+        with self.assertRaisesRegex(ValueError, 'pending casts'):
+            close_campaign_encounter(clock, fight, end_seconds=6)
+        clock, fight, completed, _ = campaign_next_turn(clock, fight)
+        self.assertEqual(completed, [plan])
+        self.assertEqual(clock['gameSeconds'], 6)

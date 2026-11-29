@@ -3,8 +3,10 @@ from copy import deepcopy
 
 if __package__:
     from .damage_types import resolve_physical_types
+    from .game_time import seconds
 else:
     from damage_types import resolve_physical_types
+    from game_time import seconds
 
 
 def catalog(lines):
@@ -19,6 +21,15 @@ def catalog(lines):
                           'source': source('SPECIAL ABILITIES.txt', 'DAMAGE REDUCTION')},
                 critical={'extraDiceMultiply': False, 'rollWeaponDamageSeparately': True,
                           'source': source('COMBAT STATISTICS.txt', 'Multiplying Damage:')},
+                recoveryTiming=dict(
+                    nightlyRest=dict(unit='hour', amount=8, hpPerCharacterLevel=1, abilityDamagePerScore=1,
+                                     requiresUninterruptedSleep=True,
+                                     source=source('INJURY AND DEATH.txt', 'Natural Healing:')),
+                    completeBedRest=dict(unit='day', amount=1, hpPerCharacterLevel=2, abilityDamagePerScore=2,
+                                         source=source('INJURY AND DEATH.txt', 'If you undergo complete bed rest')),
+                    nonlethal=dict(unit='hour', amount=1, pointsPerCharacterLevel=1,
+                                   source=source('INJURY AND DEATH.txt', 'Healing Nonlethal Damage:')),
+                    abilityDamageSource=source('INJURY AND DEATH.txt', 'Healing Ability Damage:')),
                 nonlethal={'storedSeparately': True, 'magicalHealingAlsoReducesNonlethal': True,
                            'source': source('INJURY AND DEATH.txt', 'NONLETHAL DAMAGE')})
 
@@ -190,3 +201,25 @@ def end_injury_round(core, state, round_id, *, stabilization_roll=None):
         else:
             result['hp'] -= rule['failureHpLoss']
     return dict(state=result, conditionIds=condition_ids(core, result))
+
+
+def natural_recovery(core, state, character_level, *, start_seconds, end_seconds, mode):
+    """Apply one confirmed eligible rest interval; does not recover spell slots."""
+    rules = core['mechanics']['injury']['recoveryTiming']
+    if mode not in ('nightlyRest', 'completeBedRest'):
+        raise ValueError('Confirm uninterrupted sleep or complete bed rest')
+    if any(type(value) is not int or value < 0 for value in (start_seconds, end_seconds)):
+        raise ValueError('Use nonnegative game timestamps')
+    if type(character_level) is not int or character_level < 1:
+        raise ValueError('Character level must be positive')
+    if start_seconds < state.get('lastNaturalRecoveryEndSeconds', 0):
+        raise ValueError('Rest overlaps previously resolved recovery')
+    if 'dead' in condition_ids(core, state) or 'dying' in condition_ids(core, state):
+        raise ValueError('Resolve death or stabilization before natural recovery')
+    rule = rules[mode]
+    if end_seconds - start_seconds < seconds(rule['unit'], rule['amount']):
+        raise ValueError('Rest interval is too short')
+    result = heal_injury(core, state, character_level * rule['hpPerCharacterLevel'])
+    result['state']['lastNaturalRecoveryEndSeconds'] = end_seconds
+    result['abilityDamageRecoveryPerScore'] = rule['abilityDamagePerScore']
+    return result

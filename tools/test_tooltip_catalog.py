@@ -8,15 +8,19 @@ from tools.game_time import encounter_clock, new_encounter, start_next_turn
 
 
 class TooltipTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.core = json.loads(PATH.read_bytes())
+
     def test_catalogue_links_resolve(self):
-        core = json.loads(PATH.read_bytes())
+        core = self.core
         for entry in core['ruleTooltips']['byId'].values():
             for field in ('corePath', 'textPath', 'sourcePath'):
                 if field in entry:
                     self.assertIsNotNone(pointer(core, entry[field]))
 
     def test_all_canon_files_and_mechanics_have_entries(self):
-        core = json.loads(PATH.read_bytes())
+        core = self.core
         entries = core['ruleTooltips']['byId']
         for file in core['sources']:
             self.assertIn(f'canon/{file}', entries)
@@ -28,7 +32,7 @@ class TooltipTest(unittest.TestCase):
         self.assertIn('progression.classes/barbarian/abilities/fast-movement', entries)
 
     def test_encounter_tooltip_reads_the_actual_clock_projection(self):
-        core = json.loads(PATH.read_bytes())
+        core = self.core
         state, _ = start_next_turn(new_encounter(['actor']))
         clock = encounter_clock(state)
         result = tooltip(core, 'encounter-clock', clock)
@@ -45,6 +49,6 @@ class TooltipTest(unittest.TestCase):
         self.assertEqual(policy['driverAssignment']['maxVehiclesPerDriver'], 2)
 
     def test_dynamic_rows_preserve_false_and_zero_but_omit_unknown(self):
-        core = json.loads(PATH.read_bytes())
+        core = self.core
         result = tooltip(core, 'animal-companion', dict(enabled=False, effectiveDruidLevel=0))
         self.assertEqual([row['value'] for row in result['rows']], [False, 0])

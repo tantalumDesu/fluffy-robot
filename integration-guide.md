@@ -13,10 +13,10 @@ Automation never takes precedence over a DM ruling, even for a fully typed rule.
 | Section | What it contains |
 | --- | --- |
 | `progression` | Races and classes, including prestige, NPC and epic classes. Use class progression rows for standard class-level contributions; don't add derived rates on top. Store an ordered level history so the sheet can distinguish character level, class level, effective spellcasting level and eligibility at the time of each choice. |
-| `skills`, `feats` | Existing skills and synergies; indexed general and epic feat entries. Feat text is reference-only, not an executable prerequisite or benefit. Record skill purchases by level and feat choices with any selections they require. |
+| `skills`, `feats` | Existing skills and synergies; indexed general and epic feat entries. Feat prose is reference text; supported prerequisites and benefits are separate typed records. Record skill purchases by level and feat choices with any selections they require. |
 | `magic` | Spell definitions, list membership and domains. Store learned/prepared spells and expended slots per casting class, including the chosen destination of prestige casting advancement. |
 | `effects` | Conditions and special abilities, plus explicit spell- and feat-effect catalogs keyed by entity ID. A prose mention is not a grant. Benefits absent from the catalogs remain manual. |
-| `inventory` | Purchasable definitions with prices in integer copper pieces, known weights in pounds, armor/weapon table fields, pack animal purchase links and Strength 1–29 load thresholds. Raw table cells are retained. `null` is not zero; consult the raw field for dashes, special cases or missing values. Mundane gear prices and weights come from `MUNDANE ITEMS.txt`. `fallbackWeaponId` is unarmed strike; attack profiles with `carriedSeparately: false` do not create inventory stacks. Shield bashes and spiked attacks reference their equipped host, and spike additions contribute zero weight. Equipment fit, load penalties, and equipped attack profiles are projected by the sheet helpers. |
+| `inventory` | Item definitions include mundane purchase data, magical market references and loot-only definitions. Prices use integer copper pieces and known weights use pounds. The section also includes armor/weapon table fields, pack animal purchase links and Strength 1–29 load thresholds. Raw table cells are retained. `null` is not zero; consult the raw field for dashes, special cases or missing values. Mundane gear prices and weights come from `MUNDANE ITEMS.txt`. `fallbackWeaponId` is unarmed strike; attack profiles with `carriedSeparately: false` do not create inventory stacks. Shield bashes and spiked attacks reference their equipped host, and spike additions contribute zero weight. Equipment fit, load penalties, and equipped attack profiles are projected by the sheet helpers. |
 | `companions` | Source-backed base creature records and separate familiar and animal companion advancement tables. Use the companion's adjusted effective master level to select its advancement row. A purchased beast does not gain companion advancement just because it uses the same base creature definition. Purchased donkey, mule, ox, pony, and both horses use `BEASTS OF BURDEN.txt`; their companion records, where present, remain separate. Purchased working beasts are not combat trained and have no attacks. Donkey and mule are separate purchases at 8 gp each. The donkey weighs 500 lb; the mule uses 800 lb as a table estimate, not an SRD weight. Animal body weight is not carried cargo. Pack profiles expose source-listed light, medium, heavy, and drag limits; drag is not a carried load. |
 | `positioning` | Source pointers for combat positioning, reach, modifiers and initiative; not a grid or movement evaluator. |
 | `mechanics` | `rules` and `lookups`, including Listen. A rule described in `RULES.txt` is not necessarily present as a typed record. |
@@ -418,8 +418,10 @@ the ordinary base sheet and its combat-riding acquisition training. Set
 `acquiredByClassId='paladin'` only for a creature actually acquired via that class,
 and supply recorded `bonusHitDieRolls`. The helper projects the Paladin package
 for the heavy warhorse and warpony; other sourced war mounts require
-`dmConfirmedSpecialMount`. The riding dog and Large shark also reuse their existing base definitions with `dmConfirmedSpecialMount=True`. Calling, dismissal, and death workflows are not yet implemented. When directing a
-combat-trained mount to attack, the rider’s own attacks use the separate DC 10
+`dmConfirmedSpecialMount`. The riding dog and Large shark also reuse their
+existing base definitions with `dmConfirmedSpecialMount=True`. For calling,
+dismissal, expiry, and death, see [Paladin special mount service](#paladin-special-mount-service).
+When directing a combat-trained mount to attack, the rider’s own attacks use the separate DC 10
 Ride check, not the DC 20 check to control an untrained mount in battle.
 
 The unusual mount sheets come from `UNUSUAL MOUNTS.txt`. Standard
@@ -684,3 +686,139 @@ Weapon attack lines separate `strengthDamageModifier` from
 be recorded on instance `state`. For spell failure with composed armor pass
 the IDs from `wornEquipment` and `inventory_state` to `plan_cast`; prices and
 custody are unchanged by the casting preview.
+
+### Magic accessory workflows
+
+`inventory.magicAccessoryTables.tablesById` owns market prices. Each market row
+links to `itemId`, or `itemIds` for grouped spell/form alternatives. Definitions
+reference the shared `spellId`; there is no second spell catalogue or automatic
+access to the mundane shop. `resolution: reference-only` means the item can be
+kept in inventory but must not be awarded automatic abilities.
+
+- **Passive rings:** Add with `add_item`, then equip in `ring-left` or
+  `ring-right`. Protection, Climbing, Jumping, and Swimming (including improved
+  versions) use the existing typed modifier resolver.
+- **Wands and staffs:** Register with `register_trigger_loot`, explicitly
+  supplying remaining charges. If a wand row does not give spell level or
+  caster level, pass the confirmed item values; the resolver does not infer
+  them from price. For staffs select `power_id` and provide the wielder's
+  confirmed `staff_track` (spell list, ability, caster level) and feat choices.
+  Use `preview_trigger` before `use_trigger`. Unsupported effect resolution
+  requires `manual_outcome`; timing beyond the immediate workflow is blocked.
+  Staff UMD without a confirmed casting track remains unresolved.
+- **Potion, oil, or scroll:** `register_single_use_loot` creates one dose or
+  one inscription. `single_use_plan` reports target/access blockers, action,
+  provocation, potential ASF, and any caster-level check DC. `use_single`
+  requires the confirmed outcome and explicit failure consumption. This is
+  not yet an automated scroll check, multi-inscription, or mishap engine.
+- **Metamagic rods:** Resolve a held rod with `metamagic_rod_for`, pass its
+  result to `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to
+  commit the slot, action, and daily rod use together. The rod feat modifies
+  the cast but is not part of the preparation signature or slot surcharge.
+
+Persist all returned states together. Immediate item uses record attempt IDs
+and reject duplicate completion. A successfully released spell uses the same
+effect catalogue as a cast from a spell slot. The resolver returns no invented
+status effect for a table-confirmed result. `magic-item-use` tooltips can show
+costs, checks, source and blockers from the corresponding preview.
+
+### Advancing campaign time in chunks
+
+Use `new_campaign_clock` and `advance_time(state, unit, amount)` outside
+initiative. Choose the scale that fits play: rounds for short intervals,
+minutes for exploration, hours for tasks, and days or weeks for travel or
+downtime. All use the same game-seconds timestamp that spells and item uses
+already understand. `campaign_clock_view` derives the day number from this
+clock; a new day is not proof of rest or recovery.
+
+Queue an elapsed deadline with `queue_deadline` (for example, the completion
+from `schedule_downtime_cast`). The clock stops at the first due timestamp and
+returns every deadline tied there. The owning workflow resolves each task,
+then acknowledges it with `remove_deadline`, or cancels it if interrupted.
+Resume with `advance_to` and the report's original `requestedGameSeconds` so
+you don't accidentally advance the full chunk again. Deadline IDs are links,
+not a second ledger for spells, charges, or actor state. Encounter initiative
+remains separate; an initiative expiry cannot be put on the elapsed queue.
+Delayed magic-item activation is not connected to this queue yet.
+
+For data-only consumers, `/mechanics/timing` publishes the unit lengths,
+clock IDs, spell completion-to-clock mapping, and chunk advancement policy.
+Use the `campaign-time-advance` tooltip with the returned report. Accessory
+`itemUse.method` joins to `/inventory/magicAccessoryTables/activationTimingByMethodId`;
+`itemUse.spellId` (or the selected staff power's `spellId`) joins to the shared
+spell record, which owns its casting time and duration. Read the method policy
+for action defaults, provocation, and exceptions; do not infer them from item
+names or create an item-specific copy of spell timing. Live timestamps, actual
+checks, and deadline acknowledgement remain campaign state.
+
+#### Handing off between downtime and initiative
+
+Use `open_campaign_encounter` to bind a fight to the campaign timestamp and
+`campaign_next_turn` to advance both states. Turns in the same round share an
+elapsed timestamp. If the next turn would reach or cross a queued deadline,
+`turnStarted=False` means initiative hasn't advanced and no casts have
+completed. Resolve and acknowledge the reported deadlines, then retry the same
+transition. An `endedRound` report identifies the round that was crossed by
+encounter ID and round number; the caller still applies any round-end injury
+or other rule events. This report is not a substitute for resolving effects
+at their proper initiative point.
+
+`close_campaign_encounter` requires a confirmed end timestamp. A partial round
+isn't silently rounded up or down, and pending casts must be completed or
+interrupted explicitly. A due deadline can pause closure just as it pauses a
+turn transition. Persist the campaign and encounter replacements together.
+The handoff contract is published at `/mechanics/timing/encounterHandoff`.
+
+### Wondrous item definitions and effects
+
+`inventory.wondrousItemTables` owns market rows and tier membership. Each row
+references an inventory definition; `descriptionFamilyId` joins variants to a
+shared prose anchor without embedding that description on every variant.
+The Talisman of the Sphere links to its supplied description. Its pickup
+damage, check multipliers, and maintenance cadence are structured under
+`sphereControlProfile`, but no damage or control effects apply automatically
+until the sphere encounter workflow is available.
+
+Supported passive items use the same equipment and stacking rules as other
+gear. The uploaded Cloak of Charisma and Periapt of Wisdom prose expressly
+uses possession, so their benefits require accessible carried custody, not a
+worn slot. Elvenkind cloaks require an equipped `itemHoodRaised=True`; a
+numeric ioun stone needs an equipped `iounOrbitConfirmed=True` confirming its
+active orbit within 3 feet. This flag does not simulate positioning.
+
+Use `use_wondrous_dose` for the supported skill elixirs, with the appropriate
+action confirmed by the table. Feed `active_wondrous_effects` into the usual
+sheet `active_effects` input. A manual or tome records confirmed reading via
+`study_wondrous_book`; persist its completed inherent modifier on the reader,
+not as a worn or carried effect. The returned inventory and permanent benefit
+must be persisted together. This does not by itself recalculate historical
+skill points or apply campaign rules for character advancement.
+
+Bag of Holding capacity and weight, and Boots of Speed's round budget, are
+structured reference profiles, not executable yet. Don't put items into a bag
+of holding via ordinary container custody or tick Boots of Speed as though it
+were an ordinary Haste cast. Striding and Springing projects its speed bonus
+when no armor or load speed reduction applies; combined speed reductions are
+flagged for review.
+
+### DM loot and concealed item identities
+
+`tools.loot_visibility.grant_cursed_loot` adds a specific cursed catalogue item
+through ordinary custody without charging funds. Pass an optional apparent
+name, such as `Wool cloak`; otherwise it appears as `Unidentified item`.
+`set_loot_appearance` also works for noncursed loot. The true definition and
+presentation state travel with the same inventory instance on transfer.
+
+Use `player_inventory` for display rows, not `inventory_for`, the raw ledger,
+or the raw sheet projection. The allowlisted rows omit the true catalogue ID,
+source, price, and mechanics for concealed loot. This is a presentation
+boundary, not authentication: a future DM service must keep authoritative
+state server-side and authorize grants, reads, and reveals. Revelation is
+currently shared for an item instance, not separately tracked per observer.
+
+`reveal_loot(..., confirmed=True)` records a DM-confirmed discovery. Equipping
+alone does not universally reveal a curse: some descriptions require a later
+trigger. The supplied general introduction gives Identify a 1% chance per
+caster level and Analyze Dweomer reveals the true nature. This helper does
+not roll discovery or execute the curse; use the source until item-specific
+triggers and identification are wired.
