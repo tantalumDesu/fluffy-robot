@@ -167,8 +167,8 @@ def training_status(plan, hours_worked, *, check_total=None, interrupted=False):
     return {'status': 'complete', 'trainingState': plan['resultingState']}
 
 
-def work_command(rules, state, *, injured=False):
+def work_command(rules, state, *, injured=False, trick_id='work'):
     """For a physically capable draft animal; separate from weight checks."""
-    trained = 'work' in known_tricks(state)
+    trained = trick_id in known_tricks(state)
     return dict(action='move' if trained else 'full-round',
                 dc=rules['handleDc' if trained else 'pushDc'] + (rules['injuredDcIncrease'] if injured else 0))

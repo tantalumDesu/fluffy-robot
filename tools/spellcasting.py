@@ -1,4 +1,4 @@
-"""Per-class spell pools and metamagic cast planning; no targeting or rest automation."""
+"""Per-class spell pools, cast planning, and recovery with confirmed rest or preparation."""
 import re
 from copy import deepcopy
 
@@ -89,8 +89,11 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
     return result
 
 
-def armor_spell_failure(core, class_id, casting_kind, components, worn_armor_and_shields):
+def armor_spell_failure(core, class_id, casting_kind, components, worn_armor_and_shields, *, inventory_state=None):
     """Return a per-cast chance from confirmed worn/in-use item IDs."""
+    if inventory_state is not None:
+        from .composed_items import effective_item_core
+        core = effective_item_core(core, inventory_state)
     items = core['inventory']['itemsById']
     contributions = []
     seen = set()
@@ -101,7 +104,7 @@ def armor_spell_failure(core, class_id, casting_kind, components, worn_armor_and
         if kind not in ('armor', 'shield') or kind in seen:
             raise ValueError('Supply at most one worn armor and one in-use shield')
         seen.add(kind)
-        bard_light = class_id == 'bard' and kind == 'armor' and item['category'].lower().split()[0] == 'light'
+        bard_light = class_id == 'bard' and kind == 'armor' and item.get('effectiveArmorBand', item['category'].lower().split()[0]) == 'light'
         percent = (item['arcaneSpellFailurePercent'] or 0) if applicable and not bard_light else 0
         contributions.append(dict(itemId=item_id, percent=percent))
     percent = min(100, sum(entry['percent'] for entry in contributions))
@@ -121,7 +124,7 @@ def resolve_armor_spell_failure(plan, roll):
 
 def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metamagic=(), heighten_to=None,
               domain_spell_levels=None, conversion=False, random_numeric=None, quickened_this_round=False,
-              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0):
+              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None):
     """Validate spell membership and metamagic, returning a plan without spending a slot."""
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -250,7 +253,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
                 saveDc=10 + effective + (ability_score - 10) // 2 + focus, spellFocusSaveDcBonus=focus, spellResistanceCheckBonus=penetration, castingTime=time, timing=timing,
                 metamagic=list(feats), components=components, transforms=transforms,
                 componentCheck=check_components(core, spell, class_id, components, owned_feats, component_context, spell_level=effective),
-                armorSpellFailure=armor_spell_failure(core, class_id, casting['kind'], components, worn_armor_and_shields))
+                armorSpellFailure=armor_spell_failure(core, class_id, casting['kind'], components, worn_armor_and_shields, inventory_state=inventory_state))
 
 
 def new_slots(class_id, budget):

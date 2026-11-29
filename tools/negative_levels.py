@@ -17,7 +17,6 @@ def level_loss_catalog(lines, source):
     start = rows.index('LEVEL LOSS')
     end = rows.index('LOW-LIGHT VISION', start)
     return dict(hitDicePerLevel=1, xpAfter='midpoint-of-new-effective-level', requiresRecordedLevelGrants=True,
-                restorationEligible=False, unknownAbilityGain='highest-score', unknownSkillPurchases='highest-ranks',
                 reprojectCompanions=True, source=source(file, line=start + 1, endLine=end),
                 description='\n'.join(rows[start + 1:end]).strip())
 

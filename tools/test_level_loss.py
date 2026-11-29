@@ -28,7 +28,7 @@ class LevelLossTest(unittest.TestCase):
         self.assertEqual(projected['maxHp'], 20)
         self.assertEqual(actor['featChoices'], [feat])
         sheet = derive_level_loss_sheet(self.core, lost, 'human', companion_links=[
-            dict(instanceId='wolf', definitionId='animal-companions:wolf', bonusHitDieRolls=[4, 5])])
+            dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5])])
         self.assertEqual(sheet['companions'][0]['effectiveMasterLevel'], 2)
         self.assertEqual(sheet['companions'][0]['bonusHitDice'], 0)
 

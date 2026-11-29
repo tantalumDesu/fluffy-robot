@@ -1,4 +1,4 @@
-"""Typed tack, barding, and projection of a confirmed rider–mount pairing."""
+"""Typed tack, barding, and eligibility projection for a proposed rider–mount pairing."""
 from fractions import Fraction
 import re
 
@@ -46,7 +46,7 @@ def acquisition_training(core, definition, *, purchase_item_id=None):
     inventory = core['inventory']
     if purchase_item_id is None:
         profile = next((p for p in inventory['packAnimalsById'].values() if p['creatureId'] == definition['id']), None)
-        if profile:
+        if profile and definition.get('role') == 'pack-animal':
             purchase_item_id = profile['purchaseItemId']
         elif definition.get('role') == 'ordinary-mount':
             purchase_item_id = next((item['id'] for item in inventory['itemsById'].values()
@@ -57,7 +57,7 @@ def acquisition_training(core, definition, *, purchase_item_id=None):
 
 def mount_profile(definition):
     """Assign saddle family independently of whether the creature can be ridden."""
-    key = definition['id'].split(':')[-1]
+    key = definition['id']
     standard = key in ('horse-light', 'horse-heavy', 'pony', 'warpony', 'warhorse-light', 'warhorse-heavy', 'dog-riding')
     text = definition.get('statBlockText', '')
     biped = key in ('eagle', 'eagle-giant', 'owl', 'owl-giant', 'ape', 'ape-dire', 'hawk', 'raven') or key.startswith('dinosaur-') and key.endswith(('deinonychus', 'megaraptor', 'tyrannosaurus'))
@@ -80,7 +80,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
                   rider_inventory_lb=0, training=None, saddle=None, barding_id=None,
                   saddlebags_payload_lb=0, other_cargo_lb=0, suitability=None, saddle_fit=None,
                   locomotion=None, charging=False, weapon_id=None):
-    """Read one creature instance and project its confirmed tack, load and Ride effects."""
+    """Project tack, load and Ride effects without putting the rider in the saddle."""
     from .creature_size import carrying_limits
 
     rules = core['mechanics']['mountedCombat']
@@ -96,6 +96,8 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     expected_size = fit.get('saddleSizeId', size)
     expected_family = 'exotic' if profile.get('requiresFittedSaddle') else fit.get('saddleFamily')
     review, blocked = [], []
+    if 'mount' not in definition['roleFlags']:
+        blocked.append('Creature is not eligible as a mount')
     if sizes[size]['order'] <= sizes[rider_size_id]['order']:
         blocked.append('Mount must be larger than its rider')
     if suitability == 'impossible':
@@ -125,6 +127,8 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
         if detail is None:
             raise ValueError('Expected a saddle item')
         tack += weight(item['weightLb'])
+        if detail['purpose'] == 'pack' and not core['inventory']['pulledVehicleRules']['combinedLoad']['packSaddleAllowsRider']:
+            blocked.append('A creature wearing a pack saddle cannot be ridden')
         if expected_family is None or expected_size is None:
             review.append('Confirm the saddle size and standard/exotic fit')
         elif saddle.get('sizeId') != expected_size or detail['family'] != expected_family:
@@ -132,8 +136,6 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
         else:
             supports_rider = detail['supportsRider']
             military = supports_rider and detail['purpose'] == 'military'
-            if not supports_rider:
-                review.append('A pack saddle does not seat a rider; confirm bareback use with this tack')
     if profile.get('requiresFittedSaddle') and not supports_rider:
         blocked.append('This mount requires a fitted exotic rider saddle')
     armor = rules['bardingById'][barding_id] if barding_id else None
@@ -188,9 +190,11 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     penalties = dict(bareback=0 if supports_rider else rules['barebackRidePenalty'],
                      illSuited=rules['illSuitedRidePenalty'] if suitability == 'ill-suited' else 0)
     flight = sheet.get('flight', definition.get('flight'))
-    flight_blocked = bool(armor and armor['category'] in rules['bardingBlocksFlight'])
-    flight_status = ('blocked-by-barding' if flight_blocked else 'not-listed' if not flight
-                     else 'confirm-load-and-flight')
+    flight_barding_block = bool(armor and armor['category'] in rules['bardingBlocksFlight'])
+    flight_load_block = bool(flight and band != core['mechanics']['aerialMovement']['maxLoadBand'])
+    flight_blocked = flight_barding_block or flight_load_block
+    flight_status = ('not-listed' if not flight else 'blocked-by-barding' if flight_barding_block
+                     else 'blocked-by-load' if flight_load_block else 'available')
     climb_speed = sheet.get('climbSpeedFt', definition.get('climbSpeedFt'))
     climbing = dict(climbSpeedFt=climb_speed, **rules['mountedClimbing']) if climb_speed else None
     return dict(status='blocked' if blocked else 'needs-review' if review else 'ready', blockedReasons=blocked,

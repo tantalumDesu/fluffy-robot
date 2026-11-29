@@ -1,4 +1,4 @@
-"""Extract pack-animal stat blocks and explicit load limits from source text."""
+"""Extract working-beast and mount stat blocks and listed carrying limits."""
 import re
 
 FILE = 'BEASTS OF BURDEN.txt'
@@ -19,7 +19,7 @@ def beasts(lines, *, war_mounts=False, unusual_mounts=False):
     mount = unusual_mounts or war_mounts
     text = lines(file)
     names = ('Warpony', 'Warhorse, Light', 'Warhorse, Heavy') if war_mounts else (
-        'Pony', 'Donkey', 'Mule', 'Ox', 'Horse, Light', 'Horse, Heavy')
+        'Donkey', 'Mule', 'Ox')
     if unusual_mounts:
         names = ('Griffon', 'Pegasus', 'Eagle, Giant', 'Owl, Giant', 'Giant Wasp', 'Monstrous Spider, Large')
     headings = [text.index(name) for name in names]
@@ -61,8 +61,7 @@ def beasts(lines, *, war_mounts=False, unusual_mounts=False):
             if rule := re.search(r'Training a friendly .+ requires six weeks of work and a DC (\d+) Handle Animal check', line):
                 details['combatRidingTraining'] = dict(dc=int(rule[1]), weeks=6, requiresFriendly=True,
                     source={'file': file, 'line': start + offset + 1})
-        namespace = 'unusual-mounts' if unusual_mounts else 'war-mounts' if war_mounts else 'beasts-of-burden'
-        yield dict(id=(namespace + ':') + re.sub(r'[^a-z]+', '-', name.lower()),
+        yield dict(id=re.sub(r'[^a-z]+', '-', name.lower()),
                    name=name, role='ordinary-mount' if mount else 'pack-animal',
                    **({'statBlockText': '\n'.join(raw).strip()} if mount else {'attacks': []}),
                    classification=classification, size=classification.split()[0].lower(), abilityScores=ability_scores,

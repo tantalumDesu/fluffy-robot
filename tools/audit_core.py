@@ -1,6 +1,7 @@
 """Report structural integrity and selected canon coverage, not full semantic parity."""
 import json
 import re
+from collections import Counter
 
 if __package__:
     from .effect_policy import POLICY, application_mode
@@ -14,6 +15,24 @@ if __package__:
     from .condition_rules import condition_policies
 else:
     from condition_rules import condition_policies
+
+def _duplicates(values):
+    return sorted(value for value, count in Counter(values).items() if count > 1)
+
+
+def _source_files(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == 'file' and isinstance(item, str) and item.endswith('.txt'):
+                yield item
+            elif key == 'files' and isinstance(item, list):
+                yield from (name for name in item if isinstance(name, str) and name.endswith('.txt'))
+            else:
+                yield from _source_files(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _source_files(item)
+
 
 def audit(core):
     rules = core['mechanics']['rules']
@@ -53,7 +72,35 @@ def audit(core):
                                     *(r['modifiers'] for r in condition_policies(core).values()))
               for entry in entries]
     focus_choices = feats['weapon-focus']['selection']['specialWeaponChoices']
+    creature_catalog = core['companions']
+    base_ids = set(creature_catalog['creaturesById']) | {
+        key for key, option in creature_catalog['improvedFamiliarOptionsById'].items() if 'creatureId' not in option}
+    creature_links = [*creature_catalog['sharedCreatureOptionsById'].values(),
+                      *creature_catalog['improvedFamiliarOptionsById'].values(),
+                      *core['inventory']['packAnimalsById'].values(), *core['inventory']['itemsById'].values()]
+    records_by_domain = {'rules': rules, 'spells': spells, 'conditions': effects['conditions'],
+                         'classes': classes, 'races': core['progression']['races'],
+                         'skills': core['skills']['skills']}
+    duplicates_by_domain = {key: _duplicates(record['id'] for record in records)
+                            for key, records in records_by_domain.items()}
+    maps = (core['inventory']['itemsById'], feats, creature_catalog['creaturesById'])
+    item_rules = core['inventory']
+    tool_rules = item_rules['skillTools']['byItemId']
+    skill_ids = {skill['id'] for skill in records_by_domain['skills']}
+    magic_options = item_rules['magicItemCreation']['effectsById']
     errors = {
+        'danglingSkillToolItemIds': sorted(tool_rules.keys() - item_rules['itemsById'].keys()),
+        'danglingSkillToolSkillIds': sorted({row['skillId'] for rows in tool_rules.values() for row in rows}
+                                           - skill_ids - {'*'}),
+        'danglingMagicItemPrerequisiteSpellIds': sorted({spell for option in magic_options.values()
+            for field in ('requiredSpellIds', 'requiredAnySpellIds') for spell in option.get(field, ())} - spell_ids),
+        'duplicateRecordIds': {key: ids for key, ids in duplicates_by_domain.items() if ids},
+        'mismatchedRecordKeys': sorted(key for records in maps for key, record in records.items()
+                                       if key != record.get('id')),
+        'missingCanonFiles': sorted({name for name in _source_files(core) if not PATH.with_name(name).is_file()}),
+        'invalidCreatureDefinitionIds': sorted(key for key in base_ids if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key)),
+        'danglingCreatureDefinitionIds': sorted({entry['creatureId'] for entry in creature_links
+                                                  if 'creatureId' in entry and entry['creatureId'] not in base_ids}),
         'danglingSpellSchoolIds': sorted(s['id'] for s in spells if s.get('schoolId') not in core['magic']['schoolsById']),
         'danglingSpellAttackFocusChoices': sorted(s['id'] for s in spells if s.get('attackProfile')
             and s['attackProfile'].get('weaponFocusChoiceId') not in focus_choices),
@@ -61,7 +108,6 @@ def audit(core):
         'invalidApplicationModes': [e['id'] for e in scoped if e.get('applicationMode') != application_mode(e)],
         'missingGlobalEffectPolicy': [key for key, value in POLICY.items()
                                       if effects['applicationPolicy'].get(key) != value],
-        'duplicateRuleIds': sorted({r['id'] for r in rules if sum(other['id'] == r['id'] for other in rules) > 1}),
         'danglingRuleIds': sorted(missing_rules - rule_ids),
         'danglingSpellIds': sorted((missing_spells | typed_spell_ids) - spell_ids),
         'danglingSpellConditionIds': sorted(missing_conditions - conditions),

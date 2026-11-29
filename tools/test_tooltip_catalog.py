@@ -1,0 +1,50 @@
+import json
+import unittest
+
+from tools.organize_core import PATH, draft_policies
+from unittest.mock import patch
+from tools.tooltip_catalog import pointer, tooltip
+from tools.game_time import encounter_clock, new_encounter, start_next_turn
+
+
+class TooltipTest(unittest.TestCase):
+    def test_catalogue_links_resolve(self):
+        core = json.loads(PATH.read_bytes())
+        for entry in core['ruleTooltips']['byId'].values():
+            for field in ('corePath', 'textPath', 'sourcePath'):
+                if field in entry:
+                    self.assertIsNotNone(pointer(core, entry[field]))
+
+    def test_all_canon_files_and_mechanics_have_entries(self):
+        core = json.loads(PATH.read_bytes())
+        entries = core['ruleTooltips']['byId']
+        for file in core['sources']:
+            self.assertIn(f'canon/{file}', entries)
+        for record in core['mechanics']['rules']:
+            result = tooltip(core, 'mechanics.rules/' + record['id'])
+            self.assertEqual(result['title'], record['name'])
+            self.assertEqual(result.get('text'), record.get('summary') or None)
+            self.assertEqual(result.get('source'), record.get('source'))
+        self.assertIn('progression.classes/barbarian/abilities/fast-movement', entries)
+
+    def test_encounter_tooltip_reads_the_actual_clock_projection(self):
+        core = json.loads(PATH.read_bytes())
+        state, _ = start_next_turn(new_encounter(['actor']))
+        clock = encounter_clock(state)
+        result = tooltip(core, 'encounter-clock', clock)
+        self.assertEqual([row['value'] for row in result['rows']],
+                         [clock[key] for key in ('round', 'initiativeIndex', 'phase', 'gameSeconds')])
+
+    def test_draft_policy_is_parsed_from_canon_rows(self):
+        rows = [[(20, ('2', 'no', 'no', 'no'))], [(24, ('no', '2', 'no', 'work'))]]
+        with patch('tools.organize_core.table', side_effect=rows):
+            policy = draft_policies('PULLED VEHICLES.txt', {'tricksById': {'work': {}}})
+        self.assertEqual(policy['combinedLoad']['pullLbLostPerCarriedLb'], 2)
+        self.assertFalse(policy['combinedLoad']['allowsOrdinaryRiding'])
+        self.assertFalse(policy['driverAssignment']['optional'])
+        self.assertEqual(policy['driverAssignment']['maxVehiclesPerDriver'], 2)
+
+    def test_dynamic_rows_preserve_false_and_zero_but_omit_unknown(self):
+        core = json.loads(PATH.read_bytes())
+        result = tooltip(core, 'animal-companion', dict(enabled=False, effectiveDruidLevel=0))
+        self.assertEqual([row['value'] for row in result['rows']], [False, 0])

@@ -53,13 +53,16 @@ def resolve_sheet_damage(core, state, defender_sheet, *, attack=None, physical_p
     """Apply confirmed rolled damage to actor HP using projected defenses and attack facts."""
     attack = attack or {}
     profile = physical_profile if physical_profile is not None else attack.get('physicalDamage')
+    item_energy = defender_sheet.get('itemDefenses', {}).get('energyResistance', {})
+    damage.setdefault('nonlethal', attack.get('nonlethal', False))
     return resolve_damage(core, state, damage_reduction=defender_sheet['damageReduction'],
+                          energy_resistance_per_attack=item_energy,
                           physical_profile=profile,
                           bypass_tags=set(bypass_tags) | set(attack.get('damageBypassTags', ())), **damage)
 
 
 def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypass_tags=(),
-                   damage_reduction=(), energy_resistance=None, ignores_dr=False, single_attack=True,
+                   damage_reduction=(), energy_resistance=None, energy_resistance_per_attack=None, ignores_dr=False, single_attack=True,
                    massive_save_total=None, round_id=None, dm_damage_override=None, now=None,
                    physical_profile=None, physical_choice=None, physical_immunities=()):
     """Consume already-rolled amounts. Pass full resistance ratings and a unique encounter round ID.
@@ -69,11 +72,12 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
     """
     energy = energy or {}
     resistance = energy_resistance or {}
+    attack_resistance = energy_resistance_per_attack or {}
     physical_types = resolve_physical_types(physical_profile, physical_choice)
     tags = set(bypass_tags) | set(physical_types)
     applicable = [row['amount'] for row in damage_reduction
                   if not any(clause and set(clause) <= tags for clause in row.get('bypassAnyOf', ()))]
-    amounts = [weapon, *energy.values(), *resistance.values(), *applicable]
+    amounts = [weapon, *energy.values(), *resistance.values(), *attack_resistance.values(), *applicable]
     if dm_damage_override is not None:
         amounts.append(dm_damage_override)
     if any(type(n) is not int or n < 0 for n in amounts):
@@ -104,8 +108,13 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
                     ward['remaining'] -= absorbed
             if not ward['remaining']:
                 ward = None
-    energy_prevented = {key: min(value, max(0, resistance.get(key, 0) - energy_used.get(key, 0)))
-                        for key, value in energy.items()}
+    energy_prevented, round_resistance_spent = {}, {}
+    for key, value in energy.items():
+        remaining = max(0, resistance.get(key, 0) - energy_used.get(key, 0))
+        per_attack = attack_resistance.get(key, 0)
+        energy_prevented[key] = min(value, max(remaining, per_attack))
+        if min(value, remaining) > min(value, per_attack):
+            round_resistance_spent[key] = energy_prevented[key]
     total = weapon - immune_prevented - dr + sum(energy.values()) - sum(energy_prevented.values())
     if dm_damage_override is not None:
         total = dm_damage_override
@@ -116,7 +125,7 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
         result['energyProtection'] = ward
     if round_id is not None:
         result['defenseUsage'] = dict(roundId=round_id, damageReduction=dr_used + dr,
-            energyResistance={**energy_used, **{key: energy_used.get(key, 0) + n for key, n in energy_prevented.items()}})
+            energyResistance={**energy_used, **{key: energy_used.get(key, 0) + n for key, n in round_resistance_spent.items()}})
     if 'dead' in condition_ids(core, state):
         raise ValueError('Injury workflow does not damage dead creatures')
     absorbed = min(state.get('temporaryHp', 0), total)

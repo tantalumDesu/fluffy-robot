@@ -1,0 +1,16 @@
+COIN AND TRADE
+
+A purse records purchasing power in whole copper pieces. Its coin display is a denomination breakdown, not a count of physical coins; it does not add weight or require exact change.
+
+Table: Coin Denominations
+Denomination ID	Copper value
+pp	1000
+gp	100
+sp	10
+cp	1
+
+A merchant normally pays half the listed price for mundane gear. For this campaign's whole-copper purse, round each item's offer down to whole copper pieces. A zero-value offer is not a sale. Barter and trade goods in the Commodities catalogue category are not handled by the standard gear sale. The seller must own and have access to the item, and the buyer must accept the sale. Empty containers before selling them; contents are not implicitly sold. A sale moves the instance to the merchant, changes its current owner, and credits the seller's purse. Merchant cash is not tracked by this transaction.
+
+Table: Standard Gear Sale
+Price numerator	Price denominator	Rounding	Excluded category
+1	2	down-per-item	Commodities

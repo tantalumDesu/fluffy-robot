@@ -61,6 +61,11 @@ Armor Adj. 	Int 	Special
 17th-18th 	+9 	14 	—
 19th-20th 	+10 	15 	—
 
+Table: Shared Creature Options
+Option ID	Creature ID	Role	Minimum Effective Level	Level Adjustment
+hawk-familiar	hawk	familiar	1	0
+owl-familiar	owl	familiar	1	0
+
 Bat
 
 Diminutive Animal — CR 0.1
@@ -184,67 +189,6 @@ Cats prefer to sneak up on their prey.
 
 Skills: Cats have a +4 racial bonus on Climb, Hide, and Move Silently checks and a +8 racial bonus on Jump checks. Cats have a +8 racial bonus on Balance checks. They use their Dexterity modifier instead of their Strength modifier for Climb and Jump checks. *In areas of tall grass or heavy undergrowth, the Hide bonus rises to +8.
 
-Hawk
-
-Tiny Animal — CR 0.33
-
-Hit Dice
-    1d8 (4 hp)
-Initiative
-    +3
-Speed
-    Land 10 ft
-Armor Class
-    17, touch 15, flat-footed 14
-Base Attack / Grapple
-    +0/-10
-Attack
-    Talons +5 melee (1d4-2)
-Full Attack
-    Talons +5 melee (1d4-2)
-STR
-    6
-DEX
-    17
-CON
-    10
-INT
-    2
-WIS
-    14
-CHA
-    6
-Fort / Ref / Will
-    +2 / +5 / +2
-Challenge Rating
-    0.33
-Alignment
-    Always Neutral
-Organization
-    Solitary or pair
-Treasure
-    None
-Environment
-    Forests
-Level Adjustment
-    —
-
-Special Abilities
-Low-Light Vision
-
-Feats
-Alertness
-Weapon Finesse
-
-Description
-
-These creatures are similar to eagles but slightly smaller: 1 to 2 feet long, with wingspans of 6 feet or less.
-Combat
-
-Hawks combine both talons into a single attack.
-
-Skills: Hawks have a +8 racial bonus on Spot checks.
-
 Lizard
 
 Tiny Animal — CR 0.17
@@ -305,67 +249,6 @@ Combat
 Lizards prefer flight to combat, but they can bite painfully if there is no other option.
 
 Skills: Lizards have a +8 racial bonus on Balance checks. They also have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened. Lizards use their Dexterity modifier instead of their Strength modifier for Climb checks.
-
-Owl
-
-Tiny Animal — CR 0.25
-
-Hit Dice
-    1d8 (4 hp)
-Initiative
-    +3
-Speed
-    Land 10 ft
-Armor Class
-    17, touch 15, flat-footed 14
-Base Attack / Grapple
-    +0/-11
-Attack
-    Talons +5 melee (1d4-3)
-Full Attack
-    Talons +5 melee (1d4-3)
-STR
-    4
-DEX
-    17
-CON
-    10
-INT
-    2
-WIS
-    14
-CHA
-    4
-Fort / Ref / Will
-    +2 / +5 / +2
-Challenge Rating
-    0.25
-Alignment
-    Always Neutral
-Organization
-    Solitary
-Treasure
-    None
-Environment
-    Forests
-Level Adjustment
-    —
-
-Special Abilities
-Low-Light Vision
-
-Feats
-Alertness
-Weapon Finesse
-
-Description
-
-The statistics presented here describe nocturnal birds of prey from 1 to 2 feet long, with wingspans up to 6 feet. They combine both talons into a single attack.
-Combat
-
-Owls swoop quietly down onto prey, attacking with their powerful talons.
-
-Skills: Owls have a +8 racial bonus on Listen checks and a +14 racial bonus on Move Silently checks. *They have a +8 racial bonus on Spot checks in areas of shadowy illumination.
 
 Rat
 

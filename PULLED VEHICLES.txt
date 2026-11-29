@@ -24,3 +24,15 @@ Sled	runners
 Sled, covered	runners
 Tent Wagon	wheeled
 Wagon	wheeled
+
+Combined Carrying and Pulling (Campaign Rule): A creature can pull while carrying a rider for ordinary riding, but not while combat riding. A creature wearing a pack saddle can pull but cannot be ridden. Apply the terrain multiplier to each puller's pulling capacity first, then subtract each pound carried by that puller, including any rider, tack, pack saddle and load. A puller contributes no less than zero. Carried weight is not vehicle payload and still counts against the creature's own carrying limit.
+
+Driven Animals (Campaign Rule): Assign a driver to distinguish a driven team from an unstaffed draft assignment. A driver cannot drive two vehicles at once or be assigned as a puller. Use Handle Animal to command a puller to Work. Resolve each command separately; a successful command does not by itself move the vehicle.
+
+Table: Combined Carrying and Pulling
+Pull pounds lost per carried pound	Ordinary riding while pulling	Combat riding while pulling	Pack saddle allows rider
+1	yes	no	no
+
+Table: Driver Assignment
+Driver optional	Maximum vehicles per driver	Puller can drive	Command trick ID
+yes	1	no	work

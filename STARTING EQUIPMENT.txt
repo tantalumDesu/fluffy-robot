@@ -1,0 +1,48 @@
+STARTING EQUIPMENT
+
+Campaign rule: This shortlist is only for initial character generation at character level 1. It is not a bundle, an automatic grant, a class proficiency list, or a restriction on ordinary purchases. Choose only what is useful for the character. Prices come from the existing mundane equipment records, not this shortlist. Class-granted equipment is separate from purchases.
+
+Table: First-Level Equipment
+Item ID	Group
+gear:backpack-empty	travel
+gear:bedroll	travel
+gear:rations-trail-per-day	travel
+gear:waterskin	travel
+gear:flint-and-steel	travel
+gear:torch	travel
+gear:rope-hemp-50-ft	travel
+gear:holy-symbol-wooden	class-tools
+gear:spell-component-pouch	class-tools
+gear:spellbook-wizard-s-blank	class-tools
+gear:thieves-tools	class-tools
+gear:healer-s-kit	class-tools
+armor:padded	armor
+armor:leather	armor
+armor:studded-leather	armor
+armor:chain-shirt	armor
+armor:shield-light-wooden	armor
+armor:shield-heavy-wooden	armor
+weapon:dagger	weapons
+weapon:quarterstaff	weapons
+weapon:club	weapons
+weapon:mace-heavy	weapons
+weapon:longsword	weapons
+weapon:greatsword	weapons
+weapon:shortbow	weapons
+weapon:arrows-20	ammunition
+weapon:crossbow-light	weapons
+weapon:bolts-crossbow-10	ammunition
+weapon:sling	weapons
+weapon:bullets-sling-10	ammunition
+
+Table: Inventory Containers
+Item ID
+gear:backpack-empty
+gear:pouch-belt-empty
+gear:sack-empty
+gear:saddlebags
+gear:barrel-empty
+gear:basket-empty
+gear:chest-empty
+
+World Storage (Campaign Rule): Dropped and deliberately stored items remain tracked at their world location, outside carried load. A reachable tracked container may receive or release items. Leave behind removes the selected world instance and its nested contents from tracking after confirming the contents; it does not remove catalogue definitions. Neither choice moves purse coinage.

@@ -15,11 +15,11 @@ def _nonnegative(value, label):
 
 
 def evaluate_vehicle_load(core, vehicle_item_id, pullers_by_actor_id, *, passenger_weight_lb=0,
-                          cargo_weight_lb=0, terrain_multiplier=None):
+                          cargo_weight_lb=0, terrain_multiplier=None, carried_weight_lb_by_actor=None):
     """Resolve one vehicle instance; mapping values are pack profile IDs, not item IDs.
 
-    The caller aggregates actual passenger and cargo weights and checks that no
-    actor is assigned to two vehicles. Unknown weights/capacities fail closed.
+    The caller aggregates passenger and cargo weights. Use
+    validate_vehicle_assignments to validate assignments across vehicles. Unknown weights/capacities fail closed.
     Results use Decimal pounds, so fractions cannot turn a boundary into overload.
     """
     inventory = core['inventory']
@@ -33,13 +33,21 @@ def evaluate_vehicle_load(core, vehicle_item_id, pullers_by_actor_id, *, passeng
         raise ValueError('Terrain multiplier cannot exceed 1')
     if not pullers_by_actor_id:
         raise ValueError('Assign at least one animal to pull this vehicle')
-    contributions = {}
+    carried = carried_weight_lb_by_actor or {}
+    if set(carried) - pullers_by_actor_id.keys():
+        raise ValueError('Carried loads must belong to assigned pullers')
+    contributions, carried_weights, overloaded_pullers = {}, {}, []
     for actor_id, profile_id in pullers_by_actor_id.items():
         profile = inventory['packAnimalsById'][profile_id]
         creature = core['companions']['creaturesById'][profile['creatureId']]
         heavy = _nonnegative(creature.get('carryingCapacity', {}).get('heavyLb'), 'Heavy-load capacity')
-        contributions[actor_id] = heavy * rule['heavyLoadMultiplier']
-    capacity = sum(contributions.values()) * factor
+        weight = _nonnegative(carried.get(actor_id, 0), 'Puller carried weight')
+        carried_weights[actor_id] = weight
+        if weight > heavy:
+            overloaded_pullers.append(actor_id)
+        contributions[actor_id] = max(Decimal(0), heavy * rule['heavyLoadMultiplier'] * factor
+                                     - weight * rule['combinedLoad']['pullLbLostPerCarriedLb'])
+    capacity = sum(contributions.values())
     empty = _nonnegative(vehicle.get('weightLb'), 'Empty vehicle weight')
     passengers = _nonnegative(passenger_weight_lb, 'Passenger weight')
     cargo = _nonnegative(cargo_weight_lb, 'Cargo weight')
@@ -52,10 +60,11 @@ def evaluate_vehicle_load(core, vehicle_item_id, pullers_by_actor_id, *, passeng
         max_payload = min(max_payload, rated)
         gross_limit = min(gross_limit, empty + rated)
     total = empty + payload
-    return dict(pullerCapacityLb=contributions, pullingCapacityLb=capacity, totalWeightLb=total,
+    return dict(pullerCapacityLb=contributions, pullerCarriedWeightLb=carried_weights,
+                overloadedPullerIds=overloaded_pullers, pullingCapacityLb=capacity, totalWeightLb=total,
                 maxPayloadLb=max_payload, maxCargoLb=max(Decimal(0), max_payload - passengers),
                 remainingCargoLb=max(Decimal(0), gross_limit - total),
-                overloadLb=max(Decimal(0), total - gross_limit), canPull=total <= gross_limit)
+                overloadLb=max(Decimal(0), total - gross_limit), canPull=total <= gross_limit and not overloaded_pullers)
 
 
 def validate_vehicle_assignments(pullers_by_vehicle_id):

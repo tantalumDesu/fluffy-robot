@@ -23,3 +23,14 @@ class AuditCoreTest(unittest.TestCase):
             self.assertEqual((params['statedEligibleLevels'], params['derivedEligibleLevels']), (stated, derived))
             klass = next(c for c in core['progression']['classes'] if c['id'] == class_id)
             self.assertIn(key, klass['ruleIds'])
+
+    def test_flags_stale_sources_duplicate_ids_and_mismatched_keys(self):
+        core = json.loads(PATH.read_bytes())
+        core['mechanics']['rules'].append(core['mechanics']['rules'][0].copy())
+        core['inventory']['itemsById']['wrong-key'] = {
+            'id': 'gear:test-only', 'source': {'file': 'MISSING CANON.txt'},
+        }
+        errors = audit(core)['errors']
+        self.assertEqual(errors['duplicateRecordIds']['rules'], [core['mechanics']['rules'][0]['id']])
+        self.assertIn('wrong-key', errors['mismatchedRecordKeys'])
+        self.assertEqual(errors['missingCanonFiles'], ['MISSING CANON.txt'])

@@ -23,7 +23,7 @@ class MountedEncounterTest(unittest.TestCase):
         return mount_or_dismount(self.core, encounter, 'rider', projection, position_confirmed=True, **kwargs)
 
     def test_fast_mount_charge_and_lance_require_active_pair(self):
-        mount = self.projection('war-mounts:warhorse-heavy')
+        mount = self.projection('warhorse-heavy')
         state = self.mount(mount, fast=True, ride_total=20)
         self.assertEqual(state['mountedByRiderId'], {'rider': 'mount'})
         self.assertEqual(state['actions']['move'], 1)
@@ -47,7 +47,7 @@ class MountedEncounterTest(unittest.TestCase):
             mounted_attack_context(self.core, released, 'rider', mount)
 
     def test_combat_control_and_normal_dismount(self):
-        mount = self.projection('beasts-of-burden:horse-light')
+        mount = self.projection('horse-light', training={'purposeId': 'riding'})
         state = self.mount(mount, fast=True, ride_total=20)
         with self.assertRaisesRegex(ValueError, 'control'):
             move_mounted(state, 'rider', mount, distance_ft=5, path_confirmed=True)
@@ -64,7 +64,7 @@ class MountedEncounterTest(unittest.TestCase):
         self.assertEqual(released['actions']['move'], 0)
 
     def test_climb_failed_ride_removes_rider_but_does_not_invent_damage(self):
-        mount = self.projection('unusual-mounts:monstrous-spider-large', suitability='suitable',
+        mount = self.projection('monstrous-spider-large', suitability='suitable',
                                 saddle=dict(itemId='gear:saddle-exotic-riding', sizeId='large'),
                                 training=dict(purposeId='riding'), locomotion='quadruped')
         state = self.mount(mount)

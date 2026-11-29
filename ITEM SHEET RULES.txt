@@ -1,0 +1,3 @@
+ITEM SHEET RULES
+
+Generic Masterwork Tool (Campaign Ruling): A generic masterwork tool gives a +2 circumstance bonus to a check only when the table confirms the tool was made for that task and is actually used. It does not add to another ordinary tool bonus for the same use. Do not infer a bonus from a tool's name, price, or possession alone.

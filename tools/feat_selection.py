@@ -85,6 +85,17 @@ def encode_feats(feats, maximum_casting_rows):
             requirements = [dict(kind='arcaneCastingClass', minimum=1,
                                  classIds=sorted({option['classId'] for option in casting_options
                                                   if option['tradition'] == 'arcane'}))]
+        if key in ('flyby-attack', 'wingover'):
+            requirements = [dict(kind='flySpeed')]
+        if key == 'multiattack':
+            requirements = [dict(kind='naturalAttackCount', minimum=3)]
+        monster_effects = {
+            'flyby-attack': dict(standardDuringFlyMove=True, allowsDive=True, maxMoveActionsThatRound=1),
+            'multiattack': dict(secondaryNaturalAttackPenalty=-2, ordinarySecondaryNaturalAttackPenalty=-5),
+            'wingover': dict(extraTurnDegrees=180, usesPerRound=1, forbidsAltitudeGain=True, allowsDive=True),
+        }
+        if key in monster_effects:
+            record['monsterEffects'] = monster_effects[key]
         if key == 'improved-natural-attack':
             requirements = [dict(kind='baseAttackBonus', minimum=4), dict(kind='naturalWeapon')]
         if key == 'improved-familiar':
@@ -189,6 +200,14 @@ def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_s
             requirements = []
     for req in requirements:
         kind, key = req['kind'], req.get('key')
+        if kind == 'flySpeed':
+            speed = snapshot.get('flySpeedFt', (snapshot.get('flight') or {}).get('speedFt'))
+            check(None if speed is None else speed > 0, 'Requires a fly speed')
+            continue
+        if kind == 'naturalAttackCount':
+            count = snapshot.get('naturalAttackCount')
+            check(None if count is None else count >= req['minimum'], 'Requires three or more natural attacks')
+            continue
         if kind == 'naturalWeapon':
             ids = snapshot.get('naturalAttackIds')
             check(None if ids is None else choice_value in ids, 'Possess the chosen natural weapon type')

@@ -948,3 +948,25 @@ WIDEN SPELL [METAMAGIC]
 Benefit: You can alter a burst, emanation, line, or spread shaped spell to increase its area. Any numeric measurements of the spell’s area increase by 100%. A widened spell uses up a spell slot three levels higher than the spell’s actual level.
 
 Spells that do not have an area of one of these four sorts are not affected by this feat.
+
+FLYBY ATTACK [MONSTER]
+
+Prerequisite: Fly speed.
+
+Benefit: When flying, the creature can take a move action (including a dive) and a standard action at any point during the move. It cannot take a second move action during that round.
+
+Normal: Without this feat, the creature takes a standard action either before or after its move.
+
+MULTIATTACK [MONSTER]
+
+Prerequisite: Three or more natural attacks.
+
+Benefit: Secondary attacks with natural weapons take only a -2 penalty.
+
+Normal: Secondary natural attacks take a -5 penalty.
+
+WINGOVER [MONSTER]
+
+Prerequisite: Fly speed.
+
+Benefit: Once per round while airborne, turn up to 180 degrees in addition to the turns normally allowed, regardless of maneuverability. The creature cannot gain altitude during the round it executes a wingover, but can dive.

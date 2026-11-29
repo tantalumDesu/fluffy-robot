@@ -154,6 +154,8 @@ Animal Companion Basics: Use the base statistics for a creature of the companion
 
 Class Level: The character's druid level. The druid's class levels stack with levels of any other classes that are entitled to an animal companion for the purpose of determining the companion's abilities and the alternative lists available to the character.
 
+Multiclass Animal Companion (Campaign Rule): Once a character qualifies through Druid 1 or Ranger 4, add all Druid levels and half all Ranger levels (rounded down), even if Ranger is below 4th level. This total governs both alternative companion selection and companion advancement. Dismissal or death ends the individual bond, not the class feature or its effective level; a new companion uses the character's current total and its own list adjustment.
+
 Bonus HD: Extra eight-sided (d8) Hit Dice, each of which gains a Constitution modifier, as normal. Remember that extra Hit Dice improve the animal companion's base attack and base save bonuses. An animal companion's base attack bonus is the same as that of a druid of a level equal to the animal's HD. An animal companion has good Fortitude and Reflex saves (treat it as a character whose level equals the animal's HD). An animal companion gains additional skill points and feats for bonus HD as normal for advancing a monster's Hit Dice.
 
 Natural Armor Adj.: The number noted here is an improvement to the animal companion's existing natural armor bonus.

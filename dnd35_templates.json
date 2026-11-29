@@ -6096,14 +6096,14 @@
       "template_type": null,
       "applies_to": null,
       "stats": {
-        "raw": "Animals & Vermin becomes\nMagical Beasts; others keep\noriginal Creature Type.\nGain the ‘Extraplanar’ trait.\nAlways Good\nDarkvision 60’\nInt Minimum of 3\nLvl +2\nif 4-7 HD, CR +1\nif 8+ HD, CR +2",
+        "raw": "Animals & Vermin becomes\nMagical Beasts; others keep\noriginal Creature Type.\nGain the ‘Extraplanar’ trait on the Material Plane.\nAlways Good\nDarkvision 60’\nInt Minimum of 3\nLvl +2\nif 4-7 HD, CR +1\nif 8+ HD, CR +2",
         "parsed": {
           "alignment": "Good",
           "level_adjustment": 2
         },
         "unparsed": [
           "Animals & Vermin becomes Magical Beasts; others keep original Creature Type.",
-          "Gain the ‘Extraplanar’ trait.",
+          "Gain the ‘Extraplanar’ trait on the Material Plane.",
           "Darkvision 60’",
           "Int Minimum of 3",
           "if 4-7 HD, CR +1",
@@ -6111,7 +6111,7 @@
         ]
       },
       "other_effects": [
-        "Smite Evil – If a designated normal attack hits, it does +HD damage (max. +20) to a evil target. Usable once per day.",
+        "Smite Evil – If a designated normal melee attack hits, it does +HD damage (max. +20) to a evil target. Usable once per day.",
         "Spell Resistance of HD + 5 (max. 25).",
         {
           "type": "table",
@@ -6119,9 +6119,9 @@
             "Damage Acid, Cold, &",
             "HD Reduction Electricity Resistance",
             "up to 3 — 5",
-            "4-7 5 / magic 10",
-            "8-11 5 / magic 15",
-            "12+ 10 / magic 20"
+            "4-7 5 / magic 5",
+            "8-11 5 / magic 10",
+            "12+ 10 / magic 10"
           ]
         },
         "If the creature gains Damage Reduction, its natural weapons are considered ‘magic’ for purposes of overcoming other creature’s Damage Reduction."

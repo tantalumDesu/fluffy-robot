@@ -15,7 +15,7 @@ class CompanionSheetTest(unittest.TestCase):
     def test_wizard_familiar_on_sheet_and_master_hp(self):
         history = replay_level_history(self.core, ['wizard'] * 7 + ['fighter'])
         result = derive_sheet(self.core, history, 'human', dict(str=10, dex=10, con=10, int=16, wis=10, cha=10),
-                              companion_links=[dict(instanceId='bat', definitionId='familiars:bat')], master_max_hp=31)
+                              companion_links=[dict(instanceId='bat', definitionId='bat')], master_max_hp=31)
         bat = result['companions'][0]
         self.assertEqual((bat['effectiveMasterLevel'], bat['maxHp'], bat['effectiveHitDice']), (7, 15, '8'))
         self.assertEqual(bat['baseAttackBonus'], history['classBaseCombat']['bab'])
@@ -25,7 +25,7 @@ class CompanionSheetTest(unittest.TestCase):
         self.assertIn('Speak with animals of its kind', bat['specialAbilities'])
 
     def test_druid_advances_companion_and_preserves_base(self):
-        link = dict(instanceId='wolf', definitionId='animal-companions:wolf', bonusHitDieRolls=[4, 5])
+        link = dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5])
         one = project_companion(self.core, replay_level_history(self.core, ['druid']), link)
         three = project_companion(self.core, replay_level_history(self.core, ['druid'] * 3), link)
         self.assertEqual(three['bonusHitDice'], 2)

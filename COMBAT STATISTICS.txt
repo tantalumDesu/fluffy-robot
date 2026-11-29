@@ -82,11 +82,79 @@ SPEED
 
 Your speed tells you how far you can move in a round and still do something, such as attack or cast a spell. Your speed depends mostly on your race and what armor you’re wearing.
 
-Dwarves, gnomes, and halflings have a speed of 20 feet (4 squares), or 15 feet (3 squares) when wearing medium or heavy armor (except for dwarves, who move 20 feet in any armor).
-
-Humans, elves, half-elves, and half-orcs have a speed of 30 feet (6 squares), or 20 feet (4 squares) in medium or heavy armor.
+See Table: Tactical Speed below for common racial speeds and armor adjustments.
 
 If you use two move actions in a round (sometimes called a “double move” action), you can move up to double your speed. If you spend the entire round to run all out, you can move up to quadruple your speed (or triple if you are in heavy armor).
+
+TACTICAL GROUND MOVEMENT
+
+How Far Can Your Character Move? Race and armor determine speed (see Table: Tactical Speed). Unarmored speed is base land speed. Encumbrance from gear, treasure, or carried creatures can slow a character. Difficult terrain, obstacles, and poor visibility can hamper movement.
+
+Movement in Combat: See Speed above for a move plus a standard action, a double move, and running. Except when the action itself involves movement, a full-round action allows only a 5-foot step, subject to the usual restrictions on that step.
+
+Bonuses to Speed: Apply speed modifiers before armor or encumbrance adjustments. Bonuses of the same type do not stack. See Barbarian Fast Movement for the +10 ft. bonus and heavy-armor restriction, and Monk Fast Movement for armor restrictions and level-based speed.
+
+Table: Tactical Speed
+Race	No Armor or Light Armor	Medium or Heavy Armor
+Human, elf, half-elf, half-orc	30 ft. (6 squares)	20 ft. (4 squares)
+Dwarf	20 ft. (4 squares)	20 ft. (4 squares)
+Halfling, gnome	20 ft. (4 squares)	15 ft. (3 squares)
+
+Measuring Distance
+
+Diagonals: Count alternating diagonal moves as 1, 2, 1, 2 squares and so on. You cannot move diagonally past a corner, even with a 5-foot step. Creatures (including opponents) and other impassable obstacles such as pits do not by themselves prevent diagonally passing them.
+
+Closest Creature: If the closest square or creature matters and two or more are equally close, randomly determine which counts as closest by rolling a die.
+
+Moving through a Square
+
+Friend: You may pass through a friendly character's square except while charging. The friend does not give you cover while you pass through their square.
+
+Opponent: You cannot pass through an opponent's square unless the opponent is helpless or another rule permits it. A helpless opponent's square ordinarily costs no extra movement, but a helpless creature that presents an obstacle (such as a very large one) makes each occupied square count as 2 squares.
+
+Ending Your Movement: You cannot end movement in another creature's square unless it is helpless, subject to more specific restrictions such as squeezing.
+
+Overrun and Tumbling: See Overrun in SPECIAL ATTACKS.txt and Tumble in SKILLS.txt for attempts to move through an opponent's square.
+
+Very Small Creature: Fine, Diminutive, and Tiny creatures can move into or through occupied squares, provoking attacks of opportunity when they do so.
+
+Size Difference: A creature may move through the space of a creature at least three size categories larger or smaller than it.
+
+Designated Exceptions: A creature that completely fills the squares it occupies cannot be moved past, even with Tumble or similar abilities.
+
+Terrain and Obstacles
+
+Difficult Terrain: A square costs 2 squares of movement, or 3 if entered diagonally. You cannot run or charge across difficult terrain. A creature occupying multiple terrain types moves at the speed allowed by the most difficult terrain it occupies. Flying and incorporeal creatures are not hampered by difficult terrain.
+
+Obstacles: A passable obstructed square or obstacle between squares counts as 2 squares of movement. For a barrier between squares, pay the barrier cost in addition to entering the square beyond it. If you cannot afford both, you cannot cross the barrier. Some obstacles also require a skill check. Blocking obstacles cannot be moved through. Flying and incorporeal creatures can avoid most obstacles.
+
+Squeezing: A creature can squeeze through a space at least half as wide as its normal space. Movement into or through a narrow space costs 2 squares, and the creature takes −4 on attacks and AC while squeezed. A Large creature squeezing into a one-square-wide space occupies two squares, centered on their dividing line; center larger creatures likewise. A creature can squeeze past an opponent but cannot end in an occupied square. Below half normal width, use Escape Artist: the creature cannot attack while squeezing this way, takes −4 to AC, and loses any Dexterity bonus to AC.
+
+Special Movement Rules
+
+Accidentally Ending Movement in an Illegal Space: Place the creature in the last legal position it occupied, or the closest legal position if that is nearer.
+
+Double Movement Cost: Hampered movement usually doubles cost. The first doubling makes orthogonal movement cost 2 squares and diagonal movement 3 squares. Two doublings cost 4 and 6 squares, and three cost 8 and 12. These are cumulative doublings, not the general multiplier stacking rule.
+
+Minimum Movement: Spend a full-round action to move 5 feet (1 square), including diagonally, despite movement penalties. This does not bypass impassable terrain or a prohibition on movement. It provokes attacks of opportunity normally and is not a 5-foot step.
+
+TACTICAL AERIAL MOVEMENT
+
+Fly: A creature with a fly speed can fly only while carrying no more than a light load. Armor category alone does not determine load. A creature can run in the air if it flies in a straight line.
+
+Dive: Treat a dive attack as a charge, with at least 30 feet of movement and at least 10 feet of descent. Only claw or talon attacks can be used, and they deal double damage.
+
+Minimum Forward Speed: A flier that fails to maintain its minimum forward speed must land at the end of its movement. If too high to land, it falls straight down 150 feet in the first round. If it has not hit the ground, it must spend its next turn recovering and succeed on a DC 20 Reflex save. Failure causes another 300-foot fall, with another chance to recover on the next turn if still airborne. A flier that reaches the ground while falling takes falling damage.
+
+Table: Manoeuvrability
+Manoeuvrability	Minimum forward speed	Hover	Move backward	Reverse cost (ft.)	Turn (degrees/ft.)	Turn in place (degrees/cost ft.)	Maximum turn (degrees)	Up angle (degrees)	Up speed multiplier	Down angle (degrees)	Down speed multiplier	Level distance between down and up (ft.)
+Perfect	None	Yes	Yes	0	Any	Any	Any	Any	1	Any	2	0
+Good	None	Yes	Yes	5	90/5	90/5	Any	Any	1/2	Any	2	0
+Average	Half	No	No	No	45/5	45/5	90	60	1/2	Any	2	5
+Poor	Half	No	No	No	45/5	No	45	45	1/2	45	2	10
+Clumsy	Half	No	No	No	45/10	No	45	45	1/2	45	2	20
+
+Turn is the angle available after covering the listed distance. Turn in place spends speed instead of advancing. A flier can descend immediately after climbing without intervening level flight.
 
 SAVING THROWS
 

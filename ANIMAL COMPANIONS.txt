@@ -360,7 +360,7 @@ Carrying Capacity: A light load for a riding dog is up to 100 pounds; a medium l
 
 Combat
 
-If trained for war, these animals can make trip attacks. 
+If trained for war, these animals can make trip attacks.
 Trip (Ex): A riding dog that hits with a bite attack can attempt to trip the opponent (+1 check modifier) as a free action without making a touch attack or provoking an attack of opportunity. If the attempt fails, the opponent cannot react to trip the riding dog.
 
 A riding dog can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.

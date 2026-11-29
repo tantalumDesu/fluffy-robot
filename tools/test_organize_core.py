@@ -14,13 +14,65 @@ class CoreTest(unittest.TestCase):
         core = self.core
         self.assertEqual(build(core), core)
         meta = core['meta'].copy()
-        for field in ('schema', 'validation', 'counts'):
-            meta[field] = meta.pop('legacy' + field.title())
+        meta.update(schema='old', validation={'ok': True}, counts={'rules': 3})
         meta['rules'] = core['mechanics']['lookups']
         legacy = {'meta': meta, **{key: core[group][key] for group, keys in GROUPS.items() for key in keys}}
         legacy['spells'] = [dict(spell, description=spell['longDescription'], summary=spell['shortDescription'])
                             for spell in legacy['spells']]
         self.assertEqual(build(legacy), core)
+
+    def test_core_omits_superseded_metadata_and_bonus_spell_lookup(self):
+        self.assertFalse({'revision', 'generatedAt', 'legacyCounts', 'legacyValidation'} & self.core['meta'].keys())
+        mechanics = self.core['mechanics']
+        self.assertNotIn('bonusSpellsTable', mechanics['lookups'])
+        rule = next(rule for rule in mechanics['rules'] if rule['id'] == 'ability-modifiers-and-bonus-spells')
+        self.assertTrue(rule['table'])
+        self.assertNotIn('note', rule['source'])
+
+    def test_level_loss_uses_recorded_grants_without_fallbacks(self):
+        level_loss = self.core['mechanics']['levelLoss']
+        self.assertTrue(level_loss['requiresRecordedLevelGrants'])
+        self.assertFalse({'unknownAbilityGain', 'unknownSkillPurchases'} & level_loss.keys())
+        reference = next(rule for rule in self.core['effects']['specialAbilities'] if rule['id'] == 'level-loss')
+        self.assertIn('Use the recorded grants', reference['summary'])
+        self.assertNotIn('highest-ranked', reference['summary'])
+
+    def test_tactical_ground_movement_keeps_minimum_move_distinct_from_step(self):
+        ground = self.core['mechanics']['tacticalGroundMovement']
+        self.assertEqual(ground['source']['file'], 'COMBAT STATISTICS.txt')
+        self.assertEqual(ground['diagonals']['alternatingSquareCosts'], [1, 2])
+        self.assertEqual(ground['difficultTerrain']['diagonalCostSquares'], 3)
+        self.assertEqual(ground['minimumMovement'], dict(action='full-round', distanceFt=5,
+                                                         provokes=True, isFiveFootStep=False))
+
+    def test_creature_role_flags_overlap_without_granting_packages(self):
+        from tools.creature_roles import creature_options_by_role
+
+        paladin = creature_options_by_role(self.core, 'paladin-mount')
+        mounts = creature_options_by_role(self.core, 'mount')
+        self.assertLessEqual(paladin.keys(), mounts.keys())
+        self.assertIn('pegasus', paladin)
+        self.assertFalse(paladin['warhorse-heavy']['paladinMountRequiresApproval'])
+        self.assertTrue(paladin['dog-riding']['paladinMountRequiresApproval'])
+        self.assertTrue(paladin['pegasus']['paladinMountRequiresApproval'])
+        self.assertNotIn('worg', paladin)
+        self.assertEqual(set(paladin['dog-riding']['roleFlags']),
+                         {'mount', 'paladin-mount', 'animal-companion'})
+        self.assertIn('hippogriff', creature_options_by_role(self.core, 'familiar'))
+        self.assertIn('hippogriff', mounts)
+        self.assertIn('ox', creature_options_by_role(self.core, 'beast-of-burden'))
+
+    def test_creature_acquisition_fields_follow_combat_stats(self):
+        catalog = self.core['companions']
+        records = [*(v for v in catalog['improvedFamiliarOptionsById'].values() if 'statBlockText' in v),
+                   *(v for v in catalog['creaturesById'].values() if 'minimumEffectiveDruidLevel' in v)]
+        for record in records:
+            with self.subTest(creature=record['id']):
+                labels = record['statBlockText'].splitlines()
+                field = ('Minimum Effective Druid Level' if 'minimumEffectiveDruidLevel' in record
+                         else 'Minimum Effective Arcane Caster Level')
+                self.assertLess(labels.index('Fort / Ref / Will'), labels.index(field))
+                self.assertLess(labels.index(field), labels.index('Challenge Rating'))
 
     def test_spell_descriptions_have_no_aliases(self):
         for spell in self.core['magic']['spells']:
@@ -111,7 +163,11 @@ class CoreTest(unittest.TestCase):
         for profile in pack.values():
             beast = creatures[profile['creatureId']]
             self.assertNotIn('combatTrained', beast)
-            self.assertEqual(beast['attacks'], [])
+            if profile['id'] in ('horse-light', 'horse-heavy', 'pony'):
+                self.assertEqual(beast['id'], profile['id'])
+                self.assertTrue(beast['naturalWeapons'])
+            else:
+                self.assertEqual(beast['attacks'], [])
             self.assertNotIn('attackText', beast)
             self.assertNotIn('fullAttackText', beast)
         self.assertEqual(ox['skillText'], 'Listen +5, Spot +5')
@@ -129,8 +185,8 @@ class CoreTest(unittest.TestCase):
             self.assertIn(animal['purchaseItemId'], inventory['itemsById'])
             if animal['creatureId']:
                 self.assertIn(animal['creatureId'], creatures)
-        ape = creatures['alternative-animal-companions:ape']
-        self.assertEqual((ape['minimumMasterLevel'], ape['effectiveLevelAdjustment']), (4, -3))
+        ape = creatures['ape']
+        self.assertEqual((ape['minimumEffectiveDruidLevel'], ape['effectiveLevelAdjustment']), (4, -3))
         for creature in creatures.values():
             anchor = creature['source']
             text = (ROOT / anchor['file']).read_text(encoding='utf-8').splitlines()
@@ -149,6 +205,10 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(race_size_id(self.core, 'drow'), 'medium')
         for catalog in ('creaturesById', 'improvedFamiliarOptionsById'):
             for creature in self.core['companions'][catalog].values():
+                if 'creatureId' in creature:
+                    self.assertIn(creature['creatureId'], self.core['companions']['creaturesById'])
+                    self.assertNotIn('statBlockText', creature)
+                    continue
                 self.assertIn(creature['sizeId'], sizes)
                 self.assertNotIn('size', creature)
                 self.assertNotIn('saddleSizeId', creature['mountProfile'])
