@@ -1,0 +1,566 @@
+SCROLLS STAVES AND WANDS TABLES
+
+Table: NUMBER OF SPELLS ON A SCROLL
+Scroll Type	Number of Spells
+Minor scroll	1d3 spells
+Medium scroll	1d4 spells
+Major scroll	1d6 spells
+
+Table: SCROLL SPELL LEVELS
+Spell Level	Spell’s Caster Level1
+0	1st
+1st	1st
+2nd	3rd
+3rd	5th
+4th	7th
+5th	9th
+6th	11th
+7th	13th
+8th	15th
+9th	17th
+
+Table: ARCANE SPELL SCROLLS
+
+0-Level Arcane Spells
+Spell	Market Price
+acid splash	12 gp 5 sp
+arcane mark	12 gp 5 sp
+dancing lights	12 gp 5 sp
+daze	12 gp 5 sp
+detect magic	12 gp 5 sp
+detect poison	12 gp 5 sp
+disrupt undead	12 gp 5 sp
+flare	12 gp 5 sp
+ghost sound	12 gp 5 sp
+know direction	12 gp 5 sp
+light	12 gp 5 sp
+lullaby	12 gp 5 sp
+mage hand	12 gp 5 sp
+mending	12 gp 5 sp
+message	12 gp 5 sp
+open/close	12 gp 5 sp
+prestidigitation	12 gp 5 sp
+ray of frost	12 gp 5 sp
+read magic	12 gp 5 sp
+resistance	12 gp 5 sp
+summon instrument	12 gp 5 sp
+touch of fatigue	12 gp 5 sp
+
+1st-Level Arcane Spells
+Spell	Market Price
+alarm	25 gp
+animate rope	25 gp
+burning hands	25 gp
+cause fear	25 gp
+charm person	25 gp
+chill touch	25 gp
+color spray	25 gp
+comprehend languages	25 gp
+confusion, lesser	50 gp
+cure light wounds	50 gp
+detect secret doors	25 gp
+detect undead	25 gp
+disguise self	25 gp
+endure elements	25 gp
+enlarge person	25 gp
+erase	25 gp
+expeditious retreat	25 gp
+feather fall	25 gp
+grease	25 gp
+hold portal	25 gp
+hypnotism	25 gp
+identify	125 gp
+jump	25 gp
+mage armor	25 gp
+magic missile	25 gp
+magic weapon	25 gp
+mount	25 gp
+magic aura	25 gp
+obscuring mist	25 gp
+protection from chaos/evil/good/law	25 gp
+ray of enfeeblement	25 gp
+reduce person	25 gp
+remove fear	50 gp
+shield	25 gp
+shocking grasp	25 gp
+silent image	25 gp
+sleep	25 gp
+summon monster I	25 gp
+floating disk	25 gp
+true strike	25 gp
+undetectable alignment	50 gp
+unseen servant	25 gp
+ventriloquism	25 gp
+
+2nd-Level Arcane Spells
+Spell	Market Price
+animal messenger	200 gp
+animal trance	200 gp
+arcane lock	175 gp
+bear’s endurance	150 gp
+blindness/deafness	150 gp
+blur	150 gp
+bull’s strength	150 gp
+calm emotions	200 gp
+cat’s grace	150 gp
+command undead	150 gp
+continual flame	200 gp
+cure moderate wounds	200 gp
+darkness	150 gp
+darkvision	150 gp
+daze monster	150 gp
+delay poison	200 gp
+detect thoughts	150 gp
+disguise self	150 gp
+eagle’s splendor	150 gp
+enthrall	200 gp
+false life	150 gp
+flaming sphere	150 gp
+fog cloud	150 gp
+fox’s cunning	150 gp
+ghoul touch	150 gp
+glitterdust	150 gp
+gust of wind	150 gp
+hypnotic pattern	150 gp
+invisibility	150 gp
+knock	150 gp
+phantom trap	200 gp
+levitate	150 gp
+locate object	150 gp
+magic mouth	160 gp
+acid arrow	150 gp
+minor image	150 gp
+mirror image	150 gp
+misdirection	150 gp
+obscure object	150 gp
+owl’s wisdom	150 gp
+protection from arrows	150 gp
+pyrotechnics	150 gp
+resist energy	150 gp
+rope trick	150 gp
+scare	150 gp
+scorching ray	150 gp
+see invisibility	150 gp
+shatter	150 gp
+silence	200 gp
+sound burst	200 gp
+spectral hand	150 gp
+spider climb	150 gp
+summon monster II	150 gp
+summon swarm	150 gp
+hideous laughter	150 gp
+touch of idiocy	150 gp
+web	150 gp
+whispering wind	150 gp
+
+3rd-Level Arcane Spells
+Spell	Market Price
+arcane sight	375 gp
+blink	375 gp
+clairaudience/clairvoyance	375 gp
+cure serious wounds	525 gp
+daylight	525 gp
+deep slumber	375 gp
+dispel magic	375 gp
+displacement	375 gp
+explosive runes	375 gp
+fireball	375 gp
+flame arrow	375 gp
+fly	375 gp
+gaseous form	375 gp
+gentle repose	375 gp
+glibness	525 gp
+good hope	525 gp
+halt undead	375 gp
+haste	375 gp
+heroism	375 gp
+hold person	375 gp
+illusory script	425 gp
+invisibility sphere	375 gp
+keen edge	375 gp
+tiny hut	375 gp
+lightning bolt	375 gp
+magic circle against chaos/evil/good/law	375 gp
+magic weapon, greater	375 gp
+major image	375 gp
+nondetection	425 gp
+phantom steed	375 gp
+protection from energy	375 gp
+rage	375 gp
+ray of exhaustion	375 gp
+sculpt sound	525 gp
+secret page	375 gp
+sepia snake sigil	875 gp
+shrink item	375 gp
+sleet storm	375 gp
+slow	375 gp
+speak with animals	525 gp
+stinking cloud	375 gp
+suggestion	375 gp
+summon monster III	375 gp
+tongues	375 gp
+vampiric touch	375 gp
+water breathing	375 gp
+wind wall	375 gp
+
+4th-Level Arcane Spells
+Spell	Market Price
+animate dead	1,050 gp
+arcane eye	700 gp
+bestow curse	700 gp
+charm monster	700 gp
+confusion	700 gp
+contagion	700 gp
+crushing despair	700 gp
+cure critical wounds	1,000 gp
+detect scrying	700 gp
+dimension door	700 gp
+dimensional anchor	700 gp
+enervation	700 gp
+enlarge person, mass	700 gp
+black tentacles	700 gp
+fear	700 gp
+fire shield	700 gp
+fire trap	725 gp
+freedom of movement	1,000 gp
+geas, lesser	700 gp
+globe of invulnerability, lesser	700 gp
+hallucinatory terrain	700 gp
+ice storm	700 gp
+illusory wall	700 gp
+invisibility, greater	700 gp
+secure shelter	700 gp
+locate creature	700 gp
+minor creation	700 gp
+modify memory	1,000 gp
+neutralize poison	1,000 gp
+resilient sphere	700 gp
+phantasmal killer	700 gp
+polymorph	700 gp
+rainbow pattern	700 gp
+mnemonic enhancer	700 gp
+reduce person, mass	700 gp
+remove curse	700 gp
+repel vermin	1,000 gp
+scrying	700 gp
+shadow conjuration	700 gp
+shout	700 gp
+solid fog	700 gp
+speak with plants	1,000 gp
+stone shape	700 gp
+stoneskin	950 gp
+summon monster IV	700 gp
+wall of fire	700 gp
+wall of ice	700 gp
+zone of silence	1,000 gp
+
+5th-Level Arcane Spells
+Spell	Market Price	Special
+animal growth	1,125 gp	
+baleful polymorph	1,125 gp	
+interposing hand	1,125 gp	
+blight	1,125 gp	
+break enchantment	1,125 gp	
+cloudkill	1,125 gp	
+cone of cold	1,125 gp	
+contact other plane	1,125 gp	
+cure light wounds, mass	1,625 gp	
+dismissal	1,125 gp	
+dispel magic, greater	1,625 gp	
+dominate person	1,125 gp	
+dream	1,125 gp	
+fabricate	1,125 gp	
+false vision	1,375 gp	
+feeblemind	1,125 gp	
+hold monster	1,125 gp	
+secret chest	1,125 gp	
+magic jar	1,125 gp	
+major creation	1,125 gp	
+mind fog	1,125 gp	
+mirage arcana	1,125 gp	
+mage’s faithful hound	1,125 gp	
+mage’s private sanctum	1,125 gp	
+nightmare	1,125 gp	
+overland flight	1,125 gp	
+passwall	1,125 gp	
+permanency	10,125 gp	Includes experience point cost up to 2,000 XP. 
+persistent image	1,125 gp	
+planar binding, lesser	1,125 gp	
+prying eyes	1,125 gp	
+telepathic bond	1,125 gp	
+seeming	1,125 gp	
+sending	1,125 gp	
+shadow evocation	1,125 gp	
+song of discord	1,625 gp	
+summon monster V	1,125 gp	
+symbol of pain	2,125 gp	
+symbol of sleep	2,125 gp	
+telekinesis	1,125 gp	
+teleport	1,125 gp	
+transmute mud to rock	1,125 gp	
+transmute rock to mud	1,125 gp	
+wall of force	1,125 gp	
+wall of stone	1,125 gp	
+waves of fatigue	1,125 gp	
+
+6th-Level Arcane Spells
+Spell	Market Price
+acid fog	1,650 gp
+analyze dweomer	1,650 gp
+animate objects	2,400 gp
+antimagic field	1,650 gp
+bear’s endurance, mass	1,650 gp
+forceful hand	1,650 gp
+bull’s strength, mass	1,650 gp
+cat’s grace, mass	1,650 gp
+chain lightning	1,650 gp
+circle of death	2,150 gp
+contingency	1,650 gp
+control water	1,650 gp
+create undead	2,350 gp
+cure moderate wounds, mass	2,400 gp
+disintegrate	1,650 gp
+dispel magic, greater	1,650 gp
+eagle’s splendor, mass	1,650 gp
+eyebite	1,650 gp
+find the path	2,400 gp
+flesh to stone	1,650 gp
+fox’s cunning, mass	1,650 gp
+geas/quest	1,650 gp
+globe of invulnerability	1,650 gp
+guards and wards	1,650 gp
+heroes’ feast	2,400 gp
+heroism, greater	1,650 gp
+legend lore	1,900 gp
+mislead	1,650 gp
+mage’s lucubration	1,650 gp
+move earth	1,650 gp
+freezing sphere	1,650 gp
+owl’s wisdom, mass	1,650 gp
+permanent image	1,650 gp
+planar binding	1,650 gp
+programmed image	1,675 gp
+repulsion	1,650 gp
+shadow walk	1,650 gp
+stone to flesh	1,650 gp
+suggestion, mass	1,650 gp
+summon monster VI	1,650 gp
+symbol of fear	2,650 gp
+symbol of persuasion	6,650 gp
+sympathetic vibration	2,400 gp
+transformation	1,950 gp
+true seeing	1,900 gp
+undeath to death	2,150 gp
+veil	1,650 gp
+wall of iron	1,700 gp
+
+7th-Level Arcane Spells
+Spell	Market Price	Special
+arcane sight, greater	2,275 gp	
+banishment	2,275 gp	
+grasping hand	2,275 gp	
+control undead	2,275 gp	
+control weather	2,275 gp	
+delayed blast fireball	2,275 gp	
+instant summons	3,275 gp	
+ethereal jaunt	2,275 gp	
+finger of death	2,275 gp	
+forcecage	23775 gp	
+hold person, mass	2,275 gp	
+insanity	2,275 gp	
+invisibility, mass	2,275 gp	
+limited wish	3,775 gp1	Assumes no material component in excess of 1,000 gp and no XP cost in excess of 300 XP. 
+mage’s magnificent mansion	2,275 gp	
+mage’s sword	2,275 gp	
+phase door	2,275 gp	
+plane shift	2,275 gp	
+power word blind	2,275 gp	
+prismatic spray	2,275 gp	
+project image	2,280 gp	
+reverse gravity	2,275 gp	
+scrying, greater	2,275 gp	
+sequester	2,275 gp	
+shadow conjuration, greater	2,275 gp	
+simulacrum	7,275 gp2	Assumes no XP cost in excess of 1,000 gp. 
+spell turning	2,275 gp	
+statue	2,275 gp	
+summon monster VII	2,275 gp	
+symbol of stunning	7,275 gp	
+symbol of weakness	7,275 gp	
+teleport object	2,275 gp	
+teleport, greater	2,275 gp	
+vision	2,775 gp	
+waves of exhaustion	2,275 gp	
+
+8th-Level Arcane Spells	
+Spell	Market Price	Special
+antipathy	3,000 gp	
+clenched fist	3,000 gp	
+binding	8,500 gp	Assumes a creature of 10 HD or less. 
+charm monster, mass	3,000 gp	
+clone	4,000 gp	
+create greater undead	3,000 gp	
+demand	3,600 gp	
+dimensional lock	3,000 gp	
+discern location	3,000 gp	
+horrid wilting	3,000 gp	
+incendiary cloud	3,000 gp	
+iron body	3,000 gp	
+maze	3,000 gp	
+mind blank	3,000 gp	
+moment of prescience	3,000 gp	
+telekinetic sphere	3,000 gp	
+irresistible dance	3,000 gp	
+planar binding, greater	3,000 gp	
+polar ray	3,000 gp	
+polymorph any object	3,000 gp	
+power word stun	3,000 gp	
+prismatic wall	3,000 gp	
+protection from spells	3,500 gp	
+prying eyes, greater	3,000 gp	
+scintillating pattern	3,000 gp	
+screen	3,000 gp	
+shadow evocation, greater	3,000 gp	
+shout, greater	3,000 gp	
+summon monster VIII	3,000 gp	
+sunburst	3,000 gp	
+symbol of death	8,000 gp	
+symbol of insanity	8,000 gp	
+sympathy	4,500 gp	
+temporal stasis	3,500 gp	
+trap the soul	13,000 gp	Assumes a creature of 10 HD or less. 
+
+9th-Level Arcane Spells
+Spell	Market Price	Special
+astral projection	4,870 gp	
+crushing hand	3,825 gp	
+dominate monster	3,825 gp	
+energy drain	3,825 gp	
+etherealness	3,825 gp	
+foresight	3,825 gp	
+freedom	3,825 gp	
+gate	8,825 gp	
+hold monster, mass	3,825 gp	
+imprisonment	3,825 gp	
+meteor swarm	3,825 gp	
+mage’s disjunction	3,825 gp	
+power word kill	3,825 gp	
+prismatic sphere	3,825 gp	
+refuge	3,825 gp	
+shades	3,825 gp	
+shapechange	3,825 gp	
+soul bind	3,825 gp	
+summon monster IX	3,825 gp	
+teleportation circle	4,825 gp	
+time stop	3,825 gp	
+wail of the banshee	3,825 gp	
+weird	3,825 gp	
+wish	28,825 gp	Assumes no material component cost in excess of 10,000 gp and no XP cost in excess of 5,000 XP. 
+
+Table: STAFFS		
+Staff	Market Price
+Charming	16,500 gp
+Fire	17,750 gp
+Swarming insects	24,750 gp
+Healing	27,750 gp
+Size alteration	29,000 gp
+Illumination	48,250 gp
+Frost	56,250 gp
+Defense	58,250 gp
+Abjuration	65,000 gp
+Conjuration	65,000 gp
+Enchantment	65,000 gp
+Evocation	65,000 gp
+Illusion	65,000 gp
+Necromancy	65,000 gp
+Transmutation	65,000 gp
+Divination	73,500 gp
+Earth and stone	80,500 gp
+Woodlands	101,250 gp
+Life	155,750 gp
+Passage	170,500 gp
+Power	211,000 gp
+
+Table: WANDS
+Wand	Market Price	Special
+Detect magic	375 gp	
+Light	375 gp	
+Burning hands	750 gp	
+Charm animal	750 gp	
+Charm person	750 gp	
+Color spray	750 gp	
+Cure light wounds	750 gp	
+Detect secret doors	750 gp	
+Enlarge person	750 gp	
+Magic missile (1st)	750 gp	
+Shocking grasp	750 gp	
+Summon monster I	750 gp	
+Magic missile (3rd)	2,250 gp	
+Magic missile (5th)	3,750 gp	
+Bear’s endurance	4,500 gp	
+Bull’s strength	4,500 gp	
+Cat’s grace	4,500 gp	
+Cure moderate wounds	4,500 gp	
+Darkness	4,500 gp	
+Daylight	4,500 gp	
+Delay poison	4,500 gp	
+Eagle’s splendor	4,500 gp	
+False life	4,500 gp	
+Fox’s cunning	4,500 gp	
+Ghoul touch	4,500 gp	
+Hold person	4,500 gp	
+Invisibility	4,500 gp	
+Knock	4,500 gp	
+Levitate	4,500 gp	
+Acid arrow	4,500 gp	
+Mirror image	4,500 gp	
+Owl’s wisdom	4,500 gp	
+Shatter	4,500 gp	
+Silence	4,500 gp	
+Summon monster II	4,500 gp	
+Web	4,500 gp	
+Magic missile (7th)	5,250 gp	
+Magic missile (9th)	6,750 gp	
+Call lightning (5th)	11,250 gp	
+Charm person, heightened (3rd-level spell)	11,250 gp	
+Contagion	11,250 gp	
+Cure serious wounds	11,250 gp	
+Dispel magic	11,250 gp	
+Fireball (5th)	11,250 gp	
+Keen edge	11,250 gp	
+Lightning bolt (5th)	11,250 gp	
+Major image	11,250 gp	
+Slow	11,250 gp	
+Suggestion	11,250 gp	
+Summon monster III	11,250 gp	
+Fireball (6th)	13,500 gp	
+Lightning bolt (6th)	13,500 gp	
+Searing light (6th)	13,500 gp	
+Call lightning (8th)	18,000 gp	
+Fireball (8th)	18,000 gp	
+Lightning bolt (8th)	18,000 gp	
+Charm monster	21,000 gp	
+Cure critical wounds	21,000 gp	
+Dimensional anchor	21,000 gp	
+Fear	21,000 gp	
+Greater invisibility	21,000 gp	
+Hold person, heightened (4th level)	21,000 gp	
+Ice storm	21,000 gp	
+Inflict critical wounds	21,000 gp	
+Neutralize poison	21,000 gp	
+Poison	21,000 gp	
+Polymorph	21,000 gp	
+Ray of enfeeblement, heightened (4th level)	21,000 gp	
+Suggestion, heightened (4th level)	21,000 gp	
+Summon monster IV	21,000 gp	
+Wall of fire	21,000 gp	
+Wall of ice	21,000 gp	
+Dispel magic (10th)	22,500 gp	
+Fireball (10th)	22,500 gp	
+Lightning bolt (10th)	22,500 gp	
+Chaos hammer (8th)	24,000 gp	
+Holy smite (8th)	24,000 gp	
+Order’s wrath (8th)	24,000 gp	
+Unholy blight (8th)	24,000 gp	
+Restoration	26,000 gp	The cost to create a wand of restoration is 10,500 gp, 840 XP, plus 5,000 gp for the material components. 
+Stoneskin	33,500 gp	The cost to create a wand of stoneskin is 10,500 gp, 840 XP, plus 12,500 gp for the material components. 

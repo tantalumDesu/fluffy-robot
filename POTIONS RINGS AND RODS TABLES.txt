@@ -1,0 +1,178 @@
+POTIONS RINGS AND RODS TABLES
+
+Table: POTIONS AND OILS
+Potion or Oil	Market Price
+Cure light wounds (potion)	50 gp
+Endure elements (potion)	50 gp
+Hide from animals (potion)	50 gp
+Hide from undead (potion)	50 gp
+Jump (potion)	50 gp
+Mage armor (potion)	50 gp
+Magic fang (potion)	50 gp
+Magic stone (oil)	50 gp
+Magic weapon (oil)	50 gp
+Pass without trace (potion)	50 gp
+Protection from (alignment) (potion)	50 gp
+Remove fear (potion)	50 gp
+Sanctuary (potion)	50 gp
+Shield of faith +2 (potion)	50 gp
+Shillelagh (oil)	50 gp
+Bless weapon (oil)	100 gp
+Enlarge person (potion)	250 gp
+Reduce person (potion)	250 gp
+Aid (potion)	300 gp
+Barkskin +2 (potion)	300 gp
+Bear’s endurance (potion)	300 gp
+Blur (potion)	300 gp
+Bull’s strength (potion)	300 gp
+Cat’s grace (potion)	300 gp
+Cure moderate wounds (potion)	300 gp
+Darkness (oil)	300 gp
+Darkvision (potion)	300 gp
+Delay poison (potion)	300 gp
+Eagle’s splendor (potion)	300 gp
+Fox’s cunning (potion)	300 gp
+Invisibility (potion or oil)	300 gp
+Lesser restoration (potion)	300 gp
+Levitate (potion or oil)	300 gp
+Misdirection (potion)	300 gp
+Owl’s wisdom (potion)	300 gp
+Protection from arrows 10/magic (potion)	300 gp
+Remove paralysis (potion)	300 gp
+Resist energy (type) 10 (potion)	300 gp
+Shield of faith +3 (potion)	300 gp
+Spider climb (potion)	300 gp
+Undetectable alignment (potion)	300 gp
+Barkskin +3 (potion)	600 gp
+Shield of faith +4 (potion)	600 gp
+Resist energy (type) 20 (potion)	700 gp
+Cure serious wounds (potion)	750 gp
+Daylight (oil)	750 gp
+Displacement (potion)	750 gp
+Flame arrow (oil)	750 gp
+Fly (potion)	750 gp
+Gaseous form (potion)	750 gp
+Greater magic fang +1 (potion)	750 gp
+Greater magic weapon +1 (oil)	750 gp
+Haste (potion)	750 gp
+Heroism (potion)	750 gp
+Keen edge (oil)	750 gp
+Magic circle against (alignment) (potion)	750 gp
+Magic vestment +1 (oil)	750 gp
+Neutralize poison (potion)	750 gp
+Nondetection (potion)	750 gp
+Protection from energy (type) (potion)	750 gp
+Rage (potion)	750 gp
+Remove blindness/deafness (potion)	750 gp
+Remove curse (potion)	750 gp
+Remove disease (potion)	750 gp
+Tongues (potion)	750 gp
+Water breathing (potion)	750 gp
+Water walk (potion)	750 gp
+Barkskin +4 (potion)	900 gp
+Shield of faith +5 (potion)	900 gp
+Good hope (potion)	1,050 gp
+Resist energy (type) 30 (potion)	1,100 gp
+Barkskin +5 (potion)	1,200 gp
+Greater magic fang +2 (potion)	1,200 gp
+Greater magic weapon +2 (oil)	1,200 gp
+Magic vestment +2 (oil)	1,200 gp
+Protection from arrows 15/magic (potion)	1,500 gp
+Greater magic fang +3 (potion)	1,800 gp
+Greater magic weapon +3 (oil)	1,800 gp
+Magic vestment +3 (oil)	1,800 gp
+Greater magic fang +4 (potion)	2,400 gp
+Greater magic weapon +4 (oil)	2,400 gp
+Magic vestment +4 (oil)	2,400 gp
+Greater magic fang +5 (potion)	3,000 gp
+Greater magic weapon +5 (oil)	3,000 gp
+Magic vestment +5 (oil)	3,000 gp
+
+Table: RINGS
+Ring	Market Price
+Protection +1	2,000 gp
+Feather falling	2,200 gp
+Sustenance	2,500 gp
+Climbing	2,500 gp
+Jumping	2,500 gp
+Swimming	2,500 gp
+Counterspells	4,000 gp
+Mind shielding	8,000 gp
+Protection +2	8,000 gp
+Force shield	8,500 gp
+Ram	8,600 gp
+Climbing, improved	10,000 gp
+Jumping, improved	10,000 gp
+Swimming, improved	10,000 gp
+Animal friendship	10,800 gp
+Energy resistance, minor	12,000 gp
+Chameleon power	12,700 gp
+Water walking	15,000 gp
+Protection +3	18,000 gp
+Spell storing, minor	18,000 gp
+Invisibility	20,000 gp
+Wizardry (I)	20,000 gp
+Evasion	25,000 gp
+X-ray vision	25,000 gp
+Blinking	27,000 gp
+Energy resistance, major	28,000 gp
+Protection +4	32,000 gp
+Wizardry (II)	40,000 gp
+Freedom of movement	40,000 gp
+Energy resistance, greater	44,000 gp
+Friend shield (pair)	50,000 gp
+Protection +5	50,000 gp
+Shooting stars	50,000 gp
+Spell storing	50,000 gp
+Wizardry (III)	70,000 gp
+Telekinesis	75,000 gp
+Regeneration	90,000 gp
+Three wishes	97,950 gp
+Spell turning	98,280 gp
+Wizardry (IV)	100,000 gp
+Djinni calling	125,000 gp
+Elemental command (air)	200,000 gp
+Elemental command (earth)	200,000 gp
+Elemental command (fire)	200,000 gp
+Elemental command (water)	200,000 gp
+Spell storing, major	200,000 gp
+
+Table: RODS
+Rod	Market Price
+Metamagic, Enlarge, lesser	3,000 gp
+Metamagic, Extend, lesser	3,000 gp
+Metamagic, Silent, lesser	3,000 gp
+Immovable	5,000 gp
+Metamagic, Empower, lesser	9,000 gp
+Metal and mineral detection	10,500 gp
+Cancellation	11,000 gp
+Metamagic, Enlarge	11,000 gp
+Metamagic, Extend	11,000 gp
+Metamagic, Silent	11,000 gp
+Wonder	12,000 gp
+Python	13,000 gp
+Metamagic, Maximize, lesser	14,000 gp
+Flame extinguishing	15,000 gp
+Viper	19,000 gp
+Enemy detection	23,500 gp
+Metamagic, Enlarge, greater	24,500 gp
+Metamagic, Extend, greater	24,500 gp
+Metamagic, Silent, greater	24,500 gp
+Splendor	25,000 gp
+Withering	25,000 gp
+Metamagic, Empower	32,500 gp
+Thunder and lightning	33,000 gp
+Metamagic, Quicken, lesser	35,000 gp
+Negation	37,000 gp
+Absorption	50,000 gp
+Flailing	50,000 gp
+Metamagic, Maximize	54,000 gp
+Rulership	60,000 gp
+Security	61,000 gp
+Lordly might	70,000 gp
+Metamagic, Empower, greater	73,000 gp
+Metamagic, Quicken	75,500 gp
+Alertness	85,000 gp
+Metamagic, Maximize, greater	121,500 gp
+Metamagic, Quicken, greater	170,000 gp
+
