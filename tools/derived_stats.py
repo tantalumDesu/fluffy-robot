@@ -94,12 +94,21 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     effects = list(active_effects)
     if inventory_state is not None:
         resolved_items = effective_item_core(core, inventory_state)['inventory']['itemsById']
-        # Keep the shared core for other ledger projections and source lookups.
-        for entry in equipped:
-            item = resolved_items[entry['itemId']]
-            if entry.get('slotId') in item.get('allowedSlotIds', ()):
-                effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
-                               for grant in item.get('itemGrants', ()) if grant['scope'] == 'worn')
+        worn = {entry['instanceId']: entry for entry in equipped}
+        for instance_id in inventory_view['carriedInstanceIds']:
+            if instance_id in dropped:
+                continue
+            instance = inventory_state['itemsByInstanceId'][instance_id]
+            item = resolved_items[instance['itemId']]
+            entry = worn.get(instance_id, {})
+            for grant in item.get('itemGrants', ()):
+                if grant['scope'] == 'worn' and entry.get('slotId') not in item.get('allowedSlotIds', ()):
+                    continue
+                if grant['scope'] not in ('worn', 'possessed'):
+                    continue
+                if any(entry.get(key) != value for key, value in grant.get('requiresAssignment', {}).items()):
+                    continue
+                effects.append((grant['modifier'], {'itemInstanceId': instance_id}))
     else:
         resolved_items = core['inventory']['itemsById']
     paladin_service = None
@@ -431,6 +440,12 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         if skill.get('armorCheckPenalty'):
             skills[key] += check_penalty * (2 if key == 'swim' else 1)
     speed = min(speed_candidates) if speed_candidates else None
+    speed_bonus = modifier_total('land-speed', effects)
+    if speed_bonus and speed is not None:
+        if speed == base_speed:
+            speed += speed_bonus
+        else:
+            review.append('enhanced-speed-with-armor-or-load-needs-review')
     if 'immobile' in flags:
         speed = 0
     elif speed is not None and 'half-speed' in flags:

@@ -17,7 +17,7 @@ A draft projection exposes `workDialoguesByInstanceId`. Each record supplies a s
 | Conditions, damage and recovery | Supported typed modifiers, mitigation, cures, negative levels and recovery timing | Effects needing table interpretation or additional facts |
 | Equipment and derived stats | Slot conflicts and the consequences of changing equipment or load | Passive rules do not need a yes/no prompt; expose them as explanations |
 
-These are extension points, not implemented dialogues. A useful next pair would be companion acquisition and mounted actions: both already have eligibility or projection helpers and separate state transitions. Reuse their results, give blockers stable IDs, and distinguish missing input, a required check, and a GM ruling. Keep canonical source references in core rather than duplicating source text in each prompt.
+These are extension points, not implemented dialogues. Companion acquisition and mounted actions are candidates because both already have eligibility or projection helpers and separate state transitions. Item and timing projections already have tooltip bindings; next connect them to delayed activation and DM-confirmed disclosure without sending raw inventory state to the player. Reuse their results, give blockers stable IDs, and distinguish missing input, a required check, and a GM ruling. Keep canonical source references in core rather than duplicating source text in each prompt.
 
 ## Generated tooltip catalogue
 

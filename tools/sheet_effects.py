@@ -12,9 +12,13 @@ def catalogs(spells, feats, skills):
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
     spell_effects, feat_effects = {}, {}
 
-    def spell(key, unit, per_level, effects, **extra):
+    def spell(key, effects, **extra):
         record = spell_by_id[key]
-        duration = {'unit': unit, 'perCasterLevel' if per_level else 'amount': 1}
+        timing = record['timing']['duration']
+        duration = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
+                                         if field in timing}
+        if 'unit' not in duration:
+            raise ValueError(f'Missing effect duration: {key}')
         if record['duration'].get('dismissible'):
             duration['dismissible'] = True
         spell_effects[key] = [dict(effect, id=f'{key}:{i}', target='recipient',
@@ -26,37 +30,36 @@ def catalogs(spells, feats, skills):
         feat_effects[key] = [dict(effect, id=f'{key}:{i}', source=feats[key]['source'])
                              for i, effect in enumerate(effects, 1)]
 
-    spell('protection-from-energy', 'minute', 10, [dict(
+    spell('protection-from-energy', [dict(
         operation='absorb-energy-damage', energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
         pointsPerCasterLevel=12, maximumPoints=120, sharedPool=True,
         expiresWhenDepleted=True, precedesEnergyResistance=True)])
-    spell('mage-armor', 'hour', True, [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
+    spell('light', [dict(operation='illumination', applicationMode='adjudicate')])
+    spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
-    spell('shield', 'minute', True, [dict(modifier('ac', 4, 'shield'), appliesAgainstIncorporeal=True),
+    spell('shield', [dict(modifier('ac', 4, 'shield'), appliesAgainstIncorporeal=True),
                                     {'operation': 'spell-defense', 'negatesSpellId': 'magic-missile'}])
-    spell('shield-of-faith', 'minute', True, [modifier('ac', {'kind': 'caster-level-steps',
+    spell('shield-of-faith', [modifier('ac', {'kind': 'caster-level-steps',
           'base': 2, 'start': 0, 'every': 6, 'max': 5}, 'deflection')])
-    spell('false-life', 'hour', True, [{'operation': 'temporary-hp', 'dice': '1d10',
+    spell('false-life', [{'operation': 'temporary-hp', 'dice': '1d10',
           'casterLevelBonusMax': 10, 'endsWhenPoolDepleted': True}])
     for alignment in ('chaos', 'evil', 'good', 'law'):
-        spell('protection-from-' + alignment, 'minute', True,
+        spell('protection-from-' + alignment,
               [modifier(stat, 2, bonus, requires={'sourceAlignmentTag': alignment})
                for stat, bonus in (('ac', 'deflection'), ('save', 'resistance'))])
-    spell('death-ward', 'minute', True, [{'operation': 'immunity', 'effectTag': tag}
+    spell('death-ward', [{'operation': 'immunity', 'effectTag': tag}
           for tag in ('death-spell', 'magical-death', 'energy-drain', 'negative-energy')])
-    spell('resistance', 'minute', False, [modifier('save', 1, 'resistance')])
+    spell('resistance', [modifier('save', 1, 'resistance')])
     for key, amount in [('bless', 1), ('bane', -1), ('aid', 1)]:
         bonus = 'morale' if amount > 0 else None
         effects = [modifier('attack', amount, bonus), modifier('save', amount, bonus, requires={'saveAgainst': 'fear'})]
         if key == 'aid':
             effects.append({'operation': 'temporary-hp', 'dice': '1d8', 'casterLevelBonusMax': 10})
-        spell(key, 'minute', True, effects, **({'countersAndDispels': ['bane' if key == 'bless' else 'bless']} if key != 'aid' else {}))
-    spell('virtue', 'minute', False, [{'operation': 'temporary-hp', 'amount': 1}])
-    spell('heroism', 'minute', True, [modifier(stat, 2, 'morale') for stat in ('attack', 'save', 'skill')])
-    for effect in spell_effects['heroism']:
-        effect['duration'] = {'unit': 'minute', 'perCasterLevel': 10}
-    spell('heroism-greater', 'minute', True,
+        spell(key, effects, **({'countersAndDispels': ['bane' if key == 'bless' else 'bless']} if key != 'aid' else {}))
+    spell('virtue', [{'operation': 'temporary-hp', 'amount': 1}])
+    spell('heroism', [modifier(stat, 2, 'morale') for stat in ('attack', 'save', 'skill')])
+    spell('heroism-greater',
           [modifier(stat, 4, 'morale') for stat in ('attack', 'save', 'skill')] +
           [{'operation': 'immunity', 'effectTag': 'fear'},
            {'operation': 'temporary-hp', 'casterLevelBonusMax': 20}])
@@ -70,14 +73,13 @@ def catalogs(spells, feats, skills):
                 qualifiers['grantsSkillPoints'] = False
             if ability == 'con':
                 qualifiers['hpPolicy'] = 'adjust-current-and-max-by-hd-not-temporary-hp'
-            spell(variant, 'minute', True, [dict(modifier('ability:' + ability, 4, 'enhancement'), **qualifiers)])
-    spell('barkskin', 'minute', True, [modifier('natural-armor', {'kind': 'caster-level-steps', 'base': 2,
+            spell(variant, [dict(modifier('ability:' + ability, 4, 'enhancement'), **qualifiers)])
+    spell('barkskin', [modifier('natural-armor', {'kind': 'caster-level-steps', 'base': 2,
            'start': 3, 'every': 3, 'max': 5}, 'enhancement')])
-    spell_effects['barkskin'][0]['duration'] = {'unit': 'minute', 'perCasterLevel': 10}
-    spell('divine-favor', 'minute', False, [modifier(stat, {'kind': 'caster-level-steps', 'base': 0,
+    spell('divine-favor', [modifier(stat, {'kind': 'caster-level-steps', 'base': 0,
           'start': 0, 'every': 3, 'min': 1, 'max': 3}, 'luck') for stat in ('attack', 'weapon-damage')])
 
-    spell('haste', 'round', True, [modifier('attack', 1), modifier('ac', 1, 'dodge'),
+    spell('haste', [modifier('attack', 1), modifier('ac', 1, 'dodge'),
           modifier('save:ref', 1, 'dodge', suppressedWhen='denied-dex-to-ac'),
           {'operation': 'extra-full-attack-attack', 'amount': 1, 'atFullBab': True, 'stacking': 'noncumulative'},
           {'operation': 'movement-enhancement', 'amountFt': 30, 'maxSpeedMultiplier': 2, 'modes': 'all'}],
@@ -87,7 +89,7 @@ def catalogs(spells, feats, skills):
             ('enlarge-person', 1, 2, -2, 'reduce-person'),
             ('reduce-person', -1, -2, 2, 'enlarge-person')):
         for variant in (key, key + '-mass'):
-            spell(variant, 'minute', True, [{'operation': 'size-change', 'steps': steps,
+            spell(variant, [{'operation': 'size-change', 'steps': steps,
                   'requiresCreatureType': 'humanoid', 'sizeAbilityAdjustments': {'str': strength, 'dex': dexterity},
                   'minimumAdjustedAbilityScore': 1, 'bodyWeightMultiplier': '8' if steps > 0 else '1/8',
                   'resizesWornAndCarriedGear': True, 'speedChanges': False}],

@@ -16,3 +16,24 @@ areas, not just creature and vehicle rules.
   core/source audits, and `python -m unittest discover -s tools`.
 
 See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
+
+## Project boundaries and verification
+
+- Treat the TXT sources and explicit campaign rulings as canon. Reuse stable
+  IDs for shared spell timing, effects, prices, equipment and creature facts.
+  Keep `dnd35_templates.json` standalone; an explicit reference to a template
+  rule is not automatic template application.
+- Distinguish a source reference, a typed rule, an executable helper, and a
+  confirmed campaign outcome. Keep preview read-only. Store timers, charges,
+  usage, ownership and item identity in the owning campaign ledger.
+- Keep initiative and elapsed time distinct but synchronized through the
+  encounter handoff. A day boundary does not prove rest or spell recovery.
+- Treat raw ledgers, equipment and sheet projections as authoritative DM data.
+  Player-visible loot must use an allowlisted presentation; do not leak masked
+  identities through raw IDs or tooltips. The helper is not an authorization layer.
+- Update README, integration notes and the relevant design/audit when status
+  changes. Keep pending transcription and undecided rulings in `pending-rules.md`.
+- Verify locally only: do not add GitHub Actions. Also run
+  `python tools/normalize_templates.py --check` for the standalone catalogue.
+  Share parsed test fixtures only when tests treat them as read-only; keep
+  regressions that assert distinct behaviors even if they share setup.

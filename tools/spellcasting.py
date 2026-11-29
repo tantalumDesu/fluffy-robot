@@ -22,6 +22,8 @@ else:
     from game_time import SECONDS, encounter_clock, schedule_cast
 
 
+MASTER_ROD_EXCLUSIONS = {'heighten-spell', 'still-spell', 'widen-spell'}
+
 METAMAGIC = {
     'empower-spell': (2, 'empower'), 'enlarge-spell': (1, 'double-range'),
     'extend-spell': (1, 'double-duration'), 'heighten-spell': (None, 'raise-effective-level'),
@@ -124,7 +126,7 @@ def resolve_armor_spell_failure(plan, roll):
 
 def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metamagic=(), heighten_to=None,
               domain_spell_levels=None, conversion=False, random_numeric=None, quickened_this_round=False,
-              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None):
+              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None, metamagic_rod=None):
     """Validate spell membership and metamagic, returning a plan without spending a slot."""
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -168,6 +170,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     catalog = core['magic']['metamagicByFeatId']
     if len(set(feats)) != len(feats) or any(key not in METAMAGIC or key not in owned_feats for key in feats):
         raise ValueError('Metamagic must be owned and cannot be applied twice to one spell')
+    slot_feats = feats
+    rod_feat = None
+    if metamagic_rod is not None:
+        rod_feat = metamagic_rod['featId']
+        if rod_feat in feats or rod_feat not in METAMAGIC or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+            raise ValueError('Invalid or duplicate rod metamagic')
+        feats = tuple(sorted((*feats, rod_feat)))
     effective = base
     if 'heighten-spell' in feats:
         if type(heighten_to) is not int or not base < heighten_to <= 9:
@@ -175,6 +184,8 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
         effective = heighten_to
     elif heighten_to is not None:
         raise ValueError('Heighten level requires Heighten Spell')
+    if metamagic_rod is not None and effective > metamagic_rod['maximumSpellLevel']:
+        raise ValueError('Spell level exceeds this rod’s tier')
     if ability_score < 10 + effective:
         raise ValueError('Casting ability is too low for the effective spell level')
     spontaneous = profile['mode'] == 'spontaneous' or conversion
@@ -196,7 +207,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
         timing.update(action='free', completion='current-turn')
         timing.pop('elapsed', None)
         timing.pop('continuous', None)
-        transforms['provokes'] = False
+        transforms['provokes'] = rod_feat == 'quicken-spell'
     elif spontaneous and feats:
         time = 'full-round action' if raw_time.casefold() == '1 standard action' else {'base': raw_time, 'extraFullRoundActions': 1}
         if timing['action'] == 'standard' and timing['completion'] == 'current-turn':
@@ -232,7 +243,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     reduction = catalog['improved-metamagic']['reductionPerTake'] * owned_feats.count('improved-metamagic')
     minimum = catalog['improved-metamagic']['minimumIncrease']
     increase = sum(max(minimum, catalog[key]['slotIncrease'] - reduction)
-                   for key in feats if catalog[key]['slotIncrease'] is not None)
+                   for key in slot_feats if catalog[key]['slotIncrease'] is not None)
     feat_choices = tuple(feat_choices)
     caster_level = None if class_level is None else base_caster_level(
         core, class_id, class_level, prestige_advancement=prestige_advancement)
@@ -251,7 +262,9 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
                 mode='conversion' if conversion else 'spontaneous' if spontaneous else 'prepared',
                 baseSpellLevel=base, effectiveSpellLevel=effective, requiredSlotLevel=effective + increase,
                 saveDc=10 + effective + (ability_score - 10) // 2 + focus, spellFocusSaveDcBonus=focus, spellResistanceCheckBonus=penetration, castingTime=time, timing=timing,
-                metamagic=list(feats), components=components, transforms=transforms,
+                metamagic=list(feats), slotMetamagic=list(slot_feats),
+                **({'metamagicRod': dict(metamagic_rod)} if metamagic_rod is not None else {}),
+                components=components, transforms=transforms,
                 componentCheck=check_components(core, spell, class_id, components, owned_feats, component_context, spell_level=effective),
                 armorSpellFailure=armor_spell_failure(core, class_id, casting['kind'], components, worn_armor_and_shields, inventory_state=inventory_state))
 
@@ -287,12 +300,12 @@ def _slot_for(state, slot_id, plan):
 
 
 def _signature(plan):
-    return [plan['spellId'], plan['effectiveSpellLevel'], list(plan['metamagic'])]
+    return [plan['spellId'], plan['effectiveSpellLevel'], list(plan.get('slotMetamagic', plan['metamagic']))]
 
 
 def prepare_spell(state, slot_id, plan, *, accessible_spell_ids, accessible_spellbooks=()):
     slot = _slot_for(state, slot_id, plan)
-    if plan['mode'] != 'prepared' or slot['preparation'] is not None or (plan['spellId'] not in accessible_spell_ids
+    if plan.get('metamagicRod') or plan['mode'] != 'prepared' or slot['preparation'] is not None or (plan['spellId'] not in accessible_spell_ids
             and not (state['classId'] == 'wizard' and plan.get('epicKnown', False))):
         raise ValueError('Cannot prepare this spell in this slot')
     if state['classId'] == 'wizard':
@@ -374,6 +387,12 @@ def numeric_spell_result(plan, normal_roll, maximum):
 
 def begin_encounter_cast(encounter, actor_id, spell_slots, slot_id, plan, **access):
     """Commit both action and slot, or neither. Interrupted casts keep the expenditure."""
+    if plan.get('metamagicRod'):
+        raise ValueError('Use the rod-aware encounter cast transaction')
+    return _commit_encounter_cast(encounter, actor_id, spell_slots, slot_id, plan, **access)
+
+
+def _commit_encounter_cast(encounter, actor_id, spell_slots, slot_id, plan, **access):
     encounter_next, completed = schedule_cast(encounter, actor_id, plan)
     slots_next = spend_slot(spell_slots, slot_id, plan, game_seconds=encounter_clock(encounter)['gameSeconds'], **access)
     return encounter_next, slots_next, completed

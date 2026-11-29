@@ -1,0 +1,162 @@
+"""Join wondrous market rows to prose and compile reviewed mechanical variants."""
+import re
+
+if __package__:
+    from .sheet_effects import modifier
+else:
+    from sheet_effects import modifier
+
+PROSE = 'WONDROUS ITEMS.txt'
+ABILITY = dict(Strength='str', Dexterity='dex', Constitution='con', Intelligence='int', Wisdom='wis', Charisma='cha')
+BOOSTS = {
+    'amulet-of-health': ('con', 'throat'), 'belt-of-giant-strength': ('str', 'waist'),
+    'gloves-of-dexterity': ('dex', 'hands'), 'headband-of-intellect': ('int', 'head'),
+    'periapt-of-wisdom': ('wis', None), 'cloak-of-charisma': ('cha', None),
+}
+BOOKS = dict(zip(('manual-of-gainful-exercise', 'manual-of-quickness-in-action', 'manual-of-bodily-health',
+                  'tome-of-clear-thought', 'tome-of-understanding', 'tome-of-leadership-and-influence'),
+                 ('str', 'dex', 'con', 'int', 'wis', 'cha')))
+
+
+def link_wondrous(catalogue, items, lines, source, slug):
+    text = lines(PROSE)
+    headings = {slug(line.split(':', 1)[0]): (i, line) for i, line in enumerate(text, 1)
+                if re.match(r'^[A-Z][^:.]{2,95}:', line)}
+    ioun = {}
+    bags = {}
+    for i, line in enumerate(text, 1):
+        cells = [cell.strip() for cell in line.split('\t')]
+        if len(cells) == 4 and cells[1] in ('Spindle', 'Prism', 'Sphere', 'Rhomboid', 'Ellipsoid'):
+            name = slug(' '.join(cells[:2]))
+            ioun[name] = (i, cells[2])
+            if name == 'orange-prism':
+                ioun['orange'] = ioun[name]
+        if len(cells) == 5 and re.fullmatch(r'Type I[V I]*', cells[0]):
+            bags[slug(cells[0])] = (i, *(int(re.sub(r'[^0-9]', '', cell)) for cell in cells[1:4]))
+    catalogue['descriptionFamiliesById'] = families = {}
+    catalogue['unlinkedRowIds'] = missing = []
+    for key, row in catalogue['rowsById'].items():
+        section = key if key in headings else max((h for h in headings if key.startswith(h + '-')), key=len, default=None)
+        variant_source = None
+        variant_text = None
+        if key.startswith('ioun-stone-'):
+            section = 'ioun-stones'
+            line, variant_text = ioun[key.removeprefix('ioun-stone-')]
+            variant_source = source(PROSE, line=line)
+        elif key.startswith('figurine-of-wondrous-power-'):
+            section = 'figurines-of-wondrous-power'
+            variant = key.removeprefix('figurine-of-wondrous-power-')
+            if variant in headings:
+                line, _ = headings[variant]
+                variant_source = source(PROSE, line=line)
+        elif key.startswith('feather-token-'):
+            variant = key.removeprefix('feather-token-')
+            if variant in headings:
+                variant_source = source(PROSE, line=headings[variant][0])
+        item_id = row['itemId'] = 'magic:wondrous:' + key
+        item = dict(id=item_id, name=row['name'], kind='magic-accessory', family='wondrous',
+                    resolution='reference-only', source=variant_source or (source(PROSE, line=headings[section][0])
+                                                                         if section else next(iter(row['sourcesByTier'].values()))))
+        items[item_id] = item
+        if section is None:
+            missing.append(key)
+            item['reviewId'] = 'description-link-required'
+            continue
+        families.setdefault(section, dict(source=source(PROSE, line=headings[section][0])))
+        item['descriptionFamilyId'] = section
+        if variant_text:
+            item['variantText'] = variant_text
+        description = headings[section][1]
+        amount = re.search(r' \+(\d+)$', row['name'])
+        amount = int(amount[1]) if amount else None
+
+        def grant(stat, value, bonus, slot=None, *, requires=None):
+            scope = 'worn' if slot else 'possessed'
+            if slot:
+                item['allowedSlotIds'] = [slot]
+            effect = modifier(stat, value, bonus, id=f'{item_id}:{stat}')
+            if requires:
+                assignment = {'requiresAssignment': requires}
+            else:
+                assignment = {}
+            item.setdefault('itemGrants', []).append(dict(scope=scope, modifier=effect, **assignment))
+            item['resolution'] = 'supported-workflow'
+
+        if section in BOOSTS:
+            ability, slot = BOOSTS[section]
+            if not amount or f'+{amount}' not in description:
+                raise ValueError(f'Invalid ability bonus tier: {item_id}')
+            grant('ability:' + ability, amount, 'enhancement', slot)
+            if ability == 'int':
+                item['itemGrants'][0]['modifier']['grantsSkillPoints'] = False
+        elif section == 'bracers-of-armor':
+            grant('ac', amount, 'armor', 'arms')
+            item['itemGrants'][0]['modifier']['appliesAgainstIncorporeal'] = True
+        elif section == 'cloak-of-resistance':
+            grant('save', amount, 'resistance', 'shoulders')
+        elif section == 'amulet-of-natural-armor':
+            grant('natural-armor', amount, 'enhancement', 'throat')
+        elif section in ('boots-of-elvenkind', 'cloak-of-elvenkind', 'boots-of-striding-and-springing',
+                         'gloves-of-swimming-and-climbing'):
+            name = section.split('-')[0]
+            slot = {'boots': 'feet', 'cloak': 'shoulders', 'gloves': 'hands'}[name]
+            skills = {'boots-of-elvenkind': ['move-silently'], 'cloak-of-elvenkind': ['hide'],
+                      'boots-of-striding-and-springing': ['jump'], 'gloves-of-swimming-and-climbing': ['swim', 'climb']}
+            value = int(re.search(r'\+(\d+) competence bonus', description)[1])
+            for skill in skills[section]:
+                grant('skill:' + skill, value, 'competence', slot,
+                      requires={'itemHoodRaised': True} if section == 'cloak-of-elvenkind' else None)
+            if section == 'boots-of-striding-and-springing':
+                grant('land-speed', int(re.search(r'by (\d+) feet', description)[1]), 'enhancement', slot)
+        elif section == 'eyes-of-the-eagle':
+            value = int(re.search(r'\+(\d+) competence bonus on Spot checks', description)[1])
+            grant('skill:spot', value, 'competence', 'face')
+            item['pairedWear'] = dict(pieceCount=2, tooltipId='eyes-of-the-eagle-pair',
+                summary='The two lenses are equipped together in the face slot. The pair grants one competence bonus to Spot, not one bonus per lens. Carrying or removing the pair grants nothing. A single lens has separate dizziness and covered-eye rules that require table adjudication.',
+                partialWearResolution='table-confirmed')
+        elif section == 'ioun-stones' and variant_text:
+            numeric = re.fullmatch(r'\+(\d+) (enhancement|insight) bonus to (\w+)', variant_text)
+            if numeric:
+                value, bonus, stat = numeric.groups()
+                grant('ac' if stat == 'AC' else 'ability:' + ABILITY[stat], int(value), bonus,
+                      requires={'iounOrbitConfirmed': True})
+                item['orbitProfile'] = dict(maxDistanceFt=3, requiresActiveOrbit=True)
+        elif section in ('elixir-of-hiding', 'elixir-of-sneaking', 'elixir-of-swimming', 'elixir-of-vision'):
+            skill = {'hiding': 'hide', 'sneaking': 'move-silently', 'swimming': 'swim', 'vision': 'search'}[section.split('-')[-1]]
+            bonus, hours = map(int, re.search(r'\+(\d+) competence bonus on .+ checks? for (\d+) hour', description).groups())
+            item['timedDose'] = dict(duration=dict(unit='hour', amount=hours),
+                                     modifier=modifier('skill:' + skill, bonus, 'competence', id=item_id),
+                                     delivery='drink', consumes=True, actionPolicy='table-confirmed')
+            item['resolution'] = 'supported-workflow'
+        elif section in BOOKS:
+            hours = int(re.search(r'(\d+) hours over a minimum of six days', description)[1])
+            days = 6
+            item['readingProfile'] = dict(work=dict(unit='hour', amount=hours), minimumSpan=dict(unit='day', amount=days),
+                                          benefit=modifier('ability:' + BOOKS[section], amount, 'inherent'),
+                                          consumesMagic=True, resolution='confirmed-study')
+            item['resolution'] = 'supported-workflow'
+        elif section == 'boots-of-speed':
+            item['timedPower'] = dict(spellId='haste', action='free', budget=dict(unit='round', amount=10, per='day'),
+                                      consecutiveRequired=False, resolution='reference-only')
+        elif section == 'talisman-of-the-sphere':
+            line = headings[section][0]
+            continuation = text[line + 1]
+            metadata = text[line + 3]
+            school, caster, weight = re.fullmatch(r'Strong (\w+); CL (\d+)th; Weight (\d+) lb\.', metadata).groups()
+            item.update(weightLb=int(weight), aura=dict(strength='strong', schoolId=school, casterLevel=int(caster)),
+                        sphereControlProfile=dict(
+                            specificCursedItemId='sphere-of-annihilation', resolution='confirmed-control-check', requiresHeld=True,
+                            requiresArcaneSpellcasting=True, requiresConcentration=True,
+                            nonArcanePickupDamage=dict(dice=re.search(r'\b(\d+d\d+) points of damage', description)[1]),
+                            controlCheckMultiplierByTerm={'intelligenceBonus': 2, 'characterLevel': 2},
+                            maintenanceAfterControl=dict(unit='round', amount=2),
+                            failureToEstablishControl='sphere-moves-toward-wielder',
+                            talismanControlCanBeSuppressedOrCancelled=True,
+                            maintenanceSource=source(PROSE, line=line + 2)))
+            if 'every other round' not in continuation:
+                raise ValueError('Review Talisman maintenance cadence')
+        elif section == 'bag-of-holding':
+            i, weight, limit, volume = bags[key.removeprefix('bag-of-holding-')]
+            item.update(weightLb=weight, containerProfile=dict(contentsWeightLimitLb=limit,
+                        contentsVolumeLimitCuFt=volume, contentsCountTowardCarriedWeight=False,
+                        source=source(PROSE, line=i), resolution='reference-only'))

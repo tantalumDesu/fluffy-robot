@@ -15,18 +15,30 @@ A source-backed D&D 3.5 rules core for this campaign. It provides a generated JS
 | Character-sheet totals | Ability modifiers, AC, attacks, saves, skills, equipment fit, load, and type-based modifier stacking. | [`derived_stats.py`](tools/derived_stats.py), [`creature_size.py`](tools/creature_size.py), [`sheet_effects.py`](tools/sheet_effects.py) |
 | Items and inventory | Persistent item instances, nested containers, equipment, transfers, tracked storage, and dropped gear that stays visible until recovered or explicitly left behind. Mundane buying and selling use a shared purse; level-one generation has a separate shortlist. | [`item_custody.py`](tools/item_custody.py), [`item_purchase.py`](tools/item_purchase.py), [item lifecycle](item-lifecycle.md) |
 | Magic arms and armor | Compose supported weapons, armor, and shields from a base, material, and typed properties. Register them as loot without crafting prerequisites, or preview eligible crafting choices and sourced prices. Supported effects feed the sheet and selected encounter helpers. | [`magic_item_creation.py`](tools/magic_item_creation.py), [`composed_items.py`](tools/composed_items.py), [`item_combat.py`](tools/item_combat.py) |
+| Magic accessories and wondrous items | Source-linked catalogue; supported passive gear, immediate wand/staff powers, single-use scrolls and doses, metamagic rods, wondrous elixirs and tome study. Unresolved items remain reference-only or require confirmed outcomes. | [Activation design](magic-item-activation-design.md), [wondrous workflows](integration-guide.md#wondrous-item-definitions-and-effects) |
+| Specific cursed loot | Grant through normal custody with a DM-chosen apparent name. A player inventory view hides true definition details until a confirmed reveal; automated identification and curse triggers are not general features yet. | [Concealed loot](integration-guide.md#dm-loot-and-concealed-item-identities), [`loot_visibility.py`](tools/loot_visibility.py) |
 | Equipment and transport | Primary/offhand equipment slots, two-weapon routines, physical damage types, shield bashes and spikes, masterwork and material effects, contextual skill tools, pack loads, and vehicle payloads. | [`equipment_slots.py`](tools/equipment_slots.py), [`damage_types.py`](tools/damage_types.py), [`locked_gauntlet.py`](tools/locked_gauntlet.py), [`pack_animals.py`](tools/pack_animals.py), [`vehicle_load.py`](tools/vehicle_load.py), [`animal_training.py`](tools/animal_training.py) |
 | Familiars and animal companions | Shared creature definitions, separate acquisition and advancement, Improved Familiar eligibility, and companion bond, release, and replacement. | [`companion_sheet.py`](tools/companion_sheet.py), [`improved_familiars.py`](tools/improved_familiars.py), [`animal_companions.py`](tools/animal_companions.py) |
 | Mounted play | Riding and driven draft assignments, tack and load checks, mounted actions, and Paladin mount calling, dismissal, and gear access. | [`mounted.py`](tools/mounted.py), [`mounted_encounter.py`](tools/mounted_encounter.py), [`paladin_mount.py`](tools/paladin_mount.py) |
 | Spellcasting | Per-class slots, preparation and recovery, metamagic, casting plans, and arcane spell failure from worn armor and shields. | [`spellcasting.py`](tools/spellcasting.py), [`effect_state.py`](tools/effect_state.py) |
-| Encounters and conditions | Turn budgets, cast timing, removable condition overrides, condition transitions, and supported spell cures. | [`game_time.py`](tools/game_time.py), [`encounter_conditions.py`](tools/encounter_conditions.py), [`condition_rules.py`](tools/condition_rules.py), [`condition_cures.py`](tools/condition_cures.py) |
+| Encounters and conditions | Turn budgets and cast timing, campaign time chunks that stop at deadlines, encounter-to-downtime handoff, and supported condition transitions and cures. | [`game_time.py`](tools/game_time.py), [`encounter_conditions.py`](tools/encounter_conditions.py), [`condition_rules.py`](tools/condition_rules.py), [`condition_cures.py`](tools/condition_cures.py) |
 | Damage, healing, and drain | HP and temporary HP, typed DR and bypass, energy defenses, nonlethal damage, stabilization, and negative-level or restoration bookkeeping. | [`injury.py`](tools/injury.py), [`damage_reduction.py`](tools/damage_reduction.py), [`negative_levels.py`](tools/negative_levels.py), [`drain_history.py`](tools/drain_history.py) |
 
-## What’s next
+## Development direction
 
-**Rings, wands, rods, and staffs** are the next item families. Start with a worn ring to test slot eligibility and passive effect removal, then use a wand to test activation and charges independently of the wielder’s spell slots. Reuse item custody, effect stacking, and the encounter clock rather than introducing a second inventory or spell ledger.
+Build toward a campaign application with dynamic sheet explanations and a DM
+layer for granting loot, choosing apparent names, and adjudicating discovery.
+Keep definitions and references in the core; keep private item identities and
+live encounter state in campaign ledgers. The current masking helper is not an
+authenticated DM service or a complete player-safe sheet.
 
-Magic arms and armor already have source-backed loot composition and pricing previews. Crafting jobs do not yet spend supplies or XP. Some properties still need encounter resolution or remain reference-only; see the [magic item design](magic-item-creation-design.md) and [canon audit](CANON-AUDIT.md).
+- Extend timing integration for delayed item activation, initiative reactions,
+  summoning, recurring healing and other source-specific deadlines.
+- Expand named item coverage, curse triggers and identification. Track missing
+  intelligent, general cursed, artifact and epic magic-item sources in
+  [pending rules](pending-rules.md).
+- Keep magic-item checkout and crafting jobs separate from found loot and
+  read-only quotes. Crafting does not yet spend supplies or XP.
 
 **The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient’s sheet. Effects beyond the recipient or without a sheet-number change keep their source text for player and DM adjudication. Explicit helpers can calculate outcomes from facts the table supplies; typed data alone doesn’t authorize an effect. Record one-off rulings in character or encounter state, not in shared canon.
 
@@ -34,13 +46,14 @@ Magic arms and armor already have source-backed loot composition and pricing pre
 
 ## Refresh and verify
 
-From the repository root, with Python 3.9 or later:
+From the repository root, with Python 3.9 or later (local verification only; no GitHub Actions):
 
 ```sh
 python tools/organize_core.py                    # Refresh generated data
 python tools/organize_core.py --check            # Check that it is up to date
 python tools/audit_core.py                       # Check structure and references
 python tools/source_audit.py                     # Compare retained text against TXT sources
+python tools/normalize_templates.py --check     # Verify standalone template data
 python -m unittest discover -s tools             # Run the tests
 ```
 
@@ -60,4 +73,5 @@ Before adding a field to `dnd-core.json`, check whether another record already o
 - [Item lifecycle rules](item-lifecycle.md) — identity, ownership transfer, and recovery of dropped items.
 - [Rules pending an implementation decision](pending-rules.md) — provisional rules and decisions still open.
 - [Item custody design](item-custody-design.md) — inventory locations, ownership, equipment, containers, and absent mounts.
-- [Magic item creation draft](magic-item-creation-design.md) — recipe composition, eligibility, pricing, and crafting lifecycle.
+- [Magic item creation design](magic-item-creation-design.md) — recipe composition, eligibility, pricing, and crafting lifecycle.
+- [Magic accessory and activation plan](magic-item-activation-design.md) — rings, potions, scrolls, wands, staffs, and rods.

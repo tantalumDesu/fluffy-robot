@@ -12,6 +12,8 @@ if __package__:
     from .item_skill_tools import catalog as skill_tool_catalog
     from .item_weapon_rules import catalog as item_weapon_catalog
     from .magic_item_catalog import catalog as magic_item_creation_catalog
+    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog
+    from .magic_item_prices import _coins as magic_price_coins
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
     from .spellbooks import spellbook_catalog
@@ -37,7 +39,10 @@ if __package__:
     from .negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
     from .pack_animals import beasts, capacity_from_prose
     from .progression_rules import continuity_rules, progression_rules, spell_swap_rules
-    from .game_time import SECONDS, casting_timing, duration_timing
+    from .game_time import casting_timing, duration_timing, timing_catalog
+    from .timing_audit import catalog as timing_audit_catalog, usage_index
+    from .wondrous_items import link_wondrous
+    from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .spellcasting import metamagic_catalog
     from .sheet_effects import catalogs
 else:
@@ -45,6 +50,8 @@ else:
     from item_skill_tools import catalog as skill_tool_catalog
     from item_weapon_rules import catalog as item_weapon_catalog
     from magic_item_catalog import catalog as magic_item_creation_catalog
+    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog
+    from magic_item_prices import _coins as magic_price_coins
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
     from spellbooks import spellbook_catalog
@@ -70,7 +77,10 @@ else:
     from negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
     from pack_animals import beasts, capacity_from_prose
     from progression_rules import continuity_rules, progression_rules, spell_swap_rules
-    from game_time import SECONDS, casting_timing, duration_timing
+    from game_time import casting_timing, duration_timing, timing_catalog
+    from timing_audit import catalog as timing_audit_catalog, usage_index
+    from wondrous_items import link_wondrous
+    from specific_cursed_items import catalog as specific_cursed_item_catalog
     from spellcasting import metamagic_catalog
     from sheet_effects import catalogs
 
@@ -454,7 +464,7 @@ def build(old):
     for key in ('generatedAt', 'revisedAt', 'revision', 'placeholders', 'countDefinitions',
                 'schema', 'validation', 'counts', 'legacySchema', 'legacyValidation', 'legacyCounts'):
         meta.pop(key, None)
-    meta['schemaNote'] = 'Schema version 2; see README.md for consumer paths and automation coverage.'
+    meta['schemaNote'] = 'Schema version 2; see integration-guide.md for consumer paths and README.md for automation boundaries. Campaign state is separate.'
     groups['mechanics']['lookups'] = {key: value for key, value in lookups.items() if key != 'bonusSpellsTable'}
     for rule in groups['mechanics']['rules']:
         if rule['id'] == 'ability-modifiers-and-bonus-spells':
@@ -568,9 +578,8 @@ def build(old):
                                 automaticInscriptionForWizardTrack=True, preferReceivingListLevel=True),
     }
     groups['magic']['metamagicByFeatId'] = metamagic_catalog(feat_records)
-    groups['mechanics']['timing'] = dict(secondsByUnit=SECONDS, source=source('TIMING.txt'),
-        regularTurn={'standard': 1, 'move': 1, 'fullRoundReplacesBoth': True},
-        surpriseTurn={'standardOrMove': 1}, freeActions='dm-limited')
+    groups['mechanics']['timing'] = timing_catalog(source)
+    groups['mechanics']['timing'].update(timing_audit_catalog(lines, source, slug, classes, spells))
     groups['magic']['spellRecoveryByClassId'] = {
         class_id: dict(restHours=int(rest), preparationMinutes=int(preparation), scheduledDailyTime=scheduled == 'yes',
                        recentUseHours=8, source=source('TIMING.txt', line=line))
@@ -738,6 +747,7 @@ def build(old):
             race[block] = {key: value for key, value in race[block].items() if key != 'size'}
         races.append(race)
     groups['progression']['races'] = races
+    groups["mechanics"]["timing"]["usageIndex"] = usage_index(classes, races)
     companions = index(dict({key: value for key, value in creature.items() if key not in ('size', 'combatTrained')},
                             sizeId=creature['size'], naturalWeapons=creature_roster(creature.get('statBlockText', '')),
                             pounceNaturalWeapons=pounce_roster(creature.get('statBlockText', ''))) for creature in [*creatures(), *beasts(lines), *beasts(lines, war_mounts=True), *beasts(lines, unusual_mounts=True)])
@@ -745,6 +755,27 @@ def build(old):
     items = index(equipment())
     annotate_divine_focus_items(items, groups['magic']['componentRules'])
     equipment_slots = equipment_rules(items, lines, source)
+    wondrous_tables = wondrous_catalog(lines, source, slug, magic_price_coins)
+    link_wondrous(wondrous_tables, items, lines, source, slug)
+    cursed_items = specific_cursed_item_catalog(lines, source, slug, magic_price_coins)
+    for key, curse in cursed_items.items():
+        item_id = curse['itemId'] = 'magic:cursed:' + key
+        items[item_id] = dict(id=item_id, name=curse['name'], kind='magic-accessory', family='specific-cursed',
+                              specificCursedItemId=key, source=curse['source'], resolution='reference-only')
+        if 'weightLb' in curse:
+            items[item_id]['weightLb'] = curse['weightLb']
+
+    accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
+    accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)
+    accessory_tables["spellTriggerSkillRule"] = trigger_skill_rule(lines, source)
+    link_definitions(accessory_tables, groups['magic']['spells'], items, lines, source, slug,
+                     [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
+    link_named_items(accessory_tables, groups["magic"]["spells"], items, lines, source, slug,
+                     [slot for slot in equipment_slots["bodySlotIds"] if slot.startswith("ring-")],
+                     groups["effects"]["spellEffectsBySpellId"])
+    link_spell_stock(accessory_tables, items)
+    link_metamagic_rods(accessory_tables, items, lines, source, slug, groups["magic"]["metamagicByFeatId"])
+    link_reference_accessories(accessory_tables, items, lines, source, slug)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']
     gauntlet['arcaneSpellFailurePercent'] = None  # Hand restriction, not a blanket caster penalty.
@@ -868,7 +899,7 @@ def build(old):
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records},
-                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarAdvancement': list(advancement('FAMILIARS.txt', ('naturalArmorAdjustment', 'intelligence'))),

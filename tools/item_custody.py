@@ -241,6 +241,8 @@ def inventory_for(core, state, actor_id, *, unavailable_actor_ids=()):
             dropped.append(key)
         if root.get('stored') and actor_id in (item['currentOwnerId'], root.get('storedByActorId')):
             stored.append(key)
+    equipment = equipment_for(state, actor_id, unavailable_actor_ids=unavailable_actor_ids)
+    worn_slots = {entry['instanceId']: entry.get('slotId') for entry in equipment}
     for key in (*carried, *dropped, *stored):
         item_id = items[key]['itemId']
         definition = core['inventory']['itemsById'][item_id]
@@ -248,10 +250,21 @@ def inventory_for(core, state, actor_id, *, unavailable_actor_ids=()):
             magic[key] = dict(itemId=item_id, baseItemId=definition['baseItemId'],
                               effectIds=definition['magicEffectIds'], materialId=definition['magicMaterialId'],
                               manualPropertyIds=definition['manualPropertyIds'])
+        elif definition['kind'] == 'magic-accessory':
+            usage = items[key]['state']
+            magic[key] = dict(itemId=item_id, resolution=definition.get('resolution', 'supported-workflow'),
+                              source=definition['source'])
+            if 'pairedWear' in definition:
+                worn = worn_slots.get(key) in definition['allowedSlotIds']
+                magic[key].update(pairWorn=worn, pieceCount=definition['pairedWear']['pieceCount'],
+                                  modifiers=[grant['modifier'] for grant in definition['itemGrants']] if worn else [])
+            for field in ('remainingCharges', 'consumed', 'metamagicRodUsage'):
+                if field in usage:
+                    magic[key][field] = deepcopy(usage[field])
     return dict(magicItemsByInstanceId=magic, carriedInstanceIds=carried, droppedInstanceIds=dropped, storedInstanceIds=stored, purse=purse_for(core, state, actor_id),
                 knownCarriedWeightLb=float(weight), carriedWeightLb=None if unknown or not available else float(weight),
                 unknownWeightInstanceIds=unknown, carrierAvailable=available,
-                equipment=equipment_for(state, actor_id, unavailable_actor_ids=unavailable_actor_ids))
+                equipment=equipment)
 
 
 def transition_mount_inventory(core, history, mount_state, inventory_state, event, *, drop_location_id=None, **context):

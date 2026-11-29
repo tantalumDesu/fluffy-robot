@@ -1,23 +1,20 @@
-# Magic item creation — implementation draft
+# Magic item creation — composition and job design
 
 The target is a recipe-driven creator: select a base definition, choose a
 compatible material, then add or upgrade magical effects as permitted by the
-recipe. This is broader than a catalogue of finished named items. The
-transcribed rules will determine legal recipes and choices, not the fixture
-values in the tests.
+recipe. This is broader than a catalogue of finished named items. Legal choices come from the transcribed canon, not test fixtures.
 
 ## Available now
 
-`dnd-core.json` populates `inventory.magicItemCreation` from the four magic
-item sources. It includes weapon and armor/shield recipes, enhancement tiers,
+`dnd-core.json` populates `inventory.magicItemCreation` from the magic creation, arms, armor, and material rules and their price tables. It includes weapon and armor/shield recipes, enhancement tiers,
 crafting economy parameters, and special-ability and material references.
 Entries marked `reference` are not selectable until their behavior is wired. `tools.magic_item_creation.preview_creation`
 accepts a base, selections, and known creator facts. It returns per-option
 blocker and missing-fact IDs, plus a proposed composition. Its `canCraft`
-remains false even when fixture options compose successfully. The
+remains false even when a proposal is eligible. The
 `magic-item-creation` tooltip displays the proposal without spending anything.
 
-## Build out after transcription
+## Composition contract and remaining crafting work
 
 1. **Parse choices and prerequisites.** Keep material compatibility and physical
    profile overrides in one record per material. Keep magical effects and
@@ -43,7 +40,7 @@ remains false even when fixture options compose successfully. The
    so removal and transfer stop passive effects. Activation and charged effects
    need their own resolver, separate from crafting.
 
-The first end-to-end regression should craft or upgrade a weapon with a legal
+When job transactions are implemented, an end-to-end regression should craft or upgrade a weapon with a legal
 material and enhancement, reject incompatible options, then equip and transfer
 it without duplicating the item or its benefits.
 
@@ -64,9 +61,10 @@ adamantine, and dragonhide. For material eligibility, supply the relevant confir
 not infer construction from a name. Darkwood shield and mithral armor/shield
 effects now project; adamantine weapons expose their object-hardness threshold
 and adamantine armor projects DR. Dragonhide exposes masterwork and nonmetal
-armor traits; validate hide origin and size at the table. Extra damage dice, activation, ammunition use, double-weapon
-head-by-head construction, named magic item definitions, and crafting jobs
-remain separate work. Cost ratios are used by the read-only price quote,
+armor traits; validate hide origin and size at the table. Supported weapon
+properties already project extra dice and selected activation. Ammunition,
+double-weapon heads, named arms and armor, and crafting jobs remain separate
+work. Accessory activations have their own workflow, not a crafting side effect. Cost ratios are used by the read-only price quote,
 not by a crafting transaction.
 
 ## Transcribed arms and armor price tables

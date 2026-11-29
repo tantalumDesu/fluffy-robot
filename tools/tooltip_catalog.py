@@ -86,6 +86,15 @@ def build_tooltips(core):
         'worn-equipment-profile': ('Fitted equipment', '/inventory/equipmentSizeRules',
                                    ('armorCheckPenalty', 'maxDexBonus', 'arcaneSpellFailurePercent',
                                     'effectiveArmorBand', 'nonmetalArmor')),
+        'campaign-time-advance': ('Advance campaign time', '/mechanics/timing/campaignAdvance',
+                                 ('gameSeconds', 'dayId', 'elapsedSeconds', 'remainingSeconds',
+                                  'requestedGameSeconds', 'dueDeadlines')),
+        'wondrous-item-use': ('Wondrous item', '/inventory/wondrousItemTables',
+                              ('itemId', 'itemInstanceId', 'recipientId', 'expiry', 'modifier', 'resolution', 'source')),
+        'magic-item-use': ('Use a magic item', '/inventory/magicAccessoryTables',
+                           ('spellId', 'powerId', 'casterLevel', 'saveDc', 'action', 'provokes',
+                            'chargeCost', 'remainingCharges', 'activationCheck', 'blockerIds',
+                            'casterLevelCheckDc', 'arcaneSpellFailureApplies', 'qualifierText', 'source')),
         'magic-item-defenses': ('Magic item defenses', '/inventory/magicItemCreation/effectsById',
                                 ('energyResistance', 'fortificationPercent', 'spellResistance', 'sources')),
         'magic-full-attack': ('Extra full-attack options', '/inventory/magicItemCreation/effectsById/weapon-speed',
@@ -129,6 +138,13 @@ def build_tooltips(core):
         entries[key] = dict(title=title, kind='projection', corePath=path,
                             fields=[dict(path='/' + field.replace('.', '/'), label=_label(field.split('.')[-1]))
                                     for field in fields])
+    eyes_path = '/inventory/itemsById/magic:wondrous:eyes-of-the-eagle'
+    if 'magic:wondrous:eyes-of-the-eagle' in core['inventory']['itemsById']:
+        entries['eyes-of-the-eagle-pair'] = dict(title='Eyes of the Eagle: matched lenses', kind='projection',
+            corePath=eyes_path + '/pairedWear', textPath=eyes_path + '/pairedWear/summary',
+            sourcePath=eyes_path + '/source', fields=[
+                dict(path='/pairWorn', label='Pair worn'), dict(path='/pieceCount', label='Lenses in set'),
+                dict(path='/modifiers/0/amount', label='Active Spot competence bonus')])
     return dict(version=1, byId=entries)
 
 

@@ -45,17 +45,17 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
     for effect in effects:
         if effect['operation'] != 'temporary-hp':
             continue
-        amount = effect.get('amount', 0)
+        pool_amount = effect.get('amount', 0)
         if 'dice' in effect:
             count, sides = map(int, effect['dice'].split('d'))
             for _ in range(count):
                 result = roll_die(sides)
                 if type(result) is not int or not 1 <= result <= sides:
                     raise ValueError('Die roll out of range')
-                amount += result
+                pool_amount += result
         if 'casterLevelBonusMax' in effect:
-            amount += min(caster_level, effect['casterLevelBonusMax'])
-        pools[effect['id']] = amount
+            pool_amount += min(caster_level, effect['casterLevelBonusMax'])
+        pools[effect['id']] = pool_amount
     expiry = ({'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
               {'expiresAtRound': now + SECONDS[duration['unit']] // SECONDS['round'] * amount})
     return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools, **expiry)]

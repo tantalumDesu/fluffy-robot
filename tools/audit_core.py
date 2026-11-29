@@ -88,7 +88,16 @@ def audit(core):
     tool_rules = item_rules['skillTools']['byItemId']
     skill_ids = {skill['id'] for skill in records_by_domain['skills']}
     magic_options = item_rules['magicItemCreation']['effectsById']
+    wondrous = item_rules['wondrousItemTables']
+    wondrous_rows = wondrous['rowsById']
     errors = {
+        'danglingWondrousItemIds': sorted({row['itemId'] for row in wondrous_rows.values()}
+                                          - item_rules['itemsById'].keys()),
+        'danglingWondrousTierRowIds': sorted({key for tier in wondrous['tiersById'].values()
+                                            for key in tier['rowIds']} - wondrous_rows.keys()),
+        'danglingWondrousDescriptionFamilyIds': sorted({item['descriptionFamilyId']
+            for item in item_rules['itemsById'].values() if item.get('family') == 'wondrous'
+            and 'descriptionFamilyId' in item} - wondrous['descriptionFamiliesById'].keys()),
         'danglingSkillToolItemIds': sorted(tool_rules.keys() - item_rules['itemsById'].keys()),
         'danglingSkillToolSkillIds': sorted({row['skillId'] for rows in tool_rules.values() for row in rows}
                                            - skill_ids - {'*'}),

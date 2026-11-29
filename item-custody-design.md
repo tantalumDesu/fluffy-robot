@@ -47,37 +47,28 @@ no expiry timer. Keep that choice on the sheet for now, with room to restrict
 it to the DM later. If a dropped container has contents, expose them before
 confirming removal so nothing is silently lost.
 
-## Suggested first test
+## Verified lifecycle and current limits
 
-Move loaded saddlebags from a character to a beast of burden and then to a
-Paladin mount. Check ownership, nested weight, and removal of stale equipment
-assignments. Dismiss and recall the Paladin mount; verify access switches off
-and on with no changes to item IDs or charges. Then verify that confirmed death
-places the bags and their intact contents at the drop location. Leave reach,
-terrain, and pickup adjudication to confirmed table inputs for this first slice.
+[Custody tests](tools/test_item_custody.py) move nested gear from a character to
+an ordinary puller and then a Paladin mount. They check that dismissal hides
+the mount’s gear, recall restores access, and death leaves the container and
+its contents at a confirmed world location. The ledger also handles mundane
+purchases and sales, a copper-valued purse, tracked storage, and explicit
+leave-behind. It does not guess reach or detailed container and cargo limits.
 
-## Implementation status
+Magic arms and armor use the ledger for composed loot. Immediate magic item
+uses share inventory, encounter actions and effect state, and timed wondrous
+items and tomes keep their own item or recipient state. Read-only crafting
+previews do not spend resources or finish an item.
 
-The persistent ledger, catalogue purchases, equipment assignments, nested
-custody, dropped sheet views, manual leave-behind, and Paladin-mount custody
-bridge are implemented in `tools/item_custody.py`. The general magic item
-catalogue, activation and charge rules, and detailed container, world-access,
-and cargo constraints are follow-on work. Instance state can hold persistent
-data but is not an activation engine.
+## Next: DM-facing custody and delayed transactions
 
-## Next priority: magic item effects
+Specific cursed loot uses ordinary item instances and can have a DM-selected
+apparent name, just like other loot. The allowlisted player inventory is the
+only current masked view; raw equipment, sheet and ledger data remain private.
+A future DM service should authorize state changes and decide whether reveals
+are shared or per observer. Equipping alone is not a universal reveal trigger.
 
-1. **+1 longsword:** add a distinct catalogue definition that references the
-   ordinary longsword and owns its enhancement, not a copy of the physical
-   profile. Confirm attack and weapon damage while wielded, including after a
-   definition swap and transfer. Do not bake the modifier into the instance.
-2. **Ring of protection:** make its allowed slot explicit; project its deflection
-   bonus only when worn there, using the existing stacking rules. Test taking
-   it off, dropping it, and equipping two sources of the same bonus type.
-3. Give both a tooltip that explains the source instance, applicable bonus,
-   and why a carried but unequipped item grants nothing. Then use a wand to
-   test charge spending and effect duration independently of spell slots.
-
-Defer mass catalogue import, crafting, and physical coin custody until these
-slices establish the contracts. Do not change the item ledger's identity or
-ownership semantics to implement a magical bonus.
+Delayed activation and crafting jobs should use the shared campaign clock and
+coherent state commits; never create a second inventory or change identity to
+spend uses. Physical coin custody is out of scope.
