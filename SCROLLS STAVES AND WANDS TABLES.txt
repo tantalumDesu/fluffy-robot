@@ -457,6 +457,365 @@ wail of the banshee	3,825 gp
 weird	3,825 gp	
 wish	28,825 gp	Assumes no material component cost in excess of 10,000 gp and no XP cost in excess of 5,000 XP. 
 
+Table: DIVINE SPELL SCROLLS
+0-Level Divine Spells		
+Spell	Market Price	
+create water	12 gp 5 sp	
+cure minor wounds	12 gp 5 sp	
+detect magic	12 gp 5 sp	
+detect poison	12 gp 5 sp	
+flare	12 gp 5 sp	
+guidance	12 gp 5 sp	
+inflict minor wounds	12 gp 5 sp	
+know direction	12 gp 5 sp	
+light	12 gp 5 sp	
+mending	12 gp 5 sp	
+purify food and drink	12 gp 5 sp	
+read magic	12 gp 5 sp	
+resistance	12 gp 5 sp	
+virtue	12 gp 5 sp	
+
+1st-Level Divine Spells		
+Spell	Market Price	
+alarm	100 gp	
+bane	25 gp	
+bless	25 gp	
+bless water	50 gp	
+bless weapon	100 gp	
+calm animals	25 gp	
+cause fear	25 gp	
+charm animal	25 gp	
+command	25 gp	
+comprehend languages	25 gp	
+cure light wounds	25 gp	
+curse water	50 gp	
+deathwatch	25 gp	
+detect animals or plants	25 gp	
+detect chaos/evil/good/law	25 gp	
+detect snares and pits	25 gp	
+detect undead	25 gp	
+divine favor	25 gp	
+doom	25 gp	
+endure elements	25 gp	
+entangle	25 gp	
+entropic shield	25 gp	
+faerie fire	25 gp	
+goodberry	25 gp	
+hide from animals	25 gp	
+hide from undead	25 gp	
+inflict light wounds	25 gp	
+jump	25 gp	
+longstrider	25 gp	
+magic fang	25 gp	
+magic stone	25 gp	
+magic weapon	25 gp	
+obscuring mist	25 gp	
+pass without trace	25 gp	
+produce flame	25 gp	
+protection from chaos/evil/good/law	25 gp	
+remove fear	25 gp	
+sanctuary	25 gp	
+shield of faith	25 gp	
+shillelagh	25 gp	
+speak with animals	25 gp	
+summon monster I	25 gp	
+summon nature’s ally I	25 gp	
+
+2nd-Level Divine Spells		
+Spell	Market Price	
+animal messenger	150 gp	
+animal trance	150 gp	
+augury	175 gp	
+barkskin	150 gp	
+bear’s endurance	150 gp	
+bull’s strength	150 gp	
+calm emotions	150 gp	
+cat’s grace	150 gp	
+chill metal	150 gp	
+consecrate	200 gp	
+cure moderate wounds	150 gp	
+darkness	150 gp	
+death knell	150 gp	
+delay poison	150 gp	
+desecrate	200 gp	
+eagle’s splendor	150 gp	
+enthrall	150 gp	
+find traps	150 gp	
+fire trap	175 gp	
+flame blade	150 gp	
+flaming sphere	150 gp	
+fog cloud	150 gp	
+gentle repose	150 gp	
+gust of wind	150 gp	
+heat metal	150 gp	
+hold animal	150 gp	
+hold person	150 gp	
+inflict moderate wounds	150 gp	
+make whole	150 gp	
+owl’s wisdom	150 gp	
+reduce animal	150 gp	
+remove paralysis	150 gp	
+resist energy	150 gp	
+restoration, lesser	150 gp	
+shatter	150 gp	
+shield other	150 gp	
+silence	150 gp	
+snare	150 gp	
+soften earth and stone	150 gp	
+sound burst	150 gp	
+speak with plants	150 gp	
+spider climb	150 gp	
+spiritual weapon	150 gp	
+status	150 gp	
+summon monster II	150 gp	
+summon nature’s ally II	150 gp	
+summon swarm	150 gp	
+tree shape	150 gp	
+undetectable alignment	150 gp	
+warp wood	150 gp	
+wood shape	150 gp	
+zone of truth	150 gp	
+
+3rd-Level Divine Spells		
+Spell	Market Price	
+animate dead	625 gp	
+bestow curse	375 gp	
+blindness/deafness	375 gp	
+call lightning	375 gp	
+contagion	375 gp	
+continual flame	425 gp	
+create food and water	375 gp	
+cure serious wounds	375 gp	
+darkvision	375 gp	
+daylight	375 gp	
+deeper darkness	375 gp	
+diminish plants	375 gp	
+dispel magic	375 gp	
+dominate animal	375 gp	
+glyph of warding	575 gp	
+heal mount	375 gp	
+helping hand	375 gp	
+inflict serious wounds	375 gp	
+invisibility purge	375 gp	
+locate object	375 gp	
+magic circle against chaos/evil/good/law	375 gp	
+magic fang, greater	375 gp	
+magic vestment	375 gp	
+meld into stone	375 gp	
+neutralize poison	375 gp	
+obscure object	375 gp	
+plant growth	375 gp	
+prayer	375 gp	
+protection from energy	375 gp	
+quench	375 gp	
+remove blindness/deafness	375 gp	
+remove curse	375 gp	
+remove disease	375 gp	
+searing light	375 gp	
+sleet storm	375 gp	
+snare	375 gp	
+speak with dead	375 gp	
+speak with plants	375 gp	
+spike growth	375 gp	
+stone shape	375 gp	
+summon monster III	375 gp	
+summon nature’s ally III	375 gp	
+water breathing	375 gp	
+water walk	375 gp	
+wind wall	375 gp	
+
+4th-Level Divine Spells		
+Spell	Market Price	
+air walk	700 gp	
+antiplant shell	700 gp	
+blight	700 gp	
+break enchantment	700 gp	
+command plants	700 gp	
+control water	700 gp	
+cure critical wounds	700 gp	
+death ward	700 gp	
+dimensional anchor	700 gp	
+discern lies	700 gp	
+dismissal	700 gp	
+divination	725 gp	
+divine power	700 gp	
+freedom of movement	700 gp	
+giant vermin	700 gp	
+holy sword	700 gp	
+imbue with spell ability	700 gp	
+inflict critical wounds	700 gp	
+magic weapon, greater	700 gp	
+nondetection	750 gp	
+planar ally, lesser	1,200 gp	
+poison	700 gp	
+reincarnate	700 gp	
+repel vermin	700 gp	
+restoration	800 gp	
+rusting grasp	700 gp	
+sending	700 gp	
+spell immunity	700 gp	
+spike stones	700 gp	
+summon monster IV	700 gp	
+summon nature’s ally IV	700 gp	
+tongues	700 gp	
+tree stride	700 gp	
+
+5th-Level Divine Spells		
+Spell	Market Price	Special
+animal growth	1,125 gp	
+atonement	3,625 gp	
+awaken	2,375 gp	
+baleful polymorph	1,125 gp	
+break enchantment	1,125 gp	
+call lightning storm	1,125 gp	
+command, greater	1,125 gp	
+commune	1,625 gp	
+commune with nature	1,125 gp	
+control winds	1,125 gp	
+cure light wounds, mass	1,125 gp	
+dispel chaos/evil/good/law	1,125 gp	
+disrupting weapon	1,125 gp	
+flame strike	1,125 gp	
+hallow	6,125 gp	Allows for a spell of up to 4th level to be tied to the hallowed or unhallowed area.
+ice storm	1,125 gp	
+inflict light wounds, mass	1,125 gp	
+insect plague	1,125 gp	
+mark of justice	1,125 gp	
+plane shift	1,125 gp	
+raise dead	6,125 gp	
+righteous might	1,125 gp	
+scrying	1,125 gp	
+slay living	1,125 gp	
+spell resistance	1,125 gp	
+stoneskin	1,375 gp	
+summon monster V	1,125 gp	
+summon nature’s ally V	1,125 gp	
+symbol of pain	2,125 gp	
+symbol of sleep	2,125 gp	
+transmute mud to rock	1,125 gp	
+transmute rock to mud	1,125 gp	
+true seeing	1,375 gp	
+unhallow	6,125 gp	Allows for a spell of up to 4th level to be tied to the hallowed or unhallowed area.
+wall of fire	1,125 gp	
+wall of stone	1,125 gp	
+wall of thorns	1,125 gp	
+
+6th-Level Divine Spells		
+Spell	Market Price	Special
+animate objects	1,650 gp	
+antilife shell	1,650 gp	
+banishment	1,650 gp	
+bear’s endurance, mass	1,650 gp	
+blade barrier	1,650 gp	
+bull’s strength, mass	1,650 gp	
+cat’s grace, mass	1,650 gp	
+create undead	1,650 gp	
+cure moderate wounds, mass	1,650 gp	
+dispel magic, greater	1,650 gp	
+eagle’s splendor, mass	1,650 gp	
+find the path	1,650 gp	
+fire seeds	1,650 gp	
+forbiddance	4,650 gp1	Assumes an area equivalent to one 60-foot cube.
+geas/quest	1,650 gp	
+glyph of warding, greater	1,650 gp	
+harm	1,650 gp	
+heal	1,650 gp	
+heroes’ feast	1,650 gp	
+inflict moderate wounds, mass	1,650 gp	
+ironwood	1,650 gp	
+liveoak	1,650 gp	
+move earth	1,650 gp	
+owl’s wisdom, mass	1,650 gp	
+planar ally	2,400 gp	
+repel wood	1,650 gp	
+spellstaff	1,650 gp	
+stone tell	1,650 gp	
+summon monster VI	1,650 gp	
+summon nature’s ally VI	1,650 gp	
+symbol of fear	2,650 gp	
+symbol of persuasion	6,650 gp	
+transport via plants	1,650 gp	
+undeath to death	2,150 gp	
+wind walk	1,650 gp	
+word of recall	1,650 gp	
+
+7th-Level Divine Spells		
+Spell	Market Price	
+animate plants	2,275 gp	
+blasphemy	2,275 gp	
+changestaff	2,275 gp	
+control weather	2,275 gp	
+creeping doom	2,275 gp	
+cure serious wounds, mass	2,275 gp	
+destruction	2,275 gp	
+dictum	2,275 gp	
+ethereal jaunt	2,275 gp	
+holy word	2,275 gp	
+inflict serious wounds, mass	2,275 gp	
+refuge	3,775 gp	
+regenerate	2,275 gp	
+repulsion	2,275 gp	
+restoration, greater	4,775 gp	
+resurrection	12,275 gp	
+scrying, greater	2,275 gp	
+summon monster VII	2,275 gp	
+summon nature’s ally VII	2,275 gp	
+sunbeam	2,275 gp	
+symbol of stunning	7,275 gp	
+symbol of weakness	7,275 gp	
+transmute metal to wood	2,275 gp	
+word of chaos	2,275 gp	
+
+8th-Level Divine Spells		
+Spell	Market Price	
+animal shapes	3,000 gp	
+antimagic field	3,000 gp	
+cloak of chaos	3,000 gp	
+control plants	3,000 gp	
+create greater undead	3,600 gp	
+cure critical wounds, mass	3,000 gp	
+dimensional lock	3,000 gp	
+discern location	3,000 gp	
+earthquake	3,000 gp	
+finger of death	3,000 gp	
+fire storm	3,000 gp	
+holy aura	3,000 gp	
+inflict critical wounds, mass	3,000 gp	
+planar ally, greater	5,500 gp	
+repel metal or stone	3,000 gp	
+reverse gravity	3,000 gp	
+shield of law	3,000 gp	
+spell immunity, greater	3,000 gp	
+summon monster VIII	3,000 gp	
+summon nature’s ally VIII	3,000 gp	
+sunburst	3,000 gp	
+symbol of death	8,000 gp	
+symbol of insanity	8,000 gp	
+unholy aura	3,000 gp	
+whirlwind	3,000 gp	
+
+9th-Level Divine Spells		
+Spell	Market Price	Special
+antipathy	3,825 gp	
+astral projection	4,870 gp	
+elemental swarm	3,825 gp	
+energy drain	3,825 gp	
+etherealness	3,825 gp	
+foresight	3,825 gp	
+gate	8,825 gp	
+heal, mass	3,825 gp	
+implosion	3,825 gp	
+miracle	28,825 gp	Assumes powerful request but no expensive material components in excess of 100 gp and no additional XP cost.
+regenerate	3,825 gp	
+shambler	3,825 gp	
+shapechange	3,825 gp	
+soul bind	3,825 gp	
+storm of vengeance	3,825 gp	
+summon monster IX	3,825 gp	
+summon nature’s ally IX	3,825 gp	
+sympathy	5,325 gp	
+true resurrection	28,825 gp	
+
 Table: STAFFS		
 Staff	Market Price
 Charming	16,500 gp
