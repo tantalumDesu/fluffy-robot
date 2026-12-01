@@ -402,15 +402,25 @@ penalized and exempted classes so the -20% is auditable after the fact, and
 applies it inside the award path, returning the adjusted award in
 `xpPenalty.awardAdjusted`; callers that pre-adjust awards keep the legacy path.
 
-One transcription divergence from mainstream 3.5 deserves record: the source
-text's own examples (Bergwin, the dwarf fighter/cleric/rogue) and the mechanic's
-`compareWith: highest-non-exempt-class` parameter use removal semantics
-uniformly — the favored class is removed and the *remainder* compares, so a
-human wizard 5/rogue 3 takes no penalty here although a 3.5 rulebook reading
-(highest class always counts) would say -20%. This repo follows its own
-transcribed canon, including `highestClassFavoredRaceIds: [human, half-elf]` and
-the drow's condition-gated favored class (wizard for male characters, cleric for
-female), which requires the caller to pass the character's sex when the race has
+Reading note: the removal semantics the source text uses are what the rulebook
+says as well. The 3.5 PHB/SRD human entry reads "Favored Class: Any. When
+determining whether a multiclass human takes an experience point penalty, his
+or her highest-level class does not count," and the general favored-class rule
+says to calculate the penalty "as if she did not have that class" — remove the
+favored class first, then compare the remainder, exactly as the examples
+require (Bergwin; the dwarf whose cleric counts as the highest class). An
+earlier version of this note claimed a rulebook reading (highest class always
+sets the comparison bar) would give a human wizard 5/rogue 3 a -20% penalty;
+that reading is a common misreading and implementation shortcut, not the
+rulebook, and the claim was wrong. The one point the books genuinely leave open
+is ties: neither the book nor the transcription says which of two classes tied
+at a human's highest level "does not count." This repo exempts every class
+tied at the highest — removing only one of equal classes would be arbitrary —
+so a human fighter 6/wizard 6/cleric 1 takes no penalty; the data and the book
+otherwise agree, including `highestClassFavoredRaceIds: [human, half-elf]` (the
+human and half-elf "Any" entry) and the drow's condition-gated favored class
+(Monster Manual drow: wizard for male characters, cleric for female), which
+requires the caller to pass the character's sex when the race has
 conditional favored classes. The campaign default is now ON
 (`defaultEnabled: true` on the `multiclass-xp-penalty` ruleset option) per
 explicit direction, with the per-group `disabledOptionIds` opt-out remaining the
