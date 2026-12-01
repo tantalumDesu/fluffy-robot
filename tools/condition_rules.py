@@ -105,3 +105,33 @@ def catalog(lines):
     add('turned', ['flee-only'], flight={'topSpeed': True, 'ifBlocked': 'cowering'}, duration={'amount': 10, 'unit': 'round'})
     add('unconscious', ['no-actions'], implies=['helpless'], triggers={'hpRange': [-9, -1], 'nonlethalExceedsHp': True})
     return result
+
+
+def expand_conditions(policies, condition_ids):
+    conditions = set(condition_ids)
+    while True:
+        expanded = conditions | {child for key in conditions
+                                 for child in policies.get(key, {}).get('operations', {}).get('implies', [])}
+        if expanded == conditions:
+            break
+        conditions = expanded
+    return conditions - {other for key in conditions
+                         for other in policies.get(key, {}).get('operations', {}).get('supersedes', [])}
+
+
+def condition_state(core, condition_ids, *, deafness_adapted=False):
+    """Confirmed condition flags and modifier effects; untyped ids come back for review."""
+    policies = condition_policies(core)
+    flags, modifiers, review = set(), [], []
+    for key in sorted(expand_conditions(policies, condition_ids)):
+        rule = policies.get(key)
+        if rule is None:
+            review.append(key)
+            continue
+        flags.update(rule['flags'])
+        if key == 'deafened' and deafness_adapted:
+            divisor = rule['operations']['adaptation']['numericDivisor']
+            modifiers.extend(dict(m, amount=int(m['amount'] / divisor)) for m in rule['modifiers'])
+        else:
+            modifiers.extend(rule['modifiers'])
+    return flags, modifiers, review

@@ -1,8 +1,9 @@
 import json
 import unittest
 
-from tools.companion_sheet import project_companion
+from tools.companion_sheet import apply_active_conditions, project_companion, project_creature
 from tools.derived_stats import derive_sheet
+from tools.effect_state import active_effects, apply_spell
 from tools.level_history import replay_level_history
 from tools.organize_core import PATH
 
@@ -51,3 +52,41 @@ class CompanionSheetTest(unittest.TestCase):
         self.assertEqual(passed['replacementWait'], {'years': 1, 'days': 1})
         self.assertEqual(resolve_familiar_loss(self.core, class_id='wizard', class_level=5,
                          current_xp=100, fortitude_save_total=14, event='death')['xpAfter'], 0)
+
+    def test_spell_and_condition_effects_overlay_creature_sheets(self):
+        history = replay_level_history(self.core, ['druid'] * 3)
+        link = dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5])
+        base = project_creature(self.core, history, link)
+        clock = {'gameSeconds': 0}
+        catalog = self.core['effects']['spellEffectsBySpellId']
+        instances = apply_spell([], catalog, 'bulls-strength', 8, clock, lambda sides: sides)
+        buffs = active_effects(instances, catalog, clock)
+        buffed = project_creature(self.core, history, link, active_effects=buffs,
+                                  condition_ids=['fatigued', 'deafened'])
+        # Bull's strength (+4) minus fatigued (-2) rides every Strength-dependent number.
+        self.assertEqual((base['abilityScores']['str'], buffed['abilityScores']['str']), (14, 16))
+        self.assertEqual(buffed['abilityScores']['dex'], base['abilityScores']['dex'] - 2)
+        self.assertEqual(buffed['saves']['ref'], base['saves']['ref'] - 1)
+        self.assertEqual((buffed['naturalWeapons'][0]['attackBonus'], buffed['grappleBonus']),
+                         (base['naturalWeapons'][0]['attackBonus'] + 1, base['grappleBonus'] + 1))
+        # Dexterity loss lowers normal and touch AC, never flat-footed.
+        self.assertEqual(buffed['armorClass']['normal'], base['armorClass']['normal'] - 1)
+        self.assertEqual(buffed['armorClass']['touch'], base['armorClass']['touch'] - 1)
+        self.assertEqual(buffed['armorClass']['flatFooted'], base['armorClass']['flatFooted'])
+        self.assertEqual(buffed['initiative'], base['initiative'] - 4)
+        self.assertEqual(buffed['conditionFlags'], ['no-charge', 'no-hearing', 'no-run'])
+        self.assertIn('Ability effect +2 str, -2 dex applied to the displayed scores.',
+                      buffed['needsReview'])
+        # The projection never mutates the catalog or the input sheet.
+        fresh = project_creature(self.core, history, link)
+        self.assertEqual((fresh['abilityScores'], fresh['armorClass']),
+                         (base['abilityScores'], base['armorClass']))
+
+    def test_overlay_without_effects_is_a_noop_copy(self):
+        sheet = dict(instanceId='x', abilityScores=dict(str=14), saves=dict(fort=2, ref=2, will=0),
+                     armorClass=dict(normal=15, touch=12, flatFooted=13))
+        out = apply_active_conditions(sheet, self.core, condition_ids=['fatigued'])
+        self.assertEqual(out['conditionFlags'], ['no-charge', 'no-run'])
+        self.assertEqual((out['abilityScores']['str'], out['saves']['fort']), (12, 2))
+        self.assertNotIn('no-run', sheet.get('conditionFlags', []))
+        self.assertEqual(sheet['abilityScores']['str'], 14)

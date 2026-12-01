@@ -1,8 +1,8 @@
 """Compose an actor's size, build, equipped gear and active effects into sheet totals."""
 from fractions import Fraction
 
-from .condition_rules import condition_policies
-from .companion_sheet import project_creature
+from .condition_rules import condition_policies, condition_state, expand_conditions
+from .companion_sheet import apply_active_conditions, project_creature
 from .animal_companions import animal_companion_feature, is_animal_companion_link
 from .mounted import project_mount
 from .paladin_mount import mount_service
@@ -31,33 +31,6 @@ from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equ
                             equipment_keen_instances, modifier_total, spell_resistance_total)
 
 
-def expand_conditions(policies, condition_ids):
-    conditions = set(condition_ids)
-    while True:
-        expanded = conditions | {child for key in conditions
-                                 for child in policies.get(key, {}).get('operations', {}).get('implies', [])}
-        if expanded == conditions:
-            break
-        conditions = expanded
-    return conditions - {other for key in conditions
-                         for other in policies.get(key, {}).get('operations', {}).get('supersedes', [])}
-
-
-def condition_state(core, condition_ids, *, deafness_adapted=False):
-    policies = condition_policies(core)
-    flags, modifiers, review = set(), [], []
-    for key in sorted(expand_conditions(policies, condition_ids)):
-        rule = policies.get(key)
-        if rule is None:
-            review.append(key)
-            continue
-        flags.update(rule['flags'])
-        if key == 'deafened' and deafness_adapted:
-            divisor = rule['operations']['adaptation']['numericDivisor']
-            modifiers.extend(dict(m, amount=int(m['amount'] / divisor)) for m in rule['modifiers'])
-        else:
-            modifiers.extend(rule['modifiers'])
-    return flags, modifiers, review
 
 
 SHEET_INPUT_KEYS = (
@@ -578,6 +551,9 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         special.update(currentHp=None if maximum is None else maximum - paladin_mount_state.get('hpDamage', 0),
                        conditionIds=list(paladin_mount_state.get('conditionIds', ())),
                        gear=[dict(item) for item in paladin_mount_state.get('gear', ())])
+        # The mount's confirmed conditions now fold into its displayed numbers too.
+        special.update(apply_active_conditions(special, core,
+                                               condition_ids=paladin_mount_state.get('conditionIds', ())))
         if inventory_state is not None and special['gear']:
             raise ValueError('Migrate legacy mount gear into the item ledger before using both')
     if inventory_state is not None:

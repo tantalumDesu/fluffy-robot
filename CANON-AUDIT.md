@@ -268,3 +268,33 @@ or explicitly unpriced table entries and the Sphere all support inventory
 granting; curse mechanics are not automatically applied. Concealed loot uses
 a separate allowlisted display view; raw sheet and ledger output are not safe
 for players without further filtering.
+
+### Effect machinery plumbing (efficiency and enablement refactor)
+
+Four approved consolidations, all behavior-preserving for existing callers:
+
+- **One shared effect gate.** `typed_effects` in `sheet_effects` is the single
+  adjudicate-mode/operation/amount gate behind `modifier_total` and the five typed
+  helpers, replacing eight copies of the filter dance. `blocks_effect` stays manual:
+  blocking is a capability check, not a sheet number, so adjudicate-mode immunities
+  (death ward) legitimately apply there.
+- **One expiry format.** Round-based spell instances now persist the tagged
+  `{'expiry': {'kind': 'rounds', 'round': N}}` shape like clock-based instances; a
+  legacy bare `expiresAtRound` field still reads.
+- **Validated sheet inputs.** `sheet_inputs` whitelists `derive_sheet`'s input keys and
+  fails closed on unknown names; `derive_sheet` accepts a record, keyword options
+  (validated on entry), or both. New sheet features extend `SHEET_INPUT_KEYS` instead
+  of the call signature.
+- **Actor-state facade.** `actor_state` owns one confirmed actor record (spell
+  instances plus condition ids) with `apply_cast`, `set_conditions`, `sweep_expired`
+  and `project_sheet`. Conditions and effects come from the state; passing them per
+  call fails closed, as do missing clocks, mixed time modes and unknown conditions.
+
+Creature, familiar and mount sheets now consume effects too: `project_creature`
+accepts confirmed `active_effects` and `condition_ids`, and `apply_active_conditions`
+folds them into the displayed numbers with the same cascades a character sheet uses
+(ability changes ride saves, Dexterity rides AC, Strength rides melee attacks and
+grapple) and records review notes for anything the stat-block projection cannot
+represent (temporary HP, HP-ledger updates). The paladin mount's existing
+per-creature `conditionIds` fold the same way. `condition_state` moved to
+`condition_rules` so companion and character code share one definition.
