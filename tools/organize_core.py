@@ -375,7 +375,46 @@ CLASS_TEXT_BOUNDS = {
 }
 
 
+# Abilities whose transcribed gainedLevel lagged the level where the class table
+# first lists them. Each correction is anchored to the source line that fixes the
+# level; audit_core.classAbilityGainedLevelDrift keeps the pair honest from now on.
+GAINED_LEVEL_CORRECTIONS = {
+    ('paladin', 'smite-evil'): (1, ('PALADIN.txt', 'smite evil 1/day')),
+    ('bard', 'inspire-courage'): (1, ('BARD.txt', 'inspire courage +1')),
+    ('bard', 'inspire-greatness'): (9, ('BARD.txt', 'Inspire Greatness (Su): A bard of 9th level')),
+    ('monk', 'flurry-of-blows'): (1, ('MONK.txt', 'Bonus feat, flurry of blows')),
+    ('monk', 'ac-bonus'): (1, ('MONK.txt', 'AC Bonus (Ex): When unarmored')),
+    ('arcane-trickster', 'ranged-legerdemain'): (1, ('Prestige Class ARCANE TRICKSTER.txt', 'Ranged legerdemain 1/day')),
+    ('blackguard', 'smite-good'): (2, ('Prestige Class BLACKGUARD.txt', 'Dark blessing, smite good 1/day')),
+    ('magewright', 'spell-mastery'): (1, ('NPC MAGEWRIGHT.txt', 'Spell mastery')),
+}
+
+
+def correct_gained_levels(record):
+    """Fix transcribed gainedLevel values against the class table's first mention."""
+    corrections = {aid: fix for (cid, aid), fix in GAINED_LEVEL_CORRECTIONS.items()
+                   if cid == record['id'] and fix}
+    if not corrections:
+        return record
+    text_cache = {}
+    updated = []
+    for ability in record['abilities']:
+        if ability['id'] in corrections:
+            level, (file, prefix) = corrections[ability['id']]
+            if file not in text_cache:
+                text_cache[file] = lines(file)
+            if not any(row.startswith(prefix) or prefix in row for row in text_cache[file]):
+                raise ValueError(f'gained-level anchor missing for {record["id"]}.{ability["id"]}: {prefix}')
+            ability = dict(ability, gainedLevel=level)
+        updated.append(ability)
+    return dict(record, abilities=updated)
+
+
 def refresh_class_text(record):
+    bounds = CLASS_TEXT_BOUNDS.get(record['id'])
+    if not bounds:
+        return record
+
     bounds = CLASS_TEXT_BOUNDS.get(record['id'])
     if not bounds:
         return record
@@ -481,7 +520,7 @@ def build(old):
             description = '\n'.join(text[start:end]).removeprefix(heading).strip()
             record = dict(record, abilities=[dict(ability, description=description)
                 if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
-        refreshed.append(refresh_class_text(record))
+        refreshed.append(refresh_class_text(correct_gained_levels(record)))
     groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}

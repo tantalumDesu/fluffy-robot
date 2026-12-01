@@ -18,6 +18,7 @@ from .rule_dialogues import driven_work_dialogue
 from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
+from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, situational_rows)
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
 from .spell_components import divine_focus_profile
 from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
@@ -148,7 +149,14 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                            for stat in ('attack', 'weapon-damage'))
     feat_choices = list(feat_choices)
     weapon_proficiencies = set(weapon_proficiencies) | weapon_proficiency_grants(core, feat_choices)
+    class_categories, _ = class_proficiency_categories(core, history.get('classLevels', {}))
+    weapon_proficiencies |= familiarity_proficiencies(core, race_id, class_categories)
     effects.extend(feat_effects(core, feat_choices, {'skill-focus', 'toughness', 'extra-turning'}))
+    # Level-only class-ability numbers land before ability computation so boosts
+    # (dragon-disciple Strength/Constitution/Intelligence) raise the derived scores.
+    for effect in class_sheet_modifiers(core, history.get('classLevels', {}))[0]:
+        if effect['statId'].startswith('ability:'):
+            effects.append((effect, {}))
     choices_by_feat = {}
     for pick in feat_choices:
         choices_by_feat.setdefault(pick['featId'], set()).add(pick.get('choices', {}).get('weaponId'))
@@ -313,6 +321,18 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         caps.append(load['maxDexBonus'])
     if ('load', load_band) not in dwarf_style and str(base_speed) in load.get('speedByBaseFt', {}):
         speed_candidates.append(load['speedByBaseFt'][str(base_speed)])
+    # Gated class-ability and racial numbers: the armor/load facts the gates need
+    # are final here, before saves, natural armor, and AC consume the effects.
+    armor_categories = [item['category'].lower().split()[0] for item in worn_armor]
+    worn_shield = any(item.get('kind') == 'shield' for item in worn_armor)
+    class_effects, class_senses = class_sheet_modifiers(
+        core, history.get('classLevels', {}), ability_mod=ability_mod,
+        worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band)
+    effects.extend((effect, {}) for effect in class_effects)
+    racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
+    effects.extend((effect, {}) for effect in racial_effects)
+    senses = dict(class_senses, **racial_senses)
+    class_situational_rows = situational_rows(core, history, race_id=race_id)
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
                          bonusType='natural-armor', stacking='highest-same-type'), {}))
@@ -691,6 +711,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 animalCompanionFeature=companion_feature, paladinMountService=paladin_service, inventory=inventory_view, companions=creatures, mounted=mounted, draftByInstanceId=draft,
                 equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
                 itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
+                senses=senses, situationalBonuses=class_situational_rows,
                 landSpeedFt=speed, speedsById=speeds, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects)
                                for stat, value in ability_mod.items()},

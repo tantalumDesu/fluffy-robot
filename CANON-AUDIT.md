@@ -435,3 +435,63 @@ conditional favored classes. The campaign default is now ON
 explicit direction, with the per-group `disabledOptionIds` opt-out remaining the
 turn-off mechanism; `enabled=False` also overrides per call for one-shot
 campaigns that pre-adjust awards themselves.
+
+### Class-ability wiring audit (with racial and feat coherence)
+
+The class-ability corpus (301 abilities, 170 distinct ids, 46 shared with epic
+continuations) is well-typed against a 28-kind effect-target taxonomy, but the
+repo's own `effects.applicationPolicy` — class-ability effects auto-apply as
+recipient sheet numbers only, everything else is player/DM adjudication — was
+only partially honored. This pass wires the deterministic half and surfaces the
+situational half.
+
+Now applied by the sheet: monk AC bonus (Wisdom + table ladder, gated on
+unarmored/unshielded/unencumbered, applies to touch AC per canon) and monk fast
+movement from the same gate (MONK.txt line 70); barbarian fast movement
+(persist through medium armor, lost in heavy armor or a heavy load, BARBARIAN.txt
+"Fast Movement (Ex)"); dwarven-defender AC bonus as a dodge bonus (prestige txt
+"AC Bonus (Ex): ... a dodge bonus"); paladin divine grace and blackguard dark
+blessing (positive Charisma to all saves); monk diamond soul (10 + monk level
+SR); duelist improved reaction initiative; dragon-disciple Strength/
+Constitution/Intelligence boosts (cumulative typed ladders), natural armor, and
+apotheosis (with blindsense and low-light into a new `senses` sheet field);
+racial senses (darkvision/low-light); halfling +1 all saves as unconditional
+racial bonuses; dwarf +2 vs poison/spells/spell-like effects as context-gated
+modifiers on the established `saveAgainst` vocabulary; dwarf +4 dodge vs giants
+gated on `attackerCreatureType`; conditional racial traits (stability, gnome
+illusion DCs, orc/goblinoid attack bonuses) and every conditional class-ability
+effect as `situationalBonuses` adjudication rows. The bonus-type catalog gains
+`racial` and `size` (declared by 30 racial traits but previously absent from the
+14-type stacking catalog). Weapon familiarity is honored: dwarf fighters are
+proficient with dwarven waraxes/urgroshes and gnome fighters with hooked
+hammers, matched plural-tolerantly against item names; a dwarf commoner is not.
+
+Feat coherence: a canonical `feature_snapshot` now derives the feat-prerequisite
+snapshot from class data (gained features with the semantic aliases feat clauses
+use — turning keys, `smite` from smite evil/good, `elemental-wild-shape` at
+druid 16 — sneak-attack dice summed across classes per the multiclass stacking
+note, rage uses from the usage table, favored-enemy count, arcane casting,
+maximum normal spellcasting, metamagic count), and `derive_level_loss_sheet`'s
+prerequisite audit consumes it, so post-loss revalidation no longer depends on
+callers hand-assembling class features. The multiclass turning rule
+(cleric + paladin, paladin counts at level − 3, from the declared
+`multiclass-feature-stacking` rule) finally has its consumer. Blackguard
+command-undead deliberately does not satisfy the turning feature keys: the
+transcribed stacking rule names cleric and paladin only.
+
+Data corrections, each anchored to its source line and now guarded by
+`audit_core.classAbilityGainedLevelDrift`: paladin smite evil, bard inspire
+courage, monk flurry of blows, monk AC bonus, arcane-trickster ranged
+legerdemain, and magewright spell mastery are 1st-level features whose
+transcribed `gainedLevel` lagged the class table's first mention; bard inspire
+greatness is 9th (12 → 9); blackguard smite good is 2nd (5 → 2). The audit also
+gains `classAbilityBonusTypeCatalogDrift` (explicit 'untyped' markers excepted).
+
+Two transcription quirks are recorded rather than fixed: the monk ability
+effects carry per-level ladder rows whose 'class level N' conditions drift from
+the table's AC column (the table column is authoritative and is what the sheet
+consumes), and the monk table's speed column is an absolute bonus ladder, so
+epic continuation rows extend it directly. Epilogue for completeness: epic
+classes contribute their own progression columns (epic-monk AC/speed) through
+the same table path, and prestige entry requirements remain advisory per the
+prior audit note.

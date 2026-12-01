@@ -311,12 +311,16 @@ def derive_level_loss_sheet(core, character, race_id, *, now=None, **sheet_optio
     # them unusable, not lost, so audit and surface them instead of deleting grants.
     from .feat_selection import audit_owned_feats
 
+    from .class_abilities import feature_snapshot
+    class_features = feature_snapshot(core, projected['history'], owned_feats=projected['featChoices'],
+                                      feats_by_id=core['feats']['byId'])
+    class_features.update(feats=projected['featChoices'],
+                          abilityScores=projected['abilityScores'],
+                          skillRanks=projected['skillRanks'],
+                          classLevels=projected['history']['classLevels'],
+                          baseAttackBonus=projected['history']['classBaseCombat']['bab'])
     sheet['featPrerequisiteAudit'] = audit_owned_feats(core['feats']['byId'], projected['featChoices'],
-                                                       dict(feats=projected['featChoices'],
-                                                            abilityScores=projected['abilityScores'],
-                                                            skillRanks=projected['skillRanks'],
-                                                            classLevels=projected['history']['classLevels'],
-                                                            baseAttackBonus=projected['history']['classBaseCombat']['bab']))
+                                                       class_features)
     sheet.update(maxHp=projected['maxHp'], xp=projected['xp'], characterLevel=projected['history']['characterLevel'])
     if projected['maxHp'] is not None:
         sheet['effectiveMaxHp'] = max(0, projected['maxHp'] + sheet['negativeLevels']['hitPointPenalty'])

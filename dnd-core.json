@@ -3806,7 +3806,7 @@
             "id": "inspire-courage",
             "name": "Inspire Courage",
             "abilityType": "Su",
-            "gainedLevel": 8,
+            "gainedLevel": 1,
             "description": "A bard with 3 or more ranks in a Perform skill can use song or poetics to inspire courage in his allies (including himself), bolstering them against fear and improving their combat abilities. To be affected, an ally must be able to hear the bard sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls. At 8th level, and every six bard levels thereafter, this bonus increases by 1 (+2 at 8th, +3 at 14th, and +4 at 20th). Inspire courage is a mind-affecting ability.",
             "effects": [
               {
@@ -4148,7 +4148,7 @@
             "id": "inspire-greatness",
             "name": "Inspire Greatness",
             "abilityType": "Su",
-            "gainedLevel": 12,
+            "gainedLevel": 9,
             "description": "A bard of 9th level or higher with 12 or more ranks in a Perform skill can use music or poetics to inspire greatness in himself or a single willing ally within 30 feet, granting him or her extra fighting capability. For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th). To inspire greatness, a bard must sing and an ally must hear him sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves. The bonus Hit Dice count as regular Hit Dice for determining the effect of spells that are Hit Dice dependant. Inspire greatness is a mind-affecting ability.",
             "effects": [
               {
@@ -14408,7 +14408,7 @@
             "id": "ac-bonus",
             "name": "AC Bonus",
             "abilityType": "Ex",
-            "gainedLevel": 5,
+            "gainedLevel": 1,
             "description": "When unarmored and unencumbered, the monk adds her Wisdom bonus (if any) to her AC. In addition, a monk gains a +1 bonus to AC at 5th level. This bonus increases by 1 for every five monk levels thereafter (+2 at 10th, +3 at 15th, and +4 at 20th level).\n\nThese bonuses to AC apply even against touch attacks or when the monk is flat-footed. She loses these bonuses when she is immobilized or helpless, when she wears any armor, when she carries a shield, or when she carries a medium or heavy load.",
             "effects": [
               {
@@ -14870,7 +14870,7 @@
             "id": "flurry-of-blows",
             "name": "Flurry of Blows",
             "abilityType": "Ex",
-            "gainedLevel": 9,
+            "gainedLevel": 1,
             "description": "When unarmored, a monk may strike with a flurry of blows at the expense of accuracy. When doing so, she may make one extra attack in a round at her highest base attack bonus, but this attack takes a -2 penalty, as does each other attack made that round. The resulting modified base attack bonuses are shown in the Flurry of Blows Attack Bonus column on Table: The Monk. This penalty applies for 1 round, so it also affects attacks of opportunity the monk might make before her next action. When a monk reaches 5th level, the penalty lessens to -1, and at 9th level it disappears. A monk must use a full attack action to strike with a flurry of blows.\n\nWhen using flurry of blows, a monk may attack only with unarmed strikes or with special monk weapons (kama, nunchaku, quarterstaff, sai, shuriken, and siangham). She may attack with unarmed strikes and special monk weapons interchangeably as desired. When using weapons as part of a flurry of blows, a monk applies her Strength bonus (not Str bonus x 1-1/2 or x 1/2) to her damage rolls for all successful attacks, whether she wields a weapon in one or both hands. The monk can't use any weapon other than a special monk weapon as part of a flurry of blows.\n\nIn the case of the quarterstaff, each end counts as a separate weapon for the purpose of using the flurry of blows ability. Even though the quarterstaff requires two hands to use, a monk may still intersperse unarmed strikes with quarterstaff strikes, assuming that she has enough attacks in her flurry of blows routine to do so.\n\nWhen a monk reaches 11th level, her flurry of blows ability improves. In addition to the standard single extra attack she gets from flurry of blows, she gets a second extra attack at her full base attack bonus.",
             "effects": [],
             "scaling": [
@@ -18591,7 +18591,7 @@
             "id": "spell-mastery",
             "name": "Spell Mastery",
             "abilityType": null,
-            "gainedLevel": 20,
+            "gainedLevel": 1,
             "description": "A magewright prepares spells as a wizard does, but does not need a spellbook to do so. Rather, a magewright's training emphasizes a small number of spells to such a great extent that he learns to prepare them without referring to a spellbook. A magewright begins play familiar with a number of spells (of any level he can cast) equal to his Intelligence modifier, exactly as though he had taken the Spell Mastery feat. Every time he gains access to a new spell level, and again at 20th level, he learns a number of new spells equal to his current Intelligence modifier, plus one 0-level spell.\n\nFor example, a 1st-level magewright with an Intelligence of 15 knows two spells, and might choose mending and magecraft. When he reaches 4th level, he increases his Intelligence to 16 and learns three more spells: detect magic, unseen servant, and make whole. At 8th level, he increases his Intelligence to 17 (which does not improve his Intelligence modifier) and learns three more spells: arcane lock, explosive runes, and glyph of warding.",
             "effects": [],
             "scaling": [
@@ -20015,7 +20015,7 @@
             "id": "smite-evil",
             "name": "Smite Evil",
             "abilityType": "Su",
-            "gainedLevel": 5,
+            "gainedLevel": 1,
             "description": "Once per day, a paladin may attempt to smite evil with one normal melee attack. She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level. If the paladin accidentally smites a creature that is not evil, the smite has no effect, but the ability is still used up for that day.\n\nAt 5th level, and at every five levels thereafter, the paladin may smite evil one additional time per day, as indicated on Table: The Paladin, to a maximum of five times per day at 20th level.",
             "effects": [
               {
@@ -22419,7 +22419,7 @@
             "id": "ranged-legerdemain",
             "name": "Ranged Legerdemain",
             "abilityType": null,
-            "gainedLevel": 9,
+            "gainedLevel": 1,
             "description": "An arcane trickster can perform one of the following class skills at a range of 30 feet: Disable Device, Open Lock, or Sleight of Hand. Working at a distance increases the normal skill check DC by 5, and an arcane trickster cannot take 10 on this check. Any object to be manipulated must weigh 5 pounds or less.\n\nAn arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher. He can make only one ranged legerdemain skill check each day, and only if he has at least 1 rank in the skill being used.",
             "effects": [
               {
@@ -25829,7 +25829,7 @@
             "id": "smite-good",
             "name": "Smite Good",
             "abilityType": "Su",
-            "gainedLevel": 5,
+            "gainedLevel": 2,
             "description": "Once a day, a blackguard of 2nd level or higher may attempt to smite good with one normal melee attack.\n\nHe adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level. If a blackguard accidentally smites a creature that is not good, the smite has no effect but it is still used up for that day.\n\nAt 5th level, and again at 10th level, a blackguard may smite good one additional time per day.",
             "effects": [
               {
@@ -178596,6 +178596,18 @@
         "countsOnTouch": true,
         "id": "sacred",
         "name": "Sacred"
+      },
+      "racial": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "racial",
+        "name": "Racial"
+      },
+      "size": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "size",
+        "name": "Size"
       }
     },
     "alignmentConsequencesByClassId": {
@@ -331272,6 +331284,16 @@
         "title": "Sacred",
         "kind": "reference",
         "corePath": "/mechanics/bonusTypesById/sacred"
+      },
+      "mechanics.bonusTypesById/racial": {
+        "title": "Racial",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/racial"
+      },
+      "mechanics.bonusTypesById/size": {
+        "title": "Size",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/size"
       },
       "mechanics.alignmentConsequencesByClassId": {
         "title": "Mechanics.alignment consequences by class id",
