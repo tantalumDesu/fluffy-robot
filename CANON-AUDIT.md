@@ -333,3 +333,34 @@ Approved consolidation of rule data that lived in runtime helpers:
 Movement-mode infrastructure unblocks the fly-spell family, but those spells stay
 reference-only until set-versus-additive speed semantics and slow-fall handling get
 their own ruling.
+
+### Feat prerequisite audit
+
+All 127 feats (13 epic) carry typed prerequisites with zero manual clauses: the
+173 parsed clauses split into feat (61, with choice-key consistency for same-weapon
+chains like Weapon Focus → Weapon Specialization), ability (38), level (26, including
+fighter-level and the epic character-level 21 gates), base attack bonus (15),
+skill ranks (8), feature (7), weapon proficiency (6), plus the special kinds
+(fly speed, natural attacks, familiar acquisition, arcane casting class, maximum
+normal spellcasting, favored-enemy and metamagic counts, sneak-attack dice, rage
+uses). No canon `Prerequisites:` line failed to parse and none fell through to
+manual review. Selection is enforced, not advisory: `record_level_choices` raises
+on an ineligible pick and requires recorded `dmConfirmation` for a needs-review
+result; the same engine gates animal-companion bonus feats, epic spell feats and
+the focused selectors. Repeatable/stacking/distinct-choice metadata matched canon
+on spot-checks (toughness, extra turning and improved metamagic stack; distinct
+per-choice repeats like weapon focus do not).
+
+The gap this closes: prerequisites were only evaluated when a feat was taken.
+`audit_owned_feats` now revalidates every owned pick against a current snapshot
+using each pick's own stored choices, implementing the canon rule that a feat whose
+prerequisite is lost is unusable until regained — surfaced as ineligible/needs-review
+records, never as automatic grant deletion. The shared clause evaluator
+(`evaluate_requirements`) means selection-time and audit-time cannot diverge;
+extracting it also fixed a latent crash when a feat clause ran with no choice
+record. The level-loss projection (`derive_level_loss_sheet`) publishes
+`featPrerequisiteAudit` so stranded feats surface right where state shrinks
+(e.g. Dodge taken while Dexterity counted 13 flags `dex ≥ 13` after losing the
+level that granted the increase). Whether temporarily enhanced scores may qualify
+for prerequisites at selection time remains a caller-side ruling: the snapshot
+taker decides which scores to present.
