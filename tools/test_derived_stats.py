@@ -28,6 +28,28 @@ class DerivedSheetTest(unittest.TestCase):
                          dict(normal=13, touch=11, flatFooted=12))
         self.assertEqual(self.sheet('dwarf', carried_weight_lb=150)['landSpeedFt'], 20)
 
+    def test_sheet_inputs_record_and_options_agree(self):
+        from tools.derived_stats import sheet_inputs
+        with self.assertRaisesRegex(ValueError, 'Unknown sheet inputs'):
+            sheet_inputs(feat_idz=())
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
+                     hand='primary')
+        scores = dict(str=14, dex=12, con=12, int=10, wis=10, cha=10)
+        history = dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1))
+        through_record = derive_sheet(self.core, history, 'human', scores,
+                                      inputs=sheet_inputs(equipment=[blade]))
+        through_options = derive_sheet(self.core, history, 'human', scores,
+                                       equipment=[blade])
+        self.assertEqual(through_record['attacks'][0]['attackBonus'],
+                         through_options['attacks'][0]['attackBonus'])
+        # Explicit options override the record, and unknown options fail closed.
+        mixed = derive_sheet(self.core, history, 'human', scores,
+                             inputs=sheet_inputs(equipment=[blade]),
+                             condition_ids=['fatigued'])
+        self.assertIn('no-run', mixed['conditionFlags'])
+        with self.assertRaisesRegex(ValueError, 'Unknown sheet inputs'):
+            derive_sheet(self.core, history, 'human', scores, feat_idz=())
+
     def test_stun_drops_opposed_weapon_and_blocks_turn(self):
         weapon = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
                       alignmentPropertyIds=['holy'])

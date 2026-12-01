@@ -60,18 +60,65 @@ def condition_state(core, condition_ids, *, deafness_adapted=False):
     return flags, modifiers, review
 
 
-def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects=(), condition_ids=(),
-                 negative_levels=(), alignment_id=None, carried_weight_lb=None, attack_context=None, skill_ranks=None, damage_reduction_grants=(),
-                 companion_links=(), master_max_hp=None, feat_ids=(),
-                 ranger_combat_style=None, double_weapon_instance_id=None, feat_choices=(),
-                 known_spell_levels=None, verified_material_cost_gp=None, weapon_proficiencies=(), turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None, after_level_loss=False, natural_attacks=(), active_natural_form_id=None, available_natural_form_ids=(), natural_forms_by_id=None, confirmed_pounce=False, mount_link=None, draft_links=(), animal_companion_state=None, paladin_mount_state=None, game_seconds=0, day_id=0, fallen_class_ids=(), inventory_state=None, actor_id=None, skill_tool_uses=None):
+SHEET_INPUT_KEYS = (
+    'equipment', 'active_effects', 'condition_ids', 'negative_levels', 'alignment_id',
+    'carried_weight_lb', 'attack_context', 'skill_ranks', 'damage_reduction_grants',
+    'companion_links', 'master_max_hp', 'feat_ids', 'ranger_combat_style',
+    'double_weapon_instance_id', 'feat_choices', 'known_spell_levels',
+    'verified_material_cost_gp', 'weapon_proficiencies', 'turning_pool_ids',
+    'deafness_adapted', 'holy_weapon_id', 'after_level_loss', 'natural_attacks',
+    'active_natural_form_id', 'available_natural_form_ids', 'natural_forms_by_id',
+    'confirmed_pounce', 'mount_link', 'draft_links', 'animal_companion_state',
+    'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
+    'inventory_state', 'actor_id', 'skill_tool_uses',
+)
+DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
+                            negative_levels=(), alignment_id=None, carried_weight_lb=None,
+                            attack_context=None, skill_ranks=None, damage_reduction_grants=(),
+                            companion_links=(), master_max_hp=None, feat_ids=(),
+                            ranger_combat_style=None, double_weapon_instance_id=None,
+                            feat_choices=(), known_spell_levels=None,
+                            verified_material_cost_gp=None, weapon_proficiencies=(),
+                            turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None,
+                            after_level_loss=False, natural_attacks=(),
+                            active_natural_form_id=None, available_natural_form_ids=(),
+                            natural_forms_by_id=None, confirmed_pounce=False, mount_link=None,
+                            draft_links=(), animal_companion_state=None,
+                            paladin_mount_state=None, game_seconds=0, day_id=0,
+                            fallen_class_ids=(), inventory_state=None, actor_id=None,
+                            skill_tool_uses=None)
+
+
+def sheet_inputs(**kwargs):
+    """Build a validated sheet-input record; unknown keys fail closed on typos."""
+    unknown = sorted(set(kwargs) - set(SHEET_INPUT_KEYS))
+    if unknown:
+        raise ValueError(f'Unknown sheet inputs: {unknown}')
+    return {**DEFAULT_SHEET_INPUTS, **kwargs}
+
+
+def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     """Derive a basic humanoid sheet, without mutating inventory or build history.
+
+    Inputs come through sheet_inputs: pass a validated `inputs` record, plain
+    keyword options (validated here), or both — explicit options win. New sheet
+    features extend SHEET_INPUT_KEYS instead of the call signature.
 
     Scores already include racial adjustments; equipped item instances supply
     instanceId, itemId, sizeId and, where relevant, proficiency, fit and held state.
     The caller supplies recursively aggregated listed item weights, not vehicle cargo.
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
+    merged = sheet_inputs(**{**(inputs or {}), **options})
+    (equipment, active_effects, condition_ids, negative_levels, alignment_id, carried_weight_lb,
+     attack_context, skill_ranks, damage_reduction_grants, companion_links, master_max_hp,
+     feat_ids, ranger_combat_style, double_weapon_instance_id, feat_choices, known_spell_levels,
+     verified_material_cost_gp, weapon_proficiencies, turning_pool_ids, deafness_adapted,
+     holy_weapon_id, after_level_loss, natural_attacks, active_natural_form_id,
+     available_natural_form_ids, natural_forms_by_id, confirmed_pounce, mount_link, draft_links,
+     animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
+     inventory_state, actor_id, skill_tool_uses) = (merged[key] for key in SHEET_INPUT_KEYS)
+
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
     condition_ids = tuple(condition_ids)
     flags, conditions, review = condition_state(core, condition_ids, deafness_adapted=deafness_adapted)
