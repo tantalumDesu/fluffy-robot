@@ -14,7 +14,14 @@ else:
 def active_spells(instances, now):
     if isinstance(now, dict):
         return [instance for instance in instances if not expired(instance['expiry'], now)]
-    return [instance for instance in instances if now < instance['expiresAtRound']]
+    return [instance for instance in instances if now < instance_expiry_round(instance)]
+
+
+def instance_expiry_round(instance):
+    """Round expiry from the tagged shape, or a legacy bare expiresAtRound field."""
+    if 'expiry' in instance:
+        return instance['expiry']['round']
+    return instance['expiresAtRound']
 
 
 def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, opposed_spell_ids=(), cast_plan=None,
@@ -66,7 +73,7 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
             pool_amount += effect['perCasterLevel'] * caster_level
         pools[effect['id']] = pool_amount
     expiry = ({'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
-              {'expiresAtRound': now + SECONDS[duration['unit']] // SECONDS['round'] * amount})
+              {'expiry': {'kind': 'rounds', 'round': now + SECONDS[duration['unit']] // SECONDS['round'] * amount}})
     return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools,
                            itemInstanceId=item_instance_id, choices=dict(choices or {}), **expiry)]
 
