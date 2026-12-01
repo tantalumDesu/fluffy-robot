@@ -279,8 +279,8 @@ Four approved consolidations, all behavior-preserving for existing callers:
   blocking is a capability check, not a sheet number, so adjudicate-mode immunities
   (death ward) legitimately apply there.
 - **One expiry format.** Round-based spell instances now persist the tagged
-  `{'expiry': {'kind': 'rounds', 'round': N}}` shape like clock-based instances; a
-  legacy bare `expiresAtRound` field still reads.
+  `{'expiry': {'kind': 'rounds', 'round': N}}` shape like clock-based instances, so
+  every persisted instance carries one expiry format.
 - **Validated sheet inputs.** `sheet_inputs` whitelists `derive_sheet`'s input keys and
   fails closed on unknown names; `derive_sheet` accepts a record, keyword options
   (validated on entry), or both. New sheet features extend `SHEET_INPUT_KEYS` instead
