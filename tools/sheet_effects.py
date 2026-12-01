@@ -21,55 +21,46 @@ def resolve_amount(amount, params):
                  amount['base'] + step * ((level - amount['start']) // amount['every'])))
 
 
+def typed_effects(instances, operation):
+    """Yield (effect, params, amount) for sheet-visible numeric effects of one operation.
+
+    The single gate every sheet-number consumer shares: adjudicate-mode effects
+    are never sheet numbers, and a level-scaled amount resolves to None without
+    a usable caster level while flat amounts always resolve.
+    """
+    for effect, params in instances:
+        if effect.get('applicationMode') == 'adjudicate' or effect['operation'] != operation:
+            continue
+        yield effect, params, resolve_amount(effect['amount'], params) if 'amount' in effect else None
+
+
 def equipment_keen_instances(effects):
     """Instance IDs whose threat range a spell doubles; never stacks with item keen traits."""
-    return {params['itemInstanceId'] for effect, params in effects
-            if effect.get('applicationMode') != 'adjudicate'
-            and effect['operation'] == 'equipment-threat-range'
-            and 'weapon' in effect.get('equipmentKinds', ())
-            and params.get('itemInstanceId')}
+    return {params['itemInstanceId']
+            for effect, params, _ in typed_effects(effects, 'equipment-threat-range')
+            if 'weapon' in effect.get('equipmentKinds', ()) and params.get('itemInstanceId')}
 
 
 def energy_resistance_totals(effects):
     """Spell-granted energy resistance by type; the caller picks one energy type per casting."""
     totals = {}
-    for effect, params in effects:
-        if effect.get('applicationMode') == 'adjudicate':
-            continue
-        if effect['operation'] != 'energy-resistance':
-            continue
+    for effect, params, amount in typed_effects(effects, 'energy-resistance'):
         energy = params.get('energyType')
-        if energy not in effect.get('energyTypes', ()):
-            continue
-        amount = resolve_amount(effect['amount'], params)
-        if amount is not None:
+        if energy in effect.get('energyTypes', ()) and amount is not None:
             totals[energy] = max(totals.get(energy, 0), amount)
     return totals
 
 
 def spell_resistance_total(effects):
     """Highest spell-granted spell resistance rating; SR never stacks."""
-    best = 0
-    for effect, params in effects:
-        if effect.get('applicationMode') == 'adjudicate':
-            continue
-        if effect['operation'] != 'spell-resistance':
-            continue
-        amount = resolve_amount(effect['amount'], params)
-        if amount is not None:
-            best = max(best, amount)
-    return best
+    return max((amount for _, _, amount in typed_effects(effects, 'spell-resistance')
+                if amount is not None), default=0)
 
 
 def damage_reduction_rows(effects):
     """Spell-granted damage reduction rows; per-attack-kind filters stay on the row."""
     rows = []
-    for effect, params in effects:
-        if effect.get('applicationMode') == 'adjudicate':
-            continue
-        if effect['operation'] != 'damage-reduction':
-            continue
-        amount = resolve_amount(effect['amount'], params)
+    for effect, _, amount in typed_effects(effects, 'damage-reduction'):
         if amount is not None:
             rows.append(dict(amount=amount,
                              bypassAnyOf=[list(clause) for clause in effect.get('bypassAnyOf', ())],
@@ -85,16 +76,11 @@ def equipment_enhancement_total(effects, instance_id, kinds):
     through highest-same-type resolution instead of adding to them.
     """
     best = 0
-    for effect, params in effects:
-        if effect.get('applicationMode') == 'adjudicate':
-            continue
-        if effect['operation'] != 'equipment-enhancement':
-            continue
+    for effect, params, amount in typed_effects(effects, 'equipment-enhancement'):
         if params.get('itemInstanceId') != instance_id:
             continue
         if not set(effect.get('equipmentKinds', ())) & set(kinds):
             continue
-        amount = resolve_amount(effect['amount'], params)
         if amount is not None:
             best = max(best, amount)
     return best
@@ -315,10 +301,8 @@ def modifier_total(stat_id, instances, context=None):
     context = dict(context)
     if family == 'skill' and member:
         context['skillId'] = member
-    for effect, params in instances:
-        if effect.get('applicationMode') == 'adjudicate':
-            continue
-        if effect['operation'] != 'modifier' or effect['statId'] not in (stat_id, family):
+    for effect, params, amount in typed_effects(instances, 'modifier'):
+        if effect['statId'] not in (stat_id, family) or amount is None:
             continue
         if stat_id == 'ac' and effect.get('bonusType') in ('armor', 'shield', 'natural-armor'):
             if context.get('attackMode') == 'touch':
@@ -338,14 +322,6 @@ def modifier_total(stat_id, instances, context=None):
             distance = context.get('distanceFt')
             if not isinstance(distance, (float, int)) or not 0 <= distance <= effect['maxDistanceFt']:
                 continue
-        amount = effect['amount']
-        if isinstance(amount, dict):
-            level = params.get('casterLevel')
-            if isinstance(level, bool) or not isinstance(level, int) or level < 1:
-                continue
-            step = amount.get('step', 1)
-            amount = min(amount['max'], max(amount.get('min', amount['base']),
-                         amount['base'] + step * ((level - amount['start']) // amount['every'])))
         if effect.get('bonusType') or effect['stacking'] == 'highest-same-type':
             key = effect['bonusType']
             if amount < 0:
