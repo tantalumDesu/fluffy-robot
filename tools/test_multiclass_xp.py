@@ -99,3 +99,10 @@ class MulticlassXpTest(unittest.TestCase):
         self.assertEqual((off['xpPenalty']['percent'], off['xp']), (0, xp + 1200))
         with self.assertRaisesRegex(ValueError, 'race_id'):
             advance_level_history(self.core, choices, xp, 1200, multiclass_xp={})
+
+    def test_pathological_stack_never_yields_negative_xp(self):
+        levels = {'fighter': 7, 'wizard': 6, 'rogue': 1, 'bard': 1,
+                  'cleric': 1, 'monk': 1, 'barbarian': 1, 'sorcerer': 1}
+        penalty, adjusted = apply_multiclass_xp_penalty(self.core, levels, 1200, race_id='human')
+        self.assertEqual(penalty['percent'], 120)
+        self.assertEqual(adjusted, 0)

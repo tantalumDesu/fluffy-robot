@@ -102,10 +102,15 @@ def multiclass_xp_penalty(core, class_levels, *, race_id, sex=None, enabled=None
 
 
 def apply_multiclass_xp_penalty(core, class_levels, award, *, race_id, sex=None, enabled=None):
-    """Reduce an XP award by the resolved multiclass penalty; 1200 at -20% is 960."""
+    """Reduce an XP award by the resolved multiclass penalty; 1200 at -20% is 960.
+
+    The -20% penalties stack with no canon cap, so a pathological class count
+    can resolve past -100%; an award reduced that far records zero, never a
+    negative XP change.
+    """
     penalty = multiclass_xp_penalty(core, class_levels, race_id=race_id, sex=sex, enabled=enabled)
     award = _integer(award, 0, 'XP award')
-    adjusted = award * (100 - penalty['percent']) // 100
+    adjusted = max(0, award * (100 - penalty['percent']) // 100)
     return penalty, adjusted
 
 
