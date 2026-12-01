@@ -30,10 +30,18 @@ class MulticlassXpTest(unittest.TestCase):
         self.assertEqual(self.penalty({'wizard': 5, 'rogue': 3}, 'dwarf')['percent'], 20)
 
     def test_highest_class_favored_races_exempt_the_leading_level(self):
-        # A human's highest-level class is always favored: remove it, then compare.
+        # A human's highest-level class is always favored and does not count:
+        # exactly one class tied at the top is exempted, the survivor sets the bar.
         self.assertEqual(self.penalty({'wizard': 5, 'rogue': 3}, 'human')['percent'], 0)
         self.assertEqual(self.penalty({'fighter': 6, 'wizard': 4, 'rogue': 1}, 'human')['percent'], 20)
-        self.assertEqual(self.penalty({'fighter': 6, 'wizard': 6, 'cleric': 1}, 'human')['percent'], 0)
+        result = self.penalty({'fighter': 6, 'wizard': 6, 'cleric': 1}, 'human')
+        self.assertEqual((result['percent'], result['penalizedClassIds']), (20, ['cleric']))
+        # A prestige class already exempt never absorbs the human's one slot.
+        self.assertEqual(self.penalty({'fighter': 6, 'assassin': 6, 'rogue': 1}, 'human')['percent'], 0)
+        # Three-way tie: one tied class drops, the other two still set the bar.
+        result = self.penalty({'fighter': 6, 'wizard': 6, 'sorcerer': 6, 'cleric': 1}, 'human')
+        self.assertEqual((result['percent'], result['penalizedClassIds']), (20, ['cleric']))
+        self.assertEqual(self.penalty({'wizard': 5, 'rogue': 3}, 'half-elf')['percent'], 0)
         self.assertTrue(self.penalty({'wizard': 5, 'rogue': 3}, 'human')['highestExempt'])
         self.assertFalse(self.penalty({'wizard': 5, 'rogue': 3}, 'dwarf')['highestExempt'])
 

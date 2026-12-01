@@ -39,8 +39,9 @@ def multiclass_xp_penalty(core, class_levels, *, race_id, sex=None, enabled=None
     Canon (MULTICLASS CHARACTERS.txt): favored classes do not count — compute as
     if the character did not have them; prestige classes are exempt; each counted
     class two or more levels below the highest counted class costs 20% of earned
-    XP. A human's or half-elf's highest-level class is always favored (all classes
-    tied at the highest are exempt). The caller resolves the option: an explicit
+    XP. A human's or half-elf's highest-level class is always favored (exactly
+    one class tied at the highest is exempted; the survivor sets the same bar).
+    The caller resolves the option: an explicit
     `enabled` wins, else the rulesets group decides (disabled list, option list,
     then the option's defaultEnabled).
     """
@@ -79,14 +80,18 @@ def multiclass_xp_penalty(core, class_levels, *, race_id, sex=None, enabled=None
         raise ValueError(f'Favored classes missing from the class catalog: {dangling}')
     exempted = set(class_id for class_id in levels
                    if class_id in favored_ids or classes[class_id]['type'] == 'prestige')
-    if highest_exempt:
-        # A human's or half-elf's highest-level class is always favored; every
-        # class tied at the highest is exempt from the comparison.
-        top = max(levels.values())
-        exempted.update(class_id for class_id, value in levels.items() if value == top)
-    exempted = sorted(exempted)
     counted = {class_id: value for class_id, value in levels.items()
                if class_id not in exempted}
+    if counted and highest_exempt:
+        # A human's or half-elf's highest-level class is always favored and does
+        # not count. Exactly one class tied at the top of the counted set is
+        # exempted — the survivor sets the same comparison bar whichever it is,
+        # and a favored or prestige class already exempt never absorbs the slot.
+        top = max(counted.values())
+        tied = sorted(class_id for class_id, value in counted.items() if value == top)
+        exempted.add(tied[0])
+        del counted[tied[0]]
+    exempted = sorted(exempted)
     if not counted:
         return dict(id=option['id'], enabled=bool(enabled), applied=False, percent=0,
                     penalizedClassIds=[], referenceClassId=None, exemptedClassIds=exempted,

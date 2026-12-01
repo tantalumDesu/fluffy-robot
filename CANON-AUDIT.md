@@ -395,8 +395,8 @@ MULTICLASS CHARACTERS.txt: a class two or more levels below the highest costs
 20% of every future award, favored classes are removed before comparing
 ("calculate the experience... as if the character did not have those classes"),
 prestige classes are excluded, and a human's or half-elf's highest-level class
-is always favored — with every class tied at the highest exempt, since removing
-only one of equal classes would be arbitrary. The resolution report names the
+is always favored — with exactly one class tied at the highest exempt (the
+survivor sets the same comparison bar), per campaign-owner direction. The resolution report names the
 penalized and exempted classes so the -20% is auditable after the fact, and
 `advance_level_history(..., multiclass_xp={'race_id', 'sex'?, 'enabled'?})`
 applies it inside the award path, returning the adjusted award in
@@ -414,10 +414,19 @@ sets the comparison bar) would give a human wizard 5/rogue 3 a -20% penalty;
 that reading is a common misreading and implementation shortcut, not the
 rulebook, and the claim was wrong. The one point the books genuinely leave open
 is ties: neither the book nor the transcription says which of two classes tied
-at a human's highest level "does not count." This repo exempts every class
-tied at the highest — removing only one of equal classes would be arbitrary —
-so a human fighter 6/wizard 6/cleric 1 takes no penalty; the data and the book
-otherwise agree, including `highestClassFavoredRaceIds: [human, half-elf]` (the
+at a human's highest level "does not count." Campaign-owner direction resolved
+this as: exactly one class tied at the top is exempted — a human fighter
+6/wizard 6/cleric 1 takes -20% (the cleric splash is taxed), while fighter
+6/wizard 6 alone stays even. The rationale: the penalty exists to dissuade
+minmaxing in favor of roleplay and to represent the deficit in mastery that
+being a jack-of-all-classes brings, so the classic two-pumped-mains-plus-dip
+pattern must not ride free; the book's wording is singular ("highest-level
+class"), matching every other race's one exempt class; and the outcome is
+deterministic even though which tied class is labeled favored is not — the
+survivor sets the same comparison bar either way. The exemption composes with
+prestige: the human slot applies to the highest class that would otherwise
+count, never absorbed by a favored or prestige class already exempt. The data
+and the book otherwise agree, including `highestClassFavoredRaceIds: [human, half-elf]` (the
 human and half-elf "Any" entry) and the drow's condition-gated favored class
 (Monster Manual drow: wizard for male characters, cleric for female), which
 requires the caller to pass the character's sex when the race has
