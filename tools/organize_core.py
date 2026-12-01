@@ -937,7 +937,7 @@ def build(old):
                                     i for i, line in enumerate(lines('EPIC PALADIN.txt'), 1) if line.startswith('Special Mount:'))))},
                 positioning={'automation': 'reference', 'sources': [source(f) for f in ('COMBAT STATISTICS.txt', 'COMBAT MODIFIERS.txt', 'ATTACKS OF OPPORTUNITY.txt', 'SPECIAL INITIATIVE ACTIONS.txt', 'INITIATIVE.txt')]},
                 rulesets={'defaultId': 'baseline', 'byId': {'baseline': {'id': 'baseline', 'optionIds': []}},
-                          'optionsById': {'multiclass-xp-penalty': {'id': 'multiclass-xp-penalty', 'defaultEnabled': False,
+                          'optionsById': {'multiclass-xp-penalty': {'id': 'multiclass-xp-penalty', 'defaultEnabled': True,
                           'automation': 'structured', 'ruleId': 'multiclass-xp-penalty',
                           'source': source('MULTICLASS CHARACTERS.txt', heading='XP FOR MULTICLASS CHARACTERS')}}},
                 sources={path.name: {'file': path.name} for path in sorted(ROOT.glob('*.txt'))})

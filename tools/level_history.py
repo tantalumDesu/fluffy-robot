@@ -1,6 +1,7 @@
 """Replay one class choice and select one progression row per character level."""
 from .alignment import class_alignment_status
-from .character_advancement import _integer, apply_xp_award, character_level_grants, level_for_xp
+from .character_advancement import (_integer, apply_multiclass_xp_penalty, apply_xp_award,
+                                    character_level_grants, level_for_xp)
 
 
 def _rules(core):
@@ -75,20 +76,33 @@ def replay_level_history(core, class_choices, *, racial_hit_dice=0, level_adjust
                 classLevels=counts, entries=entries)
 
 
-def advance_level_history(core, class_choices, xp, award, *, class_id=None, racial_hit_dice=0, level_adjustment=0, alignment_by_level=None, current_alignment=None):
+def advance_level_history(core, class_choices, xp, award, *, class_id=None, racial_hit_dice=0, level_adjustment=0, alignment_by_level=None, current_alignment=None, multiclass_xp=None):
     """Apply XP and, if a level was earned, commit exactly one class choice together.
 
-    The award is already adjusted (for example by any enabled XP penalty).
-    The caller supplies historical and current alignment facts and other prerequisites.
+    Without `multiclass_xp` the award is already adjusted by the caller. Pass a
+    dict with `race_id` (plus optional `sex` and `enabled`) to have the engine
+    apply the multiclass XP penalty from the current class mix before the award;
+    the response then carries the resolution under 'xpPenalty'.
     """
     build = replay_level_history(core, class_choices, racial_hit_dice=racial_hit_dice,
                                  level_adjustment=level_adjustment, xp=xp, alignment_by_level=alignment_by_level)
     if not build['characterLevel']:
         raise ValueError('Record the starting character before applying XP awards')
     track, benefits = _rules(core)
+    penalty_report = None
+    if multiclass_xp is not None:
+        if 'race_id' not in multiclass_xp:
+            raise ValueError('multiclass_xp requires race_id')
+        penalty, adjusted = apply_multiclass_xp_penalty(
+            core, build['classLevels'], award, race_id=multiclass_xp['race_id'],
+            sex=multiclass_xp.get('sex'), enabled=multiclass_xp.get('enabled'))
+        penalty_report = dict(penalty, awardBefore=award, awardAdjusted=adjusted)
+        award = adjusted
     # Resolve XP on the effective level track; derive grants from the actual
     # character level when replaying the committed class choice below.
     result = apply_xp_award(build['effectiveCharacterLevel'], xp, award, track, benefits)
+    if penalty_report is not None:
+        result['xpPenalty'] = penalty_report
     level_earned = result['characterLevel'] > build['effectiveCharacterLevel']
     if level_earned != (class_id is not None):
         raise ValueError('Choose exactly one class if and only if the award grants a level')
@@ -100,4 +114,5 @@ def advance_level_history(core, class_choices, xp, award, *, class_id=None, raci
             facts[build['characterLevel'] + 1] = current_alignment
         build = replay_level_history(core, choices, racial_hit_dice=racial_hit_dice,
                                      level_adjustment=level_adjustment, xp=result['xp'], alignment_by_level=facts)
-    return dict(xp=result['xp'], discardedXp=result['discardedXp'], classChoices=choices, **build)
+    return dict(xp=result['xp'], discardedXp=result['discardedXp'], classChoices=choices,
+                **({'xpPenalty': result['xpPenalty']} if 'xpPenalty' in result else {}), **build)

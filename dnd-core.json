@@ -270563,7 +270563,7 @@
     "optionsById": {
       "multiclass-xp-penalty": {
         "id": "multiclass-xp-penalty",
-        "defaultEnabled": false,
+        "defaultEnabled": true,
         "automation": "structured",
         "ruleId": "multiclass-xp-penalty",
         "source": {

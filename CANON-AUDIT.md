@@ -364,3 +364,55 @@ record. The level-loss projection (`derive_level_loss_sheet`) publishes
 level that granted the increase). Whether temporarily enhanced scores may qualify
 for prerequisites at selection time remains a caller-side ruling: the snapshot
 taker decides which scores to present.
+
+### Classes, prestige classes, epic classes, and multiclassing audit
+
+Class corpus verified against the source .txt files: 11 base classes, 6 NPC
+classes, 14 prestige classes and 11 epic classes, every one with hit die, skill
+points, class-skill list, and per-level progression rows. Epic classes are
+continuations, not gated entries: their .txt files define no entry requirements
+(the tables begin at 21st level of the base class), and the data reflects that —
+entry is enforced instead by the epic feat gates requiring character level 21 and
+by `replay_level_history`'s continuous-class constraint, which forbids returning
+to a base class after advancing another. Prestige-class entry requirements are
+typed and complete as data (alignment axes, BAB, skill ranks, spellcasting with
+the exact cantrip/level-1-cast wording, familiar-or-fiendish-companion for the
+blackguard's once-per-companion rule). Five rows are deliberately unparsed
+adjudication clauses, not parse misses: arcane-trickster's "Sneak attack +2d6"
+(a feature ladder, already typed as a class feature), assassin's evil-act entry
+interview, blackguard's peaceful contact with a summoned evil outsider, dragon-
+disciple's dragon-variety declaration, and eldritch-knight's "proficient with all
+martial weapons" (a statement of the class's own granted proficiency). Prestige
+requirements are currently advisory at the selection layer: the replay engine
+validates history structure, alignment and XP, but nothing re-checks prestige
+entry at the moment of the class choice. The class choices are DM-gated in
+play-by-post, so this was left as-is rather than adding an enforcement path
+nobody calls; flagging it here so the decision is on record.
+
+The multiclass XP penalty moved from declared-but-unimplemented to enforced.
+`multiclass_xp_penalty` resolves the rule exactly as transcribed in
+MULTICLASS CHARACTERS.txt: a class two or more levels below the highest costs
+20% of every future award, favored classes are removed before comparing
+("calculate the experience... as if the character did not have those classes"),
+prestige classes are excluded, and a human's or half-elf's highest-level class
+is always favored — with every class tied at the highest exempt, since removing
+only one of equal classes would be arbitrary. The resolution report names the
+penalized and exempted classes so the -20% is auditable after the fact, and
+`advance_level_history(..., multiclass_xp={'race_id', 'sex'?, 'enabled'?})`
+applies it inside the award path, returning the adjusted award in
+`xpPenalty.awardAdjusted`; callers that pre-adjust awards keep the legacy path.
+
+One transcription divergence from mainstream 3.5 deserves record: the source
+text's own examples (Bergwin, the dwarf fighter/cleric/rogue) and the mechanic's
+`compareWith: highest-non-exempt-class` parameter use removal semantics
+uniformly — the favored class is removed and the *remainder* compares, so a
+human wizard 5/rogue 3 takes no penalty here although a 3.5 rulebook reading
+(highest class always counts) would say -20%. This repo follows its own
+transcribed canon, including `highestClassFavoredRaceIds: [human, half-elf]` and
+the drow's condition-gated favored class (wizard for male characters, cleric for
+female), which requires the caller to pass the character's sex when the race has
+conditional favored classes. The campaign default is now ON
+(`defaultEnabled: true` on the `multiclass-xp-penalty` ruleset option) per
+explicit direction, with the per-group `disabledOptionIds` opt-out remaining the
+turn-off mechanism; `enabled=False` also overrides per call for one-shot
+campaigns that pre-adjust awards themselves.

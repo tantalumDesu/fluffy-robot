@@ -20,7 +20,7 @@ Automation never takes precedence over a DM ruling, even for a fully typed rule.
 | `companions` | Source-backed base creature records and separate familiar and animal companion advancement tables. Use the companion's adjusted effective master level to select its advancement row. A purchased beast does not gain companion advancement just because it uses the same base creature definition. Purchased donkey, mule, ox, pony, and both horses use `BEASTS OF BURDEN.txt`; their companion records, where present, remain separate. Purchased working beasts are not combat trained and have no attacks. Donkey and mule are separate purchases at 8 gp each. The donkey weighs 500 lb; the mule uses 800 lb as a table estimate, not an SRD weight. Animal body weight is not carried cargo. Pack profiles expose source-listed light, medium, heavy, and drag limits; drag is not a carried load. |
 | `positioning` | Source pointers for combat positioning, reach, modifiers and initiative; not a grid or movement evaluator. |
 | `mechanics` | `rules` and `lookups`, including Listen. A rule described in `RULES.txt` is not necessarily present as a typed record. |
-| `rulesets` | Baseline and an opt-in option registry. The multiclass XP penalty has structured parameters and defaults off; the sheet must still evaluate it. |
+| `rulesets` | Baseline and an option registry. The multiclass XP penalty has structured parameters and is on by default, opt-out via the group's disabled options; the sheet must still evaluate it. |
 | `referenceIndexes` | Indexes for `stats` and `stateChanges`. Use for browsing, not as extra modifier inputs. |
 
 ## Applying sheet effects
