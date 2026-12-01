@@ -12,3 +12,16 @@ class EffectPolicyTest(unittest.TestCase):
         self.assertEqual(application_mode(effect), 'adjudicate')
         self.assertEqual(modifier_total('ac', [(effect, {})]), 0)
         self.assertEqual(application_mode(dict(effect, target='recipient')), 'recipient-sheet')
+
+    def test_item_enhancement_is_a_recipient_sheet_number(self):
+        grant = dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1)
+        self.assertEqual(application_mode(grant), 'recipient-sheet')
+        self.assertEqual(application_mode(dict(grant, amount={'base': 1, 'every': 4, 'max': 5})),
+                         'recipient-sheet')
+
+    def test_spell_defense_ratings_are_recipient_sheet_numbers(self):
+        for effect in (dict(operation='energy-resistance', energyTypes=['fire'], amount=10),
+                       dict(operation='spell-resistance', amount=12),
+                       dict(operation='damage-reduction', amount=10, bypassAnyOf=[['magic']]),
+                       dict(operation='equipment-threat-range', equipmentKinds=['weapon'])):
+            self.assertEqual(application_mode(effect), 'recipient-sheet')

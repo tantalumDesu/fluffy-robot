@@ -1,11 +1,18 @@
 """Project linked companion actors without mutating their base stat blocks."""
 import re
 
-if __package__:
-    from .natural_weapons import creature_roster, project as project_natural
-else:
-    from natural_weapons import creature_roster, project as project_natural
 from fractions import Fraction
+
+if __package__:
+    from .condition_rules import condition_state
+    from .natural_weapons import creature_roster, project as project_natural
+    from .sheet_effects import modifier_total
+    from .weapon_focus import GRAPPLE
+else:
+    from condition_rules import condition_state
+    from natural_weapons import creature_roster, project as project_natural
+    from sheet_effects import modifier_total
+    from weapon_focus import GRAPPLE
 
 
 FIELDS = {'Hit Dice', 'Initiative', 'Speed', 'Armor Class', 'Base Attack / Grapple',
@@ -102,8 +109,119 @@ def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=
                 + (['Record remaining bonus d8 HP rolls.'] if len(rolls) < bonus_hd else []))
 
 
-def project_creature(core, history, link, **context):
-    """Build one creature sheet from its acquisition definition, not its current job."""
+def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=()):
+    """Fold confirmed spell and condition numbers into a projected creature sheet.
+
+    Creature sheets project stat-block text, so effects land as overlays on the
+    displayed numbers: typed folds apply directly, and anything the projection
+    cannot represent gets a review note instead of a silent zero.
+    """
+    flags, modifiers, review = condition_state(core, condition_ids)
+    effects = [*((effect, {}) for effect in modifiers), *active_effects]
+    out = dict(sheet)
+    if condition_ids:
+        out['conditionFlags'] = sorted(flags)
+    notes = [f'Unknown condition: {key}' for key in review]
+    if not effects:
+        if notes:
+            out.setdefault('needsReview', []).extend(notes)
+        return out
+
+    def total(stat, context=None):
+        return modifier_total(stat, effects, context)
+
+    scores = sheet.get('abilityScores')
+    old_scores = dict(scores) if isinstance(scores, dict) else None
+    if isinstance(scores, dict):
+        adjusted, applied = dict(scores), {}
+        for stat in ('str', 'dex', 'con', 'int', 'wis', 'cha'):
+            if adjusted.get(stat) is None:
+                continue
+            delta = total('ability:' + stat)
+            if delta:
+                adjusted[stat] += delta
+                applied[stat] = delta
+        if applied:
+            out['abilityScores'] = adjusted
+            notes.append('Ability effect ' + ', '.join(f'{delta:+d} {stat}'
+                                                       for stat, delta in applied.items())
+                         + ' applied to the displayed scores.')
+        if 'con' in applied or total('max-hp'):
+            notes.append('Temporary Constitution or hit-point effects do not change HP '
+                         'until the caller updates the HP ledger.')
+    # Ability-score changes cascade like they would on any sheet: saves ride their
+    # key ability, Dexterity rides AC, Strength rides melee attacks and grapple.
+    def score_delta(stat):
+        if not old_scores or old_scores.get(stat) is None or not isinstance(out.get('abilityScores'), dict) \
+                or out['abilityScores'].get(stat) is None:
+            return 0
+        return ability_mod(out['abilityScores'][stat]) - ability_mod(old_scores[stat])
+
+    saves = sheet.get('saves')
+    if isinstance(saves, dict) and all(isinstance(value, int) for value in saves.values()):
+        adjusted = dict(saves)
+        for save, ability in (('fort', 'con'), ('ref', 'dex'), ('will', 'wis')):
+            delta = score_delta(ability) + total('save:' + save)
+            if delta:
+                adjusted[save] += delta
+        if adjusted != saves:
+            out['saves'] = adjusted
+            notes.append('Save modifiers and ability changes folded into the displayed saves.')
+    ac = sheet.get('armorClass')
+    if isinstance(ac, dict):
+        dex_delta = score_delta('dex')
+        adjusted = dict(ac)
+        adjusted['normal'] = adjusted['normal'] + dex_delta + total('ac')
+        adjusted['touch'] = adjusted['touch'] + dex_delta + total('ac', {'attackMode': 'touch'})
+        adjusted['flatFooted'] = (adjusted['flatFooted']
+                                  + (min(0, ability_mod(out['abilityScores']['dex']))
+                                     - min(0, ability_mod(old_scores['dex'])) if dex_delta else 0)
+                                  + total('ac', {'flags': ['denied-dex-to-ac']}))
+        if adjusted != ac:
+            out['armorClass'] = adjusted
+            notes.append('AC modifiers and Dexterity changes folded into normal, touch and flat-footed AC.')
+    initiative = sheet.get('initiative')
+    if isinstance(initiative, int):
+        delta = total('initiative')
+        if delta:
+            out['initiative'] = initiative + delta
+            notes.append('Initiative modifiers folded into the displayed initiative.')
+    melee_delta, ranged_delta = score_delta('str'), score_delta('dex')
+    attack_delta = total('attack')
+    if attack_delta or melee_delta or ranged_delta:
+        roster = sheet.get('naturalWeapons')
+        if roster:
+            out['naturalWeapons'] = [dict(attack, attackBonus=attack['attackBonus'] + attack_delta
+                                          + (ranged_delta if attack.get('attackMode') == 'ranged' else melee_delta))
+                                     for attack in roster]
+        routines = sheet.get('attackRoutines')
+        if isinstance(routines, dict):
+            out['attackRoutines'] = {field: re.sub(
+                r'([+−–-]\d+)\s+(melee|ranged)\b',
+                lambda match: f'{int(match[1].replace("−", "-").replace("–", "-")) + attack_delta:+d} {match[2]}',
+                text, flags=re.I) for field, text in routines.items()}
+        if isinstance(sheet.get('grappleBonus'), int):
+            out['grappleBonus'] = sheet['grappleBonus'] + total('attack', {'weaponId': GRAPPLE}) + melee_delta
+        notes.append('Attack modifiers, Strength and Dexterity changes folded into the attack roster and grapple bonus.')
+    speed = sheet.get('landSpeedFt')
+    if isinstance(speed, int):
+        delta = total('speed:land')
+        if delta:
+            out['landSpeedFt'] = speed + delta
+            notes.append('Land-speed modifiers folded into the displayed speed.')
+    if notes:
+        notes.append('Folded effect numbers are overlays on the stat-block projection; '
+                     'confirm them at the table.')
+        out.setdefault('needsReview', []).extend(notes)
+    return out
+
+
+def project_creature(core, history, link, *, active_effects=(), condition_ids=(), **context):
+    """Build one creature sheet from its acquisition definition, not its current job.
+
+    Confirmed spell effects and condition ids overlay the projected numbers;
+    they are popped from the advancement context, which stays definition-only.
+    """
     from .mounted import acquisition_training, training_seed
 
     from .creature_roles import resolve_creature_option
@@ -206,7 +324,18 @@ def project_creature(core, history, link, **context):
             subject['creatureType'] = sheet['creatureType']
         sheet['trainingChoices'] = training_choices(core['skills']['animalTraining'], subject,
                                                    sheet['training'], **training_context)
-    return sheet
+    result = apply_active_conditions(sheet, core, active_effects=active_effects,
+                                     condition_ids=condition_ids)
+    # Uniform movement view; fly carries its maneuverability like the flight catalog.
+    speeds = {'land': result['landSpeedFt']} if result.get('landSpeedFt') is not None else {}
+    for field in ('climbSpeedFt', 'swimSpeedFt'):
+        if field in sheet:
+            speeds[field[:-7]] = sheet[field]
+    if sheet.get('flight'):
+        speeds['fly'] = dict(sheet['flight'])
+    if speeds:
+        result['speedsById'] = speeds
+    return result
 
 
 def project_companion(core, history, link, *, master_max_hp=None, master_skill_ranks=None, after_level_loss=False):

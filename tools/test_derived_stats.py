@@ -4,7 +4,9 @@ from pathlib import Path
 
 from tools.condition_rules import condition_policies
 from tools.derived_stats import derive_sheet
+from tools.effect_state import active_effects, apply_spell
 from tools.game_time import new_encounter, spend_action, start_next_turn
+from tools.injury import resolve_sheet_damage
 
 
 class DerivedSheetTest(unittest.TestCase):
@@ -25,6 +27,28 @@ class DerivedSheetTest(unittest.TestCase):
         self.assertEqual({key: sheet['ac'][key]['total'] for key in ('normal', 'touch', 'flatFooted')},
                          dict(normal=13, touch=11, flatFooted=12))
         self.assertEqual(self.sheet('dwarf', carried_weight_lb=150)['landSpeedFt'], 20)
+
+    def test_sheet_inputs_record_and_options_agree(self):
+        from tools.derived_stats import sheet_inputs
+        with self.assertRaisesRegex(ValueError, 'Unknown sheet inputs'):
+            sheet_inputs(feat_idz=())
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
+                     hand='primary')
+        scores = dict(str=14, dex=12, con=12, int=10, wis=10, cha=10)
+        history = dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1))
+        through_record = derive_sheet(self.core, history, 'human', scores,
+                                      inputs=sheet_inputs(equipment=[blade]))
+        through_options = derive_sheet(self.core, history, 'human', scores,
+                                       equipment=[blade])
+        self.assertEqual(through_record['attacks'][0]['attackBonus'],
+                         through_options['attacks'][0]['attackBonus'])
+        # Explicit options override the record, and unknown options fail closed.
+        mixed = derive_sheet(self.core, history, 'human', scores,
+                             inputs=sheet_inputs(equipment=[blade]),
+                             condition_ids=['fatigued'])
+        self.assertIn('no-run', mixed['conditionFlags'])
+        with self.assertRaisesRegex(ValueError, 'Unknown sheet inputs'):
+            derive_sheet(self.core, history, 'human', scores, feat_idz=())
 
     def test_stun_drops_opposed_weapon_and_blocks_turn(self):
         weapon = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
@@ -290,3 +314,168 @@ class DerivedSheetTest(unittest.TestCase):
         focus = self.sheet(equipment=[blade], holy_weapon_id='weapon:longsword')['attacks'][0]['divineFocus']
         self.assertEqual(focus, {'kind': 'holy-symbol', 'requiresEquipped': True, 'via': 'deity-weapon'})
         self.assertNotIn('divineFocus', item['weapon:longsword'])
+
+    def spell_sheet(self, casts, equipment, **kw):
+        spells = self.core['effects']['spellEffectsBySpellId']
+        instances = []
+        for spell_id, caster_level, instance_id in casts:
+            instances = apply_spell(instances, spells, spell_id, caster_level, 100, lambda sides: sides,
+                                    item_instance_id=instance_id)
+        return derive_sheet(self.core, dict(characterLevel=6, classBaseCombat=dict(bab=6, fort=5, ref=2, will=0)),
+                            'human', dict(str=14, dex=16, con=12, int=10, wis=10, cha=10),
+                            equipment=equipment,
+                            active_effects=active_effects(instances, spells, 100), alignment_id='LN', **kw)
+
+    def test_magic_weapon_enhancement_is_intrinsic_to_the_instance(self):
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
+                     hand='primary', masterwork=True)
+        plain = dict(blade, instanceId='plain', masterwork=False)
+        base = self.spell_sheet([], [blade])['attacks'][0]
+        self.assertEqual(base['attackBonus'], 9)
+        self.assertEqual(base['damageBypassTags'], [])
+        # +1 spell grant vs +1 masterwork: enhancement does not stack.
+        enchanted = self.spell_sheet([('magic-weapon', 6, 'blade')], [blade])['attacks'][0]
+        self.assertEqual(enchanted['attackBonus'], base['attackBonus'])
+        self.assertEqual(enchanted['weaponDamageModifier'], base['weaponDamageModifier'] + 1)
+        self.assertIn('magic', enchanted['damageBypassTags'])
+        ordinary = self.spell_sheet([('magic-weapon', 6, 'plain')], [plain])['attacks'][0]
+        # A plain weapon fully gains the +1: spell grant equals masterwork baseline.
+        self.assertEqual(ordinary['attackBonus'], base['attackBonus'])
+        # Greater magic weapon: +1 per four caster levels, maximum +5.
+        for caster_level, damage in ((5, 2), (9, 3), (17, 5), (20, 5)):
+            with self.subTest(caster_level=caster_level):
+                attack = self.spell_sheet([('magic-weapon-greater', caster_level, 'blade')], [blade])['attacks'][0]
+                self.assertEqual(attack['weaponDamageModifier'], damage)
+        # Two active grants resolve to the highest, never the sum.
+        both = self.spell_sheet([('magic-weapon', 6, 'blade'), ('magic-weapon-greater', 9, 'blade')],
+                                [blade])['attacks'][0]
+        self.assertEqual(both['weaponDamageModifier'], 3)
+        # A grant naming another instance leaves this weapon untouched.
+        other = self.spell_sheet([('magic-weapon', 6, 'other')], [blade])['attacks'][0]
+        self.assertEqual(other['attackBonus'], base['attackBonus'])
+        self.assertEqual(other['damageBypassTags'], [])
+
+    def test_magic_vestment_enhances_armor_and_shield_instances(self):
+        shirt = dict(instanceId='shirt', itemId='armor:chain-shirt')
+        base = self.spell_sheet([], [shirt])
+        self.assertEqual({key: base['ac'][key]['total'] for key in ('normal', 'touch', 'flatFooted')},
+                         dict(normal=17, touch=13, flatFooted=14))
+        vested = self.spell_sheet([('magic-vestment', 9, 'shirt')], [shirt])
+        self.assertEqual({key: vested['ac'][key]['total'] for key in ('normal', 'touch', 'flatFooted')},
+                         dict(normal=20, touch=13, flatFooted=17))
+        self.assertEqual(self.spell_sheet([('magic-vestment', 20, 'shirt')], [shirt])['ac']['normal']['total'], 22)
+        # A weapon-kind grant does not touch armor, and armor does not touch touch-AC.
+        self.assertEqual(self.spell_sheet([('magic-weapon', 6, 'shirt')], [shirt])['ac']['normal']['total'], 17)
+        shield = dict(instanceId='sh', itemId='armor:shield-heavy-steel', hand='offhand')
+        shielded = self.spell_sheet([('magic-vestment', 9, 'sh')], [shield])
+        self.assertEqual({key: shielded['ac'][key]['total'] for key in ('normal', 'touch', 'flatFooted')},
+                         dict(normal=18, touch=13, flatFooted=15))
+
+    def spell_sheet_with_choices(self, casts):
+        """Build active effects where each cast is (spell_id, caster_level, kwargs)."""
+        spells = self.core['effects']['spellEffectsBySpellId']
+        instances = []
+        for spell_id, caster_level, kwargs in casts:
+            instances = apply_spell(instances, spells, spell_id, caster_level, 100, lambda sides: sides, **kwargs)
+        return active_effects(instances, spells, 100)
+
+    def bare_sheet(self, active_effects=(), equipment=(), **kw):
+        return derive_sheet(self.core, dict(characterLevel=6, classBaseCombat=dict(bab=6, fort=5, ref=2, will=0)),
+                            'human', dict(str=14, dex=16, con=12, int=10, wis=10, cha=10),
+                            equipment=equipment, active_effects=active_effects, alignment_id='LN', **kw)
+
+    def test_resist_energy_and_spell_resistance_reach_item_defenses(self):
+        chosen = self.spell_sheet_with_choices([('resist-energy', 7, {'choices': {'energyType': 'fire'}}),
+                                                ('spell-resistance', 5, {})])
+        sheet = self.bare_sheet(chosen)
+        self.assertEqual(sheet['itemDefenses']['energyResistance'], {'fire': 20})
+        self.assertEqual(sheet['itemDefenses']['spellResistance'], 17)
+        maxed = self.bare_sheet(self.spell_sheet_with_choices([('resist-energy', 11, {'choices': {'energyType': 'cold'}})]))
+        self.assertEqual(maxed['itemDefenses']['energyResistance'], {'cold': 30})
+        # Without a confirmed energy type the spell grants nothing.
+        unchosen = self.bare_sheet([(effect, {'casterLevel': 7})
+                                    for effect in self.core['effects']['spellEffectsBySpellId']['resist-energy']])
+        self.assertEqual(unchosen['itemDefenses']['energyResistance'], {})
+
+    def test_stoneskin_damage_reduction_applies_until_adamantine(self):
+        stoned = self.bare_sheet(self.spell_sheet_with_choices([('stoneskin', 10, {})]))
+        self.assertEqual(stoned['damageReduction'], [{'amount': 10, 'bypassAnyOf': [['adamantine']]}])
+        hit = resolve_sheet_damage(self.core, dict(hp=30, maxHp=30), stoned, weapon=8, round_id=1)
+        self.assertEqual(hit['weaponPrevented'], 8)
+        bypassed = resolve_sheet_damage(self.core, dict(hp=30, maxHp=30), stoned, weapon=8, round_id=1,
+                                        bypass_tags={'adamantine'})
+        self.assertEqual(bypassed['weaponPrevented'], 0)
+
+    def test_protection_from_arrows_applies_only_vs_ranged(self):
+        warded = self.bare_sheet(self.spell_sheet_with_choices([('protection-from-arrows', 10, {})]))
+        melee = resolve_sheet_damage(self.core, dict(hp=30, maxHp=30), warded, weapon=8, round_id=1,
+                                     attack=dict(attackKind='melee'))
+        ranged = resolve_sheet_damage(self.core, dict(hp=30, maxHp=30), warded, weapon=8, round_id=1,
+                                      attack=dict(attackKind='ranged'))
+        unknown = resolve_sheet_damage(self.core, dict(hp=30, maxHp=30), warded, weapon=8, round_id=1)
+        self.assertEqual((melee['weaponPrevented'], ranged['weaponPrevented'], unknown['weaponPrevented']),
+                         (0, 8, 0))
+
+    def test_keen_edge_doubles_only_piercing_or_slashing(self):
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True, hand='primary')
+        staff = dict(instanceId='staff', itemId='weapon:quarterstaff', proficient=True,
+                     gripHands=['primary', 'offhand'])
+        base_blade = self.bare_sheet(equipment=[blade])['attacks'][0]['criticalProfile']
+        self.assertEqual(base_blade, {'threatMinimum': 19, 'multiplier': 2})
+        keen = self.bare_sheet(self.spell_sheet_with_choices([('keen-edge', 6, {'item_instance_id': 'blade'})]),
+                               equipment=[blade])['attacks'][0]['criticalProfile']
+        self.assertEqual(keen, {'threatMinimum': 17, 'multiplier': 2})
+        # A blunt weapon keeps its threat range.
+        base_staff = self.bare_sheet(equipment=[staff])['attacks'][0]['criticalProfile']
+        denied = self.bare_sheet(self.spell_sheet_with_choices([('keen-edge', 6, {'item_instance_id': 'staff'})]),
+                                 equipment=[staff])['attacks'][0]['criticalProfile']
+        self.assertEqual(base_staff, denied)
+
+    def test_shillelagh_enhances_a_wielded_club_or_staff(self):
+        staff = dict(instanceId='staff', itemId='weapon:quarterstaff', proficient=True,
+                     gripHands=['primary', 'offhand'])
+        base = self.bare_sheet(equipment=[staff], double_weapon_instance_id='staff')['attacks'][0]
+        enhanced = self.bare_sheet(self.spell_sheet_with_choices(
+            [('shillelagh', 6, {'item_instance_id': 'staff'})]),
+            equipment=[staff], double_weapon_instance_id='staff')['attacks'][0]
+        self.assertEqual(enhanced['attackBonus'], base['attackBonus'] + 1)
+        self.assertEqual(enhanced['weaponDamageModifier'], base['weaponDamageModifier'] + 1)
+        self.assertIn('magic', enhanced['damageBypassTags'])
+
+    def test_morale_swings_and_conditional_deflection_on_the_sheet(self):
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True, hand='primary')
+        base = self.bare_sheet(equipment=[blade])['attacks'][0]
+        hope = self.bare_sheet(self.spell_sheet_with_choices([('good-hope', 6, {})]),
+                               equipment=[blade])
+        despair = self.bare_sheet(self.spell_sheet_with_choices([('crushing-despair', 6, {})]),
+                                  equipment=[blade])
+        self.assertEqual(hope['attacks'][0]['attackBonus'], base['attackBonus'] + 2)
+        self.assertEqual(hope['saves']['will'], self.bare_sheet()['saves']['will'] + 2)
+        self.assertEqual(despair['attacks'][0]['attackBonus'], base['attackBonus'] - 2)
+        self.assertEqual(despair['attacks'][0]['weaponDamageModifier'], base['weaponDamageModifier'] - 2)
+        # Magic circle's deflection gates on the incoming source alignment.
+        good_attacker = self.bare_sheet(self.spell_sheet_with_choices([('magic-circle-against-evil', 6, {})]),
+                                        attack_context=dict(sourceAlignmentTags=['evil']))
+        evil_attacker = self.bare_sheet(self.spell_sheet_with_choices([('magic-circle-against-evil', 6, {})]),
+                                        attack_context=dict(sourceAlignmentTags=['good']))
+        self.assertEqual(good_attacker['ac']['normal']['total'], evil_attacker['ac']['normal']['total'] + 2)
+
+    def test_ability_checks_carry_condition_and_spell_modifiers(self):
+        base = self.bare_sheet()
+        shaken = self.bare_sheet(condition_ids=['shaken'])
+        self.assertEqual(base['abilityChecks'],
+                         {stat: base['abilityModifiers'][stat] for stat in base['abilityModifiers']})
+        self.assertEqual(shaken['abilityChecks'],
+                         {stat: value - 2 for stat, value in base['abilityChecks'].items()})
+
+    def test_movement_modes_resolve_per_mode_with_fly_maneuverability(self):
+        buffed = self.bare_sheet(self.spell_sheet_with_choices([('expeditious-retreat', 6, {})]),
+                                 natural_speeds={'swim': 20, 'fly': 50}, fly_maneuverability='average')
+        self.assertEqual(buffed['speedsById'],
+                         {'land': 60, 'swim': 20, 'fly': dict(speedFt=50, maneuverability='average')})
+        plain = self.bare_sheet(natural_speeds={'swim': 20, 'climb': 15})
+        self.assertEqual(plain['speedsById'], {'land': 30, 'swim': 20, 'climb': 15})
+        self.assertEqual(plain['landSpeedFt'], 30)
+        # Without any non-land data the map is land-only, matching the legacy field.
+        bare = self.bare_sheet()
+        self.assertEqual(bare['speedsById'], {'land': 30})

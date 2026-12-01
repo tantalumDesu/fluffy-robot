@@ -105,3 +105,35 @@ class FeatSelectionTest(unittest.TestCase):
             self.assertEqual(self.status(feat, {}), 'needs-review')
         self.assertEqual(self.status('multiattack', {'naturalAttackCount': 3, 'feats': []}), 'eligible')
         self.assertEqual(self.status('multiattack', {'naturalAttackCount': 2, 'feats': []}), 'ineligible')
+
+    def test_audit_owned_feats_revalidates_with_current_state(self):
+        from tools.feat_selection import audit_owned_feats
+        owned = [dict(featId='dodge'), dict(featId='power-attack'),
+                 dict(featId='weapon-specialization', choices={'weaponId': 'weapon:longsword'}),
+                 dict(featId='weapon-focus', choices={'weaponId': 'weapon:longsword'})]
+        current = dict(feats=owned, abilityScores={'dex': 13, 'str': 13}, classLevels={'fighter': 4},
+                       baseAttackBonus=4, weaponProficiencies=['weapon:longsword'])
+        records = {record['featId']: record for record in audit_owned_feats(self.feats, owned, current)}
+        self.assertEqual({record['status'] for record in records.values()}, {'eligible'})
+        # Dexterity falls below Dodge's prerequisite: flagged, not deleted.
+        weak = dict(current, abilityScores={'dex': 12, 'str': 13})
+        records = {record['featId']: record for record in audit_owned_feats(self.feats, owned, weak)}
+        self.assertEqual(records['dodge']['status'], 'ineligible')
+        self.assertIn('dex ≥ 13', records['dodge']['failed'])
+        self.assertEqual(records['power-attack']['status'], 'eligible')
+        # Weapon-bound feats are judged with the pick's own stored choice.
+        mismatched = dict(current, feats=[*owned, dict(featId='weapon-focus', choices={'weaponId': 'weapon:longbow'})])
+        reowned = [dict(featId='weapon-specialization', choices={'weaponId': 'weapon:longsword'}),
+                   dict(featId='weapon-focus', choices={'weaponId': 'weapon:longbow'})]
+        records = {record['featId']: record for record in audit_owned_feats(
+            self.feats, reowned, dict(mismatched, feats=reowned))}
+        self.assertEqual(records['weapon-specialization']['status'], 'ineligible')
+        self.assertEqual(records['weapon-specialization']['failed'], ['weapon-focus'])
+        # An absent current fact stays a review, never a silent pass.
+        records = audit_owned_feats(self.feats, [dict(featId='dodge')], dict(feats=[dict(featId='dodge')]))
+        self.assertEqual(records[0]['status'], 'needs-review')
+        # A monk bonus feat fails when the slot no longer matches the current level.
+        records = audit_owned_feats(self.feats, [dict(featId='stunning-fist', monkBonusSlot=1)],
+                                    dict(feats=[], classLevels={'monk': 2}, abilityScores={'dex': 13, 'wis': 13},
+                                         baseAttackBonus=2))
+        self.assertEqual(records[0]['status'], 'ineligible')

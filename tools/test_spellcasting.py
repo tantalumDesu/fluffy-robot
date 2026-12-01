@@ -45,7 +45,7 @@ class SpellcastingTest(unittest.TestCase):
             spend_slot(spent, 'regular:2:0', plan)
         active, = apply_spell([], self.core['effects']['spellEffectsBySpellId'], 'mage-armor', 3, 0,
                               lambda sides: sides, cast_plan=plan)
-        self.assertEqual(active['expiresAtRound'], 3600)
+        self.assertEqual(active['expiry'], {'kind': 'rounds', 'round': 3600})
 
     def test_heighten_improved_and_random_effects(self):
         plan = self.plan('wizard', 'fireball', 20, 'heighten-spell', 'empower-spell', 'maximize-spell',

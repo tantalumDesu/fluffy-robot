@@ -12,8 +12,12 @@ else:
 
 
 if __package__:
+    from . import damage_types, game_time
+    from .sheet_effects import BONUS_TYPES
     from .condition_rules import condition_policies
 else:
+    import damage_types, game_time
+    from sheet_effects import BONUS_TYPES
     from condition_rules import condition_policies
 
 def _duplicates(values):
@@ -91,6 +95,26 @@ def audit(core):
     wondrous = item_rules['wondrousItemTables']
     wondrous_rows = wondrous['rowsById']
     errors = {
+        'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
+                                       if isinstance(entry.get('bonusType'), str)}
+                                      - core['mechanics']['bonusTypesById'].keys()),
+        'bonusTypeCatalogMismatch': sorted(
+            key for key, rule in BONUS_TYPES.items()
+            if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value
+                   for field, value in rule.items())),
+        'timeUnitsMismatch': sorted({unit for unit in set(game_time.SECONDS)
+                                     | set(core['mechanics']['timing']['secondsByUnit'])
+                                     if game_time.SECONDS.get(unit)
+                                     != core['mechanics']['timing']['secondsByUnit'].get(unit)}),
+        'physicalDamageTypesMismatch': sorted(set(damage_types.PHYSICAL)
+                                              ^ set(core['mechanics']['physicalDamageTypesById'])),
+        'danglingAlignmentAxisIds': sorted(
+            {axis for entry in core['mechanics']['alignmentsById'].values()
+             for axis in (entry['orderAxis'], entry['moralAxis']) if axis != 'neutral'}
+            - core['mechanics']['alignmentAxesById'].keys()
+            | {tag for tag, rule in core['mechanics']['alignmentAxesById'].items()
+               if rule['opposes'] not in core['mechanics']['alignmentAxesById']
+               or core['mechanics']['alignmentAxesById'][rule['opposes']]['opposes'] != tag}),
         'danglingWondrousItemIds': sorted({row['itemId'] for row in wondrous_rows.values()}
                                           - item_rules['itemsById'].keys()),
         'danglingWondrousTierRowIds': sorted({key for tier in wondrous['tiersById'].values()

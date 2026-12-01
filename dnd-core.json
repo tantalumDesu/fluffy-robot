@@ -58617,7 +58617,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -58907,7 +58907,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -59051,7 +59051,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "divination",
@@ -59524,7 +59524,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -60517,7 +60517,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -60705,7 +60705,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -60887,7 +60887,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "enchantment",
@@ -61037,7 +61037,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -61183,7 +61183,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -61632,7 +61632,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -61759,7 +61759,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -63741,7 +63741,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -63903,7 +63903,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -64052,7 +64052,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -64210,7 +64210,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -64360,7 +64360,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -64662,7 +64662,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -65784,7 +65784,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -65926,7 +65926,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -67349,8 +67349,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 round/level (D)"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 round/level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "enchantment",
@@ -68219,7 +68222,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -69570,7 +69573,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -69724,7 +69727,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -73042,7 +73045,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -76360,7 +76363,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "amount": 1,
-            "raw": "1 minute (D)"
+            "raw": "1 minute (d)"
           }
         },
         "schoolId": "evocation",
@@ -76556,7 +76559,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -76926,7 +76929,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -79087,8 +79090,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -79237,8 +79243,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./ level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -79390,8 +79399,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./ level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -79533,8 +79545,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./ level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -79676,8 +79691,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./ level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -79866,8 +79884,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 min./level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 min./level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -80386,8 +80407,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 min./level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 min./level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -80523,8 +80547,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 10 min./level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "raw": "Concentration, up to 10 min./level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -80694,8 +80721,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 min./level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 min./level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -80877,8 +80907,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 minute/ level (D)"
+            "kind": "elapsed",
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 minute/ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -81797,8 +81830,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration, up to 1 round/level"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration, up to 1 round/level",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "divination",
@@ -82134,7 +82170,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -83558,7 +83594,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -85929,7 +85965,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -86586,7 +86622,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -86730,7 +86766,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -86905,7 +86941,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -87215,7 +87251,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -87530,7 +87566,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -87676,7 +87712,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -87829,7 +87865,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -87975,7 +88011,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -88604,7 +88640,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -88926,7 +88962,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -90205,7 +90241,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -91041,7 +91077,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -92332,7 +92368,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -93424,7 +93460,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 2,
-            "raw": "2 min./level (D)"
+            "raw": "2 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -94271,7 +94307,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -94711,7 +94747,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -95008,7 +95044,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -95147,7 +95183,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -95949,7 +95985,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -96098,7 +96134,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -96779,7 +96815,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -98638,7 +98674,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -98770,7 +98806,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -99684,7 +99720,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -99840,7 +99876,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -100591,8 +100627,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 2 rounds"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 2,
+            "raw": "Concentration + 2 rounds",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -101769,8 +101808,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration (up to 4 rounds)"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 4,
+            "raw": "Concentration (up to 4 rounds)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "evocation",
@@ -103769,7 +103811,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -103914,7 +103956,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -104066,7 +104108,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -104237,7 +104279,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -104377,7 +104419,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -104555,7 +104597,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -104872,7 +104914,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -105758,7 +105800,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -105916,7 +105958,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -106221,7 +106263,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -106418,7 +106460,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -107382,7 +107424,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -107515,8 +107557,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 1 round/level (D)"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration + 1 round/level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "enchantment",
@@ -107669,7 +107714,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -110294,8 +110339,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 3 rounds"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 3,
+            "raw": "Concentration + 3 rounds",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -111979,7 +112027,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -112127,8 +112175,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration +2 rounds"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 2,
+            "raw": "Concentration +2 rounds",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -112406,8 +112457,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration +1 hour/ level (D)"
+            "kind": "elapsed",
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "raw": "Concentration +1 hour/ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -112585,7 +112639,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -113752,7 +113806,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -113890,7 +113944,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "amount": 24,
-            "raw": "24 hours (D)"
+            "raw": "24 hours (d)"
           }
         },
         "schoolId": "abjuration",
@@ -114059,7 +114113,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -114209,7 +114263,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -115303,7 +115357,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "amount": 8,
-            "raw": "8 hours (D)"
+            "raw": "8 hours (d)"
           }
         },
         "schoolId": "abjuration",
@@ -116090,7 +116144,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -116235,7 +116289,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -117043,7 +117097,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -117176,7 +117230,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -117633,7 +117687,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -117935,7 +117989,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -119732,7 +119786,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -120766,7 +120820,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -121070,7 +121124,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -121221,7 +121275,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "evocation",
@@ -121523,7 +121577,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -122058,7 +122112,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -122461,7 +122515,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -123040,7 +123094,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -123223,7 +123277,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -124692,8 +124746,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 1 round/level (D)"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration + 1 round/level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "enchantment",
@@ -124859,8 +124916,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration +1 round/ level (D)"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration +1 round/ level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -125340,7 +125400,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -126142,7 +126202,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -126283,7 +126343,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -126427,7 +126487,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -127920,7 +127980,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -128100,7 +128160,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -128236,7 +128296,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -128409,7 +128469,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -129737,7 +129797,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -129901,7 +129961,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -130042,7 +130102,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -130654,8 +130714,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 2 rounds"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 2,
+            "raw": "Concentration + 2 rounds",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -131482,7 +131545,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -131976,7 +132039,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "divination",
@@ -132122,7 +132185,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "amount": 12,
-            "raw": "12 hours (D)"
+            "raw": "12 hours (d)"
           }
         },
         "schoolId": "illusion",
@@ -133464,7 +133527,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -133767,7 +133830,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -134130,7 +134193,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -134417,7 +134480,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -134578,7 +134641,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -135473,7 +135536,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -137968,7 +138031,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "necromancy",
@@ -139031,7 +139094,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -139195,7 +139258,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -139360,7 +139423,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -139498,7 +139561,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -141159,7 +141222,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -141357,7 +141420,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -141561,7 +141624,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -141766,7 +141829,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -141963,7 +142026,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -142154,7 +142217,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -142339,7 +142402,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -142516,7 +142579,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -142697,7 +142760,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -142862,7 +142925,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143023,7 +143086,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143183,7 +143246,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143346,7 +143409,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143517,7 +143580,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143660,7 +143723,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143803,7 +143866,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -143946,7 +144009,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -144097,7 +144160,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -144248,7 +144311,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -144414,8 +144477,11 @@
             "raw": "1 round"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 2 rounds"
+            "kind": "initiative",
+            "unit": "round",
+            "amount": 2,
+            "raw": "Concentration + 2 rounds",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "conjuration",
@@ -146495,7 +146561,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 2,
-            "raw": "2 hours/level (D)"
+            "raw": "2 hours/level (d)"
           }
         },
         "schoolId": "enchantment",
@@ -147346,7 +147412,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -149323,7 +149389,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -150677,7 +150743,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -151246,8 +151312,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 1 hour/level (D)"
+            "kind": "elapsed",
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "raw": "Concentration + 1 hour/level (D)",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "illusion",
@@ -151386,7 +151455,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 1,
-            "raw": "1 min./level (D)"
+            "raw": "1 min./level (d)"
           }
         },
         "schoolId": "illusion",
@@ -152034,8 +152103,11 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "concentration",
-            "raw": "Concentration + 1 round/level"
+            "kind": "initiative",
+            "unit": "round",
+            "perCasterLevel": 1,
+            "raw": "Concentration + 1 round/level",
+            "maintenance": "concentration"
           }
         },
         "schoolId": "evocation",
@@ -152846,7 +152918,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -153296,7 +153368,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -153730,7 +153802,7 @@
             "kind": "elapsed",
             "unit": "minute",
             "perCasterLevel": 10,
-            "raw": "10 min./level (D)"
+            "raw": "10 min./level (d)"
           }
         },
         "schoolId": "conjuration",
@@ -154034,7 +154106,7 @@
             "kind": "initiative",
             "unit": "round",
             "perCasterLevel": 1,
-            "raw": "1 round/level (D)"
+            "raw": "1 round/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -155235,7 +155307,7 @@
             "kind": "elapsed",
             "unit": "hour",
             "perCasterLevel": 1,
-            "raw": "1 hour/level (D)"
+            "raw": "1 hour/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -171836,6 +171908,1057 @@
           ],
           "applicationMode": "recipient-sheet"
         }
+      ],
+      "divine-power": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": 6,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "divine-power:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Divine Power"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "temporary-hp",
+          "perCasterLevel": 1,
+          "id": "divine-power:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Divine Power"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "expeditious-retreat": [
+        {
+          "operation": "modifier",
+          "statId": "speed:land",
+          "amount": 30,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "id": "expeditious-retreat:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Expeditious Retreat"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "longstrider": [
+        {
+          "operation": "modifier",
+          "statId": "speed:land",
+          "amount": 10,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "id": "longstrider:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Longstrider"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "jump": [
+        {
+          "operation": "modifier",
+          "statId": "skill:jump",
+          "amount": {
+            "kind": "caster-level-steps",
+            "base": 10,
+            "step": 10,
+            "start": 1,
+            "every": 4,
+            "max": 30
+          },
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "id": "jump:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Jump"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "prayer": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": 1,
+          "bonusType": "luck",
+          "stacking": "highest-same-type",
+          "requires": {
+            "allegiance": "ally"
+          },
+          "id": "prayer:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": 1,
+          "bonusType": "luck",
+          "stacking": "highest-same-type",
+          "requires": {
+            "allegiance": "ally"
+          },
+          "id": "prayer:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 1,
+          "bonusType": "luck",
+          "stacking": "highest-same-type",
+          "requires": {
+            "allegiance": "ally"
+          },
+          "id": "prayer:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": 1,
+          "bonusType": "luck",
+          "stacking": "highest-same-type",
+          "requires": {
+            "allegiance": "ally"
+          },
+          "id": "prayer:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "allegiance": "enemy"
+          },
+          "id": "prayer:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "allegiance": "enemy"
+          },
+          "id": "prayer:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "allegiance": "enemy"
+          },
+          "id": "prayer:7",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "allegiance": "enemy"
+          },
+          "id": "prayer:8",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prayer"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "rage": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "rage:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rage"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:con",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "rage:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rage"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": 1,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "rage:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rage"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "rage:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rage"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-weapon": [
+        {
+          "operation": "equipment-enhancement",
+          "equipmentKinds": [
+            "weapon"
+          ],
+          "amount": 1,
+          "id": "magic-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Weapon"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-weapon-greater": [
+        {
+          "operation": "equipment-enhancement",
+          "equipmentKinds": [
+            "weapon"
+          ],
+          "amount": {
+            "kind": "caster-level-steps",
+            "base": 1,
+            "start": 1,
+            "every": 4,
+            "max": 5
+          },
+          "id": "magic-weapon-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Weapon, Greater"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-vestment": [
+        {
+          "operation": "equipment-enhancement",
+          "equipmentKinds": [
+            "armor",
+            "shield"
+          ],
+          "amount": {
+            "kind": "caster-level-steps",
+            "base": 1,
+            "start": 1,
+            "every": 4,
+            "max": 5
+          },
+          "id": "magic-vestment:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Vestment"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "shillelagh": [
+        {
+          "operation": "equipment-enhancement",
+          "equipmentKinds": [
+            "weapon"
+          ],
+          "amount": 1,
+          "id": "shillelagh:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shillelagh"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "keen-edge": [
+        {
+          "operation": "equipment-threat-range",
+          "equipmentKinds": [
+            "weapon"
+          ],
+          "id": "keen-edge:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Keen Edge"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "good-hope": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "good-hope:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Good Hope"
+          },
+          "countersAndDispels": [
+            "crushing-despair"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "good-hope:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Good Hope"
+          },
+          "countersAndDispels": [
+            "crushing-despair"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "good-hope:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Good Hope"
+          },
+          "countersAndDispels": [
+            "crushing-despair"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "good-hope:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Good Hope"
+          },
+          "countersAndDispels": [
+            "crushing-despair"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability-check",
+          "amount": 2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "good-hope:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Good Hope"
+          },
+          "countersAndDispels": [
+            "crushing-despair"
+          ],
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "crushing-despair": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "crushing-despair:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Crushing Despair"
+          },
+          "countersAndDispels": [
+            "good-hope"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": -2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "crushing-despair:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Crushing Despair"
+          },
+          "countersAndDispels": [
+            "good-hope"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": -2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "crushing-despair:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Crushing Despair"
+          },
+          "countersAndDispels": [
+            "good-hope"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": -2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "crushing-despair:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Crushing Despair"
+          },
+          "countersAndDispels": [
+            "good-hope"
+          ],
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability-check",
+          "amount": -2,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "crushing-despair:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Crushing Despair"
+          },
+          "countersAndDispels": [
+            "good-hope"
+          ],
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-circle-against-evil": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 2,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "id": "magic-circle-against-evil:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Evil"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 2,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "id": "magic-circle-against-evil:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Evil"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-circle-against-good": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 2,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "good"
+          },
+          "id": "magic-circle-against-good:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Good"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 2,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "good"
+          },
+          "id": "magic-circle-against-good:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Good"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-circle-against-law": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 2,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "law"
+          },
+          "id": "magic-circle-against-law:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Law"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 2,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "law"
+          },
+          "id": "magic-circle-against-law:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Law"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-circle-against-chaos": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 2,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "chaos"
+          },
+          "id": "magic-circle-against-chaos:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Chaos"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 2,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "chaos"
+          },
+          "id": "magic-circle-against-chaos:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Chaos"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "protection-from-spells": [
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 8,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "saveAgainst": "spell"
+          },
+          "id": "protection-from-spells:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Spells"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 8,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "requires": {
+            "saveAgainst": "spell-like-ability"
+          },
+          "id": "protection-from-spells:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Spells"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "resist-energy": [
+        {
+          "operation": "energy-resistance",
+          "energyTypes": [
+            "acid",
+            "cold",
+            "electricity",
+            "fire",
+            "sonic"
+          ],
+          "amount": {
+            "kind": "caster-level-steps",
+            "base": 10,
+            "step": 10,
+            "start": 3,
+            "every": 4,
+            "max": 30
+          },
+          "id": "resist-energy:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Resist Energy"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "spell-resistance": [
+        {
+          "operation": "spell-resistance",
+          "amount": {
+            "kind": "base-plus-caster-level",
+            "base": 12,
+            "perLevel": 1
+          },
+          "id": "spell-resistance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spell Resistance"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "stoneskin": [
+        {
+          "operation": "damage-reduction",
+          "amount": 10,
+          "bypassAnyOf": [
+            [
+              "adamantine"
+            ]
+          ],
+          "poolPerCasterLevel": 10,
+          "poolMaximum": 150,
+          "id": "stoneskin:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Stoneskin"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "protection-from-arrows": [
+        {
+          "operation": "damage-reduction",
+          "amount": 10,
+          "bypassAnyOf": [
+            [
+              "magic"
+            ]
+          ],
+          "attackKinds": [
+            "ranged"
+          ],
+          "poolPerCasterLevel": 10,
+          "poolMaximum": 100,
+          "id": "protection-from-arrows:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Arrows"
+          },
+          "applicationMode": "recipient-sheet"
+        }
       ]
     },
     "negativeLevelOperationsBySpellId": {
@@ -177348,6 +178471,131 @@
           "file": "ALIGNMENT.txt",
           "line": 78
         }
+      }
+    },
+    "alignmentAxesById": {
+      "law": {
+        "id": "law",
+        "name": "Law",
+        "opposes": "chaos",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 38
+        }
+      },
+      "chaos": {
+        "id": "chaos",
+        "name": "Chaos",
+        "opposes": "law",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 46
+        }
+      },
+      "good": {
+        "id": "good",
+        "name": "Good",
+        "opposes": "evil",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 42
+        }
+      },
+      "evil": {
+        "id": "evil",
+        "name": "Evil",
+        "opposes": "good",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 72
+        }
+      }
+    },
+    "bonusTypesById": {
+      "armor": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "armor",
+        "name": "Armor"
+      },
+      "shield": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "shield",
+        "name": "Shield"
+      },
+      "natural-armor": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "natural-armor",
+        "name": "Natural armor"
+      },
+      "deflection": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "deflection",
+        "name": "Deflection"
+      },
+      "resistance": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "resistance",
+        "name": "Resistance"
+      },
+      "morale": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "morale",
+        "name": "Morale"
+      },
+      "enhancement": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "enhancement",
+        "name": "Enhancement"
+      },
+      "luck": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "luck",
+        "name": "Luck"
+      },
+      "dodge": {
+        "stacking": "once-per-effect",
+        "countsOnTouch": true,
+        "suppressedWhenDeniedDex": true,
+        "id": "dodge",
+        "name": "Dodge"
+      },
+      "circumstance": {
+        "stacking": "sum",
+        "countsOnTouch": true,
+        "id": "circumstance",
+        "name": "Circumstance"
+      },
+      "competence": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "competence",
+        "name": "Competence"
+      },
+      "insight": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "insight",
+        "name": "Insight"
+      },
+      "profane": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "profane",
+        "name": "Profane"
+      },
+      "sacred": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "sacred",
+        "name": "Sacred"
       }
     },
     "alignmentConsequencesByClassId": {
@@ -212754,11 +214002,11 @@
             "scope": "worn",
             "modifier": {
               "operation": "modifier",
-              "statId": "land-speed",
+              "statId": "speed:land",
               "amount": 10,
               "bonusType": "enhancement",
               "stacking": "highest-same-type",
-              "id": "magic:wondrous:boots-of-striding-and-springing:land-speed"
+              "id": "magic:wondrous:boots-of-striding-and-springing:speed:land"
             }
           }
         ]
@@ -217244,7 +218492,7 @@
                 "line": 80
               },
               "spellId": "resist-energy",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "dispel-magic": {
               "name": "Dispel magic",
@@ -217650,7 +218898,7 @@
                 "line": 138
               },
               "spellId": "crushing-despair",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "mind-fog": {
               "name": "Mind fog",
@@ -218520,7 +219768,7 @@
                 "line": 270
               },
               "spellId": "expeditious-retreat",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "alter-self": {
               "name": "Alter self",
@@ -269315,7 +270563,7 @@
     "optionsById": {
       "multiclass-xp-penalty": {
         "id": "multiclass-xp-penalty",
-        "defaultEnabled": false,
+        "defaultEnabled": true,
         "automation": "structured",
         "ruleId": "multiclass-xp-penalty",
         "source": {
@@ -327052,6 +328300,627 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/reduce-person-mass/0/duration"
       },
+      "effects.spellEffectsBySpellId/divine-power/divine-power:1": {
+        "title": "Divine power:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divine-power/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/divine-power/0/source"
+      },
+      "effects.spellEffectsBySpellId/divine-power/divine-power:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divine-power/0/duration"
+      },
+      "effects.spellEffectsBySpellId/divine-power/divine-power:2": {
+        "title": "Divine power:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divine-power/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/divine-power/1/source"
+      },
+      "effects.spellEffectsBySpellId/divine-power/divine-power:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divine-power/1/duration"
+      },
+      "effects.spellEffectsBySpellId/expeditious-retreat/expeditious-retreat:1": {
+        "title": "Expeditious retreat:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/expeditious-retreat/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/expeditious-retreat/0/source"
+      },
+      "effects.spellEffectsBySpellId/expeditious-retreat/expeditious-retreat:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/expeditious-retreat/0/duration"
+      },
+      "effects.spellEffectsBySpellId/longstrider/longstrider:1": {
+        "title": "Longstrider:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/longstrider/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/longstrider/0/source"
+      },
+      "effects.spellEffectsBySpellId/longstrider/longstrider:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/longstrider/0/duration"
+      },
+      "effects.spellEffectsBySpellId/jump/jump:1": {
+        "title": "Jump:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/jump/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/jump/0/source"
+      },
+      "effects.spellEffectsBySpellId/jump/jump:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/jump/0/amount"
+      },
+      "effects.spellEffectsBySpellId/jump/jump:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/jump/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:1": {
+        "title": "Prayer:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/0/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/0/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:2": {
+        "title": "Prayer:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/1/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/1/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/1/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:3": {
+        "title": "Prayer:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/2/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:3/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/2/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/2/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:4": {
+        "title": "Prayer:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/3/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:4/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/3/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/3/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:5": {
+        "title": "Prayer:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/4/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:5/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/4/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/4/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:6": {
+        "title": "Prayer:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/5/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:6/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/5/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/5/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:7": {
+        "title": "Prayer:7",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/6",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/6/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:7/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/6/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:7/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/6/duration"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:8": {
+        "title": "Prayer:8",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/7",
+        "sourcePath": "/effects/spellEffectsBySpellId/prayer/7/source"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:8/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/7/requires"
+      },
+      "effects.spellEffectsBySpellId/prayer/prayer:8/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prayer/7/duration"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:1": {
+        "title": "Rage:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rage/0/source"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/0/duration"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:2": {
+        "title": "Rage:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/rage/1/source"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/1/duration"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:3": {
+        "title": "Rage:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/rage/2/source"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/2/duration"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:4": {
+        "title": "Rage:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/rage/3/source"
+      },
+      "effects.spellEffectsBySpellId/rage/rage:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rage/3/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-weapon/magic-weapon:1": {
+        "title": "Magic weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-weapon/magic-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-weapon/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-weapon-greater/magic-weapon-greater:1": {
+        "title": "Magic weapon greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-weapon-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-weapon-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-weapon-greater/magic-weapon-greater:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-weapon-greater/0/amount"
+      },
+      "effects.spellEffectsBySpellId/magic-weapon-greater/magic-weapon-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-weapon-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-vestment/magic-vestment:1": {
+        "title": "Magic vestment:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-vestment/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-vestment/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-vestment/magic-vestment:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-vestment/0/amount"
+      },
+      "effects.spellEffectsBySpellId/magic-vestment/magic-vestment:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-vestment/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shillelagh/shillelagh:1": {
+        "title": "Shillelagh:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shillelagh/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shillelagh/0/source"
+      },
+      "effects.spellEffectsBySpellId/shillelagh/shillelagh:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shillelagh/0/duration"
+      },
+      "effects.spellEffectsBySpellId/keen-edge/keen-edge:1": {
+        "title": "Keen edge:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/keen-edge/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/keen-edge/0/source"
+      },
+      "effects.spellEffectsBySpellId/keen-edge/keen-edge:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/keen-edge/0/duration"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:1": {
+        "title": "Good hope:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/good-hope/0/source"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/0/duration"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:2": {
+        "title": "Good hope:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/good-hope/1/source"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/1/duration"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:3": {
+        "title": "Good hope:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/good-hope/2/source"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/2/duration"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:4": {
+        "title": "Good hope:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/good-hope/3/source"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/3/duration"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:5": {
+        "title": "Good hope:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/good-hope/4/source"
+      },
+      "effects.spellEffectsBySpellId/good-hope/good-hope:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/good-hope/4/duration"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:1": {
+        "title": "Crushing despair:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/crushing-despair/0/source"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/0/duration"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:2": {
+        "title": "Crushing despair:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/crushing-despair/1/source"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/1/duration"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:3": {
+        "title": "Crushing despair:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/crushing-despair/2/source"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/2/duration"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:4": {
+        "title": "Crushing despair:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/crushing-despair/3/source"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/3/duration"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:5": {
+        "title": "Crushing despair:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/crushing-despair/4/source"
+      },
+      "effects.spellEffectsBySpellId/crushing-despair/crushing-despair:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/crushing-despair/4/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:1": {
+        "title": "Magic circle against evil:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/0/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:2": {
+        "title": "Magic circle against evil:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/1/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/1/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/1/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:1": {
+        "title": "Magic circle against good:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/0/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:2": {
+        "title": "Magic circle against good:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/1/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/1/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/1/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:1": {
+        "title": "Magic circle against law:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/0/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:2": {
+        "title": "Magic circle against law:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/1/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/1/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/1/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:1": {
+        "title": "Magic circle against chaos:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/0/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:2": {
+        "title": "Magic circle against chaos:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/1/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/1/requires"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/1/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:1": {
+        "title": "Protection from spells:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-spells/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/0/requires"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:2": {
+        "title": "Protection from spells:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-spells/1/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/1/requires"
+      },
+      "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-spells/1/duration"
+      },
+      "effects.spellEffectsBySpellId/resist-energy/resist-energy:1": {
+        "title": "Resist energy:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resist-energy/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/resist-energy/0/source"
+      },
+      "effects.spellEffectsBySpellId/resist-energy/resist-energy:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resist-energy/0/amount"
+      },
+      "effects.spellEffectsBySpellId/resist-energy/resist-energy:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resist-energy/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spell-resistance/spell-resistance:1": {
+        "title": "Spell resistance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-resistance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spell-resistance/0/source"
+      },
+      "effects.spellEffectsBySpellId/spell-resistance/spell-resistance:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-resistance/0/amount"
+      },
+      "effects.spellEffectsBySpellId/spell-resistance/spell-resistance:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-resistance/0/duration"
+      },
+      "effects.spellEffectsBySpellId/stoneskin/stoneskin:1": {
+        "title": "Stoneskin:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stoneskin/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/stoneskin/0/source"
+      },
+      "effects.spellEffectsBySpellId/stoneskin/stoneskin:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stoneskin/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-arrows/protection-from-arrows:1": {
+        "title": "Protection from arrows:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-arrows/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-arrows/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-arrows/protection-from-arrows:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-arrows/0/duration"
+      },
       "effects.negativeLevelOperationsBySpellId": {
         "title": "Effects.negative level operations by spell id",
         "kind": "reference",
@@ -329299,6 +331168,110 @@
         "kind": "reference",
         "corePath": "/mechanics/alignmentsById/CE",
         "sourcePath": "/mechanics/alignmentsById/CE/source"
+      },
+      "mechanics.alignmentAxesById": {
+        "title": "Mechanics.alignment axes by id",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById"
+      },
+      "mechanics.alignmentAxesById/law": {
+        "title": "Law",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/law",
+        "sourcePath": "/mechanics/alignmentAxesById/law/source"
+      },
+      "mechanics.alignmentAxesById/chaos": {
+        "title": "Chaos",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/chaos",
+        "sourcePath": "/mechanics/alignmentAxesById/chaos/source"
+      },
+      "mechanics.alignmentAxesById/good": {
+        "title": "Good",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/good",
+        "sourcePath": "/mechanics/alignmentAxesById/good/source"
+      },
+      "mechanics.alignmentAxesById/evil": {
+        "title": "Evil",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/evil",
+        "sourcePath": "/mechanics/alignmentAxesById/evil/source"
+      },
+      "mechanics.bonusTypesById": {
+        "title": "Mechanics.bonus types by id",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById"
+      },
+      "mechanics.bonusTypesById/armor": {
+        "title": "Armor",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/armor"
+      },
+      "mechanics.bonusTypesById/shield": {
+        "title": "Shield",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/shield"
+      },
+      "mechanics.bonusTypesById/natural-armor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/natural-armor"
+      },
+      "mechanics.bonusTypesById/deflection": {
+        "title": "Deflection",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/deflection"
+      },
+      "mechanics.bonusTypesById/resistance": {
+        "title": "Resistance",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/resistance"
+      },
+      "mechanics.bonusTypesById/morale": {
+        "title": "Morale",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/morale"
+      },
+      "mechanics.bonusTypesById/enhancement": {
+        "title": "Enhancement",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/enhancement"
+      },
+      "mechanics.bonusTypesById/luck": {
+        "title": "Luck",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/luck"
+      },
+      "mechanics.bonusTypesById/dodge": {
+        "title": "Dodge",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/dodge"
+      },
+      "mechanics.bonusTypesById/circumstance": {
+        "title": "Circumstance",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/circumstance"
+      },
+      "mechanics.bonusTypesById/competence": {
+        "title": "Competence",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/competence"
+      },
+      "mechanics.bonusTypesById/insight": {
+        "title": "Insight",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/insight"
+      },
+      "mechanics.bonusTypesById/profane": {
+        "title": "Profane",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/profane"
+      },
+      "mechanics.bonusTypesById/sacred": {
+        "title": "Sacred",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/sacred"
       },
       "mechanics.alignmentConsequencesByClassId": {
         "title": "Mechanics.alignment consequences by class id",

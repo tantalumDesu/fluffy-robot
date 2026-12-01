@@ -307,6 +307,16 @@ def derive_level_loss_sheet(core, character, race_id, *, now=None, **sheet_optio
                          skill_ranks=projected['skillRanks'], feat_choices=projected['featChoices'],
                          master_max_hp=projected['maxHp'], after_level_loss=bool(_suppressed_levels(character)),
                          **sheet_options)
+    # Level loss can strand feats whose prerequisites no longer hold; canon makes
+    # them unusable, not lost, so audit and surface them instead of deleting grants.
+    from .feat_selection import audit_owned_feats
+
+    sheet['featPrerequisiteAudit'] = audit_owned_feats(core['feats']['byId'], projected['featChoices'],
+                                                       dict(feats=projected['featChoices'],
+                                                            abilityScores=projected['abilityScores'],
+                                                            skillRanks=projected['skillRanks'],
+                                                            classLevels=projected['history']['classLevels'],
+                                                            baseAttackBonus=projected['history']['classBaseCombat']['bab']))
     sheet.update(maxHp=projected['maxHp'], xp=projected['xp'], characterLevel=projected['history']['characterLevel'])
     if projected['maxHp'] is not None:
         sheet['effectiveMaxHp'] = max(0, projected['maxHp'] + sheet['negativeLevels']['hitPointPenalty'])

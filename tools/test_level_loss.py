@@ -31,6 +31,25 @@ class LevelLossTest(unittest.TestCase):
             dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5])])
         self.assertEqual(sheet['companions'][0]['effectiveMasterLevel'], 2)
         self.assertEqual(sheet['companions'][0]['bonusHitDice'], 0)
+        # The feat was granted at the suppressed level, so nothing survives to audit.
+        self.assertEqual(sheet['featPrerequisiteAudit'], [])
+
+    def test_stranded_prerequisites_surface_as_ineligible_after_loss(self):
+        dodge = {'featId': 'dodge'}
+        grants = dict(hpGain=5, abilityIncreases={'dex': 1}, skillRanks={'jump': 2}, featChoices=[])
+        actor = dict(classChoices=['druid'] * 3, xp=3100, maxHp=25, featChoices=[dodge],
+                     abilityScores=dict(str=16, dex=12, con=12, int=10, wis=16, cha=10),
+                     skillRanks={'jump': 4},
+                     levelGrantsByLevel={'2': dict(hpGain=5, abilityIncreases={}, skillRanks={},
+                                                   featChoices=[dodge]),
+                                         '3': grants})
+        lost = apply_permanent_level_loss(self.core, actor, 'loss:1', 0)
+        sheet = derive_level_loss_sheet(self.core, lost, 'human')
+        # Dodge was taken at level 2 while Dexterity counted 13; losing the level's
+        # increase strands it below Dex 13, so the audit flags it unusable.
+        audit = sheet['featPrerequisiteAudit'][0]
+        self.assertEqual((audit['featId'], audit['status']), ('dodge', 'ineligible'))
+        self.assertIn('dex ≥ 13', audit['failed'])
 
     def test_missing_allocations_are_rejected(self):
         actor = dict(classChoices=['fighter'] * 4, xp=6100,

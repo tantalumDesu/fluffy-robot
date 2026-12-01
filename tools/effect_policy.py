@@ -12,7 +12,8 @@ def application_mode(effect):
         return 'adjudicate'
     if operation == 'modifier' and isinstance(effect.get('statId'), str) and 'amount' in effect:
         return 'recipient-sheet'
-    if operation in ('size-change', 'movement-enhancement', 'temporary-hp'):
+    if operation in ('size-change', 'movement-enhancement', 'temporary-hp', 'equipment-enhancement',
+                     'equipment-threat-range', 'energy-resistance', 'spell-resistance', 'damage-reduction'):
         return 'recipient-sheet'
     return 'adjudicate'
 

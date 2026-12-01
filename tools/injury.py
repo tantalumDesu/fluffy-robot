@@ -65,8 +65,13 @@ def resolve_sheet_damage(core, state, defender_sheet, *, attack=None, physical_p
     attack = attack or {}
     profile = physical_profile if physical_profile is not None else attack.get('physicalDamage')
     item_energy = defender_sheet.get('itemDefenses', {}).get('energyResistance', {})
+    attack_kind = attack.get('attackKind')
+    # Spell-granted DR rows restricted to an attack kind apply only when the
+    # incoming attack kind is known (fail closed otherwise).
+    reduction = [row for row in defender_sheet['damageReduction']
+                 if 'attackKinds' not in row or attack_kind in row['attackKinds']]
     damage.setdefault('nonlethal', attack.get('nonlethal', False))
-    return resolve_damage(core, state, damage_reduction=defender_sheet['damageReduction'],
+    return resolve_damage(core, state, damage_reduction=reduction,
                           energy_resistance_per_attack=item_energy,
                           physical_profile=profile,
                           bypass_tags=set(bypass_tags) | set(attack.get('damageBypassTags', ())), **damage)
@@ -84,7 +89,8 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
     energy = energy or {}
     resistance = energy_resistance or {}
     attack_resistance = energy_resistance_per_attack or {}
-    physical_types = resolve_physical_types(physical_profile, physical_choice)
+    physical_types = resolve_physical_types(physical_profile, physical_choice,
+                                            allowed=tuple(core['mechanics']['physicalDamageTypesById']))
     tags = set(bypass_tags) | set(physical_types)
     applicable = [row['amount'] for row in damage_reduction
                   if not any(clause and set(clause) <= tags for clause in row.get('bypassAnyOf', ()))]

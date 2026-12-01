@@ -86,7 +86,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 
 - The structural audit finds no missing IDs from the `RULES.txt` index and no errors in its checked references or adjudication text fields.
 - The source audit compares spell summaries and descriptions, condition descriptions, and feat bodies against source blocks. It checks race traits, class abilities, and special-ability paragraphs against their source files. It does not verify every numeric rule or parser against every source.
-- **Typed effects are partial.** The structural audit counts 558 of 611 spells and 89 of 124 feats without entries in the effect catalogs it checks. All 124 feats have selection metadata. Those counts do not measure every implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
+- **Typed effects are partial.** The structural audit counts 535 of 611 spells and 92 of 127 feats without typed effects (35 feats carry typed effects). Recently wired common buffs: divine power (+6 enhancement Str and uncapped 1 temp HP/CL; its "BAB equals character level" and turn-undead-as-cleric-2× remain reference-only), expeditious retreat and longstrider (land-speed enhancement), jump (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, −1 to foes, split by a caller-supplied `allegiance` context), and rage (a concentration-duration buff: `+2` morale Str/Con, `+1` morale Will, `−2` AC). `duration_timing` now reads "Concentration + X/level" as a real duration with a `maintenance: concentration` flag rather than a concentration-only kind, which unblocks rage and other concentration buffs (lullaby, wall of fire, veil, mirage arcana, calm emotions, the detect-X family, implosion). Equipment-targeting spells raise the targeted item instance's intrinsic enhancement through a dedicated `equipment-enhancement` effect (resolved by `equipment_enhancement_total`, highest-same-type against the item's own bonus and masterwork, never a global sheet modifier): magic weapon (+1 weapon), greater magic weapon (+1/four caster levels, max +5), magic vestment (+1/four caster levels on armor or shield, max +5), and shillelagh (+1 club or quarterstaff; its "deals damage as if two size categories larger" shift stays reference-only). SPELLBOOK.txt has no "Magic Vestment, Greater" entry, so that spell stays reference-only. Defensive-rating spells now reach the sheet through typed ops folded into the same ratings gear traits use: resist energy (`energy-resistance`, one caller-confirmed `energyType` per casting, 10/20 at 7th/30 at 11th), spell resistance (`spell-resistance`, SR 12 + caster level), stoneskin and protection from arrows (`damage-reduction`, DR 10/adamantine and DR 10/magic vs ranged respectively; each row carries its `bypassAnyOf` clauses and the arrows ward carries `attackKinds`); the 10-points-per-caster-level discharge pools are caller-tracked, like protection from energy's absorb pool. Keen edge (`equipment-threat-range`) doubles one weapon instance's threat range, piercing or slashing only, never stacking with other doublings. Morale swings: good hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each other. The magic circle family mirrors its protection spell's deflection/resistance numbers gated on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type, targeted item instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail closed to zero. All 127 feats have selection metadata. Those counts do not measure every implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.
 - **Drain and actual level loss:** Failed saves cause immediate actual loss. Restoration uses one day per restoring caster level; Greater Restoration uses one week per restoring caster level. Both measure from each failed save. No fixed expiry is attached to an energy-drain loss. Recovery options show elapsed time and the rounded-up timing minimum. Ordinary Cleric casting floors are CL 7 for the 4th-level spell and CL 13 for the 7th-level spell. A confirmed Greater Restoration cast charges the caster 500 XP. Raise Dead losses cannot be restored. Each re-earned level replaces one outstanding loss with fresh choices; only unreplaced losses remain candidates. Restoration reactivates levels in order and never substitutes a missing progression choice.
 - **Level-up casting choices:** Bard, Sorcerer and Assassin gains and scheduled swaps, Magewright mastery, and prestige casting targets are recorded atomically. The active level prefix determines effective progression and known spells. New spontaneous casts require the current known set; a cached plan cannot preserve a suppressed feat grant. Slot-budget reconciliation retains spent-slot state, and a cast already started remains in the encounter ledger for resolution.
@@ -104,6 +104,45 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 | Combat context | The caller supplies cover, concealment, flanking, and opportunity triggers. There is no map geometry or automatic reaction engine. Exposed-item damage on a natural 1 remains manual. For casting injury, the caller confirms the interruption and supplies the Concentration roll; the cast helper checks the DC. |
 | Effect stacking | The sheet uses the highest bonus and most negative penalty per named type. Same-source overlap is a DM ruling. |
 | Damage and drain | The sheet projects class DR and confirmed external grants; aligned weapon properties supply bypass tags, not automatic extra damage. Actor helpers reconcile existing spell ledgers after actual loss, recovery, and replacement advancement. The caller still supplies confirmed events and keeps current HP, timed conditions, and inventory in their respective ledgers. |
+
+### Buff spells judged ambiguous for typed sheet application
+
+Candidates from SPELLBOOK.txt whose remaining numerics stay reference-only because a
+judgement call on sheet application needs a ruling or new state machinery:
+
+- **Magic fang / Magic Fang, Greater** — natural-attack roster lines carry no sheet
+  attack/damage totals to modify (natural_weapons projection is descriptive), so an
+  enhancement grant has no consumer. Needs natural-weapon sheet numbers first.
+- **Align Weapon / Bless Weapon** — both mutate or gate on item alignment state and
+  conditional bypasses (bless weapon: treated as +1 only against evil DR, automatic
+  critical confirmation vs evil, suppresses the weapon's own alignment). No
+  item-state mutation channel from an active spell, and conditional bypass/auto-confirm
+  semantics are not modeled.
+- **True Strike / Guidance** — one-shot consumption ("next single attack", "one roll
+  before making it") does not fit the duration-based effect state; needs an
+  expenditure-driven effect model.
+- **Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family** —
+  dice-based ability damage and instantaneous-permanent curses. Ability-damage ledgers
+  exist for conditions, but spell-side wiring (dice amounts, permanent curse removal by
+  later magic, instantaneous timing) has no effect-state fit.
+- **Fly / Overland Flight / Air Walk** — the sheet models land speed only; there is no
+  flight-speed or maneuverability field to receive the numbers.
+- **Spell Immunity / Greater Spell Immunity / Globe of Invulnerability** — require
+  spell-level selection sets and area semantics; the immunity op only carries fixed
+  effect tags.
+- **Righteous Might / Iron Body / Transformation / Alter Self** — multi-mechanic size
+  and polymorph stacks (size change + natural armor + movement + ability set swaps)
+  that need the polymorph/form machinery, not single modifiers.
+- **Blur / Displacement / Entropic Shield / Obscuring Mist** — miss-chance concealment
+  is not a sheet number; concealment lives in caller-supplied context.
+- **Stoneskin / Protection from Arrows (pool part)** — the DR number and bypasses are
+  typed and sheet-applied; the 10-point-per-caster-level discharge pool stays
+  caller-tracked (same stance as protection from energy's absorb pool).
+- **Shillelagh (damage part)** — the +1 enhancement is typed; "deals damage as if two
+  size categories larger" needs an effective-size damage remap on the item instance.
+- **Fear / Blindness/Deafness / Doom / Cause Fear (condition spells)** — they deliver a
+  save plus a condition; the conditions themselves are fully typed, so the spell wiring
+  is only the save, which the caller adjudicates.
 
 ## Verification
 
@@ -229,3 +268,170 @@ or explicitly unpriced table entries and the Sphere all support inventory
 granting; curse mechanics are not automatically applied. Concealed loot uses
 a separate allowlisted display view; raw sheet and ledger output are not safe
 for players without further filtering.
+
+### Effect machinery plumbing (efficiency and enablement refactor)
+
+Four approved consolidations, all behavior-preserving for existing callers:
+
+- **One shared effect gate.** `typed_effects` in `sheet_effects` is the single
+  adjudicate-mode/operation/amount gate behind `modifier_total` and the five typed
+  helpers, replacing eight copies of the filter dance. `blocks_effect` stays manual:
+  blocking is a capability check, not a sheet number, so adjudicate-mode immunities
+  (death ward) legitimately apply there.
+- **One expiry format.** Round-based spell instances now persist the tagged
+  `{'expiry': {'kind': 'rounds', 'round': N}}` shape like clock-based instances, so
+  every persisted instance carries one expiry format.
+- **Validated sheet inputs.** `sheet_inputs` whitelists `derive_sheet`'s input keys and
+  fails closed on unknown names; `derive_sheet` accepts a record, keyword options
+  (validated on entry), or both. New sheet features extend `SHEET_INPUT_KEYS` instead
+  of the call signature.
+- **Actor-state facade.** `actor_state` owns one confirmed actor record (spell
+  instances plus condition ids) with `apply_cast`, `set_conditions`, `sweep_expired`
+  and `project_sheet`. Conditions and effects come from the state; passing them per
+  call fails closed, as do missing clocks, mixed time modes and unknown conditions.
+
+Creature, familiar and mount sheets now consume effects too: `project_creature`
+accepts confirmed `active_effects` and `condition_ids`, and `apply_active_conditions`
+folds them into the displayed numbers with the same cascades a character sheet uses
+(ability changes ride saves, Dexterity rides AC, Strength rides melee attacks and
+grapple) and records review notes for anything the stat-block projection cannot
+represent (temporary HP, HP-ledger updates). The paladin mount's existing
+per-creature `conditionIds` fold the same way. `condition_state` moved to
+`condition_rules` so companion and character code share one definition.
+
+### dnd-core as the source of record (helpers pushed into the core)
+
+Approved consolidation of rule data that lived in runtime helpers:
+
+- **Bonus-type catalog.** `mechanics.bonusTypesById` (constructed catalog, like
+  `applicationPolicy`) records each named bonus type's stacking default, touch-AC
+  applicability and dodge-style suppression. The published catalog drives
+  `modifier_total`'s touch-AC exclusion and dodge suppression; callers may thread
+  their own catalog. The audit fails on any bonus-type string absent from the
+  catalog and on drift between the writer definition and the published core.
+- **Alignment axes.** `mechanics.alignmentAxesById` (derived from ALIGNMENT.txt
+  anchors) records each axis's opposition. Spell-descriptor conflicts and
+  unaligned-weapon negative levels read the core table; the module constant is now
+  generator-only, and the audit checks both coverage and symmetry.
+- **Metamagic.** `plan_cast` validates against `magic.metamagicByFeatId` instead of
+  a runtime dict; the FEATS.txt-derived generator remains the single writer.
+- **Time units and physical damage types.** `mechanics.timing.secondsByUnit`
+  (TIMING.txt) and `mechanics.physicalDamageTypesById` (WEAPONS.txt) existed in the
+  core but were unread; damage resolution now consumes the core damage-type list,
+  and the audit cross-checks the two remaining module tables (`game_time.SECONDS`,
+  the physical-type vocabulary used while parsing weapon text) against the core.
+- **New sheet consumers.** `abilityChecks` totals the `ability-check` modifiers
+  conditions and spells already granted; `speedsById` exposes per-mode speeds
+  (armor and load reductions stay land-only, non-land bases come from the caller's
+  confirmed `natural_speeds` input, fly carries its maneuverability), with mode
+  buffs expressed as `speed:<mode>` modifiers (expeditious retreat and longstrider
+  migrated from `land-speed`); creature sheets expose the same `speedsById`
+  including their flight catalog entries. The spell-resistance check and
+  critical-confirmation resolvers (`resolve_spell_resistance`,
+  `confirm_critical`) resolve the rolls the caller confirms.
+
+Movement-mode infrastructure unblocks the fly-spell family, but those spells stay
+reference-only until set-versus-additive speed semantics and slow-fall handling get
+their own ruling.
+
+### Feat prerequisite audit
+
+All 127 feats (13 epic) carry typed prerequisites with zero manual clauses: the
+173 parsed clauses split into feat (61, with choice-key consistency for same-weapon
+chains like Weapon Focus → Weapon Specialization), ability (38), level (26, including
+fighter-level and the epic character-level 21 gates), base attack bonus (15),
+skill ranks (8), feature (7), weapon proficiency (6), plus the special kinds
+(fly speed, natural attacks, familiar acquisition, arcane casting class, maximum
+normal spellcasting, favored-enemy and metamagic counts, sneak-attack dice, rage
+uses). No canon `Prerequisites:` line failed to parse and none fell through to
+manual review. Selection is enforced, not advisory: `record_level_choices` raises
+on an ineligible pick and requires recorded `dmConfirmation` for a needs-review
+result; the same engine gates animal-companion bonus feats, epic spell feats and
+the focused selectors. Repeatable/stacking/distinct-choice metadata matched canon
+on spot-checks (toughness, extra turning and improved metamagic stack; distinct
+per-choice repeats like weapon focus do not).
+
+The gap this closes: prerequisites were only evaluated when a feat was taken.
+`audit_owned_feats` now revalidates every owned pick against a current snapshot
+using each pick's own stored choices, implementing the canon rule that a feat whose
+prerequisite is lost is unusable until regained — surfaced as ineligible/needs-review
+records, never as automatic grant deletion. The shared clause evaluator
+(`evaluate_requirements`) means selection-time and audit-time cannot diverge;
+extracting it also fixed a latent crash when a feat clause ran with no choice
+record. The level-loss projection (`derive_level_loss_sheet`) publishes
+`featPrerequisiteAudit` so stranded feats surface right where state shrinks
+(e.g. Dodge taken while Dexterity counted 13 flags `dex ≥ 13` after losing the
+level that granted the increase). Whether temporarily enhanced scores may qualify
+for prerequisites at selection time remains a caller-side ruling: the snapshot
+taker decides which scores to present.
+
+### Classes, prestige classes, epic classes, and multiclassing audit
+
+Class corpus verified against the source .txt files: 11 base classes, 6 NPC
+classes, 14 prestige classes and 11 epic classes, every one with hit die, skill
+points, class-skill list, and per-level progression rows. Epic classes are
+continuations, not gated entries: their .txt files define no entry requirements
+(the tables begin at 21st level of the base class), and the data reflects that —
+entry is enforced instead by the epic feat gates requiring character level 21 and
+by `replay_level_history`'s continuous-class constraint, which forbids returning
+to a base class after advancing another. Prestige-class entry requirements are
+typed and complete as data (alignment axes, BAB, skill ranks, spellcasting with
+the exact cantrip/level-1-cast wording, familiar-or-fiendish-companion for the
+blackguard's once-per-companion rule). Five rows are deliberately unparsed
+adjudication clauses, not parse misses: arcane-trickster's "Sneak attack +2d6"
+(a feature ladder, already typed as a class feature), assassin's evil-act entry
+interview, blackguard's peaceful contact with a summoned evil outsider, dragon-
+disciple's dragon-variety declaration, and eldritch-knight's "proficient with all
+martial weapons" (a statement of the class's own granted proficiency). Prestige
+requirements are currently advisory at the selection layer: the replay engine
+validates history structure, alignment and XP, but nothing re-checks prestige
+entry at the moment of the class choice. The class choices are DM-gated in
+play-by-post, so this was left as-is rather than adding an enforcement path
+nobody calls; flagging it here so the decision is on record.
+
+The multiclass XP penalty moved from declared-but-unimplemented to enforced.
+`multiclass_xp_penalty` resolves the rule exactly as transcribed in
+MULTICLASS CHARACTERS.txt: a class two or more levels below the highest costs
+20% of every future award, favored classes are removed before comparing
+("calculate the experience... as if the character did not have those classes"),
+prestige classes are excluded, and a human's or half-elf's highest-level class
+is always favored — with exactly one class tied at the highest exempt (the
+survivor sets the same comparison bar), per campaign-owner direction. The resolution report names the
+penalized and exempted classes so the -20% is auditable after the fact, and
+`advance_level_history(..., multiclass_xp={'race_id', 'sex'?, 'enabled'?})`
+applies it inside the award path, returning the adjusted award in
+`xpPenalty.awardAdjusted`; callers that pre-adjust awards keep the legacy path.
+
+Reading note: the removal semantics the source text uses are what the rulebook
+says as well. The 3.5 PHB/SRD human entry reads "Favored Class: Any. When
+determining whether a multiclass human takes an experience point penalty, his
+or her highest-level class does not count," and the general favored-class rule
+says to calculate the penalty "as if she did not have that class" — remove the
+favored class first, then compare the remainder, exactly as the examples
+require (Bergwin; the dwarf whose cleric counts as the highest class). An
+earlier version of this note claimed a rulebook reading (highest class always
+sets the comparison bar) would give a human wizard 5/rogue 3 a -20% penalty;
+that reading is a common misreading and implementation shortcut, not the
+rulebook, and the claim was wrong. The one point the books genuinely leave open
+is ties: neither the book nor the transcription says which of two classes tied
+at a human's highest level "does not count." Campaign-owner direction resolved
+this as: exactly one class tied at the top is exempted — a human fighter
+6/wizard 6/cleric 1 takes -20% (the cleric splash is taxed), while fighter
+6/wizard 6 alone stays even. The rationale: the penalty exists to dissuade
+minmaxing in favor of roleplay and to represent the deficit in mastery that
+being a jack-of-all-classes brings, so the classic two-pumped-mains-plus-dip
+pattern must not ride free; the book's wording is singular ("highest-level
+class"), matching every other race's one exempt class; and the outcome is
+deterministic even though which tied class is labeled favored is not — the
+survivor sets the same comparison bar either way. The exemption composes with
+prestige: the human slot applies to the highest class that would otherwise
+count, never absorbed by a favored or prestige class already exempt. The data
+and the book otherwise agree, including `highestClassFavoredRaceIds: [human, half-elf]` (the
+human and half-elf "Any" entry) and the drow's condition-gated favored class
+(Monster Manual drow: wizard for male characters, cleric for female), which
+requires the caller to pass the character's sex when the race has
+conditional favored classes. The campaign default is now ON
+(`defaultEnabled: true` on the `multiclass-xp-penalty` ruleset option) per
+explicit direction, with the per-group `disabledOptionIds` opt-out remaining the
+turn-off mechanism; `enabled=False` also overrides per call for one-shot
+campaigns that pre-adjust awards themselves.
