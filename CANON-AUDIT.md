@@ -298,3 +298,38 @@ grapple) and records review notes for anything the stat-block projection cannot
 represent (temporary HP, HP-ledger updates). The paladin mount's existing
 per-creature `conditionIds` fold the same way. `condition_state` moved to
 `condition_rules` so companion and character code share one definition.
+
+### dnd-core as the source of record (helpers pushed into the core)
+
+Approved consolidation of rule data that lived in runtime helpers:
+
+- **Bonus-type catalog.** `mechanics.bonusTypesById` (constructed catalog, like
+  `applicationPolicy`) records each named bonus type's stacking default, touch-AC
+  applicability and dodge-style suppression. The published catalog drives
+  `modifier_total`'s touch-AC exclusion and dodge suppression; callers may thread
+  their own catalog. The audit fails on any bonus-type string absent from the
+  catalog and on drift between the writer definition and the published core.
+- **Alignment axes.** `mechanics.alignmentAxesById` (derived from ALIGNMENT.txt
+  anchors) records each axis's opposition. Spell-descriptor conflicts and
+  unaligned-weapon negative levels read the core table; the module constant is now
+  generator-only, and the audit checks both coverage and symmetry.
+- **Metamagic.** `plan_cast` validates against `magic.metamagicByFeatId` instead of
+  a runtime dict; the FEATS.txt-derived generator remains the single writer.
+- **Time units and physical damage types.** `mechanics.timing.secondsByUnit`
+  (TIMING.txt) and `mechanics.physicalDamageTypesById` (WEAPONS.txt) existed in the
+  core but were unread; damage resolution now consumes the core damage-type list,
+  and the audit cross-checks the two remaining module tables (`game_time.SECONDS`,
+  the physical-type vocabulary used while parsing weapon text) against the core.
+- **New sheet consumers.** `abilityChecks` totals the `ability-check` modifiers
+  conditions and spells already granted; `speedsById` exposes per-mode speeds
+  (armor and load reductions stay land-only, non-land bases come from the caller's
+  confirmed `natural_speeds` input, fly carries its maneuverability), with mode
+  buffs expressed as `speed:<mode>` modifiers (expeditious retreat and longstrider
+  migrated from `land-speed`); creature sheets expose the same `speedsById`
+  including their flight catalog entries. The spell-resistance check and
+  critical-confirmation resolvers (`resolve_spell_resistance`,
+  `confirm_critical`) resolve the rolls the caller confirms.
+
+Movement-mode infrastructure unblocks the fly-spell family, but those spells stay
+reference-only until set-versus-additive speed semantics and slow-fall handling get
+their own ruling.

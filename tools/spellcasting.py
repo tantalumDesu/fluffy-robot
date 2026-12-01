@@ -168,13 +168,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     feats = tuple(sorted(metamagic))
     owned_feats = tuple(owned_feats)
     catalog = core['magic']['metamagicByFeatId']
-    if len(set(feats)) != len(feats) or any(key not in METAMAGIC or key not in owned_feats for key in feats):
+    if len(set(feats)) != len(feats) or any(key not in catalog or key not in owned_feats for key in feats):
         raise ValueError('Metamagic must be owned and cannot be applied twice to one spell')
     slot_feats = feats
     rod_feat = None
     if metamagic_rod is not None:
         rod_feat = metamagic_rod['featId']
-        if rod_feat in feats or rod_feat not in METAMAGIC or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+        if rod_feat in feats or rod_feat not in catalog or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
             raise ValueError('Invalid or duplicate rod metamagic')
         feats = tuple(sorted((*feats, rod_feat)))
     effective = base
@@ -371,6 +371,20 @@ def spellcasting_levels(core, history, advancement_choices=None):
     if choices:
         raise ValueError('Casting targets supplied for a level not in the history')
     return levels
+
+
+def resolve_spell_resistance(caster_level, check_bonus, target_sr, roll):
+    """Resolve one caster-level check to overcome a target's spell resistance.
+
+    The d20 roll, caster level and Spell Penetration bonuses must meet or beat
+    the defender's SR; caller supplies the confirmed roll.
+    """
+    values = (caster_level, check_bonus, target_sr, roll)
+    if any(type(value) is not int for value in values) or caster_level < 1 or target_sr < 1 or not 1 <= roll <= 20:
+        raise ValueError('Expected integer caster level, SR and d20 roll')
+    total = roll + caster_level + check_bonus
+    return dict(roll=roll, total=total, targetSr=target_sr, overcomes=total >= target_sr,
+                margin=total - target_sr)
 
 
 def numeric_spell_result(plan, normal_roll, maximum):

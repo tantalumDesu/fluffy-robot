@@ -205,7 +205,7 @@ def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=())
         notes.append('Attack modifiers, Strength and Dexterity changes folded into the attack roster and grapple bonus.')
     speed = sheet.get('landSpeedFt')
     if isinstance(speed, int):
-        delta = total('land-speed')
+        delta = total('speed:land')
         if delta:
             out['landSpeedFt'] = speed + delta
             notes.append('Land-speed modifiers folded into the displayed speed.')
@@ -324,8 +324,18 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
             subject['creatureType'] = sheet['creatureType']
         sheet['trainingChoices'] = training_choices(core['skills']['animalTraining'], subject,
                                                    sheet['training'], **training_context)
-    return apply_active_conditions(sheet, core, active_effects=active_effects,
-                                   condition_ids=condition_ids)
+    result = apply_active_conditions(sheet, core, active_effects=active_effects,
+                                     condition_ids=condition_ids)
+    # Uniform movement view; fly carries its maneuverability like the flight catalog.
+    speeds = {'land': result['landSpeedFt']} if result.get('landSpeedFt') is not None else {}
+    for field in ('climbSpeedFt', 'swimSpeedFt'):
+        if field in sheet:
+            speeds[field[:-7]] = sheet[field]
+    if sheet.get('flight'):
+        speeds['fly'] = dict(sheet['flight'])
+    if speeds:
+        result['speedsById'] = speeds
+    return result
 
 
 def project_companion(core, history, link, *, master_max_hp=None, master_skill_ranks=None, after_level_loss=False):

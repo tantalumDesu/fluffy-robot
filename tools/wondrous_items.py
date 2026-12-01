@@ -107,7 +107,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 grant('skill:' + skill, value, 'competence', slot,
                       requires={'itemHoodRaised': True} if section == 'cloak-of-elvenkind' else None)
             if section == 'boots-of-striding-and-springing':
-                grant('land-speed', int(re.search(r'by (\d+) feet', description)[1]), 'enhancement', slot)
+                grant('speed:land', int(re.search(r'by (\d+) feet', description)[1]), 'enhancement', slot)
         elif section == 'eyes-of-the-eagle':
             value = int(re.search(r'\+(\d+) competence bonus on Spot checks', description)[1])
             grant('skill:spot', value, 'competence', 'face')

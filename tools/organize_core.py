@@ -44,7 +44,7 @@ if __package__:
     from .wondrous_items import link_wondrous
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .spellcasting import metamagic_catalog
-    from .sheet_effects import catalogs
+    from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
     from tooltip_catalog import build_tooltips
     from item_skill_tools import catalog as skill_tool_catalog
@@ -82,7 +82,7 @@ else:
     from wondrous_items import link_wondrous
     from specific_cursed_items import catalog as specific_cursed_item_catalog
     from spellcasting import metamagic_catalog
-    from sheet_effects import catalogs
+    from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'dnd-core.json'
@@ -669,7 +669,7 @@ def build(old):
     }
     size_categories, equipment_size_rules = size_catalogs(lines, table)
     groups['mechanics']['sizeCategoriesById'] = size_categories
-    alignments, alignment_consequences = alignment_catalog(lines)
+    alignments, alignment_consequences, alignment_axes = alignment_catalog(lines)
     groups['mechanics']['physicalDamageTypesById'] = {
         key: dict(id=key, name=key.title(), source=source('WEAPONS.txt', line=next(
             i for i, text in enumerate(lines('WEAPONS.txt'), 1) if text.startswith('Type: Weapons'))))
@@ -693,6 +693,9 @@ def build(old):
     groups['effects']['specialAbilities'] = special_abilities
     groups['mechanics']['negativeLevels'] = negative_level_rules(lines)
     groups['mechanics']['alignmentsById'] = alignments
+    groups['mechanics']['alignmentAxesById'] = alignment_axes
+    groups['mechanics']['bonusTypesById'] = {key: dict(value, id=key, name=key.replace('-', ' ').capitalize())
+                                             for key, value in bonus_types.items()}
     alignment_weapon_tags = {'Good': 'good', 'Evil': 'evil', 'Lawful': 'law', 'Chaotic': 'chaos'}
     weapon_alignment_properties = {
         slug(name): {'name': name, 'alignmentTag': alignment_weapon_tags[tag],

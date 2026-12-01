@@ -90,3 +90,14 @@ class CompanionSheetTest(unittest.TestCase):
         self.assertEqual((out['abilityScores']['str'], out['saves']['fort']), (12, 2))
         self.assertNotIn('no-run', sheet.get('conditionFlags', []))
         self.assertEqual(sheet['abilityScores']['str'], 14)
+
+    def test_creature_sheets_expose_speeds_by_id(self):
+        from tools.companion_sheet import project_creature
+        history = replay_level_history(self.core, ['druid'] * 3)
+        griffon = project_creature(self.core, history,
+                                   dict(instanceId='g', definitionId='griffon'))
+        self.assertEqual(griffon['speedsById']['fly'], dict(speedFt=50, maneuverability='average'))
+        self.assertEqual(griffon['speedsById']['land'], griffon['landSpeedFt'])
+        wolf = project_creature(self.core, history,
+                                dict(instanceId='w', definitionId='wolf', bonusHitDieRolls=[4, 5]))
+        self.assertNotIn('fly', wolf.get('speedsById', {}))

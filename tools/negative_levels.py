@@ -3,11 +3,11 @@ from copy import deepcopy
 
 if __package__:
     from .effect_state import blocks_effect
-    from .alignment import OPPOSITES, alignment_tags
+    from .alignment import alignment_tags
     from .game_time import seconds
 else:
     from effect_state import blocks_effect
-    from alignment import OPPOSITES, alignment_tags
+    from alignment import alignment_tags
     from game_time import seconds
 
 
@@ -35,10 +35,11 @@ def negative_level_rules(lines):
 def weapon_negative_levels(core, alignment_id, wielded_properties):
     """Return live levels for {item instance ID: property IDs}; do not persist them as drain."""
     tags = alignment_tags(core, alignment_id)
+    axes = core['mechanics']['alignmentAxesById']
     properties = core['inventory']['weaponAlignmentPropertiesById']
     return [dict(id=f'weapon:{item_id}:{key}', kind='wielded-weapon', itemId=item_id)
             for item_id, keys in wielded_properties.items() for key in sorted(set(keys))
-            if OPPOSITES[properties[key]['alignmentTag']] in tags]
+            if axes[properties[key]['alignmentTag']]['opposes'] in tags]
 
 
 def create_drain_levels(rules, event_id, count, now, *, kind, save_dc=None, attacker_hd=None, attacker_cha_modifier=None):

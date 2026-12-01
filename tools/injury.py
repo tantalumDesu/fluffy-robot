@@ -89,7 +89,8 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
     energy = energy or {}
     resistance = energy_resistance or {}
     attack_resistance = energy_resistance_per_attack or {}
-    physical_types = resolve_physical_types(physical_profile, physical_choice)
+    physical_types = resolve_physical_types(physical_profile, physical_choice,
+                                            allowed=tuple(core['mechanics']['physicalDamageTypesById']))
     tags = set(bypass_tags) | set(physical_types)
     applicable = [row['amount'] for row in damage_reduction
                   if not any(clause and set(clause) <= tags for clause in row.get('bypassAnyOf', ()))]

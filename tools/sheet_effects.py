@@ -1,6 +1,26 @@
 """Source-backed effects and a resolver for numeric sheet modifiers."""
 import re
 
+# The bonus-type vocabulary with its stacking and touch-AC semantics. organize_core
+# publishes this catalog into core mechanics (bonusTypesById); the resolver reads
+# core's copy when threaded through, falling back to this definition for direct calls.
+BONUS_TYPES = {
+    'armor': dict(stacking='highest-same-type', countsOnTouch=False),
+    'shield': dict(stacking='highest-same-type', countsOnTouch=False),
+    'natural-armor': dict(stacking='highest-same-type', countsOnTouch=False),
+    'deflection': dict(stacking='highest-same-type', countsOnTouch=True),
+    'resistance': dict(stacking='highest-same-type', countsOnTouch=True),
+    'morale': dict(stacking='highest-same-type', countsOnTouch=True),
+    'enhancement': dict(stacking='highest-same-type', countsOnTouch=True),
+    'luck': dict(stacking='highest-same-type', countsOnTouch=True),
+    'dodge': dict(stacking='once-per-effect', countsOnTouch=True, suppressedWhenDeniedDex=True),
+    'circumstance': dict(stacking='sum', countsOnTouch=True),
+    'competence': dict(stacking='highest-same-type', countsOnTouch=True),
+    'insight': dict(stacking='highest-same-type', countsOnTouch=True),
+    'profane': dict(stacking='highest-same-type', countsOnTouch=True),
+    'sacred': dict(stacking='highest-same-type', countsOnTouch=True),
+}
+
 
 def modifier(stat, amount, bonus=None, stacking=None, **qualifiers):
     return dict(operation='modifier', statId=stat, amount=amount, bonusType=bonus,
@@ -181,8 +201,8 @@ def catalogs(spells, feats, skills):
     ])
     # Divine Power's "base attack bonus equals character level" and "turn undead as a
     # cleric of twice your level" are not simple recipient-sheet modifiers; kept reference-only.
-    spell('expeditious-retreat', [modifier('land-speed', 30, 'enhancement')])
-    spell('longstrider', [modifier('land-speed', 10, 'enhancement')])
+    spell('expeditious-retreat', [modifier('speed:land', 30, 'enhancement')])
+    spell('longstrider', [modifier('speed:land', 10, 'enhancement')])
     spell('jump', [modifier('skill:jump', {'kind': 'caster-level-steps', 'base': 10,
           'step': 10, 'start': 1, 'every': 4, 'max': 30}, 'enhancement')])
     spell('prayer', [
@@ -290,11 +310,14 @@ def catalogs(spells, feats, skills):
     return spell_effects, feat_effects
 
 
-def modifier_total(stat_id, instances, context=None):
+def modifier_total(stat_id, instances, context=None, *, bonus_types=None):
     """Total matching modifiers from active (effect, instance parameters) pairs for one stat.
 
     Caller resolves active durations, conditions and derived stats. Unknown choices fail closed.
+    Touch-AC exclusion and dodge suppression come from the bonus-type catalog
+    (core mechanics.bonusTypesById) rather than hardcoded type tuples.
     """
+    catalog = bonus_types or BONUS_TYPES
     context = context or {}
     best, worst, seen, total = {}, {}, set(), 0
     family, _, member = stat_id.partition(':')
@@ -304,13 +327,14 @@ def modifier_total(stat_id, instances, context=None):
     for effect, params, amount in typed_effects(instances, 'modifier'):
         if effect['statId'] not in (stat_id, family) or amount is None:
             continue
-        if stat_id == 'ac' and effect.get('bonusType') in ('armor', 'shield', 'natural-armor'):
+        rule = catalog.get(effect.get('bonusType'), {})
+        if stat_id == 'ac' and not rule.get('countsOnTouch', True):
             if context.get('attackMode') == 'touch':
                 continue
             if context.get('attackMode') == 'incorporeal-touch' and not effect.get('appliesAgainstIncorporeal'):
                 continue
         if (effect.get('suppressedWhen') in context.get('flags', ())
-                or (stat_id == 'ac' and effect.get('bonusType') == 'dodge'
+                or (stat_id == 'ac' and rule.get('suppressedWhenDeniedDex')
                     and 'denied-dex-to-ac' in context.get('flags', ()))):
             continue
         required = effect.get('requires', {})

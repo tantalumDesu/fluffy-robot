@@ -171950,7 +171950,7 @@
       "expeditious-retreat": [
         {
           "operation": "modifier",
-          "statId": "land-speed",
+          "statId": "speed:land",
           "amount": 30,
           "bonusType": "enhancement",
           "stacking": "highest-same-type",
@@ -171972,7 +171972,7 @@
       "longstrider": [
         {
           "operation": "modifier",
-          "statId": "land-speed",
+          "statId": "speed:land",
           "amount": 10,
           "bonusType": "enhancement",
           "stacking": "highest-same-type",
@@ -178471,6 +178471,131 @@
           "file": "ALIGNMENT.txt",
           "line": 78
         }
+      }
+    },
+    "alignmentAxesById": {
+      "law": {
+        "id": "law",
+        "name": "Law",
+        "opposes": "chaos",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 38
+        }
+      },
+      "chaos": {
+        "id": "chaos",
+        "name": "Chaos",
+        "opposes": "law",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 46
+        }
+      },
+      "good": {
+        "id": "good",
+        "name": "Good",
+        "opposes": "evil",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 42
+        }
+      },
+      "evil": {
+        "id": "evil",
+        "name": "Evil",
+        "opposes": "good",
+        "source": {
+          "file": "ALIGNMENT.txt",
+          "line": 72
+        }
+      }
+    },
+    "bonusTypesById": {
+      "armor": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "armor",
+        "name": "Armor"
+      },
+      "shield": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "shield",
+        "name": "Shield"
+      },
+      "natural-armor": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": false,
+        "id": "natural-armor",
+        "name": "Natural armor"
+      },
+      "deflection": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "deflection",
+        "name": "Deflection"
+      },
+      "resistance": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "resistance",
+        "name": "Resistance"
+      },
+      "morale": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "morale",
+        "name": "Morale"
+      },
+      "enhancement": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "enhancement",
+        "name": "Enhancement"
+      },
+      "luck": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "luck",
+        "name": "Luck"
+      },
+      "dodge": {
+        "stacking": "once-per-effect",
+        "countsOnTouch": true,
+        "suppressedWhenDeniedDex": true,
+        "id": "dodge",
+        "name": "Dodge"
+      },
+      "circumstance": {
+        "stacking": "sum",
+        "countsOnTouch": true,
+        "id": "circumstance",
+        "name": "Circumstance"
+      },
+      "competence": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "competence",
+        "name": "Competence"
+      },
+      "insight": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "insight",
+        "name": "Insight"
+      },
+      "profane": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "profane",
+        "name": "Profane"
+      },
+      "sacred": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "sacred",
+        "name": "Sacred"
       }
     },
     "alignmentConsequencesByClassId": {
@@ -213877,11 +214002,11 @@
             "scope": "worn",
             "modifier": {
               "operation": "modifier",
-              "statId": "land-speed",
+              "statId": "speed:land",
               "amount": 10,
               "bonusType": "enhancement",
               "stacking": "highest-same-type",
-              "id": "magic:wondrous:boots-of-striding-and-springing:land-speed"
+              "id": "magic:wondrous:boots-of-striding-and-springing:speed:land"
             }
           }
         ]
@@ -331043,6 +331168,110 @@
         "kind": "reference",
         "corePath": "/mechanics/alignmentsById/CE",
         "sourcePath": "/mechanics/alignmentsById/CE/source"
+      },
+      "mechanics.alignmentAxesById": {
+        "title": "Mechanics.alignment axes by id",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById"
+      },
+      "mechanics.alignmentAxesById/law": {
+        "title": "Law",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/law",
+        "sourcePath": "/mechanics/alignmentAxesById/law/source"
+      },
+      "mechanics.alignmentAxesById/chaos": {
+        "title": "Chaos",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/chaos",
+        "sourcePath": "/mechanics/alignmentAxesById/chaos/source"
+      },
+      "mechanics.alignmentAxesById/good": {
+        "title": "Good",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/good",
+        "sourcePath": "/mechanics/alignmentAxesById/good/source"
+      },
+      "mechanics.alignmentAxesById/evil": {
+        "title": "Evil",
+        "kind": "reference",
+        "corePath": "/mechanics/alignmentAxesById/evil",
+        "sourcePath": "/mechanics/alignmentAxesById/evil/source"
+      },
+      "mechanics.bonusTypesById": {
+        "title": "Mechanics.bonus types by id",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById"
+      },
+      "mechanics.bonusTypesById/armor": {
+        "title": "Armor",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/armor"
+      },
+      "mechanics.bonusTypesById/shield": {
+        "title": "Shield",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/shield"
+      },
+      "mechanics.bonusTypesById/natural-armor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/natural-armor"
+      },
+      "mechanics.bonusTypesById/deflection": {
+        "title": "Deflection",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/deflection"
+      },
+      "mechanics.bonusTypesById/resistance": {
+        "title": "Resistance",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/resistance"
+      },
+      "mechanics.bonusTypesById/morale": {
+        "title": "Morale",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/morale"
+      },
+      "mechanics.bonusTypesById/enhancement": {
+        "title": "Enhancement",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/enhancement"
+      },
+      "mechanics.bonusTypesById/luck": {
+        "title": "Luck",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/luck"
+      },
+      "mechanics.bonusTypesById/dodge": {
+        "title": "Dodge",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/dodge"
+      },
+      "mechanics.bonusTypesById/circumstance": {
+        "title": "Circumstance",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/circumstance"
+      },
+      "mechanics.bonusTypesById/competence": {
+        "title": "Competence",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/competence"
+      },
+      "mechanics.bonusTypesById/insight": {
+        "title": "Insight",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/insight"
+      },
+      "mechanics.bonusTypesById/profane": {
+        "title": "Profane",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/profane"
+      },
+      "mechanics.bonusTypesById/sacred": {
+        "title": "Sacred",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/sacred"
       },
       "mechanics.alignmentConsequencesByClassId": {
         "title": "Mechanics.alignment consequences by class id",

@@ -81,9 +81,9 @@ class EffectStateTest(unittest.TestCase):
 
     def test_land_speed_enhancement_buffs(self):
         exp = apply_spell([], self.spells, 'expeditious-retreat', 1, 0, lambda sides: 1)
-        self.assertEqual(modifier_total('land-speed', active_effects(exp, self.spells, 0)), 30)
+        self.assertEqual(modifier_total('speed:land', active_effects(exp, self.spells, 0)), 30)
         long = apply_spell([], self.spells, 'longstrider', 1, 0, lambda sides: 1)
-        self.assertEqual(modifier_total('land-speed', active_effects(long, self.spells, 0)), 10)
+        self.assertEqual(modifier_total('speed:land', active_effects(long, self.spells, 0)), 10)
 
     def test_jump_cl_steps(self):
         for cl, expected in ((1, 10), (4, 10), (5, 20), (9, 30)):

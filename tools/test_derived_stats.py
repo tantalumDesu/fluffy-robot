@@ -459,3 +459,23 @@ class DerivedSheetTest(unittest.TestCase):
         evil_attacker = self.bare_sheet(self.spell_sheet_with_choices([('magic-circle-against-evil', 6, {})]),
                                         attack_context=dict(sourceAlignmentTags=['good']))
         self.assertEqual(good_attacker['ac']['normal']['total'], evil_attacker['ac']['normal']['total'] + 2)
+
+    def test_ability_checks_carry_condition_and_spell_modifiers(self):
+        base = self.bare_sheet()
+        shaken = self.bare_sheet(condition_ids=['shaken'])
+        self.assertEqual(base['abilityChecks'],
+                         {stat: base['abilityModifiers'][stat] for stat in base['abilityModifiers']})
+        self.assertEqual(shaken['abilityChecks'],
+                         {stat: value - 2 for stat, value in base['abilityChecks'].items()})
+
+    def test_movement_modes_resolve_per_mode_with_fly_maneuverability(self):
+        buffed = self.bare_sheet(self.spell_sheet_with_choices([('expeditious-retreat', 6, {})]),
+                                 natural_speeds={'swim': 20, 'fly': 50}, fly_maneuverability='average')
+        self.assertEqual(buffed['speedsById'],
+                         {'land': 60, 'swim': 20, 'fly': dict(speedFt=50, maneuverability='average')})
+        plain = self.bare_sheet(natural_speeds={'swim': 20, 'climb': 15})
+        self.assertEqual(plain['speedsById'], {'land': 30, 'swim': 20, 'climb': 15})
+        self.assertEqual(plain['landSpeedFt'], 30)
+        # Without any non-land data the map is land-only, matching the legacy field.
+        bare = self.bare_sheet()
+        self.assertEqual(bare['speedsById'], {'land': 30})

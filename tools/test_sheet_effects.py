@@ -165,3 +165,21 @@ class SheetEffectsTest(unittest.TestCase):
                                         {'saveAgainst': 'spell'}), 8)
         self.assertEqual(modifier_total('save:ref', self.active('protection-from-spells'),
                                         {'saveAgainst': 'extraordinary-ability'}), 0)
+
+    def test_bonus_type_catalog_drives_touch_and_dodge_rules(self):
+        from tools.sheet_effects import BONUS_TYPES
+        # Armor-family bonuses stay off touch AC; dodge dies with denied Dexterity.
+        armor = [(modifier('ac', 4, 'armor'), {}), (modifier('ac', 2, 'deflection'), {})]
+        self.assertEqual(modifier_total('ac', armor, {'attackMode': 'touch'}), 2)
+        dodge = [(modifier('ac', 1, 'dodge', 'once-per-effect', requires={'attackerId': 'orc'},
+                           suppressedWhen='denied-dex-to-ac'), {})]
+        self.assertEqual(modifier_total('ac', dodge, {'attackerId': 'orc'}), 1)
+        self.assertEqual(modifier_total('ac', dodge, {'attackerId': 'orc', 'flags': ['denied-dex-to-ac']}), 0)
+        # The rules come from the catalog: a caller-supplied catalog reclassifies types.
+        tweaked = dict(BONUS_TYPES, deflection=dict(stacking='highest-same-type', countsOnTouch=False))
+        self.assertEqual(modifier_total('ac', armor, {'attackMode': 'touch'}, bonus_types=tweaked), 0)
+        self.assertEqual(modifier_total('ac', armor, {'attackMode': 'touch'}), 2)
+        # Every named bonus type core uses is in the published catalog.
+        self.assertLessEqual(
+            {entry.get('bonusType') for entries in self.spells.values() for entry in entries
+             if isinstance(entry.get('bonusType'), str)}, set(BONUS_TYPES))
