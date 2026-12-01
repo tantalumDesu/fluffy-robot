@@ -2,7 +2,9 @@ import json
 import unittest
 
 from tools.organize_core import PATH
-from tools.sheet_effects import modifier, modifier_total
+from tools.sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
+                                 equipment_keen_instances, modifier, modifier_total, resolve_amount,
+                                 spell_resistance_total)
 
 
 class SheetEffectsTest(unittest.TestCase):
@@ -75,3 +77,91 @@ class SheetEffectsTest(unittest.TestCase):
                            for amount in (2, 4, -1, -3)]
                 effects.append((modifier('attack', 3, 'luck'), {}))
                 self.assertEqual(modifier_total('attack', effects), 4)
+
+    def test_equipment_enhancement_targets_one_instance_and_kind(self):
+        grant = self.spells['magic-weapon'][0]
+        higher = self.spells['magic-weapon-greater'][0]
+        vestment = self.spells['magic-vestment'][0]
+        grants = [(grant, {'casterLevel': 4, 'itemInstanceId': 'blade'}),
+                  (higher, {'casterLevel': 9, 'itemInstanceId': 'blade'})]
+        # Enhancement never stacks: highest single grant wins.
+        self.assertEqual(equipment_enhancement_total(grants, 'blade', ('weapon',)), 3)
+        self.assertEqual(equipment_enhancement_total(grants, 'other', ('weapon',)), 0)
+        self.assertEqual(equipment_enhancement_total(grants, 'blade', ('armor', 'shield')), 0)
+        self.assertEqual(equipment_enhancement_total(
+            [(vestment, {'casterLevel': 9, 'itemInstanceId': 'shield'})], 'shield', ('armor', 'shield')), 3)
+        self.assertEqual(equipment_enhancement_total(
+            [(vestment, {'casterLevel': 9, 'itemInstanceId': 'shield'})], 'shield', ('weapon',)), 0)
+        # A level-scaled grant with a missing or invalid caster level resolves to nothing;
+        # a flat grant is level-independent and still resolves.
+        self.assertEqual(equipment_enhancement_total(
+            [(higher, {'itemInstanceId': 'blade'})], 'blade', ('weapon',)), 0)
+        self.assertEqual(equipment_enhancement_total(
+            [(higher, {'casterLevel': 0, 'itemInstanceId': 'blade'})], 'blade', ('weapon',)), 0)
+        self.assertEqual(equipment_enhancement_total(
+            [(grant, {'itemInstanceId': 'blade'})], 'blade', ('weapon',)), 1)
+        # Manual-adjudication entries never contribute sheet numbers.
+        manual = [(dict(grant, applicationMode='adjudicate'),
+                   {'casterLevel': 4, 'itemInstanceId': 'blade'})]
+        self.assertEqual(equipment_enhancement_total(manual, 'blade', ('weapon',)), 0)
+
+    def test_item_enhancement_spell_catalogs(self):
+        self.assertEqual(self.spells['magic-weapon'][0]['amount'], 1)
+        self.assertEqual(self.spells['magic-weapon'][0]['equipmentKinds'], ['weapon'])
+        for key in ('magic-weapon-greater', 'magic-vestment'):
+            steps = self.spells[key][0]['amount']
+            self.assertEqual((steps['base'], steps['every'], steps['max']), (1, 4, 5))
+        self.assertEqual(self.spells['magic-vestment'][0]['equipmentKinds'], ['armor', 'shield'])
+        # +1 per four caster levels: +1 at CL1-4 through +5 at CL17-20.
+        grant = self.spells['magic-vestment'][0]
+        for cl, expected in ((1, 1), (4, 1), (5, 2), (9, 3), (13, 4), (17, 5), (20, 5)):
+            with self.subTest(caster_level=cl):
+                self.assertEqual(resolve_amount(grant['amount'], {'casterLevel': cl}), expected)
+
+    def test_defense_rating_helpers_fail_closed(self):
+        # Resist energy resolves one chosen type; nothing applies without a choice.
+        grant = self.spells['resist-energy'][0]
+        for cl, expected in ((6, 10), (7, 20), (10, 20), (11, 30), (15, 30)):
+            with self.subTest(caster_level=cl):
+                self.assertEqual(energy_resistance_totals(
+                    [(grant, {'casterLevel': cl, 'energyType': 'fire'})]), {'fire': expected})
+        self.assertEqual(energy_resistance_totals([(grant, {'casterLevel': 7})]), {})
+        self.assertEqual(energy_resistance_totals(
+            [(grant, {'casterLevel': 7, 'energyType': 'force'})]), {})
+        # Spell resistance is base plus caster level, never stacking.
+        self.assertEqual(spell_resistance_total(
+            [(self.spells['spell-resistance'][0], {'casterLevel': 5})]), 17)
+        self.assertEqual(spell_resistance_total([(self.spells['spell-resistance'][0], {})]), 0)
+        # Damage-reduction rows keep their bypass clauses and attack-kind filters.
+        rows = damage_reduction_rows([
+            (self.spells['stoneskin'][0], {'casterLevel': 10}),
+            (self.spells['protection-from-arrows'][0], {'casterLevel': 10})])
+        self.assertIn({'amount': 10, 'bypassAnyOf': [['adamantine']]}, rows)
+        self.assertIn({'amount': 10, 'bypassAnyOf': [['magic']], 'attackKinds': ['ranged']}, rows)
+        # Threat-range doubling is a boolean per instance, never a stack.
+        self.assertEqual(equipment_keen_instances(
+            [(self.spells['keen-edge'][0], {'itemInstanceId': 'blade'})]), {'blade'})
+        self.assertEqual(equipment_keen_instances([(self.spells['keen-edge'][0], {})]), set())
+
+    def test_morale_swing_catalogs_counter_each_other(self):
+        for stat, amount in (('attack', 2), ('weapon-damage', 2), ('save', 2), ('skill', 2), ('ability-check', 2)):
+            with self.subTest(stat=stat):
+                self.assertEqual(modifier_total(stat, self.active('good-hope')), amount)
+                self.assertEqual(modifier_total(stat, self.active('crushing-despair')), -amount)
+        self.assertEqual(self.spells['good-hope'][0]['countersAndDispels'], ['crushing-despair'])
+        self.assertEqual(self.spells['crushing-despair'][0]['countersAndDispels'], ['good-hope'])
+
+    def test_conditional_deflection_and_resistance_catalogs(self):
+        # Magic circle mirrors its protection spell's gating.
+        circle = self.active('magic-circle-against-evil')
+        self.assertEqual(modifier_total('ac', circle, {'sourceAlignmentTags': ['evil']}), 2)
+        self.assertEqual(modifier_total('ac', circle, {'sourceAlignmentTags': ['good']}), 0)
+        self.assertEqual(modifier_total('save:will', circle, {'sourceAlignmentTags': ['evil']}), 2)
+        lawful = self.active('magic-circle-against-law')
+        self.assertEqual(modifier_total('ac', lawful, {'sourceAlignmentTags': ['law']}), 2)
+        self.assertEqual(modifier_total('ac', lawful, {'sourceAlignmentTags': ['evil']}), 0)
+        # Protection from spells keys on the caller's save context.
+        self.assertEqual(modifier_total('save:ref', self.active('protection-from-spells'),
+                                        {'saveAgainst': 'spell'}), 8)
+        self.assertEqual(modifier_total('save:ref', self.active('protection-from-spells'),
+                                        {'saveAgainst': 'extraordinary-ability'}), 0)

@@ -86,7 +86,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 
 - The structural audit finds no missing IDs from the `RULES.txt` index and no errors in its checked references or adjudication text fields.
 - The source audit compares spell summaries and descriptions, condition descriptions, and feat bodies against source blocks. It checks race traits, class abilities, and special-ability paragraphs against their source files. It does not verify every numeric rule or parser against every source.
-- **Typed effects are partial.** The structural audit counts 558 of 611 spells and 89 of 124 feats without entries in the effect catalogs it checks. All 124 feats have selection metadata. Those counts do not measure every implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
+- **Typed effects are partial.** The structural audit counts 535 of 611 spells and 92 of 127 feats without typed effects (35 feats carry typed effects). Recently wired common buffs: divine power (+6 enhancement Str and uncapped 1 temp HP/CL; its "BAB equals character level" and turn-undead-as-cleric-2× remain reference-only), expeditious retreat and longstrider (land-speed enhancement), jump (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, −1 to foes, split by a caller-supplied `allegiance` context), and rage (a concentration-duration buff: `+2` morale Str/Con, `+1` morale Will, `−2` AC). `duration_timing` now reads "Concentration + X/level" as a real duration with a `maintenance: concentration` flag rather than a concentration-only kind, which unblocks rage and other concentration buffs (lullaby, wall of fire, veil, mirage arcana, calm emotions, the detect-X family, implosion). Equipment-targeting spells raise the targeted item instance's intrinsic enhancement through a dedicated `equipment-enhancement` effect (resolved by `equipment_enhancement_total`, highest-same-type against the item's own bonus and masterwork, never a global sheet modifier): magic weapon (+1 weapon), greater magic weapon (+1/four caster levels, max +5), magic vestment (+1/four caster levels on armor or shield, max +5), and shillelagh (+1 club or quarterstaff; its "deals damage as if two size categories larger" shift stays reference-only). SPELLBOOK.txt has no "Magic Vestment, Greater" entry, so that spell stays reference-only. Defensive-rating spells now reach the sheet through typed ops folded into the same ratings gear traits use: resist energy (`energy-resistance`, one caller-confirmed `energyType` per casting, 10/20 at 7th/30 at 11th), spell resistance (`spell-resistance`, SR 12 + caster level), stoneskin and protection from arrows (`damage-reduction`, DR 10/adamantine and DR 10/magic vs ranged respectively; each row carries its `bypassAnyOf` clauses and the arrows ward carries `attackKinds`); the 10-points-per-caster-level discharge pools are caller-tracked, like protection from energy's absorb pool. Keen edge (`equipment-threat-range`) doubles one weapon instance's threat range, piercing or slashing only, never stacking with other doublings. Morale swings: good hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each other. The magic circle family mirrors its protection spell's deflection/resistance numbers gated on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type, targeted item instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail closed to zero. All 127 feats have selection metadata. Those counts do not measure every implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.
 - **Drain and actual level loss:** Failed saves cause immediate actual loss. Restoration uses one day per restoring caster level; Greater Restoration uses one week per restoring caster level. Both measure from each failed save. No fixed expiry is attached to an energy-drain loss. Recovery options show elapsed time and the rounded-up timing minimum. Ordinary Cleric casting floors are CL 7 for the 4th-level spell and CL 13 for the 7th-level spell. A confirmed Greater Restoration cast charges the caster 500 XP. Raise Dead losses cannot be restored. Each re-earned level replaces one outstanding loss with fresh choices; only unreplaced losses remain candidates. Restoration reactivates levels in order and never substitutes a missing progression choice.
 - **Level-up casting choices:** Bard, Sorcerer and Assassin gains and scheduled swaps, Magewright mastery, and prestige casting targets are recorded atomically. The active level prefix determines effective progression and known spells. New spontaneous casts require the current known set; a cached plan cannot preserve a suppressed feat grant. Slot-budget reconciliation retains spent-slot state, and a cast already started remains in the encounter ledger for resolution.
@@ -104,6 +104,45 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 | Combat context | The caller supplies cover, concealment, flanking, and opportunity triggers. There is no map geometry or automatic reaction engine. Exposed-item damage on a natural 1 remains manual. For casting injury, the caller confirms the interruption and supplies the Concentration roll; the cast helper checks the DC. |
 | Effect stacking | The sheet uses the highest bonus and most negative penalty per named type. Same-source overlap is a DM ruling. |
 | Damage and drain | The sheet projects class DR and confirmed external grants; aligned weapon properties supply bypass tags, not automatic extra damage. Actor helpers reconcile existing spell ledgers after actual loss, recovery, and replacement advancement. The caller still supplies confirmed events and keeps current HP, timed conditions, and inventory in their respective ledgers. |
+
+### Buff spells judged ambiguous for typed sheet application
+
+Candidates from SPELLBOOK.txt whose remaining numerics stay reference-only because a
+judgement call on sheet application needs a ruling or new state machinery:
+
+- **Magic fang / Magic Fang, Greater** — natural-attack roster lines carry no sheet
+  attack/damage totals to modify (natural_weapons projection is descriptive), so an
+  enhancement grant has no consumer. Needs natural-weapon sheet numbers first.
+- **Align Weapon / Bless Weapon** — both mutate or gate on item alignment state and
+  conditional bypasses (bless weapon: treated as +1 only against evil DR, automatic
+  critical confirmation vs evil, suppresses the weapon's own alignment). No
+  item-state mutation channel from an active spell, and conditional bypass/auto-confirm
+  semantics are not modeled.
+- **True Strike / Guidance** — one-shot consumption ("next single attack", "one roll
+  before making it") does not fit the duration-based effect state; needs an
+  expenditure-driven effect model.
+- **Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family** —
+  dice-based ability damage and instantaneous-permanent curses. Ability-damage ledgers
+  exist for conditions, but spell-side wiring (dice amounts, permanent curse removal by
+  later magic, instantaneous timing) has no effect-state fit.
+- **Fly / Overland Flight / Air Walk** — the sheet models land speed only; there is no
+  flight-speed or maneuverability field to receive the numbers.
+- **Spell Immunity / Greater Spell Immunity / Globe of Invulnerability** — require
+  spell-level selection sets and area semantics; the immunity op only carries fixed
+  effect tags.
+- **Righteous Might / Iron Body / Transformation / Alter Self** — multi-mechanic size
+  and polymorph stacks (size change + natural armor + movement + ability set swaps)
+  that need the polymorph/form machinery, not single modifiers.
+- **Blur / Displacement / Entropic Shield / Obscuring Mist** — miss-chance concealment
+  is not a sheet number; concealment lives in caller-supplied context.
+- **Stoneskin / Protection from Arrows (pool part)** — the DR number and bypasses are
+  typed and sheet-applied; the 10-point-per-caster-level discharge pool stays
+  caller-tracked (same stance as protection from energy's absorb pool).
+- **Shillelagh (damage part)** — the +1 enhancement is typed; "deals damage as if two
+  size categories larger" needs an effective-size damage remap on the item instance.
+- **Fear / Blindness/Deafness / Doom / Cause Fear (condition spells)** — they deliver a
+  save plus a condition; the conditions themselves are fully typed, so the spell wiring
+  is only the save, which the caller adjudicates.
 
 ## Verification
 

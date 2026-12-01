@@ -27,7 +27,8 @@ from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
 from .natural_weapons import form_pounce_roster, form_roster, owned_types, project as project_natural, selection_ids
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
-from .sheet_effects import modifier_total
+from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
+                            equipment_keen_instances, modifier_total, spell_resistance_total)
 
 
 def expand_conditions(policies, condition_ids):
@@ -247,7 +248,10 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                 effects.append((dict(id=trait['propertyId'], operation='modifier', statId='skill:' + skill['skillId'],
                                      amount=skill['amount'], bonusType=skill['bonusType'], stacking='highest-same-type'), {}))
         if not suppress_shield:
-            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'] + item.get('enhancementBonus', 0),
+            # A spell-raised enhancement (e.g. magic vestment) rides the same
+            # armor/shield bonus and never stacks beyond highest-same-type.
+            spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], ('armor', 'shield'))
+            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'] + item.get('enhancementBonus', 0) + spell_bonus,
                                  bonusType=item['kind'], stacking='highest-same-type',
                                  appliesAgainstIncorporeal=any(t.get('armorCountsAgainstIncorporeal') for t in traits)), {}))
         if item['maxDexBonus'] is not None:
@@ -257,6 +261,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
             speed_candidates.append(reduced)
+    # Spell-granted defenses fold into the same ratings gear traits use (max, never stack).
+    for energy, amount in energy_resistance_totals(effects).items():
+        item_defenses['energyResistance'][energy] = max(item_defenses['energyResistance'].get(energy, 0), amount)
+    item_defenses['spellResistance'] = max(item_defenses['spellResistance'], spell_resistance_total(effects))
+    spell_dr = damage_reduction_rows(effects)
     gauntlets = project_gauntlets(equipment_core, equipped, worn_armor)
     disarm_bonuses = {g['securedWeaponInstanceId']: g['disarmDefenseBonus'] for g in gauntlets
                       if g['securedWeaponInstanceId'] is not None}
@@ -291,6 +300,7 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
              for key, long, ability in (('fort', 'fortitude', 'con'), ('ref', 'reflex', 'dex'), ('will', 'will', 'wis'))}
     prone_restriction = policies['prone']['operations']['prohibitedWeaponUse']
     prone = 'prone' in expand_conditions(policies, condition_ids)
+    spell_keen_instances = equipment_keen_instances(effects)
     attacks = []
     tower = weapon_rules['towerShield']
     tower_penalty = tower['attackPenalty'] if any(
@@ -306,7 +316,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         if 'ignoreObjectHardnessBelow' in item:
             line['ignoreObjectHardnessBelow'] = item['ignoreObjectHardnessBelow']
         critical = critical_profile(item.get('critical'), expanded=(
-            base_weapon_id in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False) or item.get('doublesThreatRange', False)))
+            base_weapon_id in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False)
+            or item.get('doublesThreatRange', False)
+            # Keen edge doubles only piercing or slashing weapons and never stacks
+            # with other threat-range doublings.
+            or (entry['instanceId'] in spell_keen_instances and item.get('damageType') in ('Piercing', 'Slashing'))))
         if critical:
             line['criticalProfile'] = critical
         if base_weapon_id in choices_by_feat.get('rapid-reload', ()):
@@ -316,8 +330,9 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         focus = divine_focus_profile(core, base_weapon_id, holy_weapon_id)
         if focus:
             line['divineFocus'] = focus
+        spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], (item['kind'],))
         line['damageBypassTags'] = sorted(set(entry.get('damageBypassTags', ())) |
-                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') else set()))
+                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus else set()))
         if line['status'] == 'wieldable':
             ranged = entry.get('attackKind', 'ranged' if item['category'] == 'Ranged Weapon' else 'melee') == 'ranged'
             kind = 'ranged' if ranged else 'melee'
@@ -349,13 +364,20 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                         line['rangeIncrementFt'] = distance * traits.get('rangeIncrementMultiplier', 1)
                 if increase := traits.get('conditionalEnhancementIncrease'):
                     weapon_effects.extend((dict(id='bane-enhancement:' + stat, operation='modifier', statId=stat,
-                                               amount=item['enhancementBonus'] + increase,
+                                               amount=item['enhancementBonus'] + spell_bonus + increase,
                                                bonusType='enhancement', stacking='highest-same-type'), {})
                                           for stat in ('attack', 'weapon-damage'))
                 if not item.get('masterwork') and physical_state.get('masterwork', entry.get('masterwork')) is True:
                     weapon_effects.append((dict(id='ordinary-masterwork-weapon', operation='modifier', statId='attack',
                                            amount=weapon_rules['masterwork']['weaponAttackBonus'],
                                            bonusType='enhancement', stacking='highest-same-type'), {}))
+                if spell_bonus:
+                    # The spell grant is intrinsic to the item: it flows through the
+                    # same enhancement (highest-same-type) path as the item's own
+                    # bonus or a masterwork bonus instead of adding to them.
+                    weapon_effects.extend((dict(id='spell-enhancement:' + entry['instanceId'], operation='modifier', statId=stat,
+                                                amount=spell_bonus, bonusType='enhancement', stacking='highest-same-type'), {})
+                                          for stat in ('attack', 'weapon-damage'))
                 weapon_effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
                                       for grant in item.get('itemGrants', ()) if grant['scope'] == 'wielded-weapon')
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
@@ -624,6 +646,6 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                 equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
                 itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 landSpeedFt=speed, armorCheckPenalty=check_penalty,
-                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr]),
+                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr, *spell_dr]),
                 negativeLevels=drain, droppedInstanceIds=dropped, canAct='no-actions' not in flags,
                 needsReview=review)

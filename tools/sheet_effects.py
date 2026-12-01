@@ -7,6 +7,99 @@ def modifier(stat, amount, bonus=None, stacking=None, **qualifiers):
                 stacking=stacking or ('highest-same-type' if bonus and bonus not in ('dodge', 'circumstance') else 'once-per-effect'), **qualifiers)
 
 
+def resolve_amount(amount, params):
+    """Resolve a flat or caster-level-steps amount; None when the level is unknown."""
+    if not isinstance(amount, dict):
+        return amount
+    level = params.get('casterLevel')
+    if isinstance(level, bool) or not isinstance(level, int) or level < 1:
+        return None
+    if amount.get('kind') == 'base-plus-caster-level':
+        return amount['base'] + amount['perLevel'] * level
+    step = amount.get('step', 1)
+    return min(amount['max'], max(amount.get('min', amount['base']),
+                 amount['base'] + step * ((level - amount['start']) // amount['every'])))
+
+
+def equipment_keen_instances(effects):
+    """Instance IDs whose threat range a spell doubles; never stacks with item keen traits."""
+    return {params['itemInstanceId'] for effect, params in effects
+            if effect.get('applicationMode') != 'adjudicate'
+            and effect['operation'] == 'equipment-threat-range'
+            and 'weapon' in effect.get('equipmentKinds', ())
+            and params.get('itemInstanceId')}
+
+
+def energy_resistance_totals(effects):
+    """Spell-granted energy resistance by type; the caller picks one energy type per casting."""
+    totals = {}
+    for effect, params in effects:
+        if effect.get('applicationMode') == 'adjudicate':
+            continue
+        if effect['operation'] != 'energy-resistance':
+            continue
+        energy = params.get('energyType')
+        if energy not in effect.get('energyTypes', ()):
+            continue
+        amount = resolve_amount(effect['amount'], params)
+        if amount is not None:
+            totals[energy] = max(totals.get(energy, 0), amount)
+    return totals
+
+
+def spell_resistance_total(effects):
+    """Highest spell-granted spell resistance rating; SR never stacks."""
+    best = 0
+    for effect, params in effects:
+        if effect.get('applicationMode') == 'adjudicate':
+            continue
+        if effect['operation'] != 'spell-resistance':
+            continue
+        amount = resolve_amount(effect['amount'], params)
+        if amount is not None:
+            best = max(best, amount)
+    return best
+
+
+def damage_reduction_rows(effects):
+    """Spell-granted damage reduction rows; per-attack-kind filters stay on the row."""
+    rows = []
+    for effect, params in effects:
+        if effect.get('applicationMode') == 'adjudicate':
+            continue
+        if effect['operation'] != 'damage-reduction':
+            continue
+        amount = resolve_amount(effect['amount'], params)
+        if amount is not None:
+            rows.append(dict(amount=amount,
+                             bypassAnyOf=[list(clause) for clause in effect.get('bypassAnyOf', ())],
+                             **({'attackKinds': list(effect['attackKinds'])} if 'attackKinds' in effect else {})))
+    return rows
+
+
+def equipment_enhancement_total(effects, instance_id, kinds):
+    """Highest spell-granted enhancement targeting one equipment instance.
+
+    Enhancement bonuses do not stack, so the result is the single highest
+    grant; it composes with the item's own enhancement and masterwork bonus
+    through highest-same-type resolution instead of adding to them.
+    """
+    best = 0
+    for effect, params in effects:
+        if effect.get('applicationMode') == 'adjudicate':
+            continue
+        if effect['operation'] != 'equipment-enhancement':
+            continue
+        if params.get('itemInstanceId') != instance_id:
+            continue
+        if not set(effect.get('equipmentKinds', ())) & set(kinds):
+            continue
+        amount = resolve_amount(effect['amount'], params)
+        if amount is not None:
+            best = max(best, amount)
+    return best
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -95,6 +188,90 @@ def catalogs(spells, feats, skills):
                   'resizesWornAndCarriedGear': True, 'speedChanges': False}],
                   countersAndDispels=[opposite] if variant == key else [opposite, opposite + '-mass'])
 
+    # Common divine/transmutation buffs (canon: SPELLBOOK.txt).
+    spell('divine-power', [
+        modifier('ability:str', 6, 'enhancement', recalculateDerivedStats=True),
+        {'operation': 'temporary-hp', 'perCasterLevel': 1},
+    ])
+    # Divine Power's "base attack bonus equals character level" and "turn undead as a
+    # cleric of twice your level" are not simple recipient-sheet modifiers; kept reference-only.
+    spell('expeditious-retreat', [modifier('land-speed', 30, 'enhancement')])
+    spell('longstrider', [modifier('land-speed', 10, 'enhancement')])
+    spell('jump', [modifier('skill:jump', {'kind': 'caster-level-steps', 'base': 10,
+          'step': 10, 'start': 1, 'every': 4, 'max': 30}, 'enhancement')])
+    spell('prayer', [
+        modifier('attack', 1, 'luck', requires={'allegiance': 'ally'}),
+        modifier('weapon-damage', 1, 'luck', requires={'allegiance': 'ally'}),
+        modifier('save', 1, 'luck', requires={'allegiance': 'ally'}),
+        modifier('skill', 1, 'luck', requires={'allegiance': 'ally'}),
+        modifier('attack', -1, None, requires={'allegiance': 'enemy'}),
+        modifier('weapon-damage', -1, None, requires={'allegiance': 'enemy'}),
+        modifier('save', -1, None, requires={'allegiance': 'enemy'}),
+        modifier('skill', -1, None, requires={'allegiance': 'enemy'}),
+    ])
+    # Prayer's ally/enemy split keys on a caller-supplied `allegiance` context value per actor.
+
+    # Concentration-duration buffs: the "Concentration +" prefix is a maintenance
+    # requirement, not the duration (handled by duration_timing). Rage's numeric
+    # modifiers per SPELLBOOK.txt: +2 morale Str/Con, +1 morale Will, -2 AC.
+    spell('rage', [
+        modifier('ability:str', 2, 'morale', recalculateDerivedStats=True),
+        modifier('ability:con', 2, 'morale', recalculateDerivedStats=True),
+        modifier('save:will', 1, 'morale'),
+        modifier('ac', -2, None),
+    ])
+
+    # Equipment-intrinsic enhancement: the bonus raises the targeted item
+    # instance's enhancement (typed, highest-same-type), so it never stacks
+    # with the item's own enhancement or a masterwork bonus. Canon: SPELLBOOK.txt.
+    # ("Magic Vestment, Greater" has no entry in SPELLBOOK.txt and stays unwired.)
+    spell('magic-weapon', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1)])
+    spell('magic-weapon-greater', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'],
+          amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
+    spell('magic-vestment', [dict(operation='equipment-enhancement', equipmentKinds=['armor', 'shield'],
+          amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
+    spell('shillelagh', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1)])
+    # Keen edge doubles one weapon's threat range (piercing or slashing only, checked at the
+    # sheet); multiple threat-range doublings never stack, so a boolean per instance suffices.
+    spell('keen-edge', [dict(operation='equipment-threat-range', equipmentKinds=['weapon'])])
+
+    # Morale swings per SPELLBOOK.txt; each counters and dispels the other.
+    spell('good-hope', [
+        modifier('attack', 2, 'morale'), modifier('weapon-damage', 2, 'morale'),
+        modifier('save', 2, 'morale'), modifier('skill', 2, 'morale'),
+        modifier('ability-check', 2, 'morale'),
+    ], countersAndDispels=['crushing-despair'])
+    spell('crushing-despair', [
+        modifier('attack', -2, 'morale'), modifier('weapon-damage', -2, 'morale'),
+        modifier('save', -2, 'morale'), modifier('skill', -2, 'morale'),
+        modifier('ability-check', -2, 'morale'),
+    ], countersAndDispels=['good-hope'])
+
+    # Magic circle mirrors its protection spell's sheet numbers; the summon-binding
+    # and focused-inward functions stay reference-only. Canon: SPELLBOOK.txt.
+    for key, tag in (('magic-circle-against-evil', 'evil'), ('magic-circle-against-good', 'good'),
+                     ('magic-circle-against-law', 'law'), ('magic-circle-against-chaos', 'chaos')):
+        spell(key, [modifier('ac', 2, 'deflection', requires={'sourceAlignmentTag': tag}),
+                    modifier('save', 2, 'resistance', requires={'sourceAlignmentTag': tag})])
+    spell('protection-from-spells', [
+        modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell'}),
+        modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell-like-ability'}),
+    ])
+
+    # Defensive ratings fold into the sheet's item defenses and damage reduction.
+    spell('resist-energy', [dict(operation='energy-resistance',
+          energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
+          amount={'kind': 'caster-level-steps', 'base': 10, 'step': 10, 'start': 3, 'every': 4, 'max': 30})])
+    spell('spell-resistance', [dict(operation='spell-resistance',
+          amount={'kind': 'base-plus-caster-level', 'base': 12, 'perLevel': 1})])
+    # Stoneskin / protection from arrows: the DR number applies to the sheet; the
+    # discharge pool (10 points per caster level) is tracked by the caller, as with
+    # protection from energy's absorb pool.
+    spell('stoneskin', [dict(operation='damage-reduction', amount=10, bypassAnyOf=[['adamantine']],
+          poolPerCasterLevel=10, poolMaximum=150)])
+    spell('protection-from-arrows', [dict(operation='damage-reduction', amount=10, bypassAnyOf=[['magic']],
+          attackKinds=['ranged'], poolPerCasterLevel=10, poolMaximum=100)])
+
     for key, record in feats.items():
         match = re.search(r'^Benefit:\s*You get a \+2 bonus on all (.+?) checks and (.+?) checks\.$', record['text'], re.M)
         if match and all(name.casefold() in skill_by_name for name in match.groups()):
@@ -166,8 +343,9 @@ def modifier_total(stat_id, instances, context=None):
             level = params.get('casterLevel')
             if isinstance(level, bool) or not isinstance(level, int) or level < 1:
                 continue
+            step = amount.get('step', 1)
             amount = min(amount['max'], max(amount.get('min', amount['base']),
-                         amount['base'] + (level - amount['start']) // amount['every']))
+                         amount['base'] + step * ((level - amount['start']) // amount['every'])))
         if effect.get('bonusType') or effect['stacking'] == 'highest-same-type':
             key = effect['bonusType']
             if amount < 0:

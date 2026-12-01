@@ -17,11 +17,15 @@ def active_spells(instances, now):
     return [instance for instance in instances if now < instance['expiresAtRound']]
 
 
-def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, opposed_spell_ids=(), cast_plan=None):
+def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, opposed_spell_ids=(), cast_plan=None,
+                item_instance_id=None, choices=None):
     """Apply a confirmed cast; opt in to removing confirmed opposing effects.
 
     Refuse a second active casting with the same spell ID so the caller can
     keep the existing instance or explicitly replace it without stacking pools.
+    Item-targeting spells record the equipment instance they were cast on so
+    the sheet resolver can raise that item's intrinsic enhancement. Selection
+    spells (e.g. resist energy's energy type) persist their confirmed choices.
     """
     if type(caster_level) is not int or caster_level < 1:
         raise ValueError('Expected a positive caster level')
@@ -29,6 +33,8 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
     current = active_spells(instances, now)
     if any(instance['spellId'] == spell_id for instance in current):
         raise ValueError('Choose which casting to keep before applying the spell again')
+    if item_instance_id is None and any(e['operation'] == 'equipment-enhancement' for e in effects):
+        raise ValueError('Name the equipment instance this spell targets')
     allowed = set(effects[0].get('countersAndDispels', ()))
     opposed = set(opposed_spell_ids)
     if not opposed <= allowed:
@@ -55,10 +61,14 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
                 pool_amount += result
         if 'casterLevelBonusMax' in effect:
             pool_amount += min(caster_level, effect['casterLevelBonusMax'])
+        # Uncapped per-caster-level pool (e.g. divine power: 1 temp HP/CL, no stated cap).
+        if 'perCasterLevel' in effect:
+            pool_amount += effect['perCasterLevel'] * caster_level
         pools[effect['id']] = pool_amount
     expiry = ({'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
               {'expiresAtRound': now + SECONDS[duration['unit']] // SECONDS['round'] * amount})
-    return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools, **expiry)]
+    return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools,
+                           itemInstanceId=item_instance_id, choices=dict(choices or {}), **expiry)]
 
 
 def consume_temporary_hp(instance, effects, effect_id, damage):
@@ -81,7 +91,9 @@ def constitution_hp_delta(old_score, new_score, hit_dice):
 
 def active_effects(instances, catalog, now):
     """Adapt persisted spell instances to the sheet resolver input contract."""
-    return [(effect, {'casterLevel': instance['casterLevel']})
+    return [(effect, {'casterLevel': instance['casterLevel'],
+                      'itemInstanceId': instance.get('itemInstanceId'),
+                      **instance.get('choices', {})})
             for instance in active_spells(instances, now)
             for effect in catalog[instance['spellId']]]
 
