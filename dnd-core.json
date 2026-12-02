@@ -252262,6 +252262,22 @@
             "line": 1335
           }
         }
+      },
+      "creationChargesByFamilyId": {
+        "wand": {
+          "charges": 50,
+          "source": {
+            "file": "SCROLLS STAVES AND WANDS.txt",
+            "line": 293
+          }
+        },
+        "staff": {
+          "charges": 50,
+          "source": {
+            "file": "SCROLLS STAVES AND WANDS.txt",
+            "line": 61
+          }
+        }
       }
     },
     "wondrousItemTables": {
@@ -260023,10 +260039,29 @@
           "requiredFeatIds": [
             "craft-magic-arms-and-armor"
           ],
+          "prerequisiteSpellPolicy": {
+            "componentsRequired": false,
+            "xpCostIncurred": false,
+            "slotsExpendedDaily": true,
+            "source": {
+              "file": "MAGIC ITEM CREATION.txt",
+              "line": 54
+            }
+          },
           "source": {
             "file": "MAGIC ITEM CREATION.txt",
             "line": 64
-          }
+          },
+          "creationDecisions": [
+            {
+              "id": "glow",
+              "binding": true,
+              "source": {
+                "file": "MAGIC ITEM CREATION.txt",
+                "line": 56
+              }
+            }
+          ]
         },
         "magic-armor-shield": {
           "baseKinds": [
@@ -260038,6 +260073,15 @@
           "requiredFeatIds": [
             "craft-magic-arms-and-armor"
           ],
+          "prerequisiteSpellPolicy": {
+            "componentsRequired": true,
+            "xpCostIncurred": true,
+            "slotsExpendedDaily": true,
+            "source": {
+              "file": "MAGIC ITEM CREATION.txt",
+              "line": 38
+            }
+          },
           "source": {
             "file": "MAGIC ITEM CREATION.txt",
             "line": 44
@@ -262682,6 +262726,11 @@
           "armor": 10,
           "shield": 10
         },
+        "actualBonusCapByKind": {
+          "weapon": 5,
+          "armor": 5,
+          "shield": 5
+        },
         "sources": [
           {
             "file": "MAGICAL WEAPONS.txt",
@@ -262694,6 +262743,16 @@
           {
             "file": "MAGICAL ARMOR.txt",
             "line": 17
+          }
+        ],
+        "actualSources": [
+          {
+            "file": "MAGICAL WEAPON TABLES.txt",
+            "line": 16
+          },
+          {
+            "file": "MAGICAL ARMOR TABLES.txt",
+            "line": 15
           }
         ]
       },
@@ -262710,6 +262769,11 @@
         "minimumDays": 1,
         "workHoursPerDay": 8,
         "doubleWeaponAccounting": "per-head",
+        "xpComponentMarketGpPerXp": 5,
+        "potionBrewingDays": 1,
+        "spendTiming": "at-start",
+        "oneItemAtATime": true,
+        "switchWastesMaterials": true,
         "sources": [
           {
             "file": "MAGIC ITEM CREATION.txt",
@@ -262726,6 +262790,22 @@
           {
             "file": "MAGIC ITEM CREATION.txt",
             "line": 58
+          },
+          {
+            "file": "MAGIC ITEM CREATION.txt",
+            "line": 16
+          },
+          {
+            "file": "MAGIC ITEM CREATION.txt",
+            "line": 18
+          },
+          {
+            "file": "MAGIC ITEM CREATION.txt",
+            "line": 18
+          },
+          {
+            "file": "MAGIC ITEM CREATION.txt",
+            "line": 22
           }
         ]
       }
@@ -362293,6 +362373,23 @@
         "corePath": "/inventory/magicAccessoryTables/spellTriggerSkillRule/failedNaturalOneLock",
         "sourcePath": "/inventory/magicAccessoryTables/spellTriggerSkillRule/failedNaturalOneLock/source"
       },
+      "inventory.magicAccessoryTables/creationChargesByFamilyId": {
+        "title": "Creation charges by family id",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/creationChargesByFamilyId"
+      },
+      "inventory.magicAccessoryTables/creationChargesByFamilyId/wand": {
+        "title": "Wand",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/creationChargesByFamilyId/wand",
+        "sourcePath": "/inventory/magicAccessoryTables/creationChargesByFamilyId/wand/source"
+      },
+      "inventory.magicAccessoryTables/creationChargesByFamilyId/staff": {
+        "title": "Staff",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/creationChargesByFamilyId/staff",
+        "sourcePath": "/inventory/magicAccessoryTables/creationChargesByFamilyId/staff/source"
+      },
       "inventory.wondrousItemTables": {
         "title": "Inventory.wondrous item tables",
         "kind": "reference",
@@ -370144,11 +370241,29 @@
         "corePath": "/inventory/magicItemCreation/recipesById/magic-weapon",
         "sourcePath": "/inventory/magicItemCreation/recipesById/magic-weapon/source"
       },
+      "inventory.magicItemCreation/recipesById/magic-weapon/prerequisiteSpellPolicy": {
+        "title": "Prerequisite spell policy",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/recipesById/magic-weapon/prerequisiteSpellPolicy",
+        "sourcePath": "/inventory/magicItemCreation/recipesById/magic-weapon/prerequisiteSpellPolicy/source"
+      },
+      "inventory.magicItemCreation/recipesById/magic-weapon/creationDecisions/glow": {
+        "title": "Glow",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/recipesById/magic-weapon/creationDecisions/0",
+        "sourcePath": "/inventory/magicItemCreation/recipesById/magic-weapon/creationDecisions/0/source"
+      },
       "inventory.magicItemCreation/recipesById/magic-armor-shield": {
         "title": "Magic armor shield",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/recipesById/magic-armor-shield",
         "sourcePath": "/inventory/magicItemCreation/recipesById/magic-armor-shield/source"
+      },
+      "inventory.magicItemCreation/recipesById/magic-armor-shield/prerequisiteSpellPolicy": {
+        "title": "Prerequisite spell policy",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/recipesById/magic-armor-shield/prerequisiteSpellPolicy",
+        "sourcePath": "/inventory/magicItemCreation/recipesById/magic-armor-shield/prerequisiteSpellPolicy/source"
       },
       "inventory.magicItemCreation/materialsById": {
         "title": "Materials by id",
@@ -372042,6 +372157,11 @@
         "title": "Effective bonus cap by kind",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/limits/effectiveBonusCapByKind"
+      },
+      "inventory.magicItemCreation/limits/actualBonusCapByKind": {
+        "title": "Actual bonus cap by kind",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/limits/actualBonusCapByKind"
       },
       "inventory.magicItemCreation/crafting": {
         "title": "Crafting",
