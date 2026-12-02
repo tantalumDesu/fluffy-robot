@@ -656,3 +656,22 @@ Level-loss interactions compose: locks live outside the level ledger, so drain
 and permanent loss flows are untouched; the domain revalidation added with
 domain prerequisites still keys on per-level selection facts, so a live
 alignment change conflicts through the lock rather than the ledger.
+
+Canonified (2026-12-01): the alignment house rulings above are now recorded in
+RULES.txt as "Campaign House Rules: Alignment" (one-step-alignment-rule,
+no-deity-enforcement, dm-driven-alignment-changes, cleric-domain-conduct) —
+prose entries without typed JSON records, per that file's convention; the
+implementation remains the code paths and typed domain requirements described
+in the earlier sections.
+
+Feed-through to alignment-based sheet effects: everything keyed on the
+character's own alignment consumes the live state through `alignment_id` and
+`fallen_class_ids` sheet inputs — wielded holy/unholy/axiomatic/anarchic
+weapons impose a negative level only on an opposed wielder (so converting
+changes it immediately), stunned opposed weapons drop by the same tags, class
+sheet numbers/turning/rage/companions/mount service follow the lock state, and
+`plan_cast` descriptor checks follow the live alignment. Effects keyed on the
+other side (protection-from-evil's deflection/resistance require an evil
+source, aligned burst damage keys on the target, holy weapons' bonus damage
+keys on the target) are combat-context properties and are intentionally
+unaffected by the character's own change. Pinned by test_alignment_change.

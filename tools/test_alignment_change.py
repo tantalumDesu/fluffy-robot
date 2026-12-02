@@ -5,6 +5,7 @@ import unittest
 from tools.alignment_change import (alignment_status_report, change_character_alignment,
                                     commit_atonement, live_alignment_facts)
 from tools.class_abilities import class_sheet_modifiers, rage_uses_per_day, turning_levels
+from tools.derived_stats import derive_sheet
 from tools.level_choices import record_level_choices
 from tools.organize_core import PATH
 from tools.spellcasting import plan_cast
@@ -108,6 +109,44 @@ class AlignmentChangeTest(unittest.TestCase):
         self.assertGreater(len(kept[0]), len(suppressed[0]))
         self.assertEqual(class_sheet_modifiers(self.core, {'dwarven-defender': 5},
                                               alignment_id='LN')[0], kept[0])
+
+    def test_live_alignment_drives_alignment_based_sheet_effects(self):
+        history = dict(characterLevel=1, classLevels={'cleric': 1},
+                       classBaseCombat=dict(bab=0, fort=2, ref=0, will=2))
+        scores = dict(str=10, dex=10, con=12, int=10, wis=14, cha=10)
+        unholy = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True,
+                      alignmentPropertyIds=['unholy'])
+
+        def sheet(character):
+            facts = live_alignment_facts(character)
+            return derive_sheet(self.core, history, 'human', scores, equipment=[unholy],
+                                alignment_id=facts['alignmentId'],
+                                fallen_class_ids=facts['fallenClassIds'])
+
+        character = dict(classChoices=['cleric'], xp=0, abilityScores=dict(scores), maxHp=8,
+                         levelGrantsByLevel={'1': grant_ledger(1)['1']}, featChoices=FEATS,
+                         alignment='NG')
+        opposed = sheet(character)
+        self.assertEqual(opposed['negativeLevels']['count'], 1,
+                         'an unholy weapon opposes a good wielder')
+        self.assertEqual(opposed['saves']['will'], 3,
+                         'base 2 + Wis +2, minus one negative-level save penalty')
+        converted = change_character_alignment(self.core, character, 'CE', at_seconds=5)['character']
+        clean = sheet(converted)
+        self.assertEqual(clean['negativeLevels']['count'], 0,
+                         'the same wielder is unopposed after converting')
+        self.assertEqual(clean['saves']['will'], 4)
+
+    def test_sheet_drops_a_fallen_paladins_divine_grace(self):
+        history = dict(characterLevel=6, classLevels={'paladin': 6},
+                       classBaseCombat=dict(bab=6, fort=5, ref=2, will=5))
+        scores = dict(str=10, dex=10, con=12, int=10, wis=10, cha=16)
+        kept = derive_sheet(self.core, history, 'human', scores, alignment_id='LG')
+        fallen = change_character_alignment(self.core, self.paladin_fighter(), 'CG')['character']
+        stripped = derive_sheet(self.core, history, 'human', scores, alignment_id='CG',
+                                fallen_class_ids=fallen['fallenClassIds'])
+        self.assertGreater(kept['saves']['fort'], stripped['saves']['fort'],
+                           'divine grace disappears from the sheet while fallen')
 
     def test_status_report_and_live_facts_defaults(self):
         self.assertIsNone(live_alignment_facts(self.paladin_fighter()))

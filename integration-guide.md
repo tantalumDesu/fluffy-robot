@@ -911,3 +911,13 @@ passes no explicit facts, and `live_alignment_facts(character)` supplies
 `alignment_id`/`fallen_class_ids` for `plan_cast`, `derive_sheet` inputs, and
 the rage/companion helpers. `alignment_status_report` returns the per-class
 policy summary for display.
+
+Alignment-based sheet effects follow automatically: a wielded
+holy/unholy/axiomatic/anarchic weapon imposes its negative level only while the
+wielder's alignment is opposed, so a convert to the weapon's alignment sheds it
+on the next sheet derivation (and a stunned opposed weapon still drops).
+Effects that depend on the *other* side's alignment — protection-from-evil's
+deflection and resistance bonuses (require an evil source), aligned burst
+damage, holy weapons' bonus damage — are combat-context properties and are not
+changed by the character's own conversion. The house rules behind all of this
+are recorded in RULES.txt under "Campaign House Rules: Alignment".
