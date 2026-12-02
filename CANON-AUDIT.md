@@ -532,9 +532,11 @@ class gate with effective druid level, and improved-familiar eligibility
 (feat, caster level, BAB, two-axis alignment) computed from a caller snapshot.
 Unlisted facts surface as needs-review, never as silent exclusion.
 
-Recorded, not changed: the repo's worg stat block is Medium (3.5 books list it
-Large) and its hippogriff block lists no fly speed, so a worg familiar cannot
-bear a Medium rider and hippogriff flight shows as not-listed; both follow the
+Recorded, not changed: the worg is Medium — campaign-owner double-checked
+against the Monster Manual, matching the transcription — and the engine's
+larger-than-rider rule correctly admits a Small rider (gnome, goblin) at one
+size step, pinned by test; a Medium rider is rightly blocked. The hippogriff
+block lists no fly speed, so its flight shows as not-listed; both follow the
 transcribed canon and are the table's call otherwise. Familiar advancement
 (natural armor, Intelligence per master level, half master HP, master BAB and
 saves, SR at effective 11, cumulative specials, improved-familiar

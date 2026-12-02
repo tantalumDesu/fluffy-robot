@@ -36,6 +36,19 @@ class AnimalFollowersTest(unittest.TestCase):
         self.assertEqual(options['hippogriff']['carryingCapacity']['heavyLb'], 900)
         self.assertEqual(options['hippogriff']['landSpeedFt'], 50)
 
+    def test_small_rider_can_ride_a_worg(self):
+        # Canon (MM-verified Medium worg): a gnome or goblin rides at one size
+        # step; a Medium rider does not fit.
+        worg = self.core['companions']['improvedFamiliarOptionsById']['worg']
+        training = self.riding_training()
+        gnome = project_mount(self.core, worg, rider_size_id='small', rider_weight_lb=80,
+                              training=training)
+        self.assertEqual(gnome['status'], 'ready')
+        self.assertEqual(gnome['mountSizeSteps'], 1)
+        human = project_mount(self.core, worg, rider_size_id='medium', rider_weight_lb=180,
+                              training=training)
+        self.assertIn('Mount must be larger than its rider', human['blockedReasons'])
+
     def test_hippogriff_familiar_serves_as_mount_end_to_end(self):
         # The improved-familiar table gates the hippogriff on BAB +7 and caster 7;
         # a wizard 7/fighter 4 qualifies and the Large hippogriff can bear a rider.
