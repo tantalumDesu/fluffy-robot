@@ -723,3 +723,106 @@ other side (protection-from-evil's deflection/resistance require an evil
 source, aligned burst damage keys on the target, holy weapons' bonus damage
 keys on the target) are combat-context properties and are intentionally
 unaffected by the character's own change. Pinned by test_alignment_change.
+## Magic-item fidelity audit (2026-12-02)
+
+A full re-derivation of the typed magic-item data from the transcribed tables,
+now machine-checked row by row by `tools/test_magic_item_fidelity.py` (22
+checks) on every test run. Nothing is sampled; each source row must appear
+exactly once in the typed data with its cited anchor line:
+
+- Crafting economy: supplies = 1/2 base price, XP = 1/25, 1,000 gp/day with a
+  1-day floor, 8-hour days, per-head double-weapon accounting — each anchored
+  to its MAGIC ITEM CREATION.txt line. Enhancement CL = 3x bonus for both
+  families, per the creation prose.
+- Prices: weapon bonus table 10/10, armor/shield bonus table 10/10,
+  masterwork surcharge rows 90/90 (multi-denomination rows included; the
+  double-weapon rows price both heads per the source note), melee ability
+  table 27/27, ranged 18/18, armor/shield abilities 31/31 (bonus-equivalent
+  and flat-price forms), 54 specific/named items, 269 potion/ring/rod/wand/
+  staff rows, and 734 scroll rows — every row equals its source line, and the
+  scroll CL ladder (0→1st … 9→17th) matches.
+- Activation timing: spell-trigger (standard, no provocation, spell's casting
+  time for longer spells), spell-completion (standard, provokes, arcane ASF),
+  consumable (standard, provokes, full-round to an unconscious recipient) —
+  each verified against the prose.
+- All 85 effects: typed minimum CL equals the prose "CL Nth", and typed
+  prerequisite spells equal the prose prerequisite list. 31 combat-claim
+  checks verify the typed payloads (flaming/frost/shock 1d6 on command;
+  burst 1d10-per-multiplier on confirmed criticals; thundering 1d8 sonic
+  with DC 14 deafness; vicious 2d6 target + 1d6 wielder; merciful nonlethal
+  toggle; holy/unholy 2d6 vs opposed; bane +2/2d6 over a 31-foe catalog;
+  speed's single nonstacking extra attack; wounding 1 Con; disruption
+  undead will DC 14; keen doubles threat on piercing/slashing; SR
+  13/15/17/19; energy resistance 10/20/30; ghost touch on both sides).
+- Wondrous: all 300 rows link to prose (0 unlinked, 0 price conflicts); the
+  81 typed grants (31 families, +1..+5 tiers) match their prose claims —
+  resistance saves, natural-armor enhancement, bracers' incorporeal-touch
+  armor bonus, competence skill tools, ability enhancement tiers; the other
+  219 stay reference-only with no grants.
+
+Recorded, not changed: MAGICAL ARMOR.txt transcribes fortification as light
+25% / moderate 75% / heavy 100%; the typed records match this transcription
+exactly, but the commonly printed DMG table is 25/50/75. The transcription
+governs per campaign policy, so the engine follows 25/75/100 — the
+campaign owner should double-check the transcription if this was unintended.
+
+### Pushed into core from this audit (2026-12-02)
+
+The audit surfaced source-anchored creation-policy facts that were still
+prose-only; they are now typed in `inventory.magicItemCreation` and
+`magicAccessoryTables`, each anchored, and machine-checked by
+CreationPolicyFidelityTest:
+
+- `crafting.xpComponentMarketGpPerXp: 5` — items with XP components add 5 gp
+  of market price per XP of component cost (MAGIC ITEM CREATION.txt).
+- `crafting.potionBrewingDays: 1` and `spendTiming: 'at-start'` — the potion
+  one-day exception and the spend-at-the-beginning rule.
+- `crafting.oneItemAtATime` / `switchWastesMaterials` — starting a new item
+  wastes the under-construction item's materials.
+- Per-recipe `prerequisiteSpellPolicy`: armor requires providing components
+  and paying prerequisite-spell XP; weapons subsume both; both expend the
+  prerequisite spell slots daily during creation. A future crafting-job
+  engine must honor this asymmetry.
+- `recipes['magic-weapon'].creationDecisions` — the binding glow decision,
+  weapon-only, no price or time effect.
+- `limits.actualBonusCapByKind: 5` alongside the existing
+  `effectiveBonusCapByKind: 10` — a weapon can't actually exceed +5, while
+  the pricing tables run to +10 for equivalent bonuses; distinct fields so
+  pricing math and eligibility math each use the right cap.
+- `magicAccessoryTables.creationChargesByFamilyId` — a newly created wand or
+  staff holds 50 charges (definition fact; found instances keep their
+  explicit caller-supplied charges per the activation design).
+
+### Assurance: what is deliberately not implemented
+
+Verified at the code level (the helpers refuse, not just the docs claiming):
+
+1. Crafting jobs: `preview_creation`/`priceQuote` are read-only and
+   `canCraft` is hardcoded false even for a fully eligible proposal (pinned
+   by tests). No job ledger, interruption, or completion transactions.
+2. Upgrade pricing of the difference and per-head double-weapon crafting
+   transactions.
+3. Named arms/armor effects: all 54 `specificItemsById` entries are
+   `reference` status — ownable, priced, never executable.
+4. 18 arms/armor abilities are reference-only (animated, arrow catching/
+   deflection, bashing, blinding, etherealness, the fortification and SR
+   family records, glamered, reflecting, undead controlling, wild,
+   brilliant energy, dancing, defending, ki focus, returning, spell
+   storing) — no combat profiles.
+5. 219 wondrous items beyond the 81 typed families.
+6. Scrolls: single inscription per entry only; decipher/CL checks and
+   mishaps are caller-confirmed, not automated; multi-spell scrolls are
+   modeled in the count table but not as spendable entries.
+7. Command-word and use-activated activation as generic methods:
+   `use_single`/`single_use_plan` accept only spell-completion and
+   consumable; `use_trigger` only spell-trigger. Ring command-word items
+   that are not among the typed passive rings are not usable automatically.
+8. Staff UMD without a confirmed casting track; delayed activation (the
+   campaign-clock deadline queue is not connected to item use); magic-item
+   checkout.
+9. Combat events without resolvers: on-hit saves, target positioning,
+   object damage, complex stateful properties (`manualPropertyIds` path).
+10. From pending-rules.md: intelligent items, general cursed-item rules and
+    tables, artifacts, epic magic items.
+11. Cosmetic creation decisions with no mechanics (the binding glow
+    decision at weapon creation) are not modeled.
