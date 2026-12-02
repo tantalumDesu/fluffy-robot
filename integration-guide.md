@@ -882,3 +882,32 @@ domain spell levels for the `pool='domain'` casting path, which still checks
 
 Deity membership is intentionally not enforced — the engine is
 campaign-agnostic and gates on alignment instead (see `CANON-AUDIT.md`).
+
+
+### Changing alignment mid-game
+
+`tools.alignment_change.change_character_alignment` commits a new live
+alignment and applies every repercussion automatically:
+
+```python
+out = change_character_alignment(core, character, 'CE', at_seconds=now,
+                                 deity_known=True)
+character = out['character']          # alignment, fallenClassIds, history updated
+out['change']['classes']             # per-class advancement/feature policies
+```
+
+A fallen class (paladin, druid, or a cleric who violated conduct or whose
+domains now conflict) lands in `character['fallenClassIds']` and loses
+spellcasting, turning, sheet numbers, mount service, and companion progression
+until atonement. `commit_atonement(core, character, class_id)` clears one lock
+when the live alignment can support the class — a cleric must also rededicate:
+his recorded domains must satisfy their prerequisites again. Suppressed
+prestige ethos classes (assassin, blackguard, dwarven defender) restore
+automatically once the alignment fits, and a lawful barbarian's rage returns
+the same way.
+
+Future level-ups validate against the live alignment even when the caller
+passes no explicit facts, and `live_alignment_facts(character)` supplies
+`alignment_id`/`fallen_class_ids` for `plan_cast`, `derive_sheet` inputs, and
+the rage/companion helpers. `alignment_status_report` returns the per-class
+policy summary for display.

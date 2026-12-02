@@ -2,6 +2,11 @@
 from copy import deepcopy
 from math import isfinite
 
+try:
+    from .alignment import class_alignment_status
+except ImportError:  # direct (non-package) imports in sandboxed test runs
+    from alignment import class_alignment_status
+
 
 def qualifying_companion_classes(core, history):
     rules = core['companions']['animalCompanionAcquisition']
@@ -20,10 +25,23 @@ def companion_class_levels(core, history):
             if levels.get(class_id, 0) // policy['levelDivisor'] > 0}
 
 
-def animal_companion_feature(core, history):
-    """Derive access and progression from class levels, never from creature history."""
-    qualifying = qualifying_companion_classes(core, history)
-    contributions = companion_class_levels(core, history)
+def animal_companion_feature(core, history, *, fallen_class_ids=(), alignment_id=None):
+    """Derive access and progression from class levels, never from creature history.
+
+    Classes locked behind atonement (a fallen druid) or whose alignment bar
+    suspends them contribute neither access nor effective druid level; both
+    resume automatically when the lock clears or the alignment fits again.
+    """
+    excluded = set(fallen_class_ids or ())
+    if alignment_id is not None:
+        for key, rule in core['mechanics']['alignmentConsequencesByClassId'].items():
+            if (rule['requiresAtonement'] and key in (history.get('classLevels') or {})
+                    and class_alignment_status(core, key, alignment_id) == 'ineligible'):
+                excluded.add(key)
+    qualifying = [class_id for class_id in qualifying_companion_classes(core, history)
+                  if class_id not in excluded]
+    contributions = {class_id: level for class_id, level in companion_class_levels(core, history).items()
+                     if class_id not in excluded}
     return dict(enabled=bool(qualifying), qualifyingClassIds=qualifying,
                 effectiveDruidLevel=sum(contributions.values()), classContributions=contributions)
 

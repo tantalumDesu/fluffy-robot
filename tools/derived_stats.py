@@ -86,6 +86,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
     merged = sheet_inputs(**{**(inputs or {}), **options})
+    if merged['alignment_id'] is not None:
+        merged['alignment_id'] = str(merged['alignment_id']).upper()
+        if merged['alignment_id'] not in core['mechanics']['alignmentsById']:
+            raise ValueError(f'Unknown alignment: {merged["alignment_id"]}')
     (equipment, active_effects, condition_ids, negative_levels, alignment_id, carried_weight_lb,
      attack_context, skill_ranks, damage_reduction_grants, companion_links, master_max_hp,
      feat_ids, ranger_combat_style, double_weapon_instance_id, feat_choices, known_spell_levels,
@@ -142,7 +146,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     if paladin_mount_state is not None:
         paladin_service = mount_service(core, history, paladin_mount_state, game_seconds=game_seconds,
                                         day_id=day_id, fallen='paladin' in fallen_class_ids
-                                        or alignment_id not in (None, 'lg'))
+                                        or alignment_id not in (None, 'LG'))
         if paladin_service['deathPenalty']:
             effects.extend((dict(id='paladin-mount-death:' + stat, operation='modifier', statId=stat,
                                  amount=paladin_service['deathPenalty'], bonusType='untyped'), {})
@@ -154,7 +158,9 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     effects.extend(feat_effects(core, feat_choices, {'skill-focus', 'toughness', 'extra-turning'}))
     # Level-only class-ability numbers land before ability computation so boosts
     # (dragon-disciple Strength/Constitution/Intelligence) raise the derived scores.
-    for effect in class_sheet_modifiers(core, history.get('classLevels', {}))[0]:
+    for effect in class_sheet_modifiers(core, history.get('classLevels', {}),
+                                        fallen_class_ids=fallen_class_ids,
+                                        alignment_id=alignment_id)[0]:
         if effect['statId'].startswith('ability:'):
             effects.append((effect, {}))
     choices_by_feat = {}
@@ -327,7 +333,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     worn_shield = any(item.get('kind') == 'shield' for item in worn_armor)
     class_effects, class_senses = class_sheet_modifiers(
         core, history.get('classLevels', {}), ability_mod=ability_mod,
-        worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band)
+        worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band,
+        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id)
     effects.extend((effect, {}) for effect in class_effects)
     racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
     effects.extend((effect, {}) for effect in racial_effects)
@@ -564,7 +571,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     natural_options -= owned_types(feat_choices)
     if history['classBaseCombat']['bab'] < 4:
         natural_options.clear()
-    companion_feature = animal_companion_feature(core, history)
+    companion_feature = animal_companion_feature(core, history, fallen_class_ids=fallen_class_ids,
+                                                 alignment_id=alignment_id)
     companion_flag = core['companions']['animalCompanionAcquisition']['featureFlag']
     companion_links = tuple(companion_links)
     absent_mount_id = None

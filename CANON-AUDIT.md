@@ -603,3 +603,56 @@ the first cleric level and refuses `domains` on any other level;
 machinery and revalidates surviving picks (loud, never substituted) in
 `projected_level_grants`. The casting pool (`pool='domain'`) still validates
 `spell['domains']` membership per cast. Regression tests: `tools/test_domain_selection.py`.
+
+
+## Mid-game alignment changes (2026-12-01)
+
+Alignment was already evaluated at level selection (`alignmentByLevel` facts
+per level, checked at selection only) and for spell descriptors at cast time,
+but nothing applied a change between levels. A character now carries a live
+alignment state: `alignment`, `alignmentFacts` (deity context), `fallenClassIds`
+(persistent locks awaiting atonement), and an append-only
+`alignmentChangeHistory`. Selection-time facts are never rewritten — each level
+keeps the facts it was selected under, matching the established
+"history checks alignment at selection only" behavior.
+
+`tools/alignment_change.py` provides the operations. `change_character_alignment`
+re-evaluates every recorded class against the typed consequences catalog
+(anchored to PALADIN.txt/CLERIC.txt/DRUID.txt/BARBARIAN.txt/BARD.txt/MONK.txt
+and the prestige ethos lines): paladin and druid fall into atonement locks,
+cleric locks on conduct events, monk/bard keep features but cannot advance,
+barbarian loses rage only, prestige ethos classes are suppressed while
+incompatible and restore automatically on a compatible alignment.
+`commit_atonement` clears one lock only when the live alignment can support the
+class; `alignment_status_report` summarizes; `live_alignment_facts` feeds
+casting/sheet consumers.
+
+Repercussions wired (all automatic, no caller bookkeeping):
+advancement — `record_level_choices` defaults to the live alignment when the
+caller passes no explicit facts, so a lawful barbarian cannot gain barbarian
+levels; casting — `plan_cast` refuses a fallen-locked class outright and
+refuses suppressed prestige classes when the passed alignment is ineligible;
+sheet — `class_sheet_modifiers` drops a fallen class's contributions entirely
+(divine grace etc.) and skips suppressed prestige classes; turning — fallen
+cleric/paladin levels stop contributing to the turning pool; rage — a lawful
+barbarian has zero rage uses, restored automatically on becoming non-lawful;
+animal companions — fallen or barred classes contribute neither access nor
+effective druid level; paladin mount service already consumed the fallen flag
+and now also receives it from the same state.
+
+Rulings recorded (no canon line exists):
+1. A cleric whose live alignment no longer satisfies his recorded domain
+   prerequisites is locked behind atonement with the cleric conduct policy
+   (`retain-armor-shield-simple-weapons`) — the domain commitment is treated as
+   the standing spiritual obligation the CLERIC.txt violation rule covers.
+2. Atonement for that cleric additionally requires the recorded domains to be
+   valid under the live alignment (rededication); the engine never re-picks or
+   rewrites domains silently.
+3. The sheet's `alignment_id` is normalized to the catalog keys
+   (case-insensitive, unknown ids fail closed). This fixes a latent mount-gate
+   bug that compared a lowercase `'lg'` literal against mixed-case callers.
+
+Level-loss interactions compose: locks live outside the level ledger, so drain
+and permanent loss flows are untouched; the domain revalidation added with
+domain prerequisites still keys on per-level selection facts, so a live
+alignment change conflicts through the lock rather than the ledger.

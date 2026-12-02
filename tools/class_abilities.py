@@ -10,6 +10,10 @@ effects the sheet resolver consumes; everything situational becomes an
 adjudication row carrying its own condition text. Fail-closed throughout: an
 ability whose anchor is missing raises instead of guessing.
 """
+try:
+    from .alignment import class_alignment_status
+except ImportError:  # direct (non-package) imports in sandboxed test runs
+    from alignment import class_alignment_status
 
 _SAVE_KEYS = ('fort', 'ref', 'will')
 
@@ -97,7 +101,7 @@ def _ability_stat_key(name):
 
 
 def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_categories=(),
-                          worn_shield=False, load_band=None):
+                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None):
     """Deterministic class-ability sheet numbers.
 
     Returns (effects, senses): effects are modifier/operation dicts for the sheet's
@@ -108,6 +112,15 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
     """
     ability_mod = ability_mod or {}
     effects, senses = [], {}
+    # Classes locked behind atonement contribute nothing (proficiencies stay
+    # with the caller); suppressed ethos prestige classes restore automatically.
+    excluded = set(fallen_class_ids or ())
+    if alignment_id is not None:
+        for key, rule in core['mechanics']['alignmentConsequencesByClassId'].items():
+            if (rule['featurePolicy'] == 'suppress-class-abilities' and key in class_levels
+                    and class_alignment_status(core, key, alignment_id) == 'ineligible'):
+                excluded.add(key)
+    class_levels = {key: level for key, level in class_levels.items() if key not in excluded}
     monk_level = class_levels.get('monk', 0)
     monk_unarmored = _gated_unarmored(worn_armor_categories, worn_shield, load_band)
     if monk_level:
@@ -318,8 +331,17 @@ def sneak_attack_dice(core, class_levels):
     return total
 
 
-def rage_uses_per_day(core, class_levels):
-    """Rage uses per day at the recorded barbarian level, from the usage table."""
+def rage_uses_per_day(core, class_levels, *, alignment_id=None):
+    """Rage uses per day at the recorded barbarian level, from the usage table.
+
+    A barbarian whose live alignment is lawful has lost rage (lose-rage-only
+    policy); uses return to the table automatically once the alignment is
+    non-lawful again.
+    """
+    if (alignment_id is not None and class_levels.get('barbarian')
+            and core['mechanics']['alignmentConsequencesByClassId']['barbarian']['featurePolicy'] == 'lose-rage-only'
+            and class_alignment_status(core, 'barbarian', alignment_id) == 'ineligible'):
+        return 0
     for class_id, ability in gained_abilities(core, class_levels):
         if ability['id'] != 'rage':
             continue
@@ -355,11 +377,12 @@ def _weapon_tokens(name):
     return tokens
 
 
-def turning_levels(core, class_levels):
+def turning_levels(core, class_levels, *, fallen_class_ids=()):
     """Effective cleric level for turning (MULTICLASS CHARACTERS.txt feature stacking)."""
     parameters = _turning_rule(core)
-    cleric = class_levels.get('cleric', 0)
-    paladin = class_levels.get('paladin', 0)
+    fallen = set(fallen_class_ids or ())
+    cleric = 0 if 'cleric' in fallen else class_levels.get('cleric', 0)
+    paladin = 0 if 'paladin' in fallen else class_levels.get('paladin', 0)
     if paladin >= parameters['minimumPaladinLevel']:
         cleric += paladin + parameters['paladinLevelAdjustment']
     return cleric
