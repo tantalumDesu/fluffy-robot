@@ -33,6 +33,7 @@ if __package__:
     from .alignment import alignment_catalog
     from .creature_size import catalogs as size_catalogs
     from .animal_training import training_rules
+    from .domain_selection import prerequisites as domain_prerequisites
     from .mounted import mount_profile, mounted_catalog
     from .feat_selection import encode_feats
     from .natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
@@ -71,6 +72,7 @@ else:
     from alignment import alignment_catalog
     from creature_size import catalogs as size_catalogs
     from animal_training import training_rules
+    from domain_selection import prerequisites as domain_prerequisites
     from mounted import mount_profile, mounted_catalog
     from feat_selection import encode_feats
     from natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
@@ -636,6 +638,19 @@ def build(old):
     groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules']
                                     if rule['id'] not in generated_ids] + generated_rules
     groups['progression']['ruleIds'] = [rule['id'] for rule in generated_rules]
+    # Stamp each domain's alignment requirement from the canon prerequisite lines;
+    # domains without one carry the neutral-on-both-axes default (open to all).
+    parsed_domains = domain_prerequisites(lines('DOMAINS.txt'))
+    stamped_domains = []
+    for record in groups['magic']['domains']:
+        requirement = parsed_domains.get(record['name'].casefold())
+        if requirement is None:
+            raise ValueError(f'Domain missing from DOMAINS.txt: {record["id"]}')
+        line = requirement['line']
+        axes = {axis: requirement[axis] for axis in ('orderAxis', 'moralAxis')}
+        stamped_domains.append(dict(record, alignmentRequirement=dict(
+            axes, source=source('DOMAINS.txt', line=line) if line else None)))
+    groups['magic']['domains'] = stamped_domains
     swaps = list(spell_swap_rules(lines, groups['progression']['classes']))
     swap_by_class = {rule['appliesTo']['classIds'][0]: rule['id'] for rule in swaps}
     retired_ids = {'spell-replacement', *swap_by_class.values()}

@@ -5,6 +5,7 @@ from fractions import Fraction
 from .drain_history import (discard_permanent_losses, effective_xp, forget_level_inscriptions,
                             materialize_active_levels, projected_history, reconcile_character_spell_ledgers,
                             restore_suppressed_suffix)
+from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
 from .feat_selection import check_feat_selection
@@ -56,6 +57,23 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     level = entry['characterLevel']
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
+    cleric_key = cls['extends'] or class_id
+    domains_choice = choices.get('domains')
+    if cleric_key == 'cleric' and history['classLevels'].get('cleric') == 1:
+        if domains_choice is None:
+            raise ValueError('Record exactly two domains with the first cleric level')
+        facts = current_alignment if current_alignment is not None else (
+            result.get('alignmentByLevel', {}).get(str(level)) or result.get('alignmentByLevel', {}).get(level))
+        if not isinstance(facts, dict) or 'alignmentId' not in facts:
+            raise ValueError('Record the cleric alignment with the domain choice')
+        alignment_id = facts['alignmentId']
+        checked = check_domain_selection(core, domains_choice, alignment_id=alignment_id)
+        if checked['status'] != 'eligible':
+            raise ValueError(f'Domain selection not allowed: {checked}')
+        result['domains'] = list(domains_choice)
+        result.setdefault('domainsByLevel', {})[str(level)] = list(domains_choice)
+    elif domains_choice is not None:
+        raise ValueError('Domains are recorded only with the first cleric level')
     scores = result['abilityScores']
     prior_scores = dict(scores)
     old_con = (scores['con'] - 10) // 2

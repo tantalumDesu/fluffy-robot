@@ -38,6 +38,7 @@ CHAOS DOMAIN
 
 Granted Power: You cast chaos spells at +1 caster level.
 
+Prerequisite: A cleric’s alignment must be within one step of chaotic.
 Chaos Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Law	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -70,6 +71,7 @@ COMMUNITY DOMAIN
 
 Granted Power: Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Community Domain Spells
 Spell Name	Brief Description	Special
 1 Bless	Allies gain +1 on attack rolls and saves against fear.	—
@@ -86,6 +88,7 @@ DEATH DOMAIN
 
 Granted Power: You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature's current hit points, it dies (no save).
 
+Prerequisite: A cleric’s alignment must be within one step of lawful and neutral.
 Death Domain Spells
 Spell Name	Brief Description	Special
 1 Cause Fear	One creature of 5 HD or less flees for 1d4 rounds.	—
@@ -102,6 +105,7 @@ DESTRUCTION DOMAIN
 
 Granted Power: You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day.
 
+Prerequisite: A cleric’s alignment must be within one step of evil.
 Destruction Domain Spells
 Spell Name	Brief Description	Special
 1 Inflict Light Wounds	Touch attack, 1d8 damage +1/level (max +5).	—
@@ -134,6 +138,7 @@ EVIL DOMAIN
 
 Granted Power: You cast evil spells at +1 caster level.
 
+Prerequisite: A cleric’s alignment must be within one step of evil.
 Evil Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Good	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -182,6 +187,7 @@ GOOD DOMAIN
 
 Granted Power: You cast good spells at +1 caster level.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Good Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Evil	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -198,6 +204,7 @@ HATRED DOMAIN
 
 Granted Power: Choose one opponent. Against that opponent you gain a +2 profane bonus on attack rolls, saving throws, and Armor Class for 1 minute. This supernatural ability is usable once per day as a free action.
 
+Prerequisite: A cleric’s alignment must be within one step of chaotic and evil.
 Hatred Domain Spells
 Spell Name	Brief Description	Special
 1 Doom	One subject takes –2 on attack rolls, damage rolls, saves, and checks.	—
@@ -214,6 +221,7 @@ HEALING DOMAIN
 
 Granted Power: You cast healing spells at +1 caster level.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Healing Domain Spells
 Spell Name	Brief Description	Special
 1 Cure Light Wounds	Cures 1d8 damage +1/level (max +5).	—
@@ -230,6 +238,7 @@ INQUISITION DOMAIN
 
 Granted Power: Gain a +4 bonus on all dispel checks.
 
+Prerequisite: A cleric’s alignment must be within one step of lawful.
 Inquisition Domain Spells
 Spell Name	Brief Description	Special
 1 Detect Chaos	Reveals chaotic creatures, spells, or objects.	—
@@ -264,6 +273,7 @@ LAW DOMAIN
 
 Granted Power: You cast law spells at +1 caster level.
 
+Prerequisite: A cleric’s alignment must be within one step of lawful.
 Law Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Chaos	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -280,6 +290,7 @@ LIBERATION DOMAIN
 
 Granted Power: If you are affected by a charm, compulsion, or fear effect and fail your saving throw, you can attempt it again 1 round later at the same DC. You get only this one extra chance to succeed on your saving throw. This granted power is considered a supernatural ability.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Liberation Domain Spells
 Spell Name	Brief Description	Special
 1 Remove Fear	Suppresses fear or gives +4 on saves against fear for one subject + one per four levels.	—
@@ -328,6 +339,7 @@ NOBILITY DOMAIN
 
 Granted Power: You have the spell-like ability to inspire allies, giving them a +2 morale bonus on saving throws, attack and damage rolls, ability checks, and skill checks. Allies must be able to hear you speak for 1 round. Using this ability is a standard action. It lasts a number of rounds equal to your Charisma bonus and can be used once per day.
 
+Prerequisite: A cleric’s alignment must be within one step of lawful.
 Nobility Domain Spells
 Spell Name	Brief Description	Special
 1 Divine Favor	You gain +1 per three levels on attack and damage rolls.	—
@@ -394,6 +406,7 @@ PROTECTION DOMAIN
 
 Granted Power: You can generate a protective ward as a supernatural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Protection Domain Spells
 Spell Name	Brief Description	Special
 1 Sanctuary	Opponents can't attack you, and you can't attack.	—
@@ -496,6 +509,7 @@ SUN DOMAIN
 
 Granted Power: Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead.
 
+Prerequisite: A cleric’s alignment must be within one step of good.
 Sun Domain Spells
 Spell Name	Brief Description	Special
 1 Endure Elements	Exist comfortably in hot or cold environments.	—
@@ -532,6 +546,7 @@ TRICKERY DOMAIN
 
 Granted Power: Add Bluff, Disguise, and Hide to your list of cleric class skills.
 
+Prerequisite: A cleric’s alignment must be within one step of chaotic.
 Trickery Domain Spells
 Spell Name	Brief Description	Special
 1 Disguise Self	Disguise own appearance.	—
@@ -548,6 +563,7 @@ TYRANNY DOMAIN
 
 Granted Power: Add +1 to the save DC of any compulsion spell you cast.
 
+Prerequisite: A cleric’s alignment must be within one step of lawful and evil.
 Tyranny Domain Spells
 Spell Name	Brief Description	Special
 1 Command	One subject obeys selected command for 1 round.	—
@@ -564,6 +580,7 @@ UNDEATH DOMAIN
 
 Granted Power: You gain Extra Turning as a bonus feat.
 
+Prerequisite: A cleric’s alignment must be within one step of evil.
 Undeath Domain Spells
 Spell Name	Brief Description	Special
 1 Detect Undead	Reveals undead within 60 ft.	—

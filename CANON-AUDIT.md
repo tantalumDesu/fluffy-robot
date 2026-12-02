@@ -544,3 +544,62 @@ speak-with-kind exclusion) was verified as already implemented and is now
 pinned by the follower tests. `check_improved_familiar` remains the standalone
 acquisition gate (play-by-post acquisition is caller-driven), now reachable
 through `mount_candidates` for the mount-capable subset.
+
+
+## Domains: alignment prerequisites and cleric selection (2026-12-01)
+
+The canon `DOMAINS.txt` carried no prerequisites; each domain now states one
+line where a requirement was chosen, and ungated blocks stay silent — the
+silence itself is the ruling that those domains carry no alignment
+requirement. Every domain record still receives a typed requirement (neutral on
+both axes when the text is silent) so a single evaluator covers all 39.
+
+One-step rule: an axis passes when the values match or either side is neutral —
+the same per-axis semantics `check_improved_familiar` uses — and a
+neutral-on-both-axes requirement therefore passes all nine standard
+alignments. Consequence worth naming: a requirement on one axis with a neutral
+other axis (Death: lawful/neutral) is satisfied by the neutral-order
+alignments as well (NG, NE pass Death; CG/CN are barred). The stricter
+deity-style reading ("one step on at most one axis", which would bar NG from
+Death but also bar CG/CE from neutral requirements) was rejected because it
+would contradict the neutral-requirement pin.
+
+Decision table (one step of the listed alignment on the stated axes):
+
+| Domain | Requirement | Basis |
+| --- | --- | --- |
+| Chaos | chaotic (order) | Canon: CLERIC.txt "matches that domain", one step |
+| Evil | evil (moral) | Canon, one step |
+| Good | good (moral) | Canon, one step |
+| Law | lawful (order) | Canon, one step |
+| Death | lawful and neutral | Ruling |
+| Undeath | evil | Ruling |
+| Tyranny | lawful and evil | Ruling |
+| Hatred | chaotic and evil | Ruling |
+| Inquisition | lawful | Ruling |
+| Trickery | chaotic | Ruling |
+| Sun | good | Ruling |
+| Healing | good | Ruling |
+| Community | good | Spell-list character |
+| Destruction | evil | Spell-list character |
+| Nobility | lawful | Spell-list character |
+| Liberation | good | Spell-list character |
+| Protection | good | Spell-list character |
+
+The remaining 22 domains (air, animal, charm, earth, fate, fire, knowledge,
+luck, magic, oracle, planning, plant, rune, skalykind, storm, strength,
+summoner, travel, war, water, wealth, weather) carry silent canon text and a
+neutral requirement in data. Deity membership is deliberately not enforced: the
+engine stays campaign-agnostic and gates on alignment, per campaign direction;
+`deityKnown=True` in the alignment facts covers the CLERIC.txt
+"not devoted to a particular deity" path.
+
+Wiring: `tools/organize_core.py` stamps the requirements at build time (source
+line anchored); `tools/domain_selection.py` parses the canon lines, evaluates
+selections, and exposes `recorded_domains`/`domain_spell_levels` for consumers;
+`tools/level_choices.py` requires exactly two distinct validated domains with
+the first cleric level and refuses `domains` on any other level;
+`tools/drain_history.py` prunes/restores `domainsByLevel` with the level
+machinery and revalidates surviving picks (loud, never substituted) in
+`projected_level_grants`. The casting pool (`pool='domain'`) still validates
+`spell['domains']` membership per cast. Regression tests: `tools/test_domain_selection.py`.

@@ -157368,7 +157368,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "animal",
@@ -157461,7 +157466,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "chaos",
@@ -157560,7 +157570,15 @@
             "condition": "chaos spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 41
+          }
+        }
       },
       {
         "id": "charm",
@@ -157651,7 +157669,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "community",
@@ -157782,7 +157805,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 74
+          }
+        }
       },
       {
         "id": "death",
@@ -157873,7 +157904,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 91
+          }
+        }
       },
       {
         "id": "destruction",
@@ -157983,7 +158022,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 108
+          }
+        }
       },
       {
         "id": "earth",
@@ -158094,7 +158141,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "evil",
@@ -158193,7 +158245,15 @@
             "condition": "evil spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 141
+          }
+        }
       },
       {
         "id": "fate",
@@ -158291,7 +158351,12 @@
             "value": "immobilized",
             "raw": "if immobilized"
           }
-        ]
+        ],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "fire",
@@ -158402,7 +158467,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "good",
@@ -158501,7 +158571,15 @@
             "condition": "good spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 190
+          }
+        }
       },
       {
         "id": "hatred",
@@ -158611,7 +158689,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 207
+          }
+        }
       },
       {
         "id": "healing",
@@ -158721,7 +158807,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 224
+          }
+        }
       },
       {
         "id": "inquisition",
@@ -158832,7 +158926,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 241
+          }
+        }
       },
       {
         "id": "knowledge",
@@ -158944,7 +159046,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "law",
@@ -159043,7 +159150,15 @@
             "condition": "law spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 276
+          }
+        }
       },
       {
         "id": "liberation",
@@ -159134,7 +159249,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 293
+          }
+        }
       },
       {
         "id": "luck",
@@ -159225,7 +159348,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "magic",
@@ -159316,7 +159444,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "nobility",
@@ -159434,7 +159567,15 @@
             "value": "target can see & hear",
             "raw": "able to hear"
           }
-        ]
+        ],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 342
+          }
+        }
       },
       {
         "id": "oracle",
@@ -159544,7 +159685,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "planning",
@@ -159635,7 +159781,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "plant",
@@ -159748,7 +159899,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "protection",
@@ -159839,7 +159995,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 409
+          }
+        }
       },
       {
         "id": "rune",
@@ -159930,7 +160094,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "skalykind",
@@ -160044,7 +160213,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "storm",
@@ -160155,7 +160329,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "strength",
@@ -160246,7 +160425,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "summoner",
@@ -160339,7 +160523,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "sun",
@@ -160430,7 +160619,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 512
+          }
+        }
       },
       {
         "id": "travel",
@@ -160524,7 +160721,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "trickery",
@@ -160615,7 +160817,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 549
+          }
+        }
       },
       {
         "id": "tyranny",
@@ -160706,7 +160916,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 566
+          }
+        }
       },
       {
         "id": "undeath",
@@ -160797,7 +161015,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 583
+          }
+        }
       },
       {
         "id": "war",
@@ -160888,7 +161114,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "water",
@@ -160999,7 +161230,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "wealth",
@@ -161090,7 +161326,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "weather",
@@ -161181,7 +161422,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       }
     ],
     "schoolsById": {
@@ -324767,195 +325013,407 @@
         "kind": "reference",
         "corePath": "/magic/domains/0"
       },
+      "magic.domains/air/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/0/alignmentRequirement"
+      },
       "magic.domains/animal": {
         "title": "Animal",
         "kind": "reference",
         "corePath": "/magic/domains/1"
+      },
+      "magic.domains/animal/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/1/alignmentRequirement"
       },
       "magic.domains/chaos": {
         "title": "Chaos",
         "kind": "reference",
         "corePath": "/magic/domains/2"
       },
+      "magic.domains/chaos/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/2/alignmentRequirement",
+        "sourcePath": "/magic/domains/2/alignmentRequirement/source"
+      },
       "magic.domains/charm": {
         "title": "Charm",
         "kind": "reference",
         "corePath": "/magic/domains/3"
+      },
+      "magic.domains/charm/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/3/alignmentRequirement"
       },
       "magic.domains/community": {
         "title": "Community",
         "kind": "reference",
         "corePath": "/magic/domains/4"
       },
+      "magic.domains/community/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/4/alignmentRequirement",
+        "sourcePath": "/magic/domains/4/alignmentRequirement/source"
+      },
       "magic.domains/death": {
         "title": "Death",
         "kind": "reference",
         "corePath": "/magic/domains/5"
+      },
+      "magic.domains/death/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/5/alignmentRequirement",
+        "sourcePath": "/magic/domains/5/alignmentRequirement/source"
       },
       "magic.domains/destruction": {
         "title": "Destruction",
         "kind": "reference",
         "corePath": "/magic/domains/6"
       },
+      "magic.domains/destruction/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/6/alignmentRequirement",
+        "sourcePath": "/magic/domains/6/alignmentRequirement/source"
+      },
       "magic.domains/earth": {
         "title": "Earth",
         "kind": "reference",
         "corePath": "/magic/domains/7"
+      },
+      "magic.domains/earth/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/7/alignmentRequirement"
       },
       "magic.domains/evil": {
         "title": "Evil",
         "kind": "reference",
         "corePath": "/magic/domains/8"
       },
+      "magic.domains/evil/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/8/alignmentRequirement",
+        "sourcePath": "/magic/domains/8/alignmentRequirement/source"
+      },
       "magic.domains/fate": {
         "title": "Fate",
         "kind": "reference",
         "corePath": "/magic/domains/9"
+      },
+      "magic.domains/fate/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/9/alignmentRequirement"
       },
       "magic.domains/fire": {
         "title": "Fire",
         "kind": "reference",
         "corePath": "/magic/domains/10"
       },
+      "magic.domains/fire/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/10/alignmentRequirement"
+      },
       "magic.domains/good": {
         "title": "Good",
         "kind": "reference",
         "corePath": "/magic/domains/11"
+      },
+      "magic.domains/good/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/11/alignmentRequirement",
+        "sourcePath": "/magic/domains/11/alignmentRequirement/source"
       },
       "magic.domains/hatred": {
         "title": "Hatred",
         "kind": "reference",
         "corePath": "/magic/domains/12"
       },
+      "magic.domains/hatred/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/12/alignmentRequirement",
+        "sourcePath": "/magic/domains/12/alignmentRequirement/source"
+      },
       "magic.domains/healing": {
         "title": "Healing",
         "kind": "reference",
         "corePath": "/magic/domains/13"
+      },
+      "magic.domains/healing/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/13/alignmentRequirement",
+        "sourcePath": "/magic/domains/13/alignmentRequirement/source"
       },
       "magic.domains/inquisition": {
         "title": "Inquisition",
         "kind": "reference",
         "corePath": "/magic/domains/14"
       },
+      "magic.domains/inquisition/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/14/alignmentRequirement",
+        "sourcePath": "/magic/domains/14/alignmentRequirement/source"
+      },
       "magic.domains/knowledge": {
         "title": "Knowledge",
         "kind": "reference",
         "corePath": "/magic/domains/15"
+      },
+      "magic.domains/knowledge/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/15/alignmentRequirement"
       },
       "magic.domains/law": {
         "title": "Law",
         "kind": "reference",
         "corePath": "/magic/domains/16"
       },
+      "magic.domains/law/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/16/alignmentRequirement",
+        "sourcePath": "/magic/domains/16/alignmentRequirement/source"
+      },
       "magic.domains/liberation": {
         "title": "Liberation",
         "kind": "reference",
         "corePath": "/magic/domains/17"
+      },
+      "magic.domains/liberation/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/17/alignmentRequirement",
+        "sourcePath": "/magic/domains/17/alignmentRequirement/source"
       },
       "magic.domains/luck": {
         "title": "Luck",
         "kind": "reference",
         "corePath": "/magic/domains/18"
       },
+      "magic.domains/luck/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/18/alignmentRequirement"
+      },
       "magic.domains/magic": {
         "title": "Magic",
         "kind": "reference",
         "corePath": "/magic/domains/19"
+      },
+      "magic.domains/magic/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/19/alignmentRequirement"
       },
       "magic.domains/nobility": {
         "title": "Nobility",
         "kind": "reference",
         "corePath": "/magic/domains/20"
       },
+      "magic.domains/nobility/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/20/alignmentRequirement",
+        "sourcePath": "/magic/domains/20/alignmentRequirement/source"
+      },
       "magic.domains/oracle": {
         "title": "Oracle",
         "kind": "reference",
         "corePath": "/magic/domains/21"
+      },
+      "magic.domains/oracle/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/21/alignmentRequirement"
       },
       "magic.domains/planning": {
         "title": "Planning",
         "kind": "reference",
         "corePath": "/magic/domains/22"
       },
+      "magic.domains/planning/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/22/alignmentRequirement"
+      },
       "magic.domains/plant": {
         "title": "Plant",
         "kind": "reference",
         "corePath": "/magic/domains/23"
+      },
+      "magic.domains/plant/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/23/alignmentRequirement"
       },
       "magic.domains/protection": {
         "title": "Protection",
         "kind": "reference",
         "corePath": "/magic/domains/24"
       },
+      "magic.domains/protection/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/24/alignmentRequirement",
+        "sourcePath": "/magic/domains/24/alignmentRequirement/source"
+      },
       "magic.domains/rune": {
         "title": "Rune",
         "kind": "reference",
         "corePath": "/magic/domains/25"
+      },
+      "magic.domains/rune/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/25/alignmentRequirement"
       },
       "magic.domains/skalykind": {
         "title": "Skalykind",
         "kind": "reference",
         "corePath": "/magic/domains/26"
       },
+      "magic.domains/skalykind/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/26/alignmentRequirement"
+      },
       "magic.domains/storm": {
         "title": "Storm",
         "kind": "reference",
         "corePath": "/magic/domains/27"
+      },
+      "magic.domains/storm/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/27/alignmentRequirement"
       },
       "magic.domains/strength": {
         "title": "Strength",
         "kind": "reference",
         "corePath": "/magic/domains/28"
       },
+      "magic.domains/strength/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/28/alignmentRequirement"
+      },
       "magic.domains/summoner": {
         "title": "Summoner",
         "kind": "reference",
         "corePath": "/magic/domains/29"
+      },
+      "magic.domains/summoner/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/29/alignmentRequirement"
       },
       "magic.domains/sun": {
         "title": "Sun",
         "kind": "reference",
         "corePath": "/magic/domains/30"
       },
+      "magic.domains/sun/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/30/alignmentRequirement",
+        "sourcePath": "/magic/domains/30/alignmentRequirement/source"
+      },
       "magic.domains/travel": {
         "title": "Travel",
         "kind": "reference",
         "corePath": "/magic/domains/31"
+      },
+      "magic.domains/travel/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/31/alignmentRequirement"
       },
       "magic.domains/trickery": {
         "title": "Trickery",
         "kind": "reference",
         "corePath": "/magic/domains/32"
       },
+      "magic.domains/trickery/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/32/alignmentRequirement",
+        "sourcePath": "/magic/domains/32/alignmentRequirement/source"
+      },
       "magic.domains/tyranny": {
         "title": "Tyranny",
         "kind": "reference",
         "corePath": "/magic/domains/33"
+      },
+      "magic.domains/tyranny/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/33/alignmentRequirement",
+        "sourcePath": "/magic/domains/33/alignmentRequirement/source"
       },
       "magic.domains/undeath": {
         "title": "Undeath",
         "kind": "reference",
         "corePath": "/magic/domains/34"
       },
+      "magic.domains/undeath/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/34/alignmentRequirement",
+        "sourcePath": "/magic/domains/34/alignmentRequirement/source"
+      },
       "magic.domains/war": {
         "title": "War",
         "kind": "reference",
         "corePath": "/magic/domains/35"
+      },
+      "magic.domains/war/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/35/alignmentRequirement"
       },
       "magic.domains/water": {
         "title": "Water",
         "kind": "reference",
         "corePath": "/magic/domains/36"
       },
+      "magic.domains/water/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/36/alignmentRequirement"
+      },
       "magic.domains/wealth": {
         "title": "Wealth",
         "kind": "reference",
         "corePath": "/magic/domains/37"
       },
+      "magic.domains/wealth/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/37/alignmentRequirement"
+      },
       "magic.domains/weather": {
         "title": "Weather",
         "kind": "reference",
         "corePath": "/magic/domains/38"
+      },
+      "magic.domains/weather/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/38/alignmentRequirement"
       },
       "magic.schoolsById": {
         "title": "Magic.schools by id",

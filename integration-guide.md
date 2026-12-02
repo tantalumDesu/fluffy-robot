@@ -836,3 +836,49 @@ trigger. The supplied general introduction gives Identify a 1% chance per
 caster level and Analyze Dweomer reveals the true nature. This helper does
 not roll discovery or execute the curse; use the source until item-specific
 triggers and identification are wired.
+
+
+## Cleric domains
+
+`DOMAINS.txt` states an alignment prerequisite line for the seventeen gated
+domains; every other domain block is silent, and silence means no requirement.
+At build time `tools.organize_core` parses those lines and stamps an
+`alignmentRequirement` on all 39 domain records — axes only (`orderAxis`
+law/neutral/chaos, `moralAxis` good/neutral/evil) plus the anchoring
+`source` line — so one evaluator covers every domain and a neutral-on-both-axes
+record is open to all nine standard alignments. `tools.audit_core` compares the
+typed records against the canon lines on every run
+(`domainAlignmentRequirementDrift`); any edit to a `Prerequisite:` line that is
+not re-stamped fails the audit.
+
+The evaluator (`tools.domain_selection.check_domain_selection`) applies the
+repo's improved-familiar rule per axis: an axis passes when the values match or
+either side is neutral. A cleric picks two distinct domains with their first
+cleric level:
+
+```python
+actor = record_level_choices(core, actor, 'human', class_id='cleric', xp_award=0,
+                             choices=dict(hitDieRoll=8, abilityIncreases={},
+                                          skillRanks={'concentration': 4}, featChoices=[...],
+                                          domains=['good', 'healing']),
+                             current_alignment=dict(alignmentId='NG', deityKnown=True))
+```
+
+The pick is validated against the level's alignment fact, recorded in the
+level grants (`domains`), on the character (`domains`, `domainsByLevel`), and
+rejected when it names unknown or duplicate domains, skips the alignment fact,
+or violates any prerequisite (the error names each failing domain). Domains are
+only recorded with the first cleric level — any other class level with a
+`domains` key is refused.
+
+Level loss keeps the same ledger. A suppressed cleric level carries its picks
+in the loss record; the active projection and `recorded_domains(character)`
+exclude them, and `materialize_active_levels` revalidates every surviving pick
+against the alignment facts replayed for its own level, raising rather than
+silently substituting a rebuild. A permanent loss discards the picks with the
+level. `domain_spell_levels(core, domain_ids)` maps the recorded picks to their
+domain spell levels for the `pool='domain'` casting path, which still checks
+`spell['domains']` membership at cast time.
+
+Deity membership is intentionally not enforced — the engine is
+campaign-agnostic and gates on alignment instead (see `CANON-AUDIT.md`).

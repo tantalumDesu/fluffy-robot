@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from .character_advancement import minimum_xp
+from .domain_selection import check_domain_selection
 from .level_history import _rules, replay_level_history
 from .negative_levels import (active_negative_levels, apply_drain_restoration, resolve_drain_level, restoration_requirements,
                               summarize_negative_levels, drain_death_aftermath)
@@ -176,7 +177,11 @@ def projected_level_grants(core, character):
     feats = list(character.get('featChoices', ()))
     maximum = character.get('maxHp')
     review = []
+    domains = list(character.get('domains', ()))
     for loss in _suppressed_levels(character):
+        for domain_id in loss.get('suppressedGrants', {}).get('domains', ()):
+            if domain_id in domains:
+                domains.remove(domain_id)
         grants = loss.get('suppressedGrants', {})
         for values, key in ((scores, 'abilityIncreases'), (ranks, 'skillRanks')):
             for stat, amount in grants.get(key, {}).items():
@@ -188,9 +193,21 @@ def projected_level_grants(core, character):
         if maximum is not None:
             maximum = max(1, maximum - grants.get('hpGain', 0))
         review.extend(loss.get('needsReview', ()))
+    # A level loss can strand domain picks: revalidate every active pick against
+    # the alignment facts replayed for its own level (loud, never substituted).
+    for level_text, picks in sorted(character.get('domainsByLevel', {}).items(), key=lambda row: int(row[0])):
+        if int(level_text) > history['characterLevel']:
+            continue
+        facts = (character.get('alignmentByLevel', {}).get(level_text)
+                 or character.get('alignmentByLevel', {}).get(int(level_text)))
+        alignment_id = facts.get('alignmentId') if isinstance(facts, dict) else None
+        checked = check_domain_selection(core, picks, alignment_id=alignment_id)
+        if checked['status'] != 'eligible':
+            raise ValueError(f'Recorded domain picks are no longer valid after level loss: {checked}')
     from .spell_advancement import active_known, casting_targets
     from .spellcasting import spellcasting_levels
     return dict(history=history, abilityScores=scores, skillRanks=ranks, featChoices=feats,
+                domains=domains,
                 maxHp=maximum, xp=effective_xp(character), needsReview=review,
                 knownSpellIdsByClassId=active_known(character, history, feats),
                 spellcastingLevels=spellcasting_levels(core, history, casting_targets(character, history)))
@@ -209,8 +226,12 @@ def materialize_active_levels(core, character):
     for key in ('abilityScores', 'skillRanks', 'featChoices', 'maxHp', 'xp'):
         result[key] = view[key]
     result.pop('drainXpOverride', None)
-    for key in ('levelGrantsByLevel', 'alignmentByLevel'):
+    for key in ('levelGrantsByLevel', 'alignmentByLevel', 'domainsByLevel'):
         result[key] = {n: value for n, value in result.get(key, {}).items() if int(n) <= level}
+    if view['domains']:
+        result['domains'] = list(view['domains'])
+    else:
+        result.pop('domains', None)
     result.pop('permanentLosses', None)
     result.pop('drainedLevels', None)
     return result
@@ -240,6 +261,9 @@ def restore_suppressed_suffix(result, records):
         result.setdefault('levelGrantsByLevel', {})[level] = grants
         if loss.get('alignmentFacts') is not None:
             result.setdefault('alignmentByLevel', {})[level] = loss['alignmentFacts']
+        if grants.get('domains'):
+            result.setdefault('domainsByLevel', {})[level] = list(grants['domains'])
+            result['domains'] = list(grants['domains'])
         for field, grant in (('abilityScores', 'abilityIncreases'), ('skillRanks', 'skillRanks')):
             values = result.setdefault(field, {})
             for stat, amount in grants[grant].items():

@@ -13,10 +13,12 @@ else:
 
 if __package__:
     from . import damage_types, game_time
+    from .domain_selection import prerequisites as domain_prerequisites
     from .sheet_effects import BONUS_TYPES
     from .condition_rules import condition_policies
 else:
     import damage_types, game_time
+    from domain_selection import prerequisites as domain_prerequisites
     from sheet_effects import BONUS_TYPES
     from condition_rules import condition_policies
 
@@ -135,6 +137,12 @@ def audit(core):
                                      != core['mechanics']['timing']['secondsByUnit'].get(unit)}),
         'physicalDamageTypesMismatch': sorted(set(damage_types.PHYSICAL)
                                               ^ set(core['mechanics']['physicalDamageTypesById'])),
+        'domainAlignmentRequirementDrift': sorted(
+            record['id'] for record in core['magic']['domains']
+            if record.get('alignmentRequirement', {}).get('orderAxis')
+            != domain_prerequisites(lines('DOMAINS.txt')).get(record['name'].casefold(), {}).get('orderAxis')
+            or record.get('alignmentRequirement', {}).get('moralAxis')
+            != domain_prerequisites(lines('DOMAINS.txt')).get(record['name'].casefold(), {}).get('moralAxis')),
         'danglingAlignmentAxisIds': sorted(
             {axis for entry in core['mechanics']['alignmentsById'].values()
              for axis in (entry['orderAxis'], entry['moralAxis']) if axis != 'neutral'}
