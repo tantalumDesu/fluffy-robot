@@ -433,6 +433,115 @@ def refresh_class_text(record):
     return dict(record, abilities=updated)
 
 
+def type_stat_block_numbers(entry, source):
+    """Type the fixed stat-block numbers of a standalone Improved Familiar definition.
+
+    Mount projection and the special-mount package read typed fields, so creatures
+    whose only record is a stat block (worg, hippogriff, howler, winter-wolf) get
+    their canon numbers extracted here, with the block itself kept as the source.
+    """
+    text = entry['statBlockText']
+    lines_block = text.splitlines()
+
+    def value(label):
+        if label not in lines_block:
+            return None
+        return lines_block[lines_block.index(label) + 1].strip()
+
+    hit_dice = value('Hit Dice')
+    if hit_dice:
+        entry['hitDiceText'] = hit_dice
+        if (hp := re.search(r'\((\d+)\s*hp\)', hit_dice)):
+            entry['hitPoints'] = int(hp[1])
+    scores = {key: (int(v) if (v := value(key.upper())) and v not in ('—', '-') else None)
+              for key in ('str', 'dex', 'con', 'int', 'wis', 'cha')}
+    if any(score is not None for score in scores.values()):
+        entry['abilityScores'] = scores
+    if (saves := value('Fort / Ref / Will')):
+        parts = [int(part) for part in saves.split('/')]
+        if len(parts) == 3:
+            entry['saves'] = dict(zip(('fort', 'ref', 'will'), parts))
+    if (bab := value('Base Attack / Grapple')):
+        attack, grapple = (int(part) for part in bab.split('/'))
+        entry['baseAttackBonus'], entry['grappleBonus'] = attack, grapple
+    if (initiative := value('Initiative')):
+        try:
+            entry['initiative'] = int(initiative)
+        except ValueError:
+            pass
+    if (speed := value('Speed')):
+        if (land := re.search(r'(?:Land\s+)?(\d+)\s*ft', speed, re.I)):
+            entry['landSpeedFt'] = int(land[1])
+        if (climb := re.search(r'climb (\d+) ft', speed, re.I)):
+            entry['climbSpeedFt'] = int(climb[1])
+        if (fly := re.search(r'fly (\d+) ft\.? \(([^)]+)\)', speed, re.I)):
+            entry['flight'] = dict(speedFt=int(fly[1]), maneuverability=fly[2].lower())
+    for offset, line in enumerate(lines_block):
+        if line.startswith('Carrying Capacity:'):
+            try:
+                entry['carryingCapacity'] = dict(
+                    capacity_from_prose('\n'.join(lines_block[offset:offset + 4])),
+                    source=source(entry['source']['file'],
+                                  line=entry['source']['line'] + offset + 1))
+            except ValueError:
+                pass
+            break
+
+
+def unusual_mount_catalog(source, companions, improved_familiars):
+    """Canon purchase prices for unusual mounts from their stat-block sources.
+
+    The equipment chapters price ordinary stock; unusual mounts list egg, young,
+    and professional-trainer prices inside their own stat blocks instead
+    (UNUSUAL MOUNTS.txt, plus IMPROVED FAMILIARS.txt for the hippogriff). Each
+    entry names its creature definition; the rearing DC and weeks come from that
+    definition's training text, so the purchase record stays price-only.
+    """
+    by_tokens = {}
+    for definition in [*companions.values(),
+                       *(entry for entry in improved_familiars.values() if 'statBlockText' in entry)]:
+        by_tokens[frozenset(definition['name'].casefold().replace(',', ' ').split())] = definition
+    result = {}
+    stage_names = {'egg': 'egg', 'young': 'young', 'chicks': 'chick'}
+    for file in ('UNUSUAL MOUNTS.txt', 'IMPROVED FAMILIARS.txt'):
+      text = lines(file)
+      for line_no, raw in enumerate(text, 1):
+        subject = re.match(r'^([A-Z][\w ]*?) eggs are worth', raw)
+        if not subject:
+            continue
+        definition = by_tokens.get(frozenset(subject[1].casefold().split()))
+        if definition is None:
+            raise ValueError(f'Unusual mount price names no catalog creature: line {line_no}')
+        prices = [(stage.rstrip('s') if stage.startswith('egg') else stage,
+                   int(value.replace(',', ''))) for stage, value in
+                  re.findall(r'\b(eggs?|young|chicks) are worth ([\d,]+) gp', raw)]
+        fee = re.search(r'trainers charge ([\d,]+) gp to rear or train', raw)
+        if not prices or not fee:
+            raise ValueError(f'Incomplete unusual mount purchase record: line {line_no}')
+        training = definition.get('combatRidingTraining')
+        if not training:
+            raise ValueError(f'Unusual mount purchase without typed training: {definition["id"]}')
+        restriction = re.search(r'serves an? (good|neutral|evil|lawful|chaotic)(?: or (good|neutral|evil|lawful|chaotic))? master', raw)
+        allowed_moral = [axis for axis in (restriction[1], restriction[2]) if axis] if restriction else None
+        if re.search(r'is a good creature|serves a good', raw) and not allowed_moral:
+            allowed_moral = ['good']
+        for stage, price_gp in prices:
+            stage_id = 'egg' if stage.startswith('egg') else 'young'
+            key = f'{definition["id"]}-{stage_id}'
+            if key in result:
+                raise ValueError(f'Duplicate unusual mount purchase: {key}')
+            result[key] = dict(id=key, creatureId=definition['id'], stage=stage_id,
+                               name=f'{definition["name"]} {stage_names[stage]}',
+                               priceCp=100 * price_gp, trainerFeeCp=100 * int(fee[1].replace(',', '')),
+                               trainingDc=training['dc'], trainingWeeks=training['weeks'],
+                               requiresFriendly=training.get('requiresFriendly', False),
+                               **({'masterMoralAxes': allowed_moral} if allowed_moral else {}),
+                               source=source(file, line=line_no))
+    if not result:
+        raise ValueError('No unusual mount purchase prices parsed')
+    return result
+
+
 def paladin_mount_service():
     file = 'PALADIN.txt'
     text = lines(file)
@@ -897,9 +1006,11 @@ def build(old):
         entry['sizeId'] = classification.split()[0].lower()
         if entry['sizeId'] not in groups['mechanics']['sizeCategoriesById']:
             raise ValueError(f'Unknown Improved Familiar size: {classification}')
+        type_stat_block_numbers(entry, source)
         entry['mountProfile'] = mount_profile(entry)
         entry['naturalWeapons'] = creature_roster(entry.get('statBlockText', ''))
         entry['pounceNaturalWeapons'] = pounce_roster(entry.get('statBlockText', ''))
+    unusual_mount_purchases = unusual_mount_catalog(source, companions, improved_familiars)
     id_spaces = [set(companions), set(improved_familiars), set(shared_options)]
     if sum(map(len, id_spaces)) != len(set.union(*id_spaces)):
         raise ValueError('Creature and acquisition option IDs must be distinct')
@@ -936,6 +1047,16 @@ def build(old):
             raise ValueError(f"Purchase item requires a mount or beast of burden: {item['id']}")
     if assigned != all_definitions.keys():
         raise ValueError(f'Missing creature role rows: {sorted(all_definitions.keys() - assigned)}')
+    for definition_id, definition in improved_familiars.items():
+        # Companion-catalog creatures project through their stat blocks at runtime;
+        # standalone Improved Familiar records must carry the typed numbers instead.
+        if ('mount' in definition.get('roleFlags', ()) and 'statBlockText' in definition
+                and 'creatureId' not in definition):
+            missing = [field for field in ('abilityScores', 'saves', 'hitDiceText', 'hitPoints',
+                                           'baseAttackBonus', 'grappleBonus')
+                       if field not in definition]
+            if missing:
+                raise ValueError(f'Mount-capable Improved Familiar {definition_id} lacks typed {missing}')
     feat_records['improved-familiar']['acquisition'] = dict(
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
@@ -971,6 +1092,7 @@ def build(old):
                             'paladinMountService': paladin_mount_service(),
                             'paladinMountAdvancement': list(advancement('PALADIN.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthAdjustment', 'intelligence'))),
                             'paladinMountInitialTrainingPurposeId': 'combat-riding',
+                            'unusualMountPurchasesById': unusual_mount_purchases,
                             'paladinMountEpic': dict(interval=5, afterLevel=20, bonusHitDice=2, naturalArmorAdjustment=2,
                                 strengthAdjustment=1, intelligence=1, source=source('EPIC PALADIN.txt', line=next(
                                     i for i, line in enumerate(lines('EPIC PALADIN.txt'), 1) if line.startswith('Special Mount:'))))},

@@ -495,3 +495,50 @@ epic continuation rows extend it directly. Epilogue for completeness: epic
 classes contribute their own progression columns (epic-monk AC/speed) through
 the same table path, and prestige entry requirements remain advisory per the
 prior audit note.
+
+### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
+
+The follower stack was audited end to end: animal companions with their
+alternative options, the paladin special-mount package with non-core candidates,
+familiars and improved-familiar prerequisites (including followers that can
+serve as mounts), and purchased animals as mounts or beasts of burden.
+
+Gaps closed. Standalone Improved Familiar records whose only record was a stat
+block (worg, hippogriff, howler, winter-wolf) now carry typed numbers
+(abilityScores, saves, hit dice and HP, BAB/grapple, land speed, carrying
+capacity when the block states one), so mount projection works for familiars
+that can serve as mounts; a build-time check raises if a mount-flagged Improved
+Familiar lacks any of them. The paladin alternative-mount gate was a hardcoded
+name list; it is now a capability check on the parsed mount sheet (hit dice,
+HP, BAB, grapple, saves all present), which admits the flagged-and-confirmed
+griffon, pegasus, giant eagle owl, and hippogriff while still rejecting any
+candidate whose profile cannot support the special-mount package. Confirmation
+for approval-tier mounts remains mandatory.
+
+Purchases. UNUSUAL MOUNTS.txt prices (griffon egg 3,500 gp / young 7,000 with a
+1,500 gp trainer; pegasus 2,000 / 3,000 with 1,000; giant owl 2,500 / 4,000 with
+1,000) and the IMPROVED FAMILIARS.txt hippogriff block (2,000 / 3,000 with
+1,000) are now a typed `unusualMountPurchasesById` catalog carrying stage,
+prices, the creature's rearing DC (25), weeks (6), and the friendly-attitude
+requirement where the source states it (griffon, pegasus, giant owl; the
+hippogriff text does not). The pegasus entries record the canon rider
+restriction (serves a good or neutral master). Ordinary stock (horses, ponies,
+warhorses, donkeys, mules, oxen) keeps its existing purchase-item path.
+
+New `mount_candidates` summarizes every mount-flagged creature for one rider:
+size gate, saddle family, suitability, and per-mode prerequisites — purchase
+records, paladin tier (level gate + approval requirement), animal-companion
+class gate with effective druid level, and improved-familiar eligibility
+(feat, caster level, BAB, two-axis alignment) computed from a caller snapshot.
+Unlisted facts surface as needs-review, never as silent exclusion.
+
+Recorded, not changed: the repo's worg stat block is Medium (3.5 books list it
+Large) and its hippogriff block lists no fly speed, so a worg familiar cannot
+bear a Medium rider and hippogriff flight shows as not-listed; both follow the
+transcribed canon and are the table's call otherwise. Familiar advancement
+(natural armor, Intelligence per master level, half master HP, master BAB and
+saves, SR at effective 11, cumulative specials, improved-familiar
+speak-with-kind exclusion) was verified as already implemented and is now
+pinned by the follower tests. `check_improved_familiar` remains the standalone
+acquisition gate (play-by-post acquisition is caller-driven), now reachable
+through `mount_candidates` for the mount-capable subset.

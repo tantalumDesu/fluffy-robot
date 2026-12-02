@@ -304,6 +304,14 @@ Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC 
 
 Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat. At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed feat ownership, `canAcquireFamiliar`, `effectiveArcaneCasterLevel`, `alignmentId`, and `baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
 
+Standalone Improved Familiar records (worg, hippogriff, howler, winter-wolf) carry typed ability scores, saves, hit dice, HP, BAB/grapple, and land speed extracted from their stat blocks at build time, so they project as mounts without prose parsing. A mount-flagged Improved Familiar without those numbers fails the build. The hippogriff block lists no fly speed in this transcription, so its flight reads as not-listed rather than guessed.
+
+## Mount candidates and unusual mounts
+
+`tools.mounted.mount_candidates` lists every mount-flagged creature for one rider with `sizeEligible` (a mount must be larger than its rider), saddle family, suitability, and per-mode acquisition prerequisites: `purchase` (ordinary gear items, or the `companions.unusualMountPurchasesById` records for griffon, pegasus, giant owl, and hippogriff eggs/young with canon prices, trainer fees, rearing DC 25 over six weeks, the friendly-attitude requirement where the source states it, and the pegasus's good-or-neutral-master restriction), `paladin-mount` (level gate plus whether the table must approve the nonstandard choice), `animal-companion` (class gate and effective druid level), and `improved-familiar` (feat, effective arcane caster level, minimum BAB, and two-axis alignment, resolved from a caller snapshot when supplied).
+
+The paladin special-mount package accepts any candidate flagged `paladin-mount` whose parsed mount sheet can support the advancement math; approval-tier candidates (griffon, pegasus, giant owl, hippogriff, riding dog, light horse, large shark) additionally require `dmConfirmedSpecialMount` on the link. Companion-role candidates project through their stat blocks; the package rejects a candidate whose sheet lacks hit dice, HP, BAB, grapple, or saves.
+
 ## Companion stat blocks on the sheet
 
 Pass confirmed companion links to `derive_sheet` as `companion_links=[{'instanceId': ..., 'definitionId': ...}]`. The returned `companions` entries contain the entire source stat block and base fields alongside the projected numbers and cumulative feature names. Keep current damage, chosen tricks, feats, skill ranks, and other mutable state on the linked actor. Purchased animals do not use these advancement tables.
