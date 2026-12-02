@@ -69,6 +69,9 @@ def build_tooltips(core):
     contexts = {
         'driven-work': ('Command a puller to Work', '/inventory/pulledVehicleRules/driverAssignment',
                         ('status', 'blockerIds', 'actorId', 'targetId', 'action', 'check.skillId', 'check.dc')),
+        'cleric-deity': ('Name this cleric\u2019s deity (DM fiat)', '/mechanics/alignmentsById',
+                         ('status', 'clericAlignmentName', 'domainNames', 'deity.alignmentCandidates',
+                          'deity.requiredDomainIds', 'deity.neutralClericRequiresNeutralDeity', 'prompt')),
         'creature-roles': ('Creature roles and default tricks', '/companions/creaturesById',
                            ('roleFlags', 'defaultTrickIds', 'paladinMountRequiresApproval')),
         'item-custody': ('Inventory and dropped gear', '/inventory/custodyRules',

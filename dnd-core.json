@@ -376320,6 +376320,41 @@
           }
         ]
       },
+      "cleric-deity": {
+        "title": "Name this cleric’s deity (DM fiat)",
+        "kind": "projection",
+        "corePath": "/mechanics/alignmentsById",
+        "fields": [
+          {
+            "path": "/status",
+            "label": "Status"
+          },
+          {
+            "path": "/clericAlignmentName",
+            "label": "Cleric alignment name"
+          },
+          {
+            "path": "/domainNames",
+            "label": "Domain names"
+          },
+          {
+            "path": "/deity/alignmentCandidates",
+            "label": "Alignment candidates"
+          },
+          {
+            "path": "/deity/requiredDomainIds",
+            "label": "Required domain ids"
+          },
+          {
+            "path": "/deity/neutralClericRequiresNeutralDeity",
+            "label": "Neutral cleric requires neutral deity"
+          },
+          {
+            "path": "/prompt",
+            "label": "Prompt"
+          }
+        ]
+      },
       "creature-roles": {
         "title": "Creature roles and default tricks",
         "kind": "projection",
