@@ -589,10 +589,14 @@ Decision table (one step of the listed alignment on the stated axes):
 The remaining 22 domains (air, animal, charm, earth, fate, fire, knowledge,
 luck, magic, oracle, planning, plant, rune, skalykind, storm, strength,
 summoner, travel, war, water, wealth, weather) carry silent canon text and a
-neutral requirement in data. Deity membership is deliberately not enforced: the
-engine stays campaign-agnostic and gates on alignment, per campaign direction;
-`deityKnown=True` in the alignment facts covers the CLERIC.txt
-"not devoted to a particular deity" path.
+neutral requirement in data. The engine never stores or checks deity names
+(campaign-agnostic), but a cleric always has a deity in this campaign: the
+deity's alignment and domains are derived backwards from the cleric's choices
+(alignment within one step, recorded domains as the deity's), so enforcing the
+cleric's alignment and domains enforces the deity relationship. The
+`deityKnown` alignment fact confirms that derived context exists — it is not
+the CLERIC.txt "not devoted to a particular deity" option; a cleric level
+cannot be recorded without it.
 
 Wiring: `tools/organize_core.py` stamps the requirements at build time (source
 line anchored); `tools/domain_selection.py` parses the canon lines, evaluates
@@ -659,10 +663,54 @@ alignment change conflicts through the lock rather than the ledger.
 
 Canonified (2026-12-01): the alignment house rulings above are now recorded in
 RULES.txt as "Campaign House Rules: Alignment" (one-step-alignment-rule,
-no-deity-enforcement, dm-driven-alignment-changes, cleric-domain-conduct) —
+cleric-deities, dm-driven-alignment-changes, cleric-domain-conduct) —
 prose entries without typed JSON records, per that file's convention; the
 implementation remains the code paths and typed domain requirements described
 in the earlier sections.
+
+Ruling corrected same day by the campaign owner: the original rule 2
+("no-deity-enforcement") wrongly implied the CLERIC.txt "not devoted to a
+particular deity" option. The campaign ruling is that a cleric always has a
+deity; the campaign supplies the name, and the engine derives the deity's
+mechanical substance backwards from the cleric — alignment within one step (a
+neutral cleric requires a neutral deity) and the two recorded domains standing
+as the deity's domains. RULES.txt now records this as `cleric-deities`, and
+the engine's existing requirement that a cleric level be recorded with an
+established deity context (`deityKnown`, or an explicit `deityAlignmentId`)
+is the mechanical form of "a cleric has to have a deity" — pinned by
+test_cleric_requires_an_established_deity_context.
+
+Refined by the campaign owner: the deity's *name and domain list are DM fiat* —
+the pantheon belongs to the campaign and is never stored or validated by the
+engine. The cleric's choices derive the constraints only.
+`cleric_deity_prompt(core, character)` (in `tools/domain_selection.py`) returns
+the DM-facing feedback: the cleric's alignment and recorded domains, the deity
+alignment candidates permitted by the CLERIC.txt one-step deity rule
+(LG/NG/CG/N for a Neutral Good cleric; exactly N for a neutral cleric), the
+required domains, and a display prompt asking the DM to pick or invent the
+deity. It is a pure dialogue in the rule-dialogues sense — it never mutates
+state; the DM's decision is confirmed through the existing deity-known fact or
+an explicit deity alignment. Candidate enumeration reuses
+`class_alignment_status`, so the prompt and level-up validation can never
+disagree. Pinned by ClericDeityPromptTest.
+
+Balance note (2026-12-01, analysis recorded not changed): across the 39-domain
+catalog the one-step rule gives every alignment at least the 22 ungated
+domains; the gated 17 spread from 6 (CE) to 17 (N). Full counts:
+N 39, LN 36, NG/CN 34, NE 33, LG 32, CG/LE 30, CE 28. The gradient is
+axis-block-driven, not per-domain fiat: evil alignments lose the six
+good-moral domains (community, healing, liberation, protection, sun, good —
+the largest single block), chaotic alignments lose the four law-axis domains
+(death, inquisition, law, nobility), and CE compounds both plus tyranny,
+keeping only chaos, trickery, destruction, evil, undeath, hatred. LN is the
+richest non-neutral because its neutral moral axis passes the good-moral
+block. Count vs power is not equated: CE keeps destruction, undeath, hatred,
+and evil, which carry the heavy offensive domain spells, and a cleric picks
+only two domains, so the functional loss is narrower than the raw count.
+`domain_choice_counts(core)` derives the matrix from the shipped evaluator so
+it cannot drift from the canon requirements (pinned by DomainBalanceTest).
+If the campaign wants a flatter spread, the lever is fiat-gating further
+ungated domains; no change was made without direction.
 
 Feed-through to alignment-based sheet effects: everything keyed on the
 character's own alignment consumes the live state through `alignment_id` and

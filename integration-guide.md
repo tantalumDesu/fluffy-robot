@@ -880,8 +880,26 @@ level. `domain_spell_levels(core, domain_ids)` maps the recorded picks to their
 domain spell levels for the `pool='domain'` casting path, which still checks
 `spell['domains']` membership at cast time.
 
-Deity membership is intentionally not enforced — the engine is
-campaign-agnostic and gates on alignment instead (see `CANON-AUDIT.md`).
+A cleric always has a deity, but the deity's name and domain list are DM fiat
+— the pantheon belongs to the campaign and the engine never stores or checks
+either. The cleric's own choices derive what a fitting deity must satisfy:
+alignment within one step of the cleric's, domain list including the two
+recorded domains. `cleric_deity_prompt` turns those choices into the DM's
+feedback prompt:
+
+```python
+from tools.domain_selection import cleric_deity_prompt
+cleric_deity_prompt(core, cleric)
+# dict(ruleId='cleric-deity', status='dm-fiat', ..., deity=dict(
+#     alignmentCandidates=[{'id': 'LG', ...}, {'id': 'NG', ...},
+#                          {'id': 'CG', ...}, {'id': 'N', ...}],
+#     requiredDomainIds=['good', 'healing'], ...),
+#     prompt='Name this cleric’s deity (DM fiat): ...')
+```
+
+It is pure dialogue — nothing mutates until the DM decides, and the decision
+is confirmed by the `deityKnown` fact, or by `deityAlignmentId` when checking
+against a specific named deity (see `CANON-AUDIT.md`).
 
 
 ### Changing alignment mid-game

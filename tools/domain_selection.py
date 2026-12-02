@@ -12,6 +12,11 @@ campaign direction.
 """
 import re
 
+try:
+    from .alignment import class_alignment_status
+except ImportError:  # direct (non-package) imports in sandboxed test runs
+    from alignment import class_alignment_status
+
 HEADING = re.compile(r'^([A-Z ]+) DOMAIN\s*\r?$')
 PREREQUISITE = re.compile(
     r'^Prerequisite: A cleric\u2019s alignment must be within one step of ([a-z ]+)\.\s*\r?$')
@@ -129,3 +134,71 @@ def domain_spell_levels(core, domain_ids):
             for spell_id in entry['spellIds']:
                 result.setdefault(spell_id, entry['level'])
     return result
+
+
+def cleric_deity_prompt(core, character):
+    """DM-facing feedback derived backwards from a cleric's recorded choices.
+
+    The pantheon is DM fiat — the deity's name and its full domain list belong
+    to the campaign and are never stored or validated here — so this returns
+    only the constraints the cleric's own alignment and two recorded domains
+    impose on a fitting deity, for the DM to pick or invent one. Pure dialogue:
+    nothing mutates, and the DM's decision is confirmed through the caller's
+    deity-known fact (or an explicit deity alignment to check a named deity).
+    """
+    from .drain_history import projected_history
+    history = projected_history(core, character)
+    if not history['classLevels'].get('cleric'):
+        raise ValueError('The deity prompt needs a recorded cleric level')
+    if character.get('alignment') is not None:
+        facts = dict(character.get('alignmentFacts') or {}, alignmentId=character['alignment'])
+    else:
+        entry = next((row for row in history['entries'] if row['classId'] == 'cleric'), None)
+        selected = (entry or {}).get('alignmentAtSelection') or {}
+        if 'alignmentId' not in selected:
+            raise ValueError('The cleric alignment facts are missing; record the deity context')
+        facts = selected
+    alignment_id = facts['alignmentId']
+    domains = recorded_domains(character)
+    if not domains:
+        raise ValueError('The deity prompt needs two recorded domains')
+    alignments = core['mechanics']['alignmentsById']
+    candidates = sorted(candidate for candidate in alignments
+                        if class_alignment_status(core, 'cleric', alignment_id, deity_alignment=candidate,
+                                                  deity_known=True) == 'eligible')
+    by_id = {record['id']: record for record in core['magic']['domains']}
+    candidate_names = ', '.join(alignments[key]['name'] for key in candidates)
+    domain_names = ' and '.join(by_id[key]['name'] for key in domains)
+    return dict(
+        ruleId='cleric-deity',
+        status='dm-fiat',
+        clericAlignmentId=alignment_id,
+        clericAlignmentName=alignments[alignment_id]['name'],
+        domainIds=domains,
+        domainNames=[by_id[key]['name'] for key in domains],
+        deity=dict(
+            nameDecision='dm-fiat',
+            domainListDecision='dm-fiat',
+            alignmentCandidates=[dict(id=key, name=alignments[key]['name']) for key in candidates],
+            requiredDomainIds=domains,
+            neutralClericRequiresNeutralDeity=alignment_id == 'N',
+        ),
+        prompt=('Name this cleric’s deity (DM fiat): the deity’s alignment must be within one '
+                f'step of {alignments[alignment_id]["name"]} — candidates: {candidate_names}. '
+                f'The deity’s domain list must include {domain_names}. Confirm with the '
+                'deity-known fact, or pass an explicit deity alignment to check a specific '
+                'named deity.'),
+    )
+
+
+def domain_choice_counts(core):
+    """Eligible domain count per alignment id, for balance inspection.
+
+    Pure derived data: re-runs the selection evaluator across the catalog, so
+    it can never drift from the canon requirements.
+    """
+    alignments = core['mechanics']['alignmentsById']
+    domain_ids = [record['id'] for record in core['magic']['domains']]
+    return {alignment_id: sum(1 for domain_id in domain_ids
+                              if check_domain(core, domain_id, alignment_id=alignment_id)['status'] == 'eligible')
+            for alignment_id in alignments}

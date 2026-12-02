@@ -322,11 +322,18 @@ alignment compatibility. The stricter deity-style reading (at most one step
 across both axes) is not used, because it would contradict neutral
 requirements passing every alignment.
 
-2. No Deity Enforcement (no-deity-enforcement)
-The engine stays campaign-agnostic: deities are never required or enforced.
-Divine gating runs on alignment instead. The cleric's "not devoted to a
-particular deity" path is confirmed by the caller's deity-known fact, and a
-cleric's domain spell access follows his recorded domains, not a deity list.
+2. Cleric Deities (cleric-deities)
+A cleric always has a deity. The deity's name and its domain list are DM fiat:
+the pantheon belongs to the campaign, and the engine never stores or checks
+either. What the engine derives backwards from the cleric's own recorded
+choices are the constraints a fitting deity must satisfy: its alignment must
+be within one step of the cleric's (a neutral cleric requires a neutral
+deity), and its domain list must include the cleric's two recorded domains.
+Recording a cleric's choices produces a prompt stating those constraints as
+feedback for the DM to pick or invent the deity; the DM's decision is
+confirmed by the caller's deity-known fact, or an explicit deity alignment
+when a specific named deity is checked. Domain spell access follows the
+recorded domains.
 
 3. DM-Driven Alignment Changes (dm-driven-alignment-changes)
 The DM changes a character's alignment as roleplay warrants, to punish or to
