@@ -1,0 +1,489 @@
+"""Class-ability sheet numbers, feature snapshots, and adjudication rows.
+
+Class abilities are typed at the target level, but their arithmetic splits three
+ways: table ladders the progression rows already carry (monk/defender AC bonus,
+monk speed), per-level typed rows (sneak-attack dice, dragon-disciple boosts),
+and fixed prose formulas with canon semantics (divine grace, dark blessing,
+diamond soul). This module interprets all three and follows the contract in
+effects.applicationPolicy: deterministic recipient sheet numbers become modifier
+effects the sheet resolver consumes; everything situational becomes an
+adjudication row carrying its own condition text. Fail-closed throughout: an
+ability whose anchor is missing raises instead of guessing.
+"""
+try:
+    from .alignment import class_alignment_status
+except ImportError:  # direct (non-package) imports in sandboxed test runs
+    from alignment import class_alignment_status
+
+_SAVE_KEYS = ('fort', 'ref', 'will')
+
+
+def _class(core, class_id):
+    return next(record for record in core['progression']['classes'] if record['id'] == class_id)
+
+
+def _extension(core, class_id):
+    return next((record for record in core['progression']['classes']
+                 if record['type'] == 'epic' and record.get('extends') == class_id), None)
+
+
+def progression_row(core, class_id, level):
+    """The class's progression row at a level, epic extension rows included."""
+    record = _class(core, class_id)
+    rows = [row for row in record['progression'] if row['level'] == level]
+    if not rows:
+        extension = _extension(core, class_id)
+        if extension is not None:
+            rows = [row for row in extension['progression'] if row['level'] == level]
+    if len(rows) != 1:
+        raise ValueError(f'Expected one progression row for {class_id} level {level}; found {len(rows)}')
+    return rows[0]
+
+
+def gained_abilities(core, class_levels):
+    """(classId, ability) for every ability the recorded class levels have reached."""
+    result = []
+    for class_id, level in sorted(class_levels.items()):
+        for ability in _class(core, class_id)['abilities']:
+            gained = ability.get('gainedLevel')
+            if gained is None or gained <= level:
+                result.append((class_id, ability))
+    return result
+
+
+def _condition_level(effect):
+    """Parse 'class level N' row conditions from typed ladder rows; None otherwise."""
+    condition = effect.get('condition')
+    if isinstance(condition, str):
+        text = condition.casefold().removeprefix('class level').strip()
+        if text.isdigit():
+            return int(text)
+    return None
+
+
+def _row_at(effects, level):
+    """The typed ladder row at the highest level not above `level` (absolute ladders)."""
+    best = None
+    for effect in effects:
+        marker = _condition_level(effect)
+        if marker is not None and marker <= level and (best is None or marker > best[0]):
+            best = (marker, effect)
+    return None if best is None else best[1]
+
+
+def _rows_through(effects, level):
+    """Every typed ladder row whose level is not above `level` (cumulative ladders)."""
+    return [effect for effect in effects
+            if _condition_level(effect) is not None and _condition_level(effect) <= level]
+
+
+def _modifier(stat_id, amount, *, bonus_type=None, stacking=None, **qualifiers):
+    effect = dict(id='class-ability:' + stat_id + ':' + str(amount), operation='modifier',
+                  statId=stat_id, amount=amount, bonusType=bonus_type,
+                  stacking=stacking or ('highest-same-type' if bonus_type else 'sum'))
+    effect.update(qualifiers)
+    return effect
+
+
+def _gated_unarmored(worn_armor_categories, worn_shield, load_band):
+    """Monk gate: any armor, any shield, or a medium/heavy load turns it off."""
+    return (not worn_armor_categories and not worn_shield
+            and load_band not in ('medium', 'heavy'))
+
+
+def _barbarian_speed_allowed(worn_armor_categories, load_band):
+    return not ('heavy' in worn_armor_categories or load_band == 'heavy')
+
+
+def _ability_stat_key(name):
+    return {'strength': 'str', 'dexterity': 'dex', 'constitution': 'con',
+            'intelligence': 'int', 'wisdom': 'wis', 'charisma': 'cha'}.get((name or '').casefold(), (name or '').casefold())
+
+
+def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_categories=(),
+                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None):
+    """Deterministic class-ability sheet numbers.
+
+    Returns (effects, senses): effects are modifier/operation dicts for the sheet's
+    effect stream; senses aggregates darkvision/blindsense/low-light grants. The
+    caller supplies the derived state the gates need; a gate whose facts are absent
+    (load_band None) treats the character as unencumbered, matching a caller that
+    did not track load.
+    """
+    ability_mod = ability_mod or {}
+    effects, senses = [], {}
+    # Classes locked behind atonement contribute nothing (proficiencies stay
+    # with the caller); suppressed ethos prestige classes restore automatically.
+    excluded = set(fallen_class_ids or ())
+    if alignment_id is not None:
+        for key, rule in core['mechanics']['alignmentConsequencesByClassId'].items():
+            if (rule['featurePolicy'] == 'suppress-class-abilities' and key in class_levels
+                    and class_alignment_status(core, key, alignment_id) == 'ineligible'):
+                excluded.add(key)
+    class_levels = {key: level for key, level in class_levels.items() if key not in excluded}
+    monk_level = class_levels.get('monk', 0)
+    monk_unarmored = _gated_unarmored(worn_armor_categories, worn_shield, load_band)
+    if monk_level:
+        row = progression_row(core, 'monk', monk_level)
+        if monk_unarmored:
+            wisdom = ability_mod.get('wis') or 0
+            if wisdom > 0 or row.get('acBonus'):
+                amount = max(0, wisdom) + (row.get('acBonus') or 0)
+                if amount:
+                    effects.append(_modifier('ac', amount, stacking='sum'))
+            speed_bonus = row.get('speedBonus') or 0
+            if speed_bonus:
+                effects.append(_modifier('speed:land', speed_bonus))
+    barbarian_level = class_levels.get('barbarian', 0)
+    if barbarian_level and _barbarian_speed_allowed(worn_armor_categories, load_band):
+        ability = next(a for a in _class(core, 'barbarian')['abilities'] if a['id'] == 'fast-movement')
+        amount = next((e.get('amount') for e in ability['effects']
+                       if (e.get('target') or {}).get('type') == 'speed' and e.get('amount')), None)
+        if amount is None:
+            raise ValueError('Barbarian fast movement has no typed speed amount')
+        effects.append(_modifier('speed:land', amount))
+    defender_level = class_levels.get('dwarven-defender', 0)
+    if defender_level:
+        row = progression_row(core, 'dwarven-defender', defender_level)
+        if row.get('acBonus'):
+            effects.append(_modifier('ac', row['acBonus'], bonus_type='dodge'))
+    paladin_level = class_levels.get('paladin', 0)
+    charisma = ability_mod.get('cha') or 0
+    if paladin_level >= next(a['gainedLevel'] for a in _class(core, 'paladin')['abilities']
+                             if a['id'] == 'divine-grace') and charisma > 0:
+        effects.extend(_modifier('save:' + key, charisma) for key in _SAVE_KEYS)
+    blackguard_level = class_levels.get('blackguard', 0)
+    if blackguard_level >= next(a['gainedLevel'] for a in _class(core, 'blackguard')['abilities']
+                                if a['id'] == 'dark-blessing') and charisma > 0:
+        effects.extend(_modifier('save:' + key, charisma) for key in _SAVE_KEYS)
+    if monk_level >= next(a['gainedLevel'] for a in _class(core, 'monk')['abilities']
+                          if a['id'] == 'diamond-soul'):
+        effects.append(dict(id='class-ability:diamond-soul', operation='spell-resistance',
+                            amount=10 + monk_level))
+    duelist_level = class_levels.get('duelist', 0)
+    if duelist_level:
+        ability = next(a for a in _class(core, 'duelist')['abilities'] if a['id'] == 'improved-reaction')
+        row = _row_at(ability['effects'], duelist_level)
+        if row is None and duelist_level >= (ability.get('gainedLevel') or 0):
+            # Single-grant abilities carry the amount without a ladder condition.
+            row = next((e for e in ability['effects'] if e.get('amount')), None)
+        if row is not None and row.get('amount'):
+            effects.append(_modifier('initiative', row['amount']))
+    disciple_level = class_levels.get('dragon-disciple', 0)
+    if disciple_level:
+        boosts = next(a for a in _class(core, 'dragon-disciple')['abilities'] if a['id'] == 'ability-boost')
+        totals = {}
+        for row in _rows_through(boosts['effects'], disciple_level):
+            if row.get('amount'):
+                key = _ability_stat_key(row.get('stat'))
+                totals[key] = totals.get(key, 0) + row['amount']
+        for key, amount in sorted(totals.items()):
+            effects.append(_modifier('ability:' + key, amount))
+        armor = next(a for a in _class(core, 'dragon-disciple')['abilities']
+                     if a['id'] == 'natural-armor-increase')
+        row = _row_at(armor['effects'], disciple_level)
+        if row is not None and row.get('amount'):
+            effects.append(_modifier('natural-armor', row['amount'], bonus_type='natural-armor'))
+        if disciple_level >= next(a['gainedLevel'] for a in _class(core, 'dragon-disciple')['abilities']
+                                  if a['id'] == 'dragon-apotheosis'):
+            apotheosis = next(a for a in _class(core, 'dragon-disciple')['abilities']
+                              if a['id'] == 'dragon-apotheosis')
+            for effect in apotheosis['effects']:
+                target = effect.get('target') or {}
+                if target.get('type') == 'ability-score' and effect.get('amount'):
+                    effects.append(_modifier('ability:' + _ability_stat_key(effect.get('stat')), effect['amount']))
+                if target.get('type') == 'armor-class' and effect.get('amount'):
+                    effects.append(_modifier('natural-armor', effect['amount'], bonus_type='natural-armor'))
+            senses['lowLightVision'] = True
+        blindsense = next((a for a in _class(core, 'dragon-disciple')['abilities'] if a['id'] == 'blindsense'), None)
+        if blindsense is not None:
+            amounts = [(effect.get('amount') or 0) for effect in blindsense['effects']
+                       if (effect.get('target') or {}).get('type') == 'sense']
+            if amounts:
+                senses['blindsenseFt'] = max(amounts)
+    return effects, senses
+
+
+_SAVE_TAG_MAP = (
+    ('poison', ('poison',)),
+    ('spells and spell-like effects', ('spell', 'spell-like-ability')),
+    ('spell-like effects', ('spell-like-ability',)),
+)
+
+
+def _save_against_tags(against):
+    text = (against or '').casefold()
+    for needle, tags in _SAVE_TAG_MAP:
+        if needle in text:
+            return tags
+    if 'enchantment' in text:
+        return ('school:enchantment',)
+    if 'fear' in text:
+        return ('fear',)
+    return None
+
+
+def racial_sheet_modifiers(core, race_id):
+    """Racial-trait sheet numbers that are unconditional or context-gated modifiers.
+
+    Deterministic traits become modifier effects (halfling +1 all saves; the
+    established saveAgainst vocabulary fires dwarf poison/spell saves when save
+    resolution supplies the context). Conditions outside the sheet's context
+    vocabulary become situational rows instead of silent modifiers.
+    """
+    race = next(record for record in core['progression']['races'] if record['id'] == race_id)
+    own = race['own']
+    effects, rows = [], []
+    for trait in own.get('saveBonuses') or ():
+        tags = _save_against_tags(trait.get('against'))
+        amount = trait.get('amount') or 0
+        if not amount:
+            continue
+        if trait.get('against') in (None, '', 'all'):
+            for key in _SAVE_KEYS:
+                effects.append(_modifier('save:' + key, amount, bonus_type=trait.get('bonusType')))
+        elif tags:
+            for tag in tags:
+                if tag.startswith('school:'):
+                    rows.append(dict(sourceId='race:' + race_id + ':save', stat='saves',
+                                     amount=amount, bonusType=trait.get('bonusType'),
+                                     condition=trait.get('raw')))
+                else:
+                    for key in _SAVE_KEYS:
+                        effects.append(_modifier('save:' + key, amount, bonus_type=trait.get('bonusType'),
+                                                 requires={'saveAgainst': tag}))
+        else:
+            rows.append(dict(sourceId='race:' + race_id + ':save', stat='saves', amount=amount,
+                             bonusType=trait.get('bonusType'), condition=trait.get('raw')))
+    for trait in own.get('acBonuses') or ():
+        amount = trait.get('amount') or 0
+        if not amount:
+            continue
+        against = (trait.get('against') or '').casefold()
+        if 'giant' in against:
+            effects.append(_modifier('ac', amount, bonus_type=trait.get('bonusType'),
+                                     requires={'attackerCreatureType': 'giant'}))
+        else:
+            rows.append(dict(sourceId='race:' + race_id + ':ac', stat='armor class', amount=amount,
+                             bonusType=trait.get('bonusType'), condition=trait.get('against')))
+    for trait in own.get('abilityCheckBonuses') or ():
+        rows.append(dict(sourceId='race:' + race_id + ':ability-check', stat='ability checks',
+                         amount=trait.get('amount') or 0, bonusType=trait.get('bonusType'),
+                         condition=trait.get('raw') or trait.get('target') or trait.get('against')))
+    for trait in own.get('dcBonuses') or ():
+        rows.append(dict(sourceId='race:' + race_id + ':dc', stat='spell save DC',
+                         amount=trait.get('amount') or 0, bonusType=None,
+                         condition=trait.get('appliesTo') or trait.get('raw')))
+    for trait in own.get('attackBonuses') or ():
+        if trait.get('against') in (None, '', 'size'):
+            continue
+        rows.append(dict(sourceId='race:' + race_id + ':attack', stat='attack rolls',
+                         amount=trait.get('amount') or 0, bonusType=trait.get('bonusType'),
+                         condition=trait.get('target') or trait.get('against')))
+    darkvision = (own.get('darkvisionFeet') or 0)
+    senses = {}
+    if darkvision:
+        senses['darkvisionFt'] = darkvision
+    if own.get('lowLightVision'):
+        senses['lowLightVision'] = True
+    return effects, senses, rows
+
+
+def situational_rows(core, history, race_id=None):
+    """Conditional class-ability grants as adjudication rows, race traits included.
+
+    Ladder rows keyed 'class level N' are level arithmetic, not situational, so
+    they are skipped; every other typed condition (and gate) becomes a row the
+    caller and DM can see, with the source excerpt attached.
+    """
+    class_levels = history.get('classLevels', {}) if isinstance(history, dict) else {}
+    rows = []
+    for class_id, ability in gained_abilities(core, class_levels):
+        for effect in ability.get('effects') or ():
+            condition = effect.get('condition')
+            if condition is not None and _condition_level(effect) is not None:
+                continue
+            target = (effect.get('target') or {}).get('type')
+            if condition is None and not effect.get('gates'):
+                continue
+            if condition is None and target in ('proficiency', 'feature'):
+                continue
+            rows.append(dict(sourceId=f'{class_id}:{ability["id"]}', stat=effect.get('stat'),
+                             amount=effect.get('amount'), bonusType=effect.get('bonusType'),
+                             condition=condition or ' / '.join(
+                                 gate.get('raw') or str(gate.get('value')) for gate in effect['gates']),
+                             abilityType=ability.get('abilityType'), excerpt=effect.get('excerpt')))
+    if race_id:
+        _, _, racial_rows = racial_sheet_modifiers(core, race_id)
+        rows.extend(racial_rows)
+    return rows
+
+
+def sneak_attack_dice(core, class_levels):
+    """Total sneak-attack dice; dice stack across classes (MULTICLASS CHARACTERS.txt)."""
+    total = 0
+    for class_id, ability in gained_abilities(core, class_levels):
+        if ability['id'] != 'sneak-attack':
+            continue
+        row = _row_at([e for e in ability['effects'] if e.get('dice')], class_levels[class_id])
+        if row is not None:
+            total += (row['dice'].get('count') or 0)
+    return total
+
+
+def rage_uses_per_day(core, class_levels, *, alignment_id=None):
+    """Rage uses per day at the recorded barbarian level, from the usage table.
+
+    A barbarian whose live alignment is lawful has lost rage (lose-rage-only
+    policy); uses return to the table automatically once the alignment is
+    non-lawful again.
+    """
+    if (alignment_id is not None and class_levels.get('barbarian')
+            and core['mechanics']['alignmentConsequencesByClassId']['barbarian']['featurePolicy'] == 'lose-rage-only'
+            and class_alignment_status(core, 'barbarian', alignment_id) == 'ineligible'):
+        return 0
+    for class_id, ability in gained_abilities(core, class_levels):
+        if ability['id'] != 'rage':
+            continue
+        ladder = next((limit.get('byLevel') for limit in (ability.get('usage') or {}).get('limits', ())
+                       if limit.get('per') == 'day' and limit.get('byLevel')), None)
+        if ladder:
+            return max(entry['count'] for entry in ladder if entry['level'] <= class_levels[class_id])
+    return None
+
+
+def favored_enemy_count(class_levels):
+    """1st level plus one more per five ranger levels (ranger table)."""
+    level = class_levels.get('ranger', 0)
+    return 1 + level // 5 if level else 0
+
+
+def _turning_rule(core):
+    return next(rule['mechanic'] for rule in core['mechanics']['rules']
+                if rule['id'] == 'multiclass-feature-stacking')['turning']
+
+
+def _weapon_tokens(name):
+    """Plural-tolerant token set: 'dwarven waraxes' and 'Waraxe, dwarven' match."""
+    def stems(token):
+        options = {token}
+        if token.endswith('s'):
+            options.add(token[:-1])
+            options.add(token[:-2])
+        return options
+    tokens = set()
+    for token in (name or '').casefold().replace(',', ' ').split():
+        tokens.update(stems(token))
+    return tokens
+
+
+def turning_levels(core, class_levels, *, fallen_class_ids=()):
+    """Effective cleric level for turning (MULTICLASS CHARACTERS.txt feature stacking)."""
+    parameters = _turning_rule(core)
+    fallen = set(fallen_class_ids or ())
+    cleric = 0 if 'cleric' in fallen else class_levels.get('cleric', 0)
+    paladin = 0 if 'paladin' in fallen else class_levels.get('paladin', 0)
+    if paladin >= parameters['minimumPaladinLevel']:
+        cleric += paladin + parameters['paladinLevelAdjustment']
+    return cleric
+
+
+def feature_snapshot(core, history, *, race_id=None, owned_feats=(), feats_by_id=None,
+                     has_familiar=None):
+    """The class-derived fragment of a feat-prerequisite snapshot.
+
+    Provides what evaluate_requirements reads: features (ability ids plus the
+    semantic aliases feat clauses use), feature-count keys, and class weapon
+    proficiencies including racial familiarity. The caller still owns ability
+    scores and skill ranks.
+    """
+    class_levels = history['classLevels']
+    gained = gained_abilities(core, class_levels)
+    features = {ability['id'] for _, ability in gained}
+    if turning_levels(core, class_levels) > 0:
+        features.update(('turn-or-rebuke-undead', 'turn-or-rebuke-creatures'))
+    if any(ability['id'] in ('smite-evil', 'smite-good') for _, ability in gained):
+        features.add('smite')
+    druid_level = class_levels.get('druid', 0)
+    if druid_level >= 16:
+        features.add('elemental-wild-shape')
+    caster_levels = []
+    for class_id, level in class_levels.items():
+        record = _class(core, class_id)
+        spellcasting = record.get('spellcasting') or {}
+        if spellcasting.get('kind') != 'arcane' or record['type'] == 'prestige':
+            continue
+        caster_levels.append(level)
+    maximum_normal = 0
+    for class_id, level in class_levels.items():
+        record = _class(core, class_id)
+        if record['type'] == 'prestige':
+            continue
+        try:
+            row = progression_row(core, class_id, level)
+        except ValueError:
+            continue
+        spells_per_day = row.get('spellsPerDay') or []
+        levels = [index for index, count in enumerate(spells_per_day)
+                  if isinstance(count, int) and count > 0]
+        if levels:
+            maximum_normal = max(maximum_normal, max(levels))
+    if has_familiar is None:
+        has_familiar = bool(class_levels.get('sorcerer') or class_levels.get('wizard'))
+    snapshot = dict(
+        features=features,
+        sneakAttackDice=sneak_attack_dice(core, class_levels),
+        rageUsesPerDay=rage_uses_per_day(core, class_levels) or 0,
+        favoredEnemyCount=favored_enemy_count(class_levels),
+        hasFamiliar=bool(has_familiar),
+        familiarAcquisitionAbility=bool(class_levels.get('sorcerer') or class_levels.get('wizard')),
+        arcaneCastingClass=bool(caster_levels),
+        maximumNormalSpellcasting=maximum_normal,
+    )
+    if owned_feats is not None and feats_by_id is not None:
+        snapshot['metamagicFeatCount'] = len({pick['featId'] for pick in owned_feats
+                                              if feats_by_id.get(pick['featId'], {}).get('category', '').casefold() == 'metamagic'})
+    snapshot['weaponProficiencies'] = class_weapon_proficiencies(core, class_levels, race_id=race_id)
+    return snapshot
+
+
+def class_proficiency_categories(core, class_levels):
+    """Weapon proficiency categories and specific weapons granted by the recorded classes."""
+    categories, specific = set(), set()
+    for class_id in class_levels:
+        proficiencies = _class(core, class_id).get('proficiencies') or {}
+        weapons = proficiencies.get('weapons') or {}
+        categories.update(weapons.get('categories') or ())
+        specific.update(weapons.get('specific') or ())
+    return categories, specific
+
+
+def familiarity_proficiencies(core, race_id, categories):
+    """Item ids a race's weapon familiarity treats as an owned proficiency category."""
+    items = core['inventory']['itemsById']
+    result = set()
+    race = next(record for record in core['progression']['races'] if record['id'] == race_id)
+    for rule in race['own'].get('weaponFamiliarity') or ():
+        treat_as = rule.get('treatAs')
+        if not treat_as or treat_as not in categories:
+            continue
+        race_names = [_weapon_tokens(name) for name in rule.get('weapons', ())]
+        for item_id, item in items.items():
+            # Familiarity: a weapon of another proficiency category (exotic)
+            # is treated as the racial category for this character.
+            if (item.get('kind') == 'weapon' and item.get('proficiency') != treat_as
+                    and any(_weapon_tokens(item.get('name')) <= tokens for tokens in race_names)):
+                result.add(item_id)
+    return result
+
+
+def class_weapon_proficiencies(core, class_levels, race_id=None):
+    """Item ids proficient by class grants (categories plus specifics) and race familiarity."""
+    items = core['inventory']['itemsById']
+    categories, specific = class_proficiency_categories(core, class_levels)
+    result = {item_id for item_id, item in items.items()
+              if item.get('kind') == 'weapon' and item.get('proficiency') in categories}
+    result.update(item_id for item_id in specific if item_id in items)
+    if race_id:
+        result |= familiarity_proficiencies(core, race_id, categories)
+    return result

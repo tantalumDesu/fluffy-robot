@@ -9,7 +9,7 @@ if __package__:
     from .feat_grants import feat_effects
     from .sheet_effects import modifier_total
     from .spell_focus import focus_bonus
-    from .alignment import check_spell_alignment
+    from .alignment import check_spell_alignment, class_alignment_status
     from .game_time import SECONDS, encounter_clock, schedule_cast
 else:
     from casting_rules import casting_profile
@@ -18,7 +18,7 @@ else:
     from feat_grants import feat_effects
     from sheet_effects import modifier_total
     from spell_focus import focus_bonus
-    from alignment import check_spell_alignment
+    from alignment import check_spell_alignment, class_alignment_status
     from game_time import SECONDS, encounter_clock, schedule_cast
 
 
@@ -126,7 +126,7 @@ def resolve_armor_spell_failure(plan, roll):
 
 def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metamagic=(), heighten_to=None,
               domain_spell_levels=None, conversion=False, random_numeric=None, quickened_this_round=False,
-              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None, metamagic_rod=None):
+              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None, metamagic_rod=None, fallen_class_ids=()):
     """Validate spell membership and metamagic, returning a plan without spending a slot."""
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -136,6 +136,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     conversion_rule = profile.get('conversion')
     if conversion and not conversion_rule:
         raise ValueError('This class has no spontaneous conversion')
+    if class_id in tuple(fallen_class_ids or ()):
+        raise ValueError(f'{class_id}: class features lost until atonement')
+    rule = core['mechanics']['alignmentConsequencesByClassId'].get(class_id)
+    if (rule and rule['featurePolicy'] == 'suppress-class-abilities'
+            and rule['triggeredByIneligibleAlignment'] and alignment_id is not None
+            and class_alignment_status(core, class_id, alignment_id) == 'ineligible'):
+        raise ValueError(f'{class_id}: class abilities suppressed by alignment')
     spell = next(s for s in core['magic']['spells'] if s['id'] == spell_id)
     if domain_spell_levels is not None:
         level = domain_spell_levels.get(spell_id)

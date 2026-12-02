@@ -39,6 +39,25 @@ class TooltipTest(unittest.TestCase):
         self.assertEqual([row['value'] for row in result['rows']],
                          [clock[key] for key in ('round', 'initiativeIndex', 'phase', 'gameSeconds')])
 
+    def test_cleric_deity_prompt_renders_as_a_projection(self):
+        from tools.domain_selection import cleric_deity_prompt
+        from tools.level_choices import record_level_choices
+        scores = dict(str=10, dex=10, con=12, int=10, wis=14, cha=10)
+        feats = [{'featId': 'toughness'}, {'featId': 'iron-will', 'source': 'racial'}]
+        cleric = record_level_choices(self.core, dict(classChoices=[], xp=0, abilityScores=dict(scores),
+                                                      maxHp=0), 'human', class_id='cleric', xp_award=0,
+                                      choices=dict(hitDieRoll=8, abilityIncreases={},
+                                                   skillRanks={'concentration': 4}, featChoices=feats,
+                                                   domains=['good', 'healing']),
+                                      current_alignment=dict(alignmentId='NG', deityKnown=True))
+        prompt = cleric_deity_prompt(self.core, cleric)
+        result = tooltip(self.core, 'cleric-deity', prompt)
+        self.assertEqual(result['title'], 'Name this cleric’s deity (DM fiat)')
+        self.assertEqual([row['value'] for row in result['rows']],
+                         [prompt['status'], prompt['clericAlignmentName'], prompt['domainNames'],
+                          prompt['deity']['alignmentCandidates'], prompt['deity']['requiredDomainIds'],
+                          prompt['deity']['neutralClericRequiresNeutralDeity'], prompt['prompt']])
+
     def test_draft_policy_is_parsed_from_canon_rows(self):
         rows = [[(20, ('2', 'no', 'no', 'no'))], [(24, ('no', '2', 'no', 'work'))]]
         with patch('tools.organize_core.table', side_effect=rows):

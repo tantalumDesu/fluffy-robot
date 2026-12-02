@@ -5,6 +5,7 @@ from fractions import Fraction
 from .drain_history import (discard_permanent_losses, effective_xp, forget_level_inscriptions,
                             materialize_active_levels, projected_history, reconcile_character_spell_ledgers,
                             restore_suppressed_suffix)
+from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
 from .feat_selection import check_feat_selection
@@ -21,6 +22,12 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     """
     result = deepcopy(character)
     choices = deepcopy(choices)
+    alignment_facts = current_alignment
+    if alignment_facts is None and result.get('alignment') is not None:
+        # The live alignment applies from now on: future levels validate
+        # against it automatically, even between recorded changes.
+        alignment_facts = dict(result.get('alignmentFacts') or {}, alignmentId=result['alignment'],
+                               fallenClassIds=tuple(result.get('fallenClassIds', ())))
     result = discard_permanent_losses(core, result)
     outstanding = sorted([*result.get('drainedLevels', ()), *result.get('permanentLosses', ())],
                          key=lambda loss: loss['characterLevel'])
@@ -38,12 +45,12 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     if not result['classChoices']:
         if class_id is None or xp_award != 0:
             raise ValueError('Record the starting class before giving XP awards')
-        if current_alignment is not None:
-            history_args['alignment_by_level'][prior['characterLevel'] + 1] = current_alignment
+        if alignment_facts is not None:
+            history_args['alignment_by_level'][prior['characterLevel'] + 1] = alignment_facts
         history = replay_level_history(core, [class_id], xp=result['xp'], **history_args)
     else:
         history = advance_level_history(core, result['classChoices'], result['xp'], xp_award,
-                                        class_id=class_id, current_alignment=current_alignment, **history_args)
+                                        class_id=class_id, current_alignment=alignment_facts, **history_args)
         result['xp'] = history['xp']
     if class_id is None:
         if choices is not None:
@@ -56,6 +63,24 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     level = entry['characterLevel']
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
+    cleric_key = cls['extends'] or class_id
+    domains_choice = choices.get('domains')
+    if cleric_key == 'cleric' and history['classLevels'].get('cleric') == 1:
+        if domains_choice is None:
+            raise ValueError('Record exactly two domains with the first cleric level')
+        level_facts = (result.get('alignmentByLevel', {}).get(str(level))
+                       or result.get('alignmentByLevel', {}).get(level))
+        selected_facts = alignment_facts if alignment_facts is not None else level_facts
+        if not isinstance(selected_facts, dict) or 'alignmentId' not in selected_facts:
+            raise ValueError('Record the cleric alignment with the domain choice')
+        alignment_id = selected_facts['alignmentId']
+        checked = check_domain_selection(core, domains_choice, alignment_id=alignment_id)
+        if checked['status'] != 'eligible':
+            raise ValueError(f'Domain selection not allowed: {checked}')
+        result['domains'] = list(domains_choice)
+        result.setdefault('domainsByLevel', {})[str(level)] = list(domains_choice)
+    elif domains_choice is not None:
+        raise ValueError('Domains are recorded only with the first cleric level')
     scores = result['abilityScores']
     prior_scores = dict(scores)
     old_con = (scores['con'] - 10) // 2
@@ -133,6 +158,10 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     result.setdefault('levelGrantsByLevel', {})[str(level)] = grants
     result['maxHp'] = result.get('maxHp', 0) + hp_gain
     result['classChoices'] = [*result['classChoices'], class_id]
-    if current_alignment is not None:
-        result.setdefault('alignmentByLevel', {})[str(level)] = deepcopy(current_alignment)
+    if alignment_facts is not None:
+        result.setdefault('alignmentByLevel', {})[str(level)] = deepcopy(alignment_facts)
+        result['alignment'] = alignment_facts['alignmentId']
+        kept = {key: value for key, value in alignment_facts.items()
+                if key in ('deityAlignmentId', 'deityKnown')}
+        result['alignmentFacts'] = kept
     return reconcile_character_spell_ledgers(core, restore_suppressed_suffix(result, outstanding))

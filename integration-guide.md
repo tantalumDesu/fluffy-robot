@@ -282,6 +282,12 @@ is derived from active levels, not a second modifier. Use the returned typed
 
 See [Permanent level loss](#permanent-level-loss) for exact grant projection and restoration.
 
+## Class abilities, racial traits, and senses
+
+`derive_sheet` now applies deterministic class-ability numbers from the recorded class levels itself: monk AC bonus (Wisdom plus the table ladder, lost in any armor, shield, or a medium/heavy load, and applied to touch AC) and monk fast movement under the same gate; barbarian fast movement (kept in light or medium armor, lost in heavy armor or a heavy load); dwarven-defender dodge bonus; paladin divine grace and blackguard dark blessing (positive Charisma to all saves); monk diamond-soul spell resistance; duelist improved-reaction initiative; dragon-disciple ability boosts, natural armor, blindsense, and apotheosis. Racial numbers apply too: darkvision/low-light into the returned `senses`, halfling +1 on all saves, dwarf +2 saves vs poison/spells/spell-like effects (applied when save resolution passes the matching `saveAgainst` context), and the dwarf's +4 dodge vs giants (applied when the attack context names an attacker of the giant type). Conditional grants — dwarf stability, gnome illusion DC bonuses, racial attack bonuses, and every conditional class-ability effect — surface as `situationalBonuses` rows carrying their own condition text for adjudication rather than hidden math. Racial weapon familiarity is honored when the recorded classes grant the familiar category (dwarf waraxes/urgroshes as martial, gnome hooked hammers). The bonus catalog gains `racial` and `size` types, published in `mechanics.bonusTypesById`.
+
+`derive_level_loss_sheet`'s feat-prerequisite audit reads class features from a canonical snapshot (turning with the cleric+paladin stacking rule, wild shape, bardic music, sneak-attack dice summed across classes, rage uses, favored-enemy count), so revalidation no longer depends on callers hand-assembling features.
+
 ## Damage reduction and HP
 
 `derive_sheet` exposes separate `damageReduction` ratings, including Barbarian and Dwarven Defender class DR. Pass other confirmed active sources (armor, spells, feats, or special abilities) as `damage_reduction_grants`; the caller resolves prerequisites, duration, and finite spell pools. Each grant has `amount` and `bypassAnyOf` (OR of AND clauses); an empty list means no ordinary bypass. For example, `[['good', 'slashing'], ['adamantine']]` is bypassed by either a good slashing hit or an adamantine hit. Each attack profile carries physical damage and confirmed bypass tags, including tags from aligned weapon properties. Pass material/magic tags explicitly; wielder alignment does not align the weapon.
@@ -297,6 +303,14 @@ Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC 
 `IMPROVED FAMILIARS.txt` supplies the listed acquisition options, including each option’s minimum **effective arcane caster level**, any minimum BAB, and alignment. `companions.improvedFamiliarOptionsById` retains distinct stat blocks or references a shared base definition; it does not automatically create an actor. The Vargouille option specifically excludes Kiss.
 
 Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat. At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed feat ownership, `canAcquireFamiliar`, `effectiveArcaneCasterLevel`, `alignmentId`, and `baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
+
+Standalone Improved Familiar records (worg, hippogriff, howler, winter-wolf) carry typed ability scores, saves, hit dice, HP, BAB/grapple, and land speed extracted from their stat blocks at build time, so they project as mounts without prose parsing. A mount-flagged Improved Familiar without those numbers fails the build. The hippogriff block lists no fly speed in this transcription, so its flight reads as not-listed rather than guessed.
+
+## Mount candidates and unusual mounts
+
+`tools.mounted.mount_candidates` lists every mount-flagged creature for one rider with `sizeEligible` (a mount must be larger than its rider), saddle family, suitability, and per-mode acquisition prerequisites: `purchase` (ordinary gear items, or the `companions.unusualMountPurchasesById` records for griffon, pegasus, giant owl, and hippogriff eggs/young with canon prices, trainer fees, rearing DC 25 over six weeks, the friendly-attitude requirement where the source states it, and the pegasus's good-or-neutral-master restriction), `paladin-mount` (level gate plus whether the table must approve the nonstandard choice), `animal-companion` (class gate and effective druid level), and `improved-familiar` (feat, effective arcane caster level, minimum BAB, and two-axis alignment, resolved from a caller snapshot when supplied).
+
+The paladin special-mount package accepts any candidate flagged `paladin-mount` whose parsed mount sheet can support the advancement math; approval-tier candidates (griffon, pegasus, giant owl, hippogriff, riding dog, light horse, large shark) additionally require `dmConfirmedSpecialMount` on the link. Companion-role candidates project through their stat blocks; the package rejects a candidate whose sheet lacks hit dice, HP, BAB, grapple, or saves.
 
 ## Companion stat blocks on the sheet
 
@@ -822,3 +836,106 @@ trigger. The supplied general introduction gives Identify a 1% chance per
 caster level and Analyze Dweomer reveals the true nature. This helper does
 not roll discovery or execute the curse; use the source until item-specific
 triggers and identification are wired.
+
+
+## Cleric domains
+
+`DOMAINS.txt` states an alignment prerequisite line for the seventeen gated
+domains; every other domain block is silent, and silence means no requirement.
+At build time `tools.organize_core` parses those lines and stamps an
+`alignmentRequirement` on all 39 domain records — axes only (`orderAxis`
+law/neutral/chaos, `moralAxis` good/neutral/evil) plus the anchoring
+`source` line — so one evaluator covers every domain and a neutral-on-both-axes
+record is open to all nine standard alignments. `tools.audit_core` compares the
+typed records against the canon lines on every run
+(`domainAlignmentRequirementDrift`); any edit to a `Prerequisite:` line that is
+not re-stamped fails the audit.
+
+The evaluator (`tools.domain_selection.check_domain_selection`) applies the
+repo's improved-familiar rule per axis: an axis passes when the values match or
+either side is neutral. A cleric picks two distinct domains with their first
+cleric level:
+
+```python
+actor = record_level_choices(core, actor, 'human', class_id='cleric', xp_award=0,
+                             choices=dict(hitDieRoll=8, abilityIncreases={},
+                                          skillRanks={'concentration': 4}, featChoices=[...],
+                                          domains=['good', 'healing']),
+                             current_alignment=dict(alignmentId='NG', deityKnown=True))
+```
+
+The pick is validated against the level's alignment fact, recorded in the
+level grants (`domains`), on the character (`domains`, `domainsByLevel`), and
+rejected when it names unknown or duplicate domains, skips the alignment fact,
+or violates any prerequisite (the error names each failing domain). Domains are
+only recorded with the first cleric level — any other class level with a
+`domains` key is refused.
+
+Level loss keeps the same ledger. A suppressed cleric level carries its picks
+in the loss record; the active projection and `recorded_domains(character)`
+exclude them, and `materialize_active_levels` revalidates every surviving pick
+against the alignment facts replayed for its own level, raising rather than
+silently substituting a rebuild. A permanent loss discards the picks with the
+level. `domain_spell_levels(core, domain_ids)` maps the recorded picks to their
+domain spell levels for the `pool='domain'` casting path, which still checks
+`spell['domains']` membership at cast time.
+
+A cleric always has a deity, but the deity's name and domain list are DM fiat
+— the pantheon belongs to the campaign and the engine never stores or checks
+either. The cleric's own choices derive what a fitting deity must satisfy:
+alignment within one step of the cleric's, domain list including the two
+recorded domains. `cleric_deity_prompt` turns those choices into the DM's
+feedback prompt:
+
+```python
+from tools.domain_selection import cleric_deity_prompt
+cleric_deity_prompt(core, cleric)
+# dict(ruleId='cleric-deity', status='dm-fiat', ..., deity=dict(
+#     alignmentCandidates=[{'id': 'LG', ...}, {'id': 'NG', ...},
+#                          {'id': 'CG', ...}, {'id': 'N', ...}],
+#     requiredDomainIds=['good', 'healing'], ...),
+#     prompt='Name this cleric’s deity (DM fiat): ...')
+```
+
+It is pure dialogue — nothing mutates until the DM decides, and the decision
+is confirmed by the `deityKnown` fact, or by `deityAlignmentId` when checking
+against a specific named deity (see `CANON-AUDIT.md`).
+
+
+### Changing alignment mid-game
+
+`tools.alignment_change.change_character_alignment` commits a new live
+alignment and applies every repercussion automatically:
+
+```python
+out = change_character_alignment(core, character, 'CE', at_seconds=now,
+                                 deity_known=True)
+character = out['character']          # alignment, fallenClassIds, history updated
+out['change']['classes']             # per-class advancement/feature policies
+```
+
+A fallen class (paladin, druid, or a cleric who violated conduct or whose
+domains now conflict) lands in `character['fallenClassIds']` and loses
+spellcasting, turning, sheet numbers, mount service, and companion progression
+until atonement. `commit_atonement(core, character, class_id)` clears one lock
+when the live alignment can support the class — a cleric must also rededicate:
+his recorded domains must satisfy their prerequisites again. Suppressed
+prestige ethos classes (assassin, blackguard, dwarven defender) restore
+automatically once the alignment fits, and a lawful barbarian's rage returns
+the same way.
+
+Future level-ups validate against the live alignment even when the caller
+passes no explicit facts, and `live_alignment_facts(character)` supplies
+`alignment_id`/`fallen_class_ids` for `plan_cast`, `derive_sheet` inputs, and
+the rage/companion helpers. `alignment_status_report` returns the per-class
+policy summary for display.
+
+Alignment-based sheet effects follow automatically: a wielded
+holy/unholy/axiomatic/anarchic weapon imposes its negative level only while the
+wielder's alignment is opposed, so a convert to the weapon's alignment sheds it
+on the next sheet derivation (and a stunned opposed weapon still drops).
+Effects that depend on the *other* side's alignment — protection-from-evil's
+deflection and resistance bonuses (require an evil source), aligned burst
+damage, holy weapons' bonus damage — are combat-context properties and are not
+changed by the character's own conversion. The house rules behind all of this
+are recorded in RULES.txt under "Campaign House Rules: Alignment".

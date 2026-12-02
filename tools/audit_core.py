@@ -13,10 +13,12 @@ else:
 
 if __package__:
     from . import damage_types, game_time
+    from .domain_selection import prerequisites as domain_prerequisites
     from .sheet_effects import BONUS_TYPES
     from .condition_rules import condition_policies
 else:
     import damage_types, game_time
+    from domain_selection import prerequisites as domain_prerequisites
     from sheet_effects import BONUS_TYPES
     from condition_rules import condition_policies
 
@@ -94,10 +96,37 @@ def audit(core):
     magic_options = item_rules['magicItemCreation']['effectsById']
     wondrous = item_rules['wondrousItemTables']
     wondrous_rows = wondrous['rowsById']
+    class_ability_bonus_types = {entry.get('bonusType') for record in classes
+                                 for ability in record.get('abilities') or ()
+                                 for entry in ability.get('effects') or ()
+                                 if isinstance(entry.get('bonusType'), str)}
+    racial_bonus_types = set()
+    for race in core['progression']['races']:
+        for field in ('saveBonuses', 'acBonuses', 'abilityCheckBonuses', 'dcBonuses',
+                      'attackBonuses', 'skillBonuses'):
+            for trait in race['own'].get(field) or ():
+                if isinstance(trait.get('bonusType'), str):
+                    racial_bonus_types.add(trait['bonusType'])
+    gained_level_drift = []
+    for record in classes:
+        first_mention = {}
+        for row in record['progression']:
+            for special in row.get('special') or ():
+                ability_id = special.get('abilityId')
+                if ability_id and ability_id not in first_mention:
+                    first_mention[ability_id] = row['level']
+        for ability in record.get('abilities') or ():
+            gained = ability.get('gainedLevel')
+            if gained is not None and gained < first_mention.get(ability['id'], gained):
+                gained_level_drift.append(f"{record['id']}:{ability['id']}")
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
                                       - core['mechanics']['bonusTypesById'].keys()),
+        'classAbilityBonusTypeCatalogDrift': sorted((class_ability_bonus_types | racial_bonus_types)
+                                                    - {'untyped'}
+                                                    - core['mechanics']['bonusTypesById'].keys()),
+        'classAbilityGainedLevelDrift': gained_level_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value
@@ -108,6 +137,12 @@ def audit(core):
                                      != core['mechanics']['timing']['secondsByUnit'].get(unit)}),
         'physicalDamageTypesMismatch': sorted(set(damage_types.PHYSICAL)
                                               ^ set(core['mechanics']['physicalDamageTypesById'])),
+        'domainAlignmentRequirementDrift': sorted(
+            record['id'] for record in core['magic']['domains']
+            if record.get('alignmentRequirement', {}).get('orderAxis')
+            != domain_prerequisites(lines('DOMAINS.txt')).get(record['name'].casefold(), {}).get('orderAxis')
+            or record.get('alignmentRequirement', {}).get('moralAxis')
+            != domain_prerequisites(lines('DOMAINS.txt')).get(record['name'].casefold(), {}).get('moralAxis')),
         'danglingAlignmentAxisIds': sorted(
             {axis for entry in core['mechanics']['alignmentsById'].values()
              for axis in (entry['orderAxis'], entry['moralAxis']) if axis != 'neutral'}

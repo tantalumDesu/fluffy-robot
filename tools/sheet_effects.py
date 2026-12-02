@@ -19,6 +19,10 @@ BONUS_TYPES = {
     'insight': dict(stacking='highest-same-type', countsOnTouch=True),
     'profane': dict(stacking='highest-same-type', countsOnTouch=True),
     'sacred': dict(stacking='highest-same-type', countsOnTouch=True),
+    # Racial-trait and size-modifier bonuses (dwarf poison saves, elf enchantment
+    # saves, size AC/attack adjustments). Published into core mechanics.
+    'racial': dict(stacking='highest-same-type', countsOnTouch=True),
+    'size': dict(stacking='highest-same-type', countsOnTouch=True),
 }
 
 

@@ -435,3 +435,291 @@ conditional favored classes. The campaign default is now ON
 explicit direction, with the per-group `disabledOptionIds` opt-out remaining the
 turn-off mechanism; `enabled=False` also overrides per call for one-shot
 campaigns that pre-adjust awards themselves.
+
+### Class-ability wiring audit (with racial and feat coherence)
+
+The class-ability corpus (301 abilities, 170 distinct ids, 46 shared with epic
+continuations) is well-typed against a 28-kind effect-target taxonomy, but the
+repo's own `effects.applicationPolicy` — class-ability effects auto-apply as
+recipient sheet numbers only, everything else is player/DM adjudication — was
+only partially honored. This pass wires the deterministic half and surfaces the
+situational half.
+
+Now applied by the sheet: monk AC bonus (Wisdom + table ladder, gated on
+unarmored/unshielded/unencumbered, applies to touch AC per canon) and monk fast
+movement from the same gate (MONK.txt line 70); barbarian fast movement
+(persist through medium armor, lost in heavy armor or a heavy load, BARBARIAN.txt
+"Fast Movement (Ex)"); dwarven-defender AC bonus as a dodge bonus (prestige txt
+"AC Bonus (Ex): ... a dodge bonus"); paladin divine grace and blackguard dark
+blessing (positive Charisma to all saves); monk diamond soul (10 + monk level
+SR); duelist improved reaction initiative; dragon-disciple Strength/
+Constitution/Intelligence boosts (cumulative typed ladders), natural armor, and
+apotheosis (with blindsense and low-light into a new `senses` sheet field);
+racial senses (darkvision/low-light); halfling +1 all saves as unconditional
+racial bonuses; dwarf +2 vs poison/spells/spell-like effects as context-gated
+modifiers on the established `saveAgainst` vocabulary; dwarf +4 dodge vs giants
+gated on `attackerCreatureType`; conditional racial traits (stability, gnome
+illusion DCs, orc/goblinoid attack bonuses) and every conditional class-ability
+effect as `situationalBonuses` adjudication rows. The bonus-type catalog gains
+`racial` and `size` (declared by 30 racial traits but previously absent from the
+14-type stacking catalog). Weapon familiarity is honored: dwarf fighters are
+proficient with dwarven waraxes/urgroshes and gnome fighters with hooked
+hammers, matched plural-tolerantly against item names; a dwarf commoner is not.
+
+Feat coherence: a canonical `feature_snapshot` now derives the feat-prerequisite
+snapshot from class data (gained features with the semantic aliases feat clauses
+use — turning keys, `smite` from smite evil/good, `elemental-wild-shape` at
+druid 16 — sneak-attack dice summed across classes per the multiclass stacking
+note, rage uses from the usage table, favored-enemy count, arcane casting,
+maximum normal spellcasting, metamagic count), and `derive_level_loss_sheet`'s
+prerequisite audit consumes it, so post-loss revalidation no longer depends on
+callers hand-assembling class features. The multiclass turning rule
+(cleric + paladin, paladin counts at level − 3, from the declared
+`multiclass-feature-stacking` rule) finally has its consumer. Blackguard
+command-undead deliberately does not satisfy the turning feature keys: the
+transcribed stacking rule names cleric and paladin only.
+
+Data corrections, each anchored to its source line and now guarded by
+`audit_core.classAbilityGainedLevelDrift`: paladin smite evil, bard inspire
+courage, monk flurry of blows, monk AC bonus, arcane-trickster ranged
+legerdemain, and magewright spell mastery are 1st-level features whose
+transcribed `gainedLevel` lagged the class table's first mention; bard inspire
+greatness is 9th (12 → 9); blackguard smite good is 2nd (5 → 2). The audit also
+gains `classAbilityBonusTypeCatalogDrift` (explicit 'untyped' markers excepted).
+
+Two transcription quirks are recorded rather than fixed: the monk ability
+effects carry per-level ladder rows whose 'class level N' conditions drift from
+the table's AC column (the table column is authoritative and is what the sheet
+consumes), and the monk table's speed column is an absolute bonus ladder, so
+epic continuation rows extend it directly. Epilogue for completeness: epic
+classes contribute their own progression columns (epic-monk AC/speed) through
+the same table path, and prestige entry requirements remain advisory per the
+prior audit note.
+
+### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
+
+The follower stack was audited end to end: animal companions with their
+alternative options, the paladin special-mount package with non-core candidates,
+familiars and improved-familiar prerequisites (including followers that can
+serve as mounts), and purchased animals as mounts or beasts of burden.
+
+Gaps closed. Standalone Improved Familiar records whose only record was a stat
+block (worg, hippogriff, howler, winter-wolf) now carry typed numbers
+(abilityScores, saves, hit dice and HP, BAB/grapple, land speed, carrying
+capacity when the block states one), so mount projection works for familiars
+that can serve as mounts; a build-time check raises if a mount-flagged Improved
+Familiar lacks any of them. The paladin alternative-mount gate was a hardcoded
+name list; it is now a capability check on the parsed mount sheet (hit dice,
+HP, BAB, grapple, saves all present), which admits the flagged-and-confirmed
+griffon, pegasus, giant eagle owl, and hippogriff while still rejecting any
+candidate whose profile cannot support the special-mount package. Confirmation
+for approval-tier mounts remains mandatory.
+
+Purchases. UNUSUAL MOUNTS.txt prices (griffon egg 3,500 gp / young 7,000 with a
+1,500 gp trainer; pegasus 2,000 / 3,000 with 1,000; giant owl 2,500 / 4,000 with
+1,000) and the IMPROVED FAMILIARS.txt hippogriff block (2,000 / 3,000 with
+1,000) are now a typed `unusualMountPurchasesById` catalog carrying stage,
+prices, the creature's rearing DC (25), weeks (6), and the friendly-attitude
+requirement where the source states it (griffon, pegasus, giant owl; the
+hippogriff text does not). The pegasus entries record the canon rider
+restriction (serves a good or neutral master). Ordinary stock (horses, ponies,
+warhorses, donkeys, mules, oxen) keeps its existing purchase-item path.
+
+New `mount_candidates` summarizes every mount-flagged creature for one rider:
+size gate, saddle family, suitability, and per-mode prerequisites — purchase
+records, paladin tier (level gate + approval requirement), animal-companion
+class gate with effective druid level, and improved-familiar eligibility
+(feat, caster level, BAB, two-axis alignment) computed from a caller snapshot.
+Unlisted facts surface as needs-review, never as silent exclusion.
+
+Recorded, not changed: the worg is Medium — campaign-owner double-checked
+against the Monster Manual, matching the transcription — and the engine's
+larger-than-rider rule correctly admits a Small rider (gnome, goblin) at one
+size step, pinned by test; a Medium rider is rightly blocked. The hippogriff
+block lists no fly speed, so its flight shows as not-listed; both follow the
+transcribed canon and are the table's call otherwise. Familiar advancement
+(natural armor, Intelligence per master level, half master HP, master BAB and
+saves, SR at effective 11, cumulative specials, improved-familiar
+speak-with-kind exclusion) was verified as already implemented and is now
+pinned by the follower tests. `check_improved_familiar` remains the standalone
+acquisition gate (play-by-post acquisition is caller-driven), now reachable
+through `mount_candidates` for the mount-capable subset.
+
+
+## Domains: alignment prerequisites and cleric selection (2026-12-01)
+
+The canon `DOMAINS.txt` carried no prerequisites; each domain now states one
+line where a requirement was chosen, and ungated blocks stay silent — the
+silence itself is the ruling that those domains carry no alignment
+requirement. Every domain record still receives a typed requirement (neutral on
+both axes when the text is silent) so a single evaluator covers all 39.
+
+One-step rule: an axis passes when the values match or either side is neutral —
+the same per-axis semantics `check_improved_familiar` uses — and a
+neutral-on-both-axes requirement therefore passes all nine standard
+alignments. Consequence worth naming: a requirement on one axis with a neutral
+other axis (Death: lawful/neutral) is satisfied by the neutral-order
+alignments as well (NG, NE pass Death; CG/CN are barred). The stricter
+deity-style reading ("one step on at most one axis", which would bar NG from
+Death but also bar CG/CE from neutral requirements) was rejected because it
+would contradict the neutral-requirement pin.
+
+Decision table (one step of the listed alignment on the stated axes):
+
+| Domain | Requirement | Basis |
+| --- | --- | --- |
+| Chaos | chaotic (order) | Canon: CLERIC.txt "matches that domain", one step |
+| Evil | evil (moral) | Canon, one step |
+| Good | good (moral) | Canon, one step |
+| Law | lawful (order) | Canon, one step |
+| Death | lawful and neutral | Ruling |
+| Undeath | evil | Ruling |
+| Tyranny | lawful and evil | Ruling |
+| Hatred | chaotic and evil | Ruling |
+| Inquisition | lawful | Ruling |
+| Trickery | chaotic | Ruling |
+| Sun | good | Ruling |
+| Healing | good | Ruling |
+| Community | good | Spell-list character |
+| Destruction | evil | Spell-list character |
+| Nobility | lawful | Spell-list character |
+| Liberation | good | Spell-list character |
+| Protection | good | Spell-list character |
+
+The remaining 22 domains (air, animal, charm, earth, fate, fire, knowledge,
+luck, magic, oracle, planning, plant, rune, skalykind, storm, strength,
+summoner, travel, war, water, wealth, weather) carry silent canon text and a
+neutral requirement in data. The engine never stores or checks deity names
+(campaign-agnostic), but a cleric always has a deity in this campaign: the
+deity's alignment and domains are derived backwards from the cleric's choices
+(alignment within one step, recorded domains as the deity's), so enforcing the
+cleric's alignment and domains enforces the deity relationship. The
+`deityKnown` alignment fact confirms that derived context exists — it is not
+the CLERIC.txt "not devoted to a particular deity" option; a cleric level
+cannot be recorded without it.
+
+Wiring: `tools/organize_core.py` stamps the requirements at build time (source
+line anchored); `tools/domain_selection.py` parses the canon lines, evaluates
+selections, and exposes `recorded_domains`/`domain_spell_levels` for consumers;
+`tools/level_choices.py` requires exactly two distinct validated domains with
+the first cleric level and refuses `domains` on any other level;
+`tools/drain_history.py` prunes/restores `domainsByLevel` with the level
+machinery and revalidates surviving picks (loud, never substituted) in
+`projected_level_grants`. The casting pool (`pool='domain'`) still validates
+`spell['domains']` membership per cast. Regression tests: `tools/test_domain_selection.py`.
+
+
+## Mid-game alignment changes (2026-12-01)
+
+Alignment was already evaluated at level selection (`alignmentByLevel` facts
+per level, checked at selection only) and for spell descriptors at cast time,
+but nothing applied a change between levels. A character now carries a live
+alignment state: `alignment`, `alignmentFacts` (deity context), `fallenClassIds`
+(persistent locks awaiting atonement), and an append-only
+`alignmentChangeHistory`. Selection-time facts are never rewritten — each level
+keeps the facts it was selected under, matching the established
+"history checks alignment at selection only" behavior.
+
+`tools/alignment_change.py` provides the operations. `change_character_alignment`
+re-evaluates every recorded class against the typed consequences catalog
+(anchored to PALADIN.txt/CLERIC.txt/DRUID.txt/BARBARIAN.txt/BARD.txt/MONK.txt
+and the prestige ethos lines): paladin and druid fall into atonement locks,
+cleric locks on conduct events, monk/bard keep features but cannot advance,
+barbarian loses rage only, prestige ethos classes are suppressed while
+incompatible and restore automatically on a compatible alignment.
+`commit_atonement` clears one lock only when the live alignment can support the
+class; `alignment_status_report` summarizes; `live_alignment_facts` feeds
+casting/sheet consumers.
+
+Repercussions wired (all automatic, no caller bookkeeping):
+advancement — `record_level_choices` defaults to the live alignment when the
+caller passes no explicit facts, so a lawful barbarian cannot gain barbarian
+levels; casting — `plan_cast` refuses a fallen-locked class outright and
+refuses suppressed prestige classes when the passed alignment is ineligible;
+sheet — `class_sheet_modifiers` drops a fallen class's contributions entirely
+(divine grace etc.) and skips suppressed prestige classes; turning — fallen
+cleric/paladin levels stop contributing to the turning pool; rage — a lawful
+barbarian has zero rage uses, restored automatically on becoming non-lawful;
+animal companions — fallen or barred classes contribute neither access nor
+effective druid level; paladin mount service already consumed the fallen flag
+and now also receives it from the same state.
+
+Rulings recorded (no canon line exists):
+1. A cleric whose live alignment no longer satisfies his recorded domain
+   prerequisites is locked behind atonement with the cleric conduct policy
+   (`retain-armor-shield-simple-weapons`) — the domain commitment is treated as
+   the standing spiritual obligation the CLERIC.txt violation rule covers.
+2. Atonement for that cleric additionally requires the recorded domains to be
+   valid under the live alignment (rededication); the engine never re-picks or
+   rewrites domains silently.
+3. The sheet's `alignment_id` is normalized to the catalog keys
+   (case-insensitive, unknown ids fail closed). This fixes a latent mount-gate
+   bug that compared a lowercase `'lg'` literal against mixed-case callers.
+
+Level-loss interactions compose: locks live outside the level ledger, so drain
+and permanent loss flows are untouched; the domain revalidation added with
+domain prerequisites still keys on per-level selection facts, so a live
+alignment change conflicts through the lock rather than the ledger.
+
+Canonified (2026-12-01): the alignment house rulings above are now recorded in
+RULES.txt as "Campaign House Rules: Alignment" (one-step-alignment-rule,
+cleric-deities, dm-driven-alignment-changes, cleric-domain-conduct) —
+prose entries without typed JSON records, per that file's convention; the
+implementation remains the code paths and typed domain requirements described
+in the earlier sections.
+
+Ruling corrected same day by the campaign owner: the original rule 2
+("no-deity-enforcement") wrongly implied the CLERIC.txt "not devoted to a
+particular deity" option. The campaign ruling is that a cleric always has a
+deity; the campaign supplies the name, and the engine derives the deity's
+mechanical substance backwards from the cleric — alignment within one step (a
+neutral cleric requires a neutral deity) and the two recorded domains standing
+as the deity's domains. RULES.txt now records this as `cleric-deities`, and
+the engine's existing requirement that a cleric level be recorded with an
+established deity context (`deityKnown`, or an explicit `deityAlignmentId`)
+is the mechanical form of "a cleric has to have a deity" — pinned by
+test_cleric_requires_an_established_deity_context.
+
+Refined by the campaign owner: the deity's *name and domain list are DM fiat* —
+the pantheon belongs to the campaign and is never stored or validated by the
+engine. The cleric's choices derive the constraints only.
+`cleric_deity_prompt(core, character)` (in `tools/domain_selection.py`) returns
+the DM-facing feedback: the cleric's alignment and recorded domains, the deity
+alignment candidates permitted by the CLERIC.txt one-step deity rule
+(LG/NG/CG/N for a Neutral Good cleric; exactly N for a neutral cleric), the
+required domains, and a display prompt asking the DM to pick or invent the
+deity. It is a pure dialogue in the rule-dialogues sense — it never mutates
+state; the DM's decision is confirmed through the existing deity-known fact or
+an explicit deity alignment. Candidate enumeration reuses
+`class_alignment_status`, so the prompt and level-up validation can never
+disagree. Pinned by ClericDeityPromptTest.
+
+Balance note (2026-12-01, analysis recorded not changed): across the 39-domain
+catalog the one-step rule gives every alignment at least the 22 ungated
+domains; the gated 17 spread from 6 (CE) to 17 (N). Full counts:
+N 39, LN 36, NG/CN 34, NE 33, LG 32, CG/LE 30, CE 28. The gradient is
+axis-block-driven, not per-domain fiat: evil alignments lose the six
+good-moral domains (community, healing, liberation, protection, sun, good —
+the largest single block), chaotic alignments lose the four law-axis domains
+(death, inquisition, law, nobility), and CE compounds both plus tyranny,
+keeping only chaos, trickery, destruction, evil, undeath, hatred. LN is the
+richest non-neutral because its neutral moral axis passes the good-moral
+block. Count vs power is not equated: CE keeps destruction, undeath, hatred,
+and evil, which carry the heavy offensive domain spells, and a cleric picks
+only two domains, so the functional loss is narrower than the raw count.
+`domain_choice_counts(core)` derives the matrix from the shipped evaluator so
+it cannot drift from the canon requirements (pinned by DomainBalanceTest).
+If the campaign wants a flatter spread, the lever is fiat-gating further
+ungated domains; no change was made without direction.
+
+Feed-through to alignment-based sheet effects: everything keyed on the
+character's own alignment consumes the live state through `alignment_id` and
+`fallen_class_ids` sheet inputs — wielded holy/unholy/axiomatic/anarchic
+weapons impose a negative level only on an opposed wielder (so converting
+changes it immediately), stunned opposed weapons drop by the same tags, class
+sheet numbers/turning/rage/companions/mount service follow the lock state, and
+`plan_cast` descriptor checks follow the live alignment. Effects keyed on the
+other side (protection-from-evil's deflection/resistance require an evil
+source, aligned burst damage keys on the target, holy weapons' bonus damage
+keys on the target) are combat-context properties and are intentionally
+unaffected by the character's own change. Pinned by test_alignment_change.

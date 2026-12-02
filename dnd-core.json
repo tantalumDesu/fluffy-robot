@@ -3806,7 +3806,7 @@
             "id": "inspire-courage",
             "name": "Inspire Courage",
             "abilityType": "Su",
-            "gainedLevel": 8,
+            "gainedLevel": 1,
             "description": "A bard with 3 or more ranks in a Perform skill can use song or poetics to inspire courage in his allies (including himself), bolstering them against fear and improving their combat abilities. To be affected, an ally must be able to hear the bard sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls. At 8th level, and every six bard levels thereafter, this bonus increases by 1 (+2 at 8th, +3 at 14th, and +4 at 20th). Inspire courage is a mind-affecting ability.",
             "effects": [
               {
@@ -4148,7 +4148,7 @@
             "id": "inspire-greatness",
             "name": "Inspire Greatness",
             "abilityType": "Su",
-            "gainedLevel": 12,
+            "gainedLevel": 9,
             "description": "A bard of 9th level or higher with 12 or more ranks in a Perform skill can use music or poetics to inspire greatness in himself or a single willing ally within 30 feet, granting him or her extra fighting capability. For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th). To inspire greatness, a bard must sing and an ally must hear him sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves. The bonus Hit Dice count as regular Hit Dice for determining the effect of spells that are Hit Dice dependant. Inspire greatness is a mind-affecting ability.",
             "effects": [
               {
@@ -14408,7 +14408,7 @@
             "id": "ac-bonus",
             "name": "AC Bonus",
             "abilityType": "Ex",
-            "gainedLevel": 5,
+            "gainedLevel": 1,
             "description": "When unarmored and unencumbered, the monk adds her Wisdom bonus (if any) to her AC. In addition, a monk gains a +1 bonus to AC at 5th level. This bonus increases by 1 for every five monk levels thereafter (+2 at 10th, +3 at 15th, and +4 at 20th level).\n\nThese bonuses to AC apply even against touch attacks or when the monk is flat-footed. She loses these bonuses when she is immobilized or helpless, when she wears any armor, when she carries a shield, or when she carries a medium or heavy load.",
             "effects": [
               {
@@ -14870,7 +14870,7 @@
             "id": "flurry-of-blows",
             "name": "Flurry of Blows",
             "abilityType": "Ex",
-            "gainedLevel": 9,
+            "gainedLevel": 1,
             "description": "When unarmored, a monk may strike with a flurry of blows at the expense of accuracy. When doing so, she may make one extra attack in a round at her highest base attack bonus, but this attack takes a -2 penalty, as does each other attack made that round. The resulting modified base attack bonuses are shown in the Flurry of Blows Attack Bonus column on Table: The Monk. This penalty applies for 1 round, so it also affects attacks of opportunity the monk might make before her next action. When a monk reaches 5th level, the penalty lessens to -1, and at 9th level it disappears. A monk must use a full attack action to strike with a flurry of blows.\n\nWhen using flurry of blows, a monk may attack only with unarmed strikes or with special monk weapons (kama, nunchaku, quarterstaff, sai, shuriken, and siangham). She may attack with unarmed strikes and special monk weapons interchangeably as desired. When using weapons as part of a flurry of blows, a monk applies her Strength bonus (not Str bonus x 1-1/2 or x 1/2) to her damage rolls for all successful attacks, whether she wields a weapon in one or both hands. The monk can't use any weapon other than a special monk weapon as part of a flurry of blows.\n\nIn the case of the quarterstaff, each end counts as a separate weapon for the purpose of using the flurry of blows ability. Even though the quarterstaff requires two hands to use, a monk may still intersperse unarmed strikes with quarterstaff strikes, assuming that she has enough attacks in her flurry of blows routine to do so.\n\nWhen a monk reaches 11th level, her flurry of blows ability improves. In addition to the standard single extra attack she gets from flurry of blows, she gets a second extra attack at her full base attack bonus.",
             "effects": [],
             "scaling": [
@@ -18591,7 +18591,7 @@
             "id": "spell-mastery",
             "name": "Spell Mastery",
             "abilityType": null,
-            "gainedLevel": 20,
+            "gainedLevel": 1,
             "description": "A magewright prepares spells as a wizard does, but does not need a spellbook to do so. Rather, a magewright's training emphasizes a small number of spells to such a great extent that he learns to prepare them without referring to a spellbook. A magewright begins play familiar with a number of spells (of any level he can cast) equal to his Intelligence modifier, exactly as though he had taken the Spell Mastery feat. Every time he gains access to a new spell level, and again at 20th level, he learns a number of new spells equal to his current Intelligence modifier, plus one 0-level spell.\n\nFor example, a 1st-level magewright with an Intelligence of 15 knows two spells, and might choose mending and magecraft. When he reaches 4th level, he increases his Intelligence to 16 and learns three more spells: detect magic, unseen servant, and make whole. At 8th level, he increases his Intelligence to 17 (which does not improve his Intelligence modifier) and learns three more spells: arcane lock, explosive runes, and glyph of warding.",
             "effects": [],
             "scaling": [
@@ -20015,7 +20015,7 @@
             "id": "smite-evil",
             "name": "Smite Evil",
             "abilityType": "Su",
-            "gainedLevel": 5,
+            "gainedLevel": 1,
             "description": "Once per day, a paladin may attempt to smite evil with one normal melee attack. She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level. If the paladin accidentally smites a creature that is not evil, the smite has no effect, but the ability is still used up for that day.\n\nAt 5th level, and at every five levels thereafter, the paladin may smite evil one additional time per day, as indicated on Table: The Paladin, to a maximum of five times per day at 20th level.",
             "effects": [
               {
@@ -22419,7 +22419,7 @@
             "id": "ranged-legerdemain",
             "name": "Ranged Legerdemain",
             "abilityType": null,
-            "gainedLevel": 9,
+            "gainedLevel": 1,
             "description": "An arcane trickster can perform one of the following class skills at a range of 30 feet: Disable Device, Open Lock, or Sleight of Hand. Working at a distance increases the normal skill check DC by 5, and an arcane trickster cannot take 10 on this check. Any object to be manipulated must weigh 5 pounds or less.\n\nAn arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher. He can make only one ranged legerdemain skill check each day, and only if he has at least 1 rank in the skill being used.",
             "effects": [
               {
@@ -25829,7 +25829,7 @@
             "id": "smite-good",
             "name": "Smite Good",
             "abilityType": "Su",
-            "gainedLevel": 5,
+            "gainedLevel": 2,
             "description": "Once a day, a blackguard of 2nd level or higher may attempt to smite good with one normal melee attack.\n\nHe adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level. If a blackguard accidentally smites a creature that is not good, the smite has no effect but it is still used up for that day.\n\nAt 5th level, and again at 10th level, a blackguard may smite good one additional time per day.",
             "effects": [
               {
@@ -157368,7 +157368,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "animal",
@@ -157461,7 +157466,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "chaos",
@@ -157560,7 +157570,15 @@
             "condition": "chaos spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 41
+          }
+        }
       },
       {
         "id": "charm",
@@ -157651,7 +157669,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "community",
@@ -157782,7 +157805,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 74
+          }
+        }
       },
       {
         "id": "death",
@@ -157873,7 +157904,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 91
+          }
+        }
       },
       {
         "id": "destruction",
@@ -157983,7 +158022,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 108
+          }
+        }
       },
       {
         "id": "earth",
@@ -158094,7 +158141,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "evil",
@@ -158193,7 +158245,15 @@
             "condition": "evil spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 141
+          }
+        }
       },
       {
         "id": "fate",
@@ -158291,7 +158351,12 @@
             "value": "immobilized",
             "raw": "if immobilized"
           }
-        ]
+        ],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "fire",
@@ -158402,7 +158467,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "good",
@@ -158501,7 +158571,15 @@
             "condition": "good spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 190
+          }
+        }
       },
       {
         "id": "hatred",
@@ -158611,7 +158689,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 207
+          }
+        }
       },
       {
         "id": "healing",
@@ -158721,7 +158807,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 224
+          }
+        }
       },
       {
         "id": "inquisition",
@@ -158832,7 +158926,15 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 241
+          }
+        }
       },
       {
         "id": "knowledge",
@@ -158944,7 +159046,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "law",
@@ -159043,7 +159150,15 @@
             "condition": "law spells"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 276
+          }
+        }
       },
       {
         "id": "liberation",
@@ -159134,7 +159249,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 293
+          }
+        }
       },
       {
         "id": "luck",
@@ -159225,7 +159348,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "magic",
@@ -159316,7 +159444,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "nobility",
@@ -159434,7 +159567,15 @@
             "value": "target can see & hear",
             "raw": "able to hear"
           }
-        ]
+        ],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 342
+          }
+        }
       },
       {
         "id": "oracle",
@@ -159544,7 +159685,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "planning",
@@ -159635,7 +159781,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "plant",
@@ -159748,7 +159899,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "protection",
@@ -159839,7 +159995,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 409
+          }
+        }
       },
       {
         "id": "rune",
@@ -159930,7 +160094,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "skalykind",
@@ -160044,7 +160213,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "storm",
@@ -160155,7 +160329,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "strength",
@@ -160246,7 +160425,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "summoner",
@@ -160339,7 +160523,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "sun",
@@ -160430,7 +160619,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "good",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 512
+          }
+        }
       },
       {
         "id": "travel",
@@ -160524,7 +160721,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "trickery",
@@ -160615,7 +160817,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "chaos",
+          "moralAxis": "neutral",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 549
+          }
+        }
       },
       {
         "id": "tyranny",
@@ -160706,7 +160916,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "law",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 566
+          }
+        }
       },
       {
         "id": "undeath",
@@ -160797,7 +161015,15 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "evil",
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 583
+          }
+        }
       },
       {
         "id": "war",
@@ -160888,7 +161114,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "water",
@@ -160999,7 +161230,12 @@
             "derivedBy": "generator"
           }
         ],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "wealth",
@@ -161090,7 +161326,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       },
       {
         "id": "weather",
@@ -161181,7 +161422,12 @@
           }
         ],
         "effects": [],
-        "gates": []
+        "gates": [],
+        "alignmentRequirement": {
+          "orderAxis": "neutral",
+          "moralAxis": "neutral",
+          "source": null
+        }
       }
     ],
     "schoolsById": {
@@ -178596,6 +178842,18 @@
         "countsOnTouch": true,
         "id": "sacred",
         "name": "Sacred"
+      },
+      "racial": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "racial",
+        "name": "Racial"
+      },
+      "size": {
+        "stacking": "highest-same-type",
+        "countsOnTouch": true,
+        "id": "size",
+        "name": "Size"
       }
     },
     "alignmentConsequencesByClassId": {
@@ -268537,6 +268795,25 @@
           "endLine": 131
         },
         "sizeId": "small",
+        "hitDiceText": "2d8 (9 hp)",
+        "hitPoints": 9,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "saves": {
+          "fort": 0,
+          "ref": 6,
+          "will": 0
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -3,
+        "initiative": 7,
+        "landSpeedFt": 100,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -268602,6 +268879,25 @@
           "endLine": 213
         },
         "sizeId": "medium",
+        "hitDiceText": "4d10 (22 hp)",
+        "hitPoints": 22,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 10,
+          "wis": 13,
+          "cha": 11
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 7,
+          "will": 4
+        },
+        "baseAttackBonus": 4,
+        "grappleBonus": 4,
+        "initiative": 3,
+        "landSpeedFt": 40,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "needs-review"
@@ -268651,6 +268947,25 @@
           "endLine": 293
         },
         "sizeId": "small",
+        "hitDiceText": "2d8 (9 hp)",
+        "hitPoints": 9,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "saves": {
+          "fort": 0,
+          "ref": 4,
+          "will": 0
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -3,
+        "initiative": 5,
+        "landSpeedFt": 50,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -268699,6 +269014,25 @@
           "endLine": 377
         },
         "sizeId": "small",
+        "hitDiceText": "1d8+1 (5 hp)",
+        "hitPoints": 5,
+        "abilityScores": {
+          "str": 13,
+          "dex": 14,
+          "con": 13,
+          "int": 6,
+          "wis": 10,
+          "cha": 9
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 4,
+          "will": 2
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -2,
+        "initiative": 2,
+        "landSpeedFt": 40,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -268749,6 +269083,25 @@
           "endLine": 460
         },
         "sizeId": "medium",
+        "hitDiceText": "4d8+4 (22 hp)",
+        "hitPoints": 22,
+        "abilityScores": {
+          "str": 13,
+          "dex": 13,
+          "con": 13,
+          "int": 6,
+          "wis": 10,
+          "cha": 6
+        },
+        "saves": {
+          "fort": 5,
+          "ref": 5,
+          "will": 4
+        },
+        "baseAttackBonus": 4,
+        "grappleBonus": 5,
+        "initiative": 5,
+        "landSpeedFt": 40,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "needs-review"
@@ -268798,6 +269151,34 @@
           "endLine": 540
         },
         "sizeId": "large",
+        "hitDiceText": "3d10+9 (25 hp)",
+        "hitPoints": 25,
+        "abilityScores": {
+          "str": 18,
+          "dex": 15,
+          "con": 16,
+          "int": 2,
+          "wis": 13,
+          "cha": 8
+        },
+        "saves": {
+          "fort": 6,
+          "ref": 5,
+          "will": 2
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": 11,
+        "initiative": 2,
+        "landSpeedFt": 50,
+        "carryingCapacity": {
+          "lightLb": 300,
+          "mediumLb": 600,
+          "heavyLb": 900,
+          "source": {
+            "file": "IMPROVED FAMILIARS.txt",
+            "line": 82
+          }
+        },
         "combatRidingTraining": {
           "dc": 25,
           "weeks": 6,
@@ -268876,6 +269257,35 @@
           "endLine": 625
         },
         "sizeId": "large",
+        "hitDiceText": "6d8+12 (39 hp)",
+        "hitPoints": 39,
+        "abilityScores": {
+          "str": 21,
+          "dex": 17,
+          "con": 15,
+          "int": 6,
+          "wis": 14,
+          "cha": 8
+        },
+        "saves": {
+          "fort": 7,
+          "ref": 8,
+          "will": 7
+        },
+        "baseAttackBonus": 6,
+        "grappleBonus": 15,
+        "initiative": 7,
+        "landSpeedFt": 60,
+        "carryingCapacity": {
+          "lightLb": 460,
+          "mediumLb": 920,
+          "heavyLb": 1380,
+          "dragLb": 6900,
+          "source": {
+            "file": "IMPROVED FAMILIARS.txt",
+            "line": 84
+          }
+        },
         "combatRidingTraining": {
           "dc": 25,
           "weeks": 6,
@@ -268951,6 +269361,25 @@
           "endLine": 700
         },
         "sizeId": "medium",
+        "hitDiceText": "2d10 (11 hp)",
+        "hitPoints": 11,
+        "abilityScores": {
+          "str": 11,
+          "dex": 14,
+          "con": 11,
+          "int": 6,
+          "wis": 12,
+          "cha": 13
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 5,
+          "will": 1
+        },
+        "baseAttackBonus": 2,
+        "grappleBonus": 2,
+        "initiative": 2,
+        "landSpeedFt": 40,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "needs-review"
@@ -269015,6 +269444,29 @@
           "endLine": 788
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 6,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -1,
+        "initiative": 7,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 60,
+          "maneuverability": "perfect"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269064,6 +269516,29 @@
           "endLine": 876
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 6,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -1,
+        "initiative": 7,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 50,
+          "maneuverability": "perfect"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269113,6 +269588,29 @@
           "endLine": 966
         },
         "sizeId": "small",
+        "hitDiceText": "3d8+6 (19 hp)",
+        "hitPoints": 19,
+        "abilityScores": {
+          "str": 17,
+          "dex": 8,
+          "con": 13,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 2,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -2,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 40,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269162,6 +269660,29 @@
           "endLine": 1054
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 4,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -2,
+        "initiative": 5,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 50,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269211,6 +269732,29 @@
           "endLine": 1142
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 6,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -2,
+        "initiative": 7,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 50,
+          "maneuverability": "perfect"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269260,6 +269804,29 @@
           "endLine": 1232
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 4,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -1,
+        "initiative": 5,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 50,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269309,6 +269876,29 @@
           "endLine": 1322
         },
         "sizeId": "small",
+        "hitDiceText": "3d8+6 (19 hp)",
+        "hitPoints": 19,
+        "abilityScores": {
+          "str": 14,
+          "dex": 10,
+          "con": 13,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 3,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -1,
+        "initiative": 0,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 40,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269358,6 +269948,29 @@
           "endLine": 1412
         },
         "sizeId": "small",
+        "hitDiceText": "3d8+6 (19 hp)",
+        "hitPoints": 19,
+        "abilityScores": {
+          "str": 17,
+          "dex": 8,
+          "con": 13,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 2,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": 2,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 40,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269407,6 +270020,29 @@
           "endLine": 1502
         },
         "sizeId": "small",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 4,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": 2,
+        "initiative": 5,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 50,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269456,6 +270092,29 @@
           "endLine": 1594
         },
         "sizeId": "small",
+        "hitDiceText": "3d8+6 (19 hp)",
+        "hitPoints": 19,
+        "abilityScores": {
+          "str": 14,
+          "dex": 10,
+          "con": 13,
+          "int": 6,
+          "wis": 11,
+          "cha": 15
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 3,
+          "will": 3
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": 1,
+        "initiative": 0,
+        "landSpeedFt": 30,
+        "flight": {
+          "speedFt": 40,
+          "maneuverability": "average"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269505,6 +270164,25 @@
           "endLine": 1655
         },
         "sizeId": "small",
+        "hitDiceText": "½d8 (2 hp)",
+        "hitPoints": 2,
+        "abilityScores": {
+          "str": 5,
+          "dex": 15,
+          "con": 10,
+          "int": null,
+          "wis": 10,
+          "cha": 2
+        },
+        "saves": {
+          "fort": 2,
+          "ref": 2,
+          "will": 0
+        },
+        "baseAttackBonus": 0,
+        "grappleBonus": -7,
+        "initiative": 2,
+        "landSpeedFt": 30,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269555,6 +270233,25 @@
           "endLine": 1723
         },
         "sizeId": "small",
+        "hitDiceText": "1d8+1 (5 hp)",
+        "hitPoints": 5,
+        "abilityScores": {
+          "str": 9,
+          "dex": 10,
+          "con": 14,
+          "int": null,
+          "wis": 10,
+          "cha": 2
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 0,
+          "will": 0
+        },
+        "baseAttackBonus": 0,
+        "grappleBonus": -4,
+        "initiative": 0,
+        "landSpeedFt": 30,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269618,6 +270315,25 @@
           "endLine": 1803
         },
         "sizeId": "small",
+        "hitDiceText": "1d8 (4 hp)",
+        "hitPoints": 4,
+        "abilityScores": {
+          "str": 7,
+          "dex": 17,
+          "con": 10,
+          "int": null,
+          "wis": 10,
+          "cha": 2
+        },
+        "saves": {
+          "fort": 2,
+          "ref": 3,
+          "will": 0
+        },
+        "baseAttackBonus": 0,
+        "grappleBonus": -6,
+        "initiative": 3,
+        "landSpeedFt": 30,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269668,6 +270384,29 @@
           "endLine": 1894
         },
         "sizeId": "tiny",
+        "hitDiceText": "2d12+2 (15 hp)",
+        "hitPoints": 15,
+        "abilityScores": {
+          "str": 6,
+          "dex": 15,
+          "con": 13,
+          "int": 10,
+          "wis": 12,
+          "cha": 10
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 5,
+          "will": 4
+        },
+        "baseAttackBonus": 2,
+        "grappleBonus": -8,
+        "initiative": 2,
+        "landSpeedFt": 15,
+        "flight": {
+          "speedFt": 60,
+          "maneuverability": "good"
+        },
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269732,6 +270471,25 @@
           "endLine": 1986
         },
         "sizeId": "tiny",
+        "hitDiceText": "3d8 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 8,
+          "dex": 17,
+          "con": 10,
+          "int": 10,
+          "wis": 12,
+          "cha": 14
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 6,
+          "will": 4
+        },
+        "baseAttackBonus": 3,
+        "grappleBonus": -5,
+        "initiative": 7,
+        "landSpeedFt": 20,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269797,6 +270555,25 @@
           "endLine": 2075
         },
         "sizeId": "small",
+        "hitDiceText": "2d10+2 (13 hp)",
+        "hitPoints": 13,
+        "abilityScores": {
+          "str": 10,
+          "dex": 15,
+          "con": 13,
+          "int": 2,
+          "wis": 12,
+          "cha": 6
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 5,
+          "will": 1
+        },
+        "baseAttackBonus": 2,
+        "grappleBonus": -2,
+        "initiative": 6,
+        "landSpeedFt": 40,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "needs-review"
@@ -269846,6 +270623,25 @@
           "endLine": 2146
         },
         "sizeId": "tiny",
+        "hitDiceText": "1d10 (5 hp)",
+        "hitPoints": 5,
+        "abilityScores": {
+          "str": 3,
+          "dex": 19,
+          "con": 10,
+          "int": 1,
+          "wis": 12,
+          "cha": 6
+        },
+        "saves": {
+          "fort": 2,
+          "ref": 6,
+          "will": 1
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -11,
+        "initiative": 4,
+        "landSpeedFt": 10,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269883,6 +270679,25 @@
         ],
         "adjudicationText": "The familiar does not have Kiss; ignore it in the retained base stat block.",
         "sizeId": "small",
+        "hitDiceText": "1d8+1 (5 hp)",
+        "hitPoints": 5,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 5,
+          "wis": 12,
+          "cha": 8
+        },
+        "saves": {
+          "fort": 3,
+          "ref": 3,
+          "will": 3
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -3,
+        "initiative": 1,
+        "landSpeedFt": 30,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269950,6 +270765,25 @@
           "endLine": 2332
         },
         "sizeId": "small",
+        "hitDiceText": "2d8+2 (11 hp)",
+        "hitPoints": 11,
+        "abilityScores": {
+          "str": 14,
+          "dex": 10,
+          "con": 13,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "saves": {
+          "fort": 4,
+          "ref": 0,
+          "will": 0
+        },
+        "baseAttackBonus": 1,
+        "grappleBonus": -1,
+        "initiative": 0,
+        "landSpeedFt": 20,
         "mountProfile": {
           "saddleFamily": "exotic",
           "suitability": "needs-review",
@@ -269998,6 +270832,25 @@
           "endLine": 2423
         },
         "sizeId": "large",
+        "hitDiceText": "6d10+18 (51 hp)",
+        "hitPoints": 51,
+        "abilityScores": {
+          "str": 18,
+          "dex": 13,
+          "con": 16,
+          "int": 9,
+          "wis": 13,
+          "cha": 10
+        },
+        "saves": {
+          "fort": 8,
+          "ref": 6,
+          "will": 3
+        },
+        "baseAttackBonus": 6,
+        "grappleBonus": 14,
+        "initiative": 5,
+        "landSpeedFt": 50,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "needs-review"
@@ -270048,6 +270901,25 @@
           "endLine": 2500
         },
         "sizeId": "medium",
+        "hitDiceText": "4d10+8 (30 hp)",
+        "hitPoints": 30,
+        "abilityScores": {
+          "str": 17,
+          "dex": 15,
+          "con": 15,
+          "int": 6,
+          "wis": 14,
+          "cha": 10
+        },
+        "saves": {
+          "fort": 6,
+          "ref": 6,
+          "will": 3
+        },
+        "baseAttackBonus": 4,
+        "grappleBonus": 7,
+        "initiative": 2,
+        "landSpeedFt": 50,
         "mountProfile": {
           "saddleFamily": "standard",
           "suitability": "suitable"
@@ -270519,6 +271391,136 @@
       }
     ],
     "paladinMountInitialTrainingPurposeId": "combat-riding",
+    "unusualMountPurchasesById": {
+      "griffon-egg": {
+        "id": "griffon-egg",
+        "creatureId": "griffon",
+        "stage": "egg",
+        "name": "Griffon egg",
+        "priceCp": 350000,
+        "trainerFeeCp": 150000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 74
+        }
+      },
+      "griffon-young": {
+        "id": "griffon-young",
+        "creatureId": "griffon",
+        "stage": "young",
+        "name": "Griffon young",
+        "priceCp": 700000,
+        "trainerFeeCp": 150000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 74
+        }
+      },
+      "pegasus-egg": {
+        "id": "pegasus-egg",
+        "creatureId": "pegasus",
+        "stage": "egg",
+        "name": "Pegasus egg",
+        "priceCp": 200000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "masterMoralAxes": [
+          "good",
+          "neutral"
+        ],
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 159
+        }
+      },
+      "pegasus-young": {
+        "id": "pegasus-young",
+        "creatureId": "pegasus",
+        "stage": "young",
+        "name": "Pegasus young",
+        "priceCp": 300000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "masterMoralAxes": [
+          "good",
+          "neutral"
+        ],
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 159
+        }
+      },
+      "owl-giant-egg": {
+        "id": "owl-giant-egg",
+        "creatureId": "owl-giant",
+        "stage": "egg",
+        "name": "Owl, Giant egg",
+        "priceCp": 250000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 300
+        }
+      },
+      "owl-giant-young": {
+        "id": "owl-giant-young",
+        "creatureId": "owl-giant",
+        "stage": "young",
+        "name": "Owl, Giant chick",
+        "priceCp": 400000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": true,
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 300
+        }
+      },
+      "hippogriff-egg": {
+        "id": "hippogriff-egg",
+        "creatureId": "hippogriff",
+        "stage": "egg",
+        "name": "Hippogriff egg",
+        "priceCp": 200000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": false,
+        "source": {
+          "file": "IMPROVED FAMILIARS.txt",
+          "line": 529
+        }
+      },
+      "hippogriff-young": {
+        "id": "hippogriff-young",
+        "creatureId": "hippogriff",
+        "stage": "young",
+        "name": "Hippogriff young",
+        "priceCp": 300000,
+        "trainerFeeCp": 100000,
+        "trainingDc": 25,
+        "trainingWeeks": 6,
+        "requiresFriendly": false,
+        "source": {
+          "file": "IMPROVED FAMILIARS.txt",
+          "line": 529
+        }
+      }
+    },
     "paladinMountEpic": {
       "interval": 5,
       "afterLevel": 20,
@@ -324011,195 +325013,407 @@
         "kind": "reference",
         "corePath": "/magic/domains/0"
       },
+      "magic.domains/air/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/0/alignmentRequirement"
+      },
       "magic.domains/animal": {
         "title": "Animal",
         "kind": "reference",
         "corePath": "/magic/domains/1"
+      },
+      "magic.domains/animal/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/1/alignmentRequirement"
       },
       "magic.domains/chaos": {
         "title": "Chaos",
         "kind": "reference",
         "corePath": "/magic/domains/2"
       },
+      "magic.domains/chaos/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/2/alignmentRequirement",
+        "sourcePath": "/magic/domains/2/alignmentRequirement/source"
+      },
       "magic.domains/charm": {
         "title": "Charm",
         "kind": "reference",
         "corePath": "/magic/domains/3"
+      },
+      "magic.domains/charm/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/3/alignmentRequirement"
       },
       "magic.domains/community": {
         "title": "Community",
         "kind": "reference",
         "corePath": "/magic/domains/4"
       },
+      "magic.domains/community/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/4/alignmentRequirement",
+        "sourcePath": "/magic/domains/4/alignmentRequirement/source"
+      },
       "magic.domains/death": {
         "title": "Death",
         "kind": "reference",
         "corePath": "/magic/domains/5"
+      },
+      "magic.domains/death/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/5/alignmentRequirement",
+        "sourcePath": "/magic/domains/5/alignmentRequirement/source"
       },
       "magic.domains/destruction": {
         "title": "Destruction",
         "kind": "reference",
         "corePath": "/magic/domains/6"
       },
+      "magic.domains/destruction/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/6/alignmentRequirement",
+        "sourcePath": "/magic/domains/6/alignmentRequirement/source"
+      },
       "magic.domains/earth": {
         "title": "Earth",
         "kind": "reference",
         "corePath": "/magic/domains/7"
+      },
+      "magic.domains/earth/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/7/alignmentRequirement"
       },
       "magic.domains/evil": {
         "title": "Evil",
         "kind": "reference",
         "corePath": "/magic/domains/8"
       },
+      "magic.domains/evil/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/8/alignmentRequirement",
+        "sourcePath": "/magic/domains/8/alignmentRequirement/source"
+      },
       "magic.domains/fate": {
         "title": "Fate",
         "kind": "reference",
         "corePath": "/magic/domains/9"
+      },
+      "magic.domains/fate/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/9/alignmentRequirement"
       },
       "magic.domains/fire": {
         "title": "Fire",
         "kind": "reference",
         "corePath": "/magic/domains/10"
       },
+      "magic.domains/fire/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/10/alignmentRequirement"
+      },
       "magic.domains/good": {
         "title": "Good",
         "kind": "reference",
         "corePath": "/magic/domains/11"
+      },
+      "magic.domains/good/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/11/alignmentRequirement",
+        "sourcePath": "/magic/domains/11/alignmentRequirement/source"
       },
       "magic.domains/hatred": {
         "title": "Hatred",
         "kind": "reference",
         "corePath": "/magic/domains/12"
       },
+      "magic.domains/hatred/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/12/alignmentRequirement",
+        "sourcePath": "/magic/domains/12/alignmentRequirement/source"
+      },
       "magic.domains/healing": {
         "title": "Healing",
         "kind": "reference",
         "corePath": "/magic/domains/13"
+      },
+      "magic.domains/healing/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/13/alignmentRequirement",
+        "sourcePath": "/magic/domains/13/alignmentRequirement/source"
       },
       "magic.domains/inquisition": {
         "title": "Inquisition",
         "kind": "reference",
         "corePath": "/magic/domains/14"
       },
+      "magic.domains/inquisition/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/14/alignmentRequirement",
+        "sourcePath": "/magic/domains/14/alignmentRequirement/source"
+      },
       "magic.domains/knowledge": {
         "title": "Knowledge",
         "kind": "reference",
         "corePath": "/magic/domains/15"
+      },
+      "magic.domains/knowledge/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/15/alignmentRequirement"
       },
       "magic.domains/law": {
         "title": "Law",
         "kind": "reference",
         "corePath": "/magic/domains/16"
       },
+      "magic.domains/law/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/16/alignmentRequirement",
+        "sourcePath": "/magic/domains/16/alignmentRequirement/source"
+      },
       "magic.domains/liberation": {
         "title": "Liberation",
         "kind": "reference",
         "corePath": "/magic/domains/17"
+      },
+      "magic.domains/liberation/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/17/alignmentRequirement",
+        "sourcePath": "/magic/domains/17/alignmentRequirement/source"
       },
       "magic.domains/luck": {
         "title": "Luck",
         "kind": "reference",
         "corePath": "/magic/domains/18"
       },
+      "magic.domains/luck/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/18/alignmentRequirement"
+      },
       "magic.domains/magic": {
         "title": "Magic",
         "kind": "reference",
         "corePath": "/magic/domains/19"
+      },
+      "magic.domains/magic/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/19/alignmentRequirement"
       },
       "magic.domains/nobility": {
         "title": "Nobility",
         "kind": "reference",
         "corePath": "/magic/domains/20"
       },
+      "magic.domains/nobility/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/20/alignmentRequirement",
+        "sourcePath": "/magic/domains/20/alignmentRequirement/source"
+      },
       "magic.domains/oracle": {
         "title": "Oracle",
         "kind": "reference",
         "corePath": "/magic/domains/21"
+      },
+      "magic.domains/oracle/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/21/alignmentRequirement"
       },
       "magic.domains/planning": {
         "title": "Planning",
         "kind": "reference",
         "corePath": "/magic/domains/22"
       },
+      "magic.domains/planning/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/22/alignmentRequirement"
+      },
       "magic.domains/plant": {
         "title": "Plant",
         "kind": "reference",
         "corePath": "/magic/domains/23"
+      },
+      "magic.domains/plant/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/23/alignmentRequirement"
       },
       "magic.domains/protection": {
         "title": "Protection",
         "kind": "reference",
         "corePath": "/magic/domains/24"
       },
+      "magic.domains/protection/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/24/alignmentRequirement",
+        "sourcePath": "/magic/domains/24/alignmentRequirement/source"
+      },
       "magic.domains/rune": {
         "title": "Rune",
         "kind": "reference",
         "corePath": "/magic/domains/25"
+      },
+      "magic.domains/rune/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/25/alignmentRequirement"
       },
       "magic.domains/skalykind": {
         "title": "Skalykind",
         "kind": "reference",
         "corePath": "/magic/domains/26"
       },
+      "magic.domains/skalykind/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/26/alignmentRequirement"
+      },
       "magic.domains/storm": {
         "title": "Storm",
         "kind": "reference",
         "corePath": "/magic/domains/27"
+      },
+      "magic.domains/storm/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/27/alignmentRequirement"
       },
       "magic.domains/strength": {
         "title": "Strength",
         "kind": "reference",
         "corePath": "/magic/domains/28"
       },
+      "magic.domains/strength/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/28/alignmentRequirement"
+      },
       "magic.domains/summoner": {
         "title": "Summoner",
         "kind": "reference",
         "corePath": "/magic/domains/29"
+      },
+      "magic.domains/summoner/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/29/alignmentRequirement"
       },
       "magic.domains/sun": {
         "title": "Sun",
         "kind": "reference",
         "corePath": "/magic/domains/30"
       },
+      "magic.domains/sun/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/30/alignmentRequirement",
+        "sourcePath": "/magic/domains/30/alignmentRequirement/source"
+      },
       "magic.domains/travel": {
         "title": "Travel",
         "kind": "reference",
         "corePath": "/magic/domains/31"
+      },
+      "magic.domains/travel/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/31/alignmentRequirement"
       },
       "magic.domains/trickery": {
         "title": "Trickery",
         "kind": "reference",
         "corePath": "/magic/domains/32"
       },
+      "magic.domains/trickery/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/32/alignmentRequirement",
+        "sourcePath": "/magic/domains/32/alignmentRequirement/source"
+      },
       "magic.domains/tyranny": {
         "title": "Tyranny",
         "kind": "reference",
         "corePath": "/magic/domains/33"
+      },
+      "magic.domains/tyranny/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/33/alignmentRequirement",
+        "sourcePath": "/magic/domains/33/alignmentRequirement/source"
       },
       "magic.domains/undeath": {
         "title": "Undeath",
         "kind": "reference",
         "corePath": "/magic/domains/34"
       },
+      "magic.domains/undeath/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/34/alignmentRequirement",
+        "sourcePath": "/magic/domains/34/alignmentRequirement/source"
+      },
       "magic.domains/war": {
         "title": "War",
         "kind": "reference",
         "corePath": "/magic/domains/35"
+      },
+      "magic.domains/war/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/35/alignmentRequirement"
       },
       "magic.domains/water": {
         "title": "Water",
         "kind": "reference",
         "corePath": "/magic/domains/36"
       },
+      "magic.domains/water/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/36/alignmentRequirement"
+      },
       "magic.domains/wealth": {
         "title": "Wealth",
         "kind": "reference",
         "corePath": "/magic/domains/37"
       },
+      "magic.domains/wealth/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/37/alignmentRequirement"
+      },
       "magic.domains/weather": {
         "title": "Weather",
         "kind": "reference",
         "corePath": "/magic/domains/38"
+      },
+      "magic.domains/weather/alignmentRequirement": {
+        "title": "Alignment requirement",
+        "kind": "reference",
+        "corePath": "/magic/domains/38/alignmentRequirement"
       },
       "magic.schoolsById": {
         "title": "Magic.schools by id",
@@ -331272,6 +332486,16 @@
         "title": "Sacred",
         "kind": "reference",
         "corePath": "/mechanics/bonusTypesById/sacred"
+      },
+      "mechanics.bonusTypesById/racial": {
+        "title": "Racial",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/racial"
+      },
+      "mechanics.bonusTypesById/size": {
+        "title": "Size",
+        "kind": "reference",
+        "corePath": "/mechanics/bonusTypesById/size"
       },
       "mechanics.alignmentConsequencesByClassId": {
         "title": "Mechanics.alignment consequences by class id",
@@ -373202,6 +374426,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/air-elemental-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/air-elemental-small/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/air-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/air-elemental-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/air-elemental-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/air-elemental-small/saves"
+      },
       "companions.improvedFamiliarOptionsById/air-elemental-small/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373237,6 +374471,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/blink-dog/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/blink-dog/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/blink-dog/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/blink-dog/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/blink-dog/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/blink-dog/saves"
+      },
       "companions.improvedFamiliarOptionsById/blink-dog/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373259,6 +374503,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/fire-elemental-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/fire-elemental-small/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/fire-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/fire-elemental-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/fire-elemental-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/fire-elemental-small/saves"
       },
       "companions.improvedFamiliarOptionsById/fire-elemental-small/mountProfile": {
         "title": "Mount profile",
@@ -373283,6 +374537,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/formian-worker/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/formian-worker/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/formian-worker/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/formian-worker/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/formian-worker/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/formian-worker/saves"
+      },
       "companions.improvedFamiliarOptionsById/formian-worker/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373306,6 +374570,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/hell-hound/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/hell-hound/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/hell-hound/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/hell-hound/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/hell-hound/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/hell-hound/saves"
+      },
       "companions.improvedFamiliarOptionsById/hell-hound/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373328,6 +374602,22 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/hippogriff/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/hippogriff/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/hippogriff/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/hippogriff/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/hippogriff/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/hippogriff/saves"
+      },
+      "companions.improvedFamiliarOptionsById/hippogriff/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/hippogriff/carryingCapacity",
+        "sourcePath": "/companions/improvedFamiliarOptionsById/hippogriff/carryingCapacity/source"
       },
       "companions.improvedFamiliarOptionsById/hippogriff/combatRidingTraining": {
         "title": "Combat riding training",
@@ -373358,6 +374648,22 @@
         "corePath": "/companions/improvedFamiliarOptionsById/howler/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/howler/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/howler/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/howler/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/howler/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/howler/saves"
+      },
+      "companions.improvedFamiliarOptionsById/howler/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/howler/carryingCapacity",
+        "sourcePath": "/companions/improvedFamiliarOptionsById/howler/carryingCapacity/source"
+      },
       "companions.improvedFamiliarOptionsById/howler/combatRidingTraining": {
         "title": "Combat riding training",
         "kind": "reference",
@@ -373387,6 +374693,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/krenshar/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/krenshar/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/krenshar/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/krenshar/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/krenshar/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/krenshar/saves"
+      },
       "companions.improvedFamiliarOptionsById/krenshar/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373409,6 +374725,21 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-air/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-air/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-air/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-air/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-air/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-air/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-air/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-air/flight"
       },
       "companions.improvedFamiliarOptionsById/mephit-air/mountProfile": {
         "title": "Mount profile",
@@ -373433,6 +374764,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-dust/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-dust/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/mephit-dust/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-dust/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-dust/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-dust/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-dust/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-dust/flight"
+      },
       "companions.improvedFamiliarOptionsById/mephit-dust/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373455,6 +374801,21 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-earth/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-earth/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-earth/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-earth/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-earth/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-earth/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-earth/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-earth/flight"
       },
       "companions.improvedFamiliarOptionsById/mephit-earth/mountProfile": {
         "title": "Mount profile",
@@ -373479,6 +374840,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-fire/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-fire/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/mephit-fire/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-fire/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-fire/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-fire/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-fire/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-fire/flight"
+      },
       "companions.improvedFamiliarOptionsById/mephit-fire/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373501,6 +374877,21 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-ice/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-ice/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ice/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ice/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ice/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ice/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ice/flight"
       },
       "companions.improvedFamiliarOptionsById/mephit-ice/mountProfile": {
         "title": "Mount profile",
@@ -373525,6 +374916,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-magma/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-magma/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/mephit-magma/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-magma/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-magma/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-magma/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-magma/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-magma/flight"
+      },
       "companions.improvedFamiliarOptionsById/mephit-magma/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373547,6 +374953,21 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-ooze/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-ooze/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ooze/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ooze/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ooze/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ooze/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-ooze/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-ooze/flight"
       },
       "companions.improvedFamiliarOptionsById/mephit-ooze/mountProfile": {
         "title": "Mount profile",
@@ -373571,6 +374992,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-salt/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-salt/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/mephit-salt/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-salt/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-salt/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-salt/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-salt/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-salt/flight"
+      },
       "companions.improvedFamiliarOptionsById/mephit-salt/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373593,6 +375029,21 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-steam/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-steam/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-steam/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-steam/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-steam/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-steam/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-steam/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-steam/flight"
       },
       "companions.improvedFamiliarOptionsById/mephit-steam/mountProfile": {
         "title": "Mount profile",
@@ -373617,6 +375068,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/mephit-water/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/mephit-water/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/mephit-water/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-water/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-water/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-water/saves"
+      },
+      "companions.improvedFamiliarOptionsById/mephit-water/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/mephit-water/flight"
+      },
       "companions.improvedFamiliarOptionsById/mephit-water/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373639,6 +375105,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/monstrous-centipede-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/monstrous-centipede-small/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/monstrous-centipede-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-centipede-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/monstrous-centipede-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-centipede-small/saves"
       },
       "companions.improvedFamiliarOptionsById/monstrous-centipede-small/mountProfile": {
         "title": "Mount profile",
@@ -373663,6 +375139,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/monstrous-scorpion-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/monstrous-scorpion-small/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/monstrous-scorpion-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-scorpion-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/monstrous-scorpion-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-scorpion-small/saves"
+      },
       "companions.improvedFamiliarOptionsById/monstrous-scorpion-small/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373685,6 +375171,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/monstrous-spider-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/monstrous-spider-small/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/monstrous-spider-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-spider-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/monstrous-spider-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/monstrous-spider-small/saves"
       },
       "companions.improvedFamiliarOptionsById/monstrous-spider-small/mountProfile": {
         "title": "Mount profile",
@@ -373709,6 +375205,21 @@
         "corePath": "/companions/improvedFamiliarOptionsById/pseudodragon/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/pseudodragon/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/pseudodragon/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/pseudodragon/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/pseudodragon/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/pseudodragon/saves"
+      },
+      "companions.improvedFamiliarOptionsById/pseudodragon/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/pseudodragon/flight"
+      },
       "companions.improvedFamiliarOptionsById/pseudodragon/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373731,6 +375242,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/quasit/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/quasit/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/quasit/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/quasit/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/quasit/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/quasit/saves"
       },
       "companions.improvedFamiliarOptionsById/quasit/mountProfile": {
         "title": "Mount profile",
@@ -373755,6 +375276,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/shocker-lizard/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/shocker-lizard/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/shocker-lizard/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/shocker-lizard/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/shocker-lizard/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/shocker-lizard/saves"
+      },
       "companions.improvedFamiliarOptionsById/shocker-lizard/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373778,6 +375309,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/stirge/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/stirge/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/stirge/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/stirge/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/stirge/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/stirge/saves"
+      },
       "companions.improvedFamiliarOptionsById/stirge/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373800,6 +375341,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/vargouille-without-kiss/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/vargouille-without-kiss/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/vargouille-without-kiss/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/vargouille-without-kiss/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/vargouille-without-kiss/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/vargouille-without-kiss/saves"
       },
       "companions.improvedFamiliarOptionsById/vargouille-without-kiss/mountProfile": {
         "title": "Mount profile",
@@ -373836,6 +375387,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/water-elemental-small/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/water-elemental-small/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/water-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/water-elemental-small/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/water-elemental-small/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/water-elemental-small/saves"
+      },
       "companions.improvedFamiliarOptionsById/water-elemental-small/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373859,6 +375420,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/winter-wolf/statBlockSource/file"
       },
+      "companions.improvedFamiliarOptionsById/winter-wolf/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/winter-wolf/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/saves"
+      },
       "companions.improvedFamiliarOptionsById/winter-wolf/mountProfile": {
         "title": "Mount profile",
         "kind": "reference",
@@ -373881,6 +375452,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/worg/statBlockSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/worg/statBlockSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/worg/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/worg/abilityScores"
+      },
+      "companions.improvedFamiliarOptionsById/worg/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/worg/saves"
       },
       "companions.improvedFamiliarOptionsById/worg/mountProfile": {
         "title": "Mount profile",
@@ -374040,6 +375621,59 @@
         "title": "Paladin mount initial training purpose id",
         "kind": "reference",
         "corePath": "/companions/paladinMountInitialTrainingPurposeId"
+      },
+      "companions.unusualMountPurchasesById": {
+        "title": "Companions.unusual mount purchases by id",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById"
+      },
+      "companions.unusualMountPurchasesById/griffon-egg": {
+        "title": "Griffon egg",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/griffon-egg",
+        "sourcePath": "/companions/unusualMountPurchasesById/griffon-egg/source"
+      },
+      "companions.unusualMountPurchasesById/griffon-young": {
+        "title": "Griffon young",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/griffon-young",
+        "sourcePath": "/companions/unusualMountPurchasesById/griffon-young/source"
+      },
+      "companions.unusualMountPurchasesById/pegasus-egg": {
+        "title": "Pegasus egg",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/pegasus-egg",
+        "sourcePath": "/companions/unusualMountPurchasesById/pegasus-egg/source"
+      },
+      "companions.unusualMountPurchasesById/pegasus-young": {
+        "title": "Pegasus young",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/pegasus-young",
+        "sourcePath": "/companions/unusualMountPurchasesById/pegasus-young/source"
+      },
+      "companions.unusualMountPurchasesById/owl-giant-egg": {
+        "title": "Owl, Giant egg",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/owl-giant-egg",
+        "sourcePath": "/companions/unusualMountPurchasesById/owl-giant-egg/source"
+      },
+      "companions.unusualMountPurchasesById/owl-giant-young": {
+        "title": "Owl, Giant chick",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/owl-giant-young",
+        "sourcePath": "/companions/unusualMountPurchasesById/owl-giant-young/source"
+      },
+      "companions.unusualMountPurchasesById/hippogriff-egg": {
+        "title": "Hippogriff egg",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/hippogriff-egg",
+        "sourcePath": "/companions/unusualMountPurchasesById/hippogriff-egg/source"
+      },
+      "companions.unusualMountPurchasesById/hippogriff-young": {
+        "title": "Hippogriff young",
+        "kind": "reference",
+        "corePath": "/companions/unusualMountPurchasesById/hippogriff-young",
+        "sourcePath": "/companions/unusualMountPurchasesById/hippogriff-young/source"
       },
       "companions.paladinMountEpic": {
         "title": "Companions.paladin mount epic",
@@ -374683,6 +376317,41 @@
           {
             "path": "/check/dc",
             "label": "Dc"
+          }
+        ]
+      },
+      "cleric-deity": {
+        "title": "Name this cleric’s deity (DM fiat)",
+        "kind": "projection",
+        "corePath": "/mechanics/alignmentsById",
+        "fields": [
+          {
+            "path": "/status",
+            "label": "Status"
+          },
+          {
+            "path": "/clericAlignmentName",
+            "label": "Cleric alignment name"
+          },
+          {
+            "path": "/domainNames",
+            "label": "Domain names"
+          },
+          {
+            "path": "/deity/alignmentCandidates",
+            "label": "Alignment candidates"
+          },
+          {
+            "path": "/deity/requiredDomainIds",
+            "label": "Required domain ids"
+          },
+          {
+            "path": "/deity/neutralClericRequiresNeutralDeity",
+            "label": "Neutral cleric requires neutral deity"
+          },
+          {
+            "path": "/prompt",
+            "label": "Prompt"
           }
         ]
       },

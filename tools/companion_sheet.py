@@ -236,9 +236,7 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
     paladin = link.get('acquiredByClassId') == 'paladin'
     if paladin and 'paladin-mount' not in base['roleFlags']:
         raise ValueError('This creature is not listed as a Paladin mount candidate')
-    if paladin and key not in ('warhorse-light', 'warhorse-heavy', 'warpony',
-                               'dog-riding', 'horse-light', 'shark-large'):
-        raise ValueError('This alternative Paladin mount needs a typed special-mount profile')
+
     purchased = bool(link.get('purchaseItemId')) and not link.get('acquiredByClassId')
     if link.get('purchaseItemId'):
         item = core['inventory']['itemsById'].get(link['purchaseItemId'], {})
@@ -275,8 +273,13 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
         if armor:
             sheet['armorClass'] = dict(zip(('normal', 'touch', 'flatFooted'), map(int, armor.groups())))
     if paladin:
-        sheet = project_paladin_mount(core, history, link, dict(base, **{field: sheet[field] for field in
-                                       ('hitDiceText', 'maxHp', 'baseAttackBonus', 'grappleBonus', 'saves')}), sheet,
+        profile_fields = {field: sheet.get(field) for field in
+                          ('hitDiceText', 'maxHp', 'baseAttackBonus', 'grappleBonus', 'saves')}
+        missing = sorted(field for field, value in profile_fields.items()
+                         if value in (None, '', {}, ()))
+        if missing:
+            raise ValueError(f'This alternative Paladin mount lacks a typed special-mount profile: {missing}')
+        sheet = project_paladin_mount(core, history, link, dict(base, **profile_fields), sheet,
                                       after_level_loss=context.get('after_level_loss', False))
     if 'pounceNaturalWeapons' in base and ordinary:
         if sheet['role'] == 'ordinary-mount':
