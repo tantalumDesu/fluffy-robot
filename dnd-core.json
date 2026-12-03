@@ -10585,7 +10585,7 @@
                 "display": "+10 ft",
                 "unit": "ft",
                 "direction": "bonus",
-                "bonusType": null,
+                "bonusType": "enhancement",
                 "condition": "epic levels (21st+)",
                 "state": null,
                 "gates": [
@@ -10615,7 +10615,7 @@
                 "display": "+5 ft",
                 "unit": "ft",
                 "direction": "bonus",
-                "bonusType": null,
+                "bonusType": "enhancement",
                 "condition": "epic levels (21st+)",
                 "state": null,
                 "excerpt": "The unarmored speed of Small and dwarven monks increases by 5 feet instead of 10 feet.",
@@ -22366,7 +22366,103 @@
             "abilityType": "Su",
             "gainedLevel": 1,
             "description": "At 1st level, every nonmagical arrow an arcane archer nocks and lets fly becomes magical, gaining a +1 enhancement bonus. Unlike magic weapons created by normal means, the archer need not spend experience points or gold pieces to accomplish this task. However, an archer's magic arrows only function for her. For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Enhance Arrow",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "+1 enhancement on nonmagical arrows",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 1",
+                "state": null,
+                "excerpt": "For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "enhance arrow"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Enhance Arrow",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "+2 enhancement on nonmagical arrows",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 3",
+                "state": null,
+                "excerpt": "For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "enhance arrow"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Enhance Arrow",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "+3 enhancement on nonmagical arrows",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 5",
+                "state": null,
+                "excerpt": "For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "enhance arrow"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Enhance Arrow",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "+4 enhancement on nonmagical arrows",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 7",
+                "state": null,
+                "excerpt": "For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "enhance arrow"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Enhance Arrow",
+                "detail": null,
+                "amount": 5,
+                "dice": null,
+                "display": "+5 enhancement on nonmagical arrows",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "enhance arrow"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -22405,7 +22501,26 @@
             "abilityType": "Sp",
             "gainedLevel": 2,
             "description": "At 2nd level, an arcane archer gains the ability to place an area spell upon an arrow. When the arrow is fired, the spell's area is centered on where the arrow lands, even if the spell could normally be centered only on the caster. This ability allows the archer to use the bow's range rather than the spell's range. It takes a standard action to cast the spell and fire the arrow. The arrow must be fired in the round the spell is cast, or the spell is wasted.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Imbue Arrow",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "place an area spell upon an arrow",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "At 2nd level, an arcane archer gains the ability to place an area spell upon an arrow",
+                "level": 2,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 2,
@@ -24024,28 +24139,9 @@
               {
                 "stat": "Uses per Day",
                 "detail": "Spell-Like Ability",
-                "amount": 4,
+                "amount": 2,
                 "dice": null,
-                "display": "4/day",
-                "unit": null,
-                "direction": "grant",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "Using a slot three levels higher than the chosen spell allows her to use the spell-like ability four times per day, and a slot six levels higher lets her use it six times per day.",
-                "level": null,
-                "target": {
-                  "type": "uses",
-                  "of": null
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Uses per Day",
-                "detail": "Spell-Like Ability",
-                "amount": 6,
-                "dice": null,
-                "display": "6/day",
+                "display": "2/day",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
@@ -25349,25 +25445,7 @@
                 "detail": "10 + the assassin's class level + the assassin's Int mo",
                 "amount": null,
                 "dice": null,
-                "display": "DC 10 + the assassin's class level + the assassin's Int mo",
-                "unit": null,
-                "direction": "formula",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "If the victim of such an attack fails a Fortitude save (DC 10 + the assassin's class level + the assassin's Int modifier) against the kill effect, she dies.",
-                "level": 1,
-                "target": {
-                  "type": "save-dc"
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Save DC",
-                "detail": "DC uses class level",
-                "amount": null,
-                "dice": null,
-                "display": "DC scales with class level",
+                "display": "DC 10 + the assassin's class level + the assassin's Int modifier",
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
@@ -25435,7 +25513,26 @@
             "abilityType": null,
             "gainedLevel": 1,
             "description": "Assassins are trained in the use of poison and never risk accidentally poisoning themselves when applying poison to a blade.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Poison Use",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "never risks accidentally poisoning herself when applying poison",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "never risk accidentally poisoning themselves when applying poison to a blade",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -25505,13 +25602,13 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "class level 2",
+                "condition": "against poison",
                 "state": null,
                 "excerpt": "Assassin table, level 2: +1 save against poison",
                 "level": 2,
                 "target": {
                   "type": "save",
-                  "save": "all"
+                  "save": "fort"
                 },
                 "derivedBy": "generator"
               },
@@ -25524,13 +25621,13 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "class level 4",
+                "condition": "against poison",
                 "state": null,
                 "excerpt": "Assassin table, level 4: +2 save against poison",
                 "level": 2,
                 "target": {
                   "type": "save",
-                  "save": "all"
+                  "save": "fort"
                 },
                 "derivedBy": "generator"
               },
@@ -25543,13 +25640,13 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "class level 6",
+                "condition": "against poison",
                 "state": null,
                 "excerpt": "Assassin table, level 6: +3 save against poison",
                 "level": 2,
                 "target": {
                   "type": "save",
-                  "save": "all"
+                  "save": "fort"
                 },
                 "derivedBy": "generator"
               },
@@ -25562,13 +25659,13 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "class level 8",
+                "condition": "against poison",
                 "state": null,
                 "excerpt": "Assassin table, level 8: +4 save against poison",
                 "level": 2,
                 "target": {
                   "type": "save",
-                  "save": "all"
+                  "save": "fort"
                 },
                 "derivedBy": "generator"
               },
@@ -25581,13 +25678,13 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "class level 10",
+                "condition": "against poison",
                 "state": null,
                 "excerpt": "Assassin table, level 10: +5 save against poison",
                 "level": 2,
                 "target": {
                   "type": "save",
-                  "save": "all"
+                  "save": "fort"
                 },
                 "derivedBy": "generator"
               }
@@ -25703,7 +25800,44 @@
             "abilityType": "Ex",
             "gainedLevel": 5,
             "description": "At 5th level, an assassin can no longer be flanked, since he can react to opponents on opposite sides of him as easily as he can react to a single attacker. This defense denies rogues the ability to use flank attacks to sneak attack the assassin. The exception to this defense is that a rogue at least four levels higher than the assassin can flank him (and thus sneak attack him).\n\nIf a character gains uncanny dodge (see above) from a second class the character automatically gains improved uncanny dodge, and the levels from those classes stack to determine the minimum rogue level required to flank the character.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be flanked",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "At 5th level, an assassin can no longer be flanked",
+                "level": 5,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Sneak Attack",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be sneak attacked by flanking",
+                "unit": null,
+                "direction": "forbid",
+                "bonusType": null,
+                "condition": "except by a rogue with at least four more rogue levels",
+                "state": null,
+                "excerpt": "a rogue at least four levels higher than the assassin can flank him",
+                "level": 5,
+                "target": {
+                  "type": "damage"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 5,
@@ -26444,7 +26578,27 @@
             "abilityType": "Ex",
             "gainedLevel": 1,
             "description": "The power of a blackguard's aura of evil (see the detect evil spell) is equal to his class level plus his cleric level, if any.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Aura of Evil",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "power of the aura equals class level + cleric level",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "The power of a blackguard's aura of evil (see the detect evil spell)",
+                "level": 1,
+                "target": {
+                  "type": "feature",
+                  "name": "aura of evil"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -26534,7 +26688,26 @@
             "abilityType": null,
             "gainedLevel": 1,
             "description": "Blackguards are skilled in the use of poison and never risk accidentally poisoning themselves when applying poison to a blade.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Poison Use",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "never risks accidentally poisoning himself when applying poison",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "never risk accidentally poisoning themselves when applying poison to a blade",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -26634,24 +26807,6 @@
             "description": "Once a day, a blackguard of 2nd level or higher may attempt to smite good with one normal melee attack.\n\nHe adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level. If a blackguard accidentally smites a creature that is not good, the smite has no effect but it is still used up for that day.\n\nAt 5th level, and again at 10th level, a blackguard may smite good one additional time per day.",
             "effects": [
               {
-                "stat": "Attack Rolls",
-                "detail": "adds Charisma modifier",
-                "amount": null,
-                "dice": null,
-                "display": "add Charisma mod",
-                "unit": null,
-                "direction": "formula",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level.",
-                "level": 2,
-                "target": {
-                  "type": "attack"
-                },
-                "derivedBy": "generator"
-              },
-              {
                 "stat": "Damage Rolls",
                 "detail": null,
                 "amount": 1,
@@ -26744,6 +26899,24 @@
                   "of": "smite good"
                 },
                 "derivedBy": "generator"
+              },
+              {
+                "stat": "Attack Rolls",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "add Charisma bonus",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "He adds his Charisma modifier (if positive) to his attack roll",
+                "level": 2,
+                "target": {
+                  "type": "attack"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -26809,7 +26982,7 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": null,
+                "condition": "enemies within 10 feet of him",
                 "state": null,
                 "gates": [
                   {
@@ -26862,7 +27035,26 @@
             "abilityType": "Su",
             "gainedLevel": 3,
             "description": "When a blackguard reaches 3rd level, he gains the supernatural ability to command and rebuke undead. He commands undead as would a cleric of two levels lower.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Turn Undead",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "commands undead as a cleric of two levels lower",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "He commands undead as would a cleric of two levels lower",
+                "level": 3,
+                "target": {
+                  "type": "turning"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 3,
@@ -28148,6 +28340,25 @@
                   "of": "breath weapon"
                 },
                 "derivedBy": "usage"
+              },
+              {
+                "stat": "Breath Weapon",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "+6d8",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "when a disciple attains dragon apotheosis at 10th level it reaches its full power at 6d8",
+                "level": 3,
+                "target": {
+                  "type": "feature",
+                  "name": "breath weapon"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -28255,7 +28466,26 @@
             "abilityType": "Ex",
             "gainedLevel": 9,
             "description": "At 9th level, a dragon disciple grows a set of draconic wings. He may now fly at a speed equal to his normal land speed, with average maneuverability.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "fly at normal land speed, average maneuverability",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "He may now fly at a speed equal to his normal land speed, with average maneuverability",
+                "level": 9,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 9,
@@ -28815,7 +29045,26 @@
             "abilityType": "Ex",
             "gainedLevel": 1,
             "description": "When not wearing armor or using a shield, a duelist adds 1 point of Intelligence bonus (if any) per duelist class level to her Dexterity bonus to modify Armor Class while wielding a melee weapon. If a duelist is caught flat-footed or otherwise denied her Dexterity bonus, she also loses this bonus.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "Intelligence bonus x duelist level",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "When not wearing armor or using a shield, a duelist adds 1 point of Intelligence bonus",
+                "level": 1,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -29105,7 +29354,7 @@
                 "detail": "critical hits is not vulnerable to a precise strik",
                 "amount": null,
                 "dice": null,
-                "display": "immune: critical hits is not vulnerable to a precise strik",
+                "display": "immune: critical hits, is not vulnerable to a precise strike",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
@@ -29115,7 +29364,28 @@
                 "level": 5,
                 "target": {
                   "type": "immunity",
-                  "to": "critical hits is not vulnerable to a precise strik"
+                  "to": "critical hits"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Damage Rolls",
+                "detail": null,
+                "amount": null,
+                "dice": {
+                  "count": 2,
+                  "sides": 6
+                },
+                "display": "+2d6",
+                "unit": null,
+                "direction": "bonus",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "At 10th level, the extra damage on a precise strike increases to +2d6",
+                "level": 5,
+                "target": {
+                  "type": "damage"
                 },
                 "derivedBy": "generator"
               }
@@ -29543,7 +29813,7 @@
             "id": "ac-bonus",
             "name": "AC Bonus",
             "abilityType": "Ex",
-            "gainedLevel": 10,
+            "gainedLevel": 1,
             "description": "The dwarven defender receives a dodge bonus to Armor Class that starts at +1 and improves as the defender gains levels, until it reaches +4 at 10th level.",
             "effects": [
               {
@@ -29554,7 +29824,7 @@
                 "display": "+1",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 1",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 1: AC bonus +1",
@@ -29572,7 +29842,7 @@
                 "display": "+1",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 2",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 2: AC bonus +1",
@@ -29590,7 +29860,7 @@
                 "display": "+1",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 3",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 3: AC bonus +1",
@@ -29608,7 +29878,7 @@
                 "display": "+2",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 4",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 4: AC bonus +2",
@@ -29626,7 +29896,7 @@
                 "display": "+2",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 5",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 5: AC bonus +2",
@@ -29644,7 +29914,7 @@
                 "display": "+2",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 6",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 6: AC bonus +2",
@@ -29662,7 +29932,7 @@
                 "display": "+3",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 7",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 7: AC bonus +3",
@@ -29680,7 +29950,7 @@
                 "display": "+3",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 8",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 8: AC bonus +3",
@@ -29698,7 +29968,7 @@
                 "display": "+3",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 9",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 9: AC bonus +3",
@@ -29716,7 +29986,7 @@
                 "display": "+4",
                 "unit": null,
                 "direction": "formula",
-                "bonusType": null,
+                "bonusType": "dodge",
                 "condition": "class level 10",
                 "state": null,
                 "excerpt": "Dwarven Defender table, level 10: AC bonus +4",
@@ -29923,7 +30193,7 @@
                 "unit": null,
                 "direction": "bonus",
                 "bonusType": "resistance",
-                "condition": null,
+                "condition": "defensive stance",
                 "state": null,
                 "excerpt": "He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves, and a +4 dodge bonus to AC.",
                 "level": 1,
@@ -29942,7 +30212,7 @@
                 "unit": null,
                 "direction": "bonus",
                 "bonusType": "dodge",
-                "condition": null,
+                "condition": "defensive stance",
                 "state": null,
                 "excerpt": "He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves, and a +4 dodge bonus to AC.",
                 "level": 1,
@@ -29960,7 +30230,7 @@
                 "unit": null,
                 "direction": "bonus",
                 "bonusType": null,
-                "condition": "permanent increase",
+                "condition": "defensive stance",
                 "state": null,
                 "excerpt": "He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves, and a +4 dodge bonus to AC.",
                 "level": 1,
@@ -29979,7 +30249,7 @@
                 "unit": null,
                 "direction": "bonus",
                 "bonusType": null,
-                "condition": "permanent increase",
+                "condition": "defensive stance",
                 "state": null,
                 "excerpt": "He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves, and a +4 dodge bonus to AC.",
                 "level": 1,
@@ -29998,7 +30268,7 @@
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": "Defensive Stance",
+                "condition": "defensive stance",
                 "state": "Defensive Stance",
                 "excerpt": "The increase in Constitution increases the defender's hit points by 2 points per level, but these hit points go away at the end of the defensive stance when the Constitution score drops back 4 points.",
                 "level": 1,
@@ -30016,7 +30286,7 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": "Defensive Stance",
+                "condition": "after the defensive stance ends",
                 "state": "Defensive Stance",
                 "excerpt": "At the end of the defensive stance, the defender is winded and takes a -2 penalty to Strength for the duration of that encounter.",
                 "level": 1,
@@ -30147,7 +30417,26 @@
               ],
               "derivedBy": "generator"
             },
-            "conditions": []
+            "conditions": [],
+            "entries": {
+              "condition": "defensive stance",
+              "durationRounds": "3 + the newly improved Constitution modifier",
+              "perDayByClassLevel": {
+                "1": 1,
+                "3": 2,
+                "5": 3,
+                "7": 4,
+                "9": 5
+              },
+              "after": "winded: -2 Strength for the remainder of the encounter",
+              "voluntaryEnd": true,
+              "noMovement": true,
+              "noPositionShiftingSkills": true,
+              "source": {
+                "file": "Prestige Class DWARVEN DEFENDER.txt",
+                "line": 47
+              }
+            }
           },
           {
             "id": "uncanny-dodge",
@@ -30382,7 +30671,44 @@
             "abilityType": "Ex",
             "gainedLevel": 6,
             "description": "At 6th level, a dwarven defender can no longer be flanked. This defense denies rogues the ability to use flank attacks to sneak attack the dwarven defender.\n\nThe exception to this defense is that a rogue at least four levels higher than the dwarven defender can flank him (and thus sneak attack him).\n\nIf a character gains uncanny dodge (see above) from a second class the character automatically gains improved uncanny dodge, and the levels from those classes stack to determine the minimum rogue level required to flank the character.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be flanked",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "At 6th level, a dwarven defender can no longer be flanked",
+                "level": 6,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Sneak Attack",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be sneak attacked by flanking",
+                "unit": null,
+                "direction": "forbid",
+                "bonusType": null,
+                "condition": "except by a rogue with at least four more rogue levels",
+                "state": null,
+                "excerpt": "a rogue at least four levels higher than the dwarven defender can flank him",
+                "level": 6,
+                "target": {
+                  "type": "damage"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 6,
@@ -31341,25 +31667,7 @@
               },
               {
                 "stat": "Turn Undead",
-                "detail": null,
-                "amount": 4,
-                "dice": null,
-                "display": "+4",
-                "unit": null,
-                "direction": "formula",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "Add a +4 bonus to the hierophant's turning checks and turning damage rolls.",
-                "level": null,
-                "target": {
-                  "type": "turning"
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Special Checks",
-                "detail": "the hierophant's turning checks",
+                "detail": "turning checks",
                 "amount": 4,
                 "dice": null,
                 "display": "+4",
@@ -31374,7 +31682,7 @@
                   "type": "check",
                   "check": "turning"
                 },
-                "derivedBy": "pattern"
+                "derivedBy": "generator"
               }
             ],
             "scaling": [],
@@ -31459,28 +31767,9 @@
               {
                 "stat": "Uses per Day",
                 "detail": "Spell-Like Ability",
-                "amount": 4,
+                "amount": 2,
                 "dice": null,
-                "display": "4/day",
-                "unit": null,
-                "direction": "grant",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "Allocating a slot three levels higher allows him to cast the spell four times per day, and a slot six levels higher lets him cast it six times per day.",
-                "level": null,
-                "target": {
-                  "type": "uses",
-                  "of": null
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Uses per Day",
-                "detail": "Spell-Like Ability",
-                "amount": 6,
-                "dice": null,
-                "display": "6/day",
+                "display": "2/day",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
@@ -33749,7 +34038,44 @@
             "abilityType": "Ex",
             "gainedLevel": 5,
             "description": "At 5th level, a shadowdancer can no longer be flanked. This defense denies rogues the ability to use flank attacks to sneak attack the shadowdancer. The exception to this defense is that a rogue at least four levels higher than the shadowdancer can flank her (and thus sneak attack her).\n\nIf a character gains uncanny dodge (see above) from a second class the character automatically gains improved uncanny dodge, and the levels from those classes stack to determine the minimum rogue level required to flank the character.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be flanked",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "At 5th level, a shadowdancer can no longer be flanked",
+                "level": 5,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Sneak Attack",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be sneak attacked by flanking",
+                "unit": null,
+                "direction": "forbid",
+                "bonusType": null,
+                "condition": "except by a rogue with at least four more rogue levels",
+                "state": null,
+                "excerpt": "a rogue at least four levels higher than the shadowdancer can flank her",
+                "level": 5,
+                "target": {
+                  "type": "damage"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 5,
@@ -277854,6 +278180,17 @@
         "title": "Usage",
         "kind": "reference",
         "corePath": "/progression/classes/31/abilities/2/usage"
+      },
+      "progression.classes/dwarven-defender/abilities/defensive-stance/entries": {
+        "title": "Entries",
+        "kind": "reference",
+        "corePath": "/progression/classes/31/abilities/2/entries",
+        "sourcePath": "/progression/classes/31/abilities/2/entries/source"
+      },
+      "progression.classes/dwarven-defender/abilities/defensive-stance/entries/perDayByClassLevel": {
+        "title": "Per day by class level",
+        "kind": "reference",
+        "corePath": "/progression/classes/31/abilities/2/entries/perDayByClassLevel"
       },
       "progression.classes/dwarven-defender/abilities/uncanny-dodge": {
         "title": "Uncanny Dodge",

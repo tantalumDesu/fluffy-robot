@@ -135,7 +135,11 @@ recent decisions.
   9th level anchored to EPIC FEATS.txt.
 - Prestige entry is enforced at the recorded class choice (`prestigeAdmissionResult`); languages are
   tracked by source with the barbarian literacy purchase; rage and bardic music expose
-  `rage_profile`/`bardic_music_profile` through `derive_sheet`.
+  `rage_profile`/`bardic_music_profile` through `derive_sheet`. The 2026-12-03 prestige and epic
+  sweeps verified all 14 prestige and 11 epic classes against their local prose and typed the
+  missing rows (dwarven-defender stance entries and dodge ladder, poison saves, canny defense,
+  enhance-arrow ladder, hierophant/archmage 2/day spell-like abilities, epic-monk enhancement
+  speed), pinned by `tools/test_prestige_epic_abilities.py`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -192,13 +196,13 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Prestige-class ability sweep** | The base sweep's tooling is built and 14 prestige classes remain. Entry requirements are already enforced; this pass is about feature rows and consumers. Known untyped: dwarven-defender defensive stance (reuses the rage state machinery), improved uncanny dodge for the assassin, shadowdancer and dwarven defender (extend the typed flank-denial rows the base sweep added), duelist canny defense, blackguard command undead, arcane-archer enhance/imbue arrow, and the thaumaturgist planar-cohort ladder. |
-| **Epic class ability sweep**     | Epic continuations already contribute table columns (epic-monk AC/speed). Verify epic-side abilities and gates against the EPIC \*.txt prose the same way, including epic rage and epic bard song scaling.                                                                                                                                                                                                                                                                                                           |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                                                                                                |
-| **Spell and feat families**      | Unchanged finding above; the unblocked clusters are expenditure-driven one-shots (true strike, guidance), natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses.                                                                                                                                                                                                                                                                                                                  |
-| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method.                                                                                                                                                                                                                                                                                                                                                                                    |
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                             |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                 |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                  |
+| **Spell and feat families**      | Unchanged finding above; the unblocked clusters are expenditure-driven one-shots (true strike, guidance), natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses.                                                                                    |
+| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. A consumer for the dwarven-defender defensive-stance entries (a stance profile shaped like the rage one) is the nearest untyped-machinery follow-up. |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -922,6 +926,57 @@ amounts live in the class table's special column — empty body's ethereal jaunt
 tongue of the sun and moon, and the always-on druid and ranger movement abilities). They are
 prose-anchored descriptions, not known errors, and typing them is follow-up data work. The cleric's
 inflict-side spontaneous casting for evil clerics is the same kind of follow-up.
+
+#### Prestige and epic class ability sweep (2026-12-03)
+
+All 14 prestige classes and 11 epic classes were re-checked against their local prose, reusing the
+base sweep's correction-table pattern; the local TXT files are the canon baseline, so wording the
+SRD renders differently (the epic paladin's "cleric of two levels lower", a 3.0 Epic Level Handbook
+survival) is retained as transcribed.
+
+Prestige corrections, each anchored to its source sentence: the dwarven defender's AC bonus is now a
+dodge-typed ladder from 1st level (its `gainedLevel` wrongly said 10; the prose starts the bonus at
++1 and the class table's AC Bonus column agrees) and its defensive stance is fully conditioned — the
+resistance save, dodge AC, Strength, Constitution and stance HP pool rows carry condition "defensive
+stance", the −2 Strength row is retagged to "after the defensive stance ends" (the prose winded
+penalty), and the ability carries a typed `entries` block (duration 3 + the newly improved
+Constitution modifier, one to five uses per day by level, no movement, no position-shifting skills,
+voluntary end) shaped like the rage entry data; the assassin's poison-save ladder targets the
+Fortitude save against poison (it targeted all saves) and its death-attack save DC lost a duplicate
+"DC scales with class level" row with the surviving display un-truncated from "Int mo" to "Int
+modifier"; the shadowdancer, assassin (5th) and dwarven defender (6th) gained typed
+improved-uncanny-dodge rows (cannot be flanked, sneak-attack denial except a rogue four levels
+higher), matching the base-class pattern; the blackguard's smite-good kept a single Charisma-bonus
+attack row (an earlier duplicate with a mangled display existed), its aura of despair is scoped to
+"enemies within 10 feet of him", and aura-of-evil, command-undead ("commands undead as a cleric of
+two levels lower") and poison-use became typed rows; the duelist's canny defense is typed (Int bonus
+× duelist level, unarmored/unshielded while wielding a melee weapon) and its precise strike gained
+the +2d6 tier at 10th level with the critical-immunity display unmangled and retargeted to critical
+hits; the hierophant's mastery of energy now encodes exactly the prose's two grants — a +4 to
+turning checks (typed check row) and a +4 to turning damage rolls (the Damage Rolls row, whose
+detail carries the prose scope) — instead of three overlapping rows; the archmage's and hierophant's
+spell-like-ability high arcana rows said 4/day and 6/day where both prose sources state twice per
+day, so both now carry one 2/day row; the arcane archer gained the enhance-arrow enhancement ladder
+(+1 at 1st through +5 at 9th, every two levels) and a typed imbue-arrow grant; the dragon disciple's
+breath weapon gained its 6d8 apotheosis tier at 10th level and its 9th-level wings are typed (fly at
+normal land speed, average maneuverability).
+
+Epic corrections: the epic monk's fast-movement rows (+10 ft standard, +5 ft for Small and dwarven
+monks) now carry the enhancement bonus type their prose states; the epic monk's AC-bonus "+1 every
+five levels" row and the epic bonus-feat grant rows remain cadence-pointer rows whose cadence lives
+in the description (verified: barbarian 24th/every four, fighter 22nd/every two, monk 25th/every
+five, and the three-level classes at 23rd), and the epic level ladders (rage uses to 8/day at 28th,
+trap sense to +10 at 30th, wild shape to 9/day at 30th, epic sneak attack to +15d6 at 29th, epic
+inspire courage +5 at 26th) are verified as typed ladders reaching level 30; epic spell progressions
+record their level-20 caps.
+
+Recorded, not fixed: selection-driven prestige abilities (archmage high arcana options beyond
+spell-like-ability, hierophant blast infidel/faith healing/gift of the divine/power of nature,
+loremaster secrets) stay prose-anchored with their feat grants typed; the blackguard's fiendish
+servant and the epic druid/ranger/paladin companion and mount progressions remain in the follower
+stack's typed packages; the dragon disciple's claws-and-bite routine and the arcane archer's
+seeker/phase/hail-of-arrows once-per-day rows are correctly leveled to their prose onsets (the
+prose, not the table column, states each onset).
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
