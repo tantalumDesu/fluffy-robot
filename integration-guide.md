@@ -1149,6 +1149,23 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   item is used in its intended manner (rings work continually), so passives ride equipment
   projection. `use_activated_guard` refuses a pack-stored item so callers cannot grant a passive
   from storage.
+- **Named arms and armor abilities:** All special abilities (animated through spell storing) are
+  typed `combatProfile` payloads on the creation effects, priced as bonus equivalents, and
+  composable through the ordinary craft/loot flows. Defending's turn-start transfer reads
+  `defendingAcAllocation` from the instance state (bounded by the weapon's enhancement bonus, moving
+  attack/damage enhancement to AC); arrow catching exposes `deflectionVsRangedAc` in `itemDefenses`
+  and silences through its command-word toggle; activation powers (blinding, etherealness, glamered,
+  reflecting, undead controlling, dancing, animated) activate through the generic command-word
+  engine with their prose per-day limits as caller-confirmed `daily_limit` facts. Ki focus requires
+  a monk creator; spell storing requires a 12th-level creator. The remaining world effects are
+  visible payload shapes (`dance`, `storedSpell`, `kiFocus`, `returns`, brilliant energy's AC
+  interaction) for typed consumers to pick up — not yet automated.
+
+- **Cost-free grants:** `tools.magic_item_grants.register_magic_item` is the one no-purchase entry
+  point for adding magical loot or owned items: composed selections route to validated loot
+  registration, wands and staffs require explicit `charges`, doses and inscriptions require
+  `caster_level`, everything else (rings, rods, wondrous items) grants with optional `item_state` at
+  any location. Cursed loot keeps `grant_cursed_loot`; nothing touches a purse.
 
 Persist all returned states together. Immediate item uses record attempt IDs and reject duplicate
 completion. A successfully released spell uses the same effect catalogue as a cast from a spell

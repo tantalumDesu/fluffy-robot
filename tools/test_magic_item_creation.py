@@ -14,7 +14,9 @@ class MagicItemCreationTest(unittest.TestCase):
         draft = preview_creation(self.core, base_item_id='weapon:longsword')
         self.assertEqual(draft['missingFactIds'], ['recipeId'])
         self.assertIn('weapon-enhancement-1', draft['effectChoicesById'])
-        self.assertIn('effect-or-material-not-wired', draft['effectChoicesById']['weapon-defending']['blockerIds'])
+        # Weapon-defending is typed now; the tier-selector prose rows stay reference.
+        self.assertIn('effect-or-material-not-wired', draft['effectChoicesById']['armor-fortification']['blockerIds'])
+        self.assertNotIn('effect-or-material-not-wired', draft['effectChoicesById']['weapon-defending']['blockerIds'])
         self.assertFalse(draft['canCraft'])
         self.assertEqual(tooltip(self.core, 'magic-item-creation', draft)['kind'], 'projection')
 

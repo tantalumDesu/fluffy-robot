@@ -70,13 +70,14 @@ class MagicItemSheetTest(unittest.TestCase):
         again = resolve_sheet_damage(self.core, hit['state'], sheet, energy={'fire':22}, round_id=1)
         self.assertEqual(again['energyPrevented']['fire'], 20)
 
-    def test_confirmed_manual_description_is_visible_without_implying_automation(self):
+    def test_typed_named_abilities_register_as_ordinary_loot(self):
         ledger, key = register_magic_loot(self.core, new_inventory(), dict(kind='carrier', actorId='hero'),
                                          owner_id='hero', base_item_id='weapon:longsword',
-                                         effect_ids=['weapon-enhancement-1','weapon-defending'],
-                                         manual_properties_confirmed=True)
+                                         effect_ids=['weapon-enhancement-1','weapon-defending'])
         view = self.sheet(ledger)['inventory']['magicItemsByInstanceId'][key]
-        self.assertEqual(view['manualPropertyIds'], ['weapon-defending'])
+        # Defending is typed now: no manual-property confirmation is needed, and
+        # its structured payload rides the composed definition.
+        self.assertEqual(view['manualPropertyIds'], [])
         self.assertIn('defending', self.core['inventory']['magicItemCreation']['effectsById']
                       ['weapon-defending']['description'].lower())
         self.assertFalse(self.sheet(ledger)['fullAttackOptions']['maxNonStackingExtraAttacks'])

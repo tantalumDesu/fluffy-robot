@@ -58,6 +58,16 @@ def _check_option(option_id, option, base, recipe_id, creator, *, selected_mater
             missing.append('alignmentTags')
         elif tag not in creator['alignmentTags']:
             blockers.append('creator-alignment-not-allowed')
+    if class_id := option.get('requiredCreatorClassId'):
+        if 'classIds' not in creator:
+            missing.append('classIds')
+        elif class_id not in creator['classIds']:
+            blockers.append('creator-class-required')
+    if level := option.get('requiredCreatorCasterLevel'):
+        if 'casterLevel' not in creator:
+            missing.append('casterLevel')
+        elif creator['casterLevel'] < level:
+            blockers.append('creator-caster-level-too-low')
     if 'minimumCasterLevel' in option:
         if 'casterLevel' not in creator:
             missing.append('casterLevel')

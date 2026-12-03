@@ -136,8 +136,25 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `use_activated_guard` refusing pack storage. `activationTimingByMethodId` gained anchored
    `command-word` and `use-activated` rows. Per-power world effects stay with typed consumers or the
    DM.
-4. **Named arms/armor effects and the 18 reference-only abilities** — executable behavior per
-   effect, same recipe as item 2 above. Next up.
+4. **Named arms/armor effects and the 18 reference-only abilities** — **abilities landed
+   2026-12-03** (pinned by `tools/test_named_effect_powers.py`): all 16 named arms/armor special
+   abilities transcribed to typed `combatProfile` payloads with prose guards and construction-line
+   prerequisite spells (armor: animated, arrow catching, arrow deflection, bashing, blinding,
+   etherealness, glamered, reflecting, undead controlling, wild; weapons: brilliant energy, dancing,
+   defending, ki focus, returning, spell storing). The two generic prose rows (fortification, spell
+   resistance) stay reference-only tier selectors pointing at their already typed tiers via
+   `tierVariantsById`. Creator requirements from prose are enforced (`requiredCreatorClassId` for ki
+   focus's monk, `requiredCreatorCasterLevel` 12 for spell storing). Wired consumers: the defending
+   weapon's turn-start enhancement transfer (instance state `defendingAcAllocation` moves
+   attack/damage enhancement to an untyped AC bonus), and arrow catching's `deflectionVsRangedAc` in
+   item defenses (silenced by the command-word toggle). The activation-based powers (blinding
+   flashes, etherealness, glamered, reflecting, undead controlling, dancing, animated) run through
+   the gap-3 command-word engine with their transcribed per-day limits as caller-confirmed facts;
+   the remaining world effects (brilliant-energy AC interaction, autonomous dancing weapon, ki
+   channeling, spell storing ledger, wild-shape armor preservation) stay visible payload shapes for
+   typed consumers to pick up, per the vorpal precedent. **Still queued:** the named specific
+   arms/armor items (`specificItemsById`, market rows only) need prose-derived base+effects recipes
+   to become composable.
 5. **Remaining wondrous items (219)** — the extension this audit gates; now safe to proceed by the
    typed-family recipe once a priority order is chosen.
 6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as

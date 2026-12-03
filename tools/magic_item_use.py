@@ -12,7 +12,8 @@ def _in_hand(inventory, actor_id, instance_id):
                for e in equipment_for(inventory, actor_id))
 
 
-def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charges, spell_level=None, caster_level=None):
+def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charges, spell_level=None,
+                          caster_level=None, location=None):
     """Found charge counts are explicit; registering loot never debits funds."""
     item = core['inventory']['itemsById'][item_id]
     power = item.get('itemUse', {})
@@ -25,7 +26,7 @@ def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charg
         state.update(_spell_profile(power, spell_level, caster_level, maximum_level=4))
     elif spell_level is not None or caster_level is not None:
         raise ValueError('Staff spell parameters are defined per power or by the wielder')
-    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+    return add_item(core, inventory, item_id, location or dict(kind='carrier', actorId=actor_id),
                     owner_id=actor_id, item_state=state)
 
 
@@ -158,7 +159,8 @@ def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id
     return updated, spent, effects, receipt
 
 
-def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level, spell_level=None):
+def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level, spell_level=None,
+                             location=None):
     """Register one inscription or dose; no market or crafting assumptions."""
     item = core['inventory']['itemsById'][item_id]
     power = item.get('itemUse', {})
@@ -172,7 +174,7 @@ def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level
             timing['completion'] == 'elapsed' and seconds(**timing['elapsed']) >= 60 or
             timing['completion'] == 'initiative' and seconds(**timing['elapsed']) >= 60):
         raise ValueError('Spell is not confirmed eligible for a consumable')
-    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+    return add_item(core, inventory, item_id, location or dict(kind='carrier', actorId=actor_id),
                     owner_id=actor_id, item_state=profile)
 
 

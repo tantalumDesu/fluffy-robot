@@ -107,3 +107,92 @@ def bind_traits(effects, slug):
                         'fortificationOutcome': 'normal-damage'} if family == 'fortification'
                        else {'spellResistance': value})
             bind(key, profile, any_spell=spell_options, kinds=['armor'] if family == 'spell-resistance' else None)
+        # The generic prose rows are tier selectors, not separately priced
+        # abilities: they stay reference-only pointers at their typed tiers.
+        template['tierVariantsById'] = {grade: f'armor-{family}-{grade}' for grade in grades}
+
+    # The remaining named arms and armor abilities (the audit's 18
+    # reference-only rows) transcribe to structured payloads. Activation-based
+    # world effects route through the generic command-word/use-activated
+    # engine (family policies in activationTimingByMethodId); combat numbers
+    # ride combatProfile payloads exactly like the typed families above.
+    def require(key, *phrases):
+        text = effects[key]['description']
+        for phrase in phrases:
+            if phrase not in text:
+                raise ValueError(f'Named-ability source changed: {key} lost {phrase!r}')
+
+    require('armor-animated', 'protecting her as if she were using it herself', 'freeing up both her hands',
+            'Only one shield can protect a character at a time')
+    bind('armor-animated', dict(activationMethod='command-word', freesBothHands=True, protectsAsIfWorn=True,
+         oneShieldProtectsAtATime=True, retainsShieldPenalties=True), spells=['animate-objects'])
+    require('armor-arrow-catching', 'deflection bonus of +1 against ranged weapons', 'within 5 feet',
+            'total cover', 'ignore any miss chances', 'activate or deactivate this ability with a command word')
+    bind('armor-arrow-catching', dict(activationMethod='command-word', initiallyActive=True,
+         deflectionBonusVsRangedAc=1, divertsRangedAttacksWithin5FtToWearer=True,
+         diversionRequiresNoTotalCover=True, diversionRequiresEnhancementAtMostBaseAcBonus=True,
+         rangedAttacksIgnoreMissChancesAgainstWearer=True), spells=['entropic-shield'])
+    require('armor-arrow-deflection', 'DC 20 Reflex save', 'Once per round', 'aware of the attack',
+            'not flat-footed', "doesn’t count as an action", 'can’t be deflected')
+    bind('armor-arrow-deflection', dict(rangedDeflection=dict(saveId='reflex', dc=20, oncePerRound=True,
+         dcAddsTargetEnhancementBonus=True, requiresAwareOfAttack=True, failsIfFlatFooted=True,
+         costsNoAction=True, exceptionalWeaponsCannotBeDeflected=True)), spells=['shield'])
+    require('armor-bashing', 'two size categories larger', 'acts as a +1 weapon when used to bash',
+            'Only light and heavy shields can have this ability')
+    bind('armor-bashing', dict(shieldBash=dict(damageSizeCategoriesLarger=2, actsAsMagicPlus1=True,
+         lightAndHeavyShieldsOnly=True)), spells=['bulls-strength'])
+    require('armor-blinding', 'up to twice per day', 'DC 14 Reflex save', 'blinded for 1d4 rounds',
+            'except the wielder')
+    bind('armor-blinding', dict(activationMethod='command-word', dailyUsesPerDay=2,
+         flash=dict(radiusFt=20, saveId='reflex', dc=14, onFailureConditionId='blinded',
+                    durationDice='1d4', durationUnit='rounds', sparesWielder=True)), spells=['searing-light'])
+    require('armor-etherealness', 'once per day', 'as the ethereal jaunt spell', 'as long as desired')
+    bind('armor-etherealness', dict(activationMethod='command-word', dailyUsesPerDay=1,
+         effectSpellId='ethereal-jaunt', durationUnlimitedUntilReturn=True), spells=['ethereal-jaunt'])
+    require('armor-glamered', 'appears normal', 'normal set of clothing', 'retains all its properties')
+    bind('armor-glamered', dict(activationMethod='command-word',
+         disguise=dict(appearsAs='normal-clothing', retainsAllPropertiesAndWeight=True,
+                       revealedBy=['true-seeing'])), spells=['disguise-self'])
+    require('armor-reflecting', 'Once per day', 'spell turning spell')
+    bind('armor-reflecting', dict(dailyUsesPerDay=1, effectSpellId='spell-turning'), spells=['spell-turning'])
+    require('armor-undead-controlling', 'control up to 26 HD of undead per day', 'At dawn each day',
+            'entirely decorative')
+    bind('armor-undead-controlling', dict(dailyUsesPerDay=1, effectSpellId='control-undead',
+         controlledUndeadHdPerDay=26, controlExpiresAtDawn=True, boneAppearanceDecorativeOnly=True),
+         spells=['control-undead'])
+    require('armor-wild', 'preserves his armor bonus (and any enhancement bonus) while in a wild shape',
+            'cannot be seen')
+    bind('armor-wild', dict(wildShape=dict(preservesArmorBonus=True, preservesEnhancementBonus=True,
+         armorInvisibleWhileShaped=True)), spells=['baleful-polymorph'])
+    require('weapon-brilliant-energy', '20-foot radius', 'do not count against it',
+            'cannot harm undead, constructs, and objects', 'melee weapons, thrown weapons, and ammunition')
+    bind('weapon-brilliant-energy', dict(emitsLightRadiusFt=20, ignoresArmorAndShieldBonusToAc=True,
+         acBonusesStillApply=['dexterity', 'deflection', 'dodge', 'natural-armor'],
+         cannotHarmCreatureKinds=['undead', 'constructs'], cannotHarmObjects=True),
+         spells=['gaseous-form', 'continual-flame'])
+    require('weapon-dancing', 'As a standard action', 'fights for 4 rounds', 'cannot make attacks of opportunity',
+            'not considered armed with the weapon', 'grasp it while it is attacking on its own as a free action')
+    bind('weapon-dancing', dict(activationMethod='command-word', dance=dict(action='standard', durationRounds=4,
+         babSource='loosening-wielder', noAttacksOfOpportunity=True, wielderNotConsideredArmed=True,
+         graspAction='free', accompaniesTheLoosener=True)), spells=['animate-objects'])
+    require('weapon-defending', 'transfer some or all of', 'to his AC as a bonus that stacks with all others',
+            'As a free action', 'before using the weapon', 'until his next turn')
+    bind('weapon-defending', dict(reallocation=dict(action='free', timing='start-of-turn-before-attacking',
+         lastsUntilNextTurn=True, transfersEnhancementBonusToAc=dict(stacksWithAllOthers=True,
+         maximum='weapon-enhancement-bonus'))), any_spell=['shield', 'shield-of-faith'])
+    require('weapon-ki-focus', 'as if they were unarmed attacks', 'stunning attack, ki strike, and quivering palm')
+    bind('weapon-ki-focus', dict(kiFocus=dict(usableThroughWeapon=['stunning-attack', 'ki-strike',
+         'quivering-palm', 'stunning-fist'])), kinds=None)
+    effects['weapon-ki-focus']['requiredCreatorClassId'] = 'monk'
+    effects['weapon-ki-focus']['requiredBaseCategories'] = ['Light Melee Weapon', 'One-Handed Melee Weapon',
+                                                            'Two-Handed Melee Weapon']
+    require('weapon-returning', 'can be thrown', 'back to the creature that threw it',
+            'just before the creature’s next turn')
+    bind('weapon-returning', dict(returns=dict(timing='just-before-throwers-next-turn', readyToUseAgain=True,
+         throwableBaseOnly=True)), spells=['telekinesis'])
+    require('weapon-spell-storing', 'single targeted spell of up to 3rd level', 'casting time of 1 standard action',
+            'as a free action if the wielder desires', 'can cast any other targeted spell of up to 3rd level into it')
+    bind('weapon-spell-storing', dict(storedSpell=dict(maximumLevel=3, requiresStandardActionCast=True,
+         targetedOnly=True, release=dict(action='free', requiresHitAndDamage=True, wieldersChoice=True),
+         canRestoreAfterRelease=True)))
+    effects['weapon-spell-storing']['requiredCreatorCasterLevel'] = 12

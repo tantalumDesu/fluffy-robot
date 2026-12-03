@@ -61,7 +61,10 @@ def weapon_properties(item, state, context, *, critical_multiplier):
         if profile.get('onCriticalSave'):
             saves.append(dict(profile['onCriticalSave'], propertyId=key))
         for field in ('rangeIncrementMultiplier', 'ignoresMissChance', 'requiresCorrectTargetSquare',
-                      'ignoresIncorporealMissChance', 'extraFullAttackCount', 'nonStackingGroup', 'thrownRangeIncrementFt'):
+                      'ignoresIncorporealMissChance', 'extraFullAttackCount', 'nonStackingGroup',
+                      'thrownRangeIncrementFt', 'emitsLightRadiusFt', 'ignoresArmorAndShieldBonusToAc',
+                      'acBonusesStillApply', 'cannotHarmCreatureKinds', 'cannotHarmObjects',
+                      'returns', 'kiFocus', 'storedSpell', 'dance', 'reallocation'):
             if field in profile:
                 out[field] = profile[field]
         if profile.get('nonlethalWhenActive') and enabled:

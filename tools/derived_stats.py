@@ -384,7 +384,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     def physical_item_state(entry):
         return (inventory_state or {}).get('itemsByInstanceId', {}).get(entry['instanceId'], {}).get('state', {})
     item_dr = []
-    item_defenses = dict(energyResistance={}, fortificationPercent=0, spellResistance=0, sources=[])
+    item_defenses = dict(energyResistance={}, fortificationPercent=0, spellResistance=0,
+                         deflectionVsRangedAc=0, sources=[])
     for entry in equipped:
         item = items[entry['itemId']]
         if item['kind'] not in ('weapon', 'armor', 'shield'):
@@ -441,6 +442,12 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 ratings[energy] = max(ratings.get(energy, 0), amount)
             for field in ('fortificationPercent', 'spellResistance'):
                 item_defenses[field] = max(item_defenses[field], trait.get(field, 0))
+            if catch := trait.get('deflectionBonusVsRangedAc'):
+                # Arrow catching rides a command-word toggle: an explicit
+                # deactivation on the instance silences the bonus.
+                powers = physical_item_state(entry).get('commandWordPowersById', {})
+                if powers.get(trait['propertyId'], {}).get('active', trait.get('initiallyActive', True)):
+                    item_defenses['deflectionVsRangedAc'] = max(item_defenses.get('deflectionVsRangedAc', 0), catch)
             if 'damageReduction' in trait:
                 item_dr.append(dict(trait['damageReduction'], sourceId=entry['instanceId'], source=trait['source']))
             if skill := trait.get('skillBonus'):
@@ -600,6 +607,24 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                           for stat in ('attack', 'weapon-damage'))
                 weapon_effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
                                       for grant in item.get('itemGrants', ()) if grant['scope'] == 'wielded-weapon')
+                if any(t.get('propertyId') == 'weapon-defending' for t in item.get('combatProfiles', ())):
+                    # A defending weapon moves part of its own enhancement bonus
+                    # to AC as a free-action turn-start allocation recorded on
+                    # the instance; what moves away no longer enhances attack
+                    # or damage, and the AC part stacks with all others.
+                    transferred = physical_state.get('defendingAcAllocation', 0)
+                    bonus = item.get('enhancementBonus', 0)
+                    if not isinstance(transferred, int) or isinstance(transferred, bool) or not 0 <= transferred <= bonus:
+                        raise ValueError(f'The defending allocation must be a whole number from 0 to {bonus}')
+                    if transferred:
+                        effects.append((dict(id='weapon-defending:' + entry['instanceId'], operation='modifier',
+                                             statId='ac', amount=transferred, bonusType=None, stacking='sum'),
+                                        dict(itemInstanceId=entry['instanceId'])))
+                        weapon_effects = [
+                            (dict(effect, amount=effect['amount'] - transferred)
+                             if effect.get('id') in ('magic-enhancement:attack', 'magic-enhancement:weapon-damage')
+                             else effect, needs)
+                            for effect, needs in weapon_effects]
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
                          ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
                          proficiency=line['nonproficiencyPenalty'], effects=bonus_total('attack', weapon_effects, attack_facts))

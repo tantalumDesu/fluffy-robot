@@ -27,8 +27,16 @@ from .item_custody import _root, equipment_for
 _TOGGLE_ACTIONS = ('free', 'swift', 'move', 'standard', 'full-round')
 
 
-def _definition(core, item):
-    return core['inventory']['itemsById'][item['itemId']]
+def _definition(core, inventory, item):
+    """Catalog definitions for canon items; composed definitions live in the ledger."""
+    items = core['inventory']['itemsById']
+    item_id = item['itemId']
+    if item_id in items:
+        return items[item_id]
+    composed = inventory.get('composedItemsById') or {}
+    if item_id in composed:
+        return dict(composed[item_id], id=item_id)
+    raise ValueError('Unknown catalogue item')
 
 
 def item_family(core, definition):
@@ -117,7 +125,7 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
         raise ValueError('The item instance does not exist')
     if not isinstance(power_id, str) or not power_id:
         raise ValueError('Name the prose power being activated')
-    family = item_family(core, _definition(core, item))
+    family = item_family(core, _definition(core, inventory, item))
     policy = _policy(core, family)
     blockers = []
     action, provokes = policy['defaultAction'], policy['provokes']
@@ -204,7 +212,7 @@ def use_activated_guard(core, inventory, actor_id, instance_id):
     item = inventory['itemsByInstanceId'].get(instance_id)
     if item is None:
         raise ValueError('The item instance does not exist')
-    family = item_family(core, _definition(core, item))
+    family = item_family(core, _definition(core, inventory, item))
     if family not in ('ring', 'armor', 'shield', 'weapon', 'wondrous'):
         raise ValueError(f'{family} items are not use-activated under a generic policy')
     in_position = _in_use_position(inventory, actor_id, instance_id, family)
