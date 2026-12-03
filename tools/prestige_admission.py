@@ -27,7 +27,10 @@ collection means known absent):
 - ``knownSpellIdsByClassId``: known spells per track, with wizard spellbook
   and ``wizardLearning`` contents merged into the ``wizard`` track by the
   caller (mirroring ``active_spellbooks``; damaged pages excluded)
-- ``languages``: explicit spoken-language names when the caller tracks them
+- ``languages``: tracked language state from ``languages.known_languages``
+  (a dict with ``spoken`` and source categories — a complete fact) or, for
+  legacy characters, an explicit spoken-language list plus ``skillRanks``
+  ``speak-language:`` keys (partial facts, review only)
 
 Full-list prepared casters (``prepares`` tracks outside the known-spell
 tables, excluding the wizard book and magewright mastery ledgers) know
@@ -462,10 +465,19 @@ def evaluate_prestige_requirements(core, class_id, snapshot):
             continue
 
         if kind == 'languages':
-            # Race- and intelligence-granted languages are untracked, so an
-            # unpurchased language is unknown, not contradictory.
-            languages = snapshot.get('languages')
-            known = {str(name).casefold() for name in languages or ()}
+            # Tracked state (from `languages.known_languages`) is a complete
+            # fact: an absent spoken language contradicts the requirement.
+            state = snapshot.get('languages')
+            if isinstance(state, dict):
+                spoken = {str(name).casefold() for name in state.get('spoken', ())}
+                check(all(str(name).casefold() in spoken
+                          for name in parsed.get('languages', ())), text)
+                continue
+            # Legacy characters without tracked language state only offer
+            # partial facts (explicit list, purchased speak-language ranks), so
+            # an unpurchased language is unknown, not contradictory.
+            languages = state or ()
+            known = {str(name).casefold() for name in languages}
             ranks = snapshot.get('skillRanks') or {}
             known.update(key.partition(':')[2].replace('-', ' ') for key in ranks
                          if key.startswith('speak-language:'))

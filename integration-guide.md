@@ -103,7 +103,12 @@ are not inferred from the progression row.
 A future save format should record inputs, not cached totals. Suggested boundaries:
 
 - **Build:** race ID, base abilities, ordered level choices (class ID, HP choice, skill purchases,
-  feats and spellcasting advancement choices), and enabled rule option IDs.
+  feats and spellcasting advancement choices), and enabled rule option IDs. Language state belongs
+  here too: `bonusLanguages` (the starting Intelligence bonus languages, recorded and validated with
+  the first character level through `choices['bonusLanguages']`) and `literacyPurchased` (the
+  barbarian's 2-point literacy spend, via `choices['literacyPurchased']`). Speak Language ranks stay
+  ordinary skill purchases; race and class languages are never stored, they derive from the typed
+  race/class records through `tools.languages.known_languages`.
 - **Actors:** character, familiar, companion and purchased animal each get an instance ID. Links
   identify the master and role. Save damage and other mutable state per actor; derive advancement
   from the associated build.

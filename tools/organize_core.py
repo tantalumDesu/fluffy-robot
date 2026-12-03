@@ -718,6 +718,10 @@ def build(old):
             description = '\n'.join(rows[start:end]).strip().removeprefix('Spellbooks: ')
             record['abilities'] = [dict(ability, description=description, source=source('WIZARD.txt', line=start + 1))
                                    if ability['id'] == 'spellbooks' else ability for ability in record['abilities']]
+        if record['id'] == 'druid':
+            rows = lines('DRUID.txt')
+            start = next(i for i, line in enumerate(rows) if line.startswith('A druid also knows Druidic'))
+            record['languages'] = dict(automatic=['Druidic'], source=source('DRUID.txt', line=start + 1))
         if record['id'] in swap_by_class:
             rule_ids = [rule_id for rule_id in record.get('ruleIds', []) if rule_id not in retired_ids]
             record['ruleIds'] = rule_ids + [swap_by_class[record['id']]]

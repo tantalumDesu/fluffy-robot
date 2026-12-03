@@ -1076,6 +1076,26 @@ tables have not been comprehensively reconciled with `SKILLS.txt`; for example, 
 reference contains additional uses not in the checked-in source. Consult the source rather than
 treating that legacy prose as independently audited.
 
+Language knowledge is tracked as a character fact, not inferred at read time. The starting package
+comes from the race records (automatic languages plus a number of bonus languages equal to the
+starting Intelligence bonus, chosen from the race's own bonus list, or any non-secret language for
+the "Any" races) and is recorded with the first character level as `bonusLanguages`, validated to
+exactly the Intelligence modifier, distinct, and within the race's list — list-restricted races may
+pick languages beyond the Common Languages table (Drow Sign Language), while secret languages,
+marked "(only)" in the table (currently only Druidic), are excluded from "Any". Speak Language ranks
+still buy one language per rank, one at a time, and Druidic cannot be purchased. Class language
+grants are typed on the class records (`languages.automatic` with its source line; the druid's
+secret Druidic, which is free and outside the normal allotment per DRUID.txt). `tools/languages.py`
+categorizes the spoken set as race, intBonus, class and purchased, and derives literacy: everyone is
+literate except a character with barbarian levels, no levels in any other class, and no recorded
+2-point spend (`literacyPurchased`). A barbarian who gains a level in any other class is
+automatically literate (retroactively), later barbarian levels never remove literacy
+(`laterBarbarianLevelGrantsIlliteracy` stays false), and an illiterate barbarian cannot learn
+Forgery (SKILLS.txt restriction, enforced on acquisition). The sheet projects the categories through
+`languages` and the `language-sheet` tooltip binding. Characters recorded before this feature keep
+partial language facts: prestige admission can confirm a required language from explicit lists or
+purchased ranks, but can only review, never fail, until `bonusLanguages` exists.
+
 ### Creature modifier duplication and future imports
 
 The character sheet substitutes the grapple size modifier for the usual attack size modifier and

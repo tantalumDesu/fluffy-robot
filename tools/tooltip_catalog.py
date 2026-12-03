@@ -110,6 +110,8 @@ def build_tooltips(core):
         'skill-sheet': ('Skills and check restrictions', '/skills/skills',
                         ('skillTotals', 'skillCheckLimitsBySkillId', 'purchasedLanguages',
                          'armorCheckPenalty', 'landSpeedFt', 'situationalBonuses')),
+        'language-sheet': ('Languages known', '/skills/skills',
+                           ('race', 'intBonus', 'class', 'purchased', 'spoken', 'literacy')),
         'skill-tool-check': ('Tool modifiers for this check', '/inventory/skillTools',
                              ('amount', 'applied', 'penalty', 'missingFactIds')),
         'item-purchase': ('Purchase equipment', '/inventory/purchaseRules',

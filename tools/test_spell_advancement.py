@@ -23,7 +23,8 @@ class SpellAdvancementTest(unittest.TestCase):
             return dict(hitDieRoll=6,
                         abilityIncreases={'cha': 1} if character_level in (4, 8) else {},
                         skillRanks=ranks, featChoices=list(feats),
-                        spellChoicesByClassId={'bard': dict(learn=learn, **spell)} if learn or spell else {})
+                        spellChoicesByClassId={'bard': dict(learn=learn, **spell)} if learn or spell else {},
+                        **({'bonusLanguages': ['Draconic']} if character_level == 1 else {}))
 
         # Ranks and feats accumulate toward the loremaster entry gates (the
         # rank cap grows with level, so ranks spread across levels).
@@ -82,7 +83,8 @@ class SpellAdvancementTest(unittest.TestCase):
         actor = dict(classChoices=[], xp=0, abilityScores=dict(con=12, int=14))
         def choices(learn, feats=(), intelligence=0):
             return dict(hitDieRoll=4, abilityIncreases={'int': 1} if intelligence else {}, skillRanks={},
-                        featChoices=list(feats), spellChoicesByClassId={'magewright': dict(learn=learn)})
+                        featChoices=list(feats), spellChoicesByClassId={'magewright': dict(learn=learn)},
+                        **({'bonusLanguages': ['Draconic', 'Gnoll']} if len(actor['classChoices']) == 0 else {}))
         actor = record_level_choices(core, actor, 'elf', class_id='magewright', choices=choices(
             ['alarm', 'identify'], [{'featId': 'toughness'}]))
         actor = record_level_choices(core, actor, 'elf', class_id='magewright', xp_award=1000, choices=choices([]))

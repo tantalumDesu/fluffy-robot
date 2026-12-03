@@ -22,6 +22,7 @@ from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
 from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, situational_rows)
+from .languages import known_languages
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
 from .skill_rules import SPECIALIZED, skill_definition, synergies, domain_bonus_feats
 from .spell_components import divine_focus_profile
@@ -52,6 +53,7 @@ SHEET_INPUT_KEYS = (
     'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
+    'bonus_languages', 'literacy_purchased',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -68,7 +70,8 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             paladin_mount_state=None, game_seconds=0, day_id=0,
                             fallen_class_ids=(), inventory_state=None, actor_id=None,
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
-                            natural_form_source_attack_feats=None, aerial_context=None)
+                            natural_form_source_attack_feats=None, aerial_context=None,
+                            bonus_languages=(), literacy_purchased=False)
 
 
 def sheet_inputs(**kwargs):
@@ -104,7 +107,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      available_natural_form_ids, natural_forms_by_id, confirmed_pounce, mount_link, draft_links,
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
-     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context) = (merged[key] for key in SHEET_INPUT_KEYS)
+     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
+     bonus_languages, literacy_purchased) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -936,7 +940,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
                 itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, skillCheckLimitsBySkillId=skill_limits,
                 purchasedLanguages=sorted(k.split(':', 1)[1] for k, ranks in (skill_ranks or {}).items()
-                                          if k.startswith('speak-language:') and ranks >= 1), toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
+                                          if k.startswith('speak-language:') and ranks >= 1),
+                languages=known_languages(core, race_id, history.get('classLevels', {}), skill_ranks,
+                                          bonus_languages=bonus_languages,
+                                          literacy_purchased=literacy_purchased),
+                toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 senses=senses, situationalBonuses=class_situational_rows,
                 landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)

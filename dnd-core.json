@@ -8148,7 +8148,16 @@
         "ruleIds": [
           "ability-modifiers-and-bonus-spells"
         ],
-        "favoredByRaces": []
+        "favoredByRaces": [],
+        "languages": {
+          "automatic": [
+            "Druidic"
+          ],
+          "source": {
+            "file": "DRUID.txt",
+            "line": 91
+          }
+        }
       },
       {
         "id": "epic-barbarian",
@@ -274353,6 +274362,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/3/sections/2"
       },
+      "progression.classes/druid/languages": {
+        "title": "Languages",
+        "kind": "reference",
+        "corePath": "/progression/classes/3/languages",
+        "sourcePath": "/progression/classes/3/languages/source"
+      },
       "progression.classes/epic-barbarian": {
         "title": "Epic Barbarian",
         "kind": "reference",
@@ -379379,6 +379394,37 @@
           {
             "path": "/situationalBonuses",
             "label": "Situational bonuses"
+          }
+        ]
+      },
+      "language-sheet": {
+        "title": "Languages known",
+        "kind": "projection",
+        "corePath": "/skills/skills",
+        "fields": [
+          {
+            "path": "/race",
+            "label": "Race"
+          },
+          {
+            "path": "/intBonus",
+            "label": "Int bonus"
+          },
+          {
+            "path": "/class",
+            "label": "Class"
+          },
+          {
+            "path": "/purchased",
+            "label": "Purchased"
+          },
+          {
+            "path": "/spoken",
+            "label": "Spoken"
+          },
+          {
+            "path": "/literacy",
+            "label": "Literacy"
           }
         ]
       },
