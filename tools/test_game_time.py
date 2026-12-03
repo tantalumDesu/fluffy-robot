@@ -2,8 +2,8 @@ import json
 import unittest
 
 from tools.effect_state import active_spells, apply_spell
-from tools.game_time import (encounter_clock, end_turn, interrupt_cast, new_encounter, schedule_cast,
-                             schedule_downtime_cast, seconds, spend_action, start_next_turn)
+from tools.game_time import (duration_timing, encounter_clock, end_turn, interrupt_cast, new_encounter,
+                             schedule_cast, schedule_downtime_cast, seconds, spend_action, start_next_turn)
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
 from tools.spellcasting import (begin_encounter_cast, new_slots, plan_cast, prepare_spell, recover_slots,
@@ -85,6 +85,20 @@ class TimingTest(unittest.TestCase):
         self.assertEqual(recover_slots(self.core, divine, start_seconds=100, end_seconds=3700)['lastRecovery']['day'], 0)
         self.assertEqual(recover_slots(self.core, divine, start_seconds=0, end_seconds=3600,
                                       scheduled_second_of_day=0)['lastRecovery']['day'], 0)
+
+
+    def test_concentration_prefix_is_maintenance_not_duration(self):
+        # "Concentration + 1 round/level" is a 1 round/level duration that needs
+        # concentration to maintain; it is not a concentration-only (no duration) kind.
+        self.assertEqual(duration_timing('Concentration + 1 round/level (D)'),
+                         dict(kind='initiative', unit='round', perCasterLevel=1,
+                              maintenance='concentration', raw='Concentration + 1 round/level (D)'))
+        comma = duration_timing('Concentration, up to 10 min./ level (D)')
+        self.assertEqual((comma['unit'], comma['perCasterLevel'], comma['maintenance']), ('minute', 10, 'concentration'))
+        # Pure concentration (no trailing duration) stays concentration-only.
+        self.assertEqual(duration_timing('Concentration')['kind'], 'concentration')
+        # A "maximum N rounds" phrasing the simple regex cannot parse stays concentration-only.
+        self.assertEqual(duration_timing('Concentration (maximum 10 rounds) (D)')['kind'], 'concentration')
 
 
 class CampaignClockTest(unittest.TestCase):

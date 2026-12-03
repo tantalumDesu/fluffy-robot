@@ -34,32 +34,32 @@ Moderate abjuration; CL 8th; Craft Wondrous Item, nondetection; Price 35,000 gp.
 
 Apparatus of the Crab: This item appears to be a large, sealed iron barrel, but it has a secret catch (Search DC 20 to locate) that opens a hatch in one end. Anyone who crawls inside finds ten (unlabeled) levers: The device has the following characteristics: hp 200; hardness 15; Spd 20 ft., swim 20 ft.; AC 20 (–1 size, +11 natural); Atk +12 melee (2d8, 2 pincers).
 Lever
-(1d10) 	Lever Function
-1 	Extend/retract legs and tail
-2 	Uncover/cover forward porthole
-3 	Uncover/cover side portholes
-4 	Extend/retract pincers and feelers
-5 	Snap pincers
-6 	Move forward/backward
-7 	Turn left/right
-8 	Open “eyes” with continual flame inside/close “eyes”
-9 	Rise/sink in water
-10 	Open/close hatch
+(1d10)	Lever Function
+1	Extend/retract legs and tail
+2	Uncover/cover forward porthole
+3	Uncover/cover side portholes
+4	Extend/retract pincers and feelers
+5	Snap pincers
+6	Move forward/backward
+7	Turn left/right
+8	Open “eyes” with continual flame inside/close “eyes”
+9	Rise/sink in water
+10	Open/close hatch
 
 Operating a lever is a full-round action, and no lever may be operated more than once per round. However, since two Medium characters can fit inside, the apparatus can move and attack in the same round. The device can function in water up to 900 feet deep. It holds enough air for a crew of two to survive 1d4+1 hours (twice as long for a single occupant). When activated, the apparatus looks something like a giant lobster.
 
 Strong evocation and transmutation; CL 19th; Craft Wondrous Item, animate objects, continual flame, creator must have 8 ranks in the Knowledge (architecture and engineering) skill; Price 90,000 gp;Weight 500 lb.
 
 Bag of Holding: This appears to be a common cloth sack about 2 feet by 4 feet in size. The bag of holding opens into a nondimensional space: Its inside is larger than its outside dimensions. Regardless of what is put into the bag, it weighs a fixed amount. This weight, and the limits in weight and volume of the bag’s contents, depend on the bag’s type, as shown on the table below.
-Bag 	Bag
-Weight 	Contents
-Weight Limit 	Contents
-Volume Limit 	Market
+Bag	Bag
+Weight	Contents
+Weight Limit	Contents
+Volume Limit	Market
 Price
-Type I 	15 lb. 	250 lb. 	30 cu. ft. 	2,500 gp
-Type II 	25 lb. 	500 lb. 	70 cu. ft. 	5,000 gp
-Type III 	35 lb. 	1,000 lb. 	150 cu. ft. 	7,400 gp
-Type IV 	60 lb. 	1,500 lb. 	250 cu. ft. 	10,000 gp
+Type I	15 lb.	250 lb.	30 cu. ft.	2,500 gp
+Type II	25 lb.	500 lb.	70 cu. ft.	5,000 gp
+Type III	35 lb.	1,000 lb.	150 cu. ft.	7,400 gp
+Type IV	60 lb.	1,500 lb.	250 cu. ft.	10,000 gp
 
 If the bag is overloaded, or if sharp objects pierce it (from inside or outside), the bag ruptures and is ruined. All contents are lost forever. If a bag of holding is turned inside out, its contents spill out, unharmed, but the bag must be put right before it can be used again. If living creatures are placed within the bag, they can survive for up to 10 minutes, after which time they suffocate. Retrieving a specific item from a bag of holding is a move action—unless the bag contains more than an ordinary backpack would hold, in which case retrieving a specific item is a full-round action.
 
@@ -74,15 +74,15 @@ The heavy warhorse appears with harness and tack and accepts the character who d
 Animals produced are always random, and only one may exist at a time. Up to ten animals can be drawn from the bag each week.
 
 Faint or moderate conjuration; CL 3rd (gray), 5th (rust), 9th (tan); Craft Wondrous Item, summon nature’s ally II (gray), summon nature’s ally III (rust), or summon nature’s ally V (tan); Price 900 gp (gray); 3,000 gp (rust); 6,300 gp (tan).
-——— Gray ——— 	——— Rust ——— 	——— Tan ———
-d% 	Animal 	d% 	Animal 	d% 	Animal
-01–30 	Bat 	01–30 	Wolverine 	01–30 	Brown bear
-31–60 	Rat 	31–60 	Wolf 	31–60 	Lion
-61–75 	Cat 	61–85 	Boar 	61–80 	Heavy warhorse
-76–90 	Weasel 	86–100 	Black bear 	81–90 	Tiger
-91–100 	Badger 	
-	
-	91–100 	Rhinoceros
+——— Gray ———	——— Rust ———	——— Tan ———
+d%	Animal	d%	Animal	d%	Animal
+01–30	Bat	01–30	Wolverine	01–30	Brown bear
+31–60	Rat	31–60	Wolf	31–60	Lion
+61–75	Cat	61–85	Boar	61–80	Heavy warhorse
+76–90	Weasel	86–100	Black bear	81–90	Tiger
+91–100	Badger	
+
+	91–100	Rhinoceros
 
 Bead of Force: This small black sphere appears to be a lusterless pearl. You can throw it up to 60 feet with no range penalties. Upon sharp impact, the bead explodes, sending forth a burst that deals 5d6 points of force damage to all creatures within a 10-foot radius.
 
@@ -201,10 +201,10 @@ Cape of the Mountebank: On command, this bright red and gold cape allows the wea
 Moderate conjuration; CL 9th; Craft Wondrous Item, dimension door; Price 10,080 gp;Weight 1 lb.
 
 Carpet of Flying: This rug is able to fly through the air as if affected by an overland flight spell of unlimited duration. The size, carrying capacity, and speed of the different carpets of flying are shown on the table below. Beautifully and intricately made, each carpet has its own command word to activate it—if the device is within voice range, the command word activates it, whether the speaker is on the rug or not. The carpet is then controlled by spoken directions.
-Size 	Capacity 	Speed 	Weight 	Market Price
-5 ft. by 5 ft. 	200 lb. 	40 ft. 	8 lb. 	20,000 gp
-5 ft. by 10 ft. 	400 lb. 	40 ft. 	15 lb. 	35,000 gp
-10 ft. by 10 ft. 	800 lb. 	40 ft. 	10 lb. 	60,000 gp
+Size	Capacity	Speed	Weight	Market Price
+5 ft. by 5 ft.	200 lb.	40 ft.	8 lb.	20,000 gp
+5 ft. by 10 ft.	400 lb.	40 ft.	15 lb.	35,000 gp
+10 ft. by 10 ft.	800 lb.	40 ft.	10 lb.	60,000 gp
 
 A carpet of flying can carry up to double its capacity, but doing so reduces its speed to 30 feet. It has average maneuverability, but a carpet of flying can still hover.
 
@@ -292,12 +292,12 @@ Faint abjuration; CL 5th; Craft Wondrous Item, resistance, creator’s caster le
 Crystal Ball: This is the most common form of scrying device, a crystal sphere about 6 inches in diameter. A character can use the device to see over virtually any distance or into other planes of existence, as with the spell scrying (Will DC 16 negates).
 
 Certain crystal balls have additional powers that can be used through the crystal ball on the target viewed.
-Crystal Ball Type 	Market Price
-Crystal ball 	42,000 gp
-Crystal ball with see invisibility 	50,000 gp
-Crystal ball with detect thoughts (Will DC 13 negates) 	51,000 gp
-Crystal ball with telepathy* 	70,000 gp
-Crystal ball with true seeing 	80,000 gp
+Crystal Ball Type	Market Price
+Crystal ball	42,000 gp
+Crystal ball with see invisibility	50,000 gp
+Crystal ball with detect thoughts (Will DC 13 negates)	51,000 gp
+Crystal ball with telepathy*	70,000 gp
+Crystal ball with true seeing	80,000 gp
 * The viewer is able to send and receive silent mental messages with the person appearing in the crystal ball. Once per day the character may attempt to implant a suggestion (as the spell, Will DC 14 negates) as well.
 
 Moderate divination; CL 10th; Craft Wondrous Item, scrying (plus any additional spells put into item); Weight 7 lb.
@@ -306,23 +306,23 @@ Cube of Force: This device is about 3/4 inch across and can be made of ivory, bo
 
 When the cube of force is active, attacks dealing more than 30 points of damage drain 1 charge for every 10 points of damage beyond 30 that they deal. Spells that affect the integrity of the screen also drain extra charges. These spells (given in the list below) cannot be cast into or out of the cube:
 Cube
-Face 	Charge Cost
-per Minute 	Maximum
-Speed 	Effect
-1 	1 	30 ft. 	Keeps out gases, wind, etc.
-2 	2 	20 ft. 	Keeps out nonliving matter
-3 	3 	15 ft. 	Keeps out living matter
-4 	4 	10 ft. 	Keeps out magic
-5 	6 	10 ft. 	Keeps out all things
-6 	0 	As normal 	Deactivates
+Face	Charge Cost
+per Minute	Maximum
+Speed	Effect
+1	1	30 ft.	Keeps out gases, wind, etc.
+2	2	20 ft.	Keeps out nonliving matter
+3	3	15 ft.	Keeps out living matter
+4	4	10 ft.	Keeps out magic
+5	6	10 ft.	Keeps out all things
+6	0	As normal	Deactivates
 
-Attack Form 	Extra Charges
-Horn of blasting 	6
-Wall of fire 	2
-Passwall 	3
-Disintegrate 	6
-Phase door 	5
-Prismatic spray 	7
+Attack Form	Extra Charges
+Horn of blasting	6
+Wall of fire	2
+Passwall	3
+Disintegrate	6
+Phase door	5
+Prismatic spray	7
 
 Moderate evocation; CL 10th; Craft Wondrous Item, wall of force; Price 62,000 gp.
 
@@ -353,45 +353,45 @@ The geyser effect causes considerable back pressure, requiring the holder to mak
 Moderate transmutation; CL 9th; Craft Wondrous Item, control water; Price 9,000 gp;Weight 2 lb.
 
 Deck of Illusions: This set of parchment cards is usually found in an ivory, leather, or wooden box. A full deck consists of thirty-four cards. When a card is drawn at random and thrown to the ground, a major image of a creature is formed. The figment lasts until dispelled. The illusory creature cannot move more than 30 feet away from where the card landed, but otherwise moves and acts as if it were real. At all times it obeys the desires of the character who drew the card. When the illusion is dispelled, the card becomes blank and cannot be used again. If the card is picked up, the illusion is automatically and instantly dispelled. The cards in a deck and the illusions they bring forth are summarized on the following table. (Use one of the first two columns to simulate the contents of a full deck using either ordinary playing cards or tarot cards.)
-Playing Card 	Tarot Card 	Creature
-Ace of hearts 	IV. The Emperor 	Red dragon
-King of hearts 	Knight of swords 	Male human fighter and four guards
-Queen of hearts 	Queen of staves 	Female human wizard
-Jack of hearts 	King of staves 	Male human druid
-Ten of hearts 	VII. The Chariot 	Cloud giant
-Nine of hearts 	Page of staves 	Ettin
-Eight of hearts 	Ace of cups 	Bugbear
-Two of hearts 	Five of staves 	Goblin
-Playing Card 	Tarot Card 	Creature
-Ace of diamonds 	III. The Empress 	Glabrezu (demon)
-King of diamonds 	Two of cups 	Male elf wizard and female apprentice
-Queen of diamonds 	Queen of swords 	Half-elf ranger (female)
-Jack of diamonds 	XIV. Temperance 	Harpy
-Ten of diamonds 	Seven of staves 	Male half-orc barbarian
-Nine of diamonds 	Four of pentacles 	Ogre mage
-Eight of diamonds 	Ace of pentacles 	Gnoll
-Two of diamonds 	Six of pentacles 	Kobold
-Playing Card 	Tarot Card 	Creature
-Ace of spades 	II. The High Priestess 	Lich
-King of spades 	Three of staves 	Three male human clerics
-Queen of spades 	Four of cups 	Medusa
-Jack of spades 	Knight of pentacles 	Male dwarf paladin
-Ten of spades 	Seven of swords 	Frost giant
-Nine of spades 	Three of swords 	Troll
-Eight of spades 	Ace of swords 	Hobgoblin
-Two of spades 	Five of cups 	Goblin
-Playing Card 	Tarot Card 	Creature
-Ace of clubs 	VIII. Strength 	Iron golem
-King of clubs 	Page of pentacles 	Three male halfling rogues
-Queen of clubs 	Ten of cups 	Pixies
-Jack of clubs 	Nine of pentacles 	Female half-elf bard
-Ten of clubs 	Nine of staves 	Hill giant
-Nine of clubs 	King of swords 	Ogre
-Eight of clubs 	Ace of staves 	Orc
-Two of clubs 	Five of cups 	Kobold
-Playing Card 	Tarot Card 	Creature
-Joker 	Two of pentacles 	Illusion of deck’s owner
-Joker 	Two of staves 	Illusion of deck’s owner (sex reversed)
+Playing Card	Tarot Card	Creature
+Ace of hearts	IV. The Emperor	Red dragon
+King of hearts	Knight of swords	Male human fighter and four guards
+Queen of hearts	Queen of staves	Female human wizard
+Jack of hearts	King of staves	Male human druid
+Ten of hearts	VII. The Chariot	Cloud giant
+Nine of hearts	Page of staves	Ettin
+Eight of hearts	Ace of cups	Bugbear
+Two of hearts	Five of staves	Goblin
+Playing Card	Tarot Card	Creature
+Ace of diamonds	III. The Empress	Glabrezu (demon)
+King of diamonds	Two of cups	Male elf wizard and female apprentice
+Queen of diamonds	Queen of swords	Half-elf ranger (female)
+Jack of diamonds	XIV. Temperance	Harpy
+Ten of diamonds	Seven of staves	Male half-orc barbarian
+Nine of diamonds	Four of pentacles	Ogre mage
+Eight of diamonds	Ace of pentacles	Gnoll
+Two of diamonds	Six of pentacles	Kobold
+Playing Card	Tarot Card	Creature
+Ace of spades	II. The High Priestess	Lich
+King of spades	Three of staves	Three male human clerics
+Queen of spades	Four of cups	Medusa
+Jack of spades	Knight of pentacles	Male dwarf paladin
+Ten of spades	Seven of swords	Frost giant
+Nine of spades	Three of swords	Troll
+Eight of spades	Ace of swords	Hobgoblin
+Two of spades	Five of cups	Goblin
+Playing Card	Tarot Card	Creature
+Ace of clubs	VIII. Strength	Iron golem
+King of clubs	Page of pentacles	Three male halfling rogues
+Queen of clubs	Ten of cups	Pixies
+Jack of clubs	Nine of pentacles	Female half-elf bard
+Ten of clubs	Nine of staves	Hill giant
+Nine of clubs	King of swords	Ogre
+Eight of clubs	Ace of staves	Orc
+Two of clubs	Five of cups	Kobold
+Playing Card	Tarot Card	Creature
+Joker	Two of pentacles	Illusion of deck’s owner
+Joker	Two of staves	Illusion of deck’s owner (sex reversed)
 
 A randomly generated deck is usually complete (11–100 on d%), but may be discovered (01–10) with 1d20 of its cards missing. If cards are missing, reduce the price by a corresponding amount.
 
@@ -725,13 +725,13 @@ Any sounding of a horn of the tritons can be heard by all tritons within a 3-mil
 Moderate conjuration and transmutation; CL 8th; Craft Wondrous Item, fear, summon monster V, control water, creator must be a triton or get construction aid from a triton; Price 15,100 gp; Weight 2 lb.
 
 Horn of Valhalla: This magic instrument comes in four varieties. Each appears to be normal until someone speaks its command word and blows the horn. Then the horn summons a number of human barbarians to fight for the character who summoned them. Each horn can be blown just once every seven days. Roll d% and refer to the table below to see what type of horn is found. The horn’s type determines what barbarians are summoned and what prerequisite is needed to use the horn. Any character who uses a horn of Valhalla but doesn’t have the prerequisite is attacked by the barbarians she herself summoned.
-d% 	Type of
-Horn 	Barbarians
-Summoned 	Prerequisite
-01–40 	Silver 	2d4+2, 2nd level 	None
-41–75 	Brass 	2d4+1, 3rd level 	Spellcaster level 1st
-76–90 	Bronze 	2d4, 4th level 	Proficiency with all martial weapons or bardic music ability
-91–100 	Iron 	1d4+1, 5th level 	Proficiency with all martial weapons or bardic music ability
+d%	Type of
+Horn	Barbarians
+Summoned	Prerequisite
+01–40	Silver	2d4+2, 2nd level	None
+41–75	Brass	2d4+1, 3rd level	Spellcaster level 1st
+76–90	Bronze	2d4, 4th level	Proficiency with all martial weapons or bardic music ability
+91–100	Iron	1d4+1, 5th level	Proficiency with all martial weapons or bardic music ability
 
 Summoned barbarians are constructs, not actual people (though they seem to be); they arrive with the starting equipment for barbarians. They attack anyone the possessor of the horn commands them to fight until they or their opponents are slain or until 1 hour has elapsed, whichever comes first.
 
@@ -764,23 +764,23 @@ The fortress is deactivated by speaking a command word (different from the one u
 Strong conjuration; CL 13th; Craft Wondrous Item, mage’s magnificent mansion; Price 55,000 gp.
 
 Ioun Stones: These crystalline stones always float in the air and must be within 3 feet of their owner to be of any use. When a character first acquires a stone, she must hold it and then release it, whereupon it takes up a circling orbit 1d3 feet from her head. Thereafter, a stone must be grasped or netted to separate it from its owner. The owner may voluntarily seize and stow a stone (to keep it safe while she is sleeping, for example), but she loses the benefits of the stone during that time. Ioun stones have AC 24, 10 hit points, and hardness 5.
-Color 	Shape 	Effect 	Market Price
-Clear 	Spindle 	Sustains creature without food or water 	4,000 gp
-Dusty rose 	Prism 	+1 insight bonus to AC 	5,000 gp
-Deep red 	Sphere 	+2 enhancement bonus to Dexterity 	8,000 gp
-Incandescent blue 	Sphere 	+2 enhancement bonus to Wisdom 	8,000 gp
-Pale blue 	Rhomboid 	+2 enhancement bonus to Strength 	8,000 gp
-Pink 	Rhomboid 	+2 enhancement bonus to Constitution 	8,000 gp
-Pink and green 	Sphere 	+2 enhancement bonus to Charisma 	8,000 gp
-Scarlet and blue 	Sphere 	+2 enhancement bonus to Intelligence 	8,000 gp
-Dark blue 	Rhomboid 	Alertness (as the feat) 	10,000 gp
-Vibrant purple 	Prism 	Stores three levels of spells, as a ring of spell storing 	36,000 gp
-Iridescent 	Spindle 	Sustains creature without air 	18,000 gp
-Pale lavender 	Ellipsoid 	Absorbs spells of 4th level or lower1 	20,000 gp
-Pearly white 	Spindle 	Regenerate 1 point of damage per hour 	20,000 gp
-Pale green 	Prism 	+1 competence bonus on attack rolls, saves, skill checks, and ability checks 	30,000 gp
-Orange 	Prism 	+1 caster level 	30,000 gp
-Lavender and green 	Ellipsoid 	Absorbs spells of 8th level or lower2 	40,000 gp
+Color	Shape	Effect	Market Price
+Clear	Spindle	Sustains creature without food or water	4,000 gp
+Dusty rose	Prism	+1 insight bonus to AC	5,000 gp
+Deep red	Sphere	+2 enhancement bonus to Dexterity	8,000 gp
+Incandescent blue	Sphere	+2 enhancement bonus to Wisdom	8,000 gp
+Pale blue	Rhomboid	+2 enhancement bonus to Strength	8,000 gp
+Pink	Rhomboid	+2 enhancement bonus to Constitution	8,000 gp
+Pink and green	Sphere	+2 enhancement bonus to Charisma	8,000 gp
+Scarlet and blue	Sphere	+2 enhancement bonus to Intelligence	8,000 gp
+Dark blue	Rhomboid	Alertness (as the feat)	10,000 gp
+Vibrant purple	Prism	Stores three levels of spells, as a ring of spell storing	36,000 gp
+Iridescent	Spindle	Sustains creature without air	18,000 gp
+Pale lavender	Ellipsoid	Absorbs spells of 4th level or lower1	20,000 gp
+Pearly white	Spindle	Regenerate 1 point of damage per hour	20,000 gp
+Pale green	Prism	+1 competence bonus on attack rolls, saves, skill checks, and ability checks	30,000 gp
+Orange	Prism	+1 caster level	30,000 gp
+Lavender and green	Ellipsoid	Absorbs spells of 8th level or lower2	40,000 gp
 1 After absorbing twenty spell levels, the stone burns out and turns to dull gray, forever useless.
 2 After absorbing fifty spell levels, the stone burns out and turns dull gray, forever useless.
 
@@ -799,21 +799,21 @@ Iron Flask: These special containers are typically inlaid with runes of silver a
 The command word can be given only once per day.
 
 If the individual freeing the captured creature speaks the command word, the creature can be forced to serve for 1 hour. If freed without the command word, the creature acts according to its natural inclinations. (It usually attacks the user, unless it perceives a good reason not to.) Any attempt to force the same creature into the flask a second time provides it a +2 bonus on its saving throw and makes it hostile. A newly discovered bottle might contain any of the following:
-d% 	Contents 	d% 	Contents
-01–50 	Empty 	89 	Demon (glabrezu)
-51–54 	Large air elemental 	90 	Demon (succubus)
-55–58 	Arrowhawk 	91 	Devil (osyluth)
-59–62 	Large earth elemental 	92 	Devil (barbazu)
-63–66 	Xorn 	93 	Devil (erinyes)
-67–70 	Large fire elemental 	94 	Devil (cornugon)
-71–74 	Salamander 	95 	Celestial (avoral)
-75–78 	Large water elemental 	96 	Celestial (ghaele)
-79–82 	Adult tojanida 	97 	Formian myrmarch
-83–84 	Chaos Beast 	98 	Arrowhawk, elder
-85–86 	Formian taskmaster 	99 	Rakshasa
-87 	Demon (vrock) 	100 	Demon (balor) or devil (pit fiend)—equal chance for either
-88 	Demon (hezrou) 	
-	
+d%	Contents	d%	Contents
+01–50	Empty	89	Demon (glabrezu)
+51–54	Large air elemental	90	Demon (succubus)
+55–58	Arrowhawk	91	Devil (osyluth)
+59–62	Large earth elemental	92	Devil (barbazu)
+63–66	Xorn	93	Devil (erinyes)
+67–70	Large fire elemental	94	Devil (cornugon)
+71–74	Salamander	95	Celestial (avoral)
+75–78	Large water elemental	96	Celestial (ghaele)
+79–82	Adult tojanida	97	Formian myrmarch
+83–84	Chaos Beast	98	Arrowhawk, elder
+85–86	Formian taskmaster	99	Rakshasa
+87	Demon (vrock)	100	Demon (balor) or devil (pit fiend)—equal chance for either
+88	Demon (hezrou)	
+
 
 Strong conjuration; CL 20th; Craft Wondrous Item, trap the soul; Price 170,000 gp (empty);Weight 1 lb.
 
@@ -908,14 +908,14 @@ Necklace of Fireballs: This device appears to be nothing but beads on a string, 
 Spheres come in different strengths, ranging from those that deal 2d6 points of fire damage to those that deal 10d6. The market price of a sphere is 150 gp for each die of damage it deals.
 
 Each necklace of fireballs contains a combination of spheres of various strengths. Some traditional combinations, designated types I through VII, are detailed below.
-Necklace 	10d6 	9d6 	8d6 	7d6 	6d6 	5d6 	4d6 	3d6 	2d6 	Market Price
-Type I 	— 	— 	— 	— 	— 	1 	— 	2 	— 	1,650 gp
-Type II 	— 	— 	— 	— 	1 	— 	2 	— 	2 	2,700 gp
-Type III 	— 	— 	— 	1 	— 	2 	— 	4 	— 	4,350 gp
-Type IV 	— 	— 	1 	— 	2 	— 	2 	— 	4 	5,400 gp
-Type V 	— 	1 	— 	2 	— 	2 	— 	2 	— 	5,850 gp
-Type VI 	1 	— 	2 	— 	2 	— 	4 	— 	— 	8,100 gp
-Type VII 	1 	2 	— 	2 	— 	2 	— 	2 	— 	8,700 gp
+Necklace	10d6	9d6	8d6	7d6	6d6	5d6	4d6	3d6	2d6	Market Price
+Type I	—	—	—	—	—	1	—	2	—	1,650 gp
+Type II	—	—	—	—	1	—	2	—	2	2,700 gp
+Type III	—	—	—	1	—	2	—	4	—	4,350 gp
+Type IV	—	—	1	—	2	—	2	—	4	5,400 gp
+Type V	—	1	—	2	—	2	—	2	—	5,850 gp
+Type VI	1	—	2	—	2	—	4	—	—	8,100 gp
+Type VII	1	2	—	2	—	2	—	2	—	8,700 gp
 
 If the necklace is being worn or carried by a character who fails her saving throw against a magical fire attack, the item must make a saving throw as well (with a save bonus of +7). If the necklace fails to save, all its remaining spheres detonate simultaneously, often with regrettable consequences for the wearer.
 
@@ -1057,20 +1057,20 @@ Robe of Useful Items: This appears to be an unremarkable robe, but a character w
     Sack
 
 In addition, the robe has several other patches. Roll 4d4 for the number of other patches and then roll for each patch on the table below to determine its nature.
-d% 	Result
-01–08 	Bag of 100 gold pieces
-09–15 	Coffer, silver (6 in. by 6 in. by 1 ft.), 500 gp value
-16–22 	Door, iron (up to 10 ft. wide and 10 ft. high and barred on one side—must be placed upright, attaches and hinges itself)
-23–30 	Gems, 10 (100 gp value each)
-31–44 	Ladder, wooden (24 ft. long)
-45–51 	Mule (with saddle bags)
-52–59 	Pit, open (10 ft. by 10 ft. by 10 ft.)
-60–68 	Potion of cure serious wounds
-69–75 	Rowboat (12 ft. long)
-76–83 	Minor scroll of one randomly determined spell
-84–90 	War dogs, pair (treat as riding dogs)
-91–96 	Window (2 ft. by 4 ft., up to 2 ft. deep)
-97–100 	Portable ram
+d%	Result
+01–08	Bag of 100 gold pieces
+09–15	Coffer, silver (6 in. by 6 in. by 1 ft.), 500 gp value
+16–22	Door, iron (up to 10 ft. wide and 10 ft. high and barred on one side—must be placed upright, attaches and hinges itself)
+23–30	Gems, 10 (100 gp value each)
+31–44	Ladder, wooden (24 ft. long)
+45–51	Mule (with saddle bags)
+52–59	Pit, open (10 ft. by 10 ft. by 10 ft.)
+60–68	Potion of cure serious wounds
+69–75	Rowboat (12 ft. long)
+76–83	Minor scroll of one randomly determined spell
+84–90	War dogs, pair (treat as riding dogs)
+91–96	Window (2 ft. by 4 ft., up to 2 ft. deep)
+97–100	Portable ram
 
 Multiple items of the same kind are permissible. Once removed, a patch cannot be replaced.
 
@@ -1157,13 +1157,13 @@ Strong abjuration and transmutation; CL 13th; Craft Wondrous Item, flesh to ston
 Strand of Prayer Beads: This item appears to be a normal string of prayer beads until the owner casts a divine spell. Once that occurs, the owner instantly knows the powers of the prayer beads and how to activate them.
 
 Each strand includes two or more special beads, each with a different magic power.
-Special Bead Type 	Special Bead Ability
-Bead of blessing 	Wearer can cast bless.
-Bead of healing 	Wearer can cast his choice of cure serious wounds, remove blindness/deafness, or remove disease.
-Bead of karma 	Wearer casts his spells at +4 caster level. Effect lasts 10 minutes.
-Bead of smiting 	Wearer can cast chaos hammer, holy smite, order’s wrath, or unholy blight (Will DC 17 partial).
-Bead of summons 	Summons a powerful creature of appropriate alignment from the Outer Planes (an angel, devil, etc.) to aid the wearer for one day. (If the wearer uses the bead of summons to summon a deity’s emissary frivolously, the deity takes that character’s items and places a geas upon him as punishment in the very least.)
-Bead of wind walking 	Wearer can cast wind walk.
+Special Bead Type	Special Bead Ability
+Bead of blessing	Wearer can cast bless.
+Bead of healing	Wearer can cast his choice of cure serious wounds, remove blindness/deafness, or remove disease.
+Bead of karma	Wearer casts his spells at +4 caster level. Effect lasts 10 minutes.
+Bead of smiting	Wearer can cast chaos hammer, holy smite, order’s wrath, or unholy blight (Will DC 17 partial).
+Bead of summons	Summons a powerful creature of appropriate alignment from the Outer Planes (an angel, devil, etc.) to aid the wearer for one day. (If the wearer uses the bead of summons to summon a deity’s emissary frivolously, the deity takes that character’s items and places a geas upon him as punishment in the very least.)
+Bead of wind walking	Wearer can cast wind walk.
 
 A lesser strand of prayer beads has a bead of blessing and a bead of healing. A strand of prayer beads has a bead of healing, a bead of karma, and a bead of smiting. A greater strand of prayer beads has a bead of healing, a bead of karma, a bead of summons, and a bead of wind walking.
 

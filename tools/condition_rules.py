@@ -73,7 +73,7 @@ def catalog(lines):
         enablesSneakAttack=True, coupDeGrace={'action': 'full-round', 'provokes': True,
         'weapons': ['melee', 'bow', 'crossbow'], 'adjacentForRanged': True, 'automaticHit': True,
         'automaticCritical': True, 'sneakAttackApplies': True, 'save': 'fortitude', 'dcBase': 10,
-        'add': 'damage-dealt', 'failure': 'dead', 'skipCriticalAndSaveIfImmuneToCriticals': True})
+        'add': 'damage-dealt', 'failure': 'dead', 'cannotTargetCriticalImmune': True})
     add('incorporeal', allowedDamageSources=['incorporeal-creature', 'magic-weapon-plus-one-or-better',
         'spell', 'spell-like', 'supernatural'], additionalRules='incorporeality')
     add('invisible', ['visually-undetectable'], [('attack', 2, {'opponentSighted': True})],
@@ -89,14 +89,17 @@ def catalog(lines):
         hazards={'wingedFlight': 'fall', 'swimming': 'cannot-swim'}, occupiedSquareMovementCost=2)
     add('petrified', ['no-actions'], implies=['unconscious'], restoration={'intactOrReassembled': 'unharmed',
         'missingParts': ['permanent-hp-loss', 'debilitation']})
-    add('pinned', ['immobile'], implies=['grappling'], actionRules='pinned-in-grapple', grantsHelpless=False)
+    add('pinned', ['immobile'], [('ac', -4, {'incomingAttackKind': 'melee', 'attackerIsPinner': False}),
+        ('disarm-defense', 4, {'attackerIsPinner': True})], implies=['grappling'],
+        effectiveScores={'dex': 0}, actionRules='pinned-in-grapple', grantsHelpless=False)
+    result['pinned']['modifiers'][1].update(bonusType='circumstance', stacking='by-source', sourceId='condition:pinned')
     add('prone', mods=[('attack', -4, {'attackKind': 'melee'}), ('ac', 4, {'incomingAttackKind': 'ranged'}),
         ('ac', -4, {'incomingAttackKind': 'melee'})], prohibitedWeaponUse={'kind': 'ranged', 'exceptWeaponIds': ['weapon:crossbow-light', 'weapon:crossbow-heavy',
             'weapon:crossbow-hand', 'weapon:crossbow-repeating-light', 'weapon:crossbow-repeating-heavy',
             'weapon:dart', 'weapon:shuriken-5']},
         stand={'action': 'move', 'provokes': True})
     add('shaken', mods=fear, stateChangeId='fear')
-    add('sickened', mods=fear + [('damage', -2, {'damageKind': 'weapon'})])
+    add('sickened', mods=fear + [('weapon-damage', -2)])
     add('stable', ['no-actions'], implies=['unconscious'], supersedes=['dying'],
         wakeCheck={'unit': 'hour', 'chancePercent': 10, 'successConditionId': 'disabled', 'unaidedFailureHpLoss': 1})
     add('staggered', ['single-move-or-standard'], actionBudget=single,
@@ -105,3 +108,36 @@ def catalog(lines):
     add('turned', ['flee-only'], flight={'topSpeed': True, 'ifBlocked': 'cowering'}, duration={'amount': 10, 'unit': 'round'})
     add('unconscious', ['no-actions'], implies=['helpless'], triggers={'hpRange': [-9, -1], 'nonlethalExceedsHp': True})
     return result
+
+
+def expand_conditions(policies, condition_ids):
+    conditions = set(condition_ids)
+    while True:
+        expanded = conditions | {child for key in conditions
+                                 for child in policies.get(key, {}).get('operations', {}).get('implies', [])}
+        if expanded == conditions:
+            break
+        conditions = expanded
+    return conditions - {other for key in conditions
+                         for other in policies.get(key, {}).get('operations', {}).get('supersedes', [])}
+
+
+def condition_state(core, condition_ids, *, deafness_adapted=False):
+    """Confirmed condition flags and modifier effects; untyped ids come back for review."""
+    policies = condition_policies(core)
+    flags, modifiers, review = set(), [], []
+    active = expand_conditions(policies, condition_ids)
+    for key in sorted(active):
+        rule = policies.get(key)
+        if rule is None:
+            review.append(key)
+            continue
+        flags.update(rule['flags'])
+        if key == 'deafened' and deafness_adapted:
+            divisor = rule['operations']['adaptation']['numericDivisor']
+            modifiers.extend(dict(m, amount=int(m['amount'] / divisor)) for m in rule['modifiers'])
+        else:
+            modifiers.extend(m for m in rule['modifiers'] if not (
+                key == 'prone' and 'helpless' in active and m['statId'] == 'ac'
+                and m.get('requires', {}).get('incomingAttackKind') == 'melee'))
+    return flags, modifiers, review

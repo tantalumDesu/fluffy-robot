@@ -80,3 +80,24 @@ class MagicItemSheetTest(unittest.TestCase):
         self.assertIn('defending', self.core['inventory']['magicItemCreation']['effectsById']
                       ['weapon-defending']['description'].lower())
         self.assertFalse(self.sheet(ledger)['fullAttackOptions']['maxNonStackingExtraAttacks'])
+
+    def test_item_enhancement_spell_never_exceeds_the_composed_bonus(self):
+        spells = self.core['effects']['spellEffectsBySpellId']
+        ledger, key = register_magic_loot(self.core, new_inventory(), dict(kind='carrier', actorId='hero'),
+                                          owner_id='hero', base_item_id='weapon:longsword',
+                                          effect_ids=['weapon-enhancement-2'])
+        ledger = equip_item(self.core, ledger, 'hero', key, hand='primary', held=True)
+
+        def spell_effects(casts):
+            return [(effect, {'casterLevel': level, 'itemInstanceId': key})
+                    for spell_id, level in casts for effect in spells[spell_id]]
+
+        base = self.sheet(ledger, alignment_id='LN')['attacks'][0]['attackBonus']
+        # A +1 spell grant cannot push a composed +2 weapon past +2.
+        weaker = self.sheet(ledger, alignment_id='LN',
+                            active_effects=spell_effects([('magic-weapon', 6)]))['attacks'][0]
+        self.assertEqual(weaker['attackBonus'], base)
+        self.assertIn('magic', weaker['damageBypassTags'])
+        stronger = self.sheet(ledger, alignment_id='LN',
+                              active_effects=spell_effects([('magic-weapon-greater', 9)]))['attacks'][0]
+        self.assertEqual(stronger['attackBonus'], base + 1)

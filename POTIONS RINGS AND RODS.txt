@@ -78,11 +78,11 @@ Creatures from the plane to which the ring is attuned who attack the wearer take
 The wearer of the ring is able to converse with creatures from the plane to which his ring is attuned. These creatures recognize that he wears the ring. They show a healthy respect for the wearer if alignments are similar. If alignments are opposed, creatures fear the wearer if he is strong. If he is weak, they hate and desire to slay him.
 
 The possessor of a ring of elemental command takes a saving throw penalty as follows:
-Element 	Saving Throw Penalty
-Air 	–2 against earth-based effects
-Earth 	–2 against air- or electricity-based effects
-Fire 	–2 against water- or cold-based effects
-Water 	–2 against fire-based effects
+Element	Saving Throw Penalty
+Air	–2 against earth-based effects
+Earth	–2 against air- or electricity-based effects
+Fire	–2 against water- or cold-based effects
+Water	–2 against fire-based effects
 
 In addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.
 
@@ -204,11 +204,11 @@ During the night under the open sky or in areas of shadow or darkness, the ring 
     Shooting stars (special, three per week)
 
 The first special function, ball lightning, releases one to four balls of lightning (ring wearer’s choice). These glowing globes resemble dancing lights, and the ring wearer controls them in the same fashion (see the dancing lights spell description). The spheres have a 120-foot range and a duration of 4 rounds. They can be moved at 120 feet per round. Each sphere is about 3 feet in diameter, and any creature who comes within 5 feet of one causes its charge to dissipate, taking electricity damage in the process according to the number of balls created.
-Number of Balls 	Damage per Ball
-4 lightning balls 	1d6 points of damage each
-3 lightning balls 	2d6 points of damage each
-2 lightning balls 	3d6 points of damage each
-1 lightning ball 	4d6 points of damage
+Number of Balls	Damage per Ball
+4 lightning balls	1d6 points of damage each
+3 lightning balls	2d6 points of damage each
+2 lightning balls	3d6 points of damage each
+1 lightning ball	4d6 points of damage
 
 Once the ball lightning function is activated, the balls can be released at any time before the sun rises. (Multiple balls can be released in the same round.)
 
@@ -401,7 +401,7 @@ Metamagic, Maximize: The wielder can cast up to three spells per day that are ma
 
 Strong (no school); CL 17th; Craft Rod, Maximize Spell feat; Price 14,000 gp (lesser), 54,000 gp (normal), 121,500 gp (greater).
 
-Metamagic, Quicken: The wielder can cast up to three spells per day that are quickened as though using the Quicken Spell feat.
+Metamagic, Quicken: The wielder can cast up to three spells per day that are quickened as though using the Quicken Spell feat. Campaign ruling: A spontaneous caster retains the increased casting time (normally a full-round action), rather than casting as a free action, but the rod cast does not provoke attacks of opportunity.
 
 Strong (no school); CL 17th; Craft Rod, Quicken Spell; Price 35,000 gp (lesser), 75,500 gp (normal), 170,000 gp (greater).
 

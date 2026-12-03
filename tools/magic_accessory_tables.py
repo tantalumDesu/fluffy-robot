@@ -153,6 +153,19 @@ def link_definitions(catalogue, spells, items, lines, source, slug, ring_slots):
                                    source=anchor('SCROLLS STAVES AND WANDS.txt', 'Activation: Wands use')))
 
 
+def creation_charges(lines, source):
+    """Charges a newly created wand or staff holds — distinct from found-instance counts."""
+    text = lines('SCROLLS STAVES AND WANDS.txt')
+    wand_line, = (i for i, row in enumerate(text, 1)
+                  if re.search(r'Each wand has (\d+) charges when created', row))
+    staff_line, = (i for i, row in enumerate(text, 1)
+                   if re.search(r'A staff has (\d+) charges when created', row))
+    wand = int(re.search(r'Each wand has (\d+) charges when created', text[wand_line - 1])[1])
+    staff = int(re.search(r'A staff has (\d+) charges when created', text[staff_line - 1])[1])
+    return {'wand': dict(charges=wand, source=source('SCROLLS STAVES AND WANDS.txt', line=wand_line)),
+            'staff': dict(charges=staff, source=source('SCROLLS STAVES AND WANDS.txt', line=staff_line))}
+
+
 def trigger_skill_rule(lines, source):
     text = lines('SKILLS.txt')
     dc_line, = (i for i, row in enumerate(text, 1) if row.startswith('Use a wand\t'))
@@ -286,7 +299,7 @@ def link_metamagic_rods(catalogue, items, lines, source, slug, metamagic):
             raise ValueError(f'Review rod usage: {name}')
         key = row['itemId'] = 'magic:rod-' + row_id
         items[key] = dict(id=key, name='Rod of ' + row['name'], kind='magic-accessory', weightLb=5,
-                          source=source(file, line=line), metamagicRod=dict(featId=feat_id, dailyUses=3,
+                          source=source(file, line=line), description=text, metamagicRod=dict(featId=feat_id, dailyUses=3,
                               maximumSpellLevel=limits[tier[0] if tier else 'normal'],
                               tierSource=source(file, line=tier_line)))
 

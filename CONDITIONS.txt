@@ -58,7 +58,7 @@ As a full-round action, an enemy can use a melee weapon to deliver a coup de gra
 
 Delivering a coup de grace provokes attacks of opportunity.
 
-Creatures that are immune to critical hits do not take critical damage, nor do they need to make Fortitude saves to avoid being killed by a coup de grace.
+Creatures immune to critical hits cannot be targeted by a coup de grace.
 
 Incorporeal: Having no physical body. Incorporeal creatures are immune to all nonmagical attack forms. They can be harmed only by other incorporeal creatures, +1 or better magic weapons, spells, spell-like effects, or supernatural effects.
 Also see Incorporeality.
@@ -100,3 +100,6 @@ Turned: Affected by a turn undead attempt. Turned undead flee for 10 rounds (1 m
 
 Unconscious: Knocked out and helpless. Unconsciousness can result from having current hit points between –1 and –9, or from nonlethal damage in excess of current hit points.
 Tracking progressive fatigue: Post-rage fatigue is the same Fatigued condition as any other fatigue. Encounter end removes the post-rage source, not unrelated fatigue or an Exhausted condition already reached. Once exhaustion is reduced by one hour of complete rest, the resulting fatigue follows the normal eight-hour rest rule.
+
+Campaign ruling - Pinned defense: While pinned, Dexterity is treated as 0. The pinned creature takes a -4 penalty to AC against melee attacks from anyone other than the creature pinning it and gains a +4 circumstance bonus to resist disarm attempts by the creature pinning it. Pinned is not helpless.
+Campaign ruling - Coup de grace: A creature immune to critical hits is immune to coup de grace.

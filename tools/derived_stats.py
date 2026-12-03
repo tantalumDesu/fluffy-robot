@@ -1,8 +1,12 @@
 """Compose an actor's size, build, equipped gear and active effects into sheet totals."""
+from functools import partial
 from fractions import Fraction
 
-from .condition_rules import condition_policies
-from .companion_sheet import project_creature
+from .tactical_speed import reduced_speed
+from .aerial_modes import project_aerial_modes
+from .condition_rules import condition_policies, condition_state, expand_conditions
+from .companion_sheet import apply_active_conditions, project_creature, stat_block
+from .creature_roles import resolve_creature_option
 from .animal_companions import animal_companion_feature, is_animal_companion_link
 from .mounted import project_mount
 from .paladin_mount import mount_service
@@ -17,7 +21,9 @@ from .rule_dialogues import driven_work_dialogue
 from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
+from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, situational_rows)
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
+from .skill_rules import SPECIALIZED, skill_definition, synergies, domain_bonus_feats
 from .spell_components import divine_focus_profile
 from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
 from .weapon_focus import GRAPPLE, RAY, known_spell_entries, weapon_focus_choices, weapon_focus_grants
@@ -25,52 +31,85 @@ from .familiar_spell import familiar_spell_choices, familiar_spell_grants
 from .equipment_slots import allocate_slots, fighting_feats, grip_adjustment, two_weapon_routine
 from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
-from .natural_weapons import form_pounce_roster, form_roster, owned_types, project as project_natural, selection_ids
+from .natural_weapons import (form_pounce_roster, form_roster, owned_types, project as project_natural,
+                              selection_ids, source_improved_natural_attacks)
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
-from .sheet_effects import modifier_total
+from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
+                            equipment_keen_instances, modifier_total, spell_resistance_total)
 
 
-def expand_conditions(policies, condition_ids):
-    conditions = set(condition_ids)
-    while True:
-        expanded = conditions | {child for key in conditions
-                                 for child in policies.get(key, {}).get('operations', {}).get('implies', [])}
-        if expanded == conditions:
-            break
-        conditions = expanded
-    return conditions - {other for key in conditions
-                         for other in policies.get(key, {}).get('operations', {}).get('supersedes', [])}
 
 
-def condition_state(core, condition_ids, *, deafness_adapted=False):
-    policies = condition_policies(core)
-    flags, modifiers, review = set(), [], []
-    for key in sorted(expand_conditions(policies, condition_ids)):
-        rule = policies.get(key)
-        if rule is None:
-            review.append(key)
-            continue
-        flags.update(rule['flags'])
-        if key == 'deafened' and deafness_adapted:
-            divisor = rule['operations']['adaptation']['numericDivisor']
-            modifiers.extend(dict(m, amount=int(m['amount'] / divisor)) for m in rule['modifiers'])
-        else:
-            modifiers.extend(rule['modifiers'])
-    return flags, modifiers, review
+SHEET_INPUT_KEYS = (
+    'equipment', 'active_effects', 'condition_ids', 'negative_levels', 'alignment_id',
+    'carried_weight_lb', 'attack_context', 'skill_ranks', 'damage_reduction_grants',
+    'companion_links', 'master_max_hp', 'feat_ids', 'ranger_combat_style',
+    'double_weapon_instance_id', 'feat_choices', 'known_spell_levels',
+    'verified_material_cost_gp', 'weapon_proficiencies', 'turning_pool_ids',
+    'deafness_adapted', 'holy_weapon_id', 'after_level_loss', 'natural_attacks',
+    'active_natural_form_id', 'available_natural_form_ids', 'natural_forms_by_id',
+    'confirmed_pounce', 'mount_link', 'draft_links', 'animal_companion_state',
+    'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
+    'inventory_state', 'actor_id', 'skill_tool_uses',
+    'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
+)
+DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
+                            negative_levels=(), alignment_id=None, carried_weight_lb=None,
+                            attack_context=None, skill_ranks=None, damage_reduction_grants=(),
+                            companion_links=(), master_max_hp=None, feat_ids=(),
+                            ranger_combat_style=None, double_weapon_instance_id=None,
+                            feat_choices=(), known_spell_levels=None,
+                            verified_material_cost_gp=None, weapon_proficiencies=(),
+                            turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None,
+                            after_level_loss=False, natural_attacks=(),
+                            active_natural_form_id=None, available_natural_form_ids=(),
+                            natural_forms_by_id=None, confirmed_pounce=False, mount_link=None,
+                            draft_links=(), animal_companion_state=None,
+                            paladin_mount_state=None, game_seconds=0, day_id=0,
+                            fallen_class_ids=(), inventory_state=None, actor_id=None,
+                            skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
+                            natural_form_source_attack_feats=None, aerial_context=None)
 
 
-def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects=(), condition_ids=(),
-                 negative_levels=(), alignment_id=None, carried_weight_lb=None, attack_context=None, skill_ranks=None, damage_reduction_grants=(),
-                 companion_links=(), master_max_hp=None, feat_ids=(),
-                 ranger_combat_style=None, double_weapon_instance_id=None, feat_choices=(),
-                 known_spell_levels=None, verified_material_cost_gp=None, weapon_proficiencies=(), turning_pool_ids=(), deafness_adapted=False, holy_weapon_id=None, after_level_loss=False, natural_attacks=(), active_natural_form_id=None, available_natural_form_ids=(), natural_forms_by_id=None, confirmed_pounce=False, mount_link=None, draft_links=(), animal_companion_state=None, paladin_mount_state=None, game_seconds=0, day_id=0, fallen_class_ids=(), inventory_state=None, actor_id=None, skill_tool_uses=None):
+def sheet_inputs(**kwargs):
+    """Build a validated sheet-input record; unknown keys fail closed on typos."""
+    unknown = sorted(set(kwargs) - set(SHEET_INPUT_KEYS))
+    if unknown:
+        raise ValueError(f'Unknown sheet inputs: {unknown}')
+    return {**DEFAULT_SHEET_INPUTS, **kwargs}
+
+
+def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     """Derive a basic humanoid sheet, without mutating inventory or build history.
+
+    Inputs come through sheet_inputs: pass a validated `inputs` record, plain
+    keyword options (validated here), or both — explicit options win. New sheet
+    features extend SHEET_INPUT_KEYS instead of the call signature.
 
     Scores already include racial adjustments; equipped item instances supply
     instanceId, itemId, sizeId and, where relevant, proficiency, fit and held state.
     The caller supplies recursively aggregated listed item weights, not vehicle cargo.
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
+    merged = sheet_inputs(**{**(inputs or {}), **options})
+    if merged['alignment_id'] is not None:
+        merged['alignment_id'] = str(merged['alignment_id']).upper()
+        if merged['alignment_id'] not in core['mechanics']['alignmentsById']:
+            raise ValueError(f'Unknown alignment: {merged["alignment_id"]}')
+    (equipment, active_effects, condition_ids, negative_levels, alignment_id, carried_weight_lb,
+     attack_context, skill_ranks, damage_reduction_grants, companion_links, master_max_hp,
+     feat_ids, ranger_combat_style, double_weapon_instance_id, feat_choices, known_spell_levels,
+     verified_material_cost_gp, weapon_proficiencies, turning_pool_ids, deafness_adapted,
+     holy_weapon_id, after_level_loss, natural_attacks, active_natural_form_id,
+     available_natural_form_ids, natural_forms_by_id, confirmed_pounce, mount_link, draft_links,
+     animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
+     inventory_state, actor_id, skill_tool_uses, natural_speeds,
+     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context) = (merged[key] for key in SHEET_INPUT_KEYS)
+
+    companion_links = tuple(companion_links)
+    feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
+    bonus_types = core['mechanics']['bonusTypesById']
+    bonus_total = partial(modifier_total, bonus_types=bonus_types)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
     condition_ids = tuple(condition_ids)
     flags, conditions, review = condition_state(core, condition_ids, deafness_adapted=deafness_adapted)
@@ -115,14 +154,111 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     if paladin_mount_state is not None:
         paladin_service = mount_service(core, history, paladin_mount_state, game_seconds=game_seconds,
                                         day_id=day_id, fallen='paladin' in fallen_class_ids
-                                        or alignment_id not in (None, 'lg'))
+                                        or alignment_id not in (None, 'LG'))
         if paladin_service['deathPenalty']:
             effects.extend((dict(id='paladin-mount-death:' + stat, operation='modifier', statId=stat,
                                  amount=paladin_service['deathPenalty'], bonusType='untyped'), {})
                            for stat in ('attack', 'weapon-damage'))
-    feat_choices = list(feat_choices)
+    # A recorded link is not a proximity assertion. Validate the familiar
+    # through its normal acquisition projection before granting any benefits.
+    familiar_rows, familiar_picks, familiar_hp_bonus, familiar_benefits = [], [], 0, []
+    familiar_links = []
+    for link in companion_links:
+        option = link.get('acquisitionOptionId', link['definitionId'])
+        base, improved = resolve_creature_option(core, option)
+        if ((improved or base.get('role') == 'familiar') and not link.get('purchaseItemId')
+                and link.get('acquisition') != 'ordinary' and link.get('acquiredByClassId') != 'paladin'):
+            projected = project_creature(core, history, link, master_max_hp=master_max_hp,
+                                         master_skill_ranks=skill_ranks, after_level_loss=after_level_loss)
+            if not projected.get('advancementInactive'):
+                familiar_links.append((link, base))
+    if len(familiar_links) > 1:
+        raise ValueError('Only one familiar can be active at a time')
+    if familiar_links:
+        link, base = familiar_links[0]
+        context_familiar = link.get('masterContext') or {}
+        if not isinstance(context_familiar, dict):
+            raise ValueError('Familiar masterContext must be a mapping')
+        within = context_familiar.get('withinArmReach')
+        light = context_familiar.get('illumination')
+        near = context_familiar.get('withinOneMile')
+        if near is not None and type(near) is not bool:
+            raise ValueError('withinOneMile must be a confirmed boolean')
+        if within is not None and type(within) is not bool:
+            raise ValueError('withinArmReach must be a confirmed boolean')
+        if within is True and near is False:
+            raise ValueError('A familiar within arm\'s reach must also be within one mile')
+        if within is True:
+            near = True
+        elif near is False:
+            within = False
+        if light not in (None, 'bright', 'shadows', 'other'):
+            raise ValueError('Familiar illumination must be bright, shadows, or other')
+        alertness_rule = core['companions']['familiarAlertness']
+        familiar_benefits.append(dict(definitionId=base['id'], featId=alertness_rule['featId'],
+                                      condition="familiar within arm's reach", active=within, source=alertness_rule['source']))
+        if within is True:
+            familiar_picks.append(dict(featId='alertness', source='familiar:alertness', granted=True))
+        elif within is None and 'alertness' not in feat_ids and not any(p['featId'] == 'alertness' for p in feat_choices):
+            familiar_rows.append(dict(sourceId='familiar:alertness', stat='listen and spot', amount=2,
+                                      condition="familiar within arm's reach", bonusType=None,
+                                      source=alertness_rule['source']))
+        rule = core['companions']['familiarMasterBonusesById'].get(base['id'])
+        if rule:
+            condition = rule.get('condition')
+            required_light = {'in bright light': 'bright', 'in shadows': 'shadows'}.get(condition)
+            light_applies = None if condition and light is None else not condition or light == required_light
+            applies = False if near is False or light_applies is False else None if near is None or light_applies is None else True
+            familiar_benefits.append(dict(definitionId=base['id'], **rule, active=applies, rangeSource=core['companions']['familiarMasterRange']['source']))
+            if applies and rule['statId'] == 'max-hp':
+                familiar_hp_bonus += rule['amount']
+            elif applies:
+                effects.append((dict(id='familiar:' + base['id'], operation='modifier',
+                                     statId=rule['statId'], amount=rule['amount'], bonusType=None,
+                                     stacking='once-per-effect', source=rule['source']), {}))
+            elif applies is None:
+                pending_conditions = []
+                if near is None:
+                    pending_conditions.append('familiar within one mile')
+                if condition and light is None:
+                    pending_conditions.append(condition)
+                familiar_rows.append(dict(sourceId='familiar:' + base['id'], stat=rule['statId'],
+                                          amount=rule['amount'], bonusType=None, condition=' and '.join(pending_conditions),
+                                          source=rule['source']))
+    domains = tuple(domains)
+    known_domains = {row['id'] for row in core['magic']['domains']}
+    if len(domains) != len(set(domains)) or any(key not in known_domains for key in domains):
+        raise ValueError('Unknown or repeated cleric domain')
+    active_domains = set(domains) if history.get('classLevels', {}).get('cleric', 0) and 'cleric' not in fallen_class_ids else set()
+    feat_ids = set(feat_ids)
+    feat_choices = [pick for pick in feat_choices if not str(pick.get('source', '')).startswith('domain:')
+                    or pick['source'].removeprefix('domain:') in active_domains]
+    owned_domain_sources = {pick.get('source') for pick in feat_choices}
+    feat_choices.extend(pick for pick in domain_bonus_feats(core, sorted(active_domains))
+                        if pick['source'] not in owned_domain_sources)
+    for domain in core['magic']['domains']:
+        if domain['id'] in active_domains:
+            for bonus in domain.get('skillRules', {}).get('skillModifiers', ()):
+                effects.append((dict(id='domain:' + domain['id'] + ':' + bonus['skillId'], operation='modifier',
+                                     statId='skill:' + bonus['skillId'], amount=bonus['amount'],
+                                     bonusType=bonus['bonusType'], stacking='highest-same-type'), {}))
+    if familiar_picks and 'alertness' not in feat_ids and not any(p['featId'] == 'alertness' for p in feat_choices):
+        feat_choices.extend(familiar_picks)
+    picked_ids = {pick['featId'] for pick in feat_choices}
+    feat_choices.extend(dict(featId=key) for key in set(feat_ids) - picked_ids)
     weapon_proficiencies = set(weapon_proficiencies) | weapon_proficiency_grants(core, feat_choices)
-    effects.extend(feat_effects(core, feat_choices, {'skill-focus', 'toughness', 'extra-turning'}))
+    class_categories, _ = class_proficiency_categories(core, history.get('classLevels', {}))
+    weapon_proficiencies |= familiarity_proficiencies(core, race_id, class_categories)
+    skill_feat_ids = {key for key, entries in core['effects']['featEffectsByFeatId'].items()
+                      if any(row.get('statId', '').startswith('skill:') for row in entries)}
+    effects.extend(feat_effects(core, feat_choices, skill_feat_ids | {'skill-focus', 'toughness', 'extra-turning'}))
+    # Level-only class-ability numbers land before ability computation so boosts
+    # (dragon-disciple Strength/Constitution/Intelligence) raise the derived scores.
+    for effect in class_sheet_modifiers(core, history.get('classLevels', {}),
+                                        fallen_class_ids=fallen_class_ids,
+                                        alignment_id=alignment_id)[0]:
+        if effect['statId'].startswith('ability:'):
+            effects.append((effect, {}))
     choices_by_feat = {}
     for pick in feat_choices:
         choices_by_feat.setdefault(pick['featId'], set()).add(pick.get('choices', {}).get('weaponId'))
@@ -159,7 +295,7 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                                  statId='skill:' + skill_ids[name.casefold()], amount=rule['amount'],
                                  bonusType=rule['bonusType'], stacking='highest-same-type'), {}))
     adjusted = size_adjusted_abilities(profile, scores)
-    abilities = {key: None if value is None else value + modifier_total('ability:' + key, effects) for key, value in adjusted.items()}
+    abilities = {key: None if value is None else value + bonus_total('ability:' + key, effects) for key, value in adjusted.items()}
     policies = condition_policies(core)
     active_conditions = expand_conditions(policies, condition_ids)
     for key in sorted(active_conditions):
@@ -176,8 +312,26 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     load_rules = core['inventory']['encumbranceByBand']
     caps = []
     armor_check = 0
+    nonproficient_check = 0
+    armor_proficiencies = set()
+    shield_proficient = tower_proficient = False
+    classes = {c['id']: c for c in core['progression']['classes']}
+    for cid in history.get('classLevels', {}):
+        cls = classes[cid]
+        while cls.get('extends'):
+            cls = classes[cls['extends']]
+        prof = (cls.get('proficiencies') or {}).get('armor') or {}
+        armor_proficiencies.update(prof.get('categories') or ())
+        shield_proficient |= bool(prof.get('shields'))
+        tower_proficient |= bool(prof.get('towerShields'))
+    owned_feats = {pick['featId'] for pick in feat_choices}
+    armor_proficiencies.update(band for band in ('light', 'medium', 'heavy')
+                               if 'armor-proficiency-' + band in owned_feats)
+    shield_proficient |= 'shield-proficiency' in owned_feats
+    tower_proficient |= 'tower-shield-proficiency' in owned_feats
     base_speed = race['speed']['landFeet']
     speed_candidates = [base_speed] if base_speed is not None else []
+    speed_reduction_tables = []
     dwarf_style = {(kind, band) for rule in race['speed']['exceptions'] for kind in ('load', 'armor')
                    for band in rule.get(kind, [])}
     fits = []
@@ -185,6 +339,8 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     equipment_core = dict(core, inventory=dict(core['inventory'], itemsById=items))
     slots = allocate_slots(equipment_core, equipped)
     context = dict(attack_context or {})
+    if 'pinned' in active_conditions and ('attackerIsPinner' not in context or 'incomingAttackKind' not in context):
+        review.append('pinned-defense-requires-attacker-context')
     feat_ids = set(feat_ids)
     weapons = []
     worn_armor = []
@@ -213,6 +369,15 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         armor_penalty = item['armorCheckPenalty'] or 0
         if not item.get('masterwork') and physical_item_state(entry).get('masterwork', entry.get('masterwork')) is True:
             armor_penalty = min(0, armor_penalty + weapon_rules['masterwork']['armorCheckImprovement'])
+        band = item.get('effectiveArmorBand', item['category'].lower().split()[0])
+        proficient = entry.get('proficient')
+        if proficient is None:
+            proficient = (band in armor_proficiencies if item['kind'] == 'armor' else
+                          tower_proficient if base_armor_id == 'armor:shield-tower' else shield_proficient)
+        if not proficient:
+            nonproficient_check += armor_penalty
+            effects.append((dict(id='armor-nonproficiency:' + entry['instanceId'], operation='modifier',
+                                 statId='attack', amount=armor_penalty, bonusType=None, stacking='sum'), {}))
         worn_equipment.append(dict(instanceId=entry['instanceId'], itemId=item['id'], kind=item['kind'],
                                    armorCheckPenalty=armor_penalty, maxDexBonus=item['maxDexBonus'],
                                    arcaneSpellFailurePercent=item['arcaneSpellFailurePercent'],
@@ -247,7 +412,10 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                 effects.append((dict(id=trait['propertyId'], operation='modifier', statId='skill:' + skill['skillId'],
                                      amount=skill['amount'], bonusType=skill['bonusType'], stacking='highest-same-type'), {}))
         if not suppress_shield:
-            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'] + item.get('enhancementBonus', 0),
+            # A spell-raised enhancement (e.g. magic vestment) rides the same
+            # armor/shield bonus and never stacks beyond highest-same-type.
+            spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], ('armor', 'shield'))
+            effects.append((dict(id=entry['instanceId'], operation='modifier', statId='ac', amount=fit['armorClassBonus'] + item.get('enhancementBonus', 0) + spell_bonus,
                                  bonusType=item['kind'], stacking='highest-same-type',
                                  appliesAgainstIncorporeal=any(t.get('armorCountsAgainstIncorporeal') for t in traits)), {}))
         if item['maxDexBonus'] is not None:
@@ -257,6 +425,13 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
             speed_candidates.append(reduced)
+        if item['kind'] == 'armor' and band in ('medium', 'heavy') and ('armor', band) not in dwarf_style:
+            speed_reduction_tables.append(item['speedByBaseFt'])
+    # Spell-granted defenses fold into the same ratings gear traits use (max, never stack).
+    for energy, amount in energy_resistance_totals(effects).items():
+        item_defenses['energyResistance'][energy] = max(item_defenses['energyResistance'].get(energy, 0), amount)
+    item_defenses['spellResistance'] = max(item_defenses['spellResistance'], spell_resistance_total(effects))
+    spell_dr = damage_reduction_rows(effects)
     gauntlets = project_gauntlets(equipment_core, equipped, worn_armor)
     disarm_bonuses = {g['securedWeaponInstanceId']: g['disarmDefenseBonus'] for g in gauntlets
                       if g['securedWeaponInstanceId'] is not None}
@@ -279,7 +454,22 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         caps.append(load['maxDexBonus'])
     if ('load', load_band) not in dwarf_style and str(base_speed) in load.get('speedByBaseFt', {}):
         speed_candidates.append(load['speedByBaseFt'][str(base_speed)])
-    natural = (race['naturalArmor'] or {}).get('bonus', 0) + modifier_total('natural-armor', effects)
+    if load_band in ('medium', 'heavy') and ('load', load_band) not in dwarf_style:
+        speed_reduction_tables.append(load['speedByBaseFt'])
+    # Gated class-ability and racial numbers: the armor/load facts the gates need
+    # are final here, before saves, natural armor, and AC consume the effects.
+    armor_categories = [item['category'].lower().split()[0] for item in worn_armor]
+    worn_shield = any(item.get('kind') == 'shield' for item in worn_armor)
+    class_effects, class_senses = class_sheet_modifiers(
+        core, history.get('classLevels', {}), ability_mod=ability_mod,
+        worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band,
+        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id)
+    effects.extend((effect, {}) for effect in class_effects)
+    racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
+    effects.extend((effect, {}) for effect in racial_effects)
+    senses = dict(class_senses, **racial_senses)
+    class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
+    natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
                          bonusType='natural-armor', stacking='highest-same-type'), {}))
     flags.update(context.get('flags', ()))
@@ -287,10 +477,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     epic = history.get('epicCharacterBonuses') or {}
     racial = race.get('racialHitDice') or {}
     saves = {key: combat[key] + (racial.get('saves') or {}).get(long, 0) + epic.get('saveBonus', 0)
-             + ability_mod[ability] + modifier_total('save:' + key, effects)
+             + ability_mod[ability] + bonus_total('save:' + key, effects)
              for key, long, ability in (('fort', 'fortitude', 'con'), ('ref', 'reflex', 'dex'), ('will', 'will', 'wis'))}
     prone_restriction = policies['prone']['operations']['prohibitedWeaponUse']
     prone = 'prone' in expand_conditions(policies, condition_ids)
+    spell_keen_instances = equipment_keen_instances(effects)
     attacks = []
     tower = weapon_rules['towerShield']
     tower_penalty = tower['attackPenalty'] if any(
@@ -306,7 +497,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         if 'ignoreObjectHardnessBelow' in item:
             line['ignoreObjectHardnessBelow'] = item['ignoreObjectHardnessBelow']
         critical = critical_profile(item.get('critical'), expanded=(
-            base_weapon_id in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False) or item.get('doublesThreatRange', False)))
+            base_weapon_id in choices_by_feat.get('improved-critical', ()) or entry.get('keen', False)
+            or item.get('doublesThreatRange', False)
+            # Keen edge doubles only piercing or slashing weapons and never stacks
+            # with other threat-range doublings.
+            or (entry['instanceId'] in spell_keen_instances and item.get('damageType') in ('Piercing', 'Slashing'))))
         if critical:
             line['criticalProfile'] = critical
         if base_weapon_id in choices_by_feat.get('rapid-reload', ()):
@@ -316,14 +511,18 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         focus = divine_focus_profile(core, base_weapon_id, holy_weapon_id)
         if focus:
             line['divineFocus'] = focus
+        spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], (item['kind'],))
         line['damageBypassTags'] = sorted(set(entry.get('damageBypassTags', ())) |
-                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') else set()))
+                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus else set()))
         if line['status'] == 'wieldable':
             ranged = entry.get('attackKind', 'ranged' if item['category'] == 'Ranged Weapon' else 'melee') == 'ranged'
             kind = 'ranged' if ranged else 'melee'
             blocked = prone and ranged and base_weapon_id not in prone_restriction['exceptWeaponIds']
             if blocked:
                 line['blockedReason'] = 'prone-ranged-weapon-restriction'
+            if 'pinned' in active_conditions:
+                blocked = True
+                line['blockedReason'] = 'pinned-weapon-attack-restriction'
             line['countsAsLightOffHand'] = item.get('gripProfile', {}).get('countsAsLightOffHand', False)
             grip = slots['gripByInstance'].get(entry['instanceId'], ())
             valid, grip_penalty = grip_adjustment(item, line, grip)
@@ -349,19 +548,26 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                         line['rangeIncrementFt'] = distance * traits.get('rangeIncrementMultiplier', 1)
                 if increase := traits.get('conditionalEnhancementIncrease'):
                     weapon_effects.extend((dict(id='bane-enhancement:' + stat, operation='modifier', statId=stat,
-                                               amount=item['enhancementBonus'] + increase,
+                                               amount=item['enhancementBonus'] + spell_bonus + increase,
                                                bonusType='enhancement', stacking='highest-same-type'), {})
                                           for stat in ('attack', 'weapon-damage'))
                 if not item.get('masterwork') and physical_state.get('masterwork', entry.get('masterwork')) is True:
                     weapon_effects.append((dict(id='ordinary-masterwork-weapon', operation='modifier', statId='attack',
                                            amount=weapon_rules['masterwork']['weaponAttackBonus'],
                                            bonusType='enhancement', stacking='highest-same-type'), {}))
+                if spell_bonus:
+                    # The spell grant is intrinsic to the item: it flows through the
+                    # same enhancement (highest-same-type) path as the item's own
+                    # bonus or a masterwork bonus instead of adding to them.
+                    weapon_effects.extend((dict(id='spell-enhancement:' + entry['instanceId'], operation='modifier', statId=stat,
+                                                amount=spell_bonus, bonusType='enhancement', stacking='highest-same-type'), {})
+                                          for stat in ('attack', 'weapon-damage'))
                 weapon_effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
                                       for grant in item.get('itemGrants', ()) if grant['scope'] == 'wielded-weapon')
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
                          ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
-                         proficiency=line['nonproficiencyPenalty'], effects=modifier_total('attack', weapon_effects, attack_facts))
-            line['weaponDamageModifier'] = modifier_total('weapon-damage', weapon_effects, attack_facts)
+                         proficiency=line['nonproficiencyPenalty'], effects=bonus_total('attack', weapon_effects, attack_facts))
+            line['weaponDamageModifier'] = bonus_total('weapon-damage', weapon_effects, attack_facts)
             physical_state = physical_item_state(entry)
             line.update(weapon_ability_damage(weapon_rules, base_weapon_id, line, ability_mod['str'], ranged=ranged,
                        grip=grip, strength_rating=physical_state.get('strengthRating', entry.get('strengthRating'))))
@@ -414,62 +620,148 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
                             ('flatFooted', None, True), ('incorporealTouch', 'incorporeal-touch', False)):
         ac_flags = flags | ({'denied-dex-to-ac'} if flat else set())
         dex_part = min(0, dex) if 'denied-dex-to-ac' in ac_flags else dex
-        other = modifier_total('ac', effects, dict(context, flags=ac_flags, attackMode=mode))
+        other = bonus_total('ac', effects, dict(context, flags=ac_flags, attackMode=mode))
         ac[key] = dict(total=10 + dex_part + other, base=10, dexterity=dex_part, modifiers=other)
     check_penalty = min(armor_check, load.get('checkPenalty', 0))
-    skills, tool_checks = {}, {}
+    skills, tool_checks, skill_limits = {}, {}, {}
     available_tools = {entry['instanceId']: entry['itemId'] for entry in equipped}
     if inventory_view is not None:
         for key in inventory_view['carriedInstanceIds']:
             if key not in dropped:
                 item_id = inventory_state['itemsByInstanceId'][key]['itemId']
                 available_tools[key] = resolved_items[item_id].get('baseItemId', item_id)
-    for skill in core['skills']['skills']:
-        key = skill['id']
-        if skill_ranks is None or key not in skill_ranks:
-            continue
-        ability = (skill.get('keyAbility') or '').lower()
-        if ability not in ability_mod:
-            continue
-        skill_context = dict(context, blindnessPhysicalSkillPenalty=(key != 'search' and ability in ('str', 'dex')
-                             and key not in context.get('blindnessSkillExceptions', ())))
-        skills[key] = skill_ranks[key] + ability_mod[ability] + modifier_total('skill:' + key, effects, skill_context)
-        if key in (skill_tool_uses or {}):
-            tool_checks[key] = project_tool_check(core, available_tools, key, skill_tool_uses[key])
-            skills[key] += tool_checks[key]['amount']
-        if skill.get('armorCheckPenalty'):
-            skills[key] += check_penalty * (2 if key == 'swim' else 1)
+    def movement_bonus(mode, normal_base):
+        stat = 'speed:' + mode
+        # Haste's enhancement cap uses the mode's normal speed, not another
+        # enhancement bonus. Untyped class speed increases remain part of it.
+        non_enhancement = [(effect, params) for effect, params in effects
+                           if effect.get('bonusType') != 'enhancement']
+        normal = max(0, normal_base + bonus_total(stat, non_enhancement))
+        augmented = list(effects)
+        for effect, params in effects:
+            if effect.get('operation') == 'movement-enhancement' and normal > 0:
+                amount = min(effect['amountFt'], normal * (effect['maxSpeedMultiplier'] - 1))
+                augmented.append((dict(id=effect['id'] + ':' + mode, operation='modifier',
+                                       statId=stat, amount=amount, bonusType='enhancement',
+                                       stacking='highest-same-type'), params))
+        return bonus_total(stat, augmented)
+
+    speed_policy = core['mechanics']['tacticalGroundMovement']['speedAdjustment']
     speed = min(speed_candidates) if speed_candidates else None
-    speed_bonus = modifier_total('land-speed', effects)
-    if speed_bonus and speed is not None:
-        if speed == base_speed:
-            speed += speed_bonus
+    speed_bonus = movement_bonus('land', base_speed) if base_speed is not None else 0
+    if speed is not None:
+        adjusted = max(0, base_speed + speed_bonus)
+        if speed_reduction_tables:
+            speed = min(adjusted, *(reduced_speed(adjusted, table, speed_policy) for table in speed_reduction_tables))
         else:
-            review.append('enhanced-speed-with-armor-or-load-needs-review')
+            speed = adjusted
+    # Other movement modes come from the caller's confirmed natural speeds; armor
+    # and load reductions stay land-only. Mode modifiers are additive buffs.
+    speeds = {} if speed is None else {'land': speed}
+    for mode, base in sorted((natural_speeds or {}).items()):
+        if mode == 'land':
+            continue
+        mode_bonus = movement_bonus(mode, base)
+        total_speed = base + mode_bonus
+        if mode == 'fly' and fly_maneuverability is not None:
+            speeds['fly'] = dict(speedFt=total_speed, maneuverability=fly_maneuverability)
+        else:
+            speeds[mode] = total_speed
     if 'immobile' in flags:
         speed = 0
     elif speed is not None and 'half-speed' in flags:
-        speed = Fraction(speed, 2)
+        speed = speed / 2
+        speed = int(speed) if speed.is_integer() else speed
+    for key, value in speeds.items():
+        entry = dict(value) if isinstance(value, dict) else value
+        if 'immobile' in flags:
+            speeds[key] = dict(entry, speedFt=0) if isinstance(entry, dict) else 0
+        elif 'half-speed' in flags:
+            value = (entry['speedFt'] if isinstance(entry, dict) else entry) / 2
+            value = int(value) if value.is_integer() else value
+            speeds[key] = dict(entry, speedFt=value) if isinstance(entry, dict) else value
+    aerial_armor_bands = [entry['effectiveArmorBand'] for entry in worn_equipment if entry['kind'] == 'armor']
+    armor_band = ('heavy' if 'heavy' in aerial_armor_bands else 'medium' if 'medium' in aerial_armor_bands
+                  else 'light' if 'light' in aerial_armor_bands else 'none')
+    air_walk_speed = speed
+    aerial_modes = project_aerial_modes(effects, core=core, land_speed=air_walk_speed, natural_flight=speeds.get('fly'),
+        armor_band=armor_band, load_band=load_band, flags=flags,
+        fly_bonus=lambda base: movement_bonus('fly', base), context=aerial_context)
+    if 'air-walk' in aerial_modes and air_walk_speed is None:
+        aerial_modes['air-walk'].setdefault('needsReview', []).append('Confirm the effective land speed for Air Walk')
+    if any(mode.get('needsReview') for mode in aerial_modes.values()):
+        review.append('aerial-movement-needs-review')
+    if skill_ranks is not None:
+        for key in skill_ranks:
+            skill_definition(core, key)
+        synergy_effects, synergy_rows = synergies(core, skill_ranks)
+        effects.extend(synergy_effects)
+        class_situational_rows.extend(synergy_rows)
+        keys = {row['id'] for row in core['skills']['skills']
+                if row['id'] not in SPECIALIZED and not row.get('trainedOnly')}
+        keys.update(skill_ranks)
+        for key in sorted(keys):
+            skill = skill_definition(core, key)
+            ranks = skill_ranks.get(key, 0)
+            if ranks < 0:
+                raise ValueError(f'Invalid skill ranks: {key}')
+            base = key.split(':', 1)[0]
+            if base == 'speak-language':
+                continue
+            if base == 'knowledge' and int(ranks) < 1:
+                skill_limits[key] = dict(maxUntrainedDc=10)
+            if skill.get('trainedOnly') and int(ranks) < 1 and base != 'knowledge':
+                continue
+            ability = (skill.get('keyAbility') or '').lower()
+            if ability not in ability_mod:
+                continue
+            skill_context = dict(context, blindnessPhysicalSkillPenalty=(base != 'search' and ability in ('str', 'dex')
+                                 and base not in context.get('blindnessSkillExceptions', ())))
+            skills[key] = int(ranks) + ability_mod[ability] + bonus_total('skill:' + key, effects, skill_context)
+            if key in (skill_tool_uses or {}):
+                tool_checks[key] = project_tool_check(core, available_tools, key, skill_tool_uses[key])
+                skills[key] += tool_checks[key]['amount']
+            if skill.get('armorCheckPenalty'):
+                skills[key] += check_penalty * (2 if base == 'swim' else 1)
+            elif ability in ('str', 'dex'):
+                skills[key] += nonproficient_check
+            if base == 'jump' and speed is not None:
+                difference = speed - 30
+                skills[key] += int(difference / 10) * (4 if difference > 0 else 6)
+            if base in ('climb', 'swim') and speeds.get(base, 0):
+                # Same-type racial bonuses do not stack.
+                speed_racial = (dict(id='natural-speed:' + base, operation='modifier', statId='skill:' + key,
+                               amount=8, bonusType='racial', stacking='highest-same-type'), {})
+                skills[key] += (bonus_total('skill:' + key, [*effects, speed_racial], skill_context)
+                                - bonus_total('skill:' + key, effects, skill_context))
     familiar_spells = familiar_spell_grants(core, feat_choices)
     familiar_options = (None if known_spell_levels is None else familiar_spell_choices(
         core, known_spell_levels, verified_material_cost_gp=verified_material_cost_gp))
     proficiencies = set(weapon_proficiencies) | {e['itemId'] for e in equipment if e.get('proficient')}
     focus_choices = weapon_focus_choices(core, proficiencies, history.get('classLevels', {}))
-    focused_specials = {key: modifier_total('attack', effects, dict(context, weaponId=key, flags=flags))
+    focused_specials = {key: bonus_total('attack', effects, dict(context, weaponId=key, flags=flags))
                         for key in (GRAPPLE, RAY, core['inventory']['fallbackWeaponId'])}
+    # The special grapple size modifier replaces (rather than supplements) the
+    # usual size modifier on attacks. Other attack effects, including armor
+    # nonproficiency, already participate in the resolver exactly once.
+    grapple_effects = [(effect, params) for effect, params in effects
+                       if effect.get('id') != 'creature-size:attack']
+    grapple_attack_modifiers = bonus_total('attack', grapple_effects, dict(context, weaponId=GRAPPLE, flags=flags))
+    focused_specials[GRAPPLE] = grapple_attack_modifiers
     grapple = (combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0) + ability_mod['str']
-               + core['mechanics']['sizeCategoriesById'][profile['sizeId']]['grapple'] + focused_specials[GRAPPLE])
+               + core['mechanics']['sizeCategoriesById'][profile['sizeId']]['grapple'] + grapple_attack_modifiers)
     known_spells = None if known_spell_levels is None else known_spell_entries(
         core, known_spell_levels,
-        modifier_total('attack', weapon_feat_effects, {'weaponId': RAY}),
-        ray_damage_bonus=modifier_total('weapon-damage', weapon_feat_effects, {'weaponId': RAY}),
+        bonus_total('attack', weapon_feat_effects, {'weaponId': RAY}),
+        ray_damage_bonus=bonus_total('weapon-damage', weapon_feat_effects, {'weaponId': RAY}),
         feat_choices=feat_choices)
     skill_names = {skill['id']: skill['name'] for skill in core['skills']['skills']}
-    skill_focus_grants = [dict(skillId=key, label=f'Skill Focus, {skill_names[key]}') for key in sorted({
-        pick.get('choices', {}).get('skillId') for pick in feat_choices if pick['featId'] == 'skill-focus'
-        and pick.get('choices', {}).get('skillId') in skill_names})]
-    max_hp_bonus = modifier_total('max-hp', feat_effects(core, feat_choices, {'toughness'}))
-    extra_turning = modifier_total('turning-uses-per-day', feat_effects(core, feat_choices, {'extra-turning'}))
+    focus_skill_ids = {pick.get('choices', {}).get('skillId') for pick in feat_choices if pick['featId'] == 'skill-focus'}
+    skill_focus_grants = [dict(skillId=key, label=f'Skill Focus, {skill_names[key.split(chr(58), 1)[0]]}'
+                               + (f' ({key.split(chr(58), 1)[1]})' if ':' in key else ''))
+                          for key in sorted(k for k in focus_skill_ids if k and k.split(':', 1)[0] in skill_names)]
+    max_hp_bonus = bonus_total('max-hp', feat_effects(core, feat_choices, {'toughness'}))
+    extra_turning = bonus_total('turning-uses-per-day', feat_effects(core, feat_choices, {'extra-turning'}))
     base_natural = [*(race.get('naturalWeapons') or ()), *natural_attacks]
     current_natural = (base_natural if active_natural_form_id is None else form_roster(core, active_natural_form_id, natural_forms_by_id))
     conditional = (tuple(form_pounce_roster(core, active_natural_form_id, natural_forms_by_id))
@@ -479,7 +771,8 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
     natural_options -= owned_types(feat_choices)
     if history['classBaseCombat']['bab'] < 4:
         natural_options.clear()
-    companion_feature = animal_companion_feature(core, history)
+    companion_feature = animal_companion_feature(core, history, fallen_class_ids=fallen_class_ids,
+                                                 alignment_id=alignment_id)
     companion_flag = core['companions']['animalCompanionAcquisition']['featureFlag']
     companion_links = tuple(companion_links)
     absent_mount_id = None
@@ -499,7 +792,8 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         companion_links += (active_companion,)
     if sum(is_animal_companion_link(core, link) for link in companion_links) > core['companions']['animalCompanionAcquisition']['maxActive']:
         raise ValueError('Only one animal companion can be active at a time')
-    creatures = [project_creature(core, history, link, master_max_hp=master_max_hp,
+    effective_master_hp = None if master_max_hp is None else max(0, master_max_hp + familiar_hp_bonus + drain['hitPointPenalty'])
+    creatures = [project_creature(core, history, link, master_max_hp=effective_master_hp,
                                   master_skill_ranks=skill_ranks, after_level_loss=after_level_loss)
                  for link in companion_links]
     by_instance = {creature['instanceId']: creature for creature in creatures}
@@ -509,6 +803,11 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
         special.update(currentHp=None if maximum is None else maximum - paladin_mount_state.get('hpDamage', 0),
                        conditionIds=list(paladin_mount_state.get('conditionIds', ())),
                        gear=[dict(item) for item in paladin_mount_state.get('gear', ())])
+        # The mount's confirmed conditions now fold into its displayed numbers too.
+        special.update(apply_active_conditions(special, core,
+                                               condition_ids=paladin_mount_state.get('conditionIds', ()),
+                                               source_bonuses_by_stat=service_link.get('sourceBonusesByStat'),
+                                               source_attack_abilities=service_link.get('sourceAttackAbilitiesById')))
         if inventory_state is not None and special['gear']:
             raise ValueError('Migrate legacy mount gear into the item ledger before using both')
     if inventory_state is not None:
@@ -606,24 +905,42 @@ def derive_sheet(core, history, race_id, scores, *, equipment=(), active_effects
             trick_id=driver_rules['commandTrickId']) for actor, creature in pullers.items()})
         draft[vehicle_id]['workDialoguesByInstanceId'] = {
             actor: driven_work_dialogue(draft[vehicle_id], actor) for actor in pullers}
-    return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices),
-                pounceNaturalWeapons=project_natural(core, conditional, feat_choices),
+    source_feats, source_ambiguous = set(), False
+    custom_source = active_natural_form_id is not None and active_natural_form_id in (natural_forms_by_id or {})
+    if active_natural_form_id is not None and active_natural_form_id not in (natural_forms_by_id or {}):
+        form = core['companions']['creaturesById'][active_natural_form_id]
+        fields = stat_block(form.get('statBlockText') or form.get('raw', ''))
+        source_feats, source_ambiguous = source_improved_natural_attacks(
+            fields.get('Feats'), current_natural, (natural_form_source_attack_feats or {}).get(active_natural_form_id))
+    return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
+                                               source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
+                                               require_source_feat_confirmation=custom_source),
+                pounceNaturalWeapons=project_natural(core, conditional, feat_choices,
+                                                    source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
+                                                    require_source_feat_confirmation=custom_source),
                 improvedNaturalAttackChoices=sorted(natural_options), skillFocusChoices=[dict(skillId=key, name=name) for key, name in skill_names.items()
                                   if key not in {grant['skillId'] for grant in skill_focus_grants}],
                 skillFocusGrants=skill_focus_grants, featMaxHpBonus=max_hp_bonus,
+                familiarMaxHpBonus=familiar_hp_bonus, familiarMasterBenefits=familiar_benefits,
                 extraTurningUsesByPool={key: extra_turning for key in turning_pool_ids},
-                initiativeModifier=ability_mod['dex'] + modifier_total('initiative', effects),
+                initiativeModifier=ability_mod['dex'] + bonus_total('initiative', effects),
                 conditionFlags=sorted(flags), size=profile['sizeId'], reachFt=profile['reachFt'], abilityScores=abilities, abilityModifiers=ability_mod, ac=ac, saves=saves,
                 weaponFocusChoices=focus_choices, weaponFocusGrants=focus_grants, grappleBonus=grapple,
                 specialAttackModifiers=focused_specials,
+                disarmDefenseModifier=bonus_total('disarm-defense', effects, context),
                 spellFocusChoices={key: school_choices(core, key, feat_choices)
                                    for key in ('spell-focus', 'greater-spell-focus')},
                 spellFocusGrants=focus_grants_for_sheet(core, feat_choices), knownSpells=known_spells, familiarSpellGrants=familiar_spells, familiarSpellChoices=familiar_options,
                 featureFlags={companion_flag: companion_feature['enabled']},
                 animalCompanionFeature=companion_feature, paladinMountService=paladin_service, inventory=inventory_view, companions=creatures, mounted=mounted, draftByInstanceId=draft,
                 equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
-                itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
-                landSpeedFt=speed, armorCheckPenalty=check_penalty,
-                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr]),
+                itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, skillCheckLimitsBySkillId=skill_limits,
+                purchasedLanguages=sorted(k.split(':', 1)[1] for k, ranks in (skill_ranks or {}).items()
+                                          if k.startswith('speak-language:') and ranks >= 1), toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
+                senses=senses, situationalBonuses=class_situational_rows,
+                landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
+                abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)
+                               for stat, value in ability_mod.items()},
+                damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr, *spell_dr]),
                 negativeLevels=drain, droppedInstanceIds=dropped, canAct='no-actions' not in flags,
                 needsReview=review)

@@ -1375,11 +1375,11 @@ Blasphemy
 Short Description: Kills, paralyzes, weakens, or dazes nonevil subjects.
 Long Description:
 Any nonevil creature within the area of a blasphemy spell suffers the following ill effects.
-HD 	Effect
-Equal to caster level 	Dazed
-Up to caster level –1 	Weakened, dazed
-Up to caster level –5 	Paralyzed, weakened, dazed
-Up to caster level –10 	Killed, paralyzed, weakened, dazed
+HD	Effect
+Equal to caster level	Dazed
+Up to caster level –1	Weakened, dazed
+Up to caster level –5	Paralyzed, weakened, dazed
+Up to caster level –10	Killed, paralyzed, weakened, dazed
 
 The effects are cumulative and concurrent.
 
@@ -2083,13 +2083,13 @@ Chill metal makes metal extremely cold. Unattended, nonmagical metal gets no sav
 A creature takes cold damage if its equipment is chilled. It takes full damage if its armor is affected or if it is holding, touching, wearing, or carrying metal weighing one-fifth of its weight. The creature takes minimum damage (1 point or 2 points; see the table) if it’s not wearing metal armor and the metal that it’s carrying weighs less than one-fifth of its weight.
 
 On the first round of the spell, the metal becomes chilly and uncomfortable to touch but deals no damage. The same effect also occurs on the last round of the spell’s duration. During the second (and also the next-to-last) round, icy coldness causes pain and damage. In the third, fourth, and fifth rounds, the metal is freezing cold, causing more damage, as shown on the table below.
-Round 	Metal
-Temperature 	Damage
-1 	Cold 	None
-2 	Icy 	1d4 points
-3–5 	Freezing 	2d4 points
-6 	Icy 	1d4 points
-7 	Cold 	None
+Round	Metal
+Temperature	Damage
+1	Cold	None
+2	Icy	1d4 points
+3–5	Freezing	2d4 points
+6	Icy	1d4 points
+7	Cold	None
 
 Any heat intense enough to damage the creature negates cold damage from the spell (and vice versa) on a point-for-point basis. Underwater, chill metal deals no damage, but ice immediately forms around the affected metal, making it more buoyant.
 
@@ -2562,12 +2562,12 @@ Long Description:
 This spell causes the targets to become confused, making them unable to independently determine what they will do.
 
 Roll on the following table at the beginning of each subject’s turn each round to see what the subject does in that round.
-d% 	Behavior
-01–10 	Attack caster with melee or ranged weapons (or close with caster if attack is not possible).
-11–20 	Act normally.
-21–50 	Do nothing but babble incoherently.
-51–70 	Flee away from caster at top possible speed.
-71–100 	Attack nearest creature (for this purpose, a familiar counts as part of the subject’s self).
+d%	Behavior
+01–10	Attack caster with melee or ranged weapons (or close with caster if attack is not possible).
+11–20	Act normally.
+21–50	Do nothing but babble incoherently.
+51–70	Flee away from caster at top possible speed.
+71–100	Attack nearest creature (for this purpose, a familiar counts as part of the subject’s self).
 
 A confused character who can’t carry out the indicated action does nothing but babble incoherently. Attackers are not at any special advantage when attacking a confused character. Any confused character who is attacked automatically attacks its attackers on its next turn, as long as it is still confused when its turn comes. Note that a confused character will not make attacks of opportunity against any creature that it is not already devoted to attacking (either because of its most recent action or because it has just been attacked).
 
@@ -2656,16 +2656,16 @@ Contact with minds far removed from your home plane increases the probability th
 Once the Outer Planes are reached, the power of the deity contacted determines the effects. (Random results obtained from the table are subject to the personalities of individual deities.)
 
 On rare occasions, this divination may be blocked by an act of certain deities or forces.
-Plane Contacted 	Avoid Int/Cha
-Decrease 	True Answer 	Don’t Know 	Lie 	Random Answer
-Elemental Plane 	DC 7/1 week 	01–34 	35–62 	63–83 	84–100
-   (appropriate) 	(DC 7/1 week) 	(01–68) 	(69–75) 	(76–98) 	(99–100)
-Positive/Negative Energy Plane 	DC 8/1 week 	01–39 	40–65 	66–86 	87–100
-Astral Plane 	DC 9/1 week 	01–44 	45–67 	68–88 	89–100
-Outer Plane, demideity 	DC 10/2 weeks 	01–49 	50–70 	71–91 	92–100
-Outer Plane, lesser deity 	DC 12/3 weeks 	01–60 	61–75 	76–95 	96–100
-Outer Plane, intermediate deity 	DC 14/4 weeks 	01–73 	74–81 	82–98 	99–100
-Outer Plane, greater deity 	DC 16/5 weeks 	01–88 	89–90 	91–99 	100
+Plane Contacted	Avoid Int/Cha
+Decrease	True Answer	Don’t Know	Lie	Random Answer
+Elemental Plane	DC 7/1 week	01–34	35–62	63–83	84–100
+   (appropriate)	(DC 7/1 week)	(01–68)	(69–75)	(76–98)	(99–100)
+Positive/Negative Energy Plane	DC 8/1 week	01–39	40–65	66–86	87–100
+Astral Plane	DC 9/1 week	01–44	45–67	68–88	89–100
+Outer Plane, demideity	DC 10/2 weeks	01–49	50–70	71–91	92–100
+Outer Plane, lesser deity	DC 12/3 weeks	01–60	61–75	76–95	96–100
+Outer Plane, intermediate deity	DC 14/4 weeks	01–73	74–81	82–98	99–100
+Outer Plane, greater deity	DC 16/5 weeks	01–88	89–90	91–99	100
 
 Avoid Int/Cha Decrease: You must succeed on an Intelligence check against this DC to avoid a decrease in Intelligence and Charisma. If the check fails, your Intelligence and Charisma scores each fall to 8 for the stated duration, and you become unable to cast arcane spells. If you lose Intelligence and Charisma, the effect strikes as soon as the first question is asked, and no answer is received. (The entries in parentheses are for questions that pertain to the appropriate Elemental Plane.)
 
@@ -2701,14 +2701,14 @@ Contagion
 Short Description: Infects subject with chosen disease.
 Long Description:
 The subject contracts a disease selected from the table below, which strikes immediately (no incubation period). The DC noted is for the subsequent saves (use contagion’s normal save DC for the initial saving throw).
-Disease 	DC 	Damage
-Blinding sickness 	16 	1d4 Str1
-Cackle fever 	16 	1d6 Wis
-Filth fever 	12 	1d3 Dex and 1d3 Con
-Mindfire 	12 	1d4 Int
-Red ache 	15 	1d6 Str
-Shakes 	13 	1d8 Dex
-Slimy doom 	14 	1d4 Con
+Disease	DC	Damage
+Blinding sickness	16	1d4 Str1
+Cackle fever	16	1d6 Wis
+Filth fever	12	1d3 Dex and 1d3 Con
+Mindfire	12	1d4 Int
+Red ache	15	1d6 Str
+Shakes	13	1d8 Dex
+Slimy doom	14	1d4 Con
 1 Each time a victim takes 2 or more points of Strength damage from blinding sickness, he or she must make another Fortitude save (using the disease’s save DC) or be permanently blinded.
 
 Class: Adept, Blackguard, Cleric, Druid, Sorcerer/Wizard
@@ -2873,12 +2873,12 @@ Control Weather
 Short Description: Changes weather in local area.
 Long Description:
 You change the weather in the local area. It takes 10 minutes to cast the spell and an additional 10 minutes for the effects to manifest. You can call forth weather appropriate to the climate and season of the area you are in.
-Season 	Possible Weather
-Spring 	Tornado, thunderstorm, sleet storm, or hot weather
-Summer 	Torrential rain, heat wave, or hailstorm
-Autumn 	Hot or cold weather, fog, or sleet
-Winter 	Frigid cold, blizzard, or thaw
-Late winter 	Hurricane-force winds or early spring (coastal area)
+Season	Possible Weather
+Spring	Tornado, thunderstorm, sleet storm, or hot weather
+Summer	Torrential rain, heat wave, or hailstorm
+Autumn	Hot or cold weather, fog, or sleet
+Winter	Frigid cold, blizzard, or thaw
+Late winter	Hurricane-force winds or early spring (coastal area)
 
 You control the general tendencies of the weather, such as the direction and intensity of the wind. You cannot control specific applications of the weather—where lightning strikes, for example, or the exact path of a tornado. When you select a certain weather condition to occur, the weather assumes that condition 10 minutes later (changing gradually, not abruptly). The weather continues as you left it for the duration, or until you use a standard action to designate a new kind of weather (which fully manifests itself 10 minutes later). Contradictory conditions are not possible simultaneously.
 
@@ -3002,11 +3002,11 @@ Create Greater Undead
 Short Description: Create shadows, wraiths, spectres, or devourers.
 Long Description:
 A much more potent spell than animate dead, this evil spell allows you to create more powerful sorts of undead: ghouls, ghasts, mummies, and mohrgs. The type or types of undead you can create is based on your caster level, as shown on the table below.
-Caster Level 	Undead Created
-11th or lower 	Ghoul
-12th–14th 	Ghast
-15th–17th 	Mummy
-18th or higher 	Mohrg
+Caster Level	Undead Created
+11th or lower	Ghoul
+12th–14th	Ghast
+15th–17th	Mummy
+18th or higher	Mohrg
 
 You may create less powerful undead than your level would allow if you choose. Created undead are not automatically under the control of their animator. If you are capable of commanding undead, you may attempt to command the undead creature as it forms.
 
@@ -3015,11 +3015,11 @@ This spell must be cast at night.
 Material Component: A clay pot filled with grave dirt and another filled with brackish water. The spell must be cast on a dead body. You must place a black onyx gem worth at least 50 gp per HD of the undead to be created into the mouth or eye socket of each corpse. The magic of the spell turns these gems into worthless shells.
 
 Except that you can create more powerful and intelligent sorts of undead: shadows, wraiths, spectres, and devourers. The type or types of undead you can create is based on your caster level, as shown on the table below.
-Caster Level 	Undead Created
-15th or lower 	Shadow
-16th–17th 	Wraith
-18th–19th 	Spectre
-20th or higher 	Devourer
+Caster Level	Undead Created
+15th or lower	Shadow
+16th–17th	Wraith
+18th–19th	Spectre
+20th or higher	Devourer
 Class: Cleric, Sorcerer/Wizard
 Class Spell Level: Cleric 8, Sorcerer/Wizard 8
 Type: Arcane, Divine
@@ -3042,11 +3042,11 @@ Create Undead
 Short Description: Create ghouls, ghasts, mummies, or mohrgs.
 Long Description:
 A much more potent spell than animate dead, this evil spell allows you to create more powerful sorts of undead: ghouls, ghasts, mummies, and mohrgs. The type or types of undead you can create is based on your caster level, as shown on the table below.
-Caster Level 	Undead Created
-11th or lower 	Ghoul
-12th–14th 	Ghast
-15th–17th 	Mummy
-18th or higher 	Mohrg
+Caster Level	Undead Created
+11th or lower	Ghoul
+12th–14th	Ghast
+15th–17th	Mummy
+18th or higher	Mohrg
 
 You may create less powerful undead than your level would allow if you choose. Created undead are not automatically under the control of their animator. If you are capable of commanding undead, you may attempt to command the undead creature as it forms.
 
@@ -3916,21 +3916,21 @@ If you are of good alignment, and the strongest evil aura’s power is overwhelm
 Aura Power: An evil aura’s power depends on the type of evil creature or object that you’re detecting and its HD, caster level, or (in the case of a cleric) class level; see the accompanying table. If an aura falls into more than one strength category, the spell indicates the stronger of the two.
 
 	———————— Aura Power ————————
-Creature/Object 	Faint 	Moderate 	Strong 	Overwhelming
-Evil creature1 (HD) 	10 or lower 	11–25 	26–50 	51 or higher
-Undead (HD) 	2 or lower 	3–8 	9–20 	21 or higher
-Evil outsider (HD) 	1 or lower 	2–4 	5–10 	11 or higher
-Cleric of an evil deity 2 (class levels) 	1 	2–4 	5–10 	11 or higher
-Evil magic item or spell (caster level) 	2nd or lower 	3rd–8th 	9th–20th 	21st or higher
+Creature/Object	Faint	Moderate	Strong	Overwhelming
+Evil creature1 (HD)	10 or lower	11–25	26–50	51 or higher
+Undead (HD)	2 or lower	3–8	9–20	21 or higher
+Evil outsider (HD)	1 or lower	2–4	5–10	11 or higher
+Cleric of an evil deity 2 (class levels)	1	2–4	5–10	11 or higher
+Evil magic item or spell (caster level)	2nd or lower	3rd–8th	9th–20th	21st or higher
 1 Except for undead and outsiders, which have their own entries on the table.
 2 Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
 
 Lingering Aura: An evil aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a creature or magic item). If detect evil is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Animals, traps, poisons, and other potential perils are not evil, and as such this spell does not detect them.
 
@@ -3972,21 +3972,21 @@ If you are of good alignment, and the strongest evil aura’s power is overwhelm
 Aura Power: An evil aura’s power depends on the type of evil creature or object that you’re detecting and its HD, caster level, or (in the case of a cleric) class level; see the accompanying table. If an aura falls into more than one strength category, the spell indicates the stronger of the two.
 
 	———————— Aura Power ————————
-Creature/Object 	Faint 	Moderate 	Strong 	Overwhelming
-Evil creature1 (HD) 	10 or lower 	11–25 	26–50 	51 or higher
-Undead (HD) 	2 or lower 	3–8 	9–20 	21 or higher
-Evil outsider (HD) 	1 or lower 	2–4 	5–10 	11 or higher
-Cleric of an evil deity 2 (class levels) 	1 	2–4 	5–10 	11 or higher
-Evil magic item or spell (caster level) 	2nd or lower 	3rd–8th 	9th–20th 	21st or higher
+Creature/Object	Faint	Moderate	Strong	Overwhelming
+Evil creature1 (HD)	10 or lower	11–25	26–50	51 or higher
+Undead (HD)	2 or lower	3–8	9–20	21 or higher
+Evil outsider (HD)	1 or lower	2–4	5–10	11 or higher
+Cleric of an evil deity 2 (class levels)	1	2–4	5–10	11 or higher
+Evil magic item or spell (caster level)	2nd or lower	3rd–8th	9th–20th	21st or higher
 1 Except for undead and outsiders, which have their own entries on the table.
 2 Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
 
 Lingering Aura: An evil aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a creature or magic item). If detect evil is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Animals, traps, poisons, and other potential perils are not evil, and as such this spell does not detect them.
 
@@ -4026,21 +4026,21 @@ If you are of good alignment, and the strongest evil aura’s power is overwhelm
 Aura Power: An evil aura’s power depends on the type of evil creature or object that you’re detecting and its HD, caster level, or (in the case of a cleric) class level; see the accompanying table. If an aura falls into more than one strength category, the spell indicates the stronger of the two.
 
 	———————— Aura Power ————————
-Creature/Object 	Faint 	Moderate 	Strong 	Overwhelming
-Evil creature1 (HD) 	10 or lower 	11–25 	26–50 	51 or higher
-Undead (HD) 	2 or lower 	3–8 	9–20 	21 or higher
-Evil outsider (HD) 	1 or lower 	2–4 	5–10 	11 or higher
-Cleric of an evil deity 2 (class levels) 	1 	2–4 	5–10 	11 or higher
-Evil magic item or spell (caster level) 	2nd or lower 	3rd–8th 	9th–20th 	21st or higher
+Creature/Object	Faint	Moderate	Strong	Overwhelming
+Evil creature1 (HD)	10 or lower	11–25	26–50	51 or higher
+Undead (HD)	2 or lower	3–8	9–20	21 or higher
+Evil outsider (HD)	1 or lower	2–4	5–10	11 or higher
+Cleric of an evil deity 2 (class levels)	1	2–4	5–10	11 or higher
+Evil magic item or spell (caster level)	2nd or lower	3rd–8th	9th–20th	21st or higher
 1 Except for undead and outsiders, which have their own entries on the table.
 2 Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
 
 Lingering Aura: An evil aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a creature or magic item). If detect evil is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Animals, traps, poisons, and other potential perils are not evil, and as such this spell does not detect them.
 
@@ -4082,21 +4082,21 @@ If you are of good alignment, and the strongest evil aura’s power is overwhelm
 Aura Power: An evil aura’s power depends on the type of evil creature or object that you’re detecting and its HD, caster level, or (in the case of a cleric) class level; see the accompanying table. If an aura falls into more than one strength category, the spell indicates the stronger of the two.
 
 	———————— Aura Power ————————
-Creature/Object 	Faint 	Moderate 	Strong 	Overwhelming
-Evil creature1 (HD) 	10 or lower 	11–25 	26–50 	51 or higher
-Undead (HD) 	2 or lower 	3–8 	9–20 	21 or higher
-Evil outsider (HD) 	1 or lower 	2–4 	5–10 	11 or higher
-Cleric of an evil deity 2 (class levels) 	1 	2–4 	5–10 	11 or higher
-Evil magic item or spell (caster level) 	2nd or lower 	3rd–8th 	9th–20th 	21st or higher
+Creature/Object	Faint	Moderate	Strong	Overwhelming
+Evil creature1 (HD)	10 or lower	11–25	26–50	51 or higher
+Undead (HD)	2 or lower	3–8	9–20	21 or higher
+Evil outsider (HD)	1 or lower	2–4	5–10	11 or higher
+Cleric of an evil deity 2 (class levels)	1	2–4	5–10	11 or higher
+Evil magic item or spell (caster level)	2nd or lower	3rd–8th	9th–20th	21st or higher
 1 Except for undead and outsiders, which have their own entries on the table.
 2 Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
 
 Lingering Aura: An evil aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a creature or magic item). If detect evil is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Animals, traps, poisons, and other potential perils are not evil, and as such this spell does not detect them.
 
@@ -4138,16 +4138,16 @@ Magical areas, multiple types of magic, or strong local magical emanations may d
 Aura Strength: An aura’s power depends on a spell’s functioning spell level or an item’s caster level. If an aura falls into more than one category, detect magic indicates the stronger of the two.
 
 	————————— Aura Power —————————
-Spell or Object 	Faint 	Moderate 	Strong 	Overwhelming
-Functioning spell (spell level) 	3rd or lower 	4th–6th 	7th–9th 	10th+ (deity-level)
-Magic item (caster level) 	5th or lower 	6th–11th 	12th–20th 	21st+ (artifact)
+Spell or Object	Faint	Moderate	Strong	Overwhelming
+Functioning spell (spell level)	3rd or lower	4th–6th	7th–9th	10th+ (deity-level)
+Magic item (caster level)	5th or lower	6th–11th	12th–20th	21st+ (artifact)
 
 Lingering Aura: A magical aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a magic item). If detect magic is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Outsiders and elementals are not magical in themselves, but if they are summoned, the conjuration spell registers.
 
@@ -4334,18 +4334,18 @@ You can detect the aura that surrounds undead creatures. The amount of informati
 3rd Round: The strength and location of each undead aura. If an aura is outside your line of sight, then you discern its direction but not its exact location.
 
 Aura Strength: The strength of an undead aura is determined by the HD of the undead creature, as given on the following table:
-HD 	Strength
-1 or lower 	Faint
-2–4 	Moderate
-5–10 	Strong
-11 or higher 	Overwhelming
+HD	Strength
+1 or lower	Faint
+2–4	Moderate
+5–10	Strong
+11 or higher	Overwhelming
 
 Lingering Aura: An undead aura lingers after its original source is destroyed. If detect undead is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:
-Original Strength 	Duration of Lingering Aura
-Faint 	1d6 rounds
-Moderate 	1d6 minutes
-Strong 	1d6x10 minutes
-Overwhelming 	1d6 days
+Original Strength	Duration of Lingering Aura
+Faint	1d6 rounds
+Moderate	1d6 minutes
+Strong	1d6x10 minutes
+Overwhelming	1d6 days
 
 Each round, you can turn to detect undead in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.
 
@@ -4373,11 +4373,11 @@ Dictum
 Short Description: Kills, paralyzes, slows, or deafens nonlawful subjects.
 Long Description:
 Any nonlawful creature within the area of a dictum spell suffers the following ill effects.
-HD 	Effect
-Equal to caster level 	Deafened
-Up to caster level –1 	Slowed, deafened
-Up to caster level –5 	Paralyzed, slowed, deafened
-Up to caster level –10 	Killed, paralyzed, slowed, deafened
+HD	Effect
+Equal to caster level	Deafened
+Up to caster level –1	Slowed, deafened
+Up to caster level –5	Paralyzed, slowed, deafened
+Up to caster level –10	Killed, paralyzed, slowed, deafened
 
 The effects are cumulative and concurrent. No saving throw is allowed against these effects.
 
@@ -5735,10 +5735,10 @@ Eyebite
 Short Description: Target becomes panicked, sickened, and comatose.
 Long Description:
 Each round, you may target a single living creature, striking it with waves of evil power. Depending on the target’s HD, this attack has as many as three effects.
-HD 	Effect
-10 or more 	Sickened
-5–9 	Panicked, sickened
-4 or less 	Comatose, panicked, sickened
+HD	Effect
+10 or more	Sickened
+5–9	Panicked, sickened
+4 or less	Comatose, panicked, sickened
 
 The effects are cumulative and concurrent.
 
@@ -6803,12 +6803,12 @@ Long Description:
 You turn three normal-sized centipedes, two normal-sized spiders, or a single normal-sized scorpion into larger forms. Only one type of vermin can be transmuted (so a single casting cannot affect both a centipede and a spider), and all must be grown to the same size. The size to which the vermin can be grown depends on your level; see the table below.
 
 Any giant vermin created by this spell do not attempt to harm you, but your control of such creatures is limited to simple commands (“Attack,” “Defend,” “Stop,” and so forth). Orders to attack a certain creature when it appears or guard against a particular occurrence are too complex for the vermin to understand. Unless commanded to do otherwise, the giant vermin attack whoever or whatever is near them.
-Caster Level 	Vermin Size
-9th or lower 	Medium
-10th–13th 	Large
-14th–17th 	Huge
-18th–19th 	Gargantuan
-20th or higher 	Colossal
+Caster Level	Vermin Size
+9th or lower	Medium
+10th–13th	Large
+14th–17th	Huge
+18th–19th	Gargantuan
+20th or higher	Colossal
 
 Class: Cleric, Druid
 Class Spell Level: Cleric 4, Druid 4
@@ -7442,13 +7442,13 @@ Heat metal makes metal extremely warm. Unattended, nonmagical metal gets no savi
 A creature takes fire damage if its equipment is heated. It takes full damage if its armor is affected or if it is holding, touching, wearing, or carrying metal weighing one-fifth of its weight. The creature takes minimum damage (1 point or 2 points; see the table) if it’s not wearing metal armor and the metal that it’s carrying weighs less than one-fifth of its weight.
 
 On the first round of the spell, the metal becomes warm and uncomfortable to touch but deals no damage. The same effect also occurs on the last round of the spell’s duration. During the second (and also the next-to-last) round, intense heat causes pain and damage. In the third, fourth, and fifth rounds, the metal is searing hot, causing more damage, as shown on the table below.
-Round 	Metal
-Temperature 	Damage
-1 	Warm 	None
-2 	Hot 	1d4 points
-3–5 	Searing 	2d4 points
-6 	Hot 	1d4 points
-7 	Warm 	None
+Round	Metal
+Temperature	Damage
+1	Warm	None
+2	Hot	1d4 points
+3–5	Searing	2d4 points
+6	Hot	1d4 points
+7	Warm	None
 
 Any cold intense enough to damage the creature negates fire damage from the spell (and vice versa) on a point-for-point basis. If cast underwater, heat metal deals half damage and boils the surrounding water.
 
@@ -7478,14 +7478,14 @@ Long Description:
 You create the ghostly image of a hand, which you can send to find a creature within 5 miles. The hand then beckons to that creature and leads it to you if the creature is willing to follow.
 
 When the spell is cast, the hand appears in front of you. You then specify a person (or any creature) by physical description, which can include race, gender, and appearance but not ambiguous factors such as level, alignment, or class. When the description is complete, the hand streaks off in search of a subject that fits the description. The amount of time it takes to find the subject depends on how far away she is.
-Distance 	Time to Locate
-100 ft. or less 	1 round
-1,000 ft. 	1 minute
-1 mile 	10 minutes
-2 miles 	1 hour
-3 miles 	2 hours
-4 miles 	3 hours
-5 miles 	4 hours
+Distance	Time to Locate
+100 ft. or less	1 round
+1,000 ft.	1 minute
+1 mile	10 minutes
+2 miles	1 hour
+3 miles	2 hours
+4 miles	3 hours
+5 miles	4 hours
 
 Once the hand locates the subject, it beckons the creature to follow it. If the subject does so, the hand points in your direction, indicating the most direct feasible route. The hand hovers 10 feet in front of the subject, moving before it at a speed of as much as 240 feet per round. Once the hand leads the subject back to you, it disappears.
 
@@ -7885,11 +7885,11 @@ Holy Word
 Short Description: Kills, paralyzes, blinds, or deafens nongood subjects.
 Long Description:
 Any nongood creature within the area that hears the holy word suffers the following ill effects.
-HD 	Effect
-Equal to caster level 	Deafened
-Up to caster level -1 	Blinded, deafened
-Up to caster level -5 	Paralyzed, blinded, deafened
-Up to caster level -10 	Killed, paralyzed, blinded, deafened
+HD	Effect
+Equal to caster level	Deafened
+Up to caster level -1	Blinded, deafened
+Up to caster level -5	Paralyzed, blinded, deafened
+Up to caster level -10	Killed, paralyzed, blinded, deafened
 
 The effects are cumulative and concurrent. No saving throw is allowed against these effects.
 
@@ -8110,10 +8110,10 @@ Imbue with Spell Ability
 Short Description: Transfer spells to subject.
 Long Description:
 You transfer some of your currently prepared spells, and the ability to cast them, to another creature. Only a creature with an Intelligence score of at least 5 and a Wisdom score of at least 9 can receive this bestowal. Only cleric spells from the schools of abjuration, divination, and conjuration (healing) can be transferred. The number and level of spells that the subject can be granted depends on its Hit Dice; even multiple castings of imbue with spell ability can’t exceed this limit.
-HD of Recipient 	Spells Imbued
-2 or lower 	One 1st-level spell
-3–4 	One or two 1st-level spells
-5 or higher 	One or two 1st-level spells and one 2nd-level spell
+HD of Recipient	Spells Imbued
+2 or lower	One 1st-level spell
+3–4	One or two 1st-level spells
+5 or higher	One or two 1st-level spells and one 2nd-level spell
 
 The transferred spell’s variable characteristics (range, duration, area, and the like) function according to your level, not the level of the recipient.
 
@@ -9667,12 +9667,12 @@ Attempting to use any created object as a material component causes the spell to
 Material Component: A tiny piece of matter of the same sort of item you plan to create with minor creation.
 
 Except that you can also create an object of mineral nature: stone, crystal, metal, or the like. The duration of the created item varies with its relative hardness and rarity, as indicated on the following table.
-Hardness and Rarity Examples 	Duration
-Vegetable matter 	2 hr./level
-Stone, crystal, base metals 	1 hr./level
-Precious metals 	20 min./level
-Gems 	10 min./level
-Rare metal1 	1 round/level
+Hardness and Rarity Examples	Duration
+Vegetable matter	2 hr./level
+Stone, crystal, base metals	1 hr./level
+Precious metals	20 min./level
+Gems	10 min./level
+Rare metal1	1 round/level
 1 Includes adamantine, alchemical silver, and mithral. You can’t use major creation to create a cold iron item.
 Class: Adept, Magewright, Sorcerer/Wizard
 Class Spell Level: Sorcerer/Wizard 5, Adept 5, Magewright 5
@@ -10523,17 +10523,17 @@ You send a hideous and unsettling phantasmal vision to a specific creature that 
 The nightmare prevents restful sleep and causes 1d10 points of damage. The nightmare leaves the subject fatigued and unable to regain arcane spells for the next 24 hours.
 
 The difficulty of the save depends on how well you know the subject and what sort of physical connection (if any) you have to that creature.
-Knowledge 	Will Save Modifier
-None1 	+10
-Secondhand (you have heard of the subject) 	+5
-Firsthand (you have met the subject) 	+0
-Familiar (you know the subject well) 	–5
+Knowledge	Will Save Modifier
+None1	+10
+Secondhand (you have heard of the subject)	+5
+Firsthand (you have met the subject)	+0
+Familiar (you know the subject well)	–5
 1 You must have some sort of connection to a creature you have no knowledge of.
 
-Connection 	Will Save Modifier
-Likeness or picture 	–2
-Possession or garment 	–4
-Body part, lock of hair, bit of nail, etc. 	–10
+Connection	Will Save Modifier
+Likeness or picture	–2
+Possession or garment	–4
+Body part, lock of hair, bit of nail, etc.	–10
 
 Dispel evil cast on the subject while you are casting the spell dispels the nightmare and causes you to be stunned for 10 minutes per caster level of the dispel evil.
 
@@ -10968,58 +10968,58 @@ This spell makes certain other spells permanent.
 Depending on the spell, you must be of a minimum caster level and must expend a number of XP.
 
 You can make the following spells permanent in regard to yourself.
-Spell 	Minimum
-Caster Level 	XP Cost
-Arcane sight 	11th 	1,500 XP
-Comprehend languages 	9th 	500 XP
-Darkvision 	10th 	1,000 XP
-Detect magic 	9th 	500 XP
-Read magic 	9th 	500 XP
-See invisibility 	10th 	1,000 XP
-Tongues 	11th 	1,500 XP
+Spell	Minimum
+Caster Level	XP Cost
+Arcane sight	11th	1,500 XP
+Comprehend languages	9th	500 XP
+Darkvision	10th	1,000 XP
+Detect magic	9th	500 XP
+Read magic	9th	500 XP
+See invisibility	10th	1,000 XP
+Tongues	11th	1,500 XP
 
 You cast the desired spell and then follow it with the permanency spell. You cannot cast these spells on other creatures. This application of permanency can be dispelled only by a caster of higher level than you were when you cast the spell.
 
 In addition to personal use, permanency can be used to make the following spells permanent on yourself, another creature, or an object (as appropriate).
-Spell 	Minimum
-Caster Level 	XP Cost
-Enlarge person 	9th 	500 XP
-Magic fang 	9th 	500 XP
-Magic fang, greater 	11th 	1,500 XP
-Reduce person 	9th 	500 XP
-Resistance 	9th 	500 XP
-Rary’s telepathic bond1 	13th 	2,500 XP
+Spell	Minimum
+Caster Level	XP Cost
+Enlarge person	9th	500 XP
+Magic fang	9th	500 XP
+Magic fang, greater	11th	1,500 XP
+Reduce person	9th	500 XP
+Resistance	9th	500 XP
+Rary’s telepathic bond1	13th	2,500 XP
 1 Only bonds two creatures per casting of permanency.
 
 Additionally, the following spells can be cast upon objects or areas only and rendered permanent.
-Spell 	Minimum
-Caster Level 	XP Cost
-Alarm 	9th 	500 XP
-Animate objects 	14th 	3,000 XP
-Dancing lights 	9th 	500 XP
-Ghost sound 	9th 	500 XP
-Gust of wind 	11th 	1,500 XP
-Invisibility 	10th 	1,000 XP
-Mage’s private sanctum 	13th 	2,500 XP
-Magic mouth 	10th 	1,000 XP
-Phase door 	15th 	3,500 XP
-Prismatic sphere 	17th 	4,500 XP
-Prismatic wall 	16th 	4,000 XP
-Shrink item 	11th 	1,500 XP
-Solid fog 	12th 	2,000 XP
-Stinking cloud 	11th 	1,500 XP
-Symbol of death 	16th 	4,000 XP
-Symbol of fear 	14th 	3,000 XP
-Symbol of insanity 	16th 	4,000 XP
-Symbol of pain 	13th 	2,500 XP
-Symbol of persuasion 	14th 	3,000 XP
-Symbol of sleep 	16th 	4,000 XP
-Symbol of stunning 	15th 	3,500 XP
-Symbol of weakness 	15th 	3,500 XP
-Teleportation circle 	17th 	4,500 XP
-Wall of fire 	12th 	2,000 XP
-Wall of force 	13th 	2,500 XP
-Web 	10th 	1,000 XP
+Spell	Minimum
+Caster Level	XP Cost
+Alarm	9th	500 XP
+Animate objects	14th	3,000 XP
+Dancing lights	9th	500 XP
+Ghost sound	9th	500 XP
+Gust of wind	11th	1,500 XP
+Invisibility	10th	1,000 XP
+Mage’s private sanctum	13th	2,500 XP
+Magic mouth	10th	1,000 XP
+Phase door	15th	3,500 XP
+Prismatic sphere	17th	4,500 XP
+Prismatic wall	16th	4,000 XP
+Shrink item	11th	1,500 XP
+Solid fog	12th	2,000 XP
+Stinking cloud	11th	1,500 XP
+Symbol of death	16th	4,000 XP
+Symbol of fear	14th	3,000 XP
+Symbol of insanity	16th	4,000 XP
+Symbol of pain	13th	2,500 XP
+Symbol of persuasion	14th	3,000 XP
+Symbol of sleep	16th	4,000 XP
+Symbol of stunning	15th	3,500 XP
+Symbol of weakness	15th	3,500 XP
+Teleportation circle	17th	4,500 XP
+Wall of fire	12th	2,000 XP
+Wall of force	13th	2,500 XP
+Web	10th	1,000 XP
 
 Spells cast on other creatures, objects, or locations (not on you) are vulnerable to dispel magic as normal.
 
@@ -11579,23 +11579,23 @@ Incorporeal or gaseous creatures are immune to being polymorphed, and a creature
 Material Component: An empty cocoon.
 
 Except that it changes one object or creature into another. The duration of the spell depends on how radical a change is made from the original state to its enchanted state. The duration is determined by using the following guidelines.
-Changed Subject Is: 	Increase to Duration Factor1
-Same kingdom (animal, vegetable, mineral) 	+5
-Same class (mammals, fungi, metals, etc.) 	+2
-Same size 	+2
-Related (twig is to tree, wolf fur is to wolf, etc.) 	+2
-Same or lower Intelligence 	+2
+Changed Subject Is:	Increase to Duration Factor1
+Same kingdom (animal, vegetable, mineral)	+5
+Same class (mammals, fungi, metals, etc.)	+2
+Same size	+2
+Related (twig is to tree, wolf fur is to wolf, etc.)	+2
+Same or lower Intelligence	+2
 1 Add all that apply. Look up the total on the next table.
 
 Duration
-Factor 	Duration 	Example
-0 	20 minutes 	Pebble to human
-2 	1 hour 	Marionette to human
-4 	3 hours 	Human to marionette
-5 	12 hours 	Lizard to manticore
-6 	2 days 	Sheep to wool coat
-7 	1 week 	Shrew to manticore
-9+ 	Permanent 	Manticore to shrew
+Factor	Duration	Example
+0	20 minutes	Pebble to human
+2	1 hour	Marionette to human
+4	3 hours	Human to marionette
+5	12 hours	Lizard to manticore
+6	2 days	Sheep to wool coat
+7	1 week	Shrew to manticore
+9+	Permanent	Manticore to shrew
 
 Unlike polymorph, polymorph any object does grant the creature the Intelligence score of its new form. If the original form didn’t have a Wisdom or Charisma score, it gains those scores as appropriate for the new form.
 
@@ -11630,10 +11630,10 @@ Power Word Blind
 Short Description: Blinds creature with 200 hp or less.
 Long Description:
 You utter a single word of power that causes one creature of your choice to become blinded, whether the creature can hear the word or not. The duration of the spell depends on the target’s current hit point total. Any creature that currently has 201 or more hit points is unaffected by power word blind.
-Hit Points 	Duration
-50 or less 	Permanent
-51–100 	1d4+1 minutes
-101–200 	1d4+1 rounds
+Hit Points	Duration
+50 or less	Permanent
+51–100	1d4+1 minutes
+101–200	1d4+1 rounds
 
 Class: Sorcerer/Wizard
 Class Spell Level: Sorcerer/Wizard 7
@@ -11678,10 +11678,10 @@ Power Word Stun
 Short Description: Stuns creature with 150 hp or less.
 Long Description:
 You utter a single word of power that instantly causes one creature of your choice to become stunned, whether the creature can hear the word or not. The duration of the spell depends on the target’s current hit point total. Any creature that currently has 151 or more hit points is unaffected by power word stun.
-Hit Points 	Duration
-50 or less 	4d4 rounds
-51–100 	2d4 rounds
-101–150 	1d4 rounds
+Hit Points	Duration
+50 or less	4d4 rounds
+51–100	2d4 rounds
+101–150	1d4 rounds
 
 Class: Sorcerer/Wizard
 Class Spell Level: Sorcerer/Wizard 8
@@ -11758,21 +11758,21 @@ Each color in the wall has a special effect. The accompanying table shows the se
 The wall can be destroyed, color by color, in consecutive order, by various magical effects; however, the first color must be brought down before the second can be affected, and so on. A rod of cancellation or a mage’s disjunction spell destroys a prismatic wall, but an antimagic field fails to penetrate it. Dispel magic and greater dispel magic cannot dispel the wall or anything beyond it. Spell resistance is effective against a prismatic wall, but the caster level check must be repeated for each color present.
 
 Prismatic wall can be made permanent with a permanency spell.
-Color 	Order 	Effect of Color 	Negated By
-Red 	1st 	Stops nonmagical ranged weapons.
-Deals 20 points of fire damage (Reflex half). 	Cone of cold
-Orange 	2nd 	Stops magical ranged weapons.
-Deals 40 points of acid damage (Reflex half). 	Gust of wind
-Yellow 	3rd 	Stops poisons, gases, and petrification.
-Deals 80 points of electricity damage (Reflex half). 	Disintegrate
-Green 	4th 	Stops breath weapons.
-Poison (Kills; Fortitude partial for 1d6 points of Con damage instead). 	Passwall
-Blue 	5th 	Stops divination and mental attacks.
-Turned to stone (Fortitude negates). 	Magic missile
-Indigo 	6th 	Stops all spells.
-Will save or become insane (as insanity spell). 	Daylight
-Violet 	7th 	Energy field destroys all objects and effects.1
-Creatures sent to another plane (Will negates). 	Dispel magic
+Color	Order	Effect of Color	Negated By
+Red	1st	Stops nonmagical ranged weapons.
+Deals 20 points of fire damage (Reflex half).	Cone of cold
+Orange	2nd	Stops magical ranged weapons.
+Deals 40 points of acid damage (Reflex half).	Gust of wind
+Yellow	3rd	Stops poisons, gases, and petrification.
+Deals 80 points of electricity damage (Reflex half).	Disintegrate
+Green	4th	Stops breath weapons.
+Poison (Kills; Fortitude partial for 1d6 points of Con damage instead).	Passwall
+Blue	5th	Stops divination and mental attacks.
+Turned to stone (Fortitude negates).	Magic missile
+Indigo	6th	Stops all spells.
+Will save or become insane (as insanity spell).	Daylight
+Violet	7th	Energy field destroys all objects and effects.1
+Creatures sent to another plane (Will negates).	Dispel magic
 1 The violet effect makes the special effects of the other six colors redundant, but these six effects are included here because certain magic items can create prismatic effects one color at a time, and spell resistance might render some colors ineffective (see above).
 
 Except you conjure up an immobile, opaque globe of shimmering, multicolored light that surrounds you and protects you from all forms of attack. The sphere flashes in all colors of the visible spectrum.
@@ -11810,15 +11810,15 @@ Prismatic Spray
 Short Description: Rays hit subjects with variety of effects.
 Long Description:
 This spell causes seven shimmering, intertwined, multicolored beams of light to spray from your hand. Each beam has a different power. Creatures in the area of the spell with 8 HD or less are automatically blinded for 2d4 rounds. Every creature in the area is randomly struck by one or more beams, which have additional effects.
-1d8 	Color of Beam 	Effect
-1 	Red 	20 points fire damage (Reflex half)
-2 	Orange 	40 points acid damage (Reflex half)
-3 	Yellow 	80 points electricity damage (Reflex half)
-4 	Green 	Poison (Kills; Fortitude partial, take 1d6 points of Con damage instead)
-5 	Blue 	Turned to stone (Fortitude negates)
-6 	Indigo 	Insane, as insanity spell (Will negates)
-7 	Violet 	Sent to another plane (Will negates)
-8 	  	Struck by two rays; roll twice more, ignoring any “8” results.
+1d8	Color of Beam	Effect
+1	Red	20 points fire damage (Reflex half)
+2	Orange	40 points acid damage (Reflex half)
+3	Yellow	80 points electricity damage (Reflex half)
+4	Green	Poison (Kills; Fortitude partial, take 1d6 points of Con damage instead)
+5	Blue	Turned to stone (Fortitude negates)
+6	Indigo	Insane, as insanity spell (Will negates)
+7	Violet	Sent to another plane (Will negates)
+8		Struck by two rays; roll twice more, ignoring any “8” results.
 
 Class: Sorcerer/Wizard
 Class Spell Level: Sorcerer/Wizard 7
@@ -11851,21 +11851,21 @@ Each color in the wall has a special effect. The accompanying table shows the se
 The wall can be destroyed, color by color, in consecutive order, by various magical effects; however, the first color must be brought down before the second can be affected, and so on. A rod of cancellation or a mage’s disjunction spell destroys a prismatic wall, but an antimagic field fails to penetrate it. Dispel magic and greater dispel magic cannot dispel the wall or anything beyond it. Spell resistance is effective against a prismatic wall, but the caster level check must be repeated for each color present.
 
 Prismatic wall can be made permanent with a permanency spell.
-Color 	Order 	Effect of Color 	Negated By
-Red 	1st 	Stops nonmagical ranged weapons.
-Deals 20 points of fire damage (Reflex half). 	Cone of cold
-Orange 	2nd 	Stops magical ranged weapons.
-Deals 40 points of acid damage (Reflex half). 	Gust of wind
-Yellow 	3rd 	Stops poisons, gases, and petrification.
-Deals 80 points of electricity damage (Reflex half). 	Disintegrate
-Green 	4th 	Stops breath weapons.
-Poison (Kills; Fortitude partial for 1d6 points of Con damage instead). 	Passwall
-Blue 	5th 	Stops divination and mental attacks.
-Turned to stone (Fortitude negates). 	Magic missile
-Indigo 	6th 	Stops all spells.
-Will save or become insane (as insanity spell). 	Daylight
-Violet 	7th 	Energy field destroys all objects and effects.1
-Creatures sent to another plane (Will negates). 	Dispel magic
+Color	Order	Effect of Color	Negated By
+Red	1st	Stops nonmagical ranged weapons.
+Deals 20 points of fire damage (Reflex half).	Cone of cold
+Orange	2nd	Stops magical ranged weapons.
+Deals 40 points of acid damage (Reflex half).	Gust of wind
+Yellow	3rd	Stops poisons, gases, and petrification.
+Deals 80 points of electricity damage (Reflex half).	Disintegrate
+Green	4th	Stops breath weapons.
+Poison (Kills; Fortitude partial for 1d6 points of Con damage instead).	Passwall
+Blue	5th	Stops divination and mental attacks.
+Turned to stone (Fortitude negates).	Magic missile
+Indigo	6th	Stops all spells.
+Will save or become insane (as insanity spell).	Daylight
+Violet	7th	Energy field destroys all objects and effects.1
+Creatures sent to another plane (Will negates).	Dispel magic
 1 The violet effect makes the special effects of the other six colors redundant, but these six effects are included here because certain magic items can create prismatic effects one color at a time, and spell resistance might render some colors ineffective (see above).
 
 Class: Sorcerer/Wizard
@@ -12876,22 +12876,22 @@ It’s possible for the change in the subject’s ability scores to make it diff
 For a humanoid creature, the new incarnation is determined using the following table. For nonhumanoid creatures, a similar table of creatures of the same type should be created.
 
 A creature that has been turned into an undead creature or killed by a death effect can’t be returned to life by this spell. Constructs, elementals, outsiders, and undead creatures can’t be reincarnated. The spell cannot bring back a creature who has died of old age.
-d% 	Incarnation 	Str 	Dex 	Con
-1 	Bugbear 	+4 	+2 	2
-02–13 	Dwarf 	+0 	+0 	2
-14–25 	Elf 	+0 	+2 	–2
-26 	Gnoll 	+4 	+0 	2
-27–38 	Gnome 	–2 	+0 	2
-39–42 	Goblin 	–2 	+2 	0
-43–52 	Half-elf 	+0 	+0 	0
-53–62 	Half-orc 	+2 	+0 	0
-63–74 	Halfling 	–2 	+2 	0
-75–89 	Human 	+0 	+0 	0
-90–93 	Kobold 	–4 	+2 	–2
-94 	Lizardfolk 	+2 	+0 	2
-95–98 	Orc 	+4 	+0 	0
-99 	Troglodyte 	+0 	–2 	4
-100 	Other 	? 	? 	?
+d%	Incarnation	Str	Dex	Con
+1	Bugbear	+4	+2	2
+02–13	Dwarf	+0	+0	2
+14–25	Elf	+0	+2	–2
+26	Gnoll	+4	+0	2
+27–38	Gnome	–2	+0	2
+39–42	Goblin	–2	+2	0
+43–52	Half-elf	+0	+0	0
+53–62	Half-orc	+2	+0	0
+63–74	Halfling	–2	+2	0
+75–89	Human	+0	+0	0
+90–93	Kobold	–4	+2	–2
+94	Lizardfolk	+2	+0	2
+95–98	Orc	+4	+0	0
+99	Troglodyte	+0	–2	4
+100	Other	?	?	?
 
 The reincarnated creature gains all abilities associated with its new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like, but it doesn’t automatically speak the language of the new form.
 
@@ -13568,17 +13568,17 @@ Scrying
 Short Description: Spies on subject from a distance.
 Long Description:
 You can see and hear some creature, which may be at any distance. If the subject succeeds on a Will save, the scrying attempt simply fails. The difficulty of the save depends on how well you know the subject and what sort of physical connection (if any) you have to that creature. Furthermore, if the subject is on another plane, it gets a +5 bonus on its Will save.
-Knowledge 	Will Save Modifier
-None1 	+10
-Secondhand (you have heard of the subject) 	+5
-Firsthand (you have met the subject) 	+0
-Familiar (you know the subject well) 	–5
+Knowledge	Will Save Modifier
+None1	+10
+Secondhand (you have heard of the subject)	+5
+Firsthand (you have met the subject)	+0
+Familiar (you know the subject well)	–5
 1 You must have some sort of connection to a creature you have no knowledge of.
 
-Connection 	Will Save Modifier
-Likeness or picture 	–2
-Possession or garment 	–4
-Body part, lock of hair, bit of nail, etc. 	–10
+Connection	Will Save Modifier
+Likeness or picture	–2
+Possession or garment	–4
+Body part, lock of hair, bit of nail, etc.	–10
 
 If the save fails, you can see and hear the subject and the subject’s immediate surroundings (approximately 10 feet in all directions of the subject). If the subject moves, the sensor follows at a speed of up to 150 feet.
 
@@ -13589,10 +13589,10 @@ If the save succeeds, you can’t attempt to scry on that subject again for at l
 If you are the subject of an attempt to scry and have the scrying spell on your class spell list (though it need not be among your spells known), you can attempt the following actions with a caster level check against the DCs given. If you have any bonuses that would apply to the caster level of your scrying spell, add these to your caster level check.
 Task
 	DC
-Learn scryer 	30
+Learn scryer	30
 Return scrying
 	50
-Break scrying 	Opposed caster level check
+Break scrying	Opposed caster level check
 
 Learn Scryer: If you determine that you’re being scried upon (with a DC 20 Intelligence check), you can learn the identity of the scryer with a DC 30 caster level check. If successful, you learn the name, race, and location of the scryer.
 
@@ -13630,17 +13630,17 @@ Scrying, Greater
 Short Description: As scrying, but faster and longer.
 Long Description:
 You can see and hear some creature, which may be at any distance. If the subject succeeds on a Will save, the scrying attempt simply fails. The difficulty of the save depends on how well you know the subject and what sort of physical connection (if any) you have to that creature. Furthermore, if the subject is on another plane, it gets a +5 bonus on its Will save.
-Knowledge 	Will Save Modifier
-None1 	+10
-Secondhand (you have heard of the subject) 	+5
-Firsthand (you have met the subject) 	+0
-Familiar (you know the subject well) 	–5
+Knowledge	Will Save Modifier
+None1	+10
+Secondhand (you have heard of the subject)	+5
+Firsthand (you have met the subject)	+0
+Familiar (you know the subject well)	–5
 1 You must have some sort of connection to a creature you have no knowledge of.
 
-Connection 	Will Save Modifier
-Likeness or picture 	–2
-Possession or garment 	–4
-Body part, lock of hair, bit of nail, etc. 	–10
+Connection	Will Save Modifier
+Likeness or picture	–2
+Possession or garment	–4
+Body part, lock of hair, bit of nail, etc.	–10
 
 If the save fails, you can see and hear the subject and the subject’s immediate surroundings (approximately 10 feet in all directions of the subject). If the subject moves, the sensor follows at a speed of up to 150 feet.
 
@@ -13651,10 +13651,10 @@ If the save succeeds, you can’t attempt to scry on that subject again for at l
 If you are the subject of an attempt to scry and have the scrying spell on your class spell list (though it need not be among your spells known), you can attempt the following actions with a caster level check against the DCs given. If you have any bonuses that would apply to the caster level of your scrying spell, add these to your caster level check.
 Task
 	DC
-Learn scryer 	30
+Learn scryer	30
 Return scrying
 	50
-Break scrying 	Opposed caster level check
+Break scrying	Opposed caster level check
 
 Learn Scryer: If you determine that you’re being scried upon (with a DC 20 Intelligence check), you can learn the identity of the scryer with a DC 30 caster level check. If successful, you learn the name, race, and location of the scryer.
 
@@ -14988,11 +14988,11 @@ When you are targeted by a spell of higher level than the amount of spell turnin
 If you and a spellcasting attacker are both warded by spell turning effects in operation, a resonating field is created.
 
 Roll randomly to determine the result.
-d% 	Effect
-01–70 	Spell drains away without effect.
-71–80 	Spell affects both of you equally at full effect.
-81–97 	Both turning effects are rendered nonfunctional for 1d4 minutes.
-98–100 	Both of you go through a rift into another plane.
+d%	Effect
+01–70	Spell drains away without effect.
+71–80	Spell affects both of you equally at full effect.
+81–97	Both turning effects are rendered nonfunctional for 1d4 minutes.
+98–100	Both of you go through a rift into another plane.
 
 Arcane Material Component: A small silver mirror.
 
@@ -15474,20 +15474,20 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Class: Bard, Blackguard, Cleric, Sorcerer/Wizard
@@ -15521,36 +15521,36 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 2nd-level list or 1d3 creatures of the same kind from the 1st-level list.
 2nd Level
-Celestial giant bee 	LG
-Celestial giant bombardier beetle 	NG
-Celestial riding dog 	NG
-Celestial eagle 	CG
-Lemure (devil) 	LE
-Fiendish squid1 	LE
-Fiendish wolf 	LE
-Fiendish monstrous centipede, Large 	NE
-Fiendish monstrous scorpion, Medium 	NE
-Fiendish shark, Medium1 	NE
-Fiendish monstrous spider, Medium 	CE
-Fiendish snake, Medium viper 	CE
+Celestial giant bee	LG
+Celestial giant bombardier beetle	NG
+Celestial riding dog	NG
+Celestial eagle	CG
+Lemure (devil)	LE
+Fiendish squid1	LE
+Fiendish wolf	LE
+Fiendish monstrous centipede, Large	NE
+Fiendish monstrous scorpion, Medium	NE
+Fiendish shark, Medium1	NE
+Fiendish monstrous spider, Medium	CE
+Fiendish snake, Medium viper	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Bard, Blackguard, Cleric, Sorcerer/Wizard
 Class Spell Level: Bard 2, Cleric 2, Sorcerer/Wizard 2, Blackguard 2
@@ -15584,40 +15584,40 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 3rd-level list, 1d3 creatures of the same kind from the 2nd-level list, or 1d4+1 creatures of the same kind from the 1st-level list.
 3rd Level
-Celestial black bear 	LG
-Celestial bison 	NG
-Celestial dire badger 	CG
-Celestial Hippogriff 	CG
-Elemental, Small (any) 	N
-Fiendish ape 	LE
-Fiendish dire weasel 	LE
-Hell hound 	LE
-Fiendish snake, constrictor 	LE
-Fiendish boar 	NE
-Fiendish dire bat 	NE
-Fiendish monstrous centipede, Huge 	NE
-Fiendish crocodile 	CE
-Dretch (demon) 	CE
-Fiendish snake, Large viper 	CE
-Fiendish wolverine 	CE
+Celestial black bear	LG
+Celestial bison	NG
+Celestial dire badger	CG
+Celestial Hippogriff	CG
+Elemental, Small (any)	N
+Fiendish ape	LE
+Fiendish dire weasel	LE
+Hell hound	LE
+Fiendish snake, constrictor	LE
+Fiendish boar	NE
+Fiendish dire bat	NE
+Fiendish monstrous centipede, Huge	NE
+Fiendish crocodile	CE
+Dretch (demon)	CE
+Fiendish snake, Large viper	CE
+Fiendish wolverine	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Bard, Blackguard, Cleric, Sorcerer/Wizard
 Class Spell Level: Bard 3, Cleric 3, Sorcerer/Wizard 3, Blackguard 3
@@ -15651,37 +15651,37 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 4th-level list, 1d3 creatures of the same kind from the 3rd-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 4th Level
-Archon, lantern 	LG
-Celestial giant owl 	LG
-Celestial giant eagle 	CG
-Celestial lion 	CG
-Mephit (any) 	N
-Fiendish dire wolf 	LE
-Fiendish giant wasp 	LE
-Fiendish giant praying mantis 	NE
-Fiendish shark, Large1 	NE
-Yeth hound 	NE
-Fiendish monstrous spider, Large 	CE
-Fiendish snake, Huge viper 	CE
-Howler 	CE
+Archon, lantern	LG
+Celestial giant owl	LG
+Celestial giant eagle	CG
+Celestial lion	CG
+Mephit (any)	N
+Fiendish dire wolf	LE
+Fiendish giant wasp	LE
+Fiendish giant praying mantis	NE
+Fiendish shark, Large1	NE
+Yeth hound	NE
+Fiendish monstrous spider, Large	CE
+Fiendish snake, Huge viper	CE
+Howler	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Bard, Blackguard, Cleric, Sorcerer/Wizard
 Class Spell Level: Bard 4, Cleric 4, Sorcerer/Wizard 4, Blackguard 4
@@ -15715,35 +15715,35 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 9th-level list, 1d3 creatures of the same kind from the 8th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 9th Level
-Couatl 	LG
-Leonal (guardinal) 	NG
-Celestial roc 	CG
-Elemental, elder (any) 	N
-Devil, barbed 	LE
-Fiendish dire shark1 	NE
-Fiendish monstrous scorpion, Gargantuan 	NE
-Night hag 	NE
-Bebilith (demon) 	CE
-Fiendish monstrous spider, Colossal 	CE
-Hezrou (demon) 	CE
+Couatl	LG
+Leonal (guardinal)	NG
+Celestial roc	CG
+Elemental, elder (any)	N
+Devil, barbed	LE
+Fiendish dire shark1	NE
+Fiendish monstrous scorpion, Gargantuan	NE
+Night hag	NE
+Bebilith (demon)	CE
+Fiendish monstrous spider, Colossal	CE
+Hezrou (demon)	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Cleric, Sorcerer/Wizard
 Class Spell Level: Cleric 9, Sorcerer/Wizard 9
@@ -15777,41 +15777,41 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 5th-level list, 1d3 creatures of the same kind from the 4th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 5th Level
-Archon, hound 	LG
-Celestial brown bear 	LG
-Celestial giant stag beetle 	NG
-Celestial sea cat1 	NG
-Celestial griffon 	CG
-Elemental, Medium (any) 	N
-Achaierai 	LE
-Devil, bearded 	LE
-Fiendish deinonychus 	LE
-Fiendish dire ape 	LE
-Fiendish dire boar 	NE
-Fiendish shark, Huge 	NE
-Fiendish monstrous scorpion, Large 	NE
-Shadow mastiff 	NE
-Fiendish dire wolverine 	CE
-Fiendish giant crocodile 	CE
-Fiendish Tiger 	CE
+Archon, hound	LG
+Celestial brown bear	LG
+Celestial giant stag beetle	NG
+Celestial sea cat1	NG
+Celestial griffon	CG
+Elemental, Medium (any)	N
+Achaierai	LE
+Devil, bearded	LE
+Fiendish deinonychus	LE
+Fiendish dire ape	LE
+Fiendish dire boar	NE
+Fiendish shark, Huge	NE
+Fiendish monstrous scorpion, Large	NE
+Shadow mastiff	NE
+Fiendish dire wolverine	CE
+Fiendish giant crocodile	CE
+Fiendish Tiger	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Bard, Cleric, Sorcerer/Wizard
 Class Spell Level: Bard 5, Cleric 5, Sorcerer/Wizard 5
@@ -15845,38 +15845,38 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except you can summon one creature from the 6th-level list, 1d3 creatures of the same kind from the 5th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 6th Level
-Celestial polar bear 	LG
-Celestial orca whale1 	NG
-Bralani (eladrin) 	CG
-Celestial dire lion 	CG
-Elemental, Large (any) 	N
-Janni (genie) 	N
-Chaos beast 	CN
-Devil, chain 	LE
-Xill 	LE
-Fiendish monstrous centipede, Gargantuan 	NE
-Fiendish rhinoceros 	NE
-Fiendish elasmosaurus1 	CE
-Fiendish monstrous spider, Huge 	CE
-Fiendish snake, giant constrictor 	CE
+Celestial polar bear	LG
+Celestial orca whale1	NG
+Bralani (eladrin)	CG
+Celestial dire lion	CG
+Elemental, Large (any)	N
+Janni (genie)	N
+Chaos beast	CN
+Devil, chain	LE
+Xill	LE
+Fiendish monstrous centipede, Gargantuan	NE
+Fiendish rhinoceros	NE
+Fiendish elasmosaurus1	CE
+Fiendish monstrous spider, Huge	CE
+Fiendish snake, giant constrictor	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Bard, Cleric, Sorcerer/Wizard
 Class Spell Level: Bard 6, Cleric 6, Sorcerer/Wizard 6
@@ -15910,36 +15910,36 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 7th-level list, 1d3 creatures of the same kind from the 6th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 7th Level
-Celestial elephant 	LG
-Avoral (guardinal) 	NG
-Celestial baleen whale1 	NG
-Djinni (genie) 	CG
-Elemental, Huge (any) 	N
-Invisible stalker 	N
-Devil, bone 	LE
-Fiendish megaraptor 	LE
-Fiendish monstrous scorpion, Huge 	NE
-Babau (demon) 	CE
-Fiendish giant octopus1 	CE
-Fiendish girallon 	CE
+Celestial elephant	LG
+Avoral (guardinal)	NG
+Celestial baleen whale1	NG
+Djinni (genie)	CG
+Elemental, Huge (any)	N
+Invisible stalker	N
+Devil, bone	LE
+Fiendish megaraptor	LE
+Fiendish monstrous scorpion, Huge	NE
+Babau (demon)	CE
+Fiendish giant octopus1	CE
+Fiendish girallon	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Cleric, Sorcerer/Wizard
 Class Spell Level: Cleric 7, Sorcerer/Wizard 7
@@ -15973,36 +15973,36 @@ When you use a summoning spell to summon an air, chaotic, earth, evil, fire, goo
 
 Arcane Focus: A tiny bag and a small (not necessarily lit) candle.
 1st Level
-Celestial dog 	LG
-Celestial owl 	LG
-Celestial giant fire beetle 	NG
-Celestial porpoise1 	NG
-Celestial badger 	CG
-Celestial monkey 	CG
-Fiendish dire rat 	LE
-Fiendish raven 	LE
-Fiendish monstrous centipede, Medium 	NE
-Fiendish monstrous scorpion, Small 	NE
-Fiendish hawk 	CE
-Fiendish monstrous spider, Small 	CE
-Fiendish octopus1 	CE
-Fiendish snake, Small viper 	CE
+Celestial dog	LG
+Celestial owl	LG
+Celestial giant fire beetle	NG
+Celestial porpoise1	NG
+Celestial badger	CG
+Celestial monkey	CG
+Fiendish dire rat	LE
+Fiendish raven	LE
+Fiendish monstrous centipede, Medium	NE
+Fiendish monstrous scorpion, Small	NE
+Fiendish hawk	CE
+Fiendish monstrous spider, Small	CE
+Fiendish octopus1	CE
+Fiendish snake, Small viper	CE
 1 May be summoned only into an aquatic or watery environment.
 
 Except that you can summon one creature from the 8th-level list, 1d3 creatures of the same kind from the 7th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 8th Level
-Celestial dire bear 	LG
-Celestial cachalot whale1 	NG
-Celestial triceratops 	NG
-Lillend 	CG
-Elemental, greater (any) 	N
-Fiendish giant squid1 	LE
-Hellcat 	LE
-Fiendish monstrous centipede, Colossal 	NE
-Fiendish dire tiger 	CE
-Fiendish monstrous spider, Gargantuan 	CE
-Fiendish tyrannosaurus 	CE
-Vrock (demon) 	CE
+Celestial dire bear	LG
+Celestial cachalot whale1	NG
+Celestial triceratops	NG
+Lillend	CG
+Elemental, greater (any)	N
+Fiendish giant squid1	LE
+Hellcat	LE
+Fiendish monstrous centipede, Colossal	NE
+Fiendish dire tiger	CE
+Fiendish monstrous spider, Gargantuan	CE
+Fiendish tyrannosaurus	CE
+Vrock (demon)	CE
 1 May be summoned only into an aquatic or watery environment.
 Class: Cleric, Sorcerer/Wizard
 Class Spell Level: Cleric 8, Sorcerer/Wizard 8
@@ -17120,12 +17120,12 @@ Similar Area: You wind up in an area that’s visually or thematically similar t
 Generally, you appear in the closest similar place within range. If no such area exists within the spell’s range, the spell simply fails instead.
 
 Mishap: You and anyone else teleporting with you have gotten “scrambled.” You each take 1d10 points of damage, and you reroll on the chart to see where you wind up. For these rerolls, roll 1d20+80. Each time “Mishap” comes up, the characters take more damage and must reroll.
-Familiarity 	On Target 	Off Target 	Similar Area 	Mishap
-Very familiar 	01–97 	98–99 	100 	—
-Studied carefully 	01–94 	95–97 	98–99 	100
-Seen casually 	01–88 	89–94 	95–98 	99–100
-Viewed once 	01–76 	77–88 	89–96 	97–100
-False destination (1d20+80) 	— 	— 	81–92 	93–100
+Familiarity	On Target	Off Target	Similar Area	Mishap
+Very familiar	01–97	98–99	100	—
+Studied carefully	01–94	95–97	98–99	100
+Seen casually	01–88	89–94	95–98	99–100
+Viewed once	01–76	77–88	89–96	97–100
+False destination (1d20+80)	—	—	81–92	93–100
 
 Class: Sorcerer/Wizard
 Class Spell Level: Sorcerer/Wizard 5
@@ -17166,12 +17166,12 @@ Similar Area: You wind up in an area that’s visually or thematically similar t
 Generally, you appear in the closest similar place within range. If no such area exists within the spell’s range, the spell simply fails instead.
 
 Mishap: You and anyone else teleporting with you have gotten “scrambled.” You each take 1d10 points of damage, and you reroll on the chart to see where you wind up. For these rerolls, roll 1d20+80. Each time “Mishap” comes up, the characters take more damage and must reroll.
-Familiarity 	On Target 	Off Target 	Similar Area 	Mishap
-Very familiar 	01–97 	98–99 	100 	—
-Studied carefully 	01–94 	95–97 	98–99 	100
-Seen casually 	01–88 	89–94 	95–98 	99–100
-Viewed once 	01–76 	77–88 	89–96 	97–100
-False destination (1d20+80) 	— 	— 	81–92 	93–100
+Familiarity	On Target	Off Target	Similar Area	Mishap
+Very familiar	01–97	98–99	100	—
+Studied carefully	01–94	95–97	98–99	100
+Seen casually	01–88	89–94	95–98	99–100
+Viewed once	01–76	77–88	89–96	97–100
+False destination (1d20+80)	—	—	81–92	93–100
 
 Except that it teleports an object, not you. Creatures and magical forces cannot be teleported.
 
@@ -17216,12 +17216,12 @@ Similar Area: You wind up in an area that’s visually or thematically similar t
 Generally, you appear in the closest similar place within range. If no such area exists within the spell’s range, the spell simply fails instead.
 
 Mishap: You and anyone else teleporting with you have gotten “scrambled.” You each take 1d10 points of damage, and you reroll on the chart to see where you wind up. For these rerolls, roll 1d20+80. Each time “Mishap” comes up, the characters take more damage and must reroll.
-Familiarity 	On Target 	Off Target 	Similar Area 	Mishap
-Very familiar 	01–97 	98–99 	100 	—
-Studied carefully 	01–94 	95–97 	98–99 	100
-Seen casually 	01–88 	89–94 	95–98 	99–100
-Viewed once 	01–76 	77–88 	89–96 	97–100
-False destination (1d20+80) 	— 	— 	81–92 	93–100
+Familiarity	On Target	Off Target	Similar Area	Mishap
+Very familiar	01–97	98–99	100	—
+Studied carefully	01–94	95–97	98–99	100
+Seen casually	01–88	89–94	95–98	99–100
+Viewed once	01–76	77–88	89–96	97–100
+False destination (1d20+80)	—	—	81–92	93–100
 
 Except that there is no range limit and there is no chance you arrive off target. In addition, you need not have seen the destination, but in that case you must have at least a reliable description of the place to which you are teleporting. If you attempt to teleport with insufficient information (or with misleading information), you disappear and simply reappear in your original location. Interplanar travel is not possible.
 Class: Sorcerer/Wizard
@@ -17631,12 +17631,12 @@ Tree Stride
 Short Description: Step from one tree to another far away.
 Long Description:
 You gain the ability to enter trees and move from inside one tree to inside another tree. The first tree you enter and all others you enter must be of the same kind, must be living, and must have girth at least equal to yours. By moving into an oak tree (for example), you instantly know the location of all other oak trees within transport range (see below) and may choose whether you want to pass into one or simply step back out of the tree you moved into. You may choose to pass to any tree of the appropriate kind within the transport range as shown on the following table.
-Type of Tree 	Transport Range
-Oak, ash, yew 	3,000 feet
-Elm, linden 	2,000 feet
-Other deciduous 	1,500 feet
-Any coniferous 	1,000 feet
-All other trees 	500 feet
+Type of Tree	Transport Range
+Oak, ash, yew	3,000 feet
+Elm, linden	2,000 feet
+Other deciduous	1,500 feet
+Any coniferous	1,000 feet
+All other trees	500 feet
 
 You may move into a tree up to one time per caster level (passing from one tree to another counts only as moving into one tree). The spell lasts until the duration expires or you exit a tree. Each transport is a full-round action.
 
@@ -18661,11 +18661,11 @@ Stunned: The creature is stunned for 1 round.
 Confused: The creature is confused, as by the confusion spell, for 1d10 minutes. This is a mind-affecting enchantment effect.
 
 Killed: Living creatures die. Undead creatures are destroyed.
-HD 	Effect
-Equal to caster level 	Deafened
-Up to caster level –1 	Stunned, deafened
-Up to caster level –5 	Confused, stunned, deafened
-Up to caster level –10 	Killed, confused, stunned, deafened
+HD	Effect
+Equal to caster level	Deafened
+Up to caster level –1	Stunned, deafened
+Up to caster level –5	Confused, stunned, deafened
+Up to caster level –10	Killed, confused, stunned, deafened
 
 Furthermore, if you are on your home plane when you cast this spell, nonchaotic extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the word of chaos. The banishment effect allows a Will save (at a –4 penalty) to negate.
 

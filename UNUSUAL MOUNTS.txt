@@ -233,6 +233,16 @@ Evasion (Ex): With a successful Reflex save against an attack that allows a Refl
 
 Skills: Giant eagles have a +4 racial bonus on Spot checks.
 
+Training a Giant Eagle
+
+Although intelligent, a giant eagle requires training before it can bear a rider in combat. To be trained, a giant eagle must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly giant eagle requires six weeks of work and a DC 25 Handle Animal check.
+
+Riding a giant eagle requires an exotic saddle. A giant eagle can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.
+
+Giant eagle eggs are worth 2,500 gp apiece on the open market, while chicks are worth 4,000 gp each. Professional trainers charge 1,000 gp to rear or train a giant eagle.
+
+Carrying Capacity: A light load for a giant eagle is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.
+
 Owl, Giant
 
 Large Magical Beast — CR 3
@@ -322,7 +332,7 @@ Hit Dice
 Initiative
     +1
 Speed
-    Land 20 ft
+    Land 20 ft, Fly 60 ft (good)
 Armor Class
     14, touch 10, flat-footed 13
 Base Attack / Grapple

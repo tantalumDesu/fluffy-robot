@@ -4,6 +4,8 @@ One row per base creature. Yes means the creature can be used in that role;
 no means it is not eligible for that role. The familiar and companion choices
 still apply their individual class, level, feat, and campaign requirements.
 Paladin mount: yes is a default choice; approval means DM approval is required.
+For a row with mount yes and Paladin mount no, the campaign ruling permits
+the Paladin choice with DM approval; its advancement and balance need review.
 Mount eligibility alone does not establish fit, load, training, or willingness
 for a particular rider. Purchase is available only for a mount or beast of
 burden with a matching entry in the equipment catalogue; purchase uses base
@@ -49,7 +51,7 @@ Eagle, Giant	eagle-giant	yes	no	no	no	approval
 Elephant	elephant	yes	no	no	yes	no
 Fire elemental, small	fire-elemental-small	no	no	yes	no	no
 Formian worker	formian-worker	no	no	yes	no	no
-Giant Wasp	giant-wasp	yes	no	no	no	no
+Giant Wasp	giant-wasp	no	no	no	no	no
 Griffon	griffon	yes	no	no	no	approval
 Hawk	hawk	yes	no	yes	yes	no
 Hell hound	hell-hound	no	no	yes	no	no
@@ -128,3 +130,5 @@ Worg	worg	yes	no	yes	no	no
 Table: Default Role Tricks
 Role ID	Trick ID
 beast-of-burden	work
+
+Campaign ruling: Any creature flagged as a mount may be considered as a Paladin special mount with DM approval, except listed standard mounts which retain their existing approval status. Suitability, progression details and balance remain subject to review. Giant wasp mount eligibility is deferred pending intelligence and training details.

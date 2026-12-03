@@ -55,7 +55,8 @@ class CoreTest(unittest.TestCase):
         self.assertFalse(paladin['warhorse-heavy']['paladinMountRequiresApproval'])
         self.assertTrue(paladin['dog-riding']['paladinMountRequiresApproval'])
         self.assertTrue(paladin['pegasus']['paladinMountRequiresApproval'])
-        self.assertNotIn('worg', paladin)
+        self.assertTrue(paladin['worg']['paladinMountRequiresApproval'])
+        self.assertTrue(paladin['worg']['paladinMountAdvancementNeedsReview'])
         self.assertEqual(set(paladin['dog-riding']['roleFlags']),
                          {'mount', 'paladin-mount', 'animal-companion'})
         self.assertIn('hippogriff', creature_options_by_role(self.core, 'familiar'))
@@ -126,7 +127,8 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(skills['crossClassRanksPerPoint'], 0.5)
         self.assertEqual(rules['multiclassing-progression']['mechanic']['startingBenefits'], 'first-character-level-only')
         option = core['rulesets']['optionsById']['multiclass-xp-penalty']
-        self.assertFalse(option['defaultEnabled'])
+        self.assertTrue(option['defaultEnabled'])
+        self.assertFalse(core['rulesets']['byId']['baseline'].get('disabledOptionIds', []))
         self.assertEqual(rules[option['ruleId']]['mechanic']['percentPerClass'], 20)
 
     def test_mundane_weights_match_source(self):

@@ -45,18 +45,45 @@ class SpellcastingTest(unittest.TestCase):
             spend_slot(spent, 'regular:2:0', plan)
         active, = apply_spell([], self.core['effects']['spellEffectsBySpellId'], 'mage-armor', 3, 0,
                               lambda sides: sides, cast_plan=plan)
-        self.assertEqual(active['expiresAtRound'], 3600)
+        self.assertEqual(active['expiry'], {'kind': 'rounds', 'round': 3600})
 
     def test_heighten_improved_and_random_effects(self):
         plan = self.plan('wizard', 'fireball', 20, 'heighten-spell', 'empower-spell', 'maximize-spell',
                          heighten_to=4, extra_feats=['improved-metamagic'] * 2)
-        self.assertEqual((plan['effectiveSpellLevel'], plan['requiredSlotLevel'], plan['saveDc']), (4, 6, 19))
+        self.assertEqual((plan['effectiveSpellLevel'], plan['requiredSlotLevel'], plan['saveDc']), (4, 7, 19))
         self.assertEqual(numeric_spell_result(plan, 21, 36), 46)
         shape = self.plan('wizard', 'fireball', 20, 'enlarge-spell', 'widen-spell', 'still-spell', 'silent-spell')
         self.assertEqual(shape['transforms']['rangeMultiplier'], 2)
         self.assertEqual(shape['transforms']['areaDimensionMultiplier'], 2)
         self.assertNotIn('V', shape['components'])
         self.assertNotIn('S', shape['components'])
+
+    def test_improved_metamagic_reduces_combined_slot_cost_once_per_take(self):
+        plan = self.plan('wizard', 'fireball', 20, 'empower-spell', 'maximize-spell',
+                         extra_feats=['improved-metamagic'])
+        self.assertEqual(plan['requiredSlotLevel'], 7)  # 3 + (2 + 3 - 1)
+        plan = self.plan('wizard', 'fireball', 20, 'empower-spell', 'maximize-spell',
+                         extra_feats=['improved-metamagic'] * 10)
+        self.assertEqual(plan['requiredSlotLevel'], 4)
+        heighten = self.plan('wizard', 'fireball', 20, 'heighten-spell', heighten_to=5,
+                            extra_feats=['improved-metamagic'] * 10)
+        self.assertEqual((heighten['effectiveSpellLevel'], heighten['requiredSlotLevel']), (5, 5))
+        one_level = self.plan('wizard', 'fireball', 20, 'enlarge-spell',
+                              extra_feats=['improved-metamagic'] * 4)
+        self.assertEqual(one_level['requiredSlotLevel'], 4)
+        rod_only = self.plan('wizard', 'fireball', 20, extra_feats=['improved-metamagic'],
+                             metamagic_rod={'featId': 'maximize-spell', 'maximumSpellLevel': 9})
+        self.assertEqual(rod_only['requiredSlotLevel'], 3)
+        no_meta = self.plan('wizard', 'fireball', 20, extra_feats=['improved-metamagic'])
+        self.assertEqual(no_meta['requiredSlotLevel'], 3)
+        with self.assertRaises(ValueError):
+            self.plan('wizard', 'fireball', 20, 'improved-metamagic')
+        with self.assertRaises(ValueError):
+            self.plan('wizard', 'fireball', 20, metamagic_rod={'featId': 'improved-metamagic', 'maximumSpellLevel': 9})
+        rod = self.plan('wizard', 'fireball', 20, 'empower-spell',
+                        extra_feats=['improved-metamagic'],
+                        metamagic_rod={'featId': 'maximize-spell', 'maximumSpellLevel': 9})
+        self.assertEqual(rod['requiredSlotLevel'], 4)
 
     def test_spontaneous_and_quicken(self):
         plan = self.plan('sorcerer', 'mage-armor', 16, 'extend-spell')
@@ -70,6 +97,20 @@ class SpellcastingTest(unittest.TestCase):
         self.assertEqual(self.plan('wizard', 'mage-armor', 20, 'quicken-spell')['castingTime'], 'free action')
         with self.assertRaises(ValueError):
             self.plan('wizard', 'mage-armor', 20, 'quicken-spell', quickened_this_round=True)
+
+    def test_quicken_rod_spontaneous_keeps_time_without_provoking(self):
+        rod = {'featId': 'quicken-spell', 'maximumSpellLevel': 3}
+        spontaneous = self.plan('sorcerer', 'mage-armor', 16, metamagic_rod=rod)
+        self.assertEqual(spontaneous['castingTime'], 'full-round action')
+        self.assertEqual(spontaneous['timing']['action'], 'full-round')
+        self.assertFalse(spontaneous['transforms']['provokes'])
+        self.assertIn('full', spontaneous['transforms']['quickenRodSpontaneousNote'])
+        self.assertEqual(spontaneous['requiredSlotLevel'], 1)
+        prepared = self.plan('wizard', 'mage-armor', 16, metamagic_rod=rod)
+        self.assertEqual(prepared['castingTime'], 'free action')
+        self.assertFalse(prepared['transforms']['provokes'])
+        with self.assertRaises(ValueError):
+            self.plan('sorcerer', 'mage-armor', 16, metamagic_rod=rod, quickened_this_round=True)
 
     def test_conversion_cannot_use_domain_slot(self):
         state = new_slots('cleric', slot_budget(self.core, 'cleric', 1, 14))

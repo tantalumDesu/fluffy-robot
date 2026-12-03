@@ -9,7 +9,7 @@ if __package__:
     from .feat_grants import feat_effects
     from .sheet_effects import modifier_total
     from .spell_focus import focus_bonus
-    from .alignment import check_spell_alignment
+    from .alignment import check_spell_alignment, class_alignment_status
     from .game_time import SECONDS, encounter_clock, schedule_cast
 else:
     from casting_rules import casting_profile
@@ -18,7 +18,7 @@ else:
     from feat_grants import feat_effects
     from sheet_effects import modifier_total
     from spell_focus import focus_bonus
-    from alignment import check_spell_alignment
+    from alignment import check_spell_alignment, class_alignment_status
     from game_time import SECONDS, encounter_clock, schedule_cast
 
 
@@ -33,9 +33,15 @@ METAMAGIC = {
 }
 
 
-def metamagic_catalog(feats):
+def metamagic_catalog(feats, lines, source):
     result = {key: dict(slotIncrease=cost, operation=operation, source=feats[key]['source'])
               for key, (cost, operation) in METAMAGIC.items()}
+    file = 'POTIONS RINGS AND RODS.txt'
+    line, text = next((i, row) for i, row in enumerate(lines(file), 1) if row.startswith('Metamagic, Quicken:'))
+    rule = result['quicken-spell']
+    rule.update(spontaneousAllowed=False, provokes=False, action='free', oncePerRound=True,
+                spontaneousRod=dict(allowed=True, retainsMetamagicCastingTime=True, provokes=False,
+                                    description=text, source=source(file, line=line)))
     result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase', reductionPerTake=1,
                                        minimumIncrease=1, source=feats['improved-metamagic']['source'])
     return result
@@ -126,7 +132,7 @@ def resolve_armor_spell_failure(plan, roll):
 
 def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metamagic=(), heighten_to=None,
               domain_spell_levels=None, conversion=False, random_numeric=None, quickened_this_round=False,
-              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None, metamagic_rod=None):
+              alignment_id=None, deity_alignment=None, deity_known=False, worn_armor_and_shields=(), feat_choices=(), specialization=None, specialist_slot=False, component_context=None, class_level=None, prestige_advancement=0, inventory_state=None, metamagic_rod=None, fallen_class_ids=()):
     """Validate spell membership and metamagic, returning a plan without spending a slot."""
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -136,6 +142,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     conversion_rule = profile.get('conversion')
     if conversion and not conversion_rule:
         raise ValueError('This class has no spontaneous conversion')
+    if class_id in tuple(fallen_class_ids or ()):
+        raise ValueError(f'{class_id}: class features lost until atonement')
+    rule = core['mechanics']['alignmentConsequencesByClassId'].get(class_id)
+    if (rule and rule['featurePolicy'] == 'suppress-class-abilities'
+            and rule['triggeredByIneligibleAlignment'] and alignment_id is not None
+            and class_alignment_status(core, class_id, alignment_id) == 'ineligible'):
+        raise ValueError(f'{class_id}: class abilities suppressed by alignment')
     spell = next(s for s in core['magic']['spells'] if s['id'] == spell_id)
     if domain_spell_levels is not None:
         level = domain_spell_levels.get(spell_id)
@@ -168,13 +181,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     feats = tuple(sorted(metamagic))
     owned_feats = tuple(owned_feats)
     catalog = core['magic']['metamagicByFeatId']
-    if len(set(feats)) != len(feats) or any(key not in METAMAGIC or key not in owned_feats for key in feats):
+    if len(set(feats)) != len(feats) or any(key not in catalog or key not in owned_feats or 'slotIncrease' not in catalog[key] for key in feats):
         raise ValueError('Metamagic must be owned and cannot be applied twice to one spell')
     slot_feats = feats
     rod_feat = None
     if metamagic_rod is not None:
         rod_feat = metamagic_rod['featId']
-        if rod_feat in feats or rod_feat not in METAMAGIC or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+        if rod_feat in feats or rod_feat not in catalog or 'slotIncrease' not in catalog[rod_feat] or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
             raise ValueError('Invalid or duplicate rod metamagic')
         feats = tuple(sorted((*feats, rod_feat)))
     effective = base
@@ -201,13 +214,27 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
         random_numeric = bool(spell['mechanics'].get('diceRolls'))
     transforms = {}
     if 'quicken-spell' in feats:
-        if spontaneous or quickened_this_round or raw_time.casefold() not in ('1 standard action', '1 round', '1 full-round action'):
+        quicken = catalog['quicken-spell']
+        rod_policy = quicken['spontaneousRod']
+        if ((spontaneous and not quicken['spontaneousAllowed'] and
+             not (rod_feat == 'quicken-spell' and rod_policy['allowed'])) or quickened_this_round or
+                raw_time.casefold() not in ('1 standard action', '1 round', '1 full-round action')):
             raise ValueError('This casting cannot be quickened')
-        time = 'free action'
-        timing.update(action='free', completion='current-turn')
-        timing.pop('elapsed', None)
-        timing.pop('continuous', None)
-        transforms['provokes'] = rod_feat == 'quicken-spell'
+        transforms['provokes'] = rod_policy['provokes'] if spontaneous else quicken['provokes']
+        if spontaneous:
+            if not rod_policy['retainsMetamagicCastingTime']:
+                raise ValueError('Unsupported Quicken rod casting-time policy')
+            time = 'full-round action' if raw_time.casefold() == '1 standard action' else {'base': raw_time, 'extraFullRoundActions': 1}
+            if timing['action'] == 'standard' and timing['completion'] == 'current-turn':
+                timing['action'] = 'full-round'
+            else:
+                timing['extraFullRoundActions'] = 1
+            transforms['quickenRodSpontaneousNote'] = rod_policy['description']
+        else:
+            time = 'free action'
+            timing.update(action='free', completion='current-turn')
+            timing.pop('elapsed', None)
+            timing.pop('continuous', None)
     elif spontaneous and feats:
         time = 'full-round action' if raw_time.casefold() == '1 standard action' else {'base': raw_time, 'extraFullRoundActions': 1}
         if timing['action'] == 'standard' and timing['completion'] == 'current-turn':
@@ -242,8 +269,11 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
                                                'maximum' if maximize else 'normal-roll-plus-half')
     reduction = catalog['improved-metamagic']['reductionPerTake'] * owned_feats.count('improved-metamagic')
     minimum = catalog['improved-metamagic']['minimumIncrease']
-    increase = sum(max(minimum, catalog[key]['slotIncrease'] - reduction)
-                   for key in slot_feats if catalog[key]['slotIncrease'] is not None)
+    # Heighten determines the effective spell level separately; its own text
+    # requires casting at that level. A rod never adds to slot cost.
+    normal_increase = sum(catalog[key]['slotIncrease'] for key in slot_feats
+                          if catalog[key]['slotIncrease'] is not None)
+    increase = max(minimum, normal_increase - reduction) if normal_increase else 0
     feat_choices = tuple(feat_choices)
     caster_level = None if class_level is None else base_caster_level(
         core, class_id, class_level, prestige_advancement=prestige_advancement)
@@ -371,6 +401,20 @@ def spellcasting_levels(core, history, advancement_choices=None):
     if choices:
         raise ValueError('Casting targets supplied for a level not in the history')
     return levels
+
+
+def resolve_spell_resistance(caster_level, check_bonus, target_sr, roll):
+    """Resolve one caster-level check to overcome a target's spell resistance.
+
+    The d20 roll, caster level and Spell Penetration bonuses must meet or beat
+    the defender's SR; caller supplies the confirmed roll.
+    """
+    values = (caster_level, check_bonus, target_sr, roll)
+    if any(type(value) is not int for value in values) or caster_level < 1 or target_sr < 1 or not 1 <= roll <= 20:
+        raise ValueError('Expected integer caster level, SR and d20 roll')
+    total = roll + caster_level + check_bonus
+    return dict(roll=roll, total=total, targetSr=target_sr, overcomes=total >= target_sr,
+                margin=total - target_sr)
 
 
 def numeric_spell_result(plan, normal_roll, maximum):

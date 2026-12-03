@@ -28,7 +28,7 @@ def apply_epic_spell_pick(core, actor, pick, snapshot):
     rule = core['magic']['epicSpellFeatRules'][feat]
     choices = pick.get('choices', {})
     track = choices.get('castingClassId')
-    if not track or check_feat_selection(core['feats']['byId'], feat, snapshot, choices=choices)['status'] != 'eligible':
+    if not track or check_feat_selection(core['feats']['byId'], feat, snapshot, choices=choices, policy=core['feats']['prerequisitePolicy'])['status'] != 'eligible':
         raise ValueError('Choose a qualifying casting track for this epic feat')
     cls = next(c for c in core['progression']['classes'] if c['id'] == track)
     profile = casting_profile(core, track)

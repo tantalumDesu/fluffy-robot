@@ -1,824 +1,1375 @@
 # Rules core integration guide
 
-Implementation notes for the Python prototypes and future application. See the [project overview](README.md) and [canon audit](CANON-AUDIT.md).
+Implementation notes for the Python prototypes and future application. See the
+[project overview](README.md) and [canon audit](CANON-AUDIT.md).
 
 ## DM authority and source rules
 
-The TXT files are the rules authority. Generated JSON is reference and typed rules data; the Python helpers are opt-in consumers, not a complete tabletop engine. A typed rule is not necessarily enforced by the sheet or encounter.
+The TXT files are the rules authority. Generated JSON is reference and typed rules data; the Python
+helpers are opt-in consumers, not a complete tabletop engine. A typed rule is not necessarily
+enforced by the sheet or encounter.
 
-Automation never takes precedence over a DM ruling, even for a fully typed rule. The DM may supply missing facts, override a result, skip or replace a transition, or adjudicate manually. Record one-off decisions in character or encounter state rather than shared canon. This is a design requirement for integrations, not a claim that every helper has an override API.
+Automation never takes precedence over a DM ruling, even for a fully typed rule. The DM may supply
+missing facts, override a result, skip or replace a transition, or adjudicate manually. Record
+one-off decisions in character or encounter state rather than shared canon. This is a design
+requirement for integrations, not a claim that every helper has an override API.
 
 ## Data layout
 
-| Section | What it contains |
-| --- | --- |
-| `progression` | Races and classes, including prestige, NPC and epic classes. Use class progression rows for standard class-level contributions; don't add derived rates on top. Store an ordered level history so the sheet can distinguish character level, class level, effective spellcasting level and eligibility at the time of each choice. |
-| `skills`, `feats` | Existing skills and synergies; indexed general and epic feat entries. Feat prose is reference text; supported prerequisites and benefits are separate typed records. Record skill purchases by level and feat choices with any selections they require. |
-| `magic` | Spell definitions, list membership and domains. Store learned/prepared spells and expended slots per casting class, including the chosen destination of prestige casting advancement. |
-| `effects` | Conditions and special abilities, plus explicit spell- and feat-effect catalogs keyed by entity ID. A prose mention is not a grant. Benefits absent from the catalogs remain manual. |
-| `inventory` | Item definitions include mundane purchase data, magical market references and loot-only definitions. Prices use integer copper pieces and known weights use pounds. The section also includes armor/weapon table fields, pack animal purchase links and Strength 1–29 load thresholds. Raw table cells are retained. `null` is not zero; consult the raw field for dashes, special cases or missing values. Mundane gear prices and weights come from `MUNDANE ITEMS.txt`. `fallbackWeaponId` is unarmed strike; attack profiles with `carriedSeparately: false` do not create inventory stacks. Shield bashes and spiked attacks reference their equipped host, and spike additions contribute zero weight. Equipment fit, load penalties, and equipped attack profiles are projected by the sheet helpers. |
-| `companions` | Source-backed base creature records and separate familiar and animal companion advancement tables. Use the companion's adjusted effective master level to select its advancement row. A purchased beast does not gain companion advancement just because it uses the same base creature definition. Purchased donkey, mule, ox, pony, and both horses use `BEASTS OF BURDEN.txt`; their companion records, where present, remain separate. Purchased working beasts are not combat trained and have no attacks. Donkey and mule are separate purchases at 8 gp each. The donkey weighs 500 lb; the mule uses 800 lb as a table estimate, not an SRD weight. Animal body weight is not carried cargo. Pack profiles expose source-listed light, medium, heavy, and drag limits; drag is not a carried load. |
-| `positioning` | Source pointers for combat positioning, reach, modifiers and initiative; not a grid or movement evaluator. |
-| `mechanics` | `rules` and `lookups`, including Listen. A rule described in `RULES.txt` is not necessarily present as a typed record. |
-| `rulesets` | Baseline and an opt-in option registry. The multiclass XP penalty has structured parameters and defaults off; the sheet must still evaluate it. |
-| `referenceIndexes` | Indexes for `stats` and `stateChanges`. Use for browsing, not as extra modifier inputs. |
+| Section            | What it contains                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `progression`      | Races and classes, including prestige, NPC and epic classes. Use class progression rows for standard class-level contributions; don't add derived rates on top. Store an ordered level history so the sheet can distinguish character level, class level, effective spellcasting level and eligibility at the time of each choice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `skills`, `feats`  | Existing skills and synergies; indexed general and epic feat entries. Feat prose is reference text; supported prerequisites and benefits are separate typed records. Record skill purchases by level and feat choices with any selections they require.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `magic`            | Spell definitions, list membership and domains. Store learned/prepared spells and expended slots per casting class, including the chosen destination of prestige casting advancement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `effects`          | Conditions and special abilities, plus explicit spell- and feat-effect catalogs keyed by entity ID. A prose mention is not a grant. Benefits absent from the catalogs remain manual.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `inventory`        | Item definitions include mundane purchase data, magical market references and loot-only definitions. Prices use integer copper pieces and known weights use pounds. The section also includes armor/weapon table fields, pack animal purchase links and Strength 1–29 load thresholds. Raw table cells are retained. `null` is not zero; consult the raw field for dashes, special cases or missing values. Mundane gear prices and weights come from `MUNDANE ITEMS.txt`. `fallbackWeaponId` is unarmed strike; attack profiles with `carriedSeparately: false` do not create inventory stacks. Shield bashes and spiked attacks reference their equipped host, and spike additions contribute zero weight. Equipment fit, load penalties, and equipped attack profiles are projected by the sheet helpers. |
+| `companions`       | Source-backed base creature records and separate familiar and animal companion advancement tables. Use the companion's adjusted effective master level to select its advancement row. A purchased beast does not gain companion advancement just because it uses the same base creature definition. Purchased donkey, mule, ox, pony, and both horses use `BEASTS OF BURDEN.txt`; their companion records, where present, remain separate. Purchased working beasts are not combat trained and have no attacks. Donkey and mule are separate purchases at 8 gp each. The donkey weighs 500 lb; the mule uses 800 lb as a table estimate, not an SRD weight. Animal body weight is not carried cargo. Pack profiles expose source-listed light, medium, heavy, and drag limits; drag is not a carried load.   |
+| `positioning`      | Source pointers for combat positioning, reach, modifiers and initiative; not a grid or movement evaluator.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `mechanics`        | `rules` and `lookups`, including Listen. A rule described in `RULES.txt` is not necessarily present as a typed record.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `rulesets`         | Baseline and an option registry. The multiclass XP penalty has structured parameters and is on by default, opt-out via the group's disabled options; the sheet must still evaluate it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `referenceIndexes` | Indexes for `stats` and `stateChanges`. Use for browsing, not as extra modifier inputs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## Applying sheet effects
 
-`spellEffectsBySpellId` and `featEffectsByFeatId` contain source-backed benefits, not full casting or feat-eligibility rules. When the player confirms an application, the sheet should store the effect ID, recipient, selection parameters, caster level if applicable, and expiry on the target actor. Feats with selections use canonical `skillId` or `weaponId` values; Dodge uses the chosen `opponentId`. Alertness granted by familiar proximity requires the caller to establish eligibility before activating it.
+`spellEffectsBySpellId` and `featEffectsByFeatId` contain source-backed benefits, not full casting
+or feat-eligibility rules. When the player confirms an application, the sheet should store the
+effect ID, recipient, selection parameters, caster level if applicable, and expiry on the target
+actor. Feats with selections use canonical `skillId` or `weaponId` values; Dodge uses the chosen
+`opponentId`. Alertness granted by familiar proximity requires the caller to establish eligibility
+before activating it.
 
-`tools.sheet_effects.modifier_total` is a reference resolver for a single stat. Supply active `(effect, parameters)` pairs and include comparable equipment modifiers in the same calculation so their bonus types can compete. Use `save:will` (or `save:fort`/`save:ref`), `skill:<id>`, and `ability:<id>` for specific checks. Context can include `weaponId`, `attackerId`, `sourceAlignmentTags` (e.g. `["law", "evil"]`), `saveAgainst: fear`, `attackMode: touch` or `incorporeal-touch`, and the `denied-dex-to-ac` flag. Apply natural armor enhancement in the natural armor subtotal, not as a second direct AC modifier. Evaluate downstream effects of ability changes once, rather than also adding manual modifiers to the resulting checks.
+`tools.sheet_effects.modifier_total` is a reference resolver for a single stat. Supply active
+`(effect, parameters)` pairs and include comparable equipment modifiers in the same calculation so
+their bonus types can compete. Use `save:will` (or `save:fort`/`save:ref`), `skill:<id>`, and
+`ability:<id>` for specific checks. Context can include `weaponId`, `attackerId`,
+`sourceAlignmentTags` (e.g. `["law", "evil"]`), `saveAgainst: fear`, `attackMode: touch` or
+`incorporeal-touch`, and the `denied-dex-to-ac` flag. Apply natural armor enhancement in the natural
+armor subtotal, not as a second direct AC modifier. Evaluate downstream effects of ability changes
+once, rather than also adding manual modifiers to the resulting checks.
 
-`tools.effect_state` provides per-actor application and expiry on round or game-seconds clocks, explicit opposing-spell removal, temporary HP creation and consumption, Constitution-driven HP deltas, and helpers for Haste movement/full attacks, Combat Reflexes and explicit immunities/defenses. Callers still confirm targeting, resolve saves and spell resistance, establish whether opposing spells actually dispel one another, choose the order of distinct temporary HP pools, and enforce feat prerequisites. Reapplying an already active spell requires explicitly choosing which casting to keep. Protection-from-alignment entries still automate only AC and saves, not mental control or summoned-creature contact.
+`tools.effect_state` provides per-actor application and expiry on round or game-seconds clocks,
+explicit opposing-spell removal, temporary HP creation and consumption, Constitution-driven HP
+deltas, and helpers for Haste movement/full attacks, Combat Reflexes and explicit
+immunities/defenses. Callers still confirm targeting, resolve saves and spell resistance, establish
+whether opposing spells actually dispel one another, choose the order of distinct temporary HP
+pools, and enforce feat prerequisites. Reapplying an already active spell requires explicitly
+choosing which casting to keep. Protection-from-alignment entries still automate only AC and saves,
+not mental control or summoned-creature contact.
 
 ## Character creation and leveling
 
-`progression.ruleIds` links to the generated progression entries in `mechanics.rules`. They use the two dedicated experience and multiclass source files, with creation defaults and the XP threshold formula from `RULES.txt`. `status: structured` describes data coverage, not an implemented calculator. Use the ordered advancement steps: in particular, a permanent Intelligence increase at the level-up affects that level's skill budget, and class-skill purchase costs use the class just advanced while rank caps use all classes taken. Do not reapply starting wealth, maximum first Hit Die, or the first-level skill multiplier when entering a second class. Apply racial bonuses from the race records separately.
+`progression.ruleIds` links to the generated progression entries in `mechanics.rules`. They use the
+two dedicated experience and multiclass source files, with creation defaults and the XP threshold
+formula from `RULES.txt`. `status: structured` describes data coverage, not an implemented
+calculator. Use the ordered advancement steps: in particular, a permanent Intelligence increase at
+the level-up affects that level's skill budget, and class-skill purchase costs use the class just
+advanced while rank caps use all classes taken. Do not reapply starting wealth, maximum first Hit
+Die, or the first-level skill multiplier when entering a second class. Apply racial bonuses from the
+race records separately.
 
-Character advancement uses `minimum XP = 500 × level × (level − 1)`, a general feat at level 1 and every third character level, and a +1 ability score choice every fourth character level. `tools.character_advancement` evaluates these formulas, including exact XP boundaries and the one-level-per-award cap. It returns newly earned choices without choosing a feat, editing an ability score, or advancing a class. Apply any XP award adjustments before calling it. The formulas continue beyond level 20; epic class progression and eligibility, racial Hit Dice and level adjustment, class-specific choices, and derived combat totals still require separate handling.
+Character advancement uses `minimum XP = 500 × level × (level − 1)`, a general feat at level 1 and
+every third character level, and a +1 ability score choice every fourth character level.
+`tools.character_advancement` evaluates these formulas, including exact XP boundaries and the
+one-level-per-award cap. It returns newly earned choices without choosing a feat, editing an ability
+score, or advancing a class. Apply any XP award adjustments before calling it. The formulas continue
+beyond level 20; epic class progression and eligibility, racial Hit Dice and level adjustment,
+class-specific choices, and derived combat totals still require separate handling.
 
 ## Ordered level history
 
-Persist `classChoices` in order, for example `["fighter", "barbarian", "fighter"]`. With no racial Hit Dice this is character level 3, Fighter 2 / Barbarian 1. `tools.level_history.replay_level_history` derives the counts and returns exactly one progression row per choice, along with character-level feat and ability grants. Do not sum cumulative class rows across history. When a base class continues into an available epic table, keep recording the base class ID; the replay selects the epic progression row automatically.
+Persist `classChoices` in order, for example `["fighter", "barbarian", "fighter"]`. With no racial
+Hit Dice this is character level 3, Fighter 2 / Barbarian 1.
+`tools.level_history.replay_level_history` derives the counts and returns exactly one progression
+row per choice, along with character-level feat and ability grants. Do not sum cumulative class rows
+across history. When a base class continues into an available epic table, keep recording the base
+class ID; the replay selects the epic progression row automatically.
 
-`advance_level_history` commits an adjusted XP award and exactly one class choice together when the award earns a level. With racial Hit Dice or level adjustment, XP is checked against effective character level, while general feat and ability grants use actual character level. The API validates row existence and Paladin continuity: Paladin can be entered after another class but cannot be resumed after advancing a different class. Monk can resume if otherwise eligible. Validate alignment and prestige prerequisites before committing a choice. `classBaseCombat` sums the latest class rows through character level 20 only (not racial HD). `epicCharacterBonuses` is a separate character-level lookup for the sourced levels 21–30; do not add the epic numbers embedded in class rows again. Equipment, skill purchases, and other build decisions are not inferred from the progression row.
+`advance_level_history` commits an adjusted XP award and exactly one class choice together when the
+award earns a level. With racial Hit Dice or level adjustment, XP is checked against effective
+character level, while general feat and ability grants use actual character level. The API validates
+row existence and Paladin continuity: Paladin can be entered after another class but cannot be
+resumed after advancing a different class. Monk can resume if otherwise eligible. Validate alignment
+and prestige prerequisites before committing a choice. `classBaseCombat` sums the latest class rows
+through character level 20 only (not racial HD). `epicCharacterBonuses` is a separate
+character-level lookup for the sourced levels 21–30; do not add the epic numbers embedded in class
+rows again. Equipment, skill purchases, and other build decisions are not inferred from the
+progression row.
 
 ## Keep character and encounter state separate
 
 A future save format should record inputs, not cached totals. Suggested boundaries:
 
-- **Build:** race ID, base abilities, ordered level choices (class ID, HP choice, skill purchases, feats and spellcasting advancement choices), and enabled rule option IDs.
-- **Actors:** character, familiar, companion and purchased animal each get an instance ID. Links identify the master and role. Save damage and other mutable state per actor; derive advancement from the associated build.
-- **Inventory:** store each stack once with definition ID, quantity, carrier actor ID and optional container instance ID. Equipment slots reference owned item instances. Transfer changes the carrier/container instead of duplicating the stack. For packaged ammunition, respect the listed purchase quantity before calculating individual unit weight or price. Unknown weights should make the load total incomplete, not silently lighter.
-- **Encounter:** save positions (including elevation), map scale, turn/round or game time, and active effect instances with source, target, duration and choices. Apply typed effects to derived totals with stacking rules; prompt for unsupported effects rather than guessing. Keep positions and effect timers out of the shared catalog.
+- **Build:** race ID, base abilities, ordered level choices (class ID, HP choice, skill purchases,
+  feats and spellcasting advancement choices), and enabled rule option IDs.
+- **Actors:** character, familiar, companion and purchased animal each get an instance ID. Links
+  identify the master and role. Save damage and other mutable state per actor; derive advancement
+  from the associated build.
+- **Inventory:** store each stack once with definition ID, quantity, carrier actor ID and optional
+  container instance ID. Equipment slots reference owned item instances. Transfer changes the
+  carrier/container instead of duplicating the stack. For packaged ammunition, respect the listed
+  purchase quantity before calculating individual unit weight or price. Unknown weights should make
+  the load total incomplete, not silently lighter.
+- **Encounter:** save positions (including elevation), map scale, turn/round or game time, and
+  active effect instances with source, target, duration and choices. Apply typed effects to derived
+  totals with stacking rules; prompt for unsupported effects rather than guessing. Keep positions
+  and effect timers out of the shared catalog.
 
 ## Pulled vehicle inventory
 
-`PULLED VEHICLES.txt` defines the pulling rules and the transport entries tagged
-`pulledVehicle`. Create a vehicle **instance** with its own inventory carrier ID;
-store cargo under that ID and link the team by animal actor ID (not species or
-purchase item ID). `validate_vehicle_assignments` rejects animals assigned to
-more than one vehicle. `evaluate_vehicle_load` takes the core, the vehicle item ID, the
-team mapping from actor ID to pack profile ID, and the total passenger and cargo
-weights. Use its `maxCargoLb` and `canPull` to display the limit and overload state.
+`PULLED VEHICLES.txt` defines the pulling rules and the transport entries tagged `pulledVehicle`.
+Create a vehicle **instance** with its own inventory carrier ID; store cargo under that ID and link
+the team by animal actor ID (not species or purchase item ID). `validate_vehicle_assignments`
+rejects animals assigned to more than one vehicle. `evaluate_vehicle_load` takes the core, the
+vehicle item ID, the team mapping from actor ID to pack profile ID, and the total passenger and
+cargo weights. Use its `maxCargoLb` and `canPull` to display the limit and overload state.
 
-Each animal contributes five times its heavy-load limit. Add the team capacities,
-apply any DM-selected terrain multiplier, and subtract the empty vehicle and
-passenger weights to find the cargo allowance. A separately sourced vehicle
-payload rating can cap it further; current catalog entries have no such rating.
-Do not count the pulling animals or their personal loads as vehicle cargo. Subtract each pound carried directly by a puller from its pulling allowance.
-Wheeled vehicles assume reasonably passable ground; there is no invented default
-penalty for hills, rough ground, or sleds. Supply a multiplier when appropriate.
+Each animal contributes five times its heavy-load limit. Add the team capacities, apply any
+DM-selected terrain multiplier, and subtract the empty vehicle and passenger weights to find the
+cargo allowance. A separately sourced vehicle payload rating can cap it further; current catalog
+entries have no such rating. Do not count the pulling animals or their personal loads as vehicle
+cargo. Subtract each pound carried directly by a puller from its pulling allowance. Wheeled vehicles
+assume reasonably passable ground; there is no invented default penalty for hills, rough ground, or
+sleds. Supply a multiplier when appropriate.
 
 ## Handle Animal training
 
-`skills.animalTraining` contains the tricks and general-purpose packages from
-`SKILLS.txt`. Use `acquisition_training` to instantiate the purchase or
-acquisition’s `trainingPurposeId` as the animal’s own saved training state. `plan_training` checks trained-only use, trick
-slots, and the scent prerequisite; the caller confirms physical suitability
-for general-purpose training. Save the training plan, time worked (3 hours
-per day), and the adjusted Handle Animal check made halfway through. Apply
-`training_status`'s resulting state only after the remaining work succeeds.
+`skills.animalTraining` contains the tricks and general-purpose packages from `SKILLS.txt`. Use
+`acquisition_training` to instantiate the purchase or acquisition’s `trainingPurposeId` as the
+animal’s own saved training state. `plan_training` checks trained-only use, trick slots, and the
+scent prerequisite; the caller confirms physical suitability for general-purpose training. Save the
+training plan, time worked (3 hours per day), and the adjusted Handle Animal check made halfway
+through. Apply `training_status`'s resulting state only after the remaining work succeeds.
 
-Teach **Work** on its own or take **Heavy Labor** (Come and Work). Before that,
-commanding a physically capable animal to pull a medium or heavy load is a
-DC 25 push; afterward, commanding Work is DC 10. These commands are independent
-of the vehicle capacity check. Training never edits the shared stat block or
-creates attacks for draft animals: combat tricks require a separate attack-capable
-profile and are not a conversion into a war-trained creature.
+Teach **Work** on its own or take **Heavy Labor** (Come and Work). Before that, commanding a
+physically capable animal to pull a medium or heavy load is a DC 25 push; afterward, commanding Work
+is DC 10. These commands are independent of the vehicle capacity check. Training never edits the
+shared stat block or creates attacks for draft animals: combat tricks require a separate
+attack-capable profile and are not a conversion into a war-trained creature.
 
 For current source discrepancies and the coverage check, see [the canon audit](CANON-AUDIT.md).
 
 ## Feat selection
 
-Every `feats.byId` record keeps the original text, a `benefitText` fallback,
-structured prerequisite clauses, and repeatability metadata. Typed numerical
-benefits remain in `effects.featEffectsByFeatId` only where implemented.
+Every `feats.byId` record keeps the original text, a `benefitText` fallback, structured prerequisite
+clauses, and repeatability metadata. Typed numerical benefits remain in
+`effects.featEffectsByFeatId` only where implemented.
 
-Call `tools.feat_selection.check_feat_selection` **before** recording each
-choice, with the facts available at that level and the feats already owned
-(including source-granted feats). Use `validChoiceIdsByKey` for ordinary
-catalog choices and `eligibleChoiceIdsByFeat` for choices that have already
-been validated against feat-specific rules. The result is `eligible`,
-`ineligible`, or `needs-review`; only the first is an automatic approval.
-Pass a Monk bonus slot only for the corresponding class choice, not for a
-general feat. The caller manages slot availability, builds the level-time
-snapshot, and resolves prerequisites still marked manual. This checker does
-not automatically commit choices or revalidate benefit use after selection.
+Call `tools.feat_selection.check_feat_selection` **before** recording each choice, with the facts
+available at that level and the feats already owned (including source-granted feats). Use
+`validChoiceIdsByKey` for ordinary catalog choices and `eligibleChoiceIdsByFeat` for choices that
+have already been validated against feat-specific rules. The result is `eligible`, `ineligible`, or
+`needs-review`; only the first is an automatic approval. Pass a Monk bonus slot only for the
+corresponding class choice, not for a general feat. The caller manages slot availability, builds the
+level-time snapshot, and resolves prerequisites still marked manual. This checker does not
+automatically commit choices or revalidate benefit use after selection.
 
-For Improved Spell Capacity and Spell Knowledge, pass `spellcastingLevels` as
-an exhaustive map from each base casting class to its effective **spell
-progression** level, including applicable prestige advancement. A caster-level
-bonus alone never qualifies. Each threshold pairs one class with its own ability
-score for Improved Spell Capacity. Spell Knowledge instead requires at least one level and a castable spell on the chosen arcane track; its spell picks are capped at that track’s current castable level. Both feats take `castingClassId`.
-When committing a level, `record_level_choices` resolves their grants atomically:
+For Improved Spell Capacity and Spell Knowledge, pass `spellcastingLevels` as an exhaustive map from
+each base casting class to its effective **spell progression** level, including applicable prestige
+advancement. A caster-level bonus alone never qualifies. Each threshold pairs one class with its own
+ability score for Improved Spell Capacity. Spell Knowledge instead requires at least one level and a
+castable spell on the chosen arcane track; its spell picks are capped at that track’s current
+castable level. Both feats take `castingClassId`. When committing a level, `record_level_choices`
+resolves their grants atomically:
 
-- **Improved Spell Capacity:** Supply `slotLevel`. Use `feat_slot_budget` with
-  active feat picks to build the daily budget. It counts repeated picks on the
-  selected track and applies eligible ability bonus slots once per level.
-- **Spell Knowledge:** Supply two entries in `spells`, each with `spellId` and,
-  if a cross-list spell has different arcane levels, `sourceListId`. Use the
-  receiving class's level when it has the spell. Pass active picks to `plan_cast`
-  for the learned spells; there are no extra slots. Supply baseline known spells
-  in `knownSpellIdsByClassId` to check for duplicates.
-- **Wizard books:** Register each physical volume under `spellbooksById` using
-  `add_spellbook`; commit ordinary inscription or table-adjudicated damage/loss
-  with `update_spellbook`. A Wizard-track Spell Knowledge pick requires
-  `accessibleSpellbookIds` and enough room for both spells. The helper places
-  them automatically, splitting across volumes if needed. Only the chosen track matters; choosing
-  another arcane track does not require books, even on a Wizard level-up.
-  Use `active_spellbooks` for preparation to account for feat suppression and
-  unavailable books or entries. Damage does not free pages. Losing a book does
-  not unlearn its spells or retroactively clear prepared slots.
+- **Improved Spell Capacity:** Supply `slotLevel`. Use `feat_slot_budget` with active feat picks to
+  build the daily budget. It counts repeated picks on the selected track and applies eligible
+  ability bonus slots once per level.
+- **Spell Knowledge:** Supply two entries in `spells`, each with `spellId` and, if a cross-list
+  spell has different arcane levels, `sourceListId`. Use the receiving class's level when it has the
+  spell. Pass active picks to `plan_cast` for the learned spells; there are no extra slots. Supply
+  baseline known spells in `knownSpellIdsByClassId` to check for duplicates.
+- **Wizard books:** Register each physical volume under `spellbooksById` using `add_spellbook`;
+  commit ordinary inscription or table-adjudicated damage/loss with `update_spellbook`. A
+  Wizard-track Spell Knowledge pick requires `accessibleSpellbookIds` and enough room for both
+  spells. The helper places them automatically, splitting across volumes if needed. Only the chosen
+  track matters; choosing another arcane track does not require books, even on a Wizard level-up.
+  Use `active_spellbooks` for preparation to account for feat suppression and unavailable books or
+  entries. Damage does not free pages. Losing a book does not unlearn its spells or retroactively
+  clear prepared slots.
 
-After permanent loss, use `projected_level_grants()['featChoices']` for the active
-picks. Restoration reactivates grants but does not change the physical books.
+After permanent loss, use `projected_level_grants()['featChoices']` for the active picks.
+Restoration reactivates grants but does not change the physical books.
+
+## Browsing feats
+
+Each `feats.byId` record retains its printed `category` and additionally has nonexclusive
+`categoryIds`. `feats.categoriesById` describes Combat, Skill, Item Creation, Creature, Metamagic,
+Fighter Bonus, Spellcasting, Defense, Class Feature, Social and Epic filters. Use
+`feat_ids_in_category(core, id)` from `tools.feat_categories` to filter. Curated categories are
+navigation aids, not prerequisites or permissions. Fighter Bonus is based only on explicit source
+permission to select the feat; automatic class grants do not establish selectability, and an absent
+permission is not a general eligibility ruling. Continue to check prerequisites and applicable slot
+rules separately.
 
 ## Spellcasting slots and metamagic
 
-For an advancing prestige row, supply `castingTargets` in the row’s listed order.
-For Bard, Sorcerer, Assassin or Magewright advancement, use
-`spellChoicesByClassId` with `learn` (spell IDs) and, where allowed, `swap`
-(`remove` and `learn` IDs). The transaction checks the normal list, source table
-counts, castable levels, and swap schedule. Unusual off-list Sorcerer study and
-ordinary Wizard inscription are separate workflows. `projected_level_grants`
-returns active `spellcastingLevels` and `knownSpellIdsByClassId` after loss or
-restoration. Pass the current known IDs to `spend_slot` for new spontaneous casts
-and Magewright casts; planning does not authorize later spending on its own.
-Use `reconcile_slot_budget` with the projected budget to suppress or restore slots
-without refunding spent slots. A cast already started stays in the encounter ledger.
+For an advancing prestige row, supply `castingTargets` in the row’s listed order. For Bard,
+Sorcerer, Assassin or Magewright advancement, use `spellChoicesByClassId` with `learn` (spell IDs)
+and, where allowed, `swap` (`remove` and `learn` IDs). The transaction checks the normal list,
+source table counts, castable levels, and swap schedule. Unusual off-list Sorcerer study and
+ordinary Wizard inscription are separate workflows. `projected_level_grants` returns active
+`spellcastingLevels` and `knownSpellIdsByClassId` after loss or restoration. Pass the current known
+IDs to `spend_slot` for new spontaneous casts and Magewright casts; planning does not authorize
+later spending on its own. Use `reconcile_slot_budget` with the projected budget to suppress or
+restore slots without refunding spent slots. A cast already started stays in the encounter ledger.
 
+Use `tools.spellcasting.spellcasting_levels` to replay class progress and explicit prestige targets.
+Build a separate daily budget for each actual casting class with `slot_budget`; use the score
+eligible for bonus slots, not a temporary buff. A blank progression cell is locked, while a printed
+`0` can grant bonus slots. Domain slots are separate, and sourced epic spell-per-day caps do not
+stop spellcasting progression itself. Pass verified extra-slot grants separately.
 
-Use `tools.spellcasting.spellcasting_levels` to replay class progress and explicit
-prestige targets. Build a separate daily budget for each actual casting class
-with `slot_budget`; use the score eligible for bonus slots, not a temporary buff.
-A blank progression cell is locked, while a printed `0` can grant bonus slots.
-Domain slots are separate, and sourced epic spell-per-day caps do not stop
-spellcasting progression itself. Pass verified extra-slot grants separately.
-
-`new_slots` creates the per-class daily ledger. Use `plan_cast` before preparing
-or casting, then `prepare_spell` and `spend_slot` to update that ledger without
-mutating the previous snapshot. Preparation records the exact spell and
-metamagic choices. The caller supplies known or accessible spell IDs, selected
-domain spells, and authorized conversion spells (including cure/inflict choice).
-Rest timing, learning spells, class prerequisites, and allocation of extra slots
-from class features or feats are not inferred by the ledger.
+`new_slots` creates the per-class daily ledger. Use `plan_cast` before preparing or casting, then
+`prepare_spell` and `spend_slot` to update that ledger without mutating the previous snapshot.
+Preparation records the exact spell and metamagic choices. The caller supplies known or accessible
+spell IDs, selected domain spells, and authorized conversion spells (including cure/inflict choice).
+Rest timing, learning spells, class prerequisites, and allocation of extra slots from class features
+or feats are not inferred by the ledger.
 
 The nine standard feats and Improved Metamagic have typed cast operations in
-`magic.metamagicByFeatId`. The plan distinguishes slot level from effective
-spell level and returns timing, components, and effect transforms. Pass it to
-`apply_spell` to double the duration of supported timed effects; range and area
-transforms are for the caller to apply, and `numeric_spell_result` handles an
-eligible random numeric result. Spell metadata cannot establish every random
-roll's eligibility: pass `random_numeric` explicitly when needed. Encounter scheduling tracks the once-per-round Quicken limit. The caller resolves rolls, targeting, and saves.
+`magic.metamagicByFeatId`. The plan distinguishes slot level from effective spell level and returns
+timing, components, and effect transforms. Pass it to `apply_spell` to double the duration of
+supported timed effects; range and area transforms are for the caller to apply, and
+`numeric_spell_result` handles an eligible random numeric result. Spell metadata cannot establish
+every random roll's eligibility: pass `random_numeric` explicitly when needed. Encounter scheduling
+tracks the once-per-round Quicken limit. The caller resolves rolls, targeting, and saves.
+
+Improved Metamagic reduces the combined slot surcharge from owned applied feats once per take, to a
+minimum surcharge of one when that surcharge is nonzero. Heighten determines the effective level
+separately; its source requires casting at that effective level, so its increase is not reduced
+here. A rod contributes no slot surcharge. The Quicken feat and rod action/provocation rules are in
+`magic.metamagicByFeatId.quicken-spell`. Improved Metamagic is a passive modifier, not an applicable
+metamagic transformation. Ordinary spontaneous Quicken remains disallowed. A spontaneous Quicken rod
+keeps the increased casting time (normally full-round) but does not provoke; its plan and item
+description flag this exception. Prepared Quicken rods cast as a free action without provoking. The
+once-per-round limit continues to apply.
 
 ## Time, turns, and recovery
 
-`TIMING.txt` defines the shared clocks and spell recovery profiles. Each spell
-has `timing.casting` and `timing.duration` in the JSON. The cast plan's `timing`
-separates **action cost** from **when the spell completes**; `castingTime` is
-retained as display text. Conditional or ambiguous source timings are marked
-`manual` and are not scheduled automatically. Concentration, discharge,
-dismissal, readied actions, and other special triggers still require their own
-handling.
+`TIMING.txt` defines the shared clocks and spell recovery profiles. Each spell has `timing.casting`
+and `timing.duration` in the JSON. The cast plan's `timing` separates **action cost** from **when
+the spell completes**; `castingTime` is retained as display text. Conditional or ambiguous source
+timings are marked `manual` and are not scheduled automatically. Concentration, discharge,
+dismissal, readied actions, and other special triggers still require their own handling.
 
-`tools.game_time` provides an initiative-ordered encounter with start/end turn
-transitions, regular and surprise action budgets, pending casts, and round or
-elapsed-time expiry. `begin_encounter_cast` spends the action and spell slot
-together; apply the spell only when it is returned as completed. An interrupted
-cast does not refund the slot. For armor spell failure, pass confirmed gear to `plan_cast` via `worn_armor_and_shields`, then use `resolve_armor_spell_failure` with the table’s percentile roll before applying effects. Callers still adjudicate interruption, targets,
-and exceptional actions. Outside combat, `schedule_downtime_cast` calculates
-completion on the elapsed game-seconds clock; the caller records the slot spend
-and confirms continuous casting. Timed spell effects accept `encounter_clock`
-or `{'gameSeconds': ...}`; an entire effect list can also use integer rounds. Handle Animal plans expose typed work hours, separately from
-continuous elapsed time.
+`tools.game_time` provides an initiative-ordered encounter with start/end turn transitions, regular
+and surprise action budgets, pending casts, and round or elapsed-time expiry. `begin_encounter_cast`
+spends the action and spell slot together; apply the spell only when it is returned as completed. An
+interrupted cast does not refund the slot. For armor spell failure, pass confirmed gear to
+`plan_cast` via `worn_armor_and_shields`, then use `resolve_armor_spell_failure` with the table’s
+percentile roll before applying effects. Callers still adjudicate interruption, targets, and
+exceptional actions. Outside combat, `schedule_downtime_cast` calculates completion on the elapsed
+game-seconds clock; the caller records the slot spend and confirms continuous casting. Timed spell
+effects accept `encounter_clock` or `{'gameSeconds': ...}`; an entire effect list can also use
+integer rounds. Handle Animal plans expose typed work hours, separately from continuous elapsed
+time.
 
-Use timestamped slot spends and `recover_slots` to refresh an existing daily
-ledger. It checks preparation or focus time, verified rest where required, and the eight-hour recent-casting window. Divine casters choose their preparation time each day. It keeps uncast preparations and leaves recent expenditures unavailable.
-`recover_spell_tracks` handles same-time recovery and reapplies active drain to the refreshed slots. Use `prepare_wizard_session` for any number of Wizard preparations after eight uninterrupted hours of rest and one uninterrupted hour of study. The caller verifies uninterrupted time. `new_slots` is for initialisation, not a recovery operation.
+Use timestamped slot spends and `recover_slots` to refresh an existing daily ledger. It checks
+preparation or focus time, verified rest where required, and the eight-hour recent-casting window.
+Divine casters choose their preparation time each day. It keeps uncast preparations and leaves
+recent expenditures unavailable. `recover_spell_tracks` handles same-time recovery and reapplies
+active drain to the refreshed slots. Use `prepare_wizard_session` for any number of Wizard
+preparations after eight uninterrupted hours of rest and one uninterrupted hour of study. The caller
+verifies uninterrupted time. `new_slots` is for initialisation, not a recovery operation.
 
 ## Creature and equipment size
 
-`mechanics.sizeCategoriesById` is the shared size table. Races and companion
-stat blocks reference it with `sizeId`. Races with no explicit size inherit it
-through `race_size_id`. Derive size modifiers once from the
-current size; do not also add size bonuses repeated in racial trait records.
-`size_profile` returns modifiers suitable for the modifier resolver, and
-`carrying_limits` applies the biped/quadruped multiplier to Strength limits or
-uses explicitly supplied stat-block limits. Existing pack animal and pulled
-vehicle limits remain unchanged.
+`mechanics.sizeCategoriesById` is the shared size table. Races and companion stat blocks reference
+it with `sizeId`. Races with no explicit size inherit it through `race_size_id`. Derive size
+modifiers once from the current size; do not also add size bonuses repeated in racial trait records.
+Grapple uses its special size modifier _instead of_ the normal attack-size modifier, while other
+applicable attack modifiers, such as armor nonproficiency, apply only once. `size_profile` returns
+modifiers suitable for the modifier resolver, and `carrying_limits` applies the biped/quadruped
+multiplier to Strength limits or uses explicitly supplied stat-block limits. Existing pack animal
+and pulled vehicle limits remain unchanged.
 
-Use `weapon_fit` with the intended wielder size recorded on the item instance.
-It checks melee handedness and applies the per-step attack penalty separately
-from nonproficiency. Damage uses the weapon's size, not the wielder's. The source
-provides Small/Medium dice and a Tiny/Large conversion table, so unsupported
-dice and mismatched non-melee cases may need review. `armor_fit` prices and
-weighs manufactured sizes using `ARMOR.txt`; mismatched size or body shape
-withholds the armor bonus rather than inventing an attack or AC penalty. Full
-plate needs individual fit confirmation; its refit cost is recorded separately.
+Use `weapon_fit` with the intended wielder size recorded on the item instance. It checks melee
+handedness and applies the per-step attack penalty separately from nonproficiency. Damage uses the
+weapon's size, not the wielder's. The source provides Small/Medium dice and a Tiny/Large conversion
+table, so unsupported dice and mismatched non-melee cases may need review. `armor_fit` prices and
+weighs manufactured sizes using `ARMOR.txt`; mismatched size or body shape withholds the armor bonus
+rather than inventing an attack or AC penalty. Full plate needs individual fit confirmation; its
+refit cost is recorded separately.
 
-Enlarge/Reduce Person and their mass variants change current size and adjust
-Strength/Dexterity through the size profile. Call `equipment_size` only for gear
-still affected by the spell; unaffected gear keeps its manufactured size. For
-armor, pass the calculated size separately as `effective_armor_size` so fitting
-does not change the catalog price. The source does not give a separate magical
-armor weight table; resized armor reports its manufactured weight separately
-and leaves current weight unspecified. The caller adjudicates constrained growth
-and what equipment remains affected, including thrown weapons and projectiles.
+Enlarge/Reduce Person and their mass variants change current size and adjust Strength/Dexterity
+through the size profile. Call `equipment_size` only for gear still affected by the spell;
+unaffected gear keeps its manufactured size. For armor, pass the calculated size separately as
+`effective_armor_size` so fitting does not change the catalog price. The source does not give a
+separate magical armor weight table; resized armor reports its manufactured weight separately and
+leaves current weight unspecified. The caller adjudicates constrained growth and what equipment
+remains affected, including thrown weapons and projectiles.
 
 ## Alignment
 
-`mechanics.alignmentsById` stores both axes. `source_alignment_context` supplies
-alignment tags to protection-spell checks; `aligned_burst_plan` handles the
-alignment branches of Holy Smite and Unholy Blight. The caller supplies the target
-creature type and save result, rolls damage/condition duration, and handles
-special rules (such as alignment subtypes) not represented by personal alignment.
-Cleric and Druid cast planning checks opposed descriptors against personal and
-deity alignment. Specify `deity_known=True` if the character has no deity.
+`mechanics.alignmentsById` stores both axes. `source_alignment_context` supplies alignment tags to
+protection-spell checks; `aligned_burst_plan` handles the alignment branches of Holy Smite and
+Unholy Blight. The caller supplies the target creature type and save result, rolls damage/condition
+duration, and handles special rules (such as alignment subtypes) not represented by personal
+alignment. Cleric and Druid cast planning checks opposed descriptors against personal and deity
+alignment. Specify `deity_known=True` if the character has no deity.
 
-Supply `alignment_by_level` with the facts at each recorded level and
-`current_alignment` when advancing. Existing saves without alignment facts can
-still replay, but those levels are not alignment-validated. `evaluate_alignment_change`
-reports class feature retention separately from advancement and persists fallen
-class IDs until confirmed atonement. The caller applies feature suppression and
-confirms conduct events; the engine does not infer alignment from behavior.
+Supply `alignment_by_level` with the facts at each recorded level and `current_alignment` when
+advancing. Existing saves without alignment facts can still replay, but those levels are not
+alignment-validated. `evaluate_alignment_change` reports class feature retention separately from
+advancement and persists fallen class IDs until confirmed atonement. The caller applies feature
+suppression and confirms conduct events; the engine does not infer alignment from behavior.
 
-Under the campaign alignment rules in their class source files, Assassin,
-Blackguard, and Dwarven Defender temporarily lose access to class abilities
-while ineligible. Returning to an eligible alignment restores abilities and
-advancement without atonement. Paladin's permanent multiclass advancement lock
-is separate from the alignment, conduct, and atonement gates on its abilities.
-`inventory.weaponAlignmentPropertiesById` classifies Holy, Unholy, Axiomatic,
-and Anarchic weapons independently of their wielder; this does not guess their
-individual damage, wielding, or damage-reduction mechanics.
+Under the campaign alignment rules in their class source files, Assassin, Blackguard, and Dwarven
+Defender temporarily lose access to class abilities while ineligible. Returning to an eligible
+alignment restores abilities and advancement without atonement. Paladin's permanent multiclass
+advancement lock is separate from the alignment, conduct, and atonement gates on its abilities.
+`inventory.weaponAlignmentPropertiesById` classifies Holy, Unholy, Axiomatic, and Anarchic weapons
+independently of their wielder; this does not guess their individual damage, wielding, or
+damage-reduction mechanics.
 
 ## Negative levels
 
-`mechanics.negativeLevels` captures the general drain rule. Save timed drain
-levels on the affected actor; each has its own Fortitude DC and 24-hour due time.
-`resolve_drain_level` handles a save or restoration and reports a drained level on failure. Use `tools.drain_history` to commit drain, irreversible loss, and restoration while preserving the original build. `summarize_negative_levels`
-returns sheet modifiers, HP and effective-level changes, and the death threshold.
-Bestower temporary HP and possible next-night creature revival are separate
-outcomes; the caller applies them to the appropriate actor or encounter.
+`mechanics.negativeLevels` captures the general drain rule. Save timed drain levels on the affected
+actor; each has its own Fortitude DC and 24-hour due time. `resolve_drain_level` handles a save or
+restoration and reports a drained level on failure. Use `tools.drain_history` to commit drain,
+irreversible loss, and restoration while preserving the original build. `summarize_negative_levels`
+returns sheet modifiers, HP and effective-level changes, and the death threshold. Bestower temporary
+HP and possible next-night creature revival are separate outcomes; the caller applies them to the
+appropriate actor or encounter.
 
-For aligned weapons, derive live levels with `weapon_negative_levels` from
-currently wielded item instances. These levels end when the weapon is no longer
-wielded by an opposed character; they do not call for saves or permanent loss.
-When levels are gained, call `allocate_spell_losses` with the new levels and the
-character's ledgers. After eligible recovery, call it again with `recovery=True`
-and the levels still active, using only the casting tracks being renewed. Ties
-require the player's choice. The spell ledger blocks access to affected slots;
-the caller coordinates these steps as one character-state update.
+For aligned weapons, derive live levels with `weapon_negative_levels` from currently wielded item
+instances. These levels end when the weapon is no longer wielded by an opposed character; they do
+not call for saves or permanent loss. When levels are gained, call `allocate_spell_losses` with the
+new levels and the character's ledgers. After eligible recovery, call it again with `recovery=True`
+and the levels still active, using only the casting tracks being renewed. Ties require the player's
+choice. The spell ledger blocks access to affected slots; the caller coordinates these steps as one
+character-state update.
 
-`effects.negativeLevelOperationsBySpellId` adds Enervation, Energy Drain,
-Restoration, and Greater Restoration to that same state model. Resolve the
-ray hit and spell resistance before calling `apply_drain_spell` with the completed
-cast plan. Enervation expires when timed effects are evaluated; Energy Drain waits for separate
-saves at the spell DC. Death Ward blocks new negative energy but does not remove
-old levels. Restore recoverable drained levels only within the chosen casting’s recovery window; Restoration
-cannot remove a level that is still imposed by a wielded weapon. `energy-drained`
-is derived from active levels, not a second modifier. Use the returned typed
-`hp` and `effective-level` modifiers **or** their summary fields, not both.
+`effects.negativeLevelOperationsBySpellId` adds Enervation, Energy Drain, Restoration, and Greater
+Restoration to that same state model. Resolve the ray hit and spell resistance before calling
+`apply_drain_spell` with the completed cast plan. Enervation expires when timed effects are
+evaluated; Energy Drain waits for separate saves at the spell DC. Death Ward blocks new negative
+energy but does not remove old levels. Restore recoverable drained levels only within the chosen
+casting’s recovery window; Restoration cannot remove a level that is still imposed by a wielded
+weapon. `energy-drained` is derived from active levels, not a second modifier. Use the returned
+typed `hp` and `effective-level` modifiers **or** their summary fields, not both.
 
 See [Permanent level loss](#permanent-level-loss) for exact grant projection and restoration.
 
+## Class abilities, racial traits, and senses
+
+`derive_sheet` now applies deterministic class-ability numbers from the recorded class levels
+itself: monk AC bonus (Wisdom plus the table ladder, lost in any armor, shield, or a medium/heavy
+load, and applied to touch AC) and monk fast movement under the same gate; barbarian fast movement
+(kept in light or medium armor, lost in heavy armor or a heavy load); dwarven-defender dodge bonus;
+paladin divine grace and blackguard dark blessing (positive Charisma to all saves); monk
+diamond-soul spell resistance; duelist improved-reaction initiative; dragon-disciple ability boosts,
+natural armor, blindsense, and apotheosis. Racial numbers apply too: darkvision/low-light into the
+returned `senses`, halfling +1 on all saves, dwarf +2 saves vs poison/spells/spell-like effects
+(applied when save resolution passes the matching `saveAgainst` context), and the dwarf's +4 dodge
+vs giants (applied when the attack context names an attacker of the giant type). Conditional grants
+— dwarf stability, gnome illusion DC bonuses, racial attack bonuses, and every conditional
+class-ability effect — surface as `situationalBonuses` rows carrying their own condition text for
+adjudication rather than hidden math. Racial weapon familiarity is honored when the recorded classes
+grant the familiar category (dwarf waraxes/urgroshes as martial, gnome hooked hammers). The bonus
+catalog gains `racial` and `size` types, published in `mechanics.bonusTypesById`.
+
+`derive_level_loss_sheet`'s feat-prerequisite audit reads class features from a canonical snapshot
+(turning with the cleric+paladin stacking rule, wild shape, bardic music, sneak-attack dice summed
+across classes, rage uses, favored-enemy count), so revalidation no longer depends on callers
+hand-assembling features.
+
 ## Damage reduction and HP
 
-`derive_sheet` exposes separate `damageReduction` ratings, including Barbarian and Dwarven Defender class DR. Pass other confirmed active sources (armor, spells, feats, or special abilities) as `damage_reduction_grants`; the caller resolves prerequisites, duration, and finite spell pools. Each grant has `amount` and `bypassAnyOf` (OR of AND clauses); an empty list means no ordinary bypass. For example, `[['good', 'slashing'], ['adamantine']]` is bypassed by either a good slashing hit or an adamantine hit. Each attack profile carries physical damage and confirmed bypass tags, including tags from aligned weapon properties. Pass material/magic tags explicitly; wielder alignment does not align the weapon.
+`derive_sheet` exposes separate `damageReduction` ratings, including Barbarian and Dwarven Defender
+class DR. Pass other confirmed active sources (armor, spells, feats, or special abilities) as
+`damage_reduction_grants`; the caller resolves prerequisites, duration, and finite spell pools. Each
+grant has `amount` and `bypassAnyOf` (OR of AND clauses); an empty list means no ordinary bypass.
+For example, `[['good', 'slashing'], ['adamantine']]` is bypassed by either a good slashing hit or
+an adamantine hit. Each attack profile carries physical damage and confirmed bypass tags, including
+tags from aligned weapon properties. Pass material/magic tags explicitly; wielder alignment does not
+align the weapon.
 
-After the table confirms a hit and its rolled damage, call `resolve_sheet_damage` with the defender sheet, injury state, attack profile, and a unique round ID. Choose the damage type for an either/or weapon. The resolver takes the highest applicable DR, subtracts the allowance already used that round, then applies the remaining damage through the normal injury workflow. Pass equipped spike/host damage profiles explicitly when resolving those attacks. This does not automatically grant aligned bonus damage or run a combat action.
+After the table confirms a hit and its rolled damage, call `resolve_sheet_damage` with the defender
+sheet, injury state, attack profile, and a unique round ID. Choose the damage type for an either/or
+weapon. The resolver takes the highest applicable DR, subtracts the allowance already used that
+round, then applies the remaining damage through the normal injury workflow. Pass equipped
+spike/host damage profiles explicitly when resolving those attacks. This does not automatically
+grant aligned bonus damage or run a combat action.
+
+## Baseline feat prerequisites
+
+`feats.prerequisitePolicy` records the baseline-only rule and field names. Core-aware selection and
+audit callers pass it as `policy`; direct legacy `check_feat_selection` and `evaluate_requirements`
+calls without a policy retain the same baseline-only interpretation of snapshot `abilityScores`.
+When also supplying effective/temporary scores, provide `baselineAbilityScores`; it takes precedence
+for prerequisites. Include permanent racial and level increases in the baseline. The level-history
+path constructs the baseline snapshot itself; callers are responsible for honoring the legacy
+baseline-only contract when no explicit baseline is supplied.
 
 ## Contextual combat modifiers
 
-Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC against melee and +4 against ranged, and applies −4 to the prone attacker’s melee attacks. Crossbows, darts, and shuriken can be used prone without an extra penalty; other ranged attacks are flagged as unavailable. Standing is a move action that provokes; resolve reactions at the table. Numeric stacking keeps the highest bonus and most negative penalty per named type; the DM resolves same-source overlap.
+Use `resolve_attack_roll` for a confirmed d20 roll, bonus and target AC; natural 1 always misses and
+natural 20 always hits. `confirm_critical` takes the initial roll and a separate keyword
+`confirmation_roll`, plus an optional separately confirmed `confirmation_bonus`. An initial
+threat-range roll must hit; if no confirmation is supplied, a threat returns `confirmed: null` and
+no confirmation total. This replaces the old behavior that reused the initial die. Immunity,
+concealment, damage and special automatic-confirmation abilities are separate.
+
+Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC against melee and +4
+against ranged, and applies −4 to the prone attacker’s melee attacks. Crossbows, darts, and shuriken
+can be used prone without an extra penalty; other ranged attacks are flagged as unavailable.
+Standing is a move action that provokes; resolve reactions at the table. The equivalent prone and
+helpless melee AC penalties do not apply twice. Pinned sets effective Dexterity to 0 (modifier −5),
+without making the creature helpless. Pass `attack_context` with `incomingAttackKind` and
+`attackerIsPinner` to `derive_sheet`; the melee AC penalty applies only against a non-pinner, and
+`disarmDefenseModifier` is +4 circumstance against the pinner. Missing attacker context is flagged.
+Creature overlays accept `attack_context` (or `attackContext` on the creature link). Pinned ordinary
+weapon attacks are blocked; grapple escape and other pinned actions remain table-resolved. Coup de
+grace cannot target critical-immune creatures; the rules are recorded but no coup resolver exists.
+Sickened weapon damage applies to character weapon attack lines; natural-weapon damage remains
+manual. Dodge bonuses stack; circumstance bonuses stack from different sources, not the same source.
+Pass stable `sourceId` on effects or their parameters when confirming circumstance sources; absent
+IDs fall back to the effect ID. Other named types use the best bonus and worst penalty.
+
+## Movement and condition projections
+
+Character speeds apply Haste to each known movement mode, capped at twice that mode’s normal speed
+and competing with other enhancement bonuses; half-speed conditions apply afterward. Half speeds
+preserve fractional feet and are JSON-compatible in the speed fields. Apply enhancements before
+reductions. For each active fitted armor and load table, use the specific source rate when
+available; otherwise use the campaign fallback in
+`mechanics.tacticalGroundMovement.speedAdjustment.fallbackReduction`: two-thirds of enhanced base
+speed, rounded up to 5 ft. without increasing speed. Use the most restrictive result once, not a
+reduction on top of a reduction. The source table in `RULES.txt` lists 5–100 ft.; the formula
+extends beyond it. Mount barding and load use their own specific tables first and the same fallback
+for unlisted rates. Racial exceptions, flight restrictions, and unknown base speeds still require
+their normal handling. Creature Haste and other unsupported movement overlays remain for
+adjudication. These projections do not validate grid paths, terrain, flying maneuverability, or
+whether a conditional run or charge is legal.
+
+## Airborne spell modes and ending flight
+
+`Fly`, `Overland Flight`, and `Air Walk` have typed effects. Apply confirmed casts through
+`apply_spell` / `active_effects` and pass them to `derive_sheet`. `aerialModesById` lists
+`natural-fly`, `fly`, `overland-flight`, and `air-walk` independently when present. `speedsById.fly`
+remains the original natural mode; spell speeds never add to it. The caller selects a mode, not the
+maximum of unlike modes. Haste applies separately and Air Walk uses the already-adjusted land speed,
+so its Haste bonus is not added twice. Maneuverability, slope, wind, mount training and slow-descent
+policy are included as typed information; paths, wind movement and attack/damage rolls remain
+caller-controlled.
+
+Pass a known `carried_weight_lb` (or an inventory ledger with known weight) and fitted armor for
+Fly/Overland Flight. Unknown load leaves usability/rate pending; armor or load reductions use the
+spell's listed reduced rate when unenhanced. For an enhanced rate, the campaign fallback calculates
+the reduction after the enhancement; `enhancedBeforeReductionFt` shows the boosted base. Overload
+may still be legal under Fly's maximum-load-plus-armor clause; confirm `flyOverloadAllowed` in
+`aerial_context` rather than assuming it. The caller confirms the current natural mode can actually
+be used with `aerial_context={'naturalFlightUsable': True}`; wing use, load, environment and other
+restrictions are not guessed.
+
+Creature overlays accept `aerial_context` (or `aerialContext` on a creature link) with `armorBand`,
+`loadBand`, and the same usability confirmations. Haste is applied to newly created spell flight
+modes. Because a printed creature speed may already contain an enhancement, supply confirmed _final_
+`airWalkLandSpeedFt` and `naturalFlightSpeedFt` in that context when Haste is active; absent those,
+the relevant mode speed stays unknown instead of assuming a baseline. Existing creature `speedsById`
+Haste overlays remain a separate review item.
+
+At expiration, dispel, or antimagic, first reproject remaining active modes and call
+`tools.aerial_modes.resolve_aerial_end` with the ended mode ID, reason, remaining modes,
+`core=core`, and altitude. It reads the ended spell’s typed slow-descent policy rather than a
+separate helper constant. It offers confirmed usable alternatives; pass `use_mode_id` to choose one,
+or `decline_alternates=True` to fall/descend instead. An unknown surviving mode produces review, not
+a presumed rescue or fall. Antimagic excludes magical alternatives. Without a chosen mode,
+expiration or dispel requests a supplied d6 for the 60 ft./round slow descent; antimagic falls
+without it. The caller tracks airborne position and rounds, applies any fall damage, and explicitly
+calls this helper on the end event; expiry does not schedule descent automatically.
 
 ## Improved Familiar
 
-`IMPROVED FAMILIARS.txt` supplies the listed acquisition options, including each option’s minimum **effective arcane caster level**, any minimum BAB, and alignment. `companions.improvedFamiliarOptionsById` retains distinct stat blocks or references a shared base definition; it does not automatically create an actor. The Vargouille option specifically excludes Kiss.
+`IMPROVED FAMILIARS.txt` supplies the listed acquisition options, including each option’s minimum
+**effective arcane caster level**, any minimum BAB, and alignment.
+`companions.improvedFamiliarOptionsById` retains distinct stat blocks or references a shared base
+definition; it does not automatically create an actor. The Vargouille option specifically excludes
+Kiss.
 
-Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat. At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed feat ownership, `canAcquireFamiliar`, `effectiveArcaneCasterLevel`, `alignmentId`, and `baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
+Use `hasFamiliarAcquisitionAbility` when checking whether a character qualifies to learn the feat.
+At acquisition, call `tools.improved_familiars.check_improved_familiar` separately with confirmed
+feat ownership, `canAcquireFamiliar`, `effectiveArcaneCasterLevel`, `alignmentId`, and
+`baseAttackBonus` when required. Alignment can differ by up to one step on each axis. Older examples
+not in the dedicated table and other unlisted candidates need a DM ruling. Familiar advancement and
+the feat’s exceptions remain governed by `FAMILIARS.txt` and `FEATS.txt`.
+
+Standalone Improved Familiar records (worg, hippogriff, howler, winter-wolf) carry typed ability
+scores, saves, hit dice, HP, BAB/grapple, and land speed extracted from their stat blocks at build
+time, so they project as mounts without prose parsing. A mount-flagged Improved Familiar without
+those numbers fails the build. The hippogriff has fly 100 ft. (average), as supplied by the campaign
+owner.
+
+## Mount candidates and unusual mounts
+
+`tools.mounted.mount_candidates` lists every mount-flagged creature for one rider with
+`sizeEligible` (a mount must be larger than its rider), saddle family, suitability, and per-mode
+acquisition prerequisites: `purchase` (ordinary gear items, or the
+`companions.unusualMountPurchasesById` records for griffon, pegasus, giant eagle, giant owl, and
+hippogriff eggs/young with canon prices, trainer fees, rearing DC 25 over six weeks, the
+friendly-attitude requirement where the source states it, and the pegasus's good-or-neutral-master
+restriction), `paladin-mount` (level gate plus whether the table must approve the nonstandard
+choice), `animal-companion` (class gate and effective druid level), and `improved-familiar` (feat,
+effective arcane caster level, minimum BAB, and two-axis alignment, resolved from a caller snapshot
+when supplied).
+
+Any mount-flagged creature is a Paladin candidate, subject to level, rider fit and DM permission
+unless it is a listed standard choice. Use `dmConfirmedSpecialMount=True` on approval-tier links.
+New alternatives without a confirmed advancement profile expose `paladinMountAdvancementNeedsReview`
+and retain their unadvanced base statistics instead of guessing a package; balance is deferred.
+Existing typed-package candidates still require the necessary hit dice, HP, BAB, grapple and saves.
 
 ## Companion stat blocks on the sheet
 
-Pass confirmed companion links to `derive_sheet` as `companion_links=[{'instanceId': ..., 'definitionId': ...}]`. The returned `companions` entries contain the entire source stat block and base fields alongside the projected numbers and cumulative feature names. Keep current damage, chosen tricks, feats, skill ranks, and other mutable state on the linked actor. Purchased animals do not use these advancement tables.
+Pass confirmed companion links to `derive_sheet` as
+`companion_links=[{'instanceId': ..., 'definitionId': ...}]`. The returned `companions` entries
+contain the entire source stat block and base fields alongside the projected numbers and cumulative
+feature names. Keep current damage, chosen tricks, feats, skill ranks, and other mutable state on
+the linked actor. Purchased animals do not use these advancement tables.
 
-Familiar progression uses the qualifying familiar advancement track, separate from Improved Familiar acquisition. Animal companion progression combines Druid levels with half Ranger levels and uses the alternative creature’s listed threshold and adjustment. Familiar HP uses half of `master_max_hp` (exclude temporary HP), and its attack and save calculations use the master’s class combat progression where the familiar rules call for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in `bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
+Familiar progression uses the qualifying familiar advancement track, separate from Improved Familiar
+acquisition. Animal companion progression combines Druid levels with half Ranger levels and uses the
+alternative creature’s listed threshold and adjustment. Familiar HP uses half of `master_max_hp`,
+adjusted for active negative levels and any confirmed toad bonus (exclude temporary HP), and its
+attack and save calculations use the master’s class combat progression where the familiar rules call
+for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain
+bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in
+`bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
 
-The projection does not acquire a companion, allocate feats or skills, choose tricks, or execute special abilities. Attack routines project attack bonuses where the source notation supports it and preserve source damage text for review. The source stat block is reference data, not a second set of bonuses to apply.
+The projection does not acquire a companion, allocate feats or skills, choose tricks, or execute
+special abilities. Attack routines project attack bonuses where the source notation supports it and
+preserve source damage text for review. For finesse or missing source feats,
+`sourceAttackAbilitiesById` can confirm the original natural-attack ability (`str` or `dex`);
+otherwise an ambiguous ability adjustment stays unapplied and is flagged. A familiar uses the better
+of its own Strength or Dexterity for natural melee attacks. The source stat block is reference data,
+not a second set of bonuses to apply.
 
-Dismissing a familiar (including to adopt an improved familiar), or losing it to death, requires a DC 15 Fortitude save: lose 200 XP per level in the relevant Wizard or Sorcerer class on failure, or 100 XP per class level on success, with a floor of zero XP. A replacement must wait a year and a day. `companions.familiarLossByClassId` preserves the source rule, and `resolve_familiar_loss` calculates XP from the table’s save total. The caller records the loss, updates XP, and enforces the replacement wait using the campaign calendar before setting `canAcquireFamiliar`.
+Dismissing a familiar (including to adopt an improved familiar), or losing it to death, requires a
+DC 15 Fortitude save: lose 200 XP per level in the relevant Wizard or Sorcerer class on failure, or
+100 XP per class level on success, with a floor of zero XP. A replacement must wait a year and a
+day. `companions.familiarLossByClassId` preserves the source rule, and `resolve_familiar_loss`
+calculates XP from the table’s save total. The caller records the loss, updates XP, and enforces the
+replacement wait using the campaign calendar before setting `canAcquireFamiliar`.
 
 ## Equipment slots and two-weapon fighting
 
-`derive_sheet` accepts role-based `hand` assignments (`primary` or `offhand`), independent of physical handedness. Give a two-handed weapon `gripHands=['primary', 'offhand']`; one-handed weapons can use `hand` alone. Shields reserve their assigned grip except for bucklers, and locked gauntlets occupy a separate gauntlet slot on each hand. Optional `slotId` reserves a body slot (including `ring-left` and `ring-right`); these are caller-confirmed placements, not inferred magic-item eligibility. Conflicting declared slots are rejected. Unassigned weapons still get their standalone attack profiles but do not form a two-weapon routine.
+`derive_sheet` accepts role-based `hand` assignments (`primary` or `offhand`), independent of
+physical handedness. Give a two-handed weapon `gripHands=['primary', 'offhand']`; one-handed weapons
+can use `hand` alone. Shields reserve their assigned grip except for bucklers, and locked gauntlets
+occupy a separate gauntlet slot on each hand. Optional `slotId` reserves a body slot (including
+`ring-left` and `ring-right`); these are caller-confirmed placements, not inferred magic-item
+eligibility. Conflicting declared slots are rejected. Unassigned weapons still get their standalone
+attack profiles but do not form a two-weapon routine.
 
-Pass verified `feat_ids` and optional `ranger_combat_style='two-weapon'`. A separate `twoWeaponRoutine` shows the full-attack penalties and the extra off-hand attacks from Improved and Greater Two-Weapon Fighting. Ranger style applies in light or no armor. Set `double_weapon_instance_id` to use both ends of an equipped double weapon. Two-Weapon Defense contributes a nonstacking shield bonus (+2 with confirmed `fightingDefensively` or `totalDefense` context). The routine does not spend actions or decide which attacks the player makes.
+Pass verified `feat_ids` and optional `ranger_combat_style='two-weapon'`. A separate
+`twoWeaponRoutine` shows the full-attack penalties and the extra off-hand attacks from Improved and
+Greater Two-Weapon Fighting. Ranger style applies in light or no armor. Set
+`double_weapon_instance_id` to use both ends of an equipped double weapon. Two-Weapon Defense
+contributes a nonstacking shield bonus (+2 with confirmed `fightingDefensively` or `totalDefense`
+context). The routine does not spend actions or decide which attacks the player makes.
 
-For a shield bash, provide `bashWeaponId` on a shield assigned to a hand, plus `additionIds` for installed spikes. For a confirmed bash, pass the shield instance in `shieldBashUsedInstanceIds` to suppress its AC bonus unless the actor has Improved Shield Bash. For confirmed weapon use with the buckler arm, supply `bucklerArmUsedInstanceIds` to suppress its defense. Record these facts in encounter state; merely equipping gear does not execute an attack or reload a crossbow.
+For a shield bash, provide `bashWeaponId` on a shield assigned to a hand, plus `additionIds` for
+installed spikes. For a confirmed bash, pass the shield instance in `shieldBashUsedInstanceIds` to
+suppress its AC bonus unless the actor has Improved Shield Bash. For confirmed weapon use with the
+buckler arm, supply `bucklerArmUsedInstanceIds` to suppress its defense. Record these facts in
+encounter state; merely equipping gear does not execute an attack or reload a crossbow.
 
 ### Familiar Spell choices and display
 
-Supply `known_spell_levels` (spell ID → level at which the character knows it) to `derive_sheet`. `familiarSpellChoices` separates eligible spells from those needing material-cost confirmation. Only known spells of levels 0–8 qualify; XP components and material components above 1 gp disqualify a spell. Pass confirmed costs through `verified_material_cost_gp`. Use `check_familiar_spell_selection` to validate the pick together with the feat prerequisites.
+Supply `known_spell_levels` (spell ID → level at which the character knows it) to `derive_sheet`.
+`familiarSpellChoices` separates eligible spells from those needing material-cost confirmation. Only
+known spells of levels 0–8 qualify; XP components and material components above 1 gp disqualify a
+spell. Pass confirmed costs through `verified_material_cost_gp`. Use
+`check_familiar_spell_selection` to validate the pick together with the feat prerequisites.
 
-Store each selection as a separate `feat_choices` entry with `featId='familiar-spell'` and `choices={'spellId': ...}`. `familiarSpellGrants` groups those choices by spell ID and labels them, for example `Familiar Spell, Magic Missile 2/day`. This is the daily grant, not the number of uses remaining.
+Store each selection as a separate `feat_choices` entry with `featId='familiar-spell'` and
+`choices={'spellId': ...}`. `familiarSpellGrants` groups those choices by spell ID and labels them,
+for example `Familiar Spell, Magic Missile 2/day`. This is the daily grant, not the number of uses
+remaining.
 
 ### Weapon Focus choices and display
 
-Pass confirmed `weapon_proficiencies` to `derive_sheet` to list choices even when the weapon is not equipped. The sheet also recognizes equipped weapons explicitly marked proficient. Grapple and Unarmed Strike are always listed; Ray is listed with at least one level in a spellcasting class. `check_weapon_focus_selection` validates the choice, BAB +1, and the restriction against taking the same choice twice.
+Pass confirmed `weapon_proficiencies` to `derive_sheet` to list choices even when the weapon is not
+equipped. The sheet also recognizes equipped weapons explicitly marked proficient. Grapple and
+Unarmed Strike are always listed; Ray is listed with at least one level in a spellcasting class.
+`check_weapon_focus_selection` validates the choice, BAB +1, and the restriction against taking the
+same choice twice.
 
-Record each selection in `feat_choices` with `featId='weapon-focus'` and `choices={'weaponId': ...}`. `weaponFocusGrants` displays labels such as `Weapon Focus, Ray`; the sheet applies the +1 to matching weapon attacks, unarmed strikes, or grapple checks. Core generation marks spells whose **Effect** text contains `ray` or `rays` with `attackProfile.kind: ray` and links them to the typed Ray choice. With Ray selected, each matching known spell shows `weaponFocusAttackBonus: 1`. Pass the updated `known_spell_levels` when a spell is learned; there is no per-spell feat entry to maintain.
+Record each selection in `feat_choices` with `featId='weapon-focus'` and
+`choices={'weaponId': ...}`. `weaponFocusGrants` displays labels such as `Weapon Focus, Ray`; the
+sheet applies the +1 to matching weapon attacks, unarmed strikes, or grapple checks. Core generation
+marks spells whose **Effect** text contains `ray` or `rays` with `attackProfile.kind: ray` and links
+them to the typed Ray choice. With Ray selected, each matching known spell shows
+`weaponFocusAttackBonus: 1`. Pass the updated `known_spell_levels` when a spell is learned; there is
+no per-spell feat entry to maintain.
 
-Greater Weapon Focus and both Weapon Specialization feats use the same exact weapon choice as their prerequisites. The sheet combines confirmed selections as attack and weapon damage modifiers, including ray spell entries. Overwhelming Critical checks the selected melee weapon against the matching Weapon Focus and Improved Critical picks; its extra critical dice are reference data for a confirmed critical, not an automatic roll.
+Greater Weapon Focus and both Weapon Specialization feats use the same exact weapon choice as their
+prerequisites. The sheet combines confirmed selections as attack and weapon damage modifiers,
+including ray spell entries. Overwhelming Critical checks the selected melee weapon against the
+matching Weapon Focus and Improved Critical picks; its extra critical dice are reference data for a
+confirmed critical, not an automatic roll.
 
 ### Spell Focus choices and saving throws
 
-The core defines school IDs in `magic.schoolsById` and links every spell to its school. `spellFocusChoices` lists available schools for Spell Focus and Greater Spell Focus, excluding Universal. Greater Spell Focus requires Spell Focus for the same school. Each contributes +1 to saving-throw DCs for that school; the two distinct feats stack, but duplicate selections of the same feat and school do not. Confirmed `feat_choices` supply the bonus in known-spell entries and in `plan_cast`. This modifies the defender’s **saving throw DC**, not caster-level checks to overcome spell resistance.
+The core defines school IDs in `magic.schoolsById` and links every spell to its school.
+`spellFocusChoices` lists available schools for Spell Focus and Greater Spell Focus, excluding
+Universal. Greater Spell Focus requires Spell Focus for the same school. Each contributes +1 to
+saving-throw DCs for that school; the two distinct feats stack, but duplicate selections of the same
+feat and school do not. Confirmed `feat_choices` supply the bonus in known-spell entries and in
+`plan_cast`. This modifies the defender’s **saving throw DC**, not caster-level checks to overcome
+spell resistance.
 
 ### Other feat grants
 
-Every epic feat carries a source-linked character level 21 requirement in `prerequisites.allOf`. Confirmed `feat_choices` feed Skill Focus into skill totals, add martial and exotic proficiency grants, and project Improved Critical and Rapid Reload on matching equipment. Keen and Improved Critical do not multiply one another. Reload timing is descriptive; the encounter still adjudicates hand use and opportunity attacks.
+Every epic feat carries a source-linked character level 21 requirement in `prerequisites.allOf`.
+Confirmed `feat_choices` feed Skill Focus into skill totals, add martial and exotic proficiency
+grants, and project Improved Critical and Rapid Reload on matching equipment. Keen and Improved
+Critical do not multiply one another. Reload timing is descriptive; the encounter still adjudicates
+hand use and opportunity attacks.
 
-Toughness contributes `featMaxHpBonus`; add it once when assembling the actor’s maximum HP. Pass confirmed `turning_pool_ids` to project Extra Turning's daily capacity bonuses independently of uses remaining. Spell Penetration and Greater Spell Penetration contribute `spellResistanceCheckBonus` to cast plans, independently of Spell Focus. Spell Mastery is repeatable: record each pick’s `spellIds`, using the Wizard’s known spells and Intelligence modifier at selection. The spell list flags mastered spells; it does not bypass the Wizard spellbook requirement.
+Toughness contributes `featMaxHpBonus`; add it once when assembling the actor’s maximum HP. Pass
+confirmed `turning_pool_ids` to project Extra Turning's daily capacity bonuses independently of uses
+remaining. Spell Penetration and Greater Spell Penetration contribute `spellResistanceCheckBonus` to
+cast plans, independently of Spell Focus. Spell Mastery is repeatable: record each pick’s
+`spellIds`, using the Wizard’s known spells and Intelligence modifier at selection. The spell list
+flags mastered spells; it does not bypass the Wizard spellbook requirement.
 
-The generated `inventory.equipmentSlots` lists slot IDs and Ranger two-weapon style grants; weapon `gripProfile` entries and shield `reservesGrip` flags hold the item-specific defaults. Runtime helpers validate the declared equipment and apply those defaults. Familiar Spell limits and per-selection daily uses are in `feats.byId.familiar-spell.spellGrant`; known spells, verified component costs, and remaining uses stay outside the core.
+The generated `inventory.equipmentSlots` lists slot IDs and Ranger two-weapon style grants; weapon
+`gripProfile` entries and shield `reservesGrip` flags hold the item-specific defaults. Runtime
+helpers validate the declared equipment and apply those defaults. Familiar Spell limits and
+per-selection daily uses are in `feats.byId.familiar-spell.spellGrant`; known spells, verified
+component costs, and remaining uses stay outside the core.
 
 ### Wizard spellbooks
 
-`magic.wizardSpellbook` defines the standard 100-page book and the page rule: one page per Wizard spell level, minimum one page. Track separate book instances with inventory. `new_spellbook` creates a blank record and `learn_wizard_spells` records confirmed acquisitions, using Wizard list levels and rejecting a batch that exceeds capacity. Starting spells, level-up choices, and copies use the same page accounting; eligibility to acquire a spell is confirmed before recording it.
+`magic.wizardSpellbook` defines the standard 100-page book and the page rule: one page per Wizard
+spell level, minimum one page. Track separate book instances with inventory. `new_spellbook` creates
+a blank record and `learn_wizard_spells` records confirmed acquisitions, using Wizard list levels
+and rejecting a batch that exceeds capacity. Starting spells, level-up choices, and copies use the
+same page accounting; eligibility to acquire a spell is confirmed before recording it.
 
-Pass accessible books to `prepare_spell` as `accessible_spellbooks`. The Wizard spell must be recorded at its base level on the Wizard track (for a cross-list Spell Knowledge pick, use the recorded grant level); metamagic changes slot cost, not pages. The table's spellbook requirement applies even to *read magic*. Spell Mastery remains visible on the sheet but does not bypass this preparation check. Losing a book does not erase an already-prepared spell. Other class tracks continue to use their own spell access rules, even when the character is also a Wizard or knows the same spell through both classes.
+Pass accessible books to `prepare_spell` as `accessible_spellbooks`. The Wizard spell must be
+recorded at its base level on the Wizard track (for a cross-list Spell Knowledge pick, use the
+recorded grant level); metamagic changes slot cost, not pages. The table's spellbook requirement
+applies even to _read magic_. Spell Mastery remains visible on the sheet but does not bypass this
+preparation check. Losing a book does not erase an already-prepared spell. Other class tracks
+continue to use their own spell access rules, even when the character is also a Wizard or knows the
+same spell through both classes.
 
 ### Wizard study and school specialization
 
-Keep `new_wizard_learning()` state per Wizard casting track. `begin_wizard_study` records the accessible scroll or other wizard’s book and the study deadline; `finish_wizard_study` takes a table-confirmed Spellcraft total **before** the separate specialty bonus. Failure records actual ranks for the retry gate. Success returns a scroll instance ID to remove (if applicable), but does not add a known spell. `inscribe_understood_spell` checks a separate full day, book capacity, and materials (100 gp per page) and returns the updated book and known-spell state. Persist each returned state together with its inventory/material changes. `learn_wizard_spells` remains the low-level writer for confirmed starting or level-up grants; external study uses the staged workflow.
+Keep `new_wizard_learning()` state per Wizard casting track. `begin_wizard_study` records the
+accessible scroll or other wizard’s book and the study deadline; `finish_wizard_study` takes a
+table-confirmed Spellcraft total **before** the separate specialty bonus. Failure records actual
+ranks for the retry gate. Success returns a scroll instance ID to remove (if applicable), but does
+not add a known spell. `inscribe_understood_spell` checks a separate full day, book capacity, and
+materials (100 gp per page) and returns the updated book and known-spell state. Persist each
+returned state together with its inventory/material changes. `learn_wizard_spells` remains the
+low-level writer for confirmed starting or level-up grants; external study uses the staged workflow.
 
-Use `choose_wizard_specialization` at first **Wizard class level** to record the permanent choice of a specialty or generalist. Keep the returned record even for a generalist and supply it as `existing_choice` on any attempted update; pass the saved choice to learning, slot budgeting, and cast planning. The specialization validator enforces two distinct prohibited schools (one for a diviner), and does not allow prohibiting Divination or choosing Universal. The Wizard-only `specialist` pool holds one additional slot for each available spell level, and cast plans for this pool require a matching school. Use `wizard_spell_item_school_allowed` for the prohibited-school check when the character is using a scroll or wand as a Wizard. The caller confirms access, uninterrupted study/writing, and item use; other casting tracks are unaffected.
+Use `choose_wizard_specialization` at first **Wizard class level** to record the permanent choice of
+a specialty or generalist. Keep the returned record even for a generalist and supply it as
+`existing_choice` on any attempted update; pass the saved choice to learning, slot budgeting, and
+cast planning. The specialization validator enforces two distinct prohibited schools (one for a
+diviner), and does not allow prohibiting Divination or choosing Universal. The Wizard-only
+`specialist` pool holds one additional slot for each available spell level, and cast plans for this
+pool require a matching school. Use `wizard_spell_item_school_allowed` for the prohibited-school
+check when the character is using a scroll or wand as a Wizard. The caller confirms access,
+uninterrupted study/writing, and item use; other casting tracks are unaffected.
 
 ### Spell components and casting conditions
 
-Spells have a generated `componentProfile`, including tradition alternatives such as `M/DF`, and source text and stated amounts for recognized priced materials. Unpriced materials, including named ones, are supplied by an equipped pouch or waived by Eschew Materials. Materials with a stated cost require actual inventory access; confirm it through `accessibleMaterialSpellIds`. Focus uses an accessible pouch; divine focus uses the class-specific item types in `magic.componentRules` or a confirmed equipped deity weapon for holy-symbol classes. Use `choose_cleric_holy_weapon` at first Cleric class level and persist its result.
+Spells have a generated `componentProfile`, including tradition alternatives such as `M/DF`, and
+source text and stated amounts for recognized priced materials. Unpriced materials, including named
+ones, are supplied by an equipped pouch or waived by Eschew Materials. Materials with a stated cost
+require actual inventory access; confirm it through `accessibleMaterialSpellIds`. Focus uses an
+accessible pouch; divine focus uses the class-specific item types in `magic.componentRules` or a
+confirmed equipped deity weapon for holy-symbol classes. Use `choose_cleric_holy_weapon` at first
+Cleric class level and persist its result.
 
-Pass `component_context` to `plan_cast` for an actual casting decision: `equippedItemIds`, `accessibleItemIds`, `accessiblePricedMaterialSpellIds`, condition IDs/flags, and any confirmed `holyWeaponId`, `silenced` or `hasFreeSomaticHand` facts. An omitted context produces `not-checked`, not a readiness confirmation. A blocked plan cannot be scheduled. Silent Spell removes the verbal requirement before Silence and deafness checks; Still Spell removes the somatic requirement before free-hand and armor checks. Conditions preventing action/concentration can block casting; Entangled adds a Concentration check. Use `resolve_component_cast` with the table’s rolls before applying effects. Check armor failure separately. The caller confirms area membership, access, and any component consumption or XP cost; Focus prose, unusual conditional costs, remain available for table review. Set `deafnessAdapted` in cast context and `deafness_adapted` on the sheet only after a DM ruling. Calculate confirmed casting injury DCs with `casting_injury_concentration_dc` and pass the checks to `resolve_cast_completion`.
+Pass `component_context` to `plan_cast` for an actual casting decision: `equippedItemIds`,
+`accessibleItemIds`, `accessiblePricedMaterialSpellIds`, condition IDs/flags, and any confirmed
+`holyWeaponId`, `silenced` or `hasFreeSomaticHand` facts. An omitted context produces `not-checked`,
+not a readiness confirmation. A blocked plan cannot be scheduled. Silent Spell removes the verbal
+requirement before Silence and deafness checks; Still Spell removes the somatic requirement before
+free-hand and armor checks. Conditions preventing action/concentration can block casting; Entangled
+adds a Concentration check. Use `resolve_component_cast` with the table’s rolls before applying
+effects. Check armor failure separately. The caller confirms area membership, access, and any
+component consumption or XP cost; Focus prose, unusual conditional costs, remain available for table
+review. Set `deafnessAdapted` in cast context and `deafness_adapted` on the sheet only after a DM
+ruling. Calculate confirmed casting injury DCs with `casting_injury_concentration_dc` and pass the
+checks to `resolve_cast_completion`.
 
-Holy symbols, holly, and mistletoe carry `divineFocus` profiles on their item definitions. A confirmed deity weapon inherits a holy-symbol focus profile for that actor only. Pass the saved selection as `holy_weapon_id` for sheet display and `holyWeaponId` in casting context; the cast check requires the selected weapon to be equipped.
+Holy symbols, holly, and mistletoe carry `divineFocus` profiles on their item definitions. A
+confirmed deity weapon inherits a holy-symbol focus profile for that actor only. Pass the saved
+selection as `holy_weapon_id` for sheet display and `holyWeaponId` in casting context; the cast
+check requires the selected weapon to be equipped.
 
 ### Permanent level loss
 
-A failed save removes an actual level immediately and records the save time. `minimum_restoration_caster_level` returns the timing minimum for a recorded energy-drain loss: round elapsed time up to whole days for Restoration or whole weeks for Greater Restoration (minimum 1). Actual spell access is checked separately. Restoration returns one eligible level; Greater Restoration returns all eligible levels in active-prefix order. Neither restores a Raise Dead cost, nor does an out-of-window casting automatically make the loss irrevocable. Apply a confirmed Raise Dead level cost with `apply_permanent_level_loss(..., cause='raise-dead')`; first-level Constitution costs and the rest of the spell are table-owned.
+A failed save removes an actual level immediately and records the save time.
+`minimum_restoration_caster_level` returns the timing minimum for a recorded energy-drain loss:
+round elapsed time up to whole days for Restoration or whole weeks for Greater Restoration (minimum
+1). Actual spell access is checked separately. Restoration returns one eligible level; Greater
+Restoration returns all eligible levels in active-prefix order. Neither restores a Raise Dead cost,
+nor does an out-of-window casting automatically make the loss irrevocable. Apply a confirmed Raise
+Dead level cost with `apply_permanent_level_loss(..., cause='raise-dead')`; first-level Constitution
+costs and the rest of the spell are table-owned.
 
-`record_level_choices` awards XP normally while losses are outstanding. Each earned level replaces the lowest unresolved level with fresh choices and removes that loss from the Restoration candidates. Higher losses keep their original timestamps and choices. For example, earning 9th level after losing 9th and 10th leaves only 10th recoverable. If a new choice makes a later saved progression invalid (such as a missing prestige casting target), resolve that conflict at the table rather than silently substituting a choice.
+`record_level_choices` awards XP normally while losses are outstanding. Each earned level replaces
+the lowest unresolved level with fresh choices and removes that loss from the Restoration
+candidates. Higher losses keep their original timestamps and choices. For example, earning 9th level
+after losing 9th and 10th leaves only 10th recoverable. If a new choice makes a later saved
+progression invalid (such as a missing prestige casting target), resolve that conflict at the table
+rather than silently substituting a choice.
 
-`lost_level_recovery_options` reports each outstanding loss, elapsed time, the timing minimum, and the ordinary Cleric casting floor: Restoration is a Cleric 4 spell (normally caster level 7), and Greater Restoration is a Cleric 7 spell (normally caster level 13). The displayed minimum for an ordinary Cleric is the greater of timing and that floor. `commit_restoration_cast` takes a confirmed casting, applies the cure, and charges the caster 500 XP for Greater Restoration without reducing their level. Existing spell ledgers are reconciled after actual loss, restoration, or replacement advancement without refunding spent slots. Call `derive_level_loss_sheet` with `now` to include timed negative levels; `maxHp` reflects the active build, while `effectiveMaxHp` includes negative-level penalties. Current HP and inventory remain separate.
+`lost_level_recovery_options` reports each outstanding loss, elapsed time, the timing minimum, and
+the ordinary Cleric casting floor: Restoration is a Cleric 4 spell (normally caster level 7), and
+Greater Restoration is a Cleric 7 spell (normally caster level 13). The displayed minimum for an
+ordinary Cleric is the greater of timing and that floor. `commit_restoration_cast` takes a confirmed
+casting, applies the cure, and charges the caster 500 XP for Greater Restoration without reducing
+their level. Existing spell ledgers are reconciled after actual loss, restoration, or replacement
+advancement without refunding spent slots. Call `derive_level_loss_sheet` with `now` to include
+timed negative levels; `maxHp` reflects the active build, while `effectiveMaxHp` includes
+negative-level penalties. Current HP and inventory remain separate.
 
-Use `derive_level_loss_sheet` to show the surviving character numbers and reproject linked companions. Falling below all qualifying levels suspends a companion’s advancement and flags the relationship for table review. Coordinate current HP, actual spell ledgers, and other mutable state with the projection; this helper does not replay recovery or inventory events.
+Use `derive_level_loss_sheet` to show the surviving character numbers and reproject linked
+companions. Falling below all qualifying levels suspends a companion’s advancement and flags the
+relationship for table review. Coordinate current HP, actual spell ledgers, and other mutable state
+with the projection; this helper does not replay recovery or inventory events.
 
 ## Natural weapons and forms
 
-Use `mechanics.naturalWeapons` for the shared weapon types and damage-die steps.
-Racial attacks and recognized creature attack routines expose `naturalWeapons`
-with a `naturalAttackId`, attack count, damage dice, and physical damage types.
-Use `tools.natural_weapons.weapon` to build typed attacks for custom sources.
-Record `naturalAttacks` for permanent additions, `availableNaturalFormIds` for
-confirmed accessible forms, and `activeNaturalFormId` for the current form.
-Catalog creature IDs supply built-in rosters; `naturalFormsById` supplies explicit
-rosters for custom or template forms. The active form roster replaces the base
-roster for this projection; this does not itself activate a transformation or
-change size, reach, or ability scores.
+Use `mechanics.naturalWeapons` for the shared weapon types and damage-die steps. Racial attacks and
+recognized creature attack routines expose `naturalWeapons` with a `naturalAttackId`, attack count,
+damage dice, and physical damage types. Use `tools.natural_weapons.weapon` to build typed attacks
+for custom sources. Record `naturalAttacks` for permanent additions, `availableNaturalFormIds` for
+confirmed accessible forms, and `activeNaturalFormId` for the current form. Catalog creature IDs
+supply built-in rosters; `naturalFormsById` supplies explicit rosters for custom or template forms.
+The active form roster replaces the base roster for this projection; this does not itself activate a
+transformation or change size, reach, or ability scores.
 
-Improved Natural Attack requires BAB +4 and an eligible `naturalAttackId`.
-The choice applies once to all matching attacks, including across forms. Use
-`naturalWeapons` for the projected dice; retained source attack text still
-shows the original stat block. Alternatives and special riders remain subject
-to the source routine and table adjudication.
+Improved Natural Attack requires BAB +4 and an eligible `naturalAttackId`. The choice applies once
+to matching attacks, including across forms, **unless** the creature's printed damage already
+incorporates the same feat. The projector does not apply that increase again. If a source lists the
+feat without a target, or has no feat list, the increase is withheld and the attack is marked
+`needsReview` rather than guessing. For a creature link, `sourceImprovedNaturalAttackIds` can record
+the complete confirmed list of source feat targets. For a catalog form, pass
+`natural_form_source_attack_feats={formId: [naturalAttackId, ...]}`; character records may store the
+mapping as `naturalFormSourceAttackFeats` for level-loss projection. Explicit source feat targets
+must agree with the printed feat list and attacks. For a custom form roster, each relevant entry
+must set `sourceIncludesImprovedNaturalAttack` to `true` or `false`; missing facts leave that attack
+unmodified for review. Confirmed duplicate bonus-HD choices are suppressed and reported under
+`bonusHdAdvancement.featPrerequisitesNeedingReview`, not removed from the stored history. Use
+`naturalWeapons` for projected dice; the source attack text remains unchanged. Alternatives and
+special riders remain subject to source-based adjudication.
 
-For creatures whose source grants rake on a pounce, `pounceNaturalWeapons`
-contains two extra claws with the listed rake dice and attack bonus. Pass
-`confirmed_pounce=True` on the charge to include them in the active routine;
-this does not resolve the charge or its attacks. A claw feat pick applies to
-those claws as well as to the normal claw routine.
+For creatures whose source grants rake on a pounce, `pounceNaturalWeapons` contains two extra claws
+with the listed rake dice and attack bonus. Pass `confirmed_pounce=True` on the charge to include
+them in the active routine; this does not resolve the charge or its attacks. A claw feat pick
+applies to those claws as well as to the normal claw routine, subject to the same already-included
+and unresolved-source checks.
 
 ## Mount and barding projection
 
-Link each creature instance once in `companion_links`; purchase definitions can
-use the base creature records referenced by `inventory.packAnimalsById`. Use `acquiredByClassId` for a Ranger or
-Sorcerer acquisition and save the animal's completed Handle Animal state as
-`training`. Supply `mount_link` on the rider sheet with that same `instanceId`,
-`rider_weight_lb`, and `rider_inventory_lb`. Optional inputs include saddle
-`itemId` and `sizeId`, `barding_id`, `saddlebags_payload_lb`, and confirmed
-`suitability` or `saddle_fit`. A confirmed mounted charge with `weapon_id` exposes
-lance damage metadata without resolving the attack. Use `mounted` for the
-contextual Ride modifiers and mounted load/movement; required saddle size tracks
-the mount’s current size unless confirmed fit overrides it; the base creature sheet
-remains independent of the rider's current assignment. The armor's listed price
-and weight already include size multipliers. Normal saddlebags hold up to a light
-load, but their payload is not an extra allowance above total carrying capacity.
+`mechanics.mountedCombat.bardingFitPolicy` records the rule and each creature’s
+`mountProfile.requiresBespokeBarding` is the current provisional classification. For an unusual
+mount, barding must be bespoke for the particular creature; matching the catalog size alone is
+insufficient. Pass `barding_bespoke_confirmed=True` for that individual pairing after confirming its
+fit, or the mounted projection is blocked. Other harness/body-fit rules are deferred.
 
-The three war-mount definitions come from `WAR MOUNTS.txt`. A purchase uses
-the ordinary base sheet and its combat-riding acquisition training. Set
-`acquiredByClassId='paladin'` only for a creature actually acquired via that class,
-and supply recorded `bonusHitDieRolls`. The helper projects the Paladin package
-for the heavy warhorse and warpony; other sourced war mounts require
-`dmConfirmedSpecialMount`. The riding dog and Large shark also reuse their
-existing base definitions with `dmConfirmedSpecialMount=True`. For calling,
-dismissal, expiry, and death, see [Paladin special mount service](#paladin-special-mount-service).
-When directing a combat-trained mount to attack, the rider’s own attacks use the separate DC 10
-Ride check, not the DC 20 check to control an untrained mount in battle.
+Link each creature instance once in `companion_links`; purchase definitions can use the base
+creature records referenced by `inventory.packAnimalsById`. Use `acquiredByClassId` for a Ranger or
+Sorcerer acquisition and save the animal's completed Handle Animal state as `training`. Supply
+`mount_link` on the rider sheet with that same `instanceId`, `rider_weight_lb`, and
+`rider_inventory_lb`. Optional inputs include saddle `itemId` and `sizeId`, `barding_id`,
+`saddlebags_payload_lb`, and confirmed `suitability` or `saddle_fit`. A confirmed mounted charge
+with `weapon_id` exposes lance damage metadata without resolving the attack. Use `mounted` for the
+contextual Ride modifiers and mounted load/movement; required saddle size tracks the mount’s current
+size unless confirmed fit overrides it; the base creature sheet remains independent of the rider's
+current assignment. The armor's listed price and weight already include size multipliers. Normal
+saddlebags hold up to a light load, but their payload is not an extra allowance above total carrying
+capacity.
 
-The unusual mount sheets come from `UNUSUAL MOUNTS.txt`. Standard
-mounted projection uses their listed land and flying movement separately.
-`flightStatus` blocks flight above light load; medium or heavy barding also prevents flight. `mechanics.aerialMovement` describes maneuverability, stalls and dives; aerial paths and airborne feat actions are still table-resolved. For griffon, pegasus, and giant owl, supply a
-fitted exotic rider saddle. Use `plan_training` with `friendly_confirmed=True`
-only after the table confirms attitude; their source-specific combat-riding
-plan uses DC 25 and six weeks. A successful plan records combat readiness
-without inventing other learned tricks.
+The three war-mount definitions come from `WAR MOUNTS.txt`. A purchase uses the ordinary base sheet
+and its combat-riding acquisition training. Set `acquiredByClassId='paladin'` only for a creature
+actually acquired via that class, and supply recorded `bonusHitDieRolls`. The helper projects the
+Paladin package for the heavy warhorse and warpony; other sourced war mounts require
+`dmConfirmedSpecialMount`. The riding dog and Large shark also reuse their existing base definitions
+with `dmConfirmedSpecialMount=True`. For calling, dismissal, expiry, and death, see
+[Paladin special mount service](#paladin-special-mount-service). When directing a combat-trained
+mount to attack, the rider’s own attacks use the separate DC 10 Ride check, not the DC 20 check to
+control an untrained mount in battle.
 
-Use `acquisition='ordinary'` on a creature link to reuse an existing companion
-or Improved Familiar base block without granting a class package. A separate
-`mount_link` uses that same `instanceId`. Hippogriff and howler use their
-listed training and exotic saddle rules. Worg suitability is sourced and it takes a standard saddle; willingness still requires confirmation. Flying and non-quadrupedal mounts require a fitted exotic rider saddle under the campaign rule. Mounted climbing exposes the
+The unusual mount sheets come from `UNUSUAL MOUNTS.txt`. Standard mounted projection uses their
+listed land and flying movement separately. `flightStatus` blocks flight above light load; medium or
+heavy barding also prevents flight. `mechanics.aerialMovement` describes maneuverability, stalls and
+dives; aerial paths and airborne feat actions are still table-resolved. For griffon, pegasus, giant
+eagle, and giant owl, supply a fitted exotic rider saddle. Use `plan_training` with
+`friendly_confirmed=True` only after the table confirms attitude; their source-specific
+combat-riding plan uses DC 25 and six weeks. Giant eagle eggs cost 2,500 gp, chicks 4,000 gp, and
+training/rearing 1,000 gp; its load limits are 300/600/900 lb. The giant wasp has fly 60 ft. (good)
+but is not a mount candidate pending its missing Intelligence and training details. A successful
+plan records combat readiness without inventing other learned tricks.
+
+Use `acquisition='ordinary'` on a creature link to reuse an existing companion or Improved Familiar
+base block without granting a class package. A separate `mount_link` uses that same `instanceId`.
+Hippogriff and howler use their listed training and exotic saddle rules. Worg suitability is sourced
+and it takes a standard saddle; willingness still requires confirmation. Flying and non-quadrupedal
+mounts require a fitted exotic rider saddle under the campaign rule. Mounted climbing exposes the
 campaign’s DC 5 Ride check when a climb speed is listed.
 
-`derive_sheet(..., draft_links=...)` accepts vehicle links with `instanceId`,
-`vehicleItemId`, and `pullerInstanceIds`, plus optional `passenger_weight_lb`,
-`cargo_weight_lb`, and `terrain_multiplier`. `draftByInstanceId` holds vehicle
-load and Work command projections. Only sourced pack-animal profiles are
-supported; one puller cannot be assigned to two vehicles. Ordinary riding can
-coexist with pulling, but combat riding cannot. For unmounted pullers use
-`carried_weight_lb_by_instance` for cargo and tack, excluding any pack saddle
-listed separately in `pack_saddle_by_instance`. A pack saddle blocks all riding.
-For ridden pullers the mounted load supplies rider, tack, and cargo weight;
-do not enter that load again on the draft link.
+`derive_sheet(..., draft_links=...)` accepts vehicle links with `instanceId`, `vehicleItemId`, and
+`pullerInstanceIds`, plus optional `passenger_weight_lb`, `cargo_weight_lb`, and
+`terrain_multiplier`. `draftByInstanceId` holds vehicle load and Work command projections. Only
+sourced pack-animal profiles are supported; one puller cannot be assigned to two vehicles. Ordinary
+riding can coexist with pulling, but combat riding cannot. For unmounted pullers use
+`carried_weight_lb_by_instance` for cargo and tack, excluding any pack saddle listed separately in
+`pack_saddle_by_instance`. A pack saddle blocks all riding. For ridden pullers the mounted load
+supplies rider, tack, and cargo weight; do not enter that load again on the draft link.
 
-Ordinary riding is class-independent. `riding` and `combat-riding` are separate
-Handle Animal general purposes. Only a creature explicitly acquired through
-Paladin’s level-5 special mount feature receives the special mount package
-and starts combat-riding trained under the campaign rule. The initial training
-is retained alongside further recorded tricks.
+Ordinary riding is class-independent. `riding` and `combat-riding` are separate Handle Animal
+general purposes. Only a creature explicitly acquired through Paladin’s level-5 special mount
+feature receives the special mount package and starts combat-riding trained under the campaign rule.
+The initial training is retained alongside further recorded tricks.
 
-To display training choices alongside a creature sheet, pass `trainingContext`
-on its link (or call `training_choices` directly). Supply `handler_ranks` and
-optionally `purpose_suitability` keyed by purpose ID, `has_scent`, and
-`friendly_confirmed`. `True` confirms a prerequisite; `False` rules it out;
-omission leaves an unsourced prerequisite for review. Choices return `known`,
-`available`, `blocked`, or `needs-review`. Available choices show the DC,
-training time, and tricks gained or lost. This is a preview, not an assignment:
-use `plan_training` and only save `trainingState` after `training_status`
-reports completion.
+To display training choices alongside a creature sheet, pass `trainingContext` on its link (or call
+`training_choices` directly). Supply `handler_ranks` and optionally `purpose_suitability` keyed by
+purpose ID, `has_scent`, and `friendly_confirmed`. `True` confirms a prerequisite; `False` rules it
+out; omission leaves an unsourced prerequisite for review. Choices return `known`, `available`,
+`blocked`, or `needs-review`. Available choices show the DC, training time, and tricks gained or
+lost. This is a preview, not an assignment: use `plan_training` and only save `trainingState` after
+`training_status` reports completion.
 
 ### Mounted encounter actions
 
-Pass the rider sheet’s `mounted` projection to `tools.mounted_encounter`.
-A sheet link alone does not put anyone in the saddle: `mount_or_dismount`
-updates `mountedByRiderId` after validating the pairing and spending the
-rider’s action. Pass resolved Ride totals (including applicable modifiers
-and fast-mount armor check penalties). Confirm reach or dismount space at
-the table. `control_mount` handles non-combat-trained mounts in battle.
+Pass the rider sheet’s `mounted` projection to `tools.mounted_encounter`. A sheet link alone does
+not put anyone in the saddle: `mount_or_dismount` updates `mountedByRiderId` after validating the
+pairing and spending the rider’s action. Pass resolved Ride totals (including applicable modifiers
+and fast-mount armor check penalties). Confirm reach or dismount space at the table. `control_mount`
+handles non-combat-trained mounts in battle.
 
-`move_mounted` uses the mount’s movement budget on the rider’s turn. Declare
-and confirm the movement sequence before asking for its attack modifiers;
-ranged double-move/run attack timing is reported, not simulated. Use
-`spend_mounted_attack` to spend the rider’s attack action and obtain its
-modifiers, then resolve hits and damage separately. `resolve_mount_fall`
-removes the link and reports fall damage dice; a failed mounted-climb check
-instead flags fall position and damage for a ruling. Map movement, charge
-paths, unusual movement and load, and the mount’s ability to act still need
-confirmation. Mounted feat exceptions, mounted spell timing, and automatic
-unconscious-rider checks are not resolved by these helpers.
+`move_mounted` uses the mount’s movement budget on the rider’s turn. Declare and confirm the
+movement sequence before asking for its attack modifiers; ranged double-move/run attack timing is
+reported, not simulated. Use `spend_mounted_attack` to spend the rider’s attack action and obtain
+its modifiers, then resolve hits and damage separately. `resolve_mount_fall` removes the link and
+reports fall damage dice; a failed mounted-climb check instead flags fall position and damage for a
+ruling. Map movement, charge paths, unusual movement and load, and the mount’s ability to act still
+need confirmation. When `project_mount` receives a current creature sheet, it carries
+`conditionFlags` forward: known no-action/immobile, no-run/no-charge and limited action flags
+constrain `move_mounted`. Refresh the projection after condition changes; an omitted creature sheet
+does not establish that the mount is healthy. Mounted feat exceptions, rider-specific movement
+restrictions, mounted spell timing, and automatic unconscious-rider checks are not resolved by these
+helpers.
 
 ### Animal companion selection and replacement
 
-`animal_companion_choices(core, history, aquatic_campaign=...)` lists the
-eligible options and reasons for blocked choices. The effective Druid level is
-Druid levels plus half Ranger levels (rounded down) once either class grants the
-feature. Ranger 4 is required to qualify through Ranger alone, not to contribute
-Ranger levels to a character who qualifies through Druid. Check the unadjusted total against each alternative list’s minimum;
-then apply the chosen creature’s adjustment to read the progression table.
-Both classes advance the same companion, regardless of which granted the
-original link.
+`animal_companion_choices(core, history, aquatic_campaign=...)` lists the eligible options and
+reasons for blocked choices. The effective Druid level is Druid levels plus half Ranger levels
+(rounded down) once either class grants the feature. Ranger 4 is required to qualify through Ranger
+alone, not to contribute Ranger levels to a character who qualifies through Druid. Check the
+unadjusted total against each alternative list’s minimum; then apply the chosen creature’s
+adjustment to read the progression table. Both classes advance the same companion, regardless of
+which granted the original link.
 
-Persist the result of `acquire_animal_companion` as the character’s
-`animal_companion_state` and pass it to `derive_sheet`. `release_animal_companion`
-ends the active link and records dismissal or death. A replacement uses a new
-instance ID and requires confirmation of 24 uninterrupted hours of prayer.
-Keep former creature records separate; they do not transfer choices or gear
-to the replacement. Ordinary mounts and familiars do not consume this slot.
+Persist the result of `acquire_animal_companion` as the character’s `animal_companion_state` and
+pass it to `derive_sheet`. `release_animal_companion` ends the active link and records dismissal or
+death. A replacement uses a new instance ID and requires confirmation of 24 uninterrupted hours of
+prayer. Keep former creature records separate; they do not transfer choices or gear to the
+replacement. Ordinary mounts and familiars do not consume this slot.
 
-`featureFlags['animal-companion']` reports class access, independently of
-whether the slot is occupied. `animalCompanionFeature` reports the current
-class contributions and effective Druid level. Dismissal or death does not
-reduce it; a replacement's own list adjustment is the only creature-specific
-level adjustment. Class thresholds and divisors, alternative list thresholds,
+`featureFlags['animal-companion']` reports class access, independently of whether the slot is
+occupied. `animalCompanionFeature` reports the current class contributions and effective Druid
+level. Dismissal or death does not reduce it; a replacement's own list adjustment is the only
+creature-specific level adjustment. Class thresholds and divisors, alternative list thresholds,
 replacement requirements, and the progression tables live in `dnd-core.json`.
 
-Animal companion choices expose `mountCandidate` and the same `mountProfile`
-used by the mount projection; selection never confirms a pairing. Use
-`assign_bonus_trick` for immutable progression-granted picks and store
-`companionBonusTrickIds` in the individual’s training state. These picks have
-no Handle Animal check or time cost, do not consume normal slots, and are
-suppressed if the active progression no longer grants enough bonus slots.
-Store confirmed bonus-HD picks in `bonusHdChoices` keyed by `bonusHdIndex`;
-records contain `skills` (`skillId`, `points`, `ranks`) and an optional
-`featChoice`. The sheet exposes active added ranks and feat choices without
+Animal companion choices expose `mountCandidate` and the same `mountProfile` used by the mount
+projection; selection never confirms a pairing. Use `assign_bonus_trick` for immutable
+progression-granted picks and store `companionBonusTrickIds` in the individual’s training state.
+These picks have no Handle Animal check or time cost, do not consume normal slots, and are
+suppressed if the active progression no longer grants enough bonus slots. Store confirmed bonus-HD
+picks in `bonusHdChoices` keyed by `bonusHdIndex`; records contain `skills` (`skillId`, `points`,
+`ranks`) and an optional `featChoice`. The sheet exposes active added ranks and feat choices without
 inferring baseline ranks from skill totals or certifying feat prerequisites.
 
-`companionFeatures` contains Link, Share Spells, conditional Devotion, the
-current evasion rule, and Multiattack when active. Helpers in
-`tools.animal_companions` use confirmed command, spell, and save facts.
-Track the ongoing spell and any broken sharing link externally. The
-natural-attack projection handles parseable Multiattack routines, including
-the extra primary attack at −5; unusual primary/secondary groups need review.
+`companionFeatures` contains Link, Share Spells, conditional Devotion, the current evasion rule, and
+Multiattack when active. Helpers in `tools.animal_companions` use confirmed command, spell, and save
+facts. Track the ongoing spell and any broken sharing link externally. The natural-attack projection
+handles the companion extra primary attack at −5 for parseable routines. A newly selected, bonus-HD,
+or companion-granted Multiattack changes the projected routine only when the printed Feats field is
+present and does not already list Multiattack, and the link supplies
+`sourceSecondaryNaturalAttackIds` (unique IDs in the full routine) and
+`sourceSecondaryNaturalAttackPenalty: -5` to confirm the source's ordinary penalty. This
+confirmation must apply to every occurrence of each named ID. Without it the source attacks stay
+unchanged and `needsReview` records the pending decision. Pounce and ordinary/special-mount
+Multiattack projections remain manual; text routines are retained as printed.
 
-`CREATURE ROLES.txt` is the canon role index for the stat-block files. Every
-creature definition, including Improved Familiar options, carries its
-`roleFlags` and a source anchor in core. The table gives independent yes/no
-eligibility for mounts, beasts of burden, familiars, and animal companions;
-Paladin alternatives separately require DM approval. Use
-`creature_options_by_role` for catalogue filters. Familiar and companion
-options still apply their acquisition prerequisites. A purchase must match a
-catalogue item for the same eligible mount or beast of burden. A mount flag
-does not waive checks for the rider, tack, load, or training.
+`CREATURE ROLES.txt` is the canon role index for the stat-block files. Every creature definition,
+including Improved Familiar options, carries its `roleFlags` and a source anchor in core. The table
+gives independent yes/no eligibility for mounts, beasts of burden, familiars, and animal companions;
+Paladin alternatives separately require DM approval. Use `creature_options_by_role` for catalogue
+filters. Familiar and companion options still apply their acquisition prerequisites. A purchase must
+match a catalogue item for the same eligible mount or beast of burden. A mount flag does not waive
+checks for the rider, tack, load, or training.
 
-Light horse, heavy horse, and pony share their ordinary base definitions
-across purchase, draft work, and animal companionship. A link with a matching
-`purchaseItemId` and no class package uses the ordinary racial-HD stats and
-purchase training. An approved Paladin option uses its separate advancement
-package, without changing the creature definition or mount compatibility.
+Light horse, heavy horse, and pony share their ordinary base definitions across purchase, draft
+work, and animal companionship. A link with a matching `purchaseItemId` and no class package uses
+the ordinary racial-HD stats and purchase training. An approved Paladin option uses its separate
+advancement package, without changing the creature definition or mount compatibility.
 
-Hawk, owl, badger, and Medium viper share one base definition each across their
-familiar and companion options. The two crocodile acquisition options share
-one base too: the aquatic starter option and the level-gated alternative
-retain different eligibility and progression. Shared choices carry `creatureId`;
-use `acquisitionOptionId` on the link alongside the canonical `definitionId`
-to select the appropriate package. The character sheet reports both IDs.
+Hawk, owl, badger, and Medium viper share one base definition each across their familiar and
+companion options. The two crocodile acquisition options share one base too: the aquatic starter
+option and the level-gated alternative retain different eligibility and progression. Shared choices
+carry `creatureId`; use `acquisitionOptionId` on the link alongside the canonical `definitionId` to
+select the appropriate package. The character sheet reports both IDs.
 
-Creature definition IDs name the base creature or variant, such as `horse-light`,
-`warhorse-light`, and `pegasus`. Source files are recorded separately. A named
-acquisition option such as `hawk-familiar` points to a base definition; it is
-not another creature.
+Creature definition IDs name the base creature or variant, such as `horse-light`, `warhorse-light`,
+and `pegasus`. Source files are recorded separately. A named acquisition option such as
+`hawk-familiar` points to a base definition; it is not another creature.
 
-An explicit `beast-of-burden` role grants `defaultTrickIds: ["work"]` on the
-base definition. Creature projection adds Work to existing training without
-changing its training purpose or consuming a companion bonus-trick choice.
-Being driven is a vehicle assignment under a driver, not an automatic result
-of knowing Work. A trained Work command is normally a move action at DC 10.
+An explicit `beast-of-burden` role grants `defaultTrickIds: ["work"]` on the base definition.
+Creature projection adds Work to existing training without changing its training purpose or
+consuming a companion bonus-trick choice. Being driven is a vehicle assignment under a driver, not
+an automatic result of knowing Work. A trained Work command is normally a move action at DC 10.
 
-Set `driverInstanceId` on a `draft_links` entry to distinguish a driven team
-from an unstaffed draft assignment. The vehicle projection reports
-`driverInstanceId`, `drivenPullerInstanceIds`, and each puller's Work command.
-This records the assignment, not a successful check or vehicle movement.
-One driver cannot drive two vehicles at once or also be assigned as a puller.
+Set `driverInstanceId` on a `draft_links` entry to distinguish a driven team from an unstaffed draft
+assignment. The vehicle projection reports `driverInstanceId`, `drivenPullerInstanceIds`, and each
+puller's Work command. This records the assignment, not a successful check or vehicle movement. One
+driver cannot drive two vehicles at once or also be assigned as a puller.
 
-Draft projections also expose `workDialoguesByInstanceId`. See
-[Rule dialogues](rule-dialogues.md) for the encounter resolver and other
-places where the existing wiring can support structured prompts.
+Draft projections also expose `workDialoguesByInstanceId`. See [Rule dialogues](rule-dialogues.md)
+for the encounter resolver and other places where the existing wiring can support structured
+prompts.
 
 ### Paladin special mount service
 
-Pass `paladin_mount_state` (initially `{}`), `game_seconds`, a caller-defined
-campaign `day_id`, and any `fallen_class_ids` to `derive_sheet`. The sheet
-reports `paladinMountService` and excludes an absent mount from active creature,
-ride, and draft projections. Legacy callers that do not opt in still get the
-stat-block projection. Use `tools.paladin_mount.transition_mount` for `call`,
-`dismiss`, `sync`, and `death`. In encounters supply the encounter and Paladin
-actor ID; the caller confirms adjacent space and uses a consistent encounter
-clock. Synchronize on expiry or loss of service. The transition detaches
-encounter riders and reports any required draft cleanup or dropped gear;
-placement and fall consequences remain caller decisions. Gaining a Paladin level
-ends the replacement lockout early; the attack and weapon-damage penalty lasts
-the stated thirty days. Use `update_mount_gear`
-while present; it records gear, not a general ownership transfer.
+Pass `paladin_mount_state` (initially `{}`), `game_seconds`, a caller-defined campaign `day_id`, and
+any `fallen_class_ids` to `derive_sheet`. The sheet reports `paladinMountService` and excludes an
+absent mount from active creature, ride, and draft projections. Legacy callers that do not opt in
+still get the stat-block projection. Use `tools.paladin_mount.transition_mount` for `call`,
+`dismiss`, `sync`, and `death`. In encounters supply the encounter and Paladin actor ID; the caller
+confirms adjacent space and uses a consistent encounter clock. Synchronize on expiry or loss of
+service. The transition detaches encounter riders and reports any required draft cleanup or dropped
+gear; placement and fall consequences remain caller decisions. Gaining a Paladin level ends the
+replacement lockout early; the attack and weapon-damage penalty lasts the stated thirty days. Use
+`update_mount_gear` while present; it records gear, not a general ownership transfer.
 
-For ledger-backed sheets, use `transition_mount_inventory` rather than the
-legacy per-mount gear list. See [Item custody design](item-custody-design.md).
+For ledger-backed sheets, use `transition_mount_inventory` rather than the legacy per-mount gear
+list. See [Item custody design](item-custody-design.md).
 
 ### Mundane purchases and character generation
 
-`inventory.purchaseRules` points to existing prices in copper; no separate
-price list is maintained. Use `tools.item_purchase.quote_purchase` to preview
-cost and affordability (`item-purchase` tooltip), and `purchase_items` to
-validate a paid receipt and resulting balance. Quantities count catalogue
-units, so one unit of `weapon:arrows-20` buys a bundle of twenty. For a persistent ledger, use `tools.item_custody.buy_items` to debit the
-purse and mint item instances in the same transaction. The lower-level
-receipt helper alone does not mutate custody. Items without a listed price cannot be bought
-through this helper.
+`inventory.purchaseRules` points to existing prices in copper; no separate price list is maintained.
+Use `tools.item_purchase.quote_purchase` to preview cost and affordability (`item-purchase`
+tooltip), and `purchase_items` to validate a paid receipt and resulting balance. Quantities count
+catalogue units, so one unit of `weapon:arrows-20` buys a bundle of twenty. For a persistent ledger,
+use `tools.item_custody.buy_items` to debit the purse and mint item instances in the same
+transaction. The lower-level receipt helper alone does not mutate custody. Items without a listed
+price cannot be bought through this helper.
 
-Pass `initial_generation=True, character_level=1` to use the curated starting
-shortlist. It does not restrict ordinary shopping, replace class-granted gear,
-or check proficiency. Starting money is supplied by the caller.
+Pass `initial_generation=True, character_level=1` to use the curated starting shortlist. It does not
+restrict ordinary shopping, replace class-granted gear, or check proficiency. Starting money is
+supplied by the caller.
 
 ### Persistent item ledger
 
-`tools.item_custody.new_inventory` creates campaign state, separate from the
-catalogue. `buy_items` applies funds and mints instances in the same returned
-state; `add_item` registers grants or discoveries. Persist the returned state
-atomically. Use `move_item` for custody changes (including pickup),
-`transfer_item` for ownership changes, and `equip_item` / `unequip_item` for
-slot assignments. Confirm access externally before moves. `drop_item` leaves a
-visible Dropped entry and clears obsolete assignments; `leave_behind` removes
-it permanently and requires confirmation for a container with contents.
-`replace_item_definition` preserves instance ID, ownership, and state but
+`tools.item_custody.new_inventory` creates campaign state, separate from the catalogue. `buy_items`
+applies funds and mints instances in the same returned state; `add_item` registers grants or
+discoveries. Persist the returned state atomically. Use `move_item` for custody changes (including
+pickup), `transfer_item` for ownership changes, and `equip_item` / `unequip_item` for slot
+assignments. Confirm access externally before moves. `drop_item` leaves a visible Dropped entry and
+clears obsolete assignments; `leave_behind` removes it permanently and requires confirmation for a
+container with contents. `replace_item_definition` preserves instance ID, ownership, and state but
 clears equipment assignment so the new form can be equipped and validated.
 
-Call `derive_sheet(..., inventory_state=ledger, actor_id=...)` instead of
-passing equipment and weight independently. Linked creatures get their own
-inventory views. Use `transition_mount_inventory` for ledger-backed Paladin
-mounts: sync expiry and conduct state before inventory actions. It toggles
-carrier access and requires a confirmed world location for gear left on death.
-Vehicle cargo, detailed container capacity, reach, and mounted tack resolution
-still use caller-confirmed inputs; the ledger does not guess them.
+Call `derive_sheet(..., inventory_state=ledger, actor_id=...)` instead of passing equipment and
+weight independently. Linked creatures get their own inventory views. Use
+`transition_mount_inventory` for ledger-backed Paladin mounts: sync expiry and conduct state before
+inventory actions. It toggles carrier access and requires a confirmed world location for gear left
+on death. Vehicle cargo, detailed container capacity, reach, and mounted tack resolution still use
+caller-confirmed inputs; the ledger does not guess them.
 
 ### Purse and mundane sales
 
-Sheet inventory exposes `purse` with a copper balance and pp/gp/sp/cp display.
-The denominations are display only: the purse has no physical weight or exact
-change rules. Purchases, sales, and confirmed `adjust_purse` awards or expenses
-all use the same balance. `quote_sale` previews the standard half-price offer
-(rounded down per item). `sell_items` requires confirmation, transfers the
-existing instances to a merchant, clears obsolete equipment assignments, and
-credits the seller in one returned state. Empty containers first and retrieve
-dropped gear before selling. Barter, trade goods, and merchant funds are not
-modeled by this helper.
+Sheet inventory exposes `purse` with a copper balance and pp/gp/sp/cp display. The denominations are
+display only: the purse has no physical weight or exact change rules. Purchases, sales, and
+confirmed `adjust_purse` awards or expenses all use the same balance. `quote_sale` previews the
+standard half-price offer (rounded down per item). `sell_items` requires confirmation, transfers the
+existing instances to a merchant, clears obsolete equipment assignments, and credits the seller in
+one returned state. Empty containers first and retrieve dropped gear before selling. Barter, trade
+goods, and merchant funds are not modeled by this helper.
 
 ### Tracked world storage
 
-Use `store_item` for a tracked cache rather than `leave_behind`. Stored and
-Dropped entries are distinct on the sheet and neither counts toward load.
-Move gear between an accessible carried container and either kind of tracked
-world container with `move_item(..., access_confirmed=True)`. Use
-`preview_leave_behind` before confirming permanent removal; it lists every
-nested instance that will be removed. An abandoned container is no longer a
-valid destination. These operations do not move or change purse coinage.
+Use `store_item` for a tracked cache rather than `leave_behind`. Stored and Dropped entries are
+distinct on the sheet and neither counts toward load. Move gear between an accessible carried
+container and either kind of tracked world container with `move_item(..., access_confirmed=True)`.
+Use `preview_leave_behind` before confirming permanent removal; it lists every nested instance that
+will be removed. An abandoned container is no longer a valid destination. These operations do not
+move or change purse coinage.
 
 ### Composed magic items in combat
 
-`attacks` exposes typed bypass tags, conditional attack/damage totals, extra
-hit or critical dice, and special-event descriptors. Pass
-`attack_context.targetAlignmentTags` and `targetBaneFoeIds` to qualify bonuses;
-missing facts produce review IDs, not speculative damage. Extra dice are not
-part of multiplied base damage. The caller confirms hits/critical results and
-supplies rolled damage. Use `command_weapon_property` to toggle a supported
-weapon command with the encounter's action budget. `fullAttackOptions` shows
-one noncumulative speed/haste extra-attack option and the applicable
+`attacks` exposes typed bypass tags, conditional attack/damage totals, extra hit or critical dice,
+and special-event descriptors. Pass `attack_context.targetAlignmentTags` and `targetBaneFoeIds` to
+qualify bonuses; missing facts produce review IDs, not speculative damage. Extra dice are not part
+of multiplied base damage. The caller confirms hits/critical results and supplies rolled damage. Use
+`command_weapon_property` to toggle a supported weapon command with the encounter's action budget.
+`fullAttackOptions` shows one noncumulative speed/haste extra-attack option and the applicable
 single-weapon and two-weapon bonuses; it does not roll or spend a full attack.
 
-Fitted armor and shields contribute to `itemDefenses`; the damage helper uses
-item energy resistance per attack and applies damage reduction normally. A
-confirmed critical or sneak attack can be checked using `fortification_check`
-before rolling damage. Spell resistance is reported for the spell resolver or
+Fitted armor and shields contribute to `itemDefenses`; the damage helper uses item energy resistance
+per attack and applies damage reduction normally. A confirmed critical or sneak attack can be
+checked using `fortification_check` before rolling damage. The confirmed light/moderate/heavy
+chances are 25/75/100%; this is only a chance to negate the critical or sneak-attack extra damage,
+not general immunity or damage reduction. Spell resistance is reported for the spell resolver or
 caller; it is not automatically checked on every spell in this pass.
 
-A referee may register reference-only properties on loot using
-`manual_properties_confirmed=True`. They appear as `manualPropertyIds` in
-`inventory.magicItemsByInstanceId`, with their full descriptions available in
-core. They grant no automated numeric or encounter effects. Specific named
+A referee may register reference-only properties on loot using `manual_properties_confirmed=True`.
+They appear as `manualPropertyIds` in `inventory.magicItemsByInstanceId`, with their full
+descriptions available in core. They grant no automated numeric or encounter effects. Specific named
 item descriptions and the remaining special material rules are still separate.
 
-For a contextual skill result pass `skill_tool_uses` keyed by skill ID. Each
-entry names the carried/equipped `instanceIds` being used and any check facts
-(e.g. `valuedByWeight` for a scale), or confirms `improvisedTools`. The sheet
-returns `toolCheckModifiersBySkillId` for the tooltip. A generic masterwork
-tool only contributes on `appropriateMasterworkTool=True`; carrying it is
-not enough. An alchemist's lab applies to the `alchemy` Craft specialty.
+For a contextual skill result pass `skill_tool_uses` keyed by skill ID. Each entry names the
+carried/equipped `instanceIds` being used and any check facts (e.g. `valuedByWeight` for a scale),
+or confirms `improvisedTools`. The sheet returns `toolCheckModifiersBySkillId` for the tooltip. A
+generic masterwork tool only contributes on `appropriateMasterworkTool=True`; carrying it is not
+enough. An alchemist's lab applies to the `alchemy` Craft specialty.
 
-Weapon attack lines separate `strengthDamageModifier` from
-`weaponDamageModifier` (other typed modifiers), and report their sum as
-`totalWeaponDamageModifier`. Composite bow rating and mundane masterwork can
-be recorded on instance `state`. For spell failure with composed armor pass
-the IDs from `wornEquipment` and `inventory_state` to `plan_cast`; prices and
-custody are unchanged by the casting preview.
+Weapon attack lines separate `strengthDamageModifier` from `weaponDamageModifier` (other typed
+modifiers), and report their sum as `totalWeaponDamageModifier`. Composite bow rating and mundane
+masterwork can be recorded on instance `state`. For spell failure with composed armor pass the IDs
+from `wornEquipment` and `inventory_state` to `plan_cast`; prices and custody are unchanged by the
+casting preview.
 
 ### Magic accessory workflows
 
-`inventory.magicAccessoryTables.tablesById` owns market prices. Each market row
-links to `itemId`, or `itemIds` for grouped spell/form alternatives. Definitions
-reference the shared `spellId`; there is no second spell catalogue or automatic
-access to the mundane shop. `resolution: reference-only` means the item can be
-kept in inventory but must not be awarded automatic abilities.
+`inventory.magicAccessoryTables.tablesById` owns market prices. Each market row links to `itemId`,
+or `itemIds` for grouped spell/form alternatives. Definitions reference the shared `spellId`; there
+is no second spell catalogue or automatic access to the mundane shop. `resolution: reference-only`
+means the item can be kept in inventory but must not be awarded automatic abilities.
 
-- **Passive rings:** Add with `add_item`, then equip in `ring-left` or
-  `ring-right`. Protection, Climbing, Jumping, and Swimming (including improved
-  versions) use the existing typed modifier resolver.
-- **Wands and staffs:** Register with `register_trigger_loot`, explicitly
-  supplying remaining charges. If a wand row does not give spell level or
-  caster level, pass the confirmed item values; the resolver does not infer
-  them from price. For staffs select `power_id` and provide the wielder's
-  confirmed `staff_track` (spell list, ability, caster level) and feat choices.
-  Use `preview_trigger` before `use_trigger`. Unsupported effect resolution
-  requires `manual_outcome`; timing beyond the immediate workflow is blocked.
-  Staff UMD without a confirmed casting track remains unresolved.
-- **Potion, oil, or scroll:** `register_single_use_loot` creates one dose or
-  one inscription. `single_use_plan` reports target/access blockers, action,
-  provocation, potential ASF, and any caster-level check DC. `use_single`
-  requires the confirmed outcome and explicit failure consumption. This is
-  not yet an automated scroll check, multi-inscription, or mishap engine.
-- **Metamagic rods:** Resolve a held rod with `metamagic_rod_for`, pass its
-  result to `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to
-  commit the slot, action, and daily rod use together. The rod feat modifies
-  the cast but is not part of the preparation signature or slot surcharge.
+- **Passive rings:** Add with `add_item`, then equip in `ring-left` or `ring-right`. Protection,
+  Climbing, Jumping, and Swimming (including improved versions) use the existing typed modifier
+  resolver.
+- **Wands and staffs:** Register with `register_trigger_loot`, explicitly supplying remaining
+  charges. If a wand row does not give spell level or caster level, pass the confirmed item values;
+  the resolver does not infer them from price. For staffs select `power_id` and provide the
+  wielder's confirmed `staff_track` (spell list, ability, caster level) and feat choices. Use
+  `preview_trigger` before `use_trigger`. Unsupported effect resolution requires `manual_outcome`;
+  timing beyond the immediate workflow is blocked. Staff UMD without a confirmed casting track
+  remains unresolved.
+- **Potion, oil, or scroll:** `register_single_use_loot` creates one dose or one inscription.
+  `single_use_plan` reports target/access blockers, action, provocation, potential ASF, and any
+  caster-level check DC. `use_single` requires the confirmed outcome and explicit failure
+  consumption. This is not yet an automated scroll check, multi-inscription, or mishap engine.
+- **Metamagic rods:** Resolve a held rod with `metamagic_rod_for`, pass its result to
+  `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to commit the slot, action, and
+  daily rod use together. The rod feat modifies the cast but is not part of the preparation
+  signature or slot surcharge.
 
-Persist all returned states together. Immediate item uses record attempt IDs
-and reject duplicate completion. A successfully released spell uses the same
-effect catalogue as a cast from a spell slot. The resolver returns no invented
-status effect for a table-confirmed result. `magic-item-use` tooltips can show
-costs, checks, source and blockers from the corresponding preview.
+Persist all returned states together. Immediate item uses record attempt IDs and reject duplicate
+completion. A successfully released spell uses the same effect catalogue as a cast from a spell
+slot. The resolver returns no invented status effect for a table-confirmed result. `magic-item-use`
+tooltips can show costs, checks, source and blockers from the corresponding preview.
 
 ### Advancing campaign time in chunks
 
-Use `new_campaign_clock` and `advance_time(state, unit, amount)` outside
-initiative. Choose the scale that fits play: rounds for short intervals,
-minutes for exploration, hours for tasks, and days or weeks for travel or
-downtime. All use the same game-seconds timestamp that spells and item uses
-already understand. `campaign_clock_view` derives the day number from this
-clock; a new day is not proof of rest or recovery.
+Use `new_campaign_clock` and `advance_time(state, unit, amount)` outside initiative. Choose the
+scale that fits play: rounds for short intervals, minutes for exploration, hours for tasks, and days
+or weeks for travel or downtime. All use the same game-seconds timestamp that spells and item uses
+already understand. `campaign_clock_view` derives the day number from this clock; a new day is not
+proof of rest or recovery.
 
-Queue an elapsed deadline with `queue_deadline` (for example, the completion
-from `schedule_downtime_cast`). The clock stops at the first due timestamp and
-returns every deadline tied there. The owning workflow resolves each task,
-then acknowledges it with `remove_deadline`, or cancels it if interrupted.
-Resume with `advance_to` and the report's original `requestedGameSeconds` so
-you don't accidentally advance the full chunk again. Deadline IDs are links,
-not a second ledger for spells, charges, or actor state. Encounter initiative
-remains separate; an initiative expiry cannot be put on the elapsed queue.
-Delayed magic-item activation is not connected to this queue yet.
+Queue an elapsed deadline with `queue_deadline` (for example, the completion from
+`schedule_downtime_cast`). The clock stops at the first due timestamp and returns every deadline
+tied there. The owning workflow resolves each task, then acknowledges it with `remove_deadline`, or
+cancels it if interrupted. Resume with `advance_to` and the report's original `requestedGameSeconds`
+so you don't accidentally advance the full chunk again. Deadline IDs are links, not a second ledger
+for spells, charges, or actor state. Encounter initiative remains separate; an initiative expiry
+cannot be put on the elapsed queue. Delayed magic-item activation is not connected to this queue
+yet.
 
-For data-only consumers, `/mechanics/timing` publishes the unit lengths,
-clock IDs, spell completion-to-clock mapping, and chunk advancement policy.
-Use the `campaign-time-advance` tooltip with the returned report. Accessory
-`itemUse.method` joins to `/inventory/magicAccessoryTables/activationTimingByMethodId`;
-`itemUse.spellId` (or the selected staff power's `spellId`) joins to the shared
-spell record, which owns its casting time and duration. Read the method policy
-for action defaults, provocation, and exceptions; do not infer them from item
-names or create an item-specific copy of spell timing. Live timestamps, actual
-checks, and deadline acknowledgement remain campaign state.
+For data-only consumers, `/mechanics/timing` publishes the unit lengths, clock IDs, spell
+completion-to-clock mapping, and chunk advancement policy. Use the `campaign-time-advance` tooltip
+with the returned report. Accessory `itemUse.method` joins to
+`/inventory/magicAccessoryTables/activationTimingByMethodId`; `itemUse.spellId` (or the selected
+staff power's `spellId`) joins to the shared spell record, which owns its casting time and duration.
+Read the method policy for action defaults, provocation, and exceptions; do not infer them from item
+names or create an item-specific copy of spell timing. Live timestamps, actual checks, and deadline
+acknowledgement remain campaign state.
 
 #### Handing off between downtime and initiative
 
-Use `open_campaign_encounter` to bind a fight to the campaign timestamp and
-`campaign_next_turn` to advance both states. Turns in the same round share an
-elapsed timestamp. If the next turn would reach or cross a queued deadline,
-`turnStarted=False` means initiative hasn't advanced and no casts have
-completed. Resolve and acknowledge the reported deadlines, then retry the same
-transition. An `endedRound` report identifies the round that was crossed by
-encounter ID and round number; the caller still applies any round-end injury
-or other rule events. This report is not a substitute for resolving effects
-at their proper initiative point.
+Use `open_campaign_encounter` to bind a fight to the campaign timestamp and `campaign_next_turn` to
+advance both states. Turns in the same round share an elapsed timestamp. If the next turn would
+reach or cross a queued deadline, `turnStarted=False` means initiative hasn't advanced and no casts
+have completed. Resolve and acknowledge the reported deadlines, then retry the same transition. An
+`endedRound` report identifies the round that was crossed by encounter ID and round number; the
+caller still applies any round-end injury or other rule events. This report is not a substitute for
+resolving effects at their proper initiative point.
 
-`close_campaign_encounter` requires a confirmed end timestamp. A partial round
-isn't silently rounded up or down, and pending casts must be completed or
-interrupted explicitly. A due deadline can pause closure just as it pauses a
-turn transition. Persist the campaign and encounter replacements together.
-The handoff contract is published at `/mechanics/timing/encounterHandoff`.
+`close_campaign_encounter` requires a confirmed end timestamp. A partial round isn't silently
+rounded up or down, and pending casts must be completed or interrupted explicitly. A due deadline
+can pause closure just as it pauses a turn transition. Persist the campaign and encounter
+replacements together. The handoff contract is published at `/mechanics/timing/encounterHandoff`.
 
 ### Wondrous item definitions and effects
 
-`inventory.wondrousItemTables` owns market rows and tier membership. Each row
-references an inventory definition; `descriptionFamilyId` joins variants to a
-shared prose anchor without embedding that description on every variant.
-The Talisman of the Sphere links to its supplied description. Its pickup
-damage, check multipliers, and maintenance cadence are structured under
-`sphereControlProfile`, but no damage or control effects apply automatically
-until the sphere encounter workflow is available.
+`inventory.wondrousItemTables` owns market rows and tier membership. Each row references an
+inventory definition; `descriptionFamilyId` joins variants to a shared prose anchor without
+embedding that description on every variant. The Talisman of the Sphere links to its supplied
+description. Its pickup damage, check multipliers, and maintenance cadence are structured under
+`sphereControlProfile`, but no damage or control effects apply automatically until the sphere
+encounter workflow is available.
 
-Supported passive items use the same equipment and stacking rules as other
-gear. The uploaded Cloak of Charisma and Periapt of Wisdom prose expressly
-uses possession, so their benefits require accessible carried custody, not a
-worn slot. Elvenkind cloaks require an equipped `itemHoodRaised=True`; a
-numeric ioun stone needs an equipped `iounOrbitConfirmed=True` confirming its
-active orbit within 3 feet. This flag does not simulate positioning.
+Supported passive items use the same equipment and stacking rules as other gear. The uploaded Cloak
+of Charisma and Periapt of Wisdom prose expressly uses possession, so their benefits require
+accessible carried custody, not a worn slot. Elvenkind cloaks require an equipped
+`itemHoodRaised=True`; a numeric ioun stone needs an equipped `iounOrbitConfirmed=True` confirming
+its active orbit within 3 feet. This flag does not simulate positioning.
 
-Use `use_wondrous_dose` for the supported skill elixirs, with the appropriate
-action confirmed by the table. Feed `active_wondrous_effects` into the usual
-sheet `active_effects` input. A manual or tome records confirmed reading via
-`study_wondrous_book`; persist its completed inherent modifier on the reader,
-not as a worn or carried effect. The returned inventory and permanent benefit
-must be persisted together. This does not by itself recalculate historical
-skill points or apply campaign rules for character advancement.
+Use `use_wondrous_dose` for the supported skill elixirs, with the appropriate action confirmed by
+the table. Feed `active_wondrous_effects` into the usual sheet `active_effects` input. A manual or
+tome records confirmed reading via `study_wondrous_book`; persist its completed inherent modifier on
+the reader, not as a worn or carried effect. The returned inventory and permanent benefit must be
+persisted together. This does not by itself recalculate historical skill points or apply campaign
+rules for character advancement.
 
-Bag of Holding capacity and weight, and Boots of Speed's round budget, are
-structured reference profiles, not executable yet. Don't put items into a bag
-of holding via ordinary container custody or tick Boots of Speed as though it
-were an ordinary Haste cast. Striding and Springing projects its speed bonus
-when no armor or load speed reduction applies; combined speed reductions are
-flagged for review.
+Bag of Holding capacity and weight, and Boots of Speed's round budget, are structured reference
+profiles, not executable yet. Don't put items into a bag of holding via ordinary container custody
+or tick Boots of Speed as though it were an ordinary Haste cast. Striding and Springing projects its
+speed bonus before any applicable armor or load speed reduction, using the specific table or
+campaign fallback.
 
 ### DM loot and concealed item identities
 
-`tools.loot_visibility.grant_cursed_loot` adds a specific cursed catalogue item
-through ordinary custody without charging funds. Pass an optional apparent
-name, such as `Wool cloak`; otherwise it appears as `Unidentified item`.
-`set_loot_appearance` also works for noncursed loot. The true definition and
-presentation state travel with the same inventory instance on transfer.
+`tools.loot_visibility.grant_cursed_loot` adds a specific cursed catalogue item through ordinary
+custody without charging funds. Pass an optional apparent name, such as `Wool cloak`; otherwise it
+appears as `Unidentified item`. `set_loot_appearance` also works for noncursed loot. The true
+definition and presentation state travel with the same inventory instance on transfer.
 
-Use `player_inventory` for display rows, not `inventory_for`, the raw ledger,
-or the raw sheet projection. The allowlisted rows omit the true catalogue ID,
-source, price, and mechanics for concealed loot. This is a presentation
-boundary, not authentication: a future DM service must keep authoritative
-state server-side and authorize grants, reads, and reveals. Revelation is
-currently shared for an item instance, not separately tracked per observer.
+Use `player_inventory` for display rows, not `inventory_for`, the raw ledger, or the raw sheet
+projection. The allowlisted rows omit the true catalogue ID, source, price, and mechanics for
+concealed loot. This is a presentation boundary, not authentication: a future DM service must keep
+authoritative state server-side and authorize grants, reads, and reveals. Revelation is currently
+shared for an item instance, not separately tracked per observer.
 
-`reveal_loot(..., confirmed=True)` records a DM-confirmed discovery. Equipping
-alone does not universally reveal a curse: some descriptions require a later
-trigger. The supplied general introduction gives Identify a 1% chance per
-caster level and Analyze Dweomer reveals the true nature. This helper does
-not roll discovery or execute the curse; use the source until item-specific
+`reveal_loot(..., confirmed=True)` records a DM-confirmed discovery. Equipping alone does not
+universally reveal a curse: some descriptions require a later trigger. The supplied general
+introduction gives Identify a 1% chance per caster level and Analyze Dweomer reveals the true
+nature. This helper does not roll discovery or execute the curse; use the source until item-specific
 triggers and identification are wired.
+
+## Cleric domains
+
+`DOMAINS.txt` states an alignment prerequisite line for the seventeen gated domains; every other
+domain block is silent, and silence means no requirement. At build time `tools.organize_core` parses
+those lines and stamps an `alignmentRequirement` on all 39 domain records — axes only (`orderAxis`
+law/neutral/chaos, `moralAxis` good/neutral/evil) plus the anchoring `source` line — so one
+evaluator covers every domain and a neutral-on-both-axes record is open to all nine standard
+alignments. `tools.audit_core` compares the typed records against the canon lines on every run
+(`domainAlignmentRequirementDrift`); any edit to a `Prerequisite:` line that is not re-stamped fails
+the audit.
+
+The evaluator (`tools.domain_selection.check_domain_selection`) applies the repo's improved-familiar
+rule per axis: an axis passes when the values match or either side is neutral. A cleric picks two
+distinct domains with their first cleric level:
+
+```python
+actor = record_level_choices(core, actor, 'human', class_id='cleric', xp_award=0,
+                             choices=dict(hitDieRoll=8, abilityIncreases={},
+                                          skillRanks={'concentration': 4}, featChoices=[...],
+                                          domains=['good', 'healing']),
+                             current_alignment=dict(alignmentId='NG', deityKnown=True))
+```
+
+The pick is validated against the level's alignment fact, recorded in the level grants (`domains`),
+on the character (`domains`, `domainsByLevel`), and rejected when it names unknown or duplicate
+domains, skips the alignment fact, or violates any prerequisite (the error names each failing
+domain). Domains are only recorded with the first cleric level — any other class level with a
+`domains` key is refused.
+
+Level loss keeps the same ledger. A suppressed cleric level carries its picks in the loss record;
+the active projection and `recorded_domains(character)` exclude them, and
+`materialize_active_levels` revalidates every surviving pick against the alignment facts replayed
+for its own level, raising rather than silently substituting a rebuild. A permanent loss discards
+the picks with the level. `domain_spell_levels(core, domain_ids)` maps the recorded picks to their
+domain spell levels for the `pool='domain'` casting path, which still checks `spell['domains']`
+membership at cast time.
+
+A cleric always has a deity, but the deity's name and domain list are DM fiat — the pantheon belongs
+to the campaign and the engine never stores or checks either. The cleric's own choices derive what a
+fitting deity must satisfy: alignment within one step of the cleric's, domain list including the two
+recorded domains. `cleric_deity_prompt` turns those choices into the DM's feedback prompt:
+
+```python
+from tools.domain_selection import cleric_deity_prompt
+cleric_deity_prompt(core, cleric)
+# dict(ruleId='cleric-deity', status='dm-fiat', ..., deity=dict(
+#     alignmentCandidates=[{'id': 'LG', ...}, {'id': 'NG', ...},
+#                          {'id': 'CG', ...}, {'id': 'N', ...}],
+#     requiredDomainIds=['good', 'healing'], ...),
+#     prompt='Name this cleric’s deity (DM fiat): ...')
+```
+
+It is pure dialogue — nothing mutates until the DM decides, and the decision is confirmed by the
+`deityKnown` fact, or by `deityAlignmentId` when checking against a specific named deity (see
+`CANON-AUDIT.md`).
+
+### Changing alignment mid-game
+
+`tools.alignment_change.change_character_alignment` commits a new live alignment and applies every
+repercussion automatically:
+
+```python
+out = change_character_alignment(core, character, 'CE', at_seconds=now,
+                                 deity_known=True)
+character = out['character']          # alignment, fallenClassIds, history updated
+out['change']['classes']             # per-class advancement/feature policies
+```
+
+A fallen class (paladin, druid, or a cleric who violated conduct or whose domains now conflict)
+lands in `character['fallenClassIds']` and loses spellcasting, turning, sheet numbers, mount
+service, and companion progression until atonement. `commit_atonement(core, character, class_id)`
+clears one lock when the live alignment can support the class — a cleric must also rededicate: his
+recorded domains must satisfy their prerequisites again. Suppressed prestige ethos classes
+(assassin, blackguard, dwarven defender) restore automatically once the alignment fits, and a lawful
+barbarian's rage returns the same way.
+
+Future level-ups validate against the live alignment even when the caller passes no explicit facts,
+and `live_alignment_facts(character)` supplies `alignment_id`/`fallen_class_ids` for `plan_cast`,
+`derive_sheet` inputs, and the rage/companion helpers. `alignment_status_report` returns the
+per-class policy summary for display.
+
+Alignment-based sheet effects follow automatically: a wielded holy/unholy/axiomatic/anarchic weapon
+imposes its negative level only while the wielder's alignment is opposed, so a convert to the
+weapon's alignment sheds it on the next sheet derivation (and a stunned opposed weapon still drops).
+Effects that depend on the _other_ side's alignment — protection-from-evil's deflection and
+resistance bonuses (require an evil source), aligned burst damage, holy weapons' bonus damage — are
+combat-context properties and are not changed by the character's own conversion. The house rules
+behind all of this are recorded in RULES.txt under "Campaign House Rules: Alignment".
+
+### Skill identifiers and projections
+
+Record distinct specialties as `knowledge:nature`, `perform:dance`, `craft:weaponsmithing`,
+`profession:sailor`, or `speak-language:elven`. Knowledge and Perform use the printed specialty
+lists; Craft, Profession and languages accept lower-case hyphenated slugs. Purchased languages cost
+a full language at a time and appear in `purchasedLanguages`, not `skillTotals`. Druidic is not
+purchasable. For an Expert, record up to ten distinct `expertClassSkillIds` with the first Expert
+level.
+
+Pass recorded cleric `domains` to `derive_sheet`; `derive_level_loss_sheet` supplies the surviving
+selections and fallen-class state automatically. Source-anchored `skillRules` on each relevant
+domain describe class skills, Community's competence bonus, and the Wealth, Planning and Undeath
+bonus feats. `record_level_choices` adds those granted feats to the owned ledger before checking
+same-level choices, without spending a feat slot, and records them with the first cleric level for
+loss/restoration. Domain grants are inactive while the cleric is fallen or the granting level is
+suppressed. Older characters with domain selections but no bonus-feat ledger entries receive
+equivalent derived grants; persist those entries separately if another consumer reads `featChoices`
+directly. Prerequisite audit flags stranded ordinary feats; it does not automatically disable their
+effects. A domain bonus feat is not subject to its normal selection prerequisites.
+
+When `skill_ranks` is supplied, `skillTotals` includes ordinary untrained skills, and available
+trained skills. Half-ranks count as zero for checks and do not qualify as trained. Untrained
+Knowledge is limited to DC 10, exposed through `skillCheckLimitsBySkillId`; clients must enforce
+that limit. Conditional synergies appear in `situationalBonuses`, not in unconditional totals.
+Movement-derived Jump and natural climb/swim speed bonuses and nonproficiency penalties are
+included; skills and conditions needing check-specific context remain caller adjudications.
+
+Familiar links grant master benefits only after acquisition is validated. Set
+`masterContext={'withinOneMile': True}` on the link to confirm the source's one-mile range; a
+missing distance leaves the benefit conditional in `situationalBonuses`/`familiarMasterBenefits`,
+not included in totals. Set `withinArmReach: True` to grant Alertness (it also implies one-mile
+range); false means it is not granted, and an unknown proximity remains conditional. For a hawk or
+owl set `illumination` to `bright`, `shadows`, or `other`; otherwise its Spot benefit stays
+conditional. Existing Alertness does not stack with the familiar grant. One active familiar is
+allowed; inactive links after level loss grant nothing. Use the explicit
+`hawk-familiar`/`owl-familiar` acquisition option for those species, not their animal-companion
+option. The toad's +3 HP is reported in `familiarMaxHpBonus`; `derive_level_loss_sheet` adds it to
+max HP. For direct `derive_sheet` calls, the caller must add it to the master's own HP display.
+Familiar HP is projected from the resulting effective master maximum, including negative levels, and
+excluding temporary HP. Unknown distance means the displayed HP excludes the possible toad grant.
+
+For familiar skills, supply complete confirmed `familiarSkillRanks` on the link and the master's
+complete `skill_ranks`; omitted skills in either supplied mapping mean zero ranks.
+`skillRankProjection` compares the two allocations and uses the familiar's own ability. To obtain a
+`skillTotals` entry, additionally provide a confirmed integer in `familiarSkillMiscBonuses` for that
+skill, encompassing all non-rank/non-ability modifiers (racial, size, feats, etc.) that apply to the
+check. Missing modifiers yield unknown totals, not assumed zero. Creature stat blocks print totals,
+not complete allocations: **never infer ranks or source bonus overlap from those totals**. Some
+skills may be beyond a familiar's abilities; review the capability and conditional modifiers per
+check. Spell/condition overlays on creature skill totals are not automated.
+
+Six legacy conditional synergies absent from the checked-in source were removed from the typed
+synergy list and the matching skill-reference sentences; the remaining 29 typed excerpts are
+source-checked. See `CANON-AUDIT.md` for the six IDs. Other legacy skill-reference prose and tables
+have not been completely reconciled with `SKILLS.txt`; consult the source before relying on those
+details.
+
+### Importing additional monsters: avoid double application
+
+Treat printed stat blocks as **final totals**, not unmodified inputs: size is already reflected in
+AC, attack, grapple and Hide; the listed attack damage and skill checks can already include feats,
+racial bonuses, speed bonuses and other special traits. Preserve source text and typed breakdowns
+where available; never infer skill ranks or bonus types from a total. Record whether natural attack
+damage already includes Improved Natural Attack and the feat's chosen attack. A feat list without a
+choice (or a missing feat list) is unknown, not proof that the feat is absent. Follow the
+confirmation interfaces above rather than applying a second die increase. For imported race traits,
+tag only source-verified size adjustments, not every bonus in a trait or record.
+
+`project_creature` starts with printed totals and applies explicit advancement deltas.
+**Non-stacking typed active effects are not added to opaque totals** until their existing bonus and
+penalty of that type are confirmed for each affected statistic. Set `sourceBonusesByStat` on the
+link, for example:
+
+```python
+link = {
+    'instanceId': 'wolf', 'definitionId': 'wolf',
+    'sourceBonusesByStat': {
+        'ability:str': {'enhancement': {'bonus': 0, 'penalty': 0}},
+        'ac': {'deflection': {'bonus': 2, 'penalty': 0}},
+        'natural-armor': {'enhancement': {'bonus': 0, 'penalty': 0}},
+    },
+}
+```
+
+These are the _already-included_ highest positive bonus and worst penalty for that type in the
+current pre-overlay projection, not additional bonuses to add. Both integers are required;
+explicitly confirming zero differs from omitting an unknown value. For a generic save effect, supply
+separate `save:fort`, `save:ref`, and `save:will` entries; attack effects require independently
+confirmed `attack` and `grapple` baselines when both are affected. The resolver computes the change
+between the confirmed source and the combined source/effects, so +2 deflection already printed and a
++3 effect add only +1. Dodge bonuses stack, and circumstance effects from separate sources stack but
+effects with the same `sourceId` do not; untyped effects use their own stacking rule.
+Caller-confirmed source identities must also account for effects already included in a printed
+baseline. Missing or unresolvable information appears in `pendingCreatureEffects` and is excluded
+from numeric totals. `natural-armor` enhancement (such as Barkskin) applies only to normal and
+flat-footed AC and stacks with the base natural armor, after its existing enhancement is confirmed.
+Other unsupported operations remain flagged for adjudication. Rebuild from the original creature
+projection when effects change: `apply_active_conditions` rejects a second nonempty overlay. Its
+marker is `creatureEffectOverlayApplied`.
+
+Ability changes update initiative, saves, grapple and confirmed attack ability adjustments;
+uncertain attack choices and damage changes are flagged. Condition flags alter printed movement
+modes, including half-speed and immobility, and effective ability scores where modeled. Loss of
+Dexterity to AC, conditional effects requiring combat context, HP changes, and many special
+abilities still need table adjudication. Creature skill totals do not automatically incorporate
+active overlays.
+
+For animal companions or ordinary creatures, optional `sourceSkillChecksById` records **confirmed**
+source totals and separately confirmed source ranks, e.g. `{'listen': {'total': 3, 'ranks': 0.5}}`.
+The `skillAdvancement.bySkillId` projection adds the recorded bonus-HD rank delta and the
+source-to-advanced key-ability delta; fractional ranks are floored only when calculating check
+modifiers. Bonus-HD purchases whose original check/ranks were not confirmed appear in
+`pendingSkillIds`, not as invented totals. New feats, synergies, equipment, active overlays and
+conditional bonuses still require separate review. Familiar skills use the separate familiar rank
+interface described above. Never reverse-engineer a complete allocation or bonus type from a printed
+total. When importing, check the full range of sizes, any size change, printed AC, grapple, Hide,
+attack and damage; also verify natural armor, speed-dependent racial skills, ability adjustments,
+feat choices, and carrying capacity. Extend `tools/test_creature_duplication.py` with source-backed
+examples, including conditional bonuses and missing data. Existing tests compare all currently
+parseable ordinary, companion and familiar stat blocks; they cannot establish that every printed
+total or future import is correct.

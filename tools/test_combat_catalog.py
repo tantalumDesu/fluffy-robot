@@ -20,5 +20,5 @@ class CombatCatalogTest(unittest.TestCase):
         self.assertEqual(prone['ranged'], 0)
         types = rules['modifier-types']['mechanic']['typesById']
         for key in ('dodge', 'circumstance'):
-            self.assertFalse(types[key]['sameTypeBonusStacks'])
+            self.assertTrue(types[key]['sameTypeBonusStacks'])
             self.assertTrue(types[key]['description'])

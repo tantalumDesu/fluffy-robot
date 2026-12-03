@@ -1,24 +1,34 @@
 # Rules pending an implementation decision
 
-This is a decision log, not canon or an implementation backlog. Do not wire an
-entry into `dnd-core.json` or the helpers just because it is listed here. Link
-to the proposal rather than duplicating rule text. When the table decides,
-record whether the rule was approved, kept manual, or dropped.
+This is a decision log, not canon or an implementation backlog. Do not wire an entry into
+`dnd-core.json` or the helpers just because it is listed here. Link to the proposal rather than
+duplicating rule text. When the table decides, record whether the rule was approved, kept manual, or
+dropped.
 
-| Rule | Status | Decision still open |
-| --- | --- | --- |
-| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM. |
+| Rule                                     | Status               | Decision still open                                                        |
+| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------- |
+| Giant wasp mount eligibility             | Deferred             | Intelligence and training details are absent; it is not a mount candidate. |
+| Large monstrous spider                   | Deferred             | Suitability, carrying limits and training/control details.                 |
+| Unusual harnesses and body plans         | Deferred             | Fit beyond the confirmed bespoke unusual barding rule.                     |
+| Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.   |
+| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                        |
 
-**Resolved:** Automatic dropped-item expiry and proximity grace were dropped
-from the design. Items remain marked **Dropped** until picked up or explicitly
-left behind. See [item lifecycle](item-lifecycle.md). Current-owner changes on
-permanent transfer are also a stated design decision, not an open question.
+**Resolved:** Flight modes stay separate; Haste applies to each under its cap; a still-usable
+alternative can prevent descent/falling. See
+[the flight audit](CANON-AUDIT.md#flight-source-detail-and-resolved-interactions).
+
+**Resolved:** Automatic dropped-item expiry and proximity grace were dropped from the design. Items
+remain marked **Dropped** until picked up or explicitly left behind. See
+[item lifecycle](item-lifecycle.md). Current-owner changes on permanent transfer are also a stated
+design decision, not an open question.
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [ ] Transcribe and add the intelligent item rules and tables.
-- [ ] Transcribe and add the general cursed item rules and tables. The specific cursed item table and descriptions, plus the Sphere of Annihilation, are already included.
+- [ ] Transcribe and add the general cursed item rules and tables. The specific cursed item table
+      and descriptions, plus the Sphere of Annihilation, are already included.
 - [ ] Transcribe and add the artifact rules and descriptions.
 - [ ] Transcribe and add the epic magic item rules and tables.
 
-Until those sources are included, keep unsupported mechanics reference-only rather than inferring them from ordinary magic-item rules.
+Until those sources are included, keep unsupported mechanics reference-only rather than inferring
+them from ordinary magic-item rules.

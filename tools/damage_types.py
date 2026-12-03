@@ -14,13 +14,13 @@ def physical_profile(raw):
     return {'typeIds': ids, 'mode': 'choose-one' if ' or ' in text else 'all'}
 
 
-def resolve_physical_types(profile, choice=None):
+def resolve_physical_types(profile, choice=None, *, allowed=PHYSICAL):
     if not profile:
         if choice is not None:
             raise ValueError('No physical damage type choice is available')
         return ()
     types = profile['typeIds']
-    if not types or not set(types) <= set(PHYSICAL):
+    if not types or not set(types) <= set(allowed):
         raise ValueError('Invalid physical damage type profile')
     if profile['mode'] == 'choose-one':
         if choice not in types:

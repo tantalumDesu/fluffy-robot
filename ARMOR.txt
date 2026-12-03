@@ -136,17 +136,17 @@ ARMOR FOR UNUSUAL CREATURES
 
 Armor and shields for unusually big creatures, unusually little creatures, and nonhumanoid creatures have different costs and weights from those given. Refer to the appropriate line on the table below and apply the multipliers to cost and weight for the armor type in question.
 
- 	Humanoid 	Nonhumanoid
-Size 	Cost 	Weight 	Cost 	Weight	Armor Bonus
+	Humanoid	Nonhumanoid
+Size	Cost	Weight	Cost	Weight	Armor Bonus
 Fine	x1/2	x1/10	x1	x1/10	x1/2
 Diminutive	x1/2	x1/10	x1	x1/10	x1/2
-Tiny 	x1/2 	x1/10 	x1 	x1/10	x1
-Small 	x1 	x1/2 	x2 	x1/2	x1
-Medium 	x1 	x1 	x2 	x1	x1
-Large 	x2 	x2 	x4 	x2	x1
-Huge 	x4 	x5 	x8 	x5	x1
-Gargantuan 	x8 	x8 	x16 	x8	x1
-Colossal 	x16 	x12 	x32 	x12	x1
+Tiny	x1/2	x1/10	x1	x1/10	x1
+Small	x1	x1/2	x2	x1/2	x1
+Medium	x1	x1	x2	x1	x1
+Large	x2	x2	x4	x2	x1
+Huge	x4	x5	x8	x5	x1
+Gargantuan	x8	x8	x16	x8	x1
+Colossal	x16	x12	x32	x12	x1
 
 
 GETTING INTO AND OUT OF ARMOR
@@ -160,11 +160,11 @@ Don Hastily: This column tells how long it takes to put the armor on in a hurry.
 Remove: This column tells how long it takes to get the armor off. Loosing a shield (removing it from the arm and dropping it) is only a move action.
 
 Table: Donning Armor
-Armor Type 	Don 	Don Hastily 	Remove
-Shield (any) 	1 move action 	n/a 	1 move action
-Padded, leather, hide, studded leather, or chain shirt 	1 minute 	5 rounds 	1 minute1
-Breastplate, scale mail, chainmail, banded mail, or splint mail 	4 minutes1 	1 minute 	1 minute1
-Half-plate or full plate 	4 minutes2 	4 minutes1 	1d4+1 minutes1
+Armor Type	Don	Don Hastily	Remove
+Shield (any)	1 move action	n/a	1 move action
+Padded, leather, hide, studded leather, or chain shirt	1 minute	5 rounds	1 minute1
+Breastplate, scale mail, chainmail, banded mail, or splint mail	4 minutes1	1 minute	1 minute1
+Half-plate or full plate	4 minutes2	4 minutes1	1d4+1 minutes1
 1 If the character has some help, cut this time in half. A single character doing nothing else can help one or two adjacent characters. Two characters can’t help each other don armor at the same time.
 2 The wearer must have help to don this armor. Without help, it can be donned only hastily.
 
@@ -197,3 +197,5 @@ Heavy	30 ft.	35 ft.	40 ft.
 Light barding does not reduce speed. A mount wearing heavy armor runs at only triple its normal speed instead of quadruple. Flying mounts cannot fly while wearing medium or heavy barding.
 
 Fitting and removing barding take five times as long as the corresponding times on Table: Donning Armor. A barded animal cannot carry any load other than its rider and normal saddlebags. Normal saddlebags can hold up to the mount’s light load. Their contents, the bags and other fitted tack, the barding, and the rider and the rider’s gear all count toward the mount’s total carried load.
+
+Campaign ruling: Barding for an unusual mount must be made bespoke for that individual creature; matching size alone does not establish fit.

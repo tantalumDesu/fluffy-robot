@@ -102,7 +102,7 @@ Cloak of the manta ray	7,200 gp
 Bottle of air	7,250 gp
 Bag of holding type III	7,400 gp
 Periapt of health	7,400 gp
-	
+
 Table: MEDIUM WONDROUS ITEMS	
 Item	Market Price
 Boots of levitation	7,500 gp
@@ -205,7 +205,7 @@ Manual of quickness in action +1	27,500 gp
 Tome of clear thought +1	27,500 gp
 Tome of leadership and influence +1	27,500 gp
 Tome of understanding +1	27,500 gp
-	
+
 Table: MAJOR WONDROUS ITEMS	
 Item	Market Price
 Dimensional shackles	28,000 gp

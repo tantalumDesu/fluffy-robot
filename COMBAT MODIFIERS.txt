@@ -3,31 +3,31 @@ COMBAT MODIFIERS
 FAVORABLE AND UNFAVORABLE CONDITIONS
 
 Table: Attack Roll Modifiers
-Attacker is . . . 	Melee 	Ranged	Special
-Dazzled 	–1 	–1	-
-Entangled 	–2	–2	An entangled character also takes a –4 penalty to Dexterity, which may affect his attack roll
-Flanking defender 	+2 	—	-
-Invisible 	+2	+2	The defender loses any Dexterity bonus to AC. This bonus doesn’t apply if the target is blinded
-On higher ground 	+1 	+0	-
-Prone 	–4 	+0	Crossbows (light, heavy, hand, or repeating), darts, and shuriken only; other ranged weapons cannot be used while prone.
-Shaken or frightened 	–2 	–2	-
-Squeezing through a space 	–4 	–4	-
+Attacker is . . .	Melee	Ranged	Special
+Dazzled	–1	–1	-
+Entangled	–2	–2	An entangled character also takes a –4 penalty to Dexterity, which may affect his attack roll
+Flanking defender	+2	—	-
+Invisible	+2	+2	The defender loses any Dexterity bonus to AC. This bonus doesn’t apply if the target is blinded
+On higher ground	+1	+0	-
+Prone	–4	+0	Crossbows (light, heavy, hand, or repeating), darts, and shuriken only; other ranged weapons cannot be used while prone.
+Shaken or frightened	–2	–2	-
+Squeezing through a space	–4	–4	-
 
 Table: Armor Class Modifiers
-Defender is . . . 	Melee 	Ranged	Special
-Behind cover 	+4 	+4	-
-Blinded 	–2 	–2	The defender loses any Dexterity bonus to AC
-Concealed or invisible 	— See Concealment —	-
-Cowering 	–2	–2	The defender loses any Dexterity bonus to AC
-Entangled 	+0 	+0	An entangled character takes a –4 penalty to Dexterity
-Flat-footed (such as surprised, balancing, climbing) 	+0 	+0	The defender loses any Dexterity bonus to AC
-Grappling (but attacker is not) 	+0 	+0	The defender loses any Dexterity bonus to AC, Roll randomly to see which grappling combatant you strike. That defender loses any Dexterity bonus to AC
-Helpless (such as paralyzed, sleeping, or bound) 	–4 	+0	Treat the defender’s Dexterity as 0 (–5 modifier). Rogues can sneak attack helpless or pinned defenders
-Kneeling or sitting 	–2 	+2
-Pinned 	–4 	+0	Treat the defender’s Dexterity as 0 (–5 modifier). Rogues can sneak attack helpless or pinned defenders
-Prone 	–4 	+4
-Squeezing through a space 	–4 	–4
-Stunned 	–2	–2	The defender loses any Dexterity bonus to AC
+Defender is . . .	Melee	Ranged	Special
+Behind cover	+4	+4	-
+Blinded	–2	–2	The defender loses any Dexterity bonus to AC
+Concealed or invisible	— See Concealment —	-
+Cowering	–2	–2	The defender loses any Dexterity bonus to AC
+Entangled	+0	+0	An entangled character takes a –4 penalty to Dexterity
+Flat-footed (such as surprised, balancing, climbing)	+0	+0	The defender loses any Dexterity bonus to AC
+Grappling (but attacker is not)	+0	+0	The defender loses any Dexterity bonus to AC, Roll randomly to see which grappling combatant you strike. That defender loses any Dexterity bonus to AC
+Helpless (such as paralyzed, sleeping, or bound)	–4	+0	Treat the defender’s Dexterity as 0 (–5 modifier). Rogues can sneak attack helpless or pinned defenders
+Kneeling or sitting	–2	+2
+Pinned	–4 against anyone other than the pinner	+0	Treat the defender’s Dexterity as 0 (–5 modifier). Rogues can sneak attack helpless or pinned defenders
+Prone	–4	+4
+Squeezing through a space	–4	–4
+Stunned	–2	–2	The defender loses any Dexterity bonus to AC
 
 TWO-WEAPON FIGHTING
 
@@ -38,11 +38,11 @@ If you wield a second weapon in your off hand, you can get one extra attack per 
     The Two-Weapon Fighting feat lessens the primary hand penalty by 2, and the off-hand penalty by 6.
 
 Table: Two-Weapon Fighting Penalties summarizes the interaction of all these factors.
-Circumstances 	Main hand 	Off-hand
-Normal penalties 	-6 	-10
-Off-hand weapon is light 	-4 	-8
-Two-Weapon Fighting feat 	-4 	-4
-Off-hand weapon is light and Two-Weapon Fighting feat 	-2 	-2
+Circumstances	Main hand	Off-hand
+Normal penalties	-6	-10
+Off-hand weapon is light	-4	-8
+Two-Weapon Fighting feat	-4	-4
+Off-hand weapon is light and Two-Weapon Fighting feat	-2	-2
 
 COVER
 

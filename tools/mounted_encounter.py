@@ -74,6 +74,7 @@ def control_mount(encounter, rider, projection, *, ride_total):
     passed = _check(ride_total) >= dc
     result = spend_action(encounter, 'move')
     if not passed:
+        result['turnBlockedByMountControl'] = True
         result['actions'].update(standard=0, move=0, blocked=True)
     result.setdefault('mountControlByRiderId', {})[rider] = dict(
         round=result['round'], mountId=projection['instanceId'], passed=passed)
@@ -111,6 +112,11 @@ def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace
         raise ValueError('Supply a positive movement distance')
     if pace not in ('move', 'double-move', 'run', 'charge') or mode not in ('land', 'climb', 'swim', 'fly'):
         raise ValueError('Unknown movement mode or pace')
+    flags = set(projection.get('conditionFlags', ()))
+    if flags.intersection({'no-actions', 'attention-only', 'mental-actions-only', 'immobile'}):
+        raise ValueError('The mount cannot move or take the required action')
+    if pace == 'run' and 'no-run' in flags or pace == 'charge' and 'no-charge' in flags:
+        raise ValueError('The mount condition prohibits this movement pace')
     if pace in ('run', 'charge') and mode != 'land':
         raise ValueError('Non-land runs or charges are not resolved by this helper')
     climbing = projection.get('mountedClimbing') or {}
@@ -127,7 +133,8 @@ def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace
             (usage.get('round') != encounter['round'] or not usage)):
         raise ValueError('The mount already had its own turn this round')
     used = usage.get('actions', 0) if usage.get('round') == encounter['round'] else 0
-    if used + actions > (1 if encounter['round'] == 0 else 2):
+    limited = flags.intersection({'single-move-only', 'single-move-or-standard'})
+    if used + actions > (1 if encounter['round'] == 0 or limited else 2):
         raise ValueError('The mount has spent its movement action budget')
     multiplier = {'move': 1, 'double-move': 2, 'charge': 2, 'run': projection['runMultiplier']}[pace]
     if distance_ft > speed * multiplier or pace == 'charge' and distance_ft < 10:

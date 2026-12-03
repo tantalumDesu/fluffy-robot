@@ -103,5 +103,7 @@ def bind_traits(effects, slug):
         for grade, value in grades.items():
             key = f'armor-{family}-{grade}'
             effects[key] = dict(template, name=f'{template["name"]} ({grade})', group=family)
-            bind(key, {('fortificationPercent' if family == 'fortification' else 'spellResistance'):value},
-                 any_spell=spell_options, kinds=['armor'] if family == 'spell-resistance' else None)
+            profile = ({'fortificationPercent': value, 'fortificationAppliesTo': ['critical-hit', 'sneak-attack'],
+                        'fortificationOutcome': 'normal-damage'} if family == 'fortification'
+                       else {'spellResistance': value})
+            bind(key, profile, any_spell=spell_options, kinds=['armor'] if family == 'spell-resistance' else None)
