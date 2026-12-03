@@ -52,7 +52,12 @@ def effective_item_core(core, state):
                 profiles.append(dict(profile, propertyId=effect_id, source=effect['source']))
         masterwork_rules = inventory['weaponSheetRules']['masterwork']
         enhancement = max((trait.get('enhancementBonus', 0) for trait in traits), default=0)
-        if material.get('masterwork') and not enhancement and base['kind'] == 'weapon':
+        # Masterwork is implied by an enhancement tier or a material that
+        # requires it; a caller-attested base fact covers the remaining
+        # nonmagical pieces (e.g. a masterwork cold iron longsword).
+        masterwork = bool(enhancement or material.get('masterwork')
+                          or definition.get('baseFacts', {}).get('masterwork'))
+        if masterwork and not enhancement and base['kind'] == 'weapon':
             grants.append(dict(scope='wielded-weapon', modifier=dict(id='masterwork-weapon',
                                operation='modifier', statId='attack', amount=masterwork_rules['weaponAttackBonus'], bonusType='enhancement',
                                stacking='highest-same-type')))
@@ -63,12 +68,17 @@ def effective_item_core(core, state):
                           for stat in ('attack', 'weapon-damage'))
         # No prices are inferred from mundane bases or from display names.
         record = dict(base, id=key, name=definition['name'], baseItemId=base['id'],
-                      priceCp=None, masterwork=bool(enhancement or material.get('masterwork')),
+                      priceCp=None, masterwork=masterwork,
                       combatProfiles=profiles, magicEffectIds=list(definition['effectIds']),
                       magicMaterialId=definition.get('materialId'),
                       manualPropertyIds=list(definition.get('manualPropertyIds', ())), marketPriceCp=definition.get('marketPriceCp'), itemGrants=grants, enhancementBonus=enhancement,
                       doublesThreatRange=any(trait.get('doublesThreatRange') for trait in traits),
                       materialBypassTags=list(material.get('damageBypassTags', ())))
+        # Named-item provenance and unwired abilities ride through so the DM
+        # sees exactly which prose powers are not automated.
+        for field in ('specificItemId', 'unwiredAbilityText', 'reviewIds'):
+            if definition.get(field):
+                record[field] = definition[field]
         if base['kind'] in ('armor', 'shield'):
             quality = max(masterwork_rules['armorCheckImprovement'] if record['masterwork'] else 0,
                           material.get('armorCheckImprovement', 0))

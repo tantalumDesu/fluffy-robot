@@ -152,9 +152,19 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    the gap-3 command-word engine with their transcribed per-day limits as caller-confirmed facts;
    the remaining world effects (brilliant-energy AC interaction, autonomous dancing weapon, ki
    channeling, spell storing ledger, wild-shape armor preservation) stay visible payload shapes for
-   typed consumers to pick up, per the vorpal precedent. **Still queued:** the named specific
-   arms/armor items (`specificItemsById`, market rows only) need prose-derived base+effects recipes
-   to become composable.
+   typed consumers to pick up, per the vorpal precedent. **Named specific items also landed
+   2026-12-03** (pinned by `tools/test_specific_items.py`): all 54 `specificItemsById` market rows
+   now carry prose-anchored `composition` records — base item, material, typed effects — with the
+   row's listed market price kept as the canon value; where the composed quote disagrees the
+   divergence is recorded (`named-item-price-divergence`), never reconciled.
+   `register_specific_item` / `register_magic_item(specific_id=...)` validates the composition
+   through the ordinary loot preview and registers a composed definition carrying `specificItemId`,
+   the row price, and the unwired ability text. The nonmagical material pieces (adamantine, cold
+   iron, silver, darkwood, mithral, dragonhide) compose with caller-attested base facts, and
+   composed definitions now honor an attested masterwork fact. Four single-ammunition rows (sleep
+   arrow, slaying arrows, screaming bolt) stay unregistrable until a single-instance ammunition base
+   is wired; the javelin of lightning registers manual-only with nothing auto-applied. Gap 4 is
+   complete.
 5. **Remaining wondrous items (219)** — the extension this audit gates; now safe to proceed by the
    typed-family recipe once a priority order is chosen.
 6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as

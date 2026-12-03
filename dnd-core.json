@@ -264106,6 +264106,23 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 154
+            },
+            "composition": {
+              "baseItemId": null,
+              "materialId": null,
+              "effectIds": [],
+              "baseFacts": {},
+              "manualOnly": true,
+              "unwiredAbilityText": "+1 arrow; on a hit it bursts into magical energy dealing nonlethal damage equal to the lethal amount and forces DC 11 Will or sleep;",
+              "reviewIds": [
+                "single-instance-ammunition-base-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 332
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": []
             }
           },
           "screaming-bolt": {
@@ -264115,6 +264132,23 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 155
+            },
+            "composition": {
+              "baseItemId": null,
+              "materialId": null,
+              "effectIds": [],
+              "baseFacts": {},
+              "manualOnly": true,
+              "unwiredAbilityText": "+2 bolt that screams when fired; enemies of the wielder within 20 feet of the path make DC 14 Will or become shaken (mind-affecting fear);",
+              "reviewIds": [
+                "single-instance-ammunition-base-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 277
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": []
             }
           },
           "silver-dagger-masterwork": {
@@ -264124,6 +264158,26 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 156
+            },
+            "composition": {
+              "baseItemId": "weapon:dagger",
+              "materialId": "alchemical-silver",
+              "effectIds": [],
+              "baseFacts": {
+                "steelWeapon": true,
+                "masterwork": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 289
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "cold-iron-longsword-masterwork": {
@@ -264133,6 +264187,26 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 157
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": "cold-iron",
+              "effectIds": [],
+              "baseFacts": {
+                "hasMetalParts": true,
+                "masterwork": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 259
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "javelin-of-lightning": {
@@ -264142,6 +264216,23 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 158
+            },
+            "composition": {
+              "baseItemId": "weapon:javelin",
+              "materialId": null,
+              "effectIds": [],
+              "baseFacts": {},
+              "manualOnly": true,
+              "unwiredAbilityText": "When thrown the javelin becomes a 5d6 lightning bolt (Reflex DC 14 half) and is consumed in the attack;",
+              "reviewIds": [
+                "specific-item-abilities-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 237
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": []
             }
           },
           "slaying-arrow": {
@@ -264151,6 +264242,23 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 159
+            },
+            "composition": {
+              "baseItemId": null,
+              "materialId": null,
+              "effectIds": [],
+              "baseFacts": {},
+              "manualOnly": true,
+              "unwiredAbilityText": "+1 arrow keyed to a creature type or subtype (rolled); if it strikes such a creature the target makes DC 20 Fortitude or dies instantly (destroyed if unliving); even undead and constructs are subject; a death effect, so death ward protects;",
+              "reviewIds": [
+                "single-instance-ammunition-base-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 293
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": []
             }
           },
           "adamantine-dagger": {
@@ -264160,6 +264268,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 160
+            },
+            "composition": {
+              "baseItemId": "weapon:dagger",
+              "materialId": "adamantine",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 205
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "adamantine-battleaxe": {
@@ -264169,6 +264296,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 161
+            },
+            "composition": {
+              "baseItemId": "weapon:battleaxe",
+              "materialId": "adamantine",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 201
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "slaying-arrow-greater": {
@@ -264178,6 +264324,23 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 162
+            },
+            "composition": {
+              "baseItemId": null,
+              "materialId": null,
+              "effectIds": [],
+              "baseFacts": {},
+              "manualOnly": true,
+              "unwiredAbilityText": "+1 arrow keyed to a creature type or subtype (rolled); if it strikes such a creature the target makes DC 23 Fortitude or dies instantly (destroyed if unliving); even undead and constructs are subject; a death effect, so death ward protects;",
+              "reviewIds": [
+                "single-instance-ammunition-base-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 293
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": []
             }
           },
           "shatterspike": {
@@ -264187,6 +264350,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 163
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Wielders with Improved Sunder add a +4 bonus (including the sword’s +1 enhancement) to the opposed roll to strike a foe’s weapon; on success deals 1d8+4 plus Strength to the target weapon (hardness still applies); can damage weapons of up to +4;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 281
+              },
+              "composedMarketPriceCp": 231500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "dagger-of-venom": {
@@ -264196,6 +264378,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 164
+            },
+            "composition": {
+              "baseItemId": "weapon:dagger",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Once per day, as a free action in the same round it strikes, the wielder can use a poison effect (as the spell, save DC 14) on the creature struck;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 213
+              },
+              "composedMarketPriceCp": 230200,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "trident-of-warning": {
@@ -264205,6 +264406,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 165
+            },
+            "composition": {
+              "baseItemId": "weapon:trident",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "While grasped and pointed, one round of scanning reveals location, depth, kind, and number of aquatic predators within 680 feet;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 364
+              },
+              "composedMarketPriceCp": 831500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "assassin-s-dagger": {
@@ -264214,6 +264434,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 166
+            },
+            "composition": {
+              "baseItemId": "weapon:dagger",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Provides a +1 bonus to the DC of the Fortitude save forced by an assassin’s death attack;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 209
+              },
+              "composedMarketPriceCp": 830200,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "shifter-s-sorrow": {
@@ -264223,6 +264462,27 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 167
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-two-bladed",
+              "materialId": "alchemical-silver",
+              "effectIds": [],
+              "baseFacts": {
+                "steelWeapon": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "A +1/+1 two-bladed sword (per-head enhancement not wired); deals +2d6 damage against shapechanger-subtype creatures; a shapechanger or creature in an alternate form struck must make DC 15 Will or return to its natural form;",
+              "reviewIds": [
+                "double-weapon-head-selection-not-wired"
+              ],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 285
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "trident-of-fish-command": {
@@ -264232,6 +264492,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 168
+            },
+            "composition": {
+              "baseItemId": "weapon:trident",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Up to three times per day charms up to 14 HD of aquatic animals (Will DC 16 negates, +5 if under attack by the wielder or allies, no two more than 30 feet apart) and communicates as speak with animals; animals that save keep free will but will not approach within 10 feet;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 360
+              },
+              "composedMarketPriceCp": 231500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "flame-tongue": {
@@ -264241,6 +264520,26 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 169
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1",
+                "weapon-flaming-burst"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Once per day the sword blasts a fiery ray at any target within 30 feet as a ranged touch attack, dealing 4d6 fire damage on a hit;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 221
+              },
+              "composedMarketPriceCp": 1831500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "luck-blade-0-wishes": {
@@ -264250,6 +264549,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 170
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-short",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Grants the possessor a +1 luck bonus on all saving throws and good fortune (reroll one roll just made, keeping the result) once per day; contains 0 wish(es); when the last wish is used it remains a +2 short sword with the luck bonus and reroll;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 247
+              },
+              "composedMarketPriceCp": 831000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "sword-of-subtlety": {
@@ -264259,6 +264577,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 171
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-short",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Grants a +4 bonus on the wielder’s attack and damage rolls when making a sneak attack with it;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 352
+              },
+              "composedMarketPriceCp": 231000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "sword-of-the-planes": {
@@ -264268,6 +264605,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 172
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "+2 on any Elemental Plane (+2 on the Material Plane against elementals); +3 on the Astral or Ethereal Plane or against natives of either; +4 on any other plane or against any outsider;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 348
+              },
+              "composedMarketPriceCp": 231500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "nine-lives-stealer": {
@@ -264277,6 +264633,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 173
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "On a critical hit (nine uses, then it becomes a plain +2 longsword), the victim must make DC 20 Fortitude or die; no effect on creatures not subject to critical hits; a failed save expends no use; evil — a good wielder gains two negative levels while wielding;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 263
+              },
+              "composedMarketPriceCp": 831500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "sword-of-life-stealing": {
@@ -264286,6 +264661,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 174
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Bestows a negative level on a critical hit; the wielder gains 1d6 temporary hit points for 24 hours each time; one day later the subject makes DC 16 Fortitude per negative level or loses a character level;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 344
+              },
+              "composedMarketPriceCp": 831500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "oathbow": {
@@ -264295,6 +264689,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 175
+            },
+            "composition": {
+              "baseItemId": "weapon:longbow-composite",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "A +2 composite longbow (+2 Str bonus); once per day, after the firer swears aloud to slay her target (free action), the bow grants a +5 enhancement bonus and its arrows deal +2d6 damage (x4 on a critical) against that sworn enemy, while the bow counts as only masterwork against all other foes and the wielder takes –1 on attack rolls with any other weapon; lasts seven days or until the sworn enemy is slain, one sworn enemy at a time;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 267
+              },
+              "composedMarketPriceCp": 840000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "mace-of-terror": {
@@ -264304,6 +264717,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 176
+            },
+            "composition": {
+              "baseItemId": "weapon:mace-heavy",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "On command up to three times per day, transforms the wielder’s appearance into darkest horror: living creatures in a 30-foot cone become panicked as fear (Will DC 16 partial), take a –2 morale penalty on saves, and flee;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 255
+              },
+              "composedMarketPriceCp": 831200,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "life-drinker": {
@@ -264313,6 +264745,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 177
+            },
+            "composition": {
+              "baseItemId": "weapon:greataxe",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Bestows two negative levels on its target whenever it deals damage (one day later DC 16 Fortitude each or lose a character level) and one negative level on the wielder lasting 1 hour; undead and constructs do not suffer the drawback;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 241
+              },
+              "composedMarketPriceCp": 232000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "sylvan-scimitar": {
@@ -264322,6 +264773,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 178
+            },
+            "composition": {
+              "baseItemId": "weapon:scimitar",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-3"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Outdoors in a temperate climate grants the wielder the Cleave feat and deals an extra 1d6 points of damage;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 356
+              },
+              "composedMarketPriceCp": 1831500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "rapier-of-puncturing": {
@@ -264331,6 +264801,26 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 179
+            },
+            "composition": {
+              "baseItemId": "weapon:rapier",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2",
+                "weapon-wounding"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Three times per day the wielder can make a touch attack with the weapon dealing 1d6 Constitution damage by draining blood; creatures immune to critical hits are immune to this drain;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 273
+              },
+              "composedMarketPriceCp": 3232000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "sun-blade": {
@@ -264340,6 +264830,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 180
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-bastard",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Bastard-sword size, wielded as a short sword for weight and ease (proficiency and Weapon Focus/Specialization for either apply, not stacking); +4 enhancement against evil creatures; double damage (x3 critical) against Negative Energy Plane creatures and undead; once per day on command sheds full-daylight radiance from 10 feet outward at 5 feet per round for 10 rounds to a 60-foot globe; good aligned — an evil wielder gains one negative level while wielding;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 336
+              },
+              "composedMarketPriceCp": 833500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "frost-brand": {
@@ -264349,6 +264858,26 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 181
+            },
+            "composition": {
+              "baseItemId": "weapon:greatsword",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-3",
+                "weapon-frost"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Sheds light as a torch below 0°F and cannot be concealed then; the wielder is protected from fire, absorbing the first 10 points each round; extinguishes nonmagical fires in its area; as a standard action can dispel lasting fire spells (not instantaneous) with a 1d20+14 check against DC 11 + caster level;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 225
+              },
+              "composedMarketPriceCp": 3235000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "dwarven-thrower": {
@@ -264358,6 +264887,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 182
+            },
+            "composition": {
+              "baseItemId": "weapon:warhammer",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "In the hands of a dwarf it gains an additional +1 enhancement (total +3) and the returning special ability; can be hurled with a 30-foot range increment, dealing +2d8 damage against giants or +1d8 against any other target;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 217
+              },
+              "composedMarketPriceCp": 831200,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "luck-blade-1-wish": {
@@ -264367,6 +264915,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 183
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-short",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Grants the possessor a +1 luck bonus on all saving throws and good fortune (reroll one roll just made, keeping the result) once per day; contains 1 wish(es); when the last wish is used it remains a +2 short sword with the luck bonus and reroll;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 247
+              },
+              "composedMarketPriceCp": 831000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "mace-of-smiting": {
@@ -264376,6 +264943,27 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 184
+            },
+            "composition": {
+              "baseItemId": "weapon:mace-heavy",
+              "materialId": "adamantine",
+              "effectIds": [
+                "weapon-enhancement-3"
+              ],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "Has a +5 enhancement bonus against constructs; any critical hit to a construct completely destroys it (no save); a critical hit to an outsider deals x4 damage;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 251
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "luck-blade-2-wishes": {
@@ -264385,6 +264973,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 185
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-short",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Grants the possessor a +1 luck bonus on all saving throws and good fortune (reroll one roll just made, keeping the result) once per day; contains 2 wish(es); when the last wish is used it remains a +2 short sword with the luck bonus and reroll;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 247
+              },
+              "composedMarketPriceCp": 831000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "holy-avenger": {
@@ -264394,6 +265001,28 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 186
+            },
+            "composition": {
+              "baseItemId": "weapon:longsword",
+              "materialId": "cold-iron",
+              "effectIds": [
+                "weapon-enhancement-2",
+                "weapon-holy"
+              ],
+              "baseFacts": {
+                "hasMetalParts": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "In the hands of a paladin it becomes a +5 holy cold iron longsword; grants spell resistance 5 + paladin level to the wielder and anyone adjacent; enables greater dispel magic (area dispel only) once per round at the paladin’s class level;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 231
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "luck-blade-3-wishes": {
@@ -264403,6 +265032,25 @@
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 187
+            },
+            "composition": {
+              "baseItemId": "weapon:sword-short",
+              "materialId": null,
+              "effectIds": [
+                "weapon-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Grants the possessor a +1 luck bonus on all saving throws and good fortune (reroll one roll just made, keeping the result) once per day; contains 3 wish(es); when the last wish is used it remains a +2 short sword with the luck bonus and reroll;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 247
+              },
+              "composedMarketPriceCp": 831000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "mithral-shirt": {
@@ -264412,6 +265060,27 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 76
+            },
+            "composition": {
+              "baseItemId": "armor:chain-shirt",
+              "materialId": "mithral",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [
+                "specific-item-physical-divergence"
+              ],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 229
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "dragonhide-plate": {
@@ -264421,6 +265090,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 77
+            },
+            "composition": {
+              "baseItemId": "armor:full-plate",
+              "materialId": "dragonhide",
+              "effectIds": [],
+              "baseFacts": {
+                "dragonhideConstructionConfirmed": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 211
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "elven-chain": {
@@ -264430,6 +265118,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 78
+            },
+            "composition": {
+              "baseItemId": "armor:chainmail",
+              "materialId": "mithral",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "Extremely light mithral chainmail: speed 30 feet for Medium creatures (20 for Small), arcane spell failure 20%, maximum Dexterity bonus +4, armor check penalty –2, considered light armor, weighs 20 pounds;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 219
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "rhino-hide": {
@@ -264439,6 +265146,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 79
+            },
+            "composition": {
+              "baseItemId": "armor:hide",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Has a –1 armor check penalty and deals an additional 2d6 damage on any successful charge attack by the wearer, including a mounted charge;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 237
+              },
+              "composedMarketPriceCp": 416500,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "adamantine-breastplate": {
@@ -264448,6 +265174,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 80
+            },
+            "composition": {
+              "baseItemId": "armor:breastplate",
+              "materialId": "adamantine",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 189
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "dwarven-plate": {
@@ -264457,6 +265202,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 81
+            },
+            "composition": {
+              "baseItemId": "armor:full-plate",
+              "materialId": "adamantine",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 215
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "banded-mail-of-luck": {
@@ -264466,6 +265230,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 82
+            },
+            "composition": {
+              "baseItemId": "armor:banded-mail",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-3"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Ten 100-gp gems adorn it; once per week the wearer can require an attack roll against him to be rerolled, taking the consequences of the second roll (decided before damage is rolled);",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 193
+              },
+              "composedMarketPriceCp": 940000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "celestial-armor": {
@@ -264475,6 +265258,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 83
+            },
+            "composition": {
+              "baseItemId": "armor:chainmail",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-3"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "So fine and light it wears under clothing unnoticed; maximum Dexterity bonus +8, armor check penalty –2, arcane spell failure 15%, considered light armor, weighs 20 pounds; fly on command (as the spell) once per day;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 201
+              },
+              "composedMarketPriceCp": 930000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "plate-armor-of-the-deep": {
@@ -264484,6 +265286,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 84
+            },
+            "composition": {
+              "baseItemId": "armor:full-plate",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "The wearer is treated as unarmored for Swim checks, can breathe underwater, and can converse with any water-breathing creature that has a language;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 233
+              },
+              "composedMarketPriceCp": 265000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "breastplate-of-command": {
@@ -264493,6 +265314,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 85
+            },
+            "composition": {
+              "baseItemId": "armor:breastplate",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "+2 competence on all Charisma checks including turning and Charisma-based skills; +2 competence on Leadership score; friendly troops within 360 feet become braver; the wearer cannot hide or conceal herself and keep the effect;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 197
+              },
+              "composedMarketPriceCp": 435000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "mithral-full-plate-of-speed": {
@@ -264502,6 +265342,27 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 86
+            },
+            "composition": {
+              "baseItemId": "armor:full-plate",
+              "materialId": "mithral",
+              "effectIds": [
+                "armor-enhancement-1"
+              ],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "As a free action the wearer activates haste for up to 10 rounds each day, in consecutive or separate rounds;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 223
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "demon-armor": {
@@ -264511,6 +265372,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 87
+            },
+            "composition": {
+              "baseItemId": "armor:full-plate",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-4"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Fashioned to look like a demon; claw attacks from the vambraces and gauntlets deal 1d10 damage, strike as +1 weapons, and afflict the target as contagion (Fortitude DC 14 negates) on a normal melee attack; bestows one negative level on any nonevil wearer for as long as it is worn;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 205
+              },
+              "composedMarketPriceCp": 1765000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "darkwood-buckler": {
@@ -264520,6 +265400,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 88
+            },
+            "composition": {
+              "baseItemId": "armor:buckler",
+              "materialId": "darkwood",
+              "effectIds": [],
+              "baseFacts": {
+                "mostlyWood": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 257
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "darkwood-shield": {
@@ -264529,6 +265428,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 89
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-wooden",
+              "materialId": "darkwood",
+              "effectIds": [],
+              "baseFacts": {
+                "mostlyWood": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 261
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "mithral-heavy-shield": {
@@ -264538,6 +265456,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 90
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-steel",
+              "materialId": "mithral",
+              "effectIds": [],
+              "baseFacts": {
+                "primarilyMetal": true
+              },
+              "manualOnly": false,
+              "unwiredAbilityText": "",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 269
+              },
+              "composedMarketPriceCp": null,
+              "pricingReviewIds": [
+                "material-pricing-not-wired"
+              ]
             }
           },
           "caster-s-shield": {
@@ -264547,6 +265484,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 91
+            },
+            "composition": {
+              "baseItemId": "armor:shield-light-wooden",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "A leather strip on the back holds one scribed spell as a scroll (medium or lower, half the base raw material cost, XP and components unchanged, reusable); a random one has a 50% chance of a scribed divine (01–80) or arcane (81–100) spell;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 249
+              },
+              "composedMarketPriceCp": 115300,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "spined-shield": {
@@ -264556,6 +265512,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 92
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-steel",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Acts as a normal spiked shield; on command up to three times per day the wearer fires one spine: +1 enhancement, 120-foot range increment, 1d10 damage (19–20/x2); spines regenerate each day;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 273
+              },
+              "composedMarketPriceCp": 117000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "lion-s-shield": {
@@ -264565,6 +265540,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 93
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-steel",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-2"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Fashioned as a roaring lion’s head; three times per day as a free action the head can attack independently of the wearer, biting with the wearer’s base attack bonus (multiple attacks included) for 2d6 damage, in addition to any wearer actions;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 265
+              },
+              "composedMarketPriceCp": 417000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "winged-shield": {
@@ -264574,6 +265568,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 94
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-wooden",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-3"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Once per day on command it flies (as the spell) carrying the wielder: up to 133 pounds at 60 feet per round, or up to 266 pounds at 40 feet per round;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 277
+              },
+              "composedMarketPriceCp": 915700,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           },
           "absorbing-shield": {
@@ -264583,6 +265596,25 @@
             "source": {
               "file": "MAGICAL ARMOR TABLES.txt",
               "line": 95
+            },
+            "composition": {
+              "baseItemId": "armor:shield-heavy-steel",
+              "materialId": null,
+              "effectIds": [
+                "armor-enhancement-1"
+              ],
+              "baseFacts": {},
+              "manualOnly": false,
+              "unwiredAbilityText": "Once every two days, on command, it can disintegrate an object it touches, as the spell but requiring a melee touch attack;",
+              "reviewIds": [],
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 245
+              },
+              "composedMarketPriceCp": 117000,
+              "pricingReviewIds": [
+                "named-item-price-divergence"
+              ]
             }
           }
         },
@@ -376997,11 +378029,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sleep-arrow",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sleep-arrow/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/sleep-arrow/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sleep-arrow/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sleep-arrow/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sleep-arrow/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sleep-arrow/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/screaming-bolt": {
         "title": "Screaming bolt",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/screaming-bolt",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/screaming-bolt/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/screaming-bolt/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/screaming-bolt/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/screaming-bolt/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/screaming-bolt/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/screaming-bolt/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork": {
         "title": "Silver dagger, masterwork",
@@ -377009,11 +378063,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/silver-dagger-masterwork/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork": {
         "title": "Cold iron longsword, masterwork",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/cold-iron-longsword-masterwork/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/javelin-of-lightning": {
         "title": "Javelin of lightning",
@@ -377021,11 +378097,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/javelin-of-lightning",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/javelin-of-lightning/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/javelin-of-lightning/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/javelin-of-lightning/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/javelin-of-lightning/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/javelin-of-lightning/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/javelin-of-lightning/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow": {
         "title": "Slaying arrow",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/adamantine-dagger": {
         "title": "Adamantine dagger",
@@ -377033,11 +378131,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-dagger",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-dagger/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-dagger/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-dagger/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-dagger/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-dagger/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-dagger/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/adamantine-battleaxe": {
         "title": "Adamantine battleaxe",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-battleaxe",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-battleaxe/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow-greater": {
         "title": "Slaying arrow (greater)",
@@ -377045,11 +378165,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow-greater",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/slaying-arrow-greater/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/shatterspike": {
         "title": "Shatterspike",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shatterspike",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/shatterspike/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/shatterspike/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shatterspike/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/shatterspike/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/shatterspike/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shatterspike/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/dagger-of-venom": {
         "title": "Dagger of venom",
@@ -377057,11 +378199,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dagger-of-venom",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dagger-of-venom/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/dagger-of-venom/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dagger-of-venom/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dagger-of-venom/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dagger-of-venom/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dagger-of-venom/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/trident-of-warning": {
         "title": "Trident of warning",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-warning",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-warning/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/trident-of-warning/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-warning/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-warning/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/trident-of-warning/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-warning/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/assassin-s-dagger": {
         "title": "Assassin’s dagger",
@@ -377069,11 +378233,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/assassin-s-dagger",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/assassin-s-dagger/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/assassin-s-dagger/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/assassin-s-dagger/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/assassin-s-dagger/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/assassin-s-dagger/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/assassin-s-dagger/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/shifter-s-sorrow": {
         "title": "Shifter’s sorrow",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shifter-s-sorrow",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/shifter-s-sorrow/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/trident-of-fish-command": {
         "title": "Trident of fish command",
@@ -377081,11 +378267,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-fish-command",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-fish-command/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/trident-of-fish-command/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-fish-command/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-fish-command/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/trident-of-fish-command/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/trident-of-fish-command/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/flame-tongue": {
         "title": "Flame tongue",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/flame-tongue",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/flame-tongue/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/flame-tongue/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/flame-tongue/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/flame-tongue/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/flame-tongue/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/flame-tongue/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes": {
         "title": "Luck blade (0 wishes)",
@@ -377093,11 +378301,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-0-wishes/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/sword-of-subtlety": {
         "title": "Sword of subtlety",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-subtlety",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-subtlety/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-subtlety/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-subtlety/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-subtlety/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-subtlety/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-subtlety/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/sword-of-the-planes": {
         "title": "Sword of the planes",
@@ -377105,11 +378335,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-the-planes",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-the-planes/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-the-planes/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-the-planes/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-the-planes/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-the-planes/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-the-planes/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/nine-lives-stealer": {
         "title": "Nine lives stealer",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/nine-lives-stealer",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/nine-lives-stealer/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/nine-lives-stealer/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/nine-lives-stealer/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/nine-lives-stealer/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/nine-lives-stealer/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/nine-lives-stealer/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/sword-of-life-stealing": {
         "title": "Sword of life stealing",
@@ -377117,11 +378369,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-life-stealing",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sword-of-life-stealing/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/oathbow": {
         "title": "Oathbow",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/oathbow",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/oathbow/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/oathbow/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/oathbow/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/oathbow/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/oathbow/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/oathbow/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/mace-of-terror": {
         "title": "Mace of terror",
@@ -377129,11 +378403,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-terror",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-terror/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/mace-of-terror/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-terror/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-terror/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/mace-of-terror/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-terror/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/life-drinker": {
         "title": "Life-drinker",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/life-drinker",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/life-drinker/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/life-drinker/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/life-drinker/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/life-drinker/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/life-drinker/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/life-drinker/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/sylvan-scimitar": {
         "title": "Sylvan scimitar",
@@ -377141,11 +378437,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sylvan-scimitar",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sylvan-scimitar/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/sylvan-scimitar/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sylvan-scimitar/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sylvan-scimitar/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sylvan-scimitar/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sylvan-scimitar/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/rapier-of-puncturing": {
         "title": "Rapier of puncturing",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rapier-of-puncturing",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rapier-of-puncturing/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/sun-blade": {
         "title": "Sun blade",
@@ -377153,11 +378471,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sun-blade",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sun-blade/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/sun-blade/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sun-blade/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/sun-blade/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/sun-blade/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/sun-blade/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/frost-brand": {
         "title": "Frost brand",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/frost-brand",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/frost-brand/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/frost-brand/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/frost-brand/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/frost-brand/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/frost-brand/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/frost-brand/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/dwarven-thrower": {
         "title": "Dwarven thrower",
@@ -377165,11 +378505,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-thrower",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-thrower/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/dwarven-thrower/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-thrower/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-thrower/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dwarven-thrower/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-thrower/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-1-wish": {
         "title": "Luck blade (1 wish)",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-1-wish",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-1-wish/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/mace-of-smiting": {
         "title": "Mace of smiting",
@@ -377177,11 +378539,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-smiting",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-smiting/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/mace-of-smiting/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-smiting/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-smiting/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/mace-of-smiting/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mace-of-smiting/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes": {
         "title": "Luck blade (2 wishes)",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-2-wishes/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/holy-avenger": {
         "title": "Holy avenger",
@@ -377189,11 +378573,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/holy-avenger",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/holy-avenger/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/holy-avenger/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/holy-avenger/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/holy-avenger/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/holy-avenger/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/holy-avenger/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes": {
         "title": "Luck blade (3 wishes)",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/luck-blade-3-wishes/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/mithral-shirt": {
         "title": "Mithral shirt",
@@ -377201,11 +378607,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-shirt",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-shirt/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-shirt/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-shirt/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-shirt/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-shirt/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-shirt/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/dragonhide-plate": {
         "title": "Dragonhide plate",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dragonhide-plate",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dragonhide-plate/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dragonhide-plate/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dragonhide-plate/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dragonhide-plate/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dragonhide-plate/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dragonhide-plate/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/elven-chain": {
         "title": "Elven chain",
@@ -377213,11 +378641,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/elven-chain",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/elven-chain/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/elven-chain/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/elven-chain/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/elven-chain/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/elven-chain/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/elven-chain/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/rhino-hide": {
         "title": "Rhino hide",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rhino-hide",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/rhino-hide/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/rhino-hide/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rhino-hide/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/rhino-hide/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/rhino-hide/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/rhino-hide/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/adamantine-breastplate": {
         "title": "Adamantine breastplate",
@@ -377225,11 +378675,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-breastplate",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-breastplate/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-breastplate/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-breastplate/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-breastplate/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/adamantine-breastplate/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/adamantine-breastplate/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/dwarven-plate": {
         "title": "Dwarven plate",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-plate",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-plate/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dwarven-plate/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-plate/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-plate/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/dwarven-plate/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/dwarven-plate/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/banded-mail-of-luck": {
         "title": "Banded mail of luck",
@@ -377237,11 +378709,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/banded-mail-of-luck",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/banded-mail-of-luck/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/celestial-armor": {
         "title": "Celestial armor",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/celestial-armor",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/celestial-armor/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/celestial-armor/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/celestial-armor/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/celestial-armor/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/celestial-armor/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/celestial-armor/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep": {
         "title": "Plate armor of the deep",
@@ -377249,11 +378743,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/plate-armor-of-the-deep/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/breastplate-of-command": {
         "title": "Breastplate of command",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/breastplate-of-command",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/breastplate-of-command/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/breastplate-of-command/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/breastplate-of-command/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/breastplate-of-command/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/breastplate-of-command/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/breastplate-of-command/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed": {
         "title": "Mithral full plate of speed",
@@ -377261,11 +378777,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-full-plate-of-speed/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/demon-armor": {
         "title": "Demon armor",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/demon-armor",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/demon-armor/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/demon-armor/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/demon-armor/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/demon-armor/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/demon-armor/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/demon-armor/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/darkwood-buckler": {
         "title": "Darkwood buckler",
@@ -377273,11 +378811,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-buckler",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-buckler/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/darkwood-buckler/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-buckler/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-buckler/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/darkwood-buckler/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-buckler/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/darkwood-shield": {
         "title": "Darkwood shield",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-shield/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/darkwood-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/darkwood-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/darkwood-shield/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/mithral-heavy-shield": {
         "title": "Mithral heavy shield",
@@ -377285,11 +378845,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-heavy-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/mithral-heavy-shield/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/caster-s-shield": {
         "title": "Caster’s shield",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/caster-s-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/caster-s-shield/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/caster-s-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/caster-s-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/caster-s-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/caster-s-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/caster-s-shield/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/spined-shield": {
         "title": "Spined shield",
@@ -377297,11 +378879,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/spined-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/spined-shield/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/spined-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/spined-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/spined-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/spined-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/spined-shield/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/lion-s-shield": {
         "title": "Lion’s shield",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/lion-s-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/lion-s-shield/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/lion-s-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/lion-s-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/lion-s-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/lion-s-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/lion-s-shield/composition/baseFacts"
       },
       "inventory.magicItemCreation/pricing/specificItemsById/winged-shield": {
         "title": "Winged shield",
@@ -377309,11 +378913,33 @@
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/winged-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/winged-shield/source"
       },
+      "inventory.magicItemCreation/pricing/specificItemsById/winged-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/winged-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/winged-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/winged-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/winged-shield/composition/baseFacts"
+      },
       "inventory.magicItemCreation/pricing/specificItemsById/absorbing-shield": {
         "title": "Absorbing shield",
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/absorbing-shield",
         "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/absorbing-shield/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/absorbing-shield/composition": {
+        "title": "Composition",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/absorbing-shield/composition",
+        "sourcePath": "/inventory/magicItemCreation/pricing/specificItemsById/absorbing-shield/composition/source"
+      },
+      "inventory.magicItemCreation/pricing/specificItemsById/absorbing-shield/composition/baseFacts": {
+        "title": "Base facts",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/pricing/specificItemsById/absorbing-shield/composition/baseFacts"
       },
       "inventory.magicItemCreation/recipesById": {
         "title": "Recipes by id",

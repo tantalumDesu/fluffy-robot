@@ -1389,13 +1389,25 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    double-weapon per-head crafting transactions (preview blocks selection), and ammunition batches.
    Composed-loot sale now honors a recorded `marketPriceCp`.
 2. Upgrade pricing of the difference and per-head double-weapon crafting transactions.
-3. Named arms/armor effects: all 54 `specificItemsById` entries are `reference` status — ownable,
-   priced, never executable.
-4. 18 arms/armor abilities are reference-only (animated, arrow catching/ deflection, bashing,
+3. ~~Named arms/armor effects: all 54 `specificItemsById` entries are `reference` status — ownable,
+   priced, never executable.~~ **Landed 2026-12-03:** every row now carries a prose-anchored
+   `composition` (base item, material, typed effects) with the row's listed market price kept as the
+   canon value and composed-quote divergences recorded, never reconciled; `register_specific_item`
+   registers them cost-free through the loot preview as composed definitions carrying
+   `specificItemId` and the unwired ability text. The pricing rows keep `reference` status — they
+   are market rows, not catalog definitions; executability flows through the compositions. Four
+   single-ammunition rows (sleep arrow, slaying arrows, screaming bolt) refuse until a
+   single-instance ammunition base is wired; the javelin of lightning registers manual-only with
+   nothing auto-applied.
+4. ~~18 arms/armor abilities are reference-only (animated, arrow catching/ deflection, bashing,
    blinding, etherealness, the fortification and SR family records, glamered, reflecting, undead
-   controlling, wild, brilliant energy, dancing, defending, ki focus, returning, spell storing).
-   These catalog family entries are reference-only; separately, `item_combat.py` provides
-   fortification profiles and a percentage check for critical-hit and sneak-attack extra damage.
+   controlling, wild, brilliant energy, dancing, defending, ki focus, returning, spell storing).~~
+   **Landed 2026-12-03:** the 16 special abilities are typed `combatProfile` payloads with prose
+   guards and construction-line prerequisite spells; the two generic prose rows (fortification,
+   spell resistance) stay reference-only tier selectors via `tierVariantsById` over their typed
+   tiers. Ki focus requires a monk creator and spell storing a 12th-level creator (new composition
+   checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
+   critical-hit and sneak-attack extra damage.
 5. 219 wondrous items beyond the 81 typed families.
 6. Scrolls: single inscription per entry only; decipher/CL checks and mishaps are caller-confirmed,
    not automated; multi-spell scrolls are modeled in the count table but not as spendable entries.

@@ -1160,6 +1160,16 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   a monk creator; spell storing requires a 12th-level creator. The remaining world effects are
   visible payload shapes (`dance`, `storedSpell`, `kiFocus`, `returns`, brilliant energy's AC
   interaction) for typed consumers to pick up — not yet automated.
+  - **Named specific arms and armor:** Every market row in
+    `magicItemCreation.pricing.specificItemsById` carries a prose-anchored `composition`. Grant one
+    with `register_magic_item(..., specific_id='flame-tongue')` or `register_specific_item(...)`:
+    the composition validates through the loot preview, and the definition carries the row's listed
+    market price (the canon sale basis — composed quotes that disagree are recorded as
+    `named-item-price-divergence`, never reconciled), the `specificItemId`, and the
+    `unwiredAbilityText` naming the powers no engine automates. Material pieces compose from the
+    typed materials with caller-attested base facts; composed definitions honor an attested
+    `masterwork` base fact. Four single-ammunition rows refuse until a single-instance base is
+    wired; the javelin of lightning registers manual-only.
 
 - **Cost-free grants:** `tools.magic_item_grants.register_magic_item` is the one no-purchase entry
   point for adding magical loot or owned items: composed selections route to validated loot

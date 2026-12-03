@@ -3,10 +3,10 @@ import re
 
 if __package__:
     from .magic_item_prices import price_catalog
-    from .magic_item_traits import bind_traits
+    from .magic_item_traits import bind_traits, bind_specific_compositions
 else:
     from magic_item_prices import price_catalog
-    from magic_item_traits import bind_traits
+    from magic_item_traits import bind_traits, bind_specific_compositions
 
 
 def catalog(lines, source, slug, items):
@@ -144,7 +144,7 @@ def catalog(lines, source, slug, items):
                 if 'armor:' + key in items])
     bind_traits(effects, slug)
     pricing = price_catalog(lines, source, slug, items, effects, caps)
-    return dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,
+    creation = dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,
                 limits=dict(effectiveBonusCapByKind=caps,
                             actualBonusCapByKind={'weapon': int(weapon_actual[1]), 'armor': int(armor_actual[1]),
                                                   'shield': int(armor_actual[1])},
@@ -157,3 +157,5 @@ def catalog(lines, source, slug, items):
                               spendTiming='at-start', oneItemAtATime=True, switchWastesMaterials=True,
                               sources=[economy_source, time_source, days_source, double_source,
                                        xp_component_source, potion_source, spend_source, one_item_source]))
+    bind_specific_compositions(creation, items, lines, source)
+    return creation
