@@ -459,6 +459,86 @@ def detonate_remaining_beads(core, inventory, encounter, actor_id, instance_id, 
     return updated, spent, receipt
 
 
+def strike_chime(core, inventory, encounter, actor_id, instance_id, *, attempt_id, confirmed_action):
+    """Strike a chime of opening; one locking form per sounding, ten per chime.
+
+    Canon: the chime must be pointed at a visible, known target; in 1 round
+    the lock is unlocked (one form of locking per sounding), it dispels hold
+    portal or arcane lock cast by a wizard below 15th, silence negates it,
+    and a brand-new chime works ten times before cracking. The opening itself
+    is caller-adjudicated; the transaction spends the use.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the striking actor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('chimeProfile')
+    if not profile:
+        raise ValueError('A supported chime is required')
+    uses = item['state'].get('remainingUses', profile['totalUses'])
+    if uses <= 0:
+        raise ValueError('The chime has cracked: no uses remain')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('The chime must be carried by the striking actor')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent striking the chime')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['remainingUses'] = uses - 1
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   usesRemaining=uses - 1, action=confirmed_action,
+                   facts=dict(profile['facts']), status='struck')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def detach_patch(core, inventory, encounter, actor_id, instance_id, *, attempt_id, patch_index,
+                 confirmed_action='free'):
+    """Detach one robe-of-useful-items patch; item patches become real items.
+
+    Canon: only the wearer sees, recognizes, and detaches patches; one patch
+    detaches per round and detaching causes it to become the actual item. The
+    engine detaches only the standard patches that map to exact catalog items;
+    the special mirror and every rolled extra patch resolve caller-side. The
+    detachment action is free (one per round is the stated limit).
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('patchProfile')
+    if not profile:
+        raise ValueError('A supported patch robe is required')
+    patches = item['state'].get('patches')
+    if patches is None:
+        patches = [dict(patchId=p['patchId'], itemId=p['itemId'], resolution=p['resolution'])
+                   for p in profile['standardPatches'] for _ in range(p['count'])]
+    if not 0 <= patch_index < len(patches):
+        raise ValueError('Choose a valid patch index')
+    patch = patches[patch_index]
+    if patch['resolution'] != 'supported-workflow':
+        raise ValueError('This patch resolves caller-side: ' + patch['patchId'])
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the robe can detach a patch')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['patches'] = [
+        dict(p) for i, p in enumerate(patches) if i != patch_index]
+    from .item_custody import add_item
+    updated, new_key = add_item(core, updated, patch['itemId'],
+                                dict(kind='carrier', actorId=actor_id), owner_id=actor_id)
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   patchId=patch['patchId'], patchItemId=patch['itemId'],
+                   spawnedItemInstanceId=new_key, patchesRemaining=len(patches) - 1,
+                   status='detached')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
 def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, attempt_id, slot_id,
                       spell_slots, day_id, confirmed_action):
     """Recall one prepared-and-cast spell through a pearl of power.

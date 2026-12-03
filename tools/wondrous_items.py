@@ -33,6 +33,7 @@ BOOKS = dict(zip(('manual-of-gainful-exercise', 'manual-of-quickness-in-action',
 
 
 def link_wondrous(catalogue, items, lines, source, slug):
+    items_catalog = items
     text = lines(PROSE)
     headings = {slug(line.split(':', 1)[0]): (i, line) for i, line in enumerate(text, 1)
                 if re.match(r'^[A-Z][^:.]{2,95}:', line)}
@@ -168,6 +169,62 @@ def link_wondrous(catalogue, items, lines, source, slug):
             item['pairedWear'] = dict(pieceCount=2, tooltipId='goggles-of-night-pair',
                 summary='The two opaque lenses are equipped together in the face slot; darkvision applies once both are worn. Carrying or removing the pair grants nothing. Partial wear has no transcribed rule, so it requires table confirmation.',
                 partialWearResolution='table-confirmed')
+            item['resolution'] = 'supported-workflow'
+        elif section == 'chime-of-opening':
+            # The per-sounding rules sit in the paragraph after the heading.
+            after = headings[section][0]
+            rules = next((text[j] for j in range(after, len(text))
+                          if 'A brand-new chime' in text[j]), '')
+            if ('automatically dispels a hold portal spell' not in description
+                    or 'A brand-new chime can be used a total of ten times' not in rules
+                    or 'Each sounding only opens one form of locking' not in rules
+                    or 'in 1 round the target lock is unlocked' not in rules
+                    or 'A silence spell negates the power' not in rules):
+                raise ValueError('Chime of opening source changed')
+            item['chimeProfile'] = dict(
+                totalUses=10,
+                facts=dict(oneLockFormPerSounding=True, effectLandsIn=dict(unit='round', amount=1),
+                           targetMustBeVisible=True, silenceNegates=True,
+                           dispels=['hold-portal', 'arcane-lock-caster-below-15th'],
+                           openingResolution='caller-adjudicated'),
+                source=source(PROSE, line=headings[section][0]))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'efficient-quiver':
+            if ('up to sixty objects of the same general size and shape as an arrow' not in description
+                    or 'up to eighteen objects of the same general size and shape as a javelin' not in description
+                    or 'as many as six objects of the same general size and shape as a bow' not in description
+                    or 'weighs the same no matter' not in description):
+                raise ValueError('Efficient quiver source changed')
+            item['weightLb'] = 2
+            item['containerProfile'] = dict(
+                compartments=[
+                    dict(compartmentId='arrow', shape='arrow', contentsCountLimit=60),
+                    dict(compartmentId='javelin', shape='javelin', contentsCountLimit=18),
+                    dict(compartmentId='bow', shape='bow', contentsCountLimit=6)],
+                contentsCountTowardCarriedWeight=False,
+                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
+        elif section == 'robe-of-useful-items':
+            # The twelve standard patches map to exact catalog items where one
+            # exists; the robe's special mirror and every rolled extra patch
+            # stay caller-adjudicated. new_robe_patches rolls 4d4 extras.
+            standard = [('dagger', 'weapon:dagger'), ('bullseye-lantern', 'gear:lantern-bullseye'),
+                        ('mirror', None), ('pole', 'gear:pole-10-ft'),
+                        ('hempen-rope', 'gear:rope-hemp-50-ft'), ('sack', 'gear:sack-empty')]
+            texts = {'dagger': 'Dagger', 'bullseye-lantern': 'Bullseye lantern (filled and lit)',
+                     'mirror': 'Mirror (a highly polished 2-foot-by-4-foot steel mirror)',
+                     'pole': 'Pole (10-foot length)', 'hempen-rope': 'Hempen rope (50-foot coil)',
+                     'sack': 'Sack'}
+            for _, item_ref in standard:
+                if item_ref and item_ref not in items_catalog:
+                    raise ValueError(f'Robe of useful items patch item missing: {item_ref}')
+            if 'One patch can be detached each round' not in description:
+                raise ValueError('Robe of useful items source changed')
+            item['patchProfile'] = dict(
+                standardPatches=[dict(patchId=pid, text=texts[pid], itemId=item_ref,
+                                      count=2, resolution='supported-workflow' if item_ref
+                                      else 'caller-adjudicated') for pid, item_ref in standard],
+                onePatchPerRound=True, removedPatchesCannotBeReplaced=True,
+                source=source(PROSE, line=headings[section][0]))
             item['resolution'] = 'supported-workflow'
         elif section == 'necklace-of-fireballs':
             # Bead strengths and counts come from the traditional-combinations

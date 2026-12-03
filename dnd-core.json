@@ -217939,7 +217939,33 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 436
         },
-        "descriptionFamilyId": "efficient-quiver"
+        "descriptionFamilyId": "efficient-quiver",
+        "weightLb": 2,
+        "containerProfile": {
+          "compartments": [
+            {
+              "compartmentId": "arrow",
+              "shape": "arrow",
+              "contentsCountLimit": 60
+            },
+            {
+              "compartmentId": "javelin",
+              "shape": "javelin",
+              "contentsCountLimit": 18
+            },
+            {
+              "compartmentId": "bow",
+              "shape": "bow",
+              "contentsCountLimit": 6
+            }
+          ],
+          "contentsCountTowardCarriedWeight": false,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 436
+          },
+          "resolution": "reference-only"
+        }
       },
       "magic:wondrous:amulet-of-natural-armor-1": {
         "id": "magic:wondrous:amulet-of-natural-armor-1",
@@ -218288,12 +218314,33 @@
         "name": "Chime of opening",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 234
         },
-        "descriptionFamilyId": "chime-of-opening"
+        "descriptionFamilyId": "chime-of-opening",
+        "chimeProfile": {
+          "totalUses": 10,
+          "facts": {
+            "oneLockFormPerSounding": true,
+            "effectLandsIn": {
+              "unit": "round",
+              "amount": 1
+            },
+            "targetMustBeVisible": true,
+            "silenceNegates": true,
+            "dispels": [
+              "hold-portal",
+              "arcane-lock-caster-below-15th"
+            ],
+            "openingResolution": "caller-adjudicated"
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 234
+          }
+        }
       },
       "magic:wondrous:horseshoes-of-speed": {
         "id": "magic:wondrous:horseshoes-of-speed",
@@ -219270,12 +219317,64 @@
         "name": "Robe of useful items",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1050
         },
-        "descriptionFamilyId": "robe-of-useful-items"
+        "descriptionFamilyId": "robe-of-useful-items",
+        "patchProfile": {
+          "standardPatches": [
+            {
+              "patchId": "dagger",
+              "text": "Dagger",
+              "itemId": "weapon:dagger",
+              "count": 2,
+              "resolution": "supported-workflow"
+            },
+            {
+              "patchId": "bullseye-lantern",
+              "text": "Bullseye lantern (filled and lit)",
+              "itemId": "gear:lantern-bullseye",
+              "count": 2,
+              "resolution": "supported-workflow"
+            },
+            {
+              "patchId": "mirror",
+              "text": "Mirror (a highly polished 2-foot-by-4-foot steel mirror)",
+              "itemId": null,
+              "count": 2,
+              "resolution": "caller-adjudicated"
+            },
+            {
+              "patchId": "pole",
+              "text": "Pole (10-foot length)",
+              "itemId": "gear:pole-10-ft",
+              "count": 2,
+              "resolution": "supported-workflow"
+            },
+            {
+              "patchId": "hempen-rope",
+              "text": "Hempen rope (50-foot coil)",
+              "itemId": "gear:rope-hemp-50-ft",
+              "count": 2,
+              "resolution": "supported-workflow"
+            },
+            {
+              "patchId": "sack",
+              "text": "Sack",
+              "itemId": "gear:sack-empty",
+              "count": 2,
+              "resolution": "supported-workflow"
+            }
+          ],
+          "onePatchPerRound": true,
+          "removedPatchesCannotBeReplaced": true,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1050
+          }
+        }
       },
       "magic:wondrous:boat-folding": {
         "id": "magic:wondrous:boat-folding",
@@ -349680,6 +349779,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:efficient-quiver",
         "sourcePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/source"
       },
+      "inventory.itemsById/magic:wondrous:efficient-quiver/containerProfile": {
+        "title": "Container profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/containerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/containerProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:amulet-of-natural-armor-1": {
         "title": "Amulet of natural armor +1",
         "kind": "reference",
@@ -349816,6 +349921,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:chime-of-opening",
         "sourcePath": "/inventory/itemsById/magic:wondrous:chime-of-opening/source"
+      },
+      "inventory.itemsById/magic:wondrous:chime-of-opening/chimeProfile": {
+        "title": "Chime profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chime-of-opening/chimeProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:chime-of-opening/chimeProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:chime-of-opening/chimeProfile/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chime-of-opening/chimeProfile/facts"
+      },
+      "inventory.itemsById/magic:wondrous:chime-of-opening/chimeProfile/facts/effectLandsIn": {
+        "title": "Effect lands in",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chime-of-opening/chimeProfile/facts/effectLandsIn"
       },
       "inventory.itemsById/magic:wondrous:horseshoes-of-speed": {
         "title": "Horseshoes of speed",
@@ -350135,6 +350256,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:robe-of-useful-items",
         "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-useful-items/source"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-useful-items/patchProfile": {
+        "title": "Patch profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-useful-items/patchProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-useful-items/patchProfile/source"
       },
       "inventory.itemsById/magic:wondrous:boat-folding": {
         "title": "Boat, folding",
