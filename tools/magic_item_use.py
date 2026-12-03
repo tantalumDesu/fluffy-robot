@@ -338,6 +338,51 @@ def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, atte
     return updated, spent, effect
 
 
+def use_salve(core, inventory, encounter, actor_id, instance_id, *, attempt_id, mode_id,
+              delivery, confirmed_action):
+    """Apply one dose of a multi-application salve; effects resolve caller-side.
+
+    Canon (restorative ointment): a jar contains five applications; placed on
+    a poisoned wound or swallowed it detoxifies poison as neutralize poison,
+    applied to a diseased area it removes disease, rubbed on a wound it cures
+    1d8+5 damage as cure light wounds. The transaction spends one application
+    and records the confirmed mode, delivery and the caller-side resolution
+    facts (spell equivalent, cure amount) in the receipt. The action timing is
+    not specified by the text, so the caller confirms it.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the applying actor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('salveProfile')
+    if not profile:
+        raise ValueError('A supported salve is required')
+    applications = item['state'].get('applications', profile['applications'])
+    if applications <= 0:
+        raise ValueError('The salve has no applications remaining')
+    mode = next((m for m in profile['modes'] if m['modeId'] == mode_id), None)
+    if not mode:
+        raise ValueError('Confirm a mode from the item description')
+    if delivery not in profile['delivery']:
+        raise ValueError('Confirm a delivery the item description names')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('The salve must be carried by the applying actor')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent applying the salve')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['applications'] = applications - 1
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   modeId=mode_id, appliedTo=mode['appliedTo'], delivery=delivery,
+                   action=confirmed_action, applicationsRemaining=applications - 1,
+                   spellEquivalent=mode['spellEquivalent'], cures=mode.get('cures'),
+                   effectResolution=mode['effectResolution'], status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
 def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, attempt_id, slot_id,
                       spell_slots, day_id, confirmed_action):
     """Recall one prepared-and-cast spell through a pearl of power.

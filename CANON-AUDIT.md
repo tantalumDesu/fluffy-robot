@@ -1419,8 +1419,12 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    a `keyAbility` requires — the resolver supplies each skill's key ability to the matcher), lens of
    detection (+5 Search possessed; tracking Survival unwired), robe of eyes (+10 Search and Spot;
    senses and gaze powers unwired), mantle of faith (worn damage-reduction grant, DR 5/evil), and
-   the pale green ioun stone (four competence family grants on the confirmed orbit). 192
-   reference-only wondrous items remain, each with a recorded reason or a per-family design need.
+   the pale green ioun stone (four competence family grants on the confirmed orbit), goggles of
+   night (a senses grant: darkvision 60 ft folded into the wearer's highest rating, paired lenses),
+   and restorative ointment (`use_salve`: five stated applications, three prose modes, apply or
+   swallow delivery, per-application receipts with the spell equivalent and cure amount for
+   caller-side resolution). 190 reference-only wondrous items remain, each with a recorded reason or
+   a per-family design need.
 6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
    caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
    spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers

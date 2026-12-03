@@ -218560,12 +218560,44 @@
         "name": "Restorative ointment",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 988
         },
-        "descriptionFamilyId": "restorative-ointment"
+        "descriptionFamilyId": "restorative-ointment",
+        "salveProfile": {
+          "applications": 5,
+          "delivery": [
+            "apply",
+            "swallow"
+          ],
+          "modes": [
+            {
+              "modeId": "neutralize-poison",
+              "appliedTo": "a poisoned wound, or swallowed",
+              "spellEquivalent": "neutralize-poison",
+              "effectResolution": "caller-adjudicated"
+            },
+            {
+              "modeId": "remove-disease",
+              "appliedTo": "a diseased area",
+              "spellEquivalent": "remove-disease",
+              "effectResolution": "caller-adjudicated"
+            },
+            {
+              "modeId": "cure-wounds",
+              "appliedTo": "a wound",
+              "spellEquivalent": "cure-light-wounds",
+              "cures": "1d8+5",
+              "effectResolution": "caller-adjudicated"
+            }
+          ],
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 988
+          }
+        }
       },
       "magic:wondrous:marvelous-pigments": {
         "id": "magic:wondrous:marvelous-pigments",
@@ -219807,12 +219839,31 @@
         "name": "Goggles of night",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 604
         },
-        "descriptionFamilyId": "goggles-of-night"
+        "descriptionFamilyId": "goggles-of-night",
+        "allowedSlotIds": [
+          "face"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "senses",
+              "darkvisionFt": 60,
+              "id": "magic:wondrous:goggles-of-night:senses"
+            }
+          }
+        ],
+        "pairedWear": {
+          "pieceCount": 2,
+          "tooltipId": "goggles-of-night-pair",
+          "summary": "The two opaque lenses are equipped together in the face slot; darkvision applies once both are worn. Carrying or removing the pair grants nothing. Partial wear has no transcribed rule, so it requires table confirmation.",
+          "partialWearResolution": "table-confirmed"
+        }
       },
       "magic:wondrous:golem-manual-clay": {
         "id": "magic:wondrous:golem-manual-clay",
@@ -349634,6 +349685,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:restorative-ointment",
         "sourcePath": "/inventory/itemsById/magic:wondrous:restorative-ointment/source"
       },
+      "inventory.itemsById/magic:wondrous:restorative-ointment/salveProfile": {
+        "title": "Salve profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:restorative-ointment/salveProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:restorative-ointment/salveProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:marvelous-pigments": {
         "title": "Marvelous pigments",
         "kind": "reference",
@@ -350133,6 +350190,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:goggles-of-night",
         "sourcePath": "/inventory/itemsById/magic:wondrous:goggles-of-night/source"
+      },
+      "inventory.itemsById/magic:wondrous:goggles-of-night/pairedWear": {
+        "title": "Paired wear",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:goggles-of-night/pairedWear",
+        "textPath": "/inventory/itemsById/magic:wondrous:goggles-of-night/pairedWear/summary"
       },
       "inventory.itemsById/magic:wondrous:golem-manual-clay": {
         "title": "Golem manual, clay",

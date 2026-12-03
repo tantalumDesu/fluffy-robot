@@ -196,21 +196,28 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    the attack-roll grant rides manufactured attack lines, and natural-weapon attack totals consuming
    attack-roll modifiers remains a documented engine boundary). The handy haversack records its
    three compartment capacities and its contents-don't-count rule in a `containerProfile` but stays
-   reference-only like the bags of holding (container weight aggregation is separate work). 192
-   reference-only wondrous items remain. Deliberately kept reference for now, with the reason:
-   bracers of archery (bow-conditional attack bonuses need weapon-context requires in the modifier
-   matcher), cloak of arachnida (web immunity and spider climb have no typed vocabulary), belt of
-   dwarvenkind (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of
-   slipperiness (per-flask consumption is unstated — not invented), unguent of timelessness
-   (object-targeted, not a personal grant). The rest are unique-mechanic items (figurines, crystal
-   balls, carpets, bags, feather tokens, necklaces of fireballs and so on) needing their own
-   per-family designs. Also kept reference here: bracers of archery lesser/greater (the competence
-   bonus is gated on _pre-existing_ bow proficiency and the bracers themselves grant proficiency —
-   neither conditional nor proficiency-granting has typed vocabulary), robe of the archmagi
-   (wearer-class gate and alignment-mismatch negative levels), orange ioun prism (+1 caster level
-   has no grant vocabulary), dark blue rhomboid (Alertness is a feat grant), the sustaining and
-   absorbing ioun stones, and the pearly white spindle (no sustenance, absorption, or regeneration
-   vocabulary).
+   reference-only like the bags of holding (container weight aggregation is separate work). **Fourth
+   slice, same day**: goggles of night introduce a senses grant — darkvision 60 ft as a worn
+   face-slot grant the sheet resolver folds into the highest darkvision rating (a dwarf's natural 60
+   ft is never lowered, and removing the goggles removes the sense), with the paired-lens
+   presentation — and restorative ointment is typed as a multi-application salve (`use_salve` in
+   `tools/magic_item_use.py`): five stated applications, the three prose modes (neutralize poison
+   placed-or-swallowed, remove disease applied, cure 1d8+5 as cure light wounds), apply-or-swallow
+   delivery, per-application receipts carrying the spell equivalent and cure amount for caller-side
+   resolution exactly like potion healing. 190 reference-only wondrous items remain. Deliberately
+   kept reference for now, with the reason: bracers of archery (bow-conditional attack bonuses need
+   weapon-context requires in the modifier matcher), cloak of arachnida (web immunity and spider
+   climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional bonuses), golem
+   manual (crafting-context bonus), salve of slipperiness (per-flask consumption is unstated — not
+   invented), unguent of timelessness (object-targeted, not a personal grant). The rest are
+   unique-mechanic items (figurines, crystal balls, carpets, bags, feather tokens, necklaces of
+   fireballs and so on) needing their own per-family designs. Also kept reference here: bracers of
+   archery lesser/greater (the competence bonus is gated on _pre-existing_ bow proficiency and the
+   bracers themselves grant proficiency — neither conditional nor proficiency-granting has typed
+   vocabulary), robe of the archmagi (wearer-class gate and alignment-mismatch negative levels),
+   orange ioun prism (+1 caster level has no grant vocabulary), dark blue rhomboid (Alertness is a
+   feat grant), the sustaining and absorbing ioun stones, and the pearly white spindle (no
+   sustenance, absorption, or regeneration vocabulary).
 6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
    as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
    `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):

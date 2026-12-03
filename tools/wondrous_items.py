@@ -147,6 +147,43 @@ def link_wondrous(catalogue, items, lines, source, slug):
                                           'eyes when confronted by a creature with a gaze attack; a light '
                                           'or continual flame spell cast directly on it blinds it for '
                                           '1d3 minutes and a daylight spell for 2d4 minutes.')
+        elif section == 'goggles-of-night':
+            # Darkvision as a senses grant; the sheet resolver raises the
+            # wearer's rating to the highest granted value.
+            if ('60-foot darkvision' not in description
+                    or 'Both lenses must be worn' not in description):
+                raise ValueError('Goggles of night source changed')
+            item['allowedSlotIds'] = ['face']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='senses', darkvisionFt=60,
+                                            id=f'{item_id}:senses')))
+            item['pairedWear'] = dict(pieceCount=2, tooltipId='goggles-of-night-pair',
+                summary='The two opaque lenses are equipped together in the face slot; darkvision applies once both are worn. Carrying or removing the pair grants nothing. Partial wear has no transcribed rule, so it requires table confirmation.',
+                partialWearResolution='table-confirmed')
+            item['resolution'] = 'supported-workflow'
+        elif section == 'restorative-ointment':
+            # Five applications per jar (stated), three prose modes; the
+            # neutralize-poison, remove-disease and cure effects resolve
+            # caller-side exactly like potion healing, with the receipt
+            # carrying the spell equivalent and the cure amount.
+            if ('contains five applications' not in description
+                    or 'as neutralize poison' not in description
+                    or 'as remove disease' not in description
+                    or 'cures 1d8+5 points of damage (as cure light wounds)' not in description):
+                raise ValueError('Restorative ointment source changed')
+            item['salveProfile'] = dict(
+                applications=5,
+                delivery=['apply', 'swallow'],
+                modes=[
+                    dict(modeId='neutralize-poison', appliedTo='a poisoned wound, or swallowed',
+                         spellEquivalent='neutralize-poison', effectResolution='caller-adjudicated'),
+                    dict(modeId='remove-disease', appliedTo='a diseased area',
+                         spellEquivalent='remove-disease', effectResolution='caller-adjudicated'),
+                    dict(modeId='cure-wounds', appliedTo='a wound',
+                         spellEquivalent='cure-light-wounds', cures='1d8+5',
+                         effectResolution='caller-adjudicated')],
+                source=source(PROSE, line=headings[section][0]))
+            item['resolution'] = 'supported-workflow'
         elif section == 'mantle-of-faith':
             if 'damage reduction 5/evil' not in description:
                 raise ValueError('Mantle of faith source changed')

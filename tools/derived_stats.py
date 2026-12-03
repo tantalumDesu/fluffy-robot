@@ -37,7 +37,7 @@ from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_ros
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
 from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
                             equipment_keen_instances, modifier_total, natural_enhancement_grants,
-                            resolve_amount, spell_resistance_total)
+                            resolve_amount, spell_resistance_total, typed_effects)
 
 
 
@@ -511,6 +511,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
     effects.extend((effect, {}) for effect in racial_effects)
     senses = dict(class_senses, **racial_senses)
+    for effect, params, amount in typed_effects(effects, 'senses'):
+        if effect.get('darkvisionFt'):
+            senses['darkvisionFt'] = max(senses.get('darkvisionFt', 0), effect['darkvisionFt'])
+        if effect.get('lowLightVision'):
+            senses['lowLightVision'] = True
     class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
