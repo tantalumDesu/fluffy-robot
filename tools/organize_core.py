@@ -553,6 +553,12 @@ EFFECT_LEVEL_CORRECTIONS = {
     ('monk', 'ac-bonus'): {
         ('Armor Class', 'add Wisdom mod'): (1, ('MONK.txt', 'AC Bonus (Ex): When unarmored')),
     },
+    ('monk', 'bonus-feat'): {
+        ('Feats', 'Combat Reflexes'): (2, ('MONK.txt', 'At 2nd level, she may select either Combat Reflexes')),
+        ('Feats', 'Deflect Arrows'): (2, ('MONK.txt', 'At 2nd level, she may select either Combat Reflexes')),
+        ('Feats', 'Improved Disarm'): (6, ('MONK.txt', 'At 6th level, she may select either Improved Disarm')),
+        ('Feats', 'Improved Trip'): (6, ('MONK.txt', 'At 6th level, she may select either Improved Disarm')),
+    },
     ('paladin', 'smite-evil'): {
         ('Attack Rolls', 'add Charisma mod'): (1, ('PALADIN.txt', 'Smite Evil (Su): Once per day, a paladin may attempt to smite evil')),
         ('Attack Rolls', 'add Charisma bonus'): (1, ('PALADIN.txt', 'Smite Evil (Su): Once per day, a paladin may attempt to smite evil')),
@@ -585,6 +591,111 @@ REMOVE_EFFECT_ROWS = {
     ],
 }
 
+# Legacy effect rows needing wholesale replacement or removal. Keyed by
+# (class id, ability id), then by the (stat, display, direction) match key;
+# each value is (patch dict applied onto the matched row, or None to remove,
+# plus the source anchor proving the change). audit_core's
+# classAbilityBonusFeatLevelDrift and the pinned tests keep these honest.
+EFFECT_ROW_REPLACEMENTS = {
+    ('cleric', 'turn-or-rebuke-undead'): {
+        ('Turn Undead', '+2', 'bonus'): (dict(
+            stat='Turn Undead', detail='turning checks', amount=2, dice=None, display='+2',
+            unit=None, direction='bonus', bonusType=None, condition='against undead', state=None,
+            excerpt='A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on '
+                    'turning checks against undead.',
+            level=1, target={'type': 'check', 'check': 'turning'}, derivedBy='generator',
+            gates=[dict(kind='skill-use', polarity='requires', value='5+ ranks in Knowledge (religion)',
+                        raw='A cleric with 5 or more ranks in Knowledge (religion)', minRanks=5,
+                        skillId='knowledge', specialty='religion')]),
+            ('CLERIC.txt', 'A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks')),
+        ('Turn Undead', '+2', 'formula'): (None,
+            ('CLERIC.txt', 'A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks')),
+        ('Special Checks', '+2', 'bonus'): (None,
+            ('CLERIC.txt', 'A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks')),
+    },
+    ('paladin', 'turn-undead'): {
+        ('Turn Undead', 'uses class level', 'grant'): (dict(
+            display='turns as a cleric of three levels lower',
+            excerpt='She turns undead as a cleric of three levels lower would.'),
+            ('PALADIN.txt', 'She turns undead as a cleric of three levels lower')),
+    },
+    ('barbarian', 'damage-reduction'): {
+        ('Damage Reduction', 'subtract 1 per hit', 'set'): (None,
+            ('BARBARIAN.txt', 'At 7th level, a barbarian gains Damage Reduction')),
+        ('Damage Reduction', '+1 per 3 levels', 'formula'): (None,
+            ('BARBARIAN.txt', 'At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level)')),
+    },
+    ('fighter', 'bonus-feats'): {
+        ('Feats', "a bonus feat of the player's choice", 'grant'): (None,
+            ('FIGHTER.txt', 'At 1st level, a fighter gets a bonus combat-oriented feat')),
+    },
+    ('monk', 'bonus-feat'): {
+        ('Feats', 'Combat Reflexes', 'grant'): (dict(condition='class level 2'),
+            ('MONK.txt', 'At 2nd level, she may select either Combat Reflexes')),
+        ('Feats', 'Deflect Arrows', 'grant'): (dict(condition='class level 2'),
+            ('MONK.txt', 'At 2nd level, she may select either Combat Reflexes')),
+        ('Feats', 'Improved Disarm', 'grant'): (dict(condition='class level 6'),
+            ('MONK.txt', 'At 6th level, she may select either Improved Disarm')),
+        ('Feats', 'Improved Trip', 'grant'): (dict(condition='class level 6'),
+            ('MONK.txt', 'At 6th level, she may select either Improved Disarm')),
+    },
+    ('monk', 'fast-movement'): {
+        # The display-only pointer row is replaced by the typed ladder in
+        # class_ability_additions; the class table's Speed column is its source.
+        ('Speed', 'by level; see the Speed column of the class table', 'formula'): (None,
+            ('MONK.txt', 'Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed')),
+    },
+    ('sorcerer', 'familiar'): {
+        # The DC 15 Fortitude save applies only to a familiar's death or
+        # dismissal; the unconditioned duplicate row mistargets it.
+        ('Save DC', 'DC 15 Fortitude', 'set'): (None,
+            ('SORCERER.txt', 'If the familiar dies or is dismissed by the sorcerer')),
+    },
+    ('wizard', 'familiar'): {
+        ('Save DC', 'DC 15 Fortitude', 'set'): (None,
+            ('WIZARD.txt', 'If the familiar dies or is dismissed by the wizard')),
+    },
+    ('druid', 'wild-empathy'): {
+        # The -4 penalty applies only against magical beasts of animal-like Int.
+        ('Wild Empathy', '-4', 'penalty'): (dict(condition='magical beast with an Intelligence score of 1 or 2'),
+            ('DRUID.txt', 'but she takes a -4 penalty on the check')),
+    },
+    ('ranger', 'wild-empathy'): {
+        ('Wild Empathy', '-4', 'penalty'): (dict(condition='magical beast with an Intelligence score of 1 or 2'),
+            ('RANGER.txt', 'but he takes a -4 penalty on the check')),
+    },
+    ('paladin', 'smite-evil'): {
+        # The prose grants a Charisma bonus to the attack roll; the
+        # 'add Charisma mod' row duplicates it with a mangled display.
+        ('Attack Rolls', 'add Charisma mod', 'formula'): (None,
+            ('PALADIN.txt', 'She adds her Charisma bonus (if any) to her attack roll')),
+    },
+    ('paladin', 'special-mount'): {
+        # Both penalty rows carry the thirty-day mourning condition.
+        ('Attack Rolls', '-1', 'penalty'): (dict(
+                condition='During this thirty-day period, the paladin takes a -1 penalty '
+                          'on attack and weapon damage rolls'),
+            ('PALADIN.txt', 'During this thirty-day period, the paladin takes a -1 penalty')),
+    },
+    ('paladin', 'spells'): {
+        # Paladins cannot spontaneously cast; the prose states it outright.
+        ('Spells per Day', 'spontaneous conversion', 'grant'): (None,
+            ('PALADIN.txt', 'though she cannot lose a prepared spell to spontaneously cast a cure spell in its place')),
+    },
+    ('rogue', 'sneak-attack'): {
+        # The immunity targets critical hits; its mangled prose display said
+        # "critical hits is not vulnerable to sneak attacks".
+        ('Immunity', 'immune: critical hits is not vulnerable to sneak attacks', 'grant'):
+            (dict(display='immune: critical hits, is not vulnerable to sneak attacks',
+                  target={'type': 'immunity', 'to': 'critical hits'}),
+             ('ROGUE.txt', 'Any creature that is immune to critical hits is not vulnerable to sneak attacks')),
+    },
+    ('wizard', 'bonus-feats'): {
+        ('Feats', 'gains a bonus feat', 'grant'): (None,
+            ('WIZARD.txt', 'At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat')),
+    },
+}
+
 # Legacy effect rows tagged with the wrong state. Keyed like
 # EFFECT_LEVEL_CORRECTIONS, then by the excerpt prefix that identifies the row;
 # each fix carries the state the excerpt actually describes. audit_core's
@@ -609,8 +720,10 @@ def correct_effect_levels(record):
     for ability in record['abilities']:
         level_corrections = EFFECT_LEVEL_CORRECTIONS.get((record['id'], ability['id'])) or {}
         type_corrections = EFFECT_BONUS_TYPE_CORRECTIONS.get((record['id'], ability['id'])) or {}
+        state_corrections = EFFECT_STATE_CORRECTIONS.get((record['id'], ability['id'])) or {}
         removals = REMOVE_EFFECT_ROWS.get((record['id'], ability['id'])) or []
-        if level_corrections or type_corrections or removals:
+        replacements = EFFECT_ROW_REPLACEMENTS.get((record['id'], ability['id'])) or {}
+        if level_corrections or type_corrections or state_corrections or removals or replacements:
             text_cache = {}
             effects = []
             for effect in ability.get('effects') or ():
@@ -626,6 +739,19 @@ def correct_effect_levels(record):
                     bonus_type, (file, prefix) = type_correction
                     _correct_effect_anchor(text_cache, file, prefix, record['id'], ability['id'], 'bonus-type')
                     effect = dict(effect, bonusType=bonus_type)
+                for prefix, (state, (file, excerpt)) in state_corrections.items():
+                    if (effect.get('excerpt') or '').startswith(prefix):
+                        _correct_effect_anchor(text_cache, file, excerpt, record['id'], ability['id'], 'effect-state')
+                        effect = dict(effect, condition=state, state=state)
+                replacement = replacements.get((effect.get('stat'), effect.get('display'),
+                                                effect.get('direction')))
+                if replacement is not None:
+                    patch, (file, prefix) = replacement
+                    _correct_effect_anchor(text_cache, file, prefix, record['id'], ability['id'], 'row-replacement')
+                    if patch is not None:
+                        effect = dict(effect, **patch)
+                        effects.append(effect)
+                    continue
                 removed = False
                 for (stat, skill_id), (file, prefix) in removals:
                     target = effect.get('target') or {}
@@ -785,9 +911,8 @@ def bardic_music_additions():
     }
 
 
-def correct_bardic_music(record):
-    """Attach the typed bardic-music rows and duration facts to their abilities."""
-    additions = bardic_music_additions()
+def _attach_ability_additions(record, additions):
+    """Merge typed addition rows into their abilities, additions authoritative."""
     updated = []
     for ability in record['abilities']:
         addition = additions.get((record['id'], ability['id']))
@@ -807,6 +932,104 @@ def correct_bardic_music(record):
             ability = dict(ability, duration=addition['duration'])
         updated.append(ability)
     return dict(record, abilities=updated)
+
+
+def correct_bardic_music(record):
+    """Attach the typed bardic-music rows and duration facts to their abilities."""
+    return _attach_ability_additions(record, bardic_music_additions())
+
+
+def class_ability_additions():
+    """Typed rows for base-class facts the transcription left untyped, anchored."""
+    def anchor(file, sentence):
+        text = lines(file)
+        if not any(sentence in row for row in text):
+            raise ValueError(f'class-ability anchor missing: {sentence[:60]}')
+        return sentence
+
+    def row(**fields):
+        effect = dict(stat=None, detail=None, amount=None, dice=None, display=None, unit=None,
+                      direction='grant', bonusType=None, condition=None, state=None, excerpt=None,
+                      level=None, target={'type': 'feature'}, derivedBy='generator')
+        effect.update(fields)
+        return effect
+
+    additions = {}
+    fighter_first = 'At 1st level, a fighter gets a bonus combat-oriented feat in addition to the feat that any 1st-level character gets and the bonus feat granted to a human character.'
+    fighter_ladder = ('The fighter gains an additional bonus feat at 2nd level and every two fighter '
+                      'levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).')
+    additions[('fighter', 'bonus-feats')] = dict(effects=[
+        row(stat='Feats', display='bonus fighter feat', excerpt=anchor('FIGHTER.txt', fighter_first),
+            condition='class level 1', level=1) if level == 1 else
+        row(stat='Feats', display='bonus fighter feat', excerpt=anchor('FIGHTER.txt', fighter_ladder),
+            condition=f'class level {level}', level=1)
+        for level in (1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20)])
+    wizard_prose = ('At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such '
+                    'opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.')
+    additions[('wizard', 'bonus-feats')] = dict(effects=[
+        row(stat='Feats', display='bonus feat', excerpt=anchor('WIZARD.txt', wizard_prose),
+            condition=f'class level {level}', level=5)
+        for level in (5, 10, 15, 20)] + [
+        row(stat='Feats', display='choose a metamagic feat, an item creation feat, or Spell Mastery',
+            excerpt=anchor('WIZARD.txt', wizard_prose), level=5)])
+    additions[('monk', 'wholeness-of-body')] = dict(effects=[
+        row(stat='Hit Points', amount=2, display='2 x monk level per day', direction='formula',
+            level=7, target={'type': 'hit-points'}, excerpt=anchor(
+                'MONK.txt', 'She can heal a number of hit points of damage equal to twice her current monk level each day'))])
+    additions[('cleric', 'spontaneous-casting')] = dict(effects=[
+        row(stat='Spontaneous Casting', level=1,
+            display='lose a prepared non-domain spell to cast any cure spell of the same level or lower',
+            condition='good cleric or neutral cleric of a good deity', excerpt=anchor(
+                'CLERIC.txt', 'The cleric can "lose" any prepared spell that is not a domain spell in order '
+                'to cast any cure spell of the same spell level or lower'))])
+    ranger_increment = ('In addition, at each such interval, the bonus against any one favored enemy '
+                        '(including the one just selected, if so desired) increases by 2.')
+    additions[('ranger', 'favored-enemy')] = dict(effects=[
+        row(stat='Favored Enemy Bonus', amount=2, display='+2 to one favored enemy', direction='formula',
+            condition=f'class level {level}', level=1, excerpt=anchor('RANGER.txt', ranger_increment))
+        for level in (5, 10, 15, 20)])
+    monk_fast = 'Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.'
+    additions[('monk', 'fast-movement')] = dict(effects=[
+        row(stat='Speed', amount=10 * (level // 3), display=f'+{10 * (level // 3)} ft', unit='ft',
+            direction='bonus', bonusType='enhancement', condition=f'class level {level}', level=3,
+            target={'type': 'speed'}, excerpt=anchor('MONK.txt', monk_fast))
+        for level in (3, 6, 9, 12, 15, 18)])
+    additions[('rogue', 'opportunist')] = dict(effects=[
+        row(stat='Uses per Round', display='1 per round', amount=1, direction='set',
+            target={'type': 'uses', 'of': 'opportunist'}, excerpt=anchor(
+                'ROGUE.txt', 'Opportunist (Ex): Once per round, the rogue can make an attack of '
+                'opportunity against an opponent who has just been struck for damage in melee by another character.'))])
+    additions[('rogue', 'improved-uncanny-dodge')] = dict(effects=[
+        row(stat='Armor Class', display='cannot be flanked', direction='set', level=8,
+            target={'type': 'armor-class'}, excerpt=anchor(
+                'ROGUE.txt', 'A rogue of 8th level or higher can no longer be flanked.')),
+        row(stat='Sneak Attack', display='cannot be sneak attacked by flanking', direction='forbid', level=8,
+            target={'type': 'damage'}, condition='except by a rogue with at least four more rogue levels',
+            excerpt=anchor(
+                'ROGUE.txt', 'unless the attacker has at least four more rogue levels than the target does'))])
+    additions[('barbarian', 'improved-uncanny-dodge')] = dict(effects=[
+        row(stat='Armor Class', display='cannot be flanked', direction='set', level=5,
+            target={'type': 'armor-class'}, excerpt=anchor(
+                'BARBARIAN.txt', 'Improved Uncanny Dodge (Ex): At 5th level and higher, a barbarian can no longer be flanked.')),
+        row(stat='Sneak Attack', display='cannot be sneak attacked by flanking', direction='forbid', level=5,
+            target={'type': 'damage'}, condition='except by a rogue with at least four more rogue levels',
+            excerpt=anchor(
+                'BARBARIAN.txt', 'unless the attacker has at least four more rogue levels than the target has barbarian levels'))])
+    dr_ladder = 'At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level), this damage reduction rises by 1 point.'
+    additions[('barbarian', 'damage-reduction')] = dict(effects=[
+        row(stat='Damage Reduction', amount=1, display='1/—', direction='formula',
+            condition='class level 7', level=7, excerpt=anchor(
+                'BARBARIAN.txt', 'At 7th level, a barbarian gains Damage Reduction')) if level == 7 else
+        row(stat='Damage Reduction', amount=1 + (level - 7) // 3, display=f'{1 + (level - 7) // 3}/—',
+            direction='formula', condition=f'class level {level}', level=7,
+            excerpt=anchor('BARBARIAN.txt', dr_ladder))
+        for level in (7, 10, 13, 16, 19)])
+    return additions
+
+
+def correct_class_ability_additions(record):
+    """Attach the typed class-ability rows the transcription lacked."""
+    return _attach_ability_additions(record, class_ability_additions())
 
 
 def refresh_class_text(record):
@@ -1018,9 +1241,22 @@ def build(old):
         meta.pop(key, None)
     meta['schemaNote'] = 'Schema version 2; see integration-guide.md for consumer paths and README.md for automation boundaries. Campaign state is separate.'
     groups['mechanics']['lookups'] = {key: value for key, value in lookups.items() if key != 'bonusSpellsTable'}
+    # Bonus spells for spell levels above 9th (epic slots granted by Improved
+    # Spell Capacity) continue the same progression; the epic prose states the
+    # extension explicitly, so the corpus rule carries it for its consumers.
+    epic_prose = ('If the character has a high enough ability modifier to gain one or more bonus '
+                  'spells for this spell level, she also gains those bonus spells for this spell level.')
+    epic_lines = lines('EPIC FEATS.txt')
     for rule in groups['mechanics']['rules']:
         if rule['id'] == 'ability-modifiers-and-bonus-spells':
             rule['source'] = {key: value for key, value in rule['source'].items() if key != 'note'}
+            rule['mechanic']['epicExtension'] = dict(
+                condition='spell level above 9 (Improved Spell Capacity epic slots)',
+                formula='1 + floor((modifier - level) / 4)',
+                appliesWhen='modifier >= level',
+                prose=epic_prose,
+                source=source('EPIC FEATS.txt', line=next(
+                    i for i, row in enumerate(epic_lines, 1) if epic_prose in row)))
     # Keep the special-mount feature prose aligned with its class sources.
     refreshed = []
     for record in groups['progression']['classes']:
@@ -1034,7 +1270,7 @@ def build(old):
             record = dict(record, abilities=[dict(ability, description=description)
                 if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
         refreshed.append(attach_rage_mechanics(refresh_class_text(correct_bardic_music(
-            correct_effect_levels(correct_gained_levels(record))))))
+            correct_class_ability_additions(correct_effect_levels(correct_gained_levels(record)))))))
     groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}

@@ -84,11 +84,46 @@ def feat_slot_budget(core, class_id, spellcasting_level, ability_score, *, feat_
                        extra_slots=epic_slot_grants(feat_choices, class_id), specialization=specialization)
 
 
+def bonus_spell_ladder(core, modifier):
+    """Bonus spells by spell level for one ability modifier, from the corpus table.
+
+    Table: Ability Modifiers and Bonus Spells (RULES.txt) is the single source;
+    0-level never receives bonus spells. Spell levels above 9th (epic slots
+    from Improved Spell Capacity) and modifiers above the table's last row
+    (+17) continue the same progression, per the rule's epicExtension. Returns
+    {} for modifiers that cannot cast.
+    """
+    rule = next((rule for rule in core['mechanics']['rules']
+                 if rule['id'] == 'ability-modifiers-and-bonus-spells'), None)
+    if rule is None:
+        raise ValueError('Missing ability-modifiers-and-bonus-spells rule')
+    row = next((row for row in rule['table']['rows'] if row['modifier'] == modifier), None)
+    if row is not None and not row.get('canCast', False):
+        return {}
+    ladder = {}
+    if row is not None:
+        ladder = {level: count for level, count in enumerate(row['bonusSpells'])
+                  if level > 0 and count}
+    elif 'epicExtension' not in rule['mechanic']:
+        raise ValueError(f'No bonus-spell table row for modifier {modifier}')
+    for level in range(10, modifier + 1):
+        ladder[level] = 1 + (modifier - level) // 4
+    if row is None:
+        # Modifiers beyond the printed table keep granting bonus spells of
+        # every ordinary spell level they can cast.
+        for level in range(1, min(modifier, 9) + 1):
+            ladder[level] = 1 + (modifier - level) // 4
+    return ladder
+
+
 def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slots=None, specialization=None):
     """Return castable daily slots by (pool, level), for one effective casting class.
 
     Supply the bonus-slot-eligible ability score (not transient spell boosts).
     Extra slots are caller-validated grants such as Improved Spell Capacity.
+    A table cell of 0 gains only bonus spells; a dash (None in the corpus)
+    grants no slots of that level at all, bonus spells included. Domain spell
+    slots never receive bonus spells.
     """
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -103,11 +138,12 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
         raise ValueError('No slot progression row for this effective spellcasting level')
     result = {}
     mod = (ability_score - 10) // 2
+    bonus_by_level = bonus_spell_ladder(core, mod)
     for pool, field in (('regular', 'spellsPerDay'), ('domain', 'domainSpellsPerDay')):
         for level, base in enumerate(row.get(field, ()), casting['minSpellLevel']):
             if base is None or ability_score < 10 + level:
                 continue
-            bonus = (1 + (mod - level) // 4) if pool == 'regular' and level > 0 and mod >= level else 0
+            bonus = bonus_by_level.get(level, 0) if pool == 'regular' else 0
             if base + bonus:
                 result[pool, level] = base + bonus
     for level, quantity in (extra_slots or {}).items():
@@ -115,7 +151,7 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
             raise ValueError('Invalid extra slot grant')
         if quantity and ability_score >= 10 + level:
             # A newly unlocked spell level also receives its ability bonus once.
-            bonus = (1 + (mod - level) // 4) if ('regular', level) not in result and 0 < level <= mod else 0
+            bonus = bonus_by_level.get(level, 0) if ('regular', level) not in result and level > 0 else 0
             result['regular', level] = result.get(('regular', level), 0) + quantity + bonus
     if class_id == 'wizard' and specialization:
         profile = wizard_specialization(core, specialization.get('specialtySchoolId'), specialization.get('prohibitedSchoolIds', ()))

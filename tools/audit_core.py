@@ -195,6 +195,35 @@ def audit(core):
             for entry in ability.get('effects') or ():
                 if entry.get('detail') == 'this check' and (entry.get('target') or {}).get('type') == 'skill':
                     check_targeted_bonus_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+    # The bonus-spell table must match the progression it encodes: a castable
+    # modifier grants 1 + (modifier - level) // 4 bonus spells of each spell
+    # level it can cast (0-level never gains bonus spells), score below 10
+    # cannot cast at all, and the epic extension for spell levels above 9th
+    # states that same progression (EPIC FEATS.txt, Improved Spell Capacity).
+    bonus_spell_table_drift = []
+    bonus_spell_rule = next((rule for rule in rules if rule['id'] == 'ability-modifiers-and-bonus-spells'), None)
+    if bonus_spell_rule is None:
+        bonus_spell_table_drift.append('missing rule')
+    else:
+        extension = bonus_spell_rule['mechanic'].get('epicExtension') or {}
+        if extension.get('formula') != '1 + floor((modifier - level) / 4)':
+            bonus_spell_table_drift.append('epicExtension.formula')
+        if extension.get('appliesWhen') != 'modifier >= level':
+            bonus_spell_table_drift.append('epicExtension.appliesWhen')
+        if [row['modifier'] for row in bonus_spell_rule['table']['rows']] != list(range(-5, 18)):
+            bonus_spell_table_drift.append('rows')
+        for row in bonus_spell_rule['table']['rows']:
+            modifier = row['modifier']
+            if row.get('canCast') != (modifier >= 0):
+                bonus_spell_table_drift.append(f'modifier {modifier}: canCast')
+            cells = row.get('bonusSpells') or []
+            if len(cells) != 10:
+                bonus_spell_table_drift.append(f'modifier {modifier}: cells')
+                continue
+            for level in range(10):
+                expected = None if (level == 0 or modifier < level) else 1 + (modifier - level) // 4
+                if cells[level] != expected:
+                    bonus_spell_table_drift.append(f'modifier {modifier}: spell level {level}')
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
@@ -208,6 +237,7 @@ def audit(core):
         'classAbilityEffectLevelBeyondGained': effect_level_beyond_gained,
         'classAbilityBonusTypeExcerptDrift': bonus_type_excerpt_drift,
         'classAbilityCheckTargetedBonusDrift': check_targeted_bonus_drift,
+        'bonusSpellTableFormulaDrift': bonus_spell_table_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value

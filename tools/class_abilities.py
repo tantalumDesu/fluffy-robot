@@ -172,6 +172,12 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                           if a['id'] == 'diamond-soul'):
         effects.append(dict(id='class-ability:diamond-soul', operation='spell-resistance',
                             amount=10 + monk_level))
+    still_mind = next((a for a in _class(core, 'monk')['abilities'] if a['id'] == 'still-mind'), None)
+    if still_mind is not None and monk_level >= (still_mind.get('gainedLevel') or 3):
+        for effect in still_mind.get('effects') or ():
+            if effect.get('amount') and 'enchantment' in (effect.get('condition') or '').casefold():
+                effects.append(_modifier('save:will', effect['amount'],
+                                         requires={'saveAgainst': 'school:enchantment'}))
     duelist_level = class_levels.get('duelist', 0)
     if duelist_level:
         ability = next(a for a in _class(core, 'duelist')['abilities'] if a['id'] == 'improved-reaction')
