@@ -54,6 +54,7 @@ SHEET_INPUT_KEYS = (
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
     'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song', 'defensive_stance',
+    'max_hp', 'temporary_hp',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -72,7 +73,7 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
                             bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
-                            defensive_stance=False)
+                            defensive_stance=False, max_hp=None, temporary_hp=0)
 
 
 def sheet_inputs(**kwargs):
@@ -96,6 +97,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
     merged = sheet_inputs(**{**(inputs or {}), **options})
+    if max_hp := merged['max_hp']:
+        if type(max_hp) is not int or max_hp < 1:
+            raise ValueError('max_hp must be a positive integer')
+    if type(merged['temporary_hp']) is not int or merged['temporary_hp'] < 0:
+        raise ValueError('temporary_hp must be a nonnegative integer')
     if merged['alignment_id'] is not None:
         merged['alignment_id'] = str(merged['alignment_id']).upper()
         if merged['alignment_id'] not in core['mechanics']['alignmentsById']:
@@ -109,7 +115,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
-     bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance) = (merged[key] for key in SHEET_INPUT_KEYS)
+     bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance, max_hp,
+     temporary_hp) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -265,7 +272,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                         alignment_id=alignment_id, raging=raging,
                                         bardic_song=bardic_song,
                                         defensive_stance=defensive_stance)[0]:
-        if effect['statId'].startswith('ability:'):
+        if (effect.get('statId') or '').startswith('ability:'):
             effects.append((effect, {}))
     choices_by_feat = {}
     for pick in feat_choices:
@@ -928,6 +935,18 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         fields = stat_block(form.get('statBlockText') or form.get('raw', ''))
         source_feats, source_ambiguous = source_improved_natural_attacks(
             fields.get('Feats'), current_natural, (natural_form_source_attack_feats or {}).get(active_natural_form_id))
+    # Rolled hit points stay a caller fact (the character record owns them);
+    # the sheet reports the threaded maximum plus the temporary maximums from
+    # active rage/stance Constitution gains and the remaining spell pools.
+    temporary_max_hp = sum(effect.get('amount', 0) for effect, _ in effects
+                           if effect.get('operation') == 'temporary-max-hit-points')
+    hit_points = dict(
+        max=max_hp,
+        temporaryMaxHitPoints=temporary_max_hp,
+        temporaryHp=temporary_hp,
+        effective=(max_hp + temporary_max_hp + temporary_hp)
+        if max_hp is not None else None,
+    )
     return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
                                                source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
                                                require_source_feat_confirmation=custom_source),
@@ -937,6 +956,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 improvedNaturalAttackChoices=sorted(natural_options), skillFocusChoices=[dict(skillId=key, name=name) for key, name in skill_names.items()
                                   if key not in {grant['skillId'] for grant in skill_focus_grants}],
                 skillFocusGrants=skill_focus_grants, featMaxHpBonus=max_hp_bonus,
+                hitPoints=hit_points,
                 familiarMaxHpBonus=familiar_hp_bonus, familiarMasterBenefits=familiar_benefits,
                 extraTurningUsesByPool={key: extra_turning for key in turning_pool_ids},
                 initiativeModifier=ability_mod['dex'] + bonus_total('initiative', effects),

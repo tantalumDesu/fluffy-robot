@@ -329,6 +329,17 @@ def catalogs(spells, feats, skills):
         feat(key, modifier('spell-save-dc', 1, requires={'schoolId': '$schoolId'}))
     for key in ('spell-penetration', 'greater-spell-penetration'):
         feat(key, modifier('spell-resistance-check', 2))
+    # Stunning Fist: declaration before the attack roll; on hit the foe makes a
+    # Fortitude save (DC 10 + 1/2 character level + Wis modifier) or is
+    # stunned for 1 round. Uses per day are level-derived at runtime (monk:
+    # monk level + 1 per four other-class levels; others: 1 per four levels).
+    feat('stunning-fist', dict(
+        operation='stunning-attack',
+        saveDcFormula='DC 10 + 1/2 your character level + your Wis modifier',
+        saveDcBase=10, saveDcHalfCharacterLevel=True, saveDcAbility='wis',
+        declaration='before the attack roll', requiresUnarmedDamage=True,
+        cannotStun=['construct', 'ooze', 'plant', 'undead', 'incorporeal',
+                    'immune-to-critical-hits']))
     feat('extra-turning', modifier('turning-uses-per-day', 4, stacking='sum'))
     feat('skill-focus', modifier('skill', 3, requires={'skillId': '$skillId'}))
     for key, stat, amount in [('weapon-focus', 'attack', 1), ('greater-weapon-focus', 'attack', 1),

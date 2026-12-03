@@ -475,6 +475,7 @@ def rage_sheet_effects(core, class_levels, *, raging=False, ability_mod=None,
     """
     if not raging:
         return []
+    level = 0 if 'barbarian' in set(fallen_class_ids or ()) else class_levels.get('barbarian', 0)
     profile = rage_profile(core, class_levels, ability_mod=ability_mod,
                            alignment_id=alignment_id, fallen_class_ids=fallen_class_ids)
     if profile is None or not profile['usesPerDay']:
@@ -485,6 +486,12 @@ def rage_sheet_effects(core, class_levels, *, raging=False, ability_mod=None,
         _modifier('save:will', profile['willMoraleBonus'], bonus_type='morale'),
         _modifier('ac', profile['acPenalty']),
     ]
+    if profile['hitPointsPerLevel']:
+        # The improved Constitution raises hit points by this amount per level
+        # while the rage lasts; the sheet reports it as a temporary maximum.
+        effects.append(dict(operation='temporary-max-hit-points', statId='max-hp',
+                            amount=profile['hitPointsPerLevel'] * level,
+                            perLevel=profile['hitPointsPerLevel']))
     if profile['willVsEnchantmentBonus']:
         effects.append(_modifier('save:will', profile['willVsEnchantmentBonus'],
                                  requires={'saveAgainst': 'school:enchantment'}))
@@ -576,13 +583,50 @@ def defensive_stance_sheet_effects(core, class_levels, *, stance=False, ability_
     profile = defensive_stance_profile(core, class_levels, ability_mod=ability_mod)
     if profile is None or not profile['usesPerDay']:
         return []
+    level = class_levels.get('dwarven-defender', 0)
     return [
         _modifier('ability:str', profile['strengthBonus']),
         _modifier('ability:con', profile['constitutionBonus']),
         *(_modifier('save:' + key, profile['savesResistanceBonus'], bonus_type='resistance')
           for key in _SAVE_KEYS),
         _modifier('ac', profile['acDodgeBonus'], bonus_type='dodge'),
+        dict(operation='temporary-max-hit-points', statId='max-hp',
+             amount=profile['hitPointsPerLevel'] * level,
+             perLevel=profile['hitPointsPerLevel']),
     ]
+
+
+def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None):
+    """Typed Stunning Fist summary from the feat's corpus row; None below 1st.
+
+    Uses per day follow FEATS.txt exactly: a monk attempts one per monk level
+    plus one more per four levels in other classes; any other character
+    attempts one per four character levels (so zero below 4th — the feat is
+    monk-oriented). The DC is 10 + half character level + Wisdom modifier.
+    Declaration happens before the attack roll and the attempt is spent on a
+    missed attack; consumption stays caller-tracked like rage uses.
+    """
+    character_level = sum(class_levels.values()) if character_level is None else character_level
+    if character_level < 1:
+        return None
+    rows = core['effects']['featEffectsByFeatId'].get('stunning-fist') or ()
+    row = next((e for e in rows if e['operation'] == 'stunning-attack'), None)
+    if row is None:
+        raise ValueError('Stunning Fist has no typed stunning-attack row')
+    monk = class_levels.get('monk', 0)
+    if monk:
+        other = character_level - monk
+        uses_per_day = monk + other // 4
+    else:
+        uses_per_day = character_level // 4
+    profile = dict(usesPerDay=uses_per_day,
+                   saveDcFormula=row['saveDcFormula'],
+                   cannotStun=list(row['cannotStun']),
+                   declaration=row['declaration'],
+                   requiresUnarmedDamage=bool(row['requiresUnarmedDamage']))
+    if ability_mod is not None:
+        profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0)
+    return profile
 
 
 _BARDIC_SONGS = ('countersong', 'fascinate', 'inspire-courage', 'inspire-competence',

@@ -133,6 +133,12 @@ def consume_one_shot(instances, now, spell_id, *, choice=None):
     return [dict(i, oneShots=one_shots) if i is instance else i for i in instances], consumed
 
 
+def current_temporary_hp(instances, now):
+    """Current remaining temporary-HP pools across active casts, for the sheet."""
+    return sum(sum(instance.get('temporaryHp', {}).values())
+               for instance in active_spells(instances, now))
+
+
 def constitution_hp_delta(old_score, new_score, hit_dice):
     """Apply to both current and maximum HP, never to temporary HP pools."""
     return ((new_score - 10) // 2 - (old_score - 10) // 2) * hit_dice

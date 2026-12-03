@@ -58,7 +58,10 @@ class DefensiveStanceSheetTest(unittest.TestCase):
         shapes = {(e['statId'], e['amount'], e.get('bonusType')) for e in effects}
         self.assertEqual(shapes, {('ability:str', 2, None), ('ability:con', 4, None),
                                   ('save:fort', 2, 'resistance'), ('save:ref', 2, 'resistance'),
-                                  ('save:will', 2, 'resistance'), ('ac', 4, 'dodge')})
+                                  ('save:will', 2, 'resistance'), ('ac', 4, 'dodge'),
+                                  ('max-hp', 2, None)})
+        temp_max = next(e for e in effects if e['operation'] == 'temporary-max-hit-points')
+        self.assertEqual((temp_max['amount'], temp_max['perLevel']), (2, 2))
 
     def test_stance_suppressed_when_uses_are_exhausted(self):
         # A defender below the first stance onset would have zero uses; the
@@ -75,6 +78,22 @@ class DefensiveStanceSheetTest(unittest.TestCase):
         self.assertEqual([e['amount'] for e in plain_ac], [2])
         self.assertEqual(sorted(e['amount'] for e in stanced_ac), [2, 4])
         self.assertTrue(all(e.get('bonusType') == 'dodge' for e in stanced_ac))
+
+    def test_sheet_reports_hit_points_with_the_stance_maximum(self):
+        base = sheet(CORE, {'dwarven-defender': 2}, max_hp=18)
+        self.assertEqual(base['hitPoints'], dict(max=18, temporaryMaxHitPoints=0,
+                                                 temporaryHp=0, effective=18))
+        stanced = sheet(CORE, {'dwarven-defender': 2}, max_hp=18, temporary_hp=5,
+                        defensive_stance=True)
+        self.assertEqual(stanced['hitPoints'], dict(max=18, temporaryMaxHitPoints=4,
+                                                    temporaryHp=5, effective=27))
+
+    def test_sheet_hit_points_survive_a_missing_maximum(self):
+        # Rolled hit points stay a caller fact; the sheet reports what it knows.
+        sheet_result = sheet(CORE, {'dwarven-defender': 2})
+        self.assertIsNone(sheet_result['hitPoints']['max'])
+        self.assertIsNone(sheet_result['hitPoints']['effective'])
+        self.assertEqual(sheet_result['hitPoints']['temporaryMaxHitPoints'], 0)
 
     def test_derive_sheet_applies_stance_scores_saves_and_ac(self):
         base = sheet(CORE, {'dwarven-defender': 2})

@@ -147,7 +147,17 @@ recent decisions.
   before the end of the next round, ignoring concealment miss chance) and `guidance` (+1 competence
   on one caller-chosen attack roll, save or skill check; "1 minute or until discharged") carry
   `one-shot` adjudicate-mode rows consumed via `consume_one_shot`, never standing sheet modifiers,
-  pinned by `tools/test_one_shot_effects.py`.
+  pinned by `tools/test_one_shot_effects.py`. The derived sheet now exposes `hitPoints` — the
+  threaded rolled maximum (HP rolls stay caller facts, from the character record), the temporary
+  maximum from active rage/stance Constitution gains (`temporary-max-hit-points`, reported
+  separately because the defensive-stance prose says these extra points are not lost first the way
+  temporary hit points are), the remaining spell temp-HP pools (threaded via
+  `effect_state.current_temporary_hp`), and their sum as `effective`. Stunning Fist joined the
+  declared-per-day family: a typed `stunning-attack` row (DC 10 + 1/2 character level + Wis,
+  cannot-stun creature list, declaration before the attack roll) and `stunning_fist_profile` — monk
+  uses per day equal monk level plus one per four other-class levels, any other character one per
+  four character levels — with consumption caller-tracked like rage uses, pinned by
+  `tools/test_stunning_fist.py`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -209,7 +219,7 @@ each would reuse the sweep pattern of correction tables, drift guards and pinned
 | ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                        |
 | ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                            |
 | **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                             |
-| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance); the same `consume_one_shot` model is the natural fit for declared-per-day feats such as Stunning Fist (per-day uses, declaration before the attack roll, DC 10 + 1/2 character level + Wis). The remaining clusters are natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses. |
+| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance) and Stunning Fist joined the declared-per-day family (`stunning_fist_profile`, uses and DC from the typed row). The remaining clusters are natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses. |
 | **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                                                                                                        |
 
 ## Core data consolidation before expanding creature sheets
@@ -442,7 +452,8 @@ resolved, partially implemented status:
   sheet number; concealment lives in caller-supplied context.
 - **Stoneskin / Protection from Arrows (pool part)** — the DR number and bypasses are typed and
   sheet-applied; the 10-point-per-caster-level discharge pool stays caller-tracked (same stance as
-  protection from energy's absorb pool).
+  protection from energy's absorb pool), with `effect_state.current_temporary_hp` now summing
+  remaining pools for the sheet's `hitPoints.temporaryHp`.
 - **Shillelagh (damage part)** — the +1 enhancement is typed; "deals damage as if two size
   categories larger" needs an effective-size damage remap on the item instance.
 - **Fear / Blindness/Deafness / Doom / Cause Fear (condition spells)** — they deliver a save plus a
