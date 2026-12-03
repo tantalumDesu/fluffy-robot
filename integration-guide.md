@@ -92,7 +92,9 @@ resumed after advancing a different class. Monk can resume if otherwise eligible
 prestige admission are enforced, not caller-checked: `record_level_choices` evaluates the typed
 prestige rows against the character as it stood before the level, raises on a contradiction, and
 requires `choices['prestigeAdmission']['dmConfirmation']` when narrative or missing facts leave the
-verdict at needs-review; the verdict is stored on the grant as `prestigeAdmissionResult`.
+verdict at needs-review; the verdict is stored on the grant as `prestigeAdmissionResult`. The
+adjudication policy for narrative rows is corpus data (`requirements[].admission`) stamped from each
+prestige source at build time; add a row's policy there rather than in the evaluator.
 `classBaseCombat` sums the latest class rows through character level 20 only (not racial HD).
 `epicCharacterBonuses` is a separate character-level lookup for the sourced levels 21–30; do not add
 the epic numbers embedded in class rows again. Equipment, skill purchases, and other build decisions

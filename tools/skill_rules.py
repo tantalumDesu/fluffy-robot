@@ -1,8 +1,6 @@
 """Skill identifiers, class-skill matching and synergy projections."""
 import re
 
-SPECIALIZED = frozenset(('knowledge', 'craft', 'perform', 'profession', 'speak-language'))
-
 # Existing catalog entries whose text does not occur in the checked-in canon.
 UNVERIFIED_SYNERGIES = frozenset(('perform-to-appraise', 'perform-to-concentration',
     'diplomacy-to-rally-checks', 'intimidate-to-rally-checks',
@@ -18,7 +16,8 @@ def slug(value):
 def skill_definition(core, key):
     base, sep, specialty = key.partition(':')
     definition = next((row for row in core['skills']['skills'] if row['id'] == base), None)
-    if definition is None or (base in SPECIALIZED) != bool(sep) or (sep and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', specialty)):
+    if definition is None or bool(definition.get('specialized')) != bool(sep) \
+            or (sep and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', specialty)):
         raise ValueError(f'Invalid skill identifier: {key}')
     if base in ('knowledge', 'perform') and specialty not in {slug(row['name']) for row in definition['specialties']}:
         raise ValueError(f'Unknown skill specialty: {key}')
@@ -50,6 +49,7 @@ def class_skill(core, class_id, key, domains=(), expert_skills=()):
 
 def synergies(core, ranks):
     effects, rows = [], []
+    specialized = {row['id'] for row in core['skills']['skills'] if row.get('specialized')}
     for rule in core['skills']['synergies']:
         if rule['id'] in UNVERIFIED_SYNERGIES:
             continue
@@ -58,7 +58,7 @@ def synergies(core, ranks):
         specialty = source.get('specialty')
         prefix = base + ':'
         keys = ([prefix + slug(specialty)] if specialty else
-                [k for k in ranks if k.startswith(prefix)] if base in SPECIALIZED else [base])
+                [k for k in ranks if k.startswith(prefix)] if base in specialized else [base])
         for key in keys:
             if ranks.get(key, 0) < rule['minRanks']:
                 continue

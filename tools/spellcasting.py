@@ -22,28 +22,58 @@ else:
     from game_time import SECONDS, encounter_clock, schedule_cast
 
 
-MASTER_ROD_EXCLUSIONS = {'heighten-spell', 'still-spell', 'widen-spell'}
-
-METAMAGIC = {
-    'empower-spell': (2, 'empower'), 'enlarge-spell': (1, 'double-range'),
-    'extend-spell': (1, 'double-duration'), 'heighten-spell': (None, 'raise-effective-level'),
-    'maximize-spell': (3, 'maximize'), 'quicken-spell': (4, 'quicken'),
-    'silent-spell': (1, 'remove-verbal'), 'still-spell': (1, 'remove-somatic'),
-    'widen-spell': (3, 'double-area'),
+# Display vocabulary for the resolver's per-feat transform semantics (the slot
+# costs themselves are parsed from the feat texts at build time).
+_METAMAGIC_OPERATIONS = {
+    'empower-spell': 'empower', 'enlarge-spell': 'double-range',
+    'extend-spell': 'double-duration', 'heighten-spell': 'raise-effective-level',
+    'maximize-spell': 'maximize', 'quicken-spell': 'quicken',
+    'silent-spell': 'remove-verbal', 'still-spell': 'remove-somatic',
+    'widen-spell': 'double-area',
 }
+
+_NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5}
+
+
+def rod_metamagic_feats(core):
+    """Metamagic feats a rod can supply, from the rod items in the inventory.
+
+    The rods exist for exactly the feats whose adjustment does not depend on
+    choices at casting time (Heighten raises the level itself; Still and Widen
+    have no rod entry in POTIONS RINGS AND RODS.txt).
+    """
+    return {item['metamagicRod']['featId'] for item in core['inventory']['itemsById'].values()
+            if item.get('metamagicRod')}
 
 
 def metamagic_catalog(feats, lines, source):
-    result = {key: dict(slotIncrease=cost, operation=operation, source=feats[key]['source'])
-              for key, (cost, operation) in METAMAGIC.items()}
+    result = {}
+    for key, operation in _METAMAGIC_OPERATIONS.items():
+        text = feats[key]['text'].replace('’', "'")
+        match = re.search(r'uses up a spell slot (\w+) levels? higher than the spell.s actual level', text)
+        if key == 'heighten-spell':
+            if match:
+                raise ValueError('Heighten Spell states no fixed slot increase')
+            result[key] = dict(slotIncrease=None, operation=operation, source=feats[key]['source'])
+            continue
+        if not match or match.group(1) not in _NUMBER_WORDS:
+            raise ValueError(f'Metamagic slot increase missing from source: {key}')
+        result[key] = dict(slotIncrease=_NUMBER_WORDS[match.group(1)], operation=operation,
+                           source=feats[key]['source'])
     file = 'POTIONS RINGS AND RODS.txt'
     line, text = next((i, row) for i, row in enumerate(lines(file), 1) if row.startswith('Metamagic, Quicken:'))
     rule = result['quicken-spell']
     rule.update(spontaneousAllowed=False, provokes=False, action='free', oncePerRound=True,
                 spontaneousRod=dict(allowed=True, retainsMetamagicCastingTime=True, provokes=False,
                                     description=text, source=source(file, line=line)))
-    result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase', reductionPerTake=1,
-                                       minimumIncrease=1, source=feats['improved-metamagic']['source'])
+    text = feats['improved-metamagic']['text'].replace('’', "'")
+    lower = re.search(r'is (\w+) levels? lower than normal \(to a minimum of (\w+) levels? higher', text)
+    if not lower or lower.group(1) not in _NUMBER_WORDS or lower.group(2) not in _NUMBER_WORDS:
+        raise ValueError('Improved Metamagic reduction missing from source')
+    result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase',
+                                       reductionPerTake=_NUMBER_WORDS[lower.group(1)],
+                                       minimumIncrease=_NUMBER_WORDS[lower.group(2)],
+                                       source=feats['improved-metamagic']['source'])
     return result
 
 
@@ -187,7 +217,9 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     rod_feat = None
     if metamagic_rod is not None:
         rod_feat = metamagic_rod['featId']
-        if rod_feat in feats or rod_feat not in catalog or 'slotIncrease' not in catalog[rod_feat] or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+        # Rod feasibility comes from the inventory: a feat is rod-supplied
+        # exactly when a metamagic rod item exists for it.
+        if rod_feat in feats or rod_feat not in rod_metamagic_feats(core):
             raise ValueError('Invalid or duplicate rod metamagic')
         feats = tuple(sorted((*feats, rod_feat)))
     effective = base

@@ -114,6 +114,93 @@ def source(file, **anchor):
     return {'file': file, **anchor}
 
 
+def _skill_body_text(skill):
+    return ' '.join(block.get('text', '') for part in skill['parts']
+                    for block in part.get('blocks', ()) if block.get('type') == 'text')
+
+
+def stamp_skill_flags(groups, source):
+    """Type the specialization and literacy facts the skills prose states.
+
+    Specialized skills are those whose SKILLS.txt text says they are actually a
+    number of separate skills (Speak Language's special selection paragraph);
+    a Restriction requiring literacy is stamped as `requiresLiteracy`. The
+    runtime helpers read these flags instead of carrying their own lists.
+    """
+    rows = lines('SKILLS.txt')
+    for skill in groups['skills']['skills']:
+        text = _skill_body_text(skill).replace('’', "'")
+        if ('actually a number of separate skills' in text
+                or 'actually encompasses a number of unrelated skills' in text
+                or "doesn't work like other skills" in text):
+            start = next(i for i, row in enumerate(rows, 1) if row == skill['heading'])
+            skill['specialized'] = True
+            skill['specializedSource'] = source(skill['file'], line=start)
+        restriction = next((part for part in skill['parts'] if part['label'] == 'Restriction'), None)
+        if not restriction:
+            continue
+        text = ' '.join(block.get('text', '') for block in restriction['blocks']).replace('’', "'")
+        match = re.search(r"can't learn the ([A-Za-z ]+?) skill unless he has learned to read and write", text)
+        if not match:
+            continue
+        if match.group(1).strip().casefold() != skill['name'].casefold():
+            raise ValueError(f"Literacy restriction names another skill: {skill['id']}")
+        line = next(i for i, row in enumerate(rows, 1) if row.startswith('Restriction:'))
+        skill['requiresLiteracy'] = True
+        skill['requiresLiteracySource'] = source(skill['file'], line=line)
+
+
+def stamp_prestige_admission(record, source, lines):
+    """Stamp the adjudication policy for prestige rows the parser leaves narrative.
+
+    Adds typed `admission` blocks (with their source lines) for the rows the
+    classes audit assigns mechanical treatment — the arcane-trickster sneak-
+    attack dice, the eldritch-knight proficiency restatement, the archmage's
+    five-schools knowledge, and the dragon-disciple race wording — so the
+    runtime evaluator reads policy from the corpus instead of special-casing.
+    """
+    if record.get('type') != 'prestige':
+        return
+    file = record['file']
+    rows = lines(file)
+    for req in record.get('requirements', ()):
+        parsed = req.get('parsed')
+        if parsed is None:
+            text = req.get('text', '').replace('’', "'")
+            dice = re.fullmatch(r'Sneak attack \+(\d+)d6\.', text.strip())
+            if dice:
+                line = next(i for i, row in enumerate(rows, 1) if row.startswith('Special: Sneak attack'))
+                req['admission'] = dict(kind='sneak-attack-dice', minimumDice=int(dice.group(1)),
+                                        source=source(file, line=line))
+            elif req.get('label') == 'Weapon Proficiency' \
+                    and 'proficient with all martial weapons' in text.casefold():
+                line = next(i for i, row in enumerate(rows, 1) if row.startswith('Weapon Proficiency:'))
+                req['admission'] = dict(
+                    kind='restates-class-grant', source=source(file, line=line),
+                    rationale="Statement of the class's own granted proficiency per the classes "
+                              'audit; not an entry gate.')
+            continue
+        if parsed.get('kind') == 'race' and parsed.get('races') \
+                and 'any nondragon' in str(parsed['races'][0]).casefold():
+            line = next(i for i, row in enumerate(rows, 1) if row.startswith('Race:'))
+            parsed['races'] = []
+            parsed['anyNonDragon'] = True
+            parsed['excludedRaceIds'] = ['half-dragon']
+            parsed['source'] = source(file, line=line)
+        if parsed.get('kind') == 'spellcasting' and 'five schools' in (parsed.get('detail') or '').casefold():
+            match = re.search(r'knowledge of ([\w]+)-level or higher spells from at least (\w+) schools',
+                              parsed['detail'], re.I)
+            if not match:
+                raise ValueError('Unrecognized five-schools requirement text')
+            words = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5}
+            line = next(i for i, row in enumerate(rows, 1) if 'five schools' in row.casefold())
+            parsed['schoolKnowledge'] = dict(
+                minimumSpellLevel=words.get(re.sub(r'(st|nd|rd|th)$', '', match.group(1).casefold()),
+                                            None) or int(re.sub(r'\D', '', match.group(1))),
+                schools=words[match.group(2).casefold()],
+                source=source(file, line=line))
+
+
 def number(text, unit=''):
     text = text.removesuffix(unit).strip().replace(',', '').replace('–', '-').replace('−', '-')
     if re.fullmatch(r'[+-]?\d+(?:[./]\d+)?', text):
@@ -703,6 +790,7 @@ def build(old):
     for row in groups['skills']['synergies']:
         if row['text'].replace('’', "'").replace('–', '-') not in canon_skills:
             raise ValueError(f"Synergy source drift: {row['id']}")
+    stamp_skill_flags(groups, source)
     swaps = list(spell_swap_rules(lines, groups['progression']['classes']))
     swap_by_class = {rule['appliesTo']['classIds'][0]: rule['id'] for rule in swaps}
     retired_ids = {'spell-replacement', *swap_by_class.values()}
@@ -722,6 +810,11 @@ def build(old):
             rows = lines('DRUID.txt')
             start = next(i for i, line in enumerate(rows) if line.startswith('A druid also knows Druidic'))
             record['languages'] = dict(automatic=['Druidic'], source=source('DRUID.txt', line=start + 1))
+        if record['id'] == 'magewright':
+            rows = lines('NPC MAGEWRIGHT.txt')
+            start = next(i for i, line in enumerate(rows) if line.startswith('Spell Mastery:'))
+            record['spellcasting']['knownSpellLedger'] = dict(kind='mastery', source=source('NPC MAGEWRIGHT.txt', line=start + 1))
+        stamp_prestige_admission(record, source, lines)
         if record['id'] in swap_by_class:
             rule_ids = [rule_id for rule_id in record.get('ruleIds', []) if rule_id not in retired_ids]
             record['ruleIds'] = rule_ids + [swap_by_class[record['id']]]

@@ -187,14 +187,14 @@ class PrestigeAdmissionTest(unittest.TestCase):
         few = dict(base, knownSpellIdsByClassId={'wizard': wizard_spells[:4]})
         checked = check_prestige_admission(self.core, 'archmage', few)
         self.assertEqual(checked['status'], 'ineligible')
-        self.assertIn('Knowledge of 5th-level or higher spells from at least five schools',
-                      checked['failed'])
+        self.assertIn('Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher '
+                      'spells from at least five schools.', checked['failed'])
         checked = check_prestige_admission(
             self.core, 'archmage', {key: value for key, value in base.items()
                                     if key != 'knownSpellIdsByClassId'})
         self.assertEqual(checked['status'], 'needs-review')
-        self.assertIn('Knowledge of 5th-level or higher spells from at least five schools',
-                      checked['needsReview'])
+        self.assertIn('Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher '
+                      'spells from at least five schools.', checked['needsReview'])
 
     def test_feat_clause_variants(self):
         # Weapon Focus limited to longbow or shortbow.
@@ -253,6 +253,48 @@ class PrestigeAdmissionTest(unittest.TestCase):
         self.assertEqual(values['Class id'], 'dwarven-defender')
         self.assertEqual(values['Status'], 'ineligible')
         self.assertEqual(values['Failed'], ['Dwarf.'])
+
+    def test_corpus_carries_the_admission_policy(self):
+        """The adjudication policy lives in the corpus, not in helper special cases."""
+        classes = {c['id']: c for c in self.core['progression']['classes']}
+        trickster = classes['arcane-trickster']['requirements'][-1]
+        self.assertIsNone(trickster.get('parsed'))
+        self.assertEqual(trickster['admission']['kind'], 'sneak-attack-dice')
+        self.assertEqual(trickster['admission']['minimumDice'], 2)
+        self.assertEqual(trickster['admission']['source']['file'], 'Prestige Class ARCANE TRICKSTER.txt')
+        knight = classes['eldritch-knight']['requirements'][0]
+        self.assertEqual(knight['admission']['kind'], 'restates-class-grant')
+        self.assertEqual(knight['admission']['source']['line'], 16)
+        archmage = classes['archmage']['requirements'][2]['parsed']['schoolKnowledge']
+        self.assertEqual((archmage['minimumSpellLevel'], archmage['schools']), (5, 5))
+        self.assertEqual(archmage['source']['file'], 'Prestige Class ARCHMAGE.txt')
+        dragon = classes['dragon-disciple']['requirements'][0]['parsed']
+        self.assertEqual((dragon['anyNonDragon'], dragon['excludedRaceIds']), (True, ['half-dragon']))
+        magewright = classes['magewright']['spellcasting']['knownSpellLedger']
+        self.assertEqual(magewright['kind'], 'mastery')
+        self.assertEqual(magewright['source']['file'], 'NPC MAGEWRIGHT.txt')
+
+    def test_unknown_admission_policy_stays_review(self):
+        core = json.loads(json.dumps(self.core))
+        blackguard = next(c for c in core['progression']['classes'] if c['id'] == 'blackguard')
+        row = next(r for r in blackguard['requirements'] if r.get('parsed') is None)
+        row['admission'] = {'kind': 'table-adjudication'}
+        checked = check_prestige_admission(core, 'blackguard', dict(alignmentId='LE', baseAttackBonus=6))
+        self.assertEqual(checked['status'], 'needs-review')
+        self.assertIn(row['text'], checked['needsReview'])
+
+    def test_rod_feasibility_and_ledgers_come_from_the_corpus(self):
+        """Rod feasibility derives from the rod items; ledgers from typed records."""
+        from tools.spellcasting import rod_metamagic_feats
+        rod_feats = rod_metamagic_feats(self.core)
+        self.assertFalse({'heighten-spell', 'still-spell', 'widen-spell'} & rod_feats)
+        catalog = self.core['magic']['metamagicByFeatId']
+        for feat_id in rod_feats:
+            self.assertTrue(catalog[feat_id]['slotIncrease'] >= 1, feat_id)
+        # The wizard book is a typed ledger; the magewright mastery is stamped.
+        self.assertEqual(self.core['magic']['wizardSpellbook']['classId'], 'wizard')
+        wizard = next(c for c in self.core['progression']['classes'] if c['id'] == 'wizard')
+        self.assertNotIn('knownSpellLedger', wizard['spellcasting'])
 
 
 class PrestigeAdmissionEnforcementTest(unittest.TestCase):

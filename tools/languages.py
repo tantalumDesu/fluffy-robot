@@ -99,6 +99,23 @@ def check_bonus_language_selection(core, race_id, score, names):
     return result
 
 
+def purchasable_language_name(core, language_slug):
+    """Canonical name for a speak-language slug; raises for secret languages.
+
+    Languages on the Common Languages table marked "(only)" (Druidic) are
+    secret and cannot be purchased. Slugs outside the table (Drow Sign
+    Language and other catalog entries) return None — purchasable.
+    """
+    catalog = language_catalog(core)
+    match = {slug(name): (name, data['secret']) for name, data in catalog.items()}.get(language_slug)
+    if match is None:
+        return None
+    name, secret = match
+    if secret:
+        raise ValueError(f'{name} is a secret language and cannot be purchased')
+    return name
+
+
 def known_languages(core, race_id, class_levels, skill_ranks, bonus_languages=(),
                     literacy_purchased=False):
     """Categorize all known languages; spoken is the de-duplicated union.

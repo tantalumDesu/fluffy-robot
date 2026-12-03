@@ -24,7 +24,7 @@ from .creature_size import armor_fit, carrying_limits, equipment_size, size_adju
 from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, situational_rows)
 from .languages import known_languages
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
-from .skill_rules import SPECIALIZED, skill_definition, synergies, domain_bonus_feats
+from .skill_rules import skill_definition, synergies, domain_bonus_feats
 from .spell_components import divine_focus_profile
 from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
 from .weapon_focus import GRAPPLE, RAY, known_spell_entries, weapon_focus_choices, weapon_focus_grants
@@ -702,7 +702,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         effects.extend(synergy_effects)
         class_situational_rows.extend(synergy_rows)
         keys = {row['id'] for row in core['skills']['skills']
-                if row['id'] not in SPECIALIZED and not row.get('trainedOnly')}
+                if not row.get('specialized') and not row.get('trainedOnly')}
         keys.update(skill_ranks)
         for key in sorted(keys):
             skill = skill_definition(core, key)

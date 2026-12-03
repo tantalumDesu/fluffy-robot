@@ -9,7 +9,8 @@ from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
 from .prestige_admission import check_prestige_admission
-from .languages import check_bonus_language_selection, character_languages, literacy_status
+from .languages import (check_bonus_language_selection, character_languages, literacy_status,
+                        purchasable_language_name)
 from .skill_rules import class_skill, skill_definition, domain_bonus_feats
 from .feat_selection import check_feat_selection
 from .spell_advancement import active_known, casting_targets, record_casting_choices
@@ -173,10 +174,13 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     literate_now = literacy_requested or bool(result.get('literacyPurchased')) \
         or literacy_status(core, history['classLevels'], literacy_requested) == 'literate'
     for skill, raw in ranks_gained.items():
-        if skill == 'forgery' and not literate_now:
-            raise ValueError('A barbarian must become literate before learning Forgery')
+        if skill.startswith('speak-language:'):
+            purchasable_language_name(core, skill.partition(':')[2])
         gained = Fraction(str(raw))
-        skill_definition(core, skill)
+        definition = skill_definition(core, skill)
+        if definition.get('requiresLiteracy') and not literate_now:
+            raise ValueError(f'{definition["name"].capitalize()} requires the ability to read and write: '
+                             'a barbarian must first spend 2 skill points to become literate')
         is_class = class_skill(core, class_id, skill, skill_domains, expert_skills)
         ever_class = is_class or any(class_skill(core, cid, skill, skill_domains, expert_skills)
                                      for cid in history['classLevels'])
@@ -185,8 +189,6 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         cap = Fraction(level + 3, 1 if ever_class else 2)
         if skill.startswith('speak-language:') and (total != 1 or gained != 1):
             raise ValueError(f'Languages must be purchased one at a time: {skill}')
-        if skill == 'speak-language:druidic':
-            raise ValueError('Druidic is a secret language and cannot be purchased')
         if gained <= 0 or cost.denominator != 1 or total > cap:
             raise ValueError(f'Invalid skill purchase: {skill}')
         spent += cost

@@ -18672,7 +18672,14 @@
           "spontaneous": false,
           "abilityStat": "Int",
           "minSpellLevel": 0,
-          "spellListId": "magewright"
+          "spellListId": "magewright",
+          "knownSpellLedger": {
+            "kind": "mastery",
+            "source": {
+              "file": "NPC MAGEWRIGHT.txt",
+              "line": 52
+            }
+          }
         },
         "ruleIds": [
           "ability-modifiers-and-bonus-spells"
@@ -22159,7 +22166,15 @@
           },
           {
             "label": "Special",
-            "text": "Sneak attack +2d6."
+            "text": "Sneak attack +2d6.",
+            "admission": {
+              "kind": "sneak-attack-dice",
+              "minimumDice": 2,
+              "source": {
+                "file": "Prestige Class ARCANE TRICKSTER.txt",
+                "line": 20
+              }
+            }
           }
         ],
         "description": [
@@ -22879,7 +22894,15 @@
                   "minSpellLevel": 7
                 }
               ],
-              "detail": "Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher spells from at least five schools"
+              "detail": "Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher spells from at least five schools",
+              "schoolKnowledge": {
+                "minimumSpellLevel": 5,
+                "schools": 5,
+                "source": {
+                  "file": "Prestige Class ARCHMAGE.txt",
+                  "line": 18
+                }
+              }
             }
           }
         ],
@@ -26610,9 +26633,15 @@
             "text": "Any nondragon (cannot already be a half-dragon).",
             "parsed": {
               "kind": "race",
-              "races": [
-                "Any nondragon (cannot already be a half-dragon)"
-              ]
+              "races": [],
+              "anyNonDragon": true,
+              "excludedRaceIds": [
+                "half-dragon"
+              ],
+              "source": {
+                "file": "Prestige Class DRAGON DISCIPLE.txt",
+                "line": 12
+              }
             }
           },
           {
@@ -29733,7 +29762,15 @@
         "requirements": [
           {
             "label": "Weapon Proficiency",
-            "text": "Must be proficient with all martial weapons."
+            "text": "Must be proficient with all martial weapons.",
+            "admission": {
+              "kind": "restates-class-grant",
+              "source": {
+                "file": "Prestige Class ELDRITCH KNIGHT.txt",
+                "line": 16
+              },
+              "rationale": "Statement of the class's own granted proficiency per the classes audit; not an entry gate."
+            }
           },
           {
             "label": "Spells",
@@ -50130,7 +50167,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 201
+        }
       },
       {
         "id": "decipher-script",
@@ -51207,7 +51249,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "requiresLiteracy": true,
+        "requiresLiteracySource": {
+          "file": "SKILLS.txt",
+          "line": 353
+        }
       },
       {
         "id": "gather-information",
@@ -53315,7 +53362,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 735
+        }
       },
       {
         "id": "listen",
@@ -54003,7 +54055,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 870
+        }
       },
       {
         "id": "profession",
@@ -54429,7 +54486,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 908
+        }
       },
       {
         "id": "ride",
@@ -55366,7 +55428,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 1069
+        }
       },
       {
         "id": "spellcraft",
@@ -275525,6 +275592,12 @@
         "corePath": "/progression/classes/21/spellcasting",
         "sourcePath": "/progression/classes/21/spellcasting/source"
       },
+      "progression.classes/magewright/spellcasting/knownSpellLedger": {
+        "title": "Known spell ledger",
+        "kind": "reference",
+        "corePath": "/progression/classes/21/spellcasting/knownSpellLedger",
+        "sourcePath": "/progression/classes/21/spellcasting/knownSpellLedger/source"
+      },
       "progression.classes/warrior": {
         "title": "Warrior",
         "kind": "reference",
@@ -280127,6 +280200,12 @@
         "corePath": "/skills/skills/5",
         "sourcePath": "/skills/skills/5/file"
       },
+      "skills.skills/craft/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/5/specializedSource",
+        "sourcePath": "/skills/skills/5/specializedSource/file"
+      },
       "skills.skills/decipher-script": {
         "title": "Decipher Script",
         "kind": "reference",
@@ -280162,6 +280241,12 @@
         "kind": "reference",
         "corePath": "/skills/skills/11",
         "sourcePath": "/skills/skills/11/file"
+      },
+      "skills.skills/forgery/requiresLiteracySource": {
+        "title": "Requires literacy source",
+        "kind": "reference",
+        "corePath": "/skills/skills/11/requiresLiteracySource",
+        "sourcePath": "/skills/skills/11/requiresLiteracySource/file"
       },
       "skills.skills/gather-information": {
         "title": "Gather Information",
@@ -280205,6 +280290,12 @@
         "corePath": "/skills/skills/18",
         "sourcePath": "/skills/skills/18/file"
       },
+      "skills.skills/knowledge/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/18/specializedSource",
+        "sourcePath": "/skills/skills/18/specializedSource/file"
+      },
       "skills.skills/listen": {
         "title": "Listen",
         "kind": "reference",
@@ -280229,11 +280320,23 @@
         "corePath": "/skills/skills/22",
         "sourcePath": "/skills/skills/22/file"
       },
+      "skills.skills/perform/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/22/specializedSource",
+        "sourcePath": "/skills/skills/22/specializedSource/file"
+      },
       "skills.skills/profession": {
         "title": "Profession",
         "kind": "reference",
         "corePath": "/skills/skills/23",
         "sourcePath": "/skills/skills/23/file"
+      },
+      "skills.skills/profession/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/23/specializedSource",
+        "sourcePath": "/skills/skills/23/specializedSource/file"
       },
       "skills.skills/ride": {
         "title": "Ride",
@@ -280264,6 +280367,12 @@
         "kind": "reference",
         "corePath": "/skills/skills/28",
         "sourcePath": "/skills/skills/28/file"
+      },
+      "skills.skills/speak-language/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/28/specializedSource",
+        "sourcePath": "/skills/skills/28/specializedSource/file"
       },
       "skills.skills/spellcraft": {
         "title": "Spellcraft",

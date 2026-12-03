@@ -598,7 +598,11 @@ Approved consolidation of rule data that lived in runtime helpers:
   core table; the module constant is now generator-only, and the audit checks both coverage and
   symmetry.
 - **Metamagic.** `plan_cast` validates against `magic.metamagicByFeatId` instead of a runtime dict;
-  the FEATS.txt-derived generator remains the single writer.
+  the generator parses each feat's slot increase ("uses up a spell slot N levels higher") and
+  Improved Metamagic's reduction and minimum straight out of the FEATS.txt/EPIC FEATS.txt benefit
+  text and fails on drift. Rod feasibility is not a helper set either: a metamagic feat can ride a
+  rod exactly when an inventory item carries `metamagicRod` for it, so Heighten, Still and Widen are
+  excluded by the POTIONS RINGS AND RODS.txt catalog itself.
 - **Time units and physical damage types.** `mechanics.timing.secondsByUnit` (TIMING.txt) and
   `mechanics.physicalDamageTypesById` (WEAPONS.txt) existed in the core but were unread; damage
   resolution now consumes the core damage-type list, and the audit cross-checks the two remaining
@@ -675,7 +679,15 @@ dice, and the archmage's five-schools knowledge detail is counted from 5th-level
 schools. `replay_level_history` stays structural and never enforces admission, so epic
 continuations, level-loss projection, and drain restore paths are untouched; the verdict is recorded
 on the level grant as `prestigeAdmissionResult` and surfaces in the `prestige-admission` tooltip
-binding.
+binding. The adjudication policy itself lives in the corpus, not in helper special cases: build-time
+stamping parses the prestige sources and attaches typed `admission` blocks to the narrative rows
+(`sneak-attack-dice` with `minimumDice` for the arcane trickster, `restates-class-grant` with the
+audit rationale for the eldritch knight, declarations left unmarked for the assassin, blackguard and
+dragon disciple), types the archmage's five-schools detail as `schoolKnowledge` on the parsed
+spellcasting row, retypes the dragon disciple's race wording as `anyNonDragon` plus
+`excludedRaceIds`, and stamps the magewright's known-spell ledger as
+`spellcasting.knownSpellLedger`. The evaluator reads these blocks and treats any kind it does not
+know as review.
 
 The multiclass XP penalty moved from declared-but-unimplemented to enforced. `multiclass_xp_penalty`
 resolves the rule exactly as transcribed in MULTICLASS CHARACTERS.txt: a class two or more levels
@@ -1048,6 +1060,14 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
     captures or enforces a per-item choice yet.
 
 ### Skills implementation status
+
+Skill specialization is stamped onto the skill records at build time (`specialized` with its
+SKILLS.txt source line, parsed from the "actually a number of separate skills" prose plus Speak
+Language's special paragraph) and the same pass stamps `requiresLiteracy` on any skill whose
+Restriction text says it cannot be learned without reading and writing (Forgery). The runtime
+helpers read the flags instead of carrying their own lists, and the illiteracy gate and
+secret-language purchase ban are generic: level_choices consults the flag and the Common Languages
+table's "(only)" marker rather than naming Forgery or Druidic.
 
 Skill purchases distinguish specialties, inherit epic class skills, and include source-anchored
 cleric domain class skills. Sheet projections apply trained-only gating, the untrained Knowledge DC

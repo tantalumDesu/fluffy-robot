@@ -165,7 +165,7 @@ class LanguageChoicesTest(unittest.TestCase):
                                     'choices': {'skillId': 'survival'}, 'source': 'racial',
                                     'dmConfirmation': True}],
                        bonusLanguages=['Abyssal'])
-        with self.assertRaisesRegex(ValueError, 'become literate before learning Forgery'):
+        with self.assertRaisesRegex(ValueError, 'Forgery requires the ability to read and write'):
             record_level_choices(core, actor, 'human', class_id='barbarian', choices=choices)
         # Buying literacy with this level's skill points makes the purchase legal.
         choices = dict(choices, skillRanks={'forgery': 1}, literacyPurchased=True)

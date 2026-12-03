@@ -32,11 +32,19 @@ collection means known absent):
   legacy characters, an explicit spoken-language list plus ``skillRanks``
   ``speak-language:`` keys (partial facts, review only)
 
+The corpus carries the adjudication policy for every requirement row: unparsed
+rows carry ``admission.kind`` (``sneak-attack-dice`` with ``minimumDice``,
+``restates-class-grant`` rows are skipped, anything else is a DM declaration),
+enriched parsed rows carry ``schoolKnowledge`` (``schools`` and
+``minimumSpellLevel``) or the dragon-disciple ``anyNonDragon`` /
+``excludedRaceIds`` race shape. Kinds the evaluator does not know stay review.
+
 Full-list prepared casters (``prepares`` tracks outside the known-spell
-tables, excluding the wizard book and magewright mastery ledgers) know
-their whole list: they satisfy known-spell and school requirements from
-list spells up to their highest castable level, gated by casting-ability
-slots via ``slot_budget``.
+tables, excluding the wizard book and any track whose spellcasting record
+carries a ``knownSpellLedger`` such as the magewright's mastery) know their
+whole list: they satisfy known-spell and school requirements from list spells
+up to their highest castable level, gated by casting-ability slots via
+``slot_budget``.
 
 ``replay_level_history`` stays structural and never enforces admission;
 ``record_level_choices`` enforces on every recorded prestige level, with
@@ -49,9 +57,6 @@ if __package__:
 else:
     from skill_rules import slug
     from spellcasting import slot_budget
-
-# Tracks whose known spells are ledger- or book-driven, never full-list.
-_LEDGER_TRACKS = frozenset(('wizard', 'magewright'))
 
 
 def _classes(core):
@@ -191,7 +196,10 @@ def _highest_castable_full_list(core, track, casting_levels, ability_scores):
     if record is None:
         return None
     casting = record.get('spellcasting') or {}
-    if (track in _LEDGER_TRACKS or track in core['magic']['ordinarySpellsKnown']
+    # Ledger-driven tracks (known-spell tables, the wizard's spellbook, or a
+    # typed ledger such as the magewright's mastery) never know the full list.
+    if (casting.get('knownSpellLedger') or track in core['magic']['ordinarySpellsKnown']
+            or core['magic']['wizardSpellbook'].get('classId') == track
             or not casting.get('prepares') or casting.get('source') != 'own'):
         return None
     effective = casting_levels.get(track) if casting_levels is not None else None
@@ -342,9 +350,14 @@ def _check_school_spells(core, parsed, snapshot, spell_catalog, label_check):
         label_check(True)
 
 
-def _check_five_schools(core, snapshot, spell_catalog, label_check):
-    """Archmage: knowledge of 5th-level or higher spells from at least five schools."""
-    label = 'Knowledge of 5th-level or higher spells from at least five schools'
+def _check_school_knowledge(core, requirement, snapshot, spell_catalog, label_check):
+    """Typed ``schoolKnowledge`` row: distinct schools with spells at a minimum level.
+
+    Schools are counted from known spells on each track's list (the archmage's
+    "knowledge of 5th-level or higher spells from at least five schools").
+    """
+    block = requirement['schoolKnowledge']
+    minimum_level, wanted = block['minimumSpellLevel'], block['schools']
     known = snapshot.get('knownSpellIdsByClassId')
     if known is None:
         label_check(None)
@@ -357,9 +370,9 @@ def _check_five_schools(core, snapshot, spell_catalog, label_check):
             if spell is None:
                 continue
             level = _spell_level_on_track(spell, list_id)
-            if level is not None and level >= 5:
+            if level is not None and level >= minimum_level:
                 schools.add(spell.get('school', '').casefold())
-    label_check(len(schools) >= 5)
+    label_check(len(schools) >= wanted)
 
 
 def evaluate_prestige_requirements(core, class_id, snapshot):
@@ -395,11 +408,14 @@ def evaluate_prestige_requirements(core, class_id, snapshot):
         text = req.get('text', '')
         parsed = req.get('parsed')
         if parsed is None:
-            # Deliberately unparsed adjudication clauses.
-            if class_id == 'arcane-trickster' and 'sneak attack' in text.casefold():
+            # Deliberately unparsed adjudication clauses carry their policy
+            # in the corpus (`admission.kind`, stamped at build time).
+            admission = req.get('admission') or {}
+            policy = admission.get('kind')
+            if policy == 'sneak-attack-dice':
                 dice = snapshot.get('sneakAttackDice')
-                check(None if dice is None else dice >= 2, text)
-            elif class_id == 'eldritch-knight' and label == 'Weapon Proficiency':
+                check(None if dice is None else dice >= admission['minimumDice'], text)
+            elif policy == 'restates-class-grant':
                 continue
             else:
                 check(None, text)
@@ -412,14 +428,13 @@ def evaluate_prestige_requirements(core, class_id, snapshot):
                 check(None, text)
                 continue
             normalized = race_id.casefold().replace('_', '-')
-            races = parsed.get('races', ())
-            if any('any' in race.casefold() for race in races):
-                # "Any nondragon (cannot already be a half-dragon)": the
-                # catalog has no half-dragon race, so every recorded race
-                # passes; a recorded half-dragon id would fail.
-                check(normalized != 'half-dragon', text)
+            if parsed.get('anyNonDragon'):
+                # "Any nondragon (cannot already be a half-dragon)": typed at
+                # build time with the excluded race ids.
+                check(normalized not in {race.casefold().replace('_', '-')
+                                         for race in parsed.get('excludedRaceIds', ())}, text)
                 continue
-            wanted = {race.casefold().replace('_', '-') for race in races}
+            wanted = {race.casefold().replace('_', '-') for race in parsed.get('races', ())}
             check(normalized in wanted, text)
             continue
 
@@ -503,10 +518,9 @@ def evaluate_prestige_requirements(core, class_id, snapshot):
             else:
                 _check_casting_entries(core, parsed_casting, snapshot, spell_catalog, label_check(text))
                 _check_known_spells(core, parsed.get('spellIds', ()), snapshot, spell_catalog, check)
-            if class_id == 'archmage' and 'five schools' in (parsed.get('detail') or '').casefold():
-                _check_five_schools(core, snapshot, spell_catalog,
-                                    label_check('Knowledge of 5th-level or higher spells from at '
-                                                'least five schools'))
+            if parsed.get('schoolKnowledge') is not None:
+                _check_school_knowledge(core, parsed, snapshot, spell_catalog,
+                                        label_check(text))
             continue
 
         # Unknown parsed kinds never silently pass.
