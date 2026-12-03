@@ -246,7 +246,9 @@ def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_
         if kind == 'ability':
             value = snapshot.get('abilityScores', {}).get(key)
         elif kind == 'skillRanks':
-            value = snapshot.get('skillRanks', {}).get(key)
+            ranks = snapshot.get('skillRanks')
+            value = (None if ranks is None else max([ranks.get(key, 0),
+                     *(amount for name, amount in ranks.items() if name.startswith(key + ':'))]))
         elif kind == 'level':
             value = (snapshot.get(key + 'Level') if key in ('caster', 'character') else
                      snapshot.get('classLevels', {}).get(key))

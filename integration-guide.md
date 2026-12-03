@@ -134,6 +134,18 @@ When committing a level, `record_level_choices` resolves their grants atomically
 After permanent loss, use `projected_level_grants()['featChoices']` for the active
 picks. Restoration reactivates grants but does not change the physical books.
 
+## Browsing feats
+
+Each `feats.byId` record retains its printed `category` and additionally has
+nonexclusive `categoryIds`. `feats.categoriesById` describes Combat, Skill,
+Item Creation, Creature, Metamagic, Fighter Bonus, Spellcasting, Defense,
+Class Feature, Social and Epic filters. Use `feat_ids_in_category(core, id)`
+from `tools.feat_categories` to filter. Curated categories are navigation aids,
+not prerequisites or permissions. Fighter Bonus is based only on explicit
+source permission to select the feat; automatic class grants do not establish
+selectability, and an absent permission is not a general eligibility ruling.
+Continue to check prerequisites and applicable slot rules separately.
+
 ## Spellcasting slots and metamagic
 
 For an advancing prestige row, supply `castingTargets` in the row’s listed order.
@@ -172,6 +184,15 @@ transforms are for the caller to apply, and `numeric_spell_result` handles an
 eligible random numeric result. Spell metadata cannot establish every random
 roll's eligibility: pass `random_numeric` explicitly when needed. Encounter scheduling tracks the once-per-round Quicken limit. The caller resolves rolls, targeting, and saves.
 
+Improved Metamagic reduces the combined slot surcharge from owned applied feats
+once per take, to a minimum surcharge of one when that surcharge is nonzero.
+Heighten determines the effective level separately; its source requires casting
+at that effective level, so its increase is not reduced here. A rod contributes
+no slot surcharge. Improved Metamagic is a passive modifier, not an applicable
+metamagic transformation. Spontaneous Quicken (including a Quicken rod) is
+rejected: the feat disallows spontaneous use, while the rod text also says a
+sorcerer uses a full-round action; adjudicate that conflict separately.
+
 ## Time, turns, and recovery
 
 `TIMING.txt` defines the shared clocks and spell recovery profiles. Each spell
@@ -203,6 +224,9 @@ ledger. It checks preparation or focus time, verified rest where required, and t
 stat blocks reference it with `sizeId`. Races with no explicit size inherit it
 through `race_size_id`. Derive size modifiers once from the
 current size; do not also add size bonuses repeated in racial trait records.
+Grapple uses its special size modifier *instead of* the normal attack-size
+modifier, while other applicable attack modifiers, such as armor
+nonproficiency, apply only once.
 `size_profile` returns modifiers suitable for the modifier resolver, and
 `carrying_limits` applies the biped/quadruped multiplier to Strength limits or
 uses explicitly supplied stat-block limits. Existing pack animal and pulled
@@ -296,7 +320,27 @@ After the table confirms a hit and its rolled damage, call `resolve_sheet_damage
 
 ## Contextual combat modifiers
 
-Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC against melee and +4 against ranged, and applies −4 to the prone attacker’s melee attacks. Crossbows, darts, and shuriken can be used prone without an extra penalty; other ranged attacks are flagged as unavailable. Standing is a move action that provokes; resolve reactions at the table. Numeric stacking keeps the highest bonus and most negative penalty per named type; the DM resolves same-source overlap.
+Use `resolve_attack_roll` for a confirmed d20 roll, bonus and target AC; natural
+1 always misses and natural 20 always hits. `confirm_critical` takes the initial
+roll and a separate keyword `confirmation_roll`, plus an optional separately
+confirmed `confirmation_bonus`. An initial threat-range roll must hit; if no
+confirmation is supplied, a threat returns `confirmed: null` and no confirmation
+total. This replaces the old behavior that reused the initial die. Immunity,
+concealment, damage and special automatic-confirmation abilities are separate.
+
+Pass the confirmed incoming attack kind when projecting AC. Prone gives −4 AC against melee and +4 against ranged, and applies −4 to the prone attacker’s melee attacks. Crossbows, darts, and shuriken can be used prone without an extra penalty; other ranged attacks are flagged as unavailable. Standing is a move action that provokes; resolve reactions at the table. The equivalent prone and helpless melee AC penalties do not apply twice. A pinned creature’s ordinary weapon attacks are blocked; grapple escape and other pinned actions remain table-resolved. Sickened weapon damage applies to character weapon attack lines; natural-weapon damage remains manual. Numeric stacking keeps the highest bonus and most negative penalty per named type; the DM resolves same-source overlap.
+
+## Movement and condition projections
+
+Character speeds apply Haste to each known movement mode, capped at twice that
+mode’s normal speed and competing with other enhancement bonuses; half-speed
+conditions apply afterward. Half speeds preserve fractional feet and are
+JSON-compatible in the speed fields. Armor/load speed tables contain only the
+listed base rates: when a land-speed bonus and a reduction combine without a
+fully supported mapping, the displayed baseline is retained with a review flag.
+Creature Haste and other unsupported movement overlays remain for adjudication.
+These projections do not validate grid paths, terrain, flying maneuverability,
+or whether a conditional run or charge is legal.
 
 ## Improved Familiar
 
@@ -316,9 +360,9 @@ The paladin special-mount package accepts any candidate flagged `paladin-mount` 
 
 Pass confirmed companion links to `derive_sheet` as `companion_links=[{'instanceId': ..., 'definitionId': ...}]`. The returned `companions` entries contain the entire source stat block and base fields alongside the projected numbers and cumulative feature names. Keep current damage, chosen tricks, feats, skill ranks, and other mutable state on the linked actor. Purchased animals do not use these advancement tables.
 
-Familiar progression uses the qualifying familiar advancement track, separate from Improved Familiar acquisition. Animal companion progression combines Druid levels with half Ranger levels and uses the alternative creature’s listed threshold and adjustment. Familiar HP uses half of `master_max_hp` (exclude temporary HP), and its attack and save calculations use the master’s class combat progression where the familiar rules call for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in `bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
+Familiar progression uses the qualifying familiar advancement track, separate from Improved Familiar acquisition. Animal companion progression combines Druid levels with half Ranger levels and uses the alternative creature’s listed threshold and adjustment. Familiar HP uses half of `master_max_hp`, adjusted for active negative levels and any confirmed toad bonus (exclude temporary HP), and its attack and save calculations use the master’s class combat progression where the familiar rules call for it. Supply confirmed `baseSaveBonuses` for improved familiars as needed. Animal companions gain bonus Hit Dice, ability adjustments, natural armor, and bonus trick slots. Record each bonus d8 in `bonusHitDieRolls`; missing rolls leave projected maximum HP unset rather than inventing a number.
 
-The projection does not acquire a companion, allocate feats or skills, choose tricks, or execute special abilities. Attack routines project attack bonuses where the source notation supports it and preserve source damage text for review. The source stat block is reference data, not a second set of bonuses to apply.
+The projection does not acquire a companion, allocate feats or skills, choose tricks, or execute special abilities. Attack routines project attack bonuses where the source notation supports it and preserve source damage text for review. For finesse or missing source feats, `sourceAttackAbilitiesById` can confirm the original natural-attack ability (`str` or `dex`); otherwise an ambiguous ability adjustment stays unapplied and is flagged. A familiar uses the better of its own Strength or Dexterity for natural melee attacks. The source stat block is reference data, not a second set of bonuses to apply.
 
 Dismissing a familiar (including to adopt an improved familiar), or losing it to death, requires a DC 15 Fortitude save: lose 200 XP per level in the relevant Wizard or Sorcerer class on failure, or 100 XP per class level on success, with a floor of zero XP. A replacement must wait a year and a day. `companions.familiarLossByClassId` preserves the source rule, and `resolve_familiar_loss` calculates XP from the table’s save total. The caller records the loss, updates XP, and enforces the replacement wait using the campaign calendar before setting `canAcquireFamiliar`.
 
@@ -400,16 +444,29 @@ roster for this projection; this does not itself activate a transformation or
 change size, reach, or ability scores.
 
 Improved Natural Attack requires BAB +4 and an eligible `naturalAttackId`.
-The choice applies once to all matching attacks, including across forms. Use
-`naturalWeapons` for the projected dice; retained source attack text still
-shows the original stat block. Alternatives and special riders remain subject
-to the source routine and table adjudication.
+The choice applies once to matching attacks, including across forms, **unless**
+the creature's printed damage already incorporates the same feat. The projector
+does not apply that increase again. If a source lists the feat without a target,
+or has no feat list, the increase is withheld and the attack is marked
+`needsReview` rather than guessing. For a creature link, `sourceImprovedNaturalAttackIds`
+can record the complete confirmed list of source feat targets. For a catalog
+form, pass `natural_form_source_attack_feats={formId: [naturalAttackId, ...]}`;
+character records may store the mapping as `naturalFormSourceAttackFeats` for
+level-loss projection. Explicit source feat targets must agree with the printed
+feat list and attacks. For a custom form roster, each relevant entry must set
+`sourceIncludesImprovedNaturalAttack` to `true` or `false`; missing facts leave
+that attack unmodified for review. Confirmed duplicate bonus-HD choices are
+suppressed and reported under `bonusHdAdvancement.featPrerequisitesNeedingReview`,
+not removed from the stored history. Use `naturalWeapons` for projected dice;
+the source attack text remains unchanged. Alternatives and special riders
+remain subject to source-based adjudication.
 
 For creatures whose source grants rake on a pounce, `pounceNaturalWeapons`
 contains two extra claws with the listed rake dice and attack bonus. Pass
 `confirmed_pounce=True` on the charge to include them in the active routine;
 this does not resolve the charge or its attacks. A claw feat pick applies to
-those claws as well as to the normal claw routine.
+those claws as well as to the normal claw routine, subject to the same
+already-included and unresolved-source checks.
 
 ## Mount and barding projection
 
@@ -496,8 +553,12 @@ modifiers, then resolve hits and damage separately. `resolve_mount_fall`
 removes the link and reports fall damage dice; a failed mounted-climb check
 instead flags fall position and damage for a ruling. Map movement, charge
 paths, unusual movement and load, and the mount’s ability to act still need
-confirmation. Mounted feat exceptions, mounted spell timing, and automatic
-unconscious-rider checks are not resolved by these helpers.
+confirmation. When `project_mount` receives a current creature sheet, it carries
+`conditionFlags` forward: known no-action/immobile, no-run/no-charge and limited
+action flags constrain `move_mounted`. Refresh the projection after condition
+changes; an omitted creature sheet does not establish that the mount is healthy.
+Mounted feat exceptions, rider-specific movement restrictions, mounted spell
+timing, and automatic unconscious-rider checks are not resolved by these helpers.
 
 ### Animal companion selection and replacement
 
@@ -539,8 +600,16 @@ inferring baseline ranks from skill totals or certifying feat prerequisites.
 current evasion rule, and Multiattack when active. Helpers in
 `tools.animal_companions` use confirmed command, spell, and save facts.
 Track the ongoing spell and any broken sharing link externally. The
-natural-attack projection handles parseable Multiattack routines, including
-the extra primary attack at −5; unusual primary/secondary groups need review.
+natural-attack projection handles the companion extra primary attack at −5 for
+parseable routines. A newly selected, bonus-HD, or companion-granted Multiattack
+changes the projected routine only when the printed Feats field is present and
+does not already list Multiattack, and the link supplies
+`sourceSecondaryNaturalAttackIds` (unique IDs in the full routine) and
+`sourceSecondaryNaturalAttackPenalty: -5` to confirm the source's ordinary
+penalty. This confirmation must apply to every occurrence of each named ID.
+Without it the source attacks stay unchanged and `needsReview` records the
+pending decision. Pounce and ordinary/special-mount Multiattack projections
+remain manual; text routines are retained as printed.
 
 `CREATURE ROLES.txt` is the canon role index for the stat-block files. Every
 creature definition, including Improved Familiar options, carries its
@@ -939,3 +1008,56 @@ deflection and resistance bonuses (require an evil source), aligned burst
 damage, holy weapons' bonus damage — are combat-context properties and are not
 changed by the character's own conversion. The house rules behind all of this
 are recorded in RULES.txt under "Campaign House Rules: Alignment".
+
+### Skill identifiers and projections
+
+Record distinct specialties as `knowledge:nature`, `perform:dance`, `craft:weaponsmithing`, `profession:sailor`, or `speak-language:elven`. Knowledge and Perform use the printed specialty lists; Craft, Profession and languages accept lower-case hyphenated slugs. Purchased languages cost a full language at a time and appear in `purchasedLanguages`, not `skillTotals`. Druidic is not purchasable. For an Expert, record up to ten distinct `expertClassSkillIds` with the first Expert level.
+
+Pass recorded cleric `domains` to `derive_sheet`; `derive_level_loss_sheet` supplies the surviving selections and fallen-class state automatically. Source-anchored `skillRules` on each relevant domain describe class skills, Community's competence bonus, and the Wealth, Planning and Undeath bonus feats. `record_level_choices` adds those granted feats to the owned ledger before checking same-level choices, without spending a feat slot, and records them with the first cleric level for loss/restoration. Domain grants are inactive while the cleric is fallen or the granting level is suppressed. Older characters with domain selections but no bonus-feat ledger entries receive equivalent derived grants; persist those entries separately if another consumer reads `featChoices` directly. Prerequisite audit flags stranded ordinary feats; it does not automatically disable their effects. A domain bonus feat is not subject to its normal selection prerequisites.
+
+When `skill_ranks` is supplied, `skillTotals` includes ordinary untrained skills, and available trained skills. Half-ranks count as zero for checks and do not qualify as trained. Untrained Knowledge is limited to DC 10, exposed through `skillCheckLimitsBySkillId`; clients must enforce that limit. Conditional synergies appear in `situationalBonuses`, not in unconditional totals. Movement-derived Jump and natural climb/swim speed bonuses and nonproficiency penalties are included; skills and conditions needing check-specific context remain caller adjudications.
+
+Familiar links grant master benefits only after acquisition is validated. Set `masterContext={'withinOneMile': True}` on the link to confirm the source's one-mile range; a missing distance leaves the benefit conditional in `situationalBonuses`/`familiarMasterBenefits`, not included in totals. Set `withinArmReach: True` to grant Alertness (it also implies one-mile range); false means it is not granted, and an unknown proximity remains conditional. For a hawk or owl set `illumination` to `bright`, `shadows`, or `other`; otherwise its Spot benefit stays conditional. Existing Alertness does not stack with the familiar grant. One active familiar is allowed; inactive links after level loss grant nothing. Use the explicit `hawk-familiar`/`owl-familiar` acquisition option for those species, not their animal-companion option. The toad's +3 HP is reported in `familiarMaxHpBonus`; `derive_level_loss_sheet` adds it to max HP. For direct `derive_sheet` calls, the caller must add it to the master's own HP display. Familiar HP is projected from the resulting effective master maximum, including negative levels, and excluding temporary HP. Unknown distance means the displayed HP excludes the possible toad grant.
+
+For familiar skills, supply complete confirmed `familiarSkillRanks` on the link and the master's complete `skill_ranks`; omitted skills in either supplied mapping mean zero ranks. `skillRankProjection` compares the two allocations and uses the familiar's own ability. To obtain a `skillTotals` entry, additionally provide a confirmed integer in `familiarSkillMiscBonuses` for that skill, encompassing all non-rank/non-ability modifiers (racial, size, feats, etc.) that apply to the check. Missing modifiers yield unknown totals, not assumed zero. Creature stat blocks print totals, not complete allocations: **never infer ranks or source bonus overlap from those totals**. Some skills may be beyond a familiar's abilities; review the capability and conditional modifiers per check. Spell/condition overlays on creature skill totals are not automated.
+
+Six legacy conditional synergies absent from the checked-in source were removed from the typed synergy list and the matching skill-reference sentences; the remaining 29 typed excerpts are source-checked. See `CANON-AUDIT.md` for the six IDs. Other legacy skill-reference prose and tables have not been completely reconciled with `SKILLS.txt`; consult the source before relying on those details.
+
+### Importing additional monsters: avoid double application
+
+Treat printed stat blocks as **final totals**, not unmodified inputs: size is
+already reflected in AC, attack, grapple and Hide; the listed attack damage and
+skill checks can already include feats, racial bonuses, speed bonuses and
+other special traits. Preserve source text and typed breakdowns where available;
+never infer skill ranks or bonus types from a total. Record whether natural
+attack damage already includes Improved Natural Attack and the feat's chosen
+attack. A feat list without a choice (or a missing feat list) is unknown, not
+proof that the feat is absent. Follow the confirmation interfaces above rather
+than applying a second die increase. For imported race traits, tag only
+source-verified size adjustments, not every bonus in a trait or record.
+
+`project_creature` starts with printed totals and applies explicit advancement deltas. **Non-stacking typed active effects are not added to opaque totals** until their existing bonus and penalty of that type are confirmed for each affected statistic. Set `sourceBonusesByStat` on the link, for example:
+
+```python
+link = {
+    'instanceId': 'wolf', 'definitionId': 'wolf',
+    'sourceBonusesByStat': {
+        'ability:str': {'enhancement': {'bonus': 0, 'penalty': 0}},
+        'ac': {'deflection': {'bonus': 2, 'penalty': 0}},
+        'natural-armor': {'enhancement': {'bonus': 0, 'penalty': 0}},
+    },
+}
+```
+
+These are the *already-included* highest positive bonus and worst penalty for that type in the current pre-overlay projection, not additional bonuses to add. Both integers are required; explicitly confirming zero differs from omitting an unknown value. For a generic save effect, supply separate `save:fort`, `save:ref`, and `save:will` entries; attack effects require independently confirmed `attack` and `grapple` baselines when both are affected. The resolver computes the change between the confirmed source and the combined source/effects, so +2 deflection already printed and a +3 effect add only +1. Dodge and circumstance effects from separate sources stack; untyped effects use their own stacking rule. Missing or unresolvable information appears in `pendingCreatureEffects` and is excluded from numeric totals. `natural-armor` enhancement (such as Barkskin) applies only to normal and flat-footed AC and stacks with the base natural armor, after its existing enhancement is confirmed. Other unsupported operations remain flagged for adjudication. Rebuild from the original creature projection when effects change: `apply_active_conditions` rejects a second nonempty overlay. Its marker is `creatureEffectOverlayApplied`.
+
+Ability changes update initiative, saves, grapple and confirmed attack ability adjustments; uncertain attack choices and damage changes are flagged. Condition flags alter printed movement modes, including half-speed and immobility, and effective ability scores where modeled. Loss of Dexterity to AC, conditional effects requiring combat context, HP changes, and many special abilities still need table adjudication. Creature skill totals do not automatically incorporate active overlays.
+
+For animal companions or ordinary creatures, optional `sourceSkillChecksById` records **confirmed** source totals and separately confirmed source ranks, e.g. `{'listen': {'total': 3, 'ranks': 0.5}}`. The `skillAdvancement.bySkillId` projection adds the recorded bonus-HD rank delta and the source-to-advanced key-ability delta; fractional ranks are floored only when calculating check modifiers. Bonus-HD purchases whose original check/ranks were not confirmed appear in `pendingSkillIds`, not as invented totals. New feats, synergies, equipment, active overlays and conditional bonuses still require separate review. Familiar skills use the separate familiar rank interface described above. Never reverse-engineer a complete allocation or bonus type from a printed total.
+When importing, check the full range of sizes, any size change, printed AC,
+grapple, Hide, attack and damage; also verify natural armor, speed-dependent
+racial skills, ability adjustments, feat choices, and carrying capacity. Extend
+`tools/test_creature_duplication.py` with source-backed examples, including
+conditional bonuses and missing data. Existing tests compare all currently
+parseable ordinary, companion and familiar stat blocks; they cannot establish
+that every printed total or future import is correct.

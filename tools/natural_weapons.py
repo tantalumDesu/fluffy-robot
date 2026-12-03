@@ -64,13 +64,56 @@ def owned_types(feats):
     return {p.get('choices', {}).get('naturalAttackId') for p in feats if p.get('featId') == FEAT}
 
 
-def project(core, roster, feats):
+def source_improved_natural_attacks(feat_text, roster, confirmed=None):
+    """Resolve feats already reflected in printed damage, without guessing.
+
+    Unnamed entries remain ambiguous: a stat block can omit attacks from its
+    ordinary routine. Callers may explicitly confirm the complete selection.
+    """
+    attacks = selection_ids(roster)
+    if not feat_text:
+        if confirmed is None:
+            return set(), True
+        selected = set(confirmed)
+        if len(selected) != len(confirmed) or not selected <= attacks:
+            raise ValueError('Confirmed source Improved Natural Attack choices must match listed attacks')
+        return selected, False
+    names = re.findall(r'\bImproved Natural Attack\b(?:\s*\(([^)]*)\))?', feat_text, re.I)
+    explicit, unresolved = set(), 0
+    for name in names:
+        key = ALIASES.get(name.strip().casefold(), name.strip().casefold())
+        if key and key in attacks:
+            explicit.add(key)
+        else:
+            unresolved += 1
+    if confirmed is not None:
+        selected = set(confirmed)
+        if (len(selected) != len(confirmed) or len(selected) != len(names)
+                or not explicit <= selected or not selected <= attacks):
+            raise ValueError('Confirmed source Improved Natural Attack choices must match the printed feats and attacks')
+        return selected, False
+    return explicit, bool(unresolved)
+
+
+def project(core, roster, feats, *, source_attack_feats=(), source_feats_ambiguous=False,
+            require_source_feat_confirmation=False):
     steps = core['mechanics']['naturalWeapons']['improvedDamageDiceByDice']
     selected = owned_types(feats)
     result = []
     for entry in roster:
         attack = dict(entry)
         if attack['naturalAttackId'] in selected:
+            source_flag = attack.get('sourceIncludesImprovedNaturalAttack')
+            if source_flag not in (None, True, False) or type(source_flag) not in (bool, type(None)):
+                raise ValueError('sourceIncludesImprovedNaturalAttack must be a boolean')
+            if attack['naturalAttackId'] in source_attack_feats or source_flag is True:
+                attack['needsReview'] = 'Improved Natural Attack is already reflected in the source damage; do not apply it again.'
+                result.append(attack)
+                continue
+            if source_feats_ambiguous or require_source_feat_confirmation and source_flag is None:
+                attack['needsReview'] = 'Confirm the source Improved Natural Attack choices before changing printed damage.'
+                result.append(attack)
+                continue
             base = attack['damageDice']
             attack['baseDamageDice'] = base
             if base not in steps:

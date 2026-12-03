@@ -54,6 +54,12 @@ class MountedEncounterTest(unittest.TestCase):
         failed = control_mount(state, 'rider', mount, ride_total=19)
         self.assertTrue(failed['actions']['blocked'])
         self.assertEqual((failed['actions']['move'], failed['actions']['standard']), (0, 0))
+        from tools.encounter_conditions import change_conditions
+        failed = change_conditions(self.core, failed, 'rider', add=['dazzled'])
+        self.assertTrue(failed['actions']['blocked'])
+        with self.assertRaisesRegex(ValueError, 'cannot take actions'):
+            from tools.game_time import spend_action
+            spend_action(failed, 'standard')
         controlled = control_mount(state, 'rider', mount, ride_total=20)
         moved = move_mounted(controlled, 'rider', mount, distance_ft=60, pace='double-move', path_confirmed=True)
         context = mounted_attack_context(self.core, moved, 'rider', mount, ranged=True)
@@ -62,6 +68,31 @@ class MountedEncounterTest(unittest.TestCase):
         released = mount_or_dismount(self.core, state, 'rider', mount, dismount=True, position_confirmed=True)
         self.assertEqual(released['mountedByRiderId'], {})
         self.assertEqual(released['actions']['move'], 0)
+
+    def test_confirmed_mount_conditions_limit_its_movement(self):
+        mount = self.projection('warhorse-heavy')
+        state = self.mount(mount, fast=True, ride_total=20)
+        for condition in ('no-run', 'no-charge'):
+            restricted = dict(mount, conditionFlags=[condition])
+            pace = 'run' if condition == 'no-run' else 'charge'
+            with self.assertRaisesRegex(ValueError, 'condition prohibits'):
+                move_mounted(state, 'rider', restricted, distance_ft=20, pace=pace, path_confirmed=True)
+        for condition in ('no-actions', 'immobile', 'mental-actions-only'):
+            with self.assertRaisesRegex(ValueError, 'mount cannot'):
+                move_mounted(state, 'rider', dict(mount, conditionFlags=[condition]), distance_ft=5, path_confirmed=True)
+        limited = dict(mount, conditionFlags=['single-move-only'])
+        with self.assertRaisesRegex(ValueError, 'budget'):
+            move_mounted(state, 'rider', limited, distance_ft=10, pace='double-move', path_confirmed=True)
+        moved = move_mounted(state, 'rider', limited, distance_ft=5, path_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'budget'):
+            move_mounted(moved, 'rider', limited, distance_ft=5, path_confirmed=True)
+        base = self.core['companions']['creaturesById']['warhorse-heavy']
+        from tools.companion_sheet import apply_active_conditions
+        sheet = apply_active_conditions(dict(abilityScores=base['abilityScores'], landSpeedFt=base['landSpeedFt']),
+                                        self.core, condition_ids=['fatigued'])
+        projection = project_mount(self.core, base, creature_sheet=sheet, rider_size_id='medium', rider_weight_lb=100)
+        self.assertIn('no-run', projection['conditionFlags'])
+        self.assertIn('no-charge', projection['conditionFlags'])
 
     def test_climb_failed_ride_removes_rider_but_does_not_invent_damage(self):
         mount = self.projection('monstrous-spider-large', suitability='suitable',

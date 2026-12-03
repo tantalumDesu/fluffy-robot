@@ -203,6 +203,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     climb_speed = sheet.get('climbSpeedFt', definition.get('climbSpeedFt'))
     climbing = dict(climbSpeedFt=climb_speed, **rules['mountedClimbing']) if climb_speed else None
     return dict(status='blocked' if blocked else 'needs-review' if review else 'ready', blockedReasons=blocked,
+                conditionFlags=list(sheet.get('conditionFlags', ())),
                 mountSizeSteps=sizes[size]['order'] - sizes[rider_size_id]['order'],
                 needsReview=review, mountedLoadLb=float(load), loadBand=band,
                 capacityLb={key: float(value) for key, value in limits.items()},

@@ -49,7 +49,7 @@ Encounter helpers now distinguish a projected pairing from an active mount. They
 | **Mount definitions and fit** | Numeric Paladin progression is wired for the three war mounts and DM-confirmed light horses, riding dogs, and Large sharks. Calling/dismissal, death/replacement tracking and remaining special-ability effects are open. Other alternate species need an explicit progression profile. The campaign assigns exotic saddles to flying and non-quadrupedal mounts, and preserves explicit exotic requirements in creature entries. Suitability and unclassified body plans still require confirmation. Define barding body fit beyond size before allowing arbitrary same-size creatures to exchange it. |
 | **Load and movement** | Mounted flight is constrained to light load; medium and heavy barding also block flight. Tactical aerial paths, stalls, dives, and flight-feat action sequencing are not resolved automatically. Base speeds outside the sourced barding table and higher-speed encumbrance without barding need a source-backed reduction or a ruling; the projection flags gaps. Draft links reuse sourced pack-animal instances and project vehicle loads and Work commands. Ordinary riding or a pack saddle can coexist with draft work; combat riding cannot. Carrying reduces pulling capacity pound for pound. Draft barding and unusual harness fit still need adjudication. |
 | **Mounted encounter actions** | Mounted spell timing, mounted feat exceptions, and unconscious-rider seat checks are not resolved. Map geometry, reach, ranged attack timing during movement, and terrain still need table input. Verify damage multiplier interactions when adding Spirited Charge. |
-| **Advancement and familiar effects** | Animal companions project recorded bonus-HD skill and feat allocations and permanent bonus trick choices. Creature-specific class skill lists, baseline ranks, feat prerequisites, and unusual attack routines still need confirmation. Familiar master-side benefits and Paladin special-mount bonus-HD choices remain open. Druid and half Ranger levels combine automatically once either class grants access for the one animal companion. Additional class sources would need an explicit contribution rule. |
+| **Advancement and familiar effects** | Animal companions project recorded bonus-HD skill and feat allocations and permanent bonus trick choices. Creature-specific class skill lists, baseline ranks, feat prerequisites, and unusual attack routines still need confirmation. Familiar master benefits and confirmed rank comparison are supported with explicit context; Paladin special-mount bonus-HD choices remain open. Druid and half Ranger levels combine automatically once either class grants access for the one animal companion. Additional class sources would need an explicit contribution rule. |
 
 ### Confirmed creature and mounted combat rulings
 
@@ -91,7 +91,7 @@ Each potential mount definition needs a source-backed or DM-confirmed **saddle s
 - **Drain and actual level loss:** Failed saves cause immediate actual loss. Restoration uses one day per restoring caster level; Greater Restoration uses one week per restoring caster level. Both measure from each failed save. No fixed expiry is attached to an energy-drain loss. Recovery options show elapsed time and the rounded-up timing minimum. Ordinary Cleric casting floors are CL 7 for the 4th-level spell and CL 13 for the 7th-level spell. A confirmed Greater Restoration cast charges the caster 500 XP. Raise Dead losses cannot be restored. Each re-earned level replaces one outstanding loss with fresh choices; only unreplaced losses remain candidates. Restoration reactivates levels in order and never substitutes a missing progression choice.
 - **Level-up casting choices:** Bard, Sorcerer and Assassin gains and scheduled swaps, Magewright mastery, and prestige casting targets are recorded atomically. The active level prefix determines effective progression and known spells. New spontaneous casts require the current known set; a cached plan cannot preserve a suppressed feat grant. Slot-budget reconciliation retains spent-slot state, and a cast already started remains in the encounter ledger for resolution.
 - **Wizard spellbooks:** Each volume has an instance ID, independent capacity, and its own inscriptions. Preparation searches accessible, intact entries; the table decides which books or entries are lost or damaged. The existing study, inscription, and specialization checks still apply to ordinary Wizard learning.
-- **Natural weapons:** Racial natural weapons and recognized companion full-attack entries share weapon-type IDs. Improved Natural Attack is selected by type and projects one damage step on each matching entry across forms. Custom or template forms supply an explicit typed roster. Special attacks outside recognized weapon routines and unsupported damage steps still require adjudication; source attack text remains available.
+- **Natural weapons:** Racial natural weapons and recognized companion full-attack entries share weapon-type IDs. Improved Natural Attack projects at most one damage step per attack type, excluding source-applied or unresolved source feats. Custom or template forms supply an explicit typed roster. Special attacks outside recognized weapon routines and unsupported damage steps still require adjudication; source attack text remains available.
 - **Epic casting feats:** Improved Spell Capacity checks the chosen track, records one daily slot per pick, and applies ability bonus slots only once for a newly unlocked level. Spell Knowledge requires at least one level in the chosen arcane class and the ability to cast at least one spell in that class. Each chosen spell is capped at the highest level the character can currently cast on that track, not the class’s normal maximum. It records two new arcane spells and grants no slots. The receiving list supplies the spell level when available; otherwise the arcane source list supplies it (confirm a list when levels differ). The chosen arcane casting track is independent of the class gained at level-up. Only a Wizard-track pick requires room in accessible books and automatically inscribes both spells; prohibited schools still apply. Level loss and restoration project both feats from the saved picks; restoration does not repair lost or damaged books.
 
 ## Open findings
@@ -826,3 +826,100 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
     tables, artifacts, epic magic items.
 11. Cosmetic creation decisions with no mechanics (the binding glow
     decision at weapon creation) are not modeled.
+
+### Skills implementation status
+
+Skill purchases distinguish specialties, inherit epic class skills, and include source-anchored cleric domain class skills. Sheet projections apply trained-only gating, the untrained Knowledge DC limit, skill feats, Nature Sense, size modifiers once, source-backed synergies, speed modifiers, and armor/shield nonproficiency. The generator records the domain skill and bonus-feat rules, and first-level cleric choices persist the Wealth, Planning and Undeath feats for prerequisites and loss/restoration. Fallen or suppressed domains do not contribute their grants. Older records receive derived grants but are not migrated automatically. Feat prerequisite audits flag stranded feats rather than suppressing their effects.
+
+Familiar master grants use the 10 source table entries and the wizard's one-mile condition; proximity and light are explicit inputs, not assumed. Within arm's reach grants Alertness without duplicating an already-owned feat. Toad HP is included before determining familiar HP and active negative levels are accounted for. Complete confirmed master/familiar rank mappings and confirmed non-rank modifiers support a rank comparison and selected totals; printed stat-block totals cannot establish those allocations or eliminate bonus overlap, and physical skill capability remains a table judgment. Regression coverage is in `tools/test_skill_rules.py` and `tools/test_domain_familiar_skills.py`.
+
+**Synergy source discrepancy resolved:** Six legacy synergy records and their embedded reference sentences are absent from checked-in `.txt` canon and were removed: `perform-to-appraise`, `perform-to-concentration`, `diplomacy-to-rally-checks`, `intimidate-to-rally-checks`, `decipher-script-to-spellcraft`, and `knowledge-local-to-survival`. The remaining 29 catalog excerpts occur in `SKILLS.txt` (normalizing punctuation). Other legacy skill reference prose and tables have not been comprehensively reconciled with `SKILLS.txt`; for example, the Appraise reference contains additional uses not in the checked-in source. Consult the source rather than treating that legacy prose as independently audited.
+
+### Creature modifier duplication and future imports
+
+The character sheet substitutes the grapple size modifier for the usual attack
+size modifier and includes armor nonproficiency once. Tests cover all nine size
+categories and actual size changes. The current source-comparison regressions
+cover 70 ordinary mount/beast definitions (68 parseable AC and 67 grapple
+totals), 66 companion/familiar definitions (AC and grapple), and 29 standalone
+improved-familiar definitions. These are regression checks against printed totals,
+not independent verification that every total is canonically correct.
+
+Improved Natural Attack on an already-affected source attack is not applied
+again. Unknown source feat targets block the increase until explicitly
+confirmed; duplicate bonus-HD picks are suppressed and flagged without erasing
+history. See `integration-guide.md#natural-weapons-and-forms` for the source
+confirmation interfaces and `tools/test_creature_duplication.py` for tests.
+
+Import risk remains: stat-block AC, attacks, saves, ability scores and skill
+bonuses often include baked-in feats, size, racial and equipment effects. The
+creature overlay now requires confirmed pre-overlay source bonus and penalty by
+stat and non-stacking type; unknown or unresolved effects remain pending instead
+of being added on top of the printed total. Natural-armor enhancement is handled
+separately from base natural armor and never affects touch AC. Dodge and
+circumstance effects from distinct sources stack. An overlay cannot be applied
+twice to an already-overlaid projection. Bonus-HD skill projections accept
+independently confirmed source ranks and totals, without inferring either from
+stat blocks; unconfirmed checks remain pending and new feat/synergy/context
+bonuses need review. Familiar source attack ability ambiguity is flagged until
+confirmed; condition effective scores, speed modes, initiative and confirmed
+attack deltas are projected. Damage changes, loss of Dexterity to AC and HP
+changes remain explicit review items. See
+`integration-guide.md#importing-additional-monsters-avoid-double-application`
+and `tools/test_creature_overlays.py` before importing additional monsters.
+
+
+### Spell and feat mechanics follow-up
+
+Feat browsing now has nonexclusive curated category IDs and source-classified
+filters; printed feat categories remain unchanged. Fighter bonus filtering uses
+only explicit feat-text selection permissions, not automatic class grants or
+combat classification. This metadata does not replace eligibility validation.
+
+Improved Metamagic now reduces the combined owned-feat slot surcharge per take
+instead of separately reducing every feat; a positive surcharge has a one-level
+floor. Heighten's explicit effective-level casting requirement is retained, and
+rods add no surcharge. Improved Metamagic itself cannot be applied as a metamagic
+transformation. Quicken's prohibition on spontaneous casting conflicts in
+practice with the metamagic-rod passage stating sorcerers take a full-round
+action: spontaneous Quicken rods remain rejected pending table adjudication.
+
+New creature Multiattack selections and the companion feature require confirmed
+secondary attack IDs and their ordinary −5 source penalty before projecting the
++3 change. Already printed Multiattack is never applied again. Ordinary/special
+mounts, pounce routines, unusual penalties and other feat effects remain manual
+or flagged. Existing printed totals remain the baseline.
+
+The explicit general stacking table rule in RULES.txt applies highest positive
+and worst negative by named type, including dodge and circumstance, despite
+contradictory type descriptions. Character totals retain that table rule;
+creature overlays currently follow the type descriptions for distinct dodge
+and circumstance sources, so reconcile those policies at the table before
+combining projections. Wizard preparation retains WIZARD.txt's explicit book
+requirement including read magic. Many spell/feat effects remain reference-only;
+this audit is not a claim that every spell or feat has automated mechanics.
+
+
+### Combat, conditions and movement follow-up
+
+Critical confirmation now requires a separately supplied d20; an unconfirmed
+threat stays pending, expanded-range attacks must hit, and both attack and
+confirmation use the natural-one/natural-twenty rules. The resolver does not
+automate concealment, critical immunity or special auto-confirmation effects.
+
+Sickened's weapon-damage penalty now feeds character weapon lines; pinned
+characters cannot use the normal weapon attack line, and prone plus helpless
+does not double their equivalent melee AC penalty. Natural-weapon damage and
+grapple-specific choices remain manual. Source passages conflict on pinned AC
+(COMBAT MODIFIERS.txt versus SPECIAL ATTACKS.txt) and on coup de grace against
+critical-immune creatures (COMBAT MODIFIERS.txt versus CONDITIONS.txt); do not
+automatically resolve those cases without a table decision.
+
+Haste now reaches known character movement modes, competing with other
+enhancement bonuses and observing its per-mode cap. Half-speed conditions use
+consistent, serializable values for the speed fields. Combined speed boosts and
+armor/load reductions still need review when the source tables do not give the
+result, and creature Haste overlays remain pending. Mounted movement consumes
+confirmed mount condition flags and the per-turn mount-control failure lock
+survives condition refresh. Grid paths, tactical terrain, aerial maneuvering,
+rider restrictions and many encounter condition operations remain manual.

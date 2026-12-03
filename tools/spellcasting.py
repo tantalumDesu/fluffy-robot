@@ -175,13 +175,13 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     feats = tuple(sorted(metamagic))
     owned_feats = tuple(owned_feats)
     catalog = core['magic']['metamagicByFeatId']
-    if len(set(feats)) != len(feats) or any(key not in catalog or key not in owned_feats for key in feats):
+    if len(set(feats)) != len(feats) or any(key not in catalog or key not in owned_feats or 'slotIncrease' not in catalog[key] for key in feats):
         raise ValueError('Metamagic must be owned and cannot be applied twice to one spell')
     slot_feats = feats
     rod_feat = None
     if metamagic_rod is not None:
         rod_feat = metamagic_rod['featId']
-        if rod_feat in feats or rod_feat not in catalog or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+        if rod_feat in feats or rod_feat not in catalog or 'slotIncrease' not in catalog[rod_feat] or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
             raise ValueError('Invalid or duplicate rod metamagic')
         feats = tuple(sorted((*feats, rod_feat)))
     effective = base
@@ -249,8 +249,11 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
                                                'maximum' if maximize else 'normal-roll-plus-half')
     reduction = catalog['improved-metamagic']['reductionPerTake'] * owned_feats.count('improved-metamagic')
     minimum = catalog['improved-metamagic']['minimumIncrease']
-    increase = sum(max(minimum, catalog[key]['slotIncrease'] - reduction)
-                   for key in slot_feats if catalog[key]['slotIncrease'] is not None)
+    # Heighten determines the effective spell level separately; its own text
+    # requires casting at that level. A rod never adds to slot cost.
+    normal_increase = sum(catalog[key]['slotIncrease'] for key in slot_feats
+                          if catalog[key]['slotIncrease'] is not None)
+    increase = max(minimum, normal_increase - reduction) if normal_increase else 0
     feat_choices = tuple(feat_choices)
     caster_level = None if class_level is None else base_caster_level(
         core, class_id, class_level, prestige_advancement=prestige_advancement)

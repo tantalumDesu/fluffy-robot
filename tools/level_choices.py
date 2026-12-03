@@ -8,6 +8,7 @@ from .drain_history import (discard_permanent_losses, effective_xp, forget_level
 from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
+from .skill_rules import class_skill, skill_definition, domain_bonus_feats
 from .feat_selection import check_feat_selection
 from .spell_advancement import active_known, record_casting_choices
 from .level_history import advance_level_history, replay_level_history
@@ -97,10 +98,18 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     hp_gain = max(1, roll + con) + (level - 1) * (con - old_con)
     ranks = result.setdefault('skillRanks', {})
     ranks_gained = choices['skillRanks']
-    class_skills = {skill['skillId'] for skill in cls['classSkills']}
-    ever_class = {skill['skillId'] for c in core['progression']['classes'] if c['id'] in history['classLevels']
-                  for skill in c['classSkills']} | class_skills
-    valid_skills = {s['id'] for s in core['skills']['skills']}
+    domains = result.get('domains', ())
+    fallen_cleric = 'cleric' in ((alignment_facts or {}).get('fallenClassIds', result.get('fallenClassIds', ())))
+    skill_domains = () if fallen_cleric else domains
+    if 'expertClassSkillIds' in choices:
+        if cleric_key != 'expert' or history['classLevels'].get('expert') != 1 or 'expertClassSkillIds' in result:
+            raise ValueError('Expert class skills are selected with the first expert level')
+        result['expertClassSkillIds'] = list(choices['expertClassSkillIds'])
+    expert_skills = result.get('expertClassSkillIds', ())
+    if len(expert_skills) > 10 or len(set(expert_skills)) != len(expert_skills):
+        raise ValueError('Expert may choose at most ten distinct class skills')
+    for skill in expert_skills:
+        skill_definition(core, skill)
     budget = max(1, cls['skillPoints']['base'] + (scores['int'] - 10) // 2)
     if level == 1:
         budget *= cls['skillPoints']['firstLevelMultiplier']
@@ -108,10 +117,18 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     spent = 0
     for skill, raw in ranks_gained.items():
         gained = Fraction(str(raw))
-        cost = gained * (1 if skill in class_skills else 2)
+        skill_definition(core, skill)
+        is_class = class_skill(core, class_id, skill, skill_domains, expert_skills)
+        ever_class = is_class or any(class_skill(core, cid, skill, skill_domains, expert_skills)
+                                     for cid in history['classLevels'])
+        cost = gained * (1 if is_class else 2)
         total = Fraction(str(ranks.get(skill, 0))) + gained
-        cap = Fraction(level + 3, 1 if skill in ever_class else 2)
-        if skill not in valid_skills or gained <= 0 or cost.denominator != 1 or total > cap:
+        cap = Fraction(level + 3, 1 if ever_class else 2)
+        if skill.startswith('speak-language:') and (total != 1 or gained != 1):
+            raise ValueError(f'Languages must be purchased one at a time: {skill}')
+        if skill == 'speak-language:druidic':
+            raise ValueError('Druidic is a secret language and cannot be purchased')
+        if gained <= 0 or cost.denominator != 1 or total > cap:
             raise ValueError(f'Invalid skill purchase: {skill}')
         spent += cost
         ranks[skill] = float(total) if total.denominator != 1 else int(total)
@@ -123,6 +140,8 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         ids = set(known.get(track, ())) - set(change['removed'])
         known[track] = sorted(ids | change['learned'].keys())
     feats = result.setdefault('featChoices', [])
+    domain_picks = domain_bonus_feats(core, domains_choice) if domains_choice else []
+    feats.extend(deepcopy(domain_picks))
     picks = deepcopy(choices['featChoices'])
     racial = sum(grant['count'] for grant in race.get('bonusFeats') or () if grant.get('atLevel') == level)
     if sum(pick.get('source', 'general') == 'general' for pick in picks) != entry['generalFeatChoices']:
@@ -134,7 +153,13 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
             raise ValueError('Unknown feat grant source')
         if pick.get('source') == 'class' and not pick.get('classGrantConfirmed'):
             raise ValueError('Confirm the class bonus feat grant and allowed choice')
-        facts = dict(feat_snapshot or {}, feats=feats, characterLevel=level, classLevels=history['classLevels'],
+        active_feats = [feat for feat in feats if not (str(feat.get('source', '')).startswith('domain:')
+                        and fallen_cleric)]
+        if not fallen_cleric:
+            active_sources = {feat.get('source') for feat in active_feats}
+            active_feats += [feat for feat in domain_bonus_feats(core, result.get('domains', ()))
+                             if feat['source'] not in active_sources]
+        facts = dict(feat_snapshot or {}, feats=active_feats, characterLevel=level, classLevels=history['classLevels'],
                      abilityScores=scores, skillRanks=ranks, baseAttackBonus=history['classBaseCombat']['bab'])
         facts['spellcastingLevels'] = casting_levels
         if pick['featId'] == NATURAL_ATTACK_FEAT:
@@ -153,7 +178,7 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         hp_gain += sum(effect['amount'] for effect in core['effects']['featEffectsByFeatId'].get(pick['featId'], ())
                        if effect.get('statId') == 'max-hp' and type(effect.get('amount')) is int)
     grants = dict(choices, classId=class_id, classLevel=entry['classLevel'], hpGain=hp_gain,
-                  featChoices=feats[-len(picks):] if picks else [], skillRanks=dict(ranks_gained))
+                  featChoices=[*domain_picks, *(feats[-len(picks):] if picks else [])], skillRanks=dict(ranks_gained))
     grants.update(castingTargets=targets, knownSpellChanges=spell_changes)
     result.setdefault('levelGrantsByLevel', {})[str(level)] = grants
     result['maxHp'] = result.get('maxHp', 0) + hp_gain

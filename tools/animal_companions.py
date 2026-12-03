@@ -218,7 +218,8 @@ def companion_share_spell(sheet, *, mode, distance_ft, target_is_self, is_spell=
     return 0 <= distance_ft <= rule['shareRangeFt']
 
 
-def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *, definition, base_fields):
+def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *, definition, base_fields,
+                         source_attack_feats=(), source_feats_ambiguous=False):
     """Project exact recorded picks by bonus-HD index; keep future picks dormant."""
     if base_hd < 1 or int(base_hd) != base_hd:
         return None
@@ -243,13 +244,19 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
     parsed_count = (sum(attack['count'] for attack in roster) if roster and ' or ' not in routine.lower()
                     and all(type(attack['count']) is int for attack in roster) else None)
     numerator, denominator = progression['babRatioByClassId'][rule['babAsClassId']]
-    for record in records:
+    if any(type(record.get('bonusHdIndex')) is not int for record in records):
+        raise ValueError('Bonus-HD records need unique positive indices')
+    seen_attack_feats = set(source_attack_feats)
+    for record in sorted(records, key=lambda row: row['bonusHdIndex']):
         index = record['bonusHdIndex']
         if type(index) is not int or index < 1 or index in seen:
             raise ValueError('Bonus-HD records need unique positive indices')
         seen.add(index)
         allocations = record.get('skills', ())
         feat = record.get('featChoice')
+        from .skill_rules import skill_definition
+        for pick in allocations:
+            skill_definition(core, pick['skillId'])
         if any(type(pick['points']) is not int or pick['points'] < 1 or type(pick['ranks']) not in (int, float)
                or pick['ranks'] not in (pick['points'], pick['points'] / 2) for pick in allocations):
             raise ValueError('Record confirmed skill points and ranks at class or cross-class cost')
@@ -257,10 +264,25 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
             raise ValueError('Bonus-HD skill allocation exceeds that Hit Die’s budget')
         if feat and (mindless or (base_hd + index) % feat_interval or feat['featId'] not in feat_catalog):
             raise ValueError('No valid feat slot at that bonus Hit Die')
+        suppress_feat = False
+        if feat and feat['featId'] == 'improved-natural-attack':
+            target = feat.get('choices', {}).get('naturalAttackId')
+            if target in seen_attack_feats or source_feats_ambiguous:
+                suppress_feat = True
+                if index <= bonus_hd:
+                    reason = ('Already reflected in source or an earlier feat selection' if target in seen_attack_feats
+                              else 'Confirm which attacks the source Improved Natural Attack feats affect')
+                    unresolved.append(dict(bonusHdIndex=index, featId=feat['featId'], reasons=[reason]))
+            if target:
+                seen_attack_feats.add(target)
         if feat and feat['featId'] in {'flyby-attack', 'wingover', 'multiattack', 'improved-natural-attack'}:
             facts = dict(baseAttackBonus=(base_hd + index) * numerator // denominator,
                          flight=definition.get('flight'), naturalAttackCount=parsed_count,
                          naturalAttackIds=natural_ids if roster else None)
+            if feat['featId'] == 'improved-natural-attack':
+                # Source and earlier choices were checked above; avoid the generic
+                # unknown-ownership warning for the same question.
+                facts['feats'] = []
             result = check_feat_selection(feat_catalog, feat['featId'], facts, choices=feat.get('choices'))
             if result['status'] == 'ineligible':
                 raise ValueError(f"Creature feat prerequisites not met: {feat['featId']}")
@@ -270,7 +292,7 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
             active.append(index)
             for pick in allocations:
                 ranks[pick['skillId']] = ranks.get(pick['skillId'], 0) + pick['ranks']
-            if feat:
+            if feat and not suppress_feat:
                 feats.append(feat)
     return dict(skillPointsPerBonusHd=budget, activeRecordedBonusHdIndices=sorted(active),
                 featSlotBonusHdIndices=[i for i in range(1, bonus_hd + 1) if not mindless and (base_hd + i) % feat_interval == 0],

@@ -121,6 +121,13 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                     and class_alignment_status(core, key, alignment_id) == 'ineligible'):
                 excluded.add(key)
     class_levels = {key: level for key, level in class_levels.items() if key not in excluded}
+    if class_levels.get('druid', 0):
+        ability = next(a for a in _class(core, 'druid')['abilities'] if a['id'] == 'nature-sense')
+        for effect in ability['effects']:
+            target = effect.get('target') or {}
+            if target.get('type') == 'skill':
+                key = target['skillId'] + (':' + target['specialty'].replace(' ', '-') if target.get('specialty') else '')
+                effects.append(_modifier('skill:' + key, effect['amount']))
     monk_level = class_levels.get('monk', 0)
     monk_unarmored = _gated_unarmored(worn_armor_categories, worn_shield, load_band)
     if monk_level:
@@ -256,6 +263,8 @@ def racial_sheet_modifiers(core, race_id):
             rows.append(dict(sourceId='race:' + race_id + ':save', stat='saves', amount=amount,
                              bonusType=trait.get('bonusType'), condition=trait.get('raw')))
     for trait in own.get('acBonuses') or ():
+        if trait.get('sizeModifier') or trait.get('bonusType') == 'size':
+            continue
         amount = trait.get('amount') or 0
         if not amount:
             continue
@@ -275,7 +284,9 @@ def racial_sheet_modifiers(core, race_id):
                          amount=trait.get('amount') or 0, bonusType=None,
                          condition=trait.get('appliesTo') or trait.get('raw')))
     for trait in own.get('attackBonuses') or ():
-        if trait.get('against') in (None, '', 'size'):
+        if trait.get('sizeModifier') or trait.get('bonusType') == 'size':
+            continue
+        if trait.get('against') in (None, '', 'size') and not trait.get('target'):
             continue
         rows.append(dict(sourceId='race:' + race_id + ':attack', stat='attack rolls',
                          amount=trait.get('amount') or 0, bonusType=trait.get('bonusType'),

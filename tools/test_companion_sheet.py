@@ -55,7 +55,8 @@ class CompanionSheetTest(unittest.TestCase):
 
     def test_spell_and_condition_effects_overlay_creature_sheets(self):
         history = replay_level_history(self.core, ['druid'] * 3)
-        link = dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5])
+        link = dict(instanceId='wolf', definitionId='wolf', bonusHitDieRolls=[4, 5],
+                    sourceBonusesByStat={'ability:str': {'enhancement': {'bonus': 0, 'penalty': 0}}})
         base = project_creature(self.core, history, link)
         clock = {'gameSeconds': 0}
         catalog = self.core['effects']['spellEffectsBySpellId']
@@ -73,7 +74,7 @@ class CompanionSheetTest(unittest.TestCase):
         self.assertEqual(buffed['armorClass']['normal'], base['armorClass']['normal'] - 1)
         self.assertEqual(buffed['armorClass']['touch'], base['armorClass']['touch'] - 1)
         self.assertEqual(buffed['armorClass']['flatFooted'], base['armorClass']['flatFooted'])
-        self.assertEqual(buffed['initiative'], base['initiative'] - 4)
+        self.assertEqual(buffed['initiative'], base['initiative'] - 5)
         self.assertEqual(buffed['conditionFlags'], ['no-charge', 'no-hearing', 'no-run'])
         self.assertIn('Ability effect +2 str, -2 dex applied to the displayed scores.',
                       buffed['needsReview'])

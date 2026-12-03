@@ -8,6 +8,7 @@ import re
 import unicodedata
 
 if __package__:
+    from .skill_rules import domain_skill_catalog, familiar_master_catalog, UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
     from .tooltip_catalog import build_tooltips
     from .item_skill_tools import catalog as skill_tool_catalog
     from .item_weapon_rules import catalog as item_weapon_catalog
@@ -35,6 +36,7 @@ if __package__:
     from .animal_training import training_rules
     from .domain_selection import prerequisites as domain_prerequisites
     from .mounted import mount_profile, mounted_catalog
+    from .feat_categories import annotate as categorize_feats
     from .feat_selection import encode_feats
     from .natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from .negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
@@ -47,6 +49,7 @@ if __package__:
     from .spellcasting import metamagic_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
+    from skill_rules import domain_skill_catalog, familiar_master_catalog, UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
     from tooltip_catalog import build_tooltips
     from item_skill_tools import catalog as skill_tool_catalog
     from item_weapon_rules import catalog as item_weapon_catalog
@@ -74,6 +77,7 @@ else:
     from animal_training import training_rules
     from domain_selection import prerequisites as domain_prerequisites
     from mounted import mount_profile, mounted_catalog
+    from feat_categories import annotate as categorize_feats
     from feat_selection import encode_feats
     from natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
@@ -641,6 +645,7 @@ def build(old):
     # Stamp each domain's alignment requirement from the canon prerequisite lines;
     # domains without one carry the neutral-on-both-axes default (open to all).
     parsed_domains = domain_prerequisites(lines('DOMAINS.txt'))
+    domain_skills = domain_skill_catalog(lines('DOMAINS.txt'))
     stamped_domains = []
     for record in groups['magic']['domains']:
         requirement = parsed_domains.get(record['name'].casefold())
@@ -649,8 +654,23 @@ def build(old):
         line = requirement['line']
         axes = {axis: requirement[axis] for axis in ('orderAxis', 'moralAxis')}
         stamped_domains.append(dict(record, alignmentRequirement=dict(
-            axes, source=source('DOMAINS.txt', line=line) if line else None)))
+            axes, source=source('DOMAINS.txt', line=line) if line else None),
+            skillRules=domain_skills.get(record['id'], {})))
     groups['magic']['domains'] = stamped_domains
+    # Reject catalog-only synergies absent from the checked-in rules source.
+    groups['skills']['synergies'] = [row for row in groups['skills']['synergies']
+                                   if row['id'] not in UNVERIFIED_SYNERGIES]
+    # The legacy skill reference embeds these same unsupported sentences too.
+    for skill in groups['skills']['skills']:
+        for part in skill['parts']:
+            if part['label'] == 'Synergy':
+                part['blocks'] = [block for block in part['blocks']
+                                  if block.get('text') not in UNVERIFIED_SYNERGY_TEXTS]
+        skill['parts'] = [part for part in skill['parts'] if part['blocks']]
+    canon_skills = '\n'.join(lines('SKILLS.txt')).replace('’', "'").replace('–', '-')
+    for row in groups['skills']['synergies']:
+        if row['text'].replace('’', "'").replace('–', '-') not in canon_skills:
+            raise ValueError(f"Synergy source drift: {row['id']}")
     swaps = list(spell_swap_rules(lines, groups['progression']['classes']))
     swap_by_class = {rule['appliesTo']['classIds'][0]: rule['id'] for rule in swaps}
     retired_ids = {'spell-replacement', *swap_by_class.values()}
@@ -720,6 +740,7 @@ def build(old):
                                   if (match := re.match(r'All epic feats require a minimum character level of (\d+)', text)))
     epic_requirement = dict(kind='level', key='character', minimum=epic_minimum,
                             source=source(epic_file, line=epic_line))
+    feat_categories = categorize_feats(feat_records)
     for feat in feat_records.values():
         if feat['epic']:
             feat['prerequisites']['allOf'].append(epic_requirement.copy())
@@ -897,6 +918,31 @@ def build(old):
                                source=source('RACES.txt', line=size_line)))
             race.update(traits=traits, own=dict(race['own'], size='Medium'),
                         effective=dict(race['effective'], size='Medium'))
+        if race['id'] == 'minotaur':
+            traits = []
+            for trait in race['traits']:
+                trait = dict(trait)
+                if trait['id'] == 'minotaur-trait-02':
+                    def size_mechanic(m):
+                        return (m.get('type') == 'bonus' and
+                                ((m.get('kind'), m.get('amount'), m.get('target')) in
+                                 {('ac', -1, 'Armor Class'), ('attack', -1, 'attack rolls'),
+                                  ('skill', -4, 'Hide checks'), ('skill', 4, 'grapple checks')}))
+                    trait['mechanics'] = [dict(m, bonusType='size', sizeModifier=True)
+                                          if size_mechanic(m) else m for m in trait['mechanics']]
+                traits.append(trait)
+            race['traits'] = traits
+            for block in ('own', 'effective'):
+                values = dict(race[block])
+                def size_entry(field, row):
+                    if field in ('acBonuses', 'attackBonuses'):
+                        return (row.get('amount') == -1 and row.get('against') is None and
+                                row.get('target') == ('Armor Class' if field == 'acBonuses' else 'attack rolls'))
+                    return (row.get('skills'), row.get('amount')) in ((['Hide'], -4), (['grapple'], 4))
+                for field in ('acBonuses', 'attackBonuses', 'skillBonuses'):
+                    values[field] = [dict(row, bonusType='size', sizeModifier=True)
+                                     if size_entry(field, row) else row for row in values.get(field, ())]
+                race[block] = values
         for block in ('own', 'effective'):
             entries = race[block].get('naturalWeapons')
             if entries:
@@ -1077,10 +1123,17 @@ def build(old):
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
-    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records},
+    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories},
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
+                            'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
+                            'familiarMasterRange': dict(distanceMiles=1,
+                                source=source('WIZARD.txt', line=next(i for i, row in enumerate(lines('WIZARD.txt'), 1)
+                                    if 'These special abilities apply only when the master and familiar are within 1 mile' in row))),
+                            'familiarAlertness': dict(featId='alertness', requiresWithinArmsReach=True,
+                                source=source('FAMILIARS.txt', line=next(i for i, row in enumerate(lines('FAMILIARS.txt'), 1)
+                                                                       if row.startswith('Alertness (Ex):')))),
                             'familiarAdvancement': list(advancement('FAMILIARS.txt', ('naturalArmorAdjustment', 'intelligence'))),
                             'animalCompanionAcquisition': dict(featureFlag='animal-companion',
                                 minimumCompanionLevel=1, classesById={

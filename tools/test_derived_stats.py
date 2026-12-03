@@ -95,6 +95,63 @@ class DerivedSheetTest(unittest.TestCase):
         self.assertEqual(paralyzed['landSpeedFt'], 0)
         self.assertFalse(paralyzed['attacks'][0]['canAct'])
 
+    def test_sickened_penalty_applies_to_weapon_damage(self):
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True, hand='primary')
+        base = self.sheet(equipment=[blade])['attacks'][0]
+        sick = self.sheet(equipment=[blade], condition_ids=['sickened'])['attacks'][0]
+        self.assertEqual(sick['attackBonus'], base['attackBonus'] - 2)
+        self.assertEqual(sick['weaponDamageModifier'], base['weaponDamageModifier'] - 2)
+        self.assertEqual(sick['totalWeaponDamageModifier'], base['totalWeaponDamageModifier'] - 2)
+        bare = self.sheet()['attacks'][0]
+        self.assertEqual(self.sheet(condition_ids=['sickened'])['attacks'][0]['weaponDamageModifier'],
+                         bare['weaponDamageModifier'] - 2)
+
+    def test_half_speed_preserves_fraction_and_is_json_serializable(self):
+        history = dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1))
+        scores = dict(str=14, dex=16, con=12, int=10, wis=10, cha=10)
+        sheet = derive_sheet(self.core, history, 'human', scores, condition_ids=['blinded'],
+                             natural_speeds={'climb': 15, 'fly': 35}, fly_maneuverability='good')
+        self.assertEqual(sheet['landSpeedFt'], 15)
+        self.assertEqual(sheet['speedsById'], {'land': 15, 'climb': 7.5,
+                                               'fly': {'speedFt': 17.5, 'maneuverability': 'good'}})
+        json.dumps({'landSpeedFt': sheet['landSpeedFt'], 'speedsById': sheet['speedsById']})
+
+    def test_helpless_and_prone_melee_penalties_do_not_double(self):
+        context = {'incomingAttackKind': 'melee'}
+        helpless = self.sheet(condition_ids=['helpless'], attack_context=context)
+        both = self.sheet(condition_ids=['helpless', 'prone'], attack_context=context)
+        self.assertEqual(both['ac']['normal']['total'], helpless['ac']['normal']['total'])
+        ranged = self.sheet(condition_ids=['helpless', 'prone'], attack_context={'incomingAttackKind': 'ranged'})
+        helpless_ranged = self.sheet(condition_ids=['helpless'], attack_context={'incomingAttackKind': 'ranged'})
+        self.assertEqual(ranged['ac']['normal']['total'], helpless_ranged['ac']['normal']['total'] + 4)
+
+    def test_pinned_cannot_make_normal_weapon_attacks(self):
+        blade = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, held=True, hand='primary')
+        pinned = self.sheet(equipment=[blade], condition_ids=['pinned'])
+        self.assertFalse(pinned['attacks'][0]['canAct'])
+        self.assertEqual(pinned['attacks'][0]['blockedReason'], 'pinned-weapon-attack-restriction')
+        self.assertEqual(pinned['landSpeedFt'], 0)
+
+    def test_haste_applies_to_known_modes_and_competes_with_enhancement(self):
+        from tools.effect_state import active_effects, apply_spell
+        catalog = self.core['effects']['spellEffectsBySpellId']
+        haste = active_effects(apply_spell([], catalog, 'haste', 5, 0, lambda _: 1), catalog, 0)
+        longstrider = active_effects(apply_spell([], catalog, 'longstrider', 5, 0, lambda _: 1), catalog, 0)
+        sheet = self.sheet(active_effects=haste + longstrider,
+                           natural_speeds={'climb': 10, 'fly': 50, 'swim': 0}, fly_maneuverability='good')
+        self.assertEqual(sheet['landSpeedFt'], 60)  # +30, not +30 and +10
+        self.assertEqual(sheet['speedsById']['climb'], 20)
+        self.assertEqual(sheet['speedsById']['fly']['speedFt'], 80)
+        self.assertEqual(sheet['speedsById']['swim'], 0)
+        blinded = self.sheet(active_effects=haste, condition_ids=['blinded'], natural_speeds={'fly': 35},
+                             fly_maneuverability='good')
+        self.assertEqual(blinded['landSpeedFt'], 30)
+        self.assertEqual(blinded['speedsById']['fly']['speedFt'], 32.5)
+        armor = dict(instanceId='armor', itemId='armor:chainmail')
+        unknown = self.sheet(active_effects=haste, equipment=[armor])
+        self.assertEqual(unknown['landSpeedFt'], 20)
+        self.assertIn('enhanced-speed-with-armor-or-load-needs-review', unknown['needsReview'])
+
     def test_limited_turn_budgets(self):
         for condition in ('staggered', 'disabled', 'nauseated'):
             flags = self.sheet(condition_ids=[condition])['conditionFlags']

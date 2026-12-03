@@ -18,7 +18,7 @@ class NaturalWeaponsTest(unittest.TestCase):
         pick = dict(featId='improved-natural-attack', choices=dict(naturalAttackId='claw'))
         choices = dict(hitDieRoll=5, abilityIncreases={}, skillRanks={}, featChoices=[pick])
         actor = record_level_choices(core, actor, 'elf', class_id='fighter', xp_award=5000, choices=choices)
-        for form, die in ((bear, '1d6'), (tiger, '2d6')):
+        for form, die in ((bear, '1d6'), (tiger, '1d8')):
             sheet = derive_level_loss_sheet(core, dict(actor, activeNaturalFormId=form), 'elf')
             claw, bite = sheet['naturalWeapons']
             self.assertEqual((claw['naturalAttackId'], claw['count'], claw['damageDice']), ('claw', 2, die))
@@ -27,6 +27,6 @@ class NaturalWeaponsTest(unittest.TestCase):
         charge = derive_level_loss_sheet(core, dict(actor, activeNaturalFormId=tiger), 'elf', confirmed_pounce=True)
         rake = charge['naturalWeapons'][-1]
         self.assertEqual((rake['attackLabel'], rake['naturalAttackId'], rake['count'], rake['damageText']),
-                         ('Rake', 'claw', 2, '2d6+3'))
+                         ('Rake', 'claw', 2, '1d8+3'))
         self.assertEqual(derive_level_loss_sheet(core, actor, 'elf')['naturalWeapons'], [])
         self.assertEqual(project(core, form_roster(core, bear), [pick, pick])[0]['damageDice'], '1d6')

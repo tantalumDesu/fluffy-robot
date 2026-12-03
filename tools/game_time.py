@@ -103,6 +103,7 @@ def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags
     state['actions'] = dict(standard=1, move=int(state['round'] != 0), quickened=False)
     state['spentActions'] = []
     state['castingConsumedTurn'] = False
+    state['turnBlockedByMountControl'] = False
     flags = (condition_flags_at_turn(state, actor) if condition_flags_at_turn is not None
              else (condition_flags_by_actor or {}).get(actor, ()))
     apply_turn_conditions(state, flags)
@@ -136,7 +137,7 @@ def apply_turn_conditions(state, flags):
             budget[kind] = 0
     if state.get('castingConsumedTurn'):
         budget.update(standard=0, move=0)
-    if flags & {'no-actions', 'attention-only', 'mental-actions-only'}:
+    if state.get('turnBlockedByMountControl') or flags & {'no-actions', 'attention-only', 'mental-actions-only'}:
         budget.update(standard=0, move=0, blocked=True)
     elif 'single-move-only' in flags:
         budget.update(standard=0, move=int(not spent and not state.get('castingConsumedTurn')), allowed=['move'])

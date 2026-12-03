@@ -329,7 +329,8 @@ def modifier_total(stat_id, instances, context=None, *, bonus_types=None):
     if family == 'skill' and member:
         context['skillId'] = member
     for effect, params, amount in typed_effects(instances, 'modifier'):
-        if effect['statId'] not in (stat_id, family) or amount is None:
+        matching_stats = (stat_id, family, 'skill:' + member.split(':', 1)[0]) if family == 'skill' and ':' in member else (stat_id, family)
+        if effect['statId'] not in matching_stats or amount is None:
             continue
         rule = catalog.get(effect.get('bonusType'), {})
         if stat_id == 'ac' and not rule.get('countsOnTouch', True):

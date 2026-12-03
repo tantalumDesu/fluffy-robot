@@ -96,7 +96,7 @@ def catalog(lines):
             'weapon:dart', 'weapon:shuriken-5']},
         stand={'action': 'move', 'provokes': True})
     add('shaken', mods=fear, stateChangeId='fear')
-    add('sickened', mods=fear + [('damage', -2, {'damageKind': 'weapon'})])
+    add('sickened', mods=fear + [('weapon-damage', -2)])
     add('stable', ['no-actions'], implies=['unconscious'], supersedes=['dying'],
         wakeCheck={'unit': 'hour', 'chancePercent': 10, 'successConditionId': 'disabled', 'unaidedFailureHpLoss': 1})
     add('staggered', ['single-move-or-standard'], actionBudget=single,
@@ -123,7 +123,8 @@ def condition_state(core, condition_ids, *, deafness_adapted=False):
     """Confirmed condition flags and modifier effects; untyped ids come back for review."""
     policies = condition_policies(core)
     flags, modifiers, review = set(), [], []
-    for key in sorted(expand_conditions(policies, condition_ids)):
+    active = expand_conditions(policies, condition_ids)
+    for key in sorted(active):
         rule = policies.get(key)
         if rule is None:
             review.append(key)
@@ -133,5 +134,7 @@ def condition_state(core, condition_ids, *, deafness_adapted=False):
             divisor = rule['operations']['adaptation']['numericDivisor']
             modifiers.extend(dict(m, amount=int(m['amount'] / divisor)) for m in rule['modifiers'])
         else:
-            modifiers.extend(rule['modifiers'])
+            modifiers.extend(m for m in rule['modifiers'] if not (
+                key == 'prone' and 'helpless' in active and m['statId'] == 'ac'
+                and m.get('requires', {}).get('incomingAttackKind') == 'melee'))
     return flags, modifiers, review

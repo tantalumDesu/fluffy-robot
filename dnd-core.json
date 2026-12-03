@@ -45084,41 +45084,45 @@
                 "type": "bonus",
                 "kind": "ac",
                 "amount": -1,
-                "bonusType": "untyped",
+                "bonusType": "size",
                 "target": "Armor Class",
-                "raw": "-1 penalty to Armor Class"
+                "raw": "-1 penalty to Armor Class",
+                "sizeModifier": true
               },
               {
                 "type": "bonus",
                 "kind": "attack",
                 "amount": -1,
-                "bonusType": "untyped",
+                "bonusType": "size",
                 "target": "attack rolls",
-                "raw": "-1 penalty on attack rolls"
+                "raw": "-1 penalty on attack rolls",
+                "sizeModifier": true
               },
               {
                 "type": "bonus",
                 "kind": "skill",
                 "amount": -4,
-                "bonusType": "untyped",
+                "bonusType": "size",
                 "target": "Hide checks",
                 "raw": "-4 penalty on Hide checks",
                 "skills": [
                   "Hide"
                 ],
-                "qualifier": null
+                "qualifier": null,
+                "sizeModifier": true
               },
               {
                 "type": "bonus",
                 "kind": "skill",
                 "amount": 4,
-                "bonusType": "untyped",
+                "bonusType": "size",
                 "target": "grapple checks",
                 "raw": "+4 bonus on grapple checks, lifting and carrying limits double those of Medium characters",
                 "skills": [
                   "grapple"
                 ],
-                "qualifier": null
+                "qualifier": null,
+                "sizeModifier": true
               }
             ],
             "conditions": []
@@ -45526,9 +45530,9 @@
                 "Hide"
               ],
               "amount": -4,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "qualifier": null,
-              "sizeModifier": false,
+              "sizeModifier": true,
               "raw": "-4 penalty on Hide checks"
             },
             {
@@ -45536,9 +45540,9 @@
                 "grapple"
               ],
               "amount": 4,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "qualifier": null,
-              "sizeModifier": false,
+              "sizeModifier": true,
               "raw": "+4 bonus on grapple checks, lifting and carrying limits double those of Medium characters"
             },
             {
@@ -45559,17 +45563,18 @@
             {
               "against": null,
               "amount": -1,
-              "bonusType": "untyped",
-              "target": "attack rolls"
+              "bonusType": "size",
+              "target": "attack rolls",
+              "sizeModifier": true
             }
           ],
           "acBonuses": [
             {
               "against": null,
               "amount": -1,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "target": "Armor Class",
-              "sizeModifier": false
+              "sizeModifier": true
             }
           ],
           "abilityCheckBonuses": [],
@@ -45712,9 +45717,9 @@
                 "Hide"
               ],
               "amount": -4,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "qualifier": null,
-              "sizeModifier": false,
+              "sizeModifier": true,
               "raw": "-4 penalty on Hide checks"
             },
             {
@@ -45722,9 +45727,9 @@
                 "grapple"
               ],
               "amount": 4,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "qualifier": null,
-              "sizeModifier": false,
+              "sizeModifier": true,
               "raw": "+4 bonus on grapple checks, lifting and carrying limits double those of Medium characters"
             },
             {
@@ -45745,17 +45750,18 @@
             {
               "against": null,
               "amount": -1,
-              "bonusType": "untyped",
-              "target": "attack rolls"
+              "bonusType": "size",
+              "target": "attack rolls",
+              "sizeModifier": true
             }
           ],
           "acBonuses": [
             {
               "against": null,
               "amount": -1,
-              "bonusType": "untyped",
+              "bonusType": "size",
               "target": "Armor Class",
-              "sizeModifier": false
+              "sizeModifier": true
             }
           ],
           "abilityCheckBonuses": [],
@@ -48152,10 +48158,6 @@
               {
                 "type": "text",
                 "text": "If you have 5 ranks in any Craft skill, you gain a +2 bonus on Appraise checks related to items made with that Craft skill."
-              },
-              {
-                "type": "text",
-                "text": "If you have 5 or more ranks in any Perform skill, you get a +2 bonus on Appraise checks related to performances using that Perform skill."
               }
             ]
           },
@@ -49262,15 +49264,6 @@
                 "text": "A character with the Combat Casting feat gets a +4 bonus on Concentration checks made to cast a spell or use a spell-like ability while on the defensive or while grappling or pinned."
               }
             ]
-          },
-          {
-            "label": "Synergy",
-            "blocks": [
-              {
-                "type": "text",
-                "text": "If you have 5 or more ranks in any Perform skill, you get a +2 bonus on Concentration checks to resist heckling while using that skill."
-              }
-            ]
           }
         ],
         "tables": [
@@ -50304,10 +50297,6 @@
               {
                 "type": "text",
                 "text": "If you have 5 or more ranks in Bluff, Knowledge (nobility and royalty), or Sense Motive, you get a +2 bonus on Diplomacy checks."
-              },
-              {
-                "type": "text",
-                "text": "If you have 5 or more ranks in Diplomacy, you gain a +2 bonus on rally checks."
               },
               {
                 "type": "use",
@@ -52310,10 +52299,6 @@
               {
                 "type": "text",
                 "text": "If you have 5 or more ranks in Bluff, you get a +2 bonus on Intimidate checks."
-              },
-              {
-                "type": "text",
-                "text": "If you have 5 or more ranks in Intimidate, you gain a +2 bonus on rally checks."
               }
             ]
           }
@@ -55484,10 +55469,6 @@
               },
               {
                 "type": "text",
-                "text": "If you have 5 or more ranks in Decipher Script, you get a +2 bonus on Spellcraft checks to identify the effects of a rune circle."
-              },
-              {
-                "type": "text",
                 "text": "Additionally, certain spells allow you to gain information about magic, provided that you make a successful Spellcraft check as detailed in the spell description."
               }
             ]
@@ -55965,10 +55946,6 @@
               {
                 "type": "text",
                 "text": "If you have 5 or more ranks in Knowledge (dungeoneering), you get a +2 bonus on Survival checks made while underground."
-              },
-              {
-                "type": "text",
-                "text": "If you have 5 or more ranks in Knowledge (local), you gain a +2 bonus on Survival checks within urban areas covered by your expertise in that skill."
               },
               {
                 "type": "text",
@@ -56905,25 +56882,6 @@
         "text": "If you have 5 ranks in any Craft skill, you gain a +2 bonus on Appraise checks related to items made with that Craft skill."
       },
       {
-        "id": "perform-to-appraise",
-        "from": {
-          "skillId": "perform",
-          "specialty": null
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": {
-          "skillId": "appraise",
-          "specialty": null
-        },
-        "toCheck": null,
-        "condition": "related to performances using that Perform skill",
-        "printedUnder": [
-          "appraise"
-        ],
-        "text": "If you have 5 or more ranks in any Perform skill, you get a +2 bonus on Appraise checks related to performances using that Perform skill."
-      },
-      {
         "id": "tumble-to-balance",
         "from": {
           "skillId": "tumble",
@@ -57044,25 +57002,6 @@
         "text": "If you have 5 or more ranks in Use Rope, you get a +2 bonus on Climb checks made to climb a rope, a knotted rope, or a rope-and-wall combination."
       },
       {
-        "id": "perform-to-concentration",
-        "from": {
-          "skillId": "perform",
-          "specialty": null
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": {
-          "skillId": "concentration",
-          "specialty": null
-        },
-        "toCheck": null,
-        "condition": "to resist heckling while using that skill",
-        "printedUnder": [
-          "concentration"
-        ],
-        "text": "If you have 5 or more ranks in any Perform skill, you get a +2 bonus on Concentration checks to resist heckling while using that skill."
-      },
-      {
         "id": "decipher-script-to-use-magic-device",
         "from": {
           "skillId": "decipher-script",
@@ -57121,22 +57060,6 @@
           "sense-motive"
         ],
         "text": "If you have 5 or more ranks in Bluff, Knowledge (nobility and royalty), or Sense Motive, you get a +2 bonus on Diplomacy checks."
-      },
-      {
-        "id": "diplomacy-to-rally-checks",
-        "from": {
-          "skillId": "diplomacy",
-          "specialty": null
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": null,
-        "toCheck": "rally checks",
-        "condition": null,
-        "printedUnder": [
-          "diplomacy"
-        ],
-        "text": "If you have 5 or more ranks in Diplomacy, you gain a +2 bonus on rally checks."
       },
       {
         "id": "escape-artist-to-use-rope",
@@ -57233,22 +57156,6 @@
           "handle-animal"
         ],
         "text": "If you have 5 or more ranks in Handle Animal, you get a +2 bonus on Ride checks and wild empathy checks."
-      },
-      {
-        "id": "intimidate-to-rally-checks",
-        "from": {
-          "skillId": "intimidate",
-          "specialty": null
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": null,
-        "toCheck": "rally checks",
-        "condition": null,
-        "printedUnder": [
-          "intimidate"
-        ],
-        "text": "If you have 5 or more ranks in Intimidate, you gain a +2 bonus on rally checks."
       },
       {
         "id": "tumble-to-jump",
@@ -57521,44 +57428,6 @@
           "use-magic-device"
         ],
         "text": "If you have 5 or more ranks in Spellcraft, you get a +2 bonus on Use Magic Device checks related to scrolls."
-      },
-      {
-        "id": "decipher-script-to-spellcraft",
-        "from": {
-          "skillId": "decipher-script",
-          "specialty": null
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": {
-          "skillId": "spellcraft",
-          "specialty": null
-        },
-        "toCheck": null,
-        "condition": "to identify the effects of a rune circle",
-        "printedUnder": [
-          "spellcraft"
-        ],
-        "text": "If you have 5 or more ranks in Decipher Script, you get a +2 bonus on Spellcraft checks to identify the effects of a rune circle."
-      },
-      {
-        "id": "knowledge-local-to-survival",
-        "from": {
-          "skillId": "knowledge",
-          "specialty": "local"
-        },
-        "minRanks": 5,
-        "bonus": 2,
-        "to": {
-          "skillId": "survival",
-          "specialty": null
-        },
-        "toCheck": null,
-        "condition": "within urban areas covered by your expertise in that skill",
-        "printedUnder": [
-          "survival"
-        ],
-        "text": "If you have 5 or more ranks in Knowledge (local), you gain a +2 bonus on Survival checks within urban areas covered by your expertise in that skill."
       }
     ],
     "animalTraining": {
@@ -157373,7 +157242,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "animal",
@@ -157471,6 +157341,18 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [
+            "knowledge:nature"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 21
+          },
+          "excerpt": "Add Knowledge (nature) to your list of cleric class skills."
         }
       },
       {
@@ -157578,7 +157460,8 @@
             "file": "DOMAINS.txt",
             "line": 41
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "charm",
@@ -157674,7 +157557,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "community",
@@ -157813,6 +157697,22 @@
             "file": "DOMAINS.txt",
             "line": 74
           }
+        },
+        "skillRules": {
+          "classSkills": [],
+          "skillModifiers": [
+            {
+              "skillId": "diplomacy",
+              "amount": 2,
+              "bonusType": "competence"
+            }
+          ],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 72
+          },
+          "excerpt": "Granted Power: Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks."
         }
       },
       {
@@ -157912,7 +157812,8 @@
             "file": "DOMAINS.txt",
             "line": 91
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "destruction",
@@ -158030,7 +157931,8 @@
             "file": "DOMAINS.txt",
             "line": 108
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "earth",
@@ -158146,7 +158048,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "evil",
@@ -158253,7 +158156,8 @@
             "file": "DOMAINS.txt",
             "line": 141
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "fate",
@@ -158356,7 +158260,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "fire",
@@ -158472,7 +158377,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "good",
@@ -158579,7 +158485,8 @@
             "file": "DOMAINS.txt",
             "line": 190
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "hatred",
@@ -158697,7 +158604,8 @@
             "file": "DOMAINS.txt",
             "line": 207
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "healing",
@@ -158815,7 +158723,8 @@
             "file": "DOMAINS.txt",
             "line": 224
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "inquisition",
@@ -158934,7 +158843,8 @@
             "file": "DOMAINS.txt",
             "line": 241
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "knowledge",
@@ -159051,6 +158961,18 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [
+            "knowledge:*"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 258
+          },
+          "excerpt": "Granted Power: Add all Knowledge skills to your list of cleric class skills."
         }
       },
       {
@@ -159158,7 +159080,8 @@
             "file": "DOMAINS.txt",
             "line": 276
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "liberation",
@@ -159257,7 +159180,8 @@
             "file": "DOMAINS.txt",
             "line": 293
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "luck",
@@ -159353,7 +159277,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "magic",
@@ -159449,7 +159374,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "nobility",
@@ -159575,7 +159501,8 @@
             "file": "DOMAINS.txt",
             "line": 342
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "oracle",
@@ -159690,7 +159617,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "planning",
@@ -159786,6 +159714,20 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [],
+          "skillModifiers": [],
+          "bonusFeats": [
+            {
+              "featId": "extend-spell"
+            }
+          ],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 373
+          },
+          "excerpt": "Granted Power: You gain Extend Spell as a bonus feat."
         }
       },
       {
@@ -159904,6 +159846,18 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [
+            "knowledge:nature"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 389
+          },
+          "excerpt": "Add Knowledge (nature) to your list of cleric class skills."
         }
       },
       {
@@ -160003,7 +159957,8 @@
             "file": "DOMAINS.txt",
             "line": 409
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "rune",
@@ -160099,7 +160054,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "skalykind",
@@ -160218,7 +160174,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "storm",
@@ -160334,7 +160291,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "strength",
@@ -160430,7 +160388,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "summoner",
@@ -160528,7 +160487,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "sun",
@@ -160627,7 +160587,8 @@
             "file": "DOMAINS.txt",
             "line": 512
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "travel",
@@ -160726,6 +160687,18 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [
+            "survival"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 529
+          },
+          "excerpt": "Add Survival to your list of cleric class skills."
         }
       },
       {
@@ -160825,6 +160798,20 @@
             "file": "DOMAINS.txt",
             "line": 549
           }
+        },
+        "skillRules": {
+          "classSkills": [
+            "bluff",
+            "disguise",
+            "hide"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 547
+          },
+          "excerpt": "Granted Power: Add Bluff, Disguise, and Hide to your list of cleric class skills."
         }
       },
       {
@@ -160924,7 +160911,8 @@
             "file": "DOMAINS.txt",
             "line": 566
           }
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "undeath",
@@ -161023,6 +161011,20 @@
             "file": "DOMAINS.txt",
             "line": 583
           }
+        },
+        "skillRules": {
+          "classSkills": [],
+          "skillModifiers": [],
+          "bonusFeats": [
+            {
+              "featId": "extra-turning"
+            }
+          ],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 581
+          },
+          "excerpt": "Granted Power: You gain Extra Turning as a bonus feat."
         }
       },
       {
@@ -161119,7 +161121,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "water",
@@ -161235,7 +161238,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       },
       {
         "id": "wealth",
@@ -161331,6 +161335,25 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
+        },
+        "skillRules": {
+          "classSkills": [
+            "appraise"
+          ],
+          "skillModifiers": [],
+          "bonusFeats": [
+            {
+              "featId": "skill-focus",
+              "choices": {
+                "skillId": "appraise"
+              }
+            }
+          ],
+          "source": {
+            "file": "DOMAINS.txt",
+            "line": 630
+          },
+          "excerpt": "Granted Power: Add Appraise to your list of cleric class skills. You gain Skill Focus (Appraise) as a bonus feat."
         }
       },
       {
@@ -161427,7 +161450,8 @@
           "orderAxis": "neutral",
           "moralAxis": "neutral",
           "source": null
-        }
+        },
+        "skillRules": {}
       }
     ],
     "schoolsById": {
@@ -164975,13 +164999,10 @@
             {
               "id": "condition:sickened:4",
               "operation": "modifier",
-              "statId": "damage",
+              "statId": "weapon-damage",
               "amount": -2,
               "bonusType": null,
               "stacking": "once-per-effect",
-              "requires": {
-                "damageKind": "weapon"
-              },
               "applicationMode": "recipient-sheet"
             }
           ],
@@ -194926,7 +194947,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "agile": {
         "id": "agile",
@@ -194952,7 +194976,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "alertness": {
         "id": "alertness",
@@ -194978,7 +195005,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "animal-affinity": {
         "id": "animal-affinity",
@@ -195004,7 +195034,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "armor-proficiency-heavy": {
         "id": "armor-proficiency-heavy",
@@ -195039,7 +195072,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "defense"
+        ]
       },
       "armor-proficiency-light": {
         "id": "armor-proficiency-light",
@@ -195065,7 +195102,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "defense"
+        ]
       },
       "armor-proficiency-medium": {
         "id": "armor-proficiency-medium",
@@ -195096,7 +195137,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "defense"
+        ]
       },
       "athletic": {
         "id": "athletic",
@@ -195122,7 +195167,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "augment-summoning": {
         "id": "augment-summoning",
@@ -195155,7 +195203,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "creature",
+          "spellcasting"
+        ]
       },
       "blind-fight": {
         "id": "blind-fight",
@@ -195181,7 +195233,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 49
+          },
+          "excerpt": "A fighter may select Blind-Fight as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "brew-potion": {
         "id": "brew-potion",
@@ -195213,7 +195277,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "cleave": {
         "id": "cleave",
@@ -195249,7 +195316,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 71
+          },
+          "excerpt": "Special: A fighter may select Cleave as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "combat-casting": {
         "id": "combat-casting",
@@ -195275,7 +195354,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "spellcasting"
+        ]
       },
       "combat-expertise": {
         "id": "combat-expertise",
@@ -195307,7 +195390,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 81
+          },
+          "excerpt": "Special: A fighter may select Combat Expertise as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "combat-reflexes": {
         "id": "combat-reflexes",
@@ -195333,7 +195428,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 90
+          },
+          "excerpt": "A fighter may select Combat Reflexes as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "craft-magic-arms-and-armor": {
         "id": "craft-magic-arms-and-armor",
@@ -195365,7 +195472,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "craft-rod": {
         "id": "craft-rod",
@@ -195397,7 +195507,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "craft-staff": {
         "id": "craft-staff",
@@ -195429,7 +195542,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "craft-wand": {
         "id": "craft-wand",
@@ -195461,7 +195577,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "craft-wondrous-item": {
         "id": "craft-wondrous-item",
@@ -195493,7 +195612,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "deceitful": {
         "id": "deceitful",
@@ -195519,7 +195641,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "deflect-arrows": {
         "id": "deflect-arrows",
@@ -195555,7 +195680,20 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 145
+          },
+          "excerpt": "A fighter may select Deflect Arrows as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus",
+          "defense"
+        ]
       },
       "deft-hands": {
         "id": "deft-hands",
@@ -195581,7 +195719,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "diehard": {
         "id": "diehard",
@@ -195612,7 +195753,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "defense"
+        ]
       },
       "diligent": {
         "id": "diligent",
@@ -195638,7 +195782,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "dodge": {
         "id": "dodge",
@@ -195670,7 +195817,20 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 171
+          },
+          "excerpt": "Special: A fighter may select Dodge as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus",
+          "defense"
+        ]
       },
       "empower-spell": {
         "id": "empower-spell",
@@ -195696,7 +195856,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "endurance": {
         "id": "endurance",
@@ -195722,7 +195886,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "defense"
+        ]
       },
       "enlarge-spell": {
         "id": "enlarge-spell",
@@ -195748,7 +195916,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "eschew-materials": {
         "id": "eschew-materials",
@@ -195774,7 +195946,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "exotic-weapon-proficiency": {
         "id": "exotic-weapon-proficiency",
@@ -195817,7 +195992,19 @@
         },
         "weaponProficiencyGrant": {
           "category": "exotic"
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 198
+          },
+          "excerpt": "A fighter may select Exotic Weapon Proficiency as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "extend-spell": {
         "id": "extend-spell",
@@ -195843,7 +196030,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "extra-turning": {
         "id": "extra-turning",
@@ -195874,7 +196065,10 @@
           "choiceKey": null,
           "evidence": "Special: You can gain Extra Turning multiple times. Its effects stack. Each time you take the feat, you can use each of your turning or rebuking abilities four additional times per day.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "class-feature"
+        ]
       },
       "far-shot": {
         "id": "far-shot",
@@ -195905,7 +196099,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 225
+          },
+          "excerpt": "Special: A fighter may select Far Shot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "forge-ring": {
         "id": "forge-ring",
@@ -195937,7 +196143,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "great-cleave": {
         "id": "great-cleave",
@@ -195982,7 +196191,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 241
+          },
+          "excerpt": "Special: A fighter may select Great Cleave as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "great-fortitude": {
         "id": "great-fortitude",
@@ -196008,7 +196229,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "defense"
+        ]
       },
       "greater-spell-focus": {
         "id": "greater-spell-focus",
@@ -196040,7 +196264,10 @@
           "choiceKey": "schoolId",
           "evidence": "Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school of magic to which you already have applied the Spell Focus feat.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "greater-spell-penetration": {
         "id": "greater-spell-penetration",
@@ -196071,7 +196298,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "greater-two-weapon-fighting": {
         "id": "greater-two-weapon-fighting",
@@ -196116,7 +196346,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 265
+          },
+          "excerpt": "Special: A fighter may select Greater Two-Weapon Fighting as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "greater-weapon-focus": {
         "id": "greater-weapon-focus",
@@ -196157,7 +196399,19 @@
           "choiceKey": "weaponId",
           "evidence": "Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon.",
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 274
+          },
+          "excerpt": "A fighter may select Greater Weapon Focus as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "greater-weapon-specialization": {
         "id": "greater-weapon-specialization",
@@ -196208,7 +196462,19 @@
           "choiceKey": "weaponId",
           "evidence": "Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon.",
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 287
+          },
+          "excerpt": "A fighter may select Greater Weapon Specialization as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "heighten-spell": {
         "id": "heighten-spell",
@@ -196234,7 +196500,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "improved-bull-rush": {
         "id": "improved-bull-rush",
@@ -196270,7 +196540,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 301
+          },
+          "excerpt": "Special: A fighter may select Improved Bull Rush as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-counterspell": {
         "id": "improved-counterspell",
@@ -196296,7 +196578,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "improved-critical": {
         "id": "improved-critical",
@@ -196336,7 +196621,19 @@
         "criticalThreatRange": {
           "multiplier": 2,
           "stacksWithOtherRangeExpansion": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 313
+          },
+          "excerpt": "A fighter may select Improved Critical as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-disarm": {
         "id": "improved-disarm",
@@ -196372,7 +196669,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 326
+          },
+          "excerpt": "Special: A fighter may select Improved Disarm as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-familiar": {
         "id": "improved-familiar",
@@ -196403,6 +196712,10 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "categoryIds": [
+          "creature",
+          "spellcasting"
+        ],
         "acquisition": {
           "optionsPath": "/companions/improvedFamiliarOptionsById",
           "source": {
@@ -196448,7 +196761,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 368
+          },
+          "excerpt": "Special: A fighter may select Improved Feint as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-grapple": {
         "id": "improved-grapple",
@@ -196484,7 +196809,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 377
+          },
+          "excerpt": "Special: A fighter may select Improved Grapple as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-initiative": {
         "id": "improved-initiative",
@@ -196510,7 +196847,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 388
+          },
+          "excerpt": "Special: A fighter may select Improved Initiative as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-natural-attack": {
         "id": "improved-natural-attack",
@@ -196544,7 +196893,11 @@
           "choiceKey": "naturalAttackId",
           "evidence": "Special: You can take this feat multiple times, but each time it applies to a different natural attack.",
           "choiceNeedsReview": true
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "creature"
+        ]
       },
       "improved-overrun": {
         "id": "improved-overrun",
@@ -196580,7 +196933,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 405
+          },
+          "excerpt": "Special: A fighter may select Improved Overrun as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-precise-shot": {
         "id": "improved-precise-shot",
@@ -196625,7 +196990,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 414
+          },
+          "excerpt": "Special: A fighter may select Improved Precise Shot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-shield-bash": {
         "id": "improved-shield-bash",
@@ -196656,7 +197033,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 427
+          },
+          "excerpt": "Special: A fighter may select Improved Shield Bash as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-sunder": {
         "id": "improved-sunder",
@@ -196692,7 +197081,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 436
+          },
+          "excerpt": "Special: A fighter may select Improved Sunder as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-trip": {
         "id": "improved-trip",
@@ -196728,7 +197129,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 447
+          },
+          "excerpt": "A fighter may select Improved Trip as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-turning": {
         "id": "improved-turning",
@@ -196759,7 +197172,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "class-feature"
+        ]
       },
       "improved-two-weapon-fighting": {
         "id": "improved-two-weapon-fighting",
@@ -196800,7 +197216,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 465
+          },
+          "excerpt": "Special: A fighter may select Improved Two-Weapon Fighting as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "improved-unarmed-strike": {
         "id": "improved-unarmed-strike",
@@ -196826,7 +197254,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 476
+          },
+          "excerpt": "A fighter may select Improved Unarmed Strike as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "investigator": {
         "id": "investigator",
@@ -196852,7 +197292,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "iron-will": {
         "id": "iron-will",
@@ -196878,7 +197321,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "defense"
+        ]
       },
       "leadership": {
         "id": "leadership",
@@ -196910,7 +197356,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "social"
+        ]
       },
       "lightning-reflexes": {
         "id": "lightning-reflexes",
@@ -196936,7 +197385,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "defense"
+        ]
       },
       "magical-aptitude": {
         "id": "magical-aptitude",
@@ -196962,7 +197414,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "manyshot": {
         "id": "manyshot",
@@ -197007,7 +197462,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 568
+          },
+          "excerpt": "A fighter may select Manyshot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "martial-weapon-proficiency": {
         "id": "martial-weapon-proficiency",
@@ -197036,7 +197503,10 @@
         },
         "weaponProficiencyGrant": {
           "category": "martial"
-        }
+        },
+        "categoryIds": [
+          "combat"
+        ]
       },
       "maximize-spell": {
         "id": "maximize-spell",
@@ -197062,7 +197532,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "mobility": {
         "id": "mobility",
@@ -197098,7 +197572,20 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 601
+          },
+          "excerpt": "Special: A fighter may select Mobility as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus",
+          "defense"
+        ]
       },
       "mounted-archery": {
         "id": "mounted-archery",
@@ -197134,7 +197621,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 610
+          },
+          "excerpt": "Special: A fighter may select Mounted Archery as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "mounted-combat": {
         "id": "mounted-combat",
@@ -197166,7 +197665,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 617
+          },
+          "excerpt": "Special: A fighter may select Mounted Combat as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "natural-spell": {
         "id": "natural-spell",
@@ -197202,7 +197713,12 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "creature",
+          "spellcasting",
+          "class-feature"
+        ]
       },
       "negotiator": {
         "id": "negotiator",
@@ -197228,7 +197744,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "social"
+        ]
       },
       "nimble-fingers": {
         "id": "nimble-fingers",
@@ -197254,7 +197774,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "persuasive": {
         "id": "persuasive",
@@ -197280,7 +197803,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "social"
+        ]
       },
       "point-blank-shot": {
         "id": "point-blank-shot",
@@ -197306,7 +197833,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 640
+          },
+          "excerpt": "Special: A fighter may select Point Blank Shot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "power-attack": {
         "id": "power-attack",
@@ -197338,7 +197877,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 645
+          },
+          "excerpt": "A fighter may select Power Attack as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "precise-shot": {
         "id": "precise-shot",
@@ -197369,7 +197920,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 654
+          },
+          "excerpt": "Special: A fighter may select Precise Shot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "quick-draw": {
         "id": "quick-draw",
@@ -197401,7 +197964,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 661
+          },
+          "excerpt": "Special: A fighter may select Quick Draw as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "quicken-spell": {
         "id": "quicken-spell",
@@ -197427,7 +198002,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "rapid-reload": {
         "id": "rapid-reload",
@@ -197472,7 +198051,19 @@
             "action": "move",
             "provokes": true
           }
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 677
+          },
+          "excerpt": "A fighter may select Rapid Reload as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "rapid-shot": {
         "id": "rapid-shot",
@@ -197508,7 +198099,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 692
+          },
+          "excerpt": "Special: A fighter may select Rapid Shot as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "ride-by-attack": {
         "id": "ride-by-attack",
@@ -197544,7 +198147,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 701
+          },
+          "excerpt": "Special: A fighter may select Ride-By Attack as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "run": {
         "id": "run",
@@ -197570,7 +198185,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "scribe-scroll": {
         "id": "scribe-scroll",
@@ -197602,7 +198220,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "item-creation"
+        ]
       },
       "self-sufficient": {
         "id": "self-sufficient",
@@ -197628,7 +198249,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "shield-proficiency": {
         "id": "shield-proficiency",
@@ -197654,7 +198278,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "defense"
+        ]
       },
       "shot-on-the-run": {
         "id": "shot-on-the-run",
@@ -197703,7 +198331,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 730
+          },
+          "excerpt": "Special: A fighter may select Shot on the Run as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "silent-spell": {
         "id": "silent-spell",
@@ -197729,7 +198369,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "simple-weapon-proficiency": {
         "id": "simple-weapon-proficiency",
@@ -197755,7 +198399,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat"
+        ]
       },
       "skill-focus": {
         "id": "skill-focus",
@@ -197781,7 +198428,10 @@
           "choiceKey": "skillId",
           "evidence": "Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new skill.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "snatch-arrows": {
         "id": "snatch-arrows",
@@ -197821,7 +198471,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 756
+          },
+          "excerpt": "Special: A fighter may select Snatch Arrows as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "spell-focus": {
         "id": "spell-focus",
@@ -197847,7 +198509,10 @@
           "choiceKey": "schoolId",
           "evidence": "Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school of magic.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "spell-mastery": {
         "id": "spell-mastery",
@@ -197884,7 +198549,10 @@
           "choiceKey": null,
           "evidence": "Benefit: Each time you take this feat, choose a number of spells equal to your Intelligence modifier that you already know. From that point on, you can prepare these spells without referring to a spellbook.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "spell-penetration": {
         "id": "spell-penetration",
@@ -197910,7 +198578,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting"
+        ]
       },
       "spirited-charge": {
         "id": "spirited-charge",
@@ -197950,7 +198621,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 782
+          },
+          "excerpt": "Special: A fighter may select Spirited Charge as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "spring-attack": {
         "id": "spring-attack",
@@ -197995,7 +198678,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 789
+          },
+          "excerpt": "Special: A fighter may select Spring Attack as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "stealthy": {
         "id": "stealthy",
@@ -198021,7 +198716,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "still-spell": {
         "id": "still-spell",
@@ -198047,7 +198745,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "stunning-fist": {
         "id": "stunning-fist",
@@ -198093,7 +198795,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 806
+          },
+          "excerpt": "A fighter may select Stunning Fist as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "toughness": {
         "id": "toughness",
@@ -198119,7 +198833,10 @@
           "choiceKey": null,
           "evidence": "Special: A character may gain this feat multiple times. Its effects stack.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "defense"
+        ]
       },
       "tower-shield-proficiency": {
         "id": "tower-shield-proficiency",
@@ -198150,7 +198867,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "defense"
+        ]
       },
       "track": {
         "id": "track",
@@ -198176,7 +198897,10 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill"
+        ]
       },
       "trample": {
         "id": "trample",
@@ -198212,7 +198936,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 877
+          },
+          "excerpt": "Special: A fighter may select Trample as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "two-weapon-defense": {
         "id": "two-weapon-defense",
@@ -198248,7 +198984,20 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 884
+          },
+          "excerpt": "Special: A fighter may select Two-Weapon Defense as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus",
+          "defense"
+        ]
       },
       "two-weapon-fighting": {
         "id": "two-weapon-fighting",
@@ -198280,7 +199029,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 893
+          },
+          "excerpt": "A fighter may select Two-Weapon Fighting as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "weapon-finesse": {
         "id": "weapon-finesse",
@@ -198312,7 +199073,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 906
+          },
+          "excerpt": "Special: A fighter may select Weapon Finesse as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "weapon-focus": {
         "id": "weapon-focus",
@@ -198363,7 +199136,19 @@
               "requiresSpellcasterClassLevel": 1
             }
           }
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 915
+          },
+          "excerpt": "A fighter may select Weapon Focus as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "weapon-specialization": {
         "id": "weapon-specialization",
@@ -198404,7 +199189,19 @@
           "choiceKey": "weaponId",
           "evidence": "Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon.",
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 926
+          },
+          "excerpt": "A fighter may select Weapon Specialization as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "whirlwind-attack": {
         "id": "whirlwind-attack",
@@ -198462,7 +199259,19 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "fighterBonusEligibility": {
+          "eligible": true,
+          "source": {
+            "file": "FEATS.txt",
+            "line": 937
+          },
+          "excerpt": "Special: A fighter may select Whirlwind Attack as one of his fighter bonus feats."
+        },
+        "categoryIds": [
+          "combat",
+          "fighter-bonus"
+        ]
       },
       "widen-spell": {
         "id": "widen-spell",
@@ -198488,7 +199297,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "metamagic",
+          "spellcasting"
+        ]
       },
       "flyby-attack": {
         "id": "flyby-attack",
@@ -198523,7 +199336,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "creature"
+        ]
       },
       "multiattack": {
         "id": "multiattack",
@@ -198558,7 +199375,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "creature"
+        ]
       },
       "wingover": {
         "id": "wingover",
@@ -198594,7 +199415,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "creature"
+        ]
       },
       "familiar-spell": {
         "id": "familiar-spell",
@@ -198646,7 +199471,13 @@
           "choiceKey": "spellId",
           "evidence": "Special: You can gain this feat multiple times. Each time you take the feat, you can give your familiar a new spell-like ability, or another daily use of the same spell-like ability.",
           "choiceNeedsReview": true
-        }
+        },
+        "categoryIds": [
+          "creature",
+          "spellcasting",
+          "class-feature",
+          "epic"
+        ]
       },
       "great-smiting": {
         "id": "great-smiting",
@@ -198691,7 +199522,12 @@
           "choiceKey": null,
           "evidence": "Special: You may select this feat multiple times. Its effects stack. (Remember that two doublings equals a tripling, and so forth.)",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "class-feature",
+          "epic"
+        ]
       },
       "improved-elemental-wild-shape": {
         "id": "improved-elemental-wild-shape",
@@ -198736,7 +199572,12 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "creature",
+          "class-feature",
+          "epic"
+        ]
       },
       "improved-favored-enemy": {
         "id": "improved-favored-enemy",
@@ -198776,7 +199617,12 @@
           "choiceKey": null,
           "evidence": "Special: This feat may be taken multiple times. Its effects stack.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "class-feature",
+          "epic"
+        ]
       },
       "improved-metamagic": {
         "id": "improved-metamagic",
@@ -198821,7 +199667,11 @@
           "choiceKey": null,
           "evidence": "Special: You can gain this feat multiple times. The effects stack, though you can’t lower the level of any metamagic spell’s slot to less than one level higher than normal.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting",
+          "epic"
+        ]
       },
       "improved-sneak-attack": {
         "id": "improved-sneak-attack",
@@ -198862,7 +199712,12 @@
           "choiceKey": null,
           "evidence": "Special: This feat may be taken multiple times. Its effects stack.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "class-feature",
+          "epic"
+        ]
       },
       "improved-spell-capacity": {
         "id": "improved-spell-capacity",
@@ -199101,7 +199956,11 @@
           "choiceKey": null,
           "evidence": "Special: You can gain this feat multiple times.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting",
+          "epic"
+        ]
       },
       "improved-stunning-fist": {
         "id": "improved-stunning-fist",
@@ -199155,7 +200014,12 @@
           "choiceKey": null,
           "evidence": "Special: This feat may be taken multiple times. Its effects stack.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "class-feature",
+          "epic"
+        ]
       },
       "lasting-inspiration": {
         "id": "lasting-inspiration",
@@ -199200,7 +200064,12 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "skill",
+          "class-feature",
+          "epic"
+        ]
       },
       "overwhelming-critical": {
         "id": "overwhelming-critical",
@@ -199263,7 +200132,11 @@
           "choiceKey": "weaponId",
           "evidence": "Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon.",
           "choiceNeedsReview": true
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "epic"
+        ]
       },
       "planar-turning": {
         "id": "planar-turning",
@@ -199313,7 +200186,11 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "class-feature",
+          "epic"
+        ]
       },
       "spell-knowledge": {
         "id": "spell-knowledge",
@@ -199360,7 +200237,11 @@
           "choiceKey": null,
           "evidence": "Special: You can gain this feat multiple times.",
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "spellcasting",
+          "epic"
+        ]
       },
       "terrifying-rage": {
         "id": "terrifying-rage",
@@ -199406,7 +200287,81 @@
           "choiceKey": null,
           "evidence": null,
           "choiceNeedsReview": false
-        }
+        },
+        "categoryIds": [
+          "combat",
+          "skill",
+          "class-feature",
+          "epic"
+        ]
+      }
+    },
+    "categoriesById": {
+      "combat": {
+        "id": "combat",
+        "name": "Combat",
+        "description": "Attacks, weapons, armor, maneuvers and battlefield tactics.",
+        "basis": "curated"
+      },
+      "skill": {
+        "id": "skill",
+        "name": "Skill",
+        "description": "Skills or specific skill checks.",
+        "basis": "curated"
+      },
+      "item-creation": {
+        "id": "item-creation",
+        "name": "Item Creation",
+        "description": "Magic item creation feats.",
+        "basis": "printed"
+      },
+      "creature": {
+        "id": "creature",
+        "name": "Creature",
+        "description": "Natural attacks, flight, animal forms or companion/familiar mechanics.",
+        "basis": "curated"
+      },
+      "metamagic": {
+        "id": "metamagic",
+        "name": "Metamagic",
+        "description": "Feats printed with the Metamagic type.",
+        "basis": "printed"
+      },
+      "fighter-bonus": {
+        "id": "fighter-bonus",
+        "name": "Fighter Bonus",
+        "description": "Explicitly available as a fighter bonus feat in its source.",
+        "basis": "printed"
+      },
+      "spellcasting": {
+        "id": "spellcasting",
+        "name": "Spellcasting",
+        "description": "Spellcasting, spells or magical ability.",
+        "basis": "curated"
+      },
+      "defense": {
+        "id": "defense",
+        "name": "Defense",
+        "description": "Saving throws, survival or defensive capabilities.",
+        "basis": "curated"
+      },
+      "class-feature": {
+        "id": "class-feature",
+        "name": "Class Feature",
+        "description": "Improves or depends on a specific class feature.",
+        "basis": "curated"
+      },
+      "social": {
+        "id": "social",
+        "name": "Social",
+        "description": "Leadership, influence or related interactions.",
+        "basis": "curated"
+      },
+      "epic": {
+        "id": "epic",
+        "name": "Epic",
+        "description": "Printed as an epic feat.",
+        "basis": "printed"
       }
     }
   },
@@ -271076,6 +272031,123 @@
         "raisedFamiliarLosesLevelOrConstitution": false
       }
     },
+    "familiarMasterBonusesById": {
+      "bat": {
+        "statId": "skill:listen",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 3
+        },
+        "excerpt": "Master gains a +3 bonus on Listen checks"
+      },
+      "cat": {
+        "statId": "skill:move-silently",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 4
+        },
+        "excerpt": "Master gains a +3 bonus on Move Silently checks"
+      },
+      "hawk": {
+        "statId": "skill:spot",
+        "amount": 3,
+        "condition": "in bright light",
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 5
+        },
+        "excerpt": "Master gains a +3 bonus on Spot checks in bright light"
+      },
+      "lizard": {
+        "statId": "skill:climb",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 6
+        },
+        "excerpt": "Master gains a +3 bonus on Climb checks"
+      },
+      "owl": {
+        "statId": "skill:spot",
+        "amount": 3,
+        "condition": "in shadows",
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 7
+        },
+        "excerpt": "Master gains a +3 bonus on Spot checks in shadows"
+      },
+      "rat": {
+        "statId": "save:fort",
+        "amount": 2,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 8
+        },
+        "excerpt": "Master gains a +2 bonus on Fortitude saves"
+      },
+      "raven": {
+        "statId": "skill:appraise",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 9
+        },
+        "excerpt": "Master gains a +3 bonus on Appraise checks"
+      },
+      "snake-viper-tiny": {
+        "statId": "skill:bluff",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 10
+        },
+        "excerpt": "Master gains a +3 bonus on Bluff checks"
+      },
+      "toad": {
+        "statId": "max-hp",
+        "amount": 3,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 11
+        },
+        "excerpt": "Master gains +3 hit points"
+      },
+      "weasel": {
+        "statId": "save:ref",
+        "amount": 2,
+        "condition": null,
+        "source": {
+          "file": "FAMILIARS.txt",
+          "line": 12
+        },
+        "excerpt": "Master gains a +2 bonus on Reflex saves"
+      }
+    },
+    "familiarMasterRange": {
+      "distanceMiles": 1,
+      "source": {
+        "file": "WIZARD.txt",
+        "line": 126
+      }
+    },
+    "familiarAlertness": {
+      "featId": "alertness",
+      "requiresWithinArmsReach": true,
+      "source": {
+        "file": "FAMILIARS.txt",
+        "line": 32
+      }
+    },
     "familiarAdvancement": [
       {
         "minEffectiveLevel": 1,
@@ -278606,524 +279678,438 @@
         "kind": "reference",
         "corePath": "/skills/synergies/0/to"
       },
-      "skills.synergies/perform-to-appraise": {
-        "title": "Perform to appraise",
+      "skills.synergies/tumble-to-balance": {
+        "title": "Tumble to balance",
         "kind": "reference",
         "corePath": "/skills/synergies/1",
         "textPath": "/skills/synergies/1/text"
       },
-      "skills.synergies/perform-to-appraise/from": {
+      "skills.synergies/tumble-to-balance/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/1/from"
       },
-      "skills.synergies/perform-to-appraise/to": {
+      "skills.synergies/tumble-to-balance/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/1/to"
       },
-      "skills.synergies/tumble-to-balance": {
-        "title": "Tumble to balance",
+      "skills.synergies/bluff-to-diplomacy": {
+        "title": "Bluff to diplomacy",
         "kind": "reference",
         "corePath": "/skills/synergies/2",
         "textPath": "/skills/synergies/2/text"
       },
-      "skills.synergies/tumble-to-balance/from": {
+      "skills.synergies/bluff-to-diplomacy/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/2/from"
       },
-      "skills.synergies/tumble-to-balance/to": {
+      "skills.synergies/bluff-to-diplomacy/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/2/to"
       },
-      "skills.synergies/bluff-to-diplomacy": {
-        "title": "Bluff to diplomacy",
+      "skills.synergies/bluff-to-intimidate": {
+        "title": "Bluff to intimidate",
         "kind": "reference",
         "corePath": "/skills/synergies/3",
         "textPath": "/skills/synergies/3/text"
       },
-      "skills.synergies/bluff-to-diplomacy/from": {
+      "skills.synergies/bluff-to-intimidate/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/3/from"
       },
-      "skills.synergies/bluff-to-diplomacy/to": {
+      "skills.synergies/bluff-to-intimidate/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/3/to"
       },
-      "skills.synergies/bluff-to-intimidate": {
-        "title": "Bluff to intimidate",
+      "skills.synergies/bluff-to-sleight-of-hand": {
+        "title": "Bluff to sleight of hand",
         "kind": "reference",
         "corePath": "/skills/synergies/4",
         "textPath": "/skills/synergies/4/text"
       },
-      "skills.synergies/bluff-to-intimidate/from": {
+      "skills.synergies/bluff-to-sleight-of-hand/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/4/from"
       },
-      "skills.synergies/bluff-to-intimidate/to": {
+      "skills.synergies/bluff-to-sleight-of-hand/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/4/to"
       },
-      "skills.synergies/bluff-to-sleight-of-hand": {
-        "title": "Bluff to sleight of hand",
+      "skills.synergies/bluff-to-disguise": {
+        "title": "Bluff to disguise",
         "kind": "reference",
         "corePath": "/skills/synergies/5",
         "textPath": "/skills/synergies/5/text"
       },
-      "skills.synergies/bluff-to-sleight-of-hand/from": {
+      "skills.synergies/bluff-to-disguise/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/5/from"
       },
-      "skills.synergies/bluff-to-sleight-of-hand/to": {
+      "skills.synergies/bluff-to-disguise/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/5/to"
       },
-      "skills.synergies/bluff-to-disguise": {
-        "title": "Bluff to disguise",
+      "skills.synergies/use-rope-to-climb": {
+        "title": "Use rope to climb",
         "kind": "reference",
         "corePath": "/skills/synergies/6",
         "textPath": "/skills/synergies/6/text"
       },
-      "skills.synergies/bluff-to-disguise/from": {
+      "skills.synergies/use-rope-to-climb/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/6/from"
       },
-      "skills.synergies/bluff-to-disguise/to": {
+      "skills.synergies/use-rope-to-climb/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/6/to"
       },
-      "skills.synergies/use-rope-to-climb": {
-        "title": "Use rope to climb",
+      "skills.synergies/decipher-script-to-use-magic-device": {
+        "title": "Decipher script to use magic device",
         "kind": "reference",
         "corePath": "/skills/synergies/7",
         "textPath": "/skills/synergies/7/text"
       },
-      "skills.synergies/use-rope-to-climb/from": {
+      "skills.synergies/decipher-script-to-use-magic-device/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/7/from"
       },
-      "skills.synergies/use-rope-to-climb/to": {
+      "skills.synergies/decipher-script-to-use-magic-device/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/7/to"
       },
-      "skills.synergies/perform-to-concentration": {
-        "title": "Perform to concentration",
+      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy": {
+        "title": "Knowledge nobility and royalty to diplomacy",
         "kind": "reference",
         "corePath": "/skills/synergies/8",
         "textPath": "/skills/synergies/8/text"
       },
-      "skills.synergies/perform-to-concentration/from": {
+      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/8/from"
       },
-      "skills.synergies/perform-to-concentration/to": {
+      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/8/to"
       },
-      "skills.synergies/decipher-script-to-use-magic-device": {
-        "title": "Decipher script to use magic device",
+      "skills.synergies/sense-motive-to-diplomacy": {
+        "title": "Sense motive to diplomacy",
         "kind": "reference",
         "corePath": "/skills/synergies/9",
         "textPath": "/skills/synergies/9/text"
       },
-      "skills.synergies/decipher-script-to-use-magic-device/from": {
+      "skills.synergies/sense-motive-to-diplomacy/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/9/from"
       },
-      "skills.synergies/decipher-script-to-use-magic-device/to": {
+      "skills.synergies/sense-motive-to-diplomacy/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/9/to"
       },
-      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy": {
-        "title": "Knowledge nobility and royalty to diplomacy",
+      "skills.synergies/escape-artist-to-use-rope": {
+        "title": "Escape artist to use rope",
         "kind": "reference",
         "corePath": "/skills/synergies/10",
         "textPath": "/skills/synergies/10/text"
       },
-      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy/from": {
+      "skills.synergies/escape-artist-to-use-rope/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/10/from"
       },
-      "skills.synergies/knowledge-nobility-and-royalty-to-diplomacy/to": {
+      "skills.synergies/escape-artist-to-use-rope/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/10/to"
       },
-      "skills.synergies/sense-motive-to-diplomacy": {
-        "title": "Sense motive to diplomacy",
+      "skills.synergies/use-rope-to-escape-artist": {
+        "title": "Use rope to escape artist",
         "kind": "reference",
         "corePath": "/skills/synergies/11",
         "textPath": "/skills/synergies/11/text"
       },
-      "skills.synergies/sense-motive-to-diplomacy/from": {
+      "skills.synergies/use-rope-to-escape-artist/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/11/from"
       },
-      "skills.synergies/sense-motive-to-diplomacy/to": {
+      "skills.synergies/use-rope-to-escape-artist/to": {
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/11/to"
       },
-      "skills.synergies/diplomacy-to-rally-checks": {
-        "title": "Diplomacy to rally checks",
+      "skills.synergies/knowledge-local-to-gather-information": {
+        "title": "Knowledge local to gather information",
         "kind": "reference",
         "corePath": "/skills/synergies/12",
         "textPath": "/skills/synergies/12/text"
       },
-      "skills.synergies/diplomacy-to-rally-checks/from": {
+      "skills.synergies/knowledge-local-to-gather-information/from": {
         "title": "From",
         "kind": "reference",
         "corePath": "/skills/synergies/12/from"
       },
-      "skills.synergies/escape-artist-to-use-rope": {
-        "title": "Escape artist to use rope",
-        "kind": "reference",
-        "corePath": "/skills/synergies/13",
-        "textPath": "/skills/synergies/13/text"
-      },
-      "skills.synergies/escape-artist-to-use-rope/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/13/from"
-      },
-      "skills.synergies/escape-artist-to-use-rope/to": {
-        "title": "To",
-        "kind": "reference",
-        "corePath": "/skills/synergies/13/to"
-      },
-      "skills.synergies/use-rope-to-escape-artist": {
-        "title": "Use rope to escape artist",
-        "kind": "reference",
-        "corePath": "/skills/synergies/14",
-        "textPath": "/skills/synergies/14/text"
-      },
-      "skills.synergies/use-rope-to-escape-artist/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/14/from"
-      },
-      "skills.synergies/use-rope-to-escape-artist/to": {
-        "title": "To",
-        "kind": "reference",
-        "corePath": "/skills/synergies/14/to"
-      },
-      "skills.synergies/knowledge-local-to-gather-information": {
-        "title": "Knowledge local to gather information",
-        "kind": "reference",
-        "corePath": "/skills/synergies/15",
-        "textPath": "/skills/synergies/15/text"
-      },
-      "skills.synergies/knowledge-local-to-gather-information/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/15/from"
-      },
       "skills.synergies/knowledge-local-to-gather-information/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/15/to"
+        "corePath": "/skills/synergies/12/to"
       },
       "skills.synergies/handle-animal-to-ride": {
         "title": "Handle animal to ride",
         "kind": "reference",
-        "corePath": "/skills/synergies/16",
-        "textPath": "/skills/synergies/16/text"
+        "corePath": "/skills/synergies/13",
+        "textPath": "/skills/synergies/13/text"
       },
       "skills.synergies/handle-animal-to-ride/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/16/from"
+        "corePath": "/skills/synergies/13/from"
       },
       "skills.synergies/handle-animal-to-ride/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/16/to"
+        "corePath": "/skills/synergies/13/to"
       },
       "skills.synergies/handle-animal-to-wild-empathy-checks": {
         "title": "Handle animal to wild empathy checks",
         "kind": "reference",
-        "corePath": "/skills/synergies/17",
-        "textPath": "/skills/synergies/17/text"
+        "corePath": "/skills/synergies/14",
+        "textPath": "/skills/synergies/14/text"
       },
       "skills.synergies/handle-animal-to-wild-empathy-checks/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/17/from"
-      },
-      "skills.synergies/intimidate-to-rally-checks": {
-        "title": "Intimidate to rally checks",
-        "kind": "reference",
-        "corePath": "/skills/synergies/18",
-        "textPath": "/skills/synergies/18/text"
-      },
-      "skills.synergies/intimidate-to-rally-checks/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/18/from"
+        "corePath": "/skills/synergies/14/from"
       },
       "skills.synergies/tumble-to-jump": {
         "title": "Tumble to jump",
         "kind": "reference",
-        "corePath": "/skills/synergies/19",
-        "textPath": "/skills/synergies/19/text"
+        "corePath": "/skills/synergies/15",
+        "textPath": "/skills/synergies/15/text"
       },
       "skills.synergies/tumble-to-jump/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/19/from"
+        "corePath": "/skills/synergies/15/from"
       },
       "skills.synergies/tumble-to-jump/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/19/to"
+        "corePath": "/skills/synergies/15/to"
       },
       "skills.synergies/jump-to-tumble": {
         "title": "Jump to tumble",
         "kind": "reference",
-        "corePath": "/skills/synergies/20",
-        "textPath": "/skills/synergies/20/text"
+        "corePath": "/skills/synergies/16",
+        "textPath": "/skills/synergies/16/text"
       },
       "skills.synergies/jump-to-tumble/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/20/from"
+        "corePath": "/skills/synergies/16/from"
       },
       "skills.synergies/jump-to-tumble/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/20/to"
+        "corePath": "/skills/synergies/16/to"
       },
       "skills.synergies/knowledge-arcana-to-spellcraft": {
         "title": "Knowledge arcana to spellcraft",
         "kind": "reference",
-        "corePath": "/skills/synergies/21",
-        "textPath": "/skills/synergies/21/text"
+        "corePath": "/skills/synergies/17",
+        "textPath": "/skills/synergies/17/text"
       },
       "skills.synergies/knowledge-arcana-to-spellcraft/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/21/from"
+        "corePath": "/skills/synergies/17/from"
       },
       "skills.synergies/knowledge-arcana-to-spellcraft/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/21/to"
+        "corePath": "/skills/synergies/17/to"
       },
       "skills.synergies/knowledge-architecture-and-engineering-to-search": {
         "title": "Knowledge architecture and engineering to search",
         "kind": "reference",
-        "corePath": "/skills/synergies/22",
-        "textPath": "/skills/synergies/22/text"
+        "corePath": "/skills/synergies/18",
+        "textPath": "/skills/synergies/18/text"
       },
       "skills.synergies/knowledge-architecture-and-engineering-to-search/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/22/from"
+        "corePath": "/skills/synergies/18/from"
       },
       "skills.synergies/knowledge-architecture-and-engineering-to-search/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/22/to"
+        "corePath": "/skills/synergies/18/to"
       },
       "skills.synergies/knowledge-geography-to-survival": {
         "title": "Knowledge geography to survival",
         "kind": "reference",
-        "corePath": "/skills/synergies/23",
-        "textPath": "/skills/synergies/23/text"
+        "corePath": "/skills/synergies/19",
+        "textPath": "/skills/synergies/19/text"
       },
       "skills.synergies/knowledge-geography-to-survival/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/23/from"
+        "corePath": "/skills/synergies/19/from"
       },
       "skills.synergies/knowledge-geography-to-survival/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/23/to"
+        "corePath": "/skills/synergies/19/to"
       },
       "skills.synergies/knowledge-history-to-bardic-knowledge-checks": {
         "title": "Knowledge history to bardic knowledge checks",
         "kind": "reference",
-        "corePath": "/skills/synergies/24",
-        "textPath": "/skills/synergies/24/text"
+        "corePath": "/skills/synergies/20",
+        "textPath": "/skills/synergies/20/text"
       },
       "skills.synergies/knowledge-history-to-bardic-knowledge-checks/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/24/from"
+        "corePath": "/skills/synergies/20/from"
       },
       "skills.synergies/knowledge-nature-to-survival": {
         "title": "Knowledge nature to survival",
         "kind": "reference",
-        "corePath": "/skills/synergies/25",
-        "textPath": "/skills/synergies/25/text"
+        "corePath": "/skills/synergies/21",
+        "textPath": "/skills/synergies/21/text"
       },
       "skills.synergies/knowledge-nature-to-survival/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/25/from"
+        "corePath": "/skills/synergies/21/from"
       },
       "skills.synergies/knowledge-nature-to-survival/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/25/to"
+        "corePath": "/skills/synergies/21/to"
       },
       "skills.synergies/knowledge-religion-to-turning-checks": {
         "title": "Knowledge religion to turning checks",
         "kind": "reference",
-        "corePath": "/skills/synergies/26",
-        "textPath": "/skills/synergies/26/text"
+        "corePath": "/skills/synergies/22",
+        "textPath": "/skills/synergies/22/text"
       },
       "skills.synergies/knowledge-religion-to-turning-checks/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/26/from"
+        "corePath": "/skills/synergies/22/from"
       },
       "skills.synergies/knowledge-the-planes-to-survival": {
         "title": "Knowledge the planes to survival",
         "kind": "reference",
-        "corePath": "/skills/synergies/27",
-        "textPath": "/skills/synergies/27/text"
+        "corePath": "/skills/synergies/23",
+        "textPath": "/skills/synergies/23/text"
       },
       "skills.synergies/knowledge-the-planes-to-survival/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/27/from"
+        "corePath": "/skills/synergies/23/from"
       },
       "skills.synergies/knowledge-the-planes-to-survival/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/27/to"
+        "corePath": "/skills/synergies/23/to"
       },
       "skills.synergies/knowledge-dungeoneering-to-survival": {
         "title": "Knowledge dungeoneering to survival",
         "kind": "reference",
-        "corePath": "/skills/synergies/28",
-        "textPath": "/skills/synergies/28/text"
+        "corePath": "/skills/synergies/24",
+        "textPath": "/skills/synergies/24/text"
       },
       "skills.synergies/knowledge-dungeoneering-to-survival/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/28/from"
+        "corePath": "/skills/synergies/24/from"
       },
       "skills.synergies/knowledge-dungeoneering-to-survival/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/28/to"
+        "corePath": "/skills/synergies/24/to"
       },
       "skills.synergies/survival-to-knowledge-nature": {
         "title": "Survival to knowledge nature",
         "kind": "reference",
-        "corePath": "/skills/synergies/29",
-        "textPath": "/skills/synergies/29/text"
+        "corePath": "/skills/synergies/25",
+        "textPath": "/skills/synergies/25/text"
       },
       "skills.synergies/survival-to-knowledge-nature/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/29/from"
+        "corePath": "/skills/synergies/25/from"
       },
       "skills.synergies/survival-to-knowledge-nature/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/29/to"
+        "corePath": "/skills/synergies/25/to"
       },
       "skills.synergies/search-to-survival": {
         "title": "Search to survival",
         "kind": "reference",
-        "corePath": "/skills/synergies/30",
-        "textPath": "/skills/synergies/30/text"
+        "corePath": "/skills/synergies/26",
+        "textPath": "/skills/synergies/26/text"
       },
       "skills.synergies/search-to-survival/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/30/from"
+        "corePath": "/skills/synergies/26/from"
       },
       "skills.synergies/search-to-survival/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/30/to"
+        "corePath": "/skills/synergies/26/to"
       },
       "skills.synergies/use-magic-device-to-spellcraft": {
         "title": "Use magic device to spellcraft",
         "kind": "reference",
-        "corePath": "/skills/synergies/31",
-        "textPath": "/skills/synergies/31/text"
+        "corePath": "/skills/synergies/27",
+        "textPath": "/skills/synergies/27/text"
       },
       "skills.synergies/use-magic-device-to-spellcraft/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/31/from"
+        "corePath": "/skills/synergies/27/from"
       },
       "skills.synergies/use-magic-device-to-spellcraft/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/31/to"
+        "corePath": "/skills/synergies/27/to"
       },
       "skills.synergies/spellcraft-to-use-magic-device": {
         "title": "Spellcraft to use magic device",
         "kind": "reference",
-        "corePath": "/skills/synergies/32",
-        "textPath": "/skills/synergies/32/text"
+        "corePath": "/skills/synergies/28",
+        "textPath": "/skills/synergies/28/text"
       },
       "skills.synergies/spellcraft-to-use-magic-device/from": {
         "title": "From",
         "kind": "reference",
-        "corePath": "/skills/synergies/32/from"
+        "corePath": "/skills/synergies/28/from"
       },
       "skills.synergies/spellcraft-to-use-magic-device/to": {
         "title": "To",
         "kind": "reference",
-        "corePath": "/skills/synergies/32/to"
-      },
-      "skills.synergies/decipher-script-to-spellcraft": {
-        "title": "Decipher script to spellcraft",
-        "kind": "reference",
-        "corePath": "/skills/synergies/33",
-        "textPath": "/skills/synergies/33/text"
-      },
-      "skills.synergies/decipher-script-to-spellcraft/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/33/from"
-      },
-      "skills.synergies/decipher-script-to-spellcraft/to": {
-        "title": "To",
-        "kind": "reference",
-        "corePath": "/skills/synergies/33/to"
-      },
-      "skills.synergies/knowledge-local-to-survival": {
-        "title": "Knowledge local to survival",
-        "kind": "reference",
-        "corePath": "/skills/synergies/34",
-        "textPath": "/skills/synergies/34/text"
-      },
-      "skills.synergies/knowledge-local-to-survival/from": {
-        "title": "From",
-        "kind": "reference",
-        "corePath": "/skills/synergies/34/from"
-      },
-      "skills.synergies/knowledge-local-to-survival/to": {
-        "title": "To",
-        "kind": "reference",
-        "corePath": "/skills/synergies/34/to"
+        "corePath": "/skills/synergies/28/to"
       },
       "skills.animalTraining": {
         "title": "Skills.animal training",
@@ -325098,6 +326084,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/0/alignmentRequirement"
       },
+      "magic.domains/air/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/0/skillRules"
+      },
       "magic.domains/animal": {
         "title": "Animal",
         "kind": "reference",
@@ -325107,6 +326098,12 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/1/alignmentRequirement"
+      },
+      "magic.domains/animal/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/1/skillRules",
+        "sourcePath": "/magic/domains/1/skillRules/source"
       },
       "magic.domains/chaos": {
         "title": "Chaos",
@@ -325119,6 +326116,11 @@
         "corePath": "/magic/domains/2/alignmentRequirement",
         "sourcePath": "/magic/domains/2/alignmentRequirement/source"
       },
+      "magic.domains/chaos/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/2/skillRules"
+      },
       "magic.domains/charm": {
         "title": "Charm",
         "kind": "reference",
@@ -325128,6 +326130,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/3/alignmentRequirement"
+      },
+      "magic.domains/charm/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/3/skillRules"
       },
       "magic.domains/community": {
         "title": "Community",
@@ -325140,6 +326147,12 @@
         "corePath": "/magic/domains/4/alignmentRequirement",
         "sourcePath": "/magic/domains/4/alignmentRequirement/source"
       },
+      "magic.domains/community/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/4/skillRules",
+        "sourcePath": "/magic/domains/4/skillRules/source"
+      },
       "magic.domains/death": {
         "title": "Death",
         "kind": "reference",
@@ -325150,6 +326163,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/5/alignmentRequirement",
         "sourcePath": "/magic/domains/5/alignmentRequirement/source"
+      },
+      "magic.domains/death/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/5/skillRules"
       },
       "magic.domains/destruction": {
         "title": "Destruction",
@@ -325162,6 +326180,11 @@
         "corePath": "/magic/domains/6/alignmentRequirement",
         "sourcePath": "/magic/domains/6/alignmentRequirement/source"
       },
+      "magic.domains/destruction/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/6/skillRules"
+      },
       "magic.domains/earth": {
         "title": "Earth",
         "kind": "reference",
@@ -325171,6 +326194,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/7/alignmentRequirement"
+      },
+      "magic.domains/earth/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/7/skillRules"
       },
       "magic.domains/evil": {
         "title": "Evil",
@@ -325183,6 +326211,11 @@
         "corePath": "/magic/domains/8/alignmentRequirement",
         "sourcePath": "/magic/domains/8/alignmentRequirement/source"
       },
+      "magic.domains/evil/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/8/skillRules"
+      },
       "magic.domains/fate": {
         "title": "Fate",
         "kind": "reference",
@@ -325193,6 +326226,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/9/alignmentRequirement"
       },
+      "magic.domains/fate/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/9/skillRules"
+      },
       "magic.domains/fire": {
         "title": "Fire",
         "kind": "reference",
@@ -325202,6 +326240,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/10/alignmentRequirement"
+      },
+      "magic.domains/fire/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/10/skillRules"
       },
       "magic.domains/good": {
         "title": "Good",
@@ -325214,6 +326257,11 @@
         "corePath": "/magic/domains/11/alignmentRequirement",
         "sourcePath": "/magic/domains/11/alignmentRequirement/source"
       },
+      "magic.domains/good/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/11/skillRules"
+      },
       "magic.domains/hatred": {
         "title": "Hatred",
         "kind": "reference",
@@ -325224,6 +326272,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/12/alignmentRequirement",
         "sourcePath": "/magic/domains/12/alignmentRequirement/source"
+      },
+      "magic.domains/hatred/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/12/skillRules"
       },
       "magic.domains/healing": {
         "title": "Healing",
@@ -325236,6 +326289,11 @@
         "corePath": "/magic/domains/13/alignmentRequirement",
         "sourcePath": "/magic/domains/13/alignmentRequirement/source"
       },
+      "magic.domains/healing/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/13/skillRules"
+      },
       "magic.domains/inquisition": {
         "title": "Inquisition",
         "kind": "reference",
@@ -325247,6 +326305,11 @@
         "corePath": "/magic/domains/14/alignmentRequirement",
         "sourcePath": "/magic/domains/14/alignmentRequirement/source"
       },
+      "magic.domains/inquisition/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/14/skillRules"
+      },
       "magic.domains/knowledge": {
         "title": "Knowledge",
         "kind": "reference",
@@ -325256,6 +326319,12 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/15/alignmentRequirement"
+      },
+      "magic.domains/knowledge/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/15/skillRules",
+        "sourcePath": "/magic/domains/15/skillRules/source"
       },
       "magic.domains/law": {
         "title": "Law",
@@ -325268,6 +326337,11 @@
         "corePath": "/magic/domains/16/alignmentRequirement",
         "sourcePath": "/magic/domains/16/alignmentRequirement/source"
       },
+      "magic.domains/law/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/16/skillRules"
+      },
       "magic.domains/liberation": {
         "title": "Liberation",
         "kind": "reference",
@@ -325279,6 +326353,11 @@
         "corePath": "/magic/domains/17/alignmentRequirement",
         "sourcePath": "/magic/domains/17/alignmentRequirement/source"
       },
+      "magic.domains/liberation/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/17/skillRules"
+      },
       "magic.domains/luck": {
         "title": "Luck",
         "kind": "reference",
@@ -325289,6 +326368,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/18/alignmentRequirement"
       },
+      "magic.domains/luck/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/18/skillRules"
+      },
       "magic.domains/magic": {
         "title": "Magic",
         "kind": "reference",
@@ -325298,6 +326382,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/19/alignmentRequirement"
+      },
+      "magic.domains/magic/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/19/skillRules"
       },
       "magic.domains/nobility": {
         "title": "Nobility",
@@ -325310,6 +326399,11 @@
         "corePath": "/magic/domains/20/alignmentRequirement",
         "sourcePath": "/magic/domains/20/alignmentRequirement/source"
       },
+      "magic.domains/nobility/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/20/skillRules"
+      },
       "magic.domains/oracle": {
         "title": "Oracle",
         "kind": "reference",
@@ -325319,6 +326413,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/21/alignmentRequirement"
+      },
+      "magic.domains/oracle/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/21/skillRules"
       },
       "magic.domains/planning": {
         "title": "Planning",
@@ -325330,6 +326429,12 @@
         "kind": "reference",
         "corePath": "/magic/domains/22/alignmentRequirement"
       },
+      "magic.domains/planning/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/22/skillRules",
+        "sourcePath": "/magic/domains/22/skillRules/source"
+      },
       "magic.domains/plant": {
         "title": "Plant",
         "kind": "reference",
@@ -325339,6 +326444,12 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/23/alignmentRequirement"
+      },
+      "magic.domains/plant/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/23/skillRules",
+        "sourcePath": "/magic/domains/23/skillRules/source"
       },
       "magic.domains/protection": {
         "title": "Protection",
@@ -325351,6 +326462,11 @@
         "corePath": "/magic/domains/24/alignmentRequirement",
         "sourcePath": "/magic/domains/24/alignmentRequirement/source"
       },
+      "magic.domains/protection/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/24/skillRules"
+      },
       "magic.domains/rune": {
         "title": "Rune",
         "kind": "reference",
@@ -325360,6 +326476,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/25/alignmentRequirement"
+      },
+      "magic.domains/rune/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/25/skillRules"
       },
       "magic.domains/skalykind": {
         "title": "Skalykind",
@@ -325371,6 +326492,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/26/alignmentRequirement"
       },
+      "magic.domains/skalykind/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/26/skillRules"
+      },
       "magic.domains/storm": {
         "title": "Storm",
         "kind": "reference",
@@ -325380,6 +326506,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/27/alignmentRequirement"
+      },
+      "magic.domains/storm/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/27/skillRules"
       },
       "magic.domains/strength": {
         "title": "Strength",
@@ -325391,6 +326522,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/28/alignmentRequirement"
       },
+      "magic.domains/strength/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/28/skillRules"
+      },
       "magic.domains/summoner": {
         "title": "Summoner",
         "kind": "reference",
@@ -325400,6 +326536,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/29/alignmentRequirement"
+      },
+      "magic.domains/summoner/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/29/skillRules"
       },
       "magic.domains/sun": {
         "title": "Sun",
@@ -325412,6 +326553,11 @@
         "corePath": "/magic/domains/30/alignmentRequirement",
         "sourcePath": "/magic/domains/30/alignmentRequirement/source"
       },
+      "magic.domains/sun/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/30/skillRules"
+      },
       "magic.domains/travel": {
         "title": "Travel",
         "kind": "reference",
@@ -325421,6 +326567,12 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/31/alignmentRequirement"
+      },
+      "magic.domains/travel/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/31/skillRules",
+        "sourcePath": "/magic/domains/31/skillRules/source"
       },
       "magic.domains/trickery": {
         "title": "Trickery",
@@ -325433,6 +326585,12 @@
         "corePath": "/magic/domains/32/alignmentRequirement",
         "sourcePath": "/magic/domains/32/alignmentRequirement/source"
       },
+      "magic.domains/trickery/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/32/skillRules",
+        "sourcePath": "/magic/domains/32/skillRules/source"
+      },
       "magic.domains/tyranny": {
         "title": "Tyranny",
         "kind": "reference",
@@ -325443,6 +326601,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/33/alignmentRequirement",
         "sourcePath": "/magic/domains/33/alignmentRequirement/source"
+      },
+      "magic.domains/tyranny/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/33/skillRules"
       },
       "magic.domains/undeath": {
         "title": "Undeath",
@@ -325455,6 +326618,12 @@
         "corePath": "/magic/domains/34/alignmentRequirement",
         "sourcePath": "/magic/domains/34/alignmentRequirement/source"
       },
+      "magic.domains/undeath/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/34/skillRules",
+        "sourcePath": "/magic/domains/34/skillRules/source"
+      },
       "magic.domains/war": {
         "title": "War",
         "kind": "reference",
@@ -325464,6 +326633,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/35/alignmentRequirement"
+      },
+      "magic.domains/war/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/35/skillRules"
       },
       "magic.domains/water": {
         "title": "Water",
@@ -325475,6 +326649,11 @@
         "kind": "reference",
         "corePath": "/magic/domains/36/alignmentRequirement"
       },
+      "magic.domains/water/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/36/skillRules"
+      },
       "magic.domains/wealth": {
         "title": "Wealth",
         "kind": "reference",
@@ -325485,6 +326664,12 @@
         "kind": "reference",
         "corePath": "/magic/domains/37/alignmentRequirement"
       },
+      "magic.domains/wealth/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/37/skillRules",
+        "sourcePath": "/magic/domains/37/skillRules/source"
+      },
       "magic.domains/weather": {
         "title": "Weather",
         "kind": "reference",
@@ -325494,6 +326679,11 @@
         "title": "Alignment requirement",
         "kind": "reference",
         "corePath": "/magic/domains/38/alignmentRequirement"
+      },
+      "magic.domains/weather/skillRules": {
+        "title": "Skill rules",
+        "kind": "reference",
+        "corePath": "/magic/domains/38/skillRules"
       },
       "magic.schoolsById": {
         "title": "Magic.schools by id",
@@ -326950,11 +328140,6 @@
         "title": "Condition:sickened:4",
         "kind": "reference",
         "corePath": "/effects/conditions/32/mechanics/modifiers/4"
-      },
-      "effects.conditions/sickened/mechanics/modifiers/condition:sickened:4/requires": {
-        "title": "Requires",
-        "kind": "reference",
-        "corePath": "/effects/conditions/32/mechanics/modifiers/4/requires"
       },
       "effects.conditions/sickened/mechanics/operations": {
         "title": "Operations",
@@ -333330,6 +334515,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/blind-fight/selection"
       },
+      "feats.byId/blind-fight/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/blind-fight/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/blind-fight/fighterBonusEligibility/source"
+      },
       "feats.byId/brew-potion": {
         "title": "BREW POTION",
         "kind": "reference",
@@ -333366,6 +334557,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/cleave/selection"
       },
+      "feats.byId/cleave/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/cleave/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/cleave/fighterBonusEligibility/source"
+      },
       "feats.byId/combat-casting": {
         "title": "COMBAT CASTING",
         "kind": "reference",
@@ -333401,6 +334598,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/combat-expertise/selection"
       },
+      "feats.byId/combat-expertise/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/combat-expertise/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/combat-expertise/fighterBonusEligibility/source"
+      },
       "feats.byId/combat-reflexes": {
         "title": "COMBAT REFLEXES",
         "kind": "reference",
@@ -333417,6 +334620,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/combat-reflexes/selection"
+      },
+      "feats.byId/combat-reflexes/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/combat-reflexes/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/combat-reflexes/fighterBonusEligibility/source"
       },
       "feats.byId/craft-magic-arms-and-armor": {
         "title": "CRAFT MAGIC ARMS AND ARMOR",
@@ -333543,6 +334752,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/deflect-arrows/selection"
       },
+      "feats.byId/deflect-arrows/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/deflect-arrows/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/deflect-arrows/fighterBonusEligibility/source"
+      },
       "feats.byId/deft-hands": {
         "title": "DEFT HANDS",
         "kind": "reference",
@@ -333612,6 +334827,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/dodge/selection"
+      },
+      "feats.byId/dodge/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/dodge/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/dodge/fighterBonusEligibility/source"
       },
       "feats.byId/empower-spell": {
         "title": "EMPOWER SPELL",
@@ -333704,6 +334925,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/exotic-weapon-proficiency/weaponProficiencyGrant"
       },
+      "feats.byId/exotic-weapon-proficiency/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/exotic-weapon-proficiency/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/exotic-weapon-proficiency/fighterBonusEligibility/source"
+      },
       "feats.byId/extend-spell": {
         "title": "EXTEND SPELL",
         "kind": "reference",
@@ -333757,6 +334984,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/far-shot/selection"
       },
+      "feats.byId/far-shot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/far-shot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/far-shot/fighterBonusEligibility/source"
+      },
       "feats.byId/forge-ring": {
         "title": "FORGE RING",
         "kind": "reference",
@@ -333792,6 +335025,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/great-cleave/selection"
+      },
+      "feats.byId/great-cleave/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/great-cleave/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/great-cleave/fighterBonusEligibility/source"
       },
       "feats.byId/great-fortitude": {
         "title": "GREAT FORTITUDE",
@@ -333864,6 +335103,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/greater-two-weapon-fighting/selection"
       },
+      "feats.byId/greater-two-weapon-fighting/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/greater-two-weapon-fighting/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/greater-two-weapon-fighting/fighterBonusEligibility/source"
+      },
       "feats.byId/greater-weapon-focus": {
         "title": "GREATER WEAPON FOCUS",
         "kind": "reference",
@@ -333882,6 +335127,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/greater-weapon-focus/selection"
       },
+      "feats.byId/greater-weapon-focus/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/greater-weapon-focus/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/greater-weapon-focus/fighterBonusEligibility/source"
+      },
       "feats.byId/greater-weapon-specialization": {
         "title": "GREATER WEAPON SPECIALIZATION",
         "kind": "reference",
@@ -333899,6 +335150,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/greater-weapon-specialization/selection"
+      },
+      "feats.byId/greater-weapon-specialization/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/greater-weapon-specialization/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/greater-weapon-specialization/fighterBonusEligibility/source"
       },
       "feats.byId/heighten-spell": {
         "title": "HEIGHTEN SPELL",
@@ -333934,6 +335191,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-bull-rush/selection"
+      },
+      "feats.byId/improved-bull-rush/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-bull-rush/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-bull-rush/fighterBonusEligibility/source"
       },
       "feats.byId/improved-counterspell": {
         "title": "IMPROVED COUNTERSPELL",
@@ -333975,6 +335238,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-critical/criticalThreatRange"
       },
+      "feats.byId/improved-critical/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-critical/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-critical/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-disarm": {
         "title": "IMPROVED DISARM",
         "kind": "reference",
@@ -333992,6 +335261,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-disarm/selection"
+      },
+      "feats.byId/improved-disarm/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-disarm/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-disarm/fighterBonusEligibility/source"
       },
       "feats.byId/improved-familiar": {
         "title": "IMPROVED FAMILIAR",
@@ -334035,6 +335310,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-feint/selection"
       },
+      "feats.byId/improved-feint/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-feint/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-feint/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-grapple": {
         "title": "IMPROVED GRAPPLE",
         "kind": "reference",
@@ -334053,6 +335334,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-grapple/selection"
       },
+      "feats.byId/improved-grapple/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-grapple/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-grapple/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-initiative": {
         "title": "IMPROVED INITIATIVE",
         "kind": "reference",
@@ -334069,6 +335356,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-initiative/selection"
+      },
+      "feats.byId/improved-initiative/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-initiative/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-initiative/fighterBonusEligibility/source"
       },
       "feats.byId/improved-natural-attack": {
         "title": "IMPROVED NATURAL ATTACK",
@@ -334106,6 +335399,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-overrun/selection"
       },
+      "feats.byId/improved-overrun/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-overrun/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-overrun/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-precise-shot": {
         "title": "IMPROVED PRECISE SHOT",
         "kind": "reference",
@@ -334123,6 +335422,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-precise-shot/selection"
+      },
+      "feats.byId/improved-precise-shot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-precise-shot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-precise-shot/fighterBonusEligibility/source"
       },
       "feats.byId/improved-shield-bash": {
         "title": "IMPROVED SHIELD BASH",
@@ -334142,6 +335447,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-shield-bash/selection"
       },
+      "feats.byId/improved-shield-bash/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-shield-bash/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-shield-bash/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-sunder": {
         "title": "IMPROVED SUNDER",
         "kind": "reference",
@@ -334160,6 +335471,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-sunder/selection"
       },
+      "feats.byId/improved-sunder/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-sunder/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-sunder/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-trip": {
         "title": "IMPROVED TRIP",
         "kind": "reference",
@@ -334177,6 +335494,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-trip/selection"
+      },
+      "feats.byId/improved-trip/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-trip/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-trip/fighterBonusEligibility/source"
       },
       "feats.byId/improved-turning": {
         "title": "IMPROVED TURNING",
@@ -334214,6 +335537,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-two-weapon-fighting/selection"
       },
+      "feats.byId/improved-two-weapon-fighting/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-two-weapon-fighting/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-two-weapon-fighting/fighterBonusEligibility/source"
+      },
       "feats.byId/improved-unarmed-strike": {
         "title": "IMPROVED UNARMED STRIKE",
         "kind": "reference",
@@ -334230,6 +335559,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-unarmed-strike/selection"
+      },
+      "feats.byId/improved-unarmed-strike/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-unarmed-strike/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/improved-unarmed-strike/fighterBonusEligibility/source"
       },
       "feats.byId/investigator": {
         "title": "INVESTIGATOR",
@@ -334335,6 +335670,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/manyshot/selection"
       },
+      "feats.byId/manyshot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/manyshot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/manyshot/fighterBonusEligibility/source"
+      },
       "feats.byId/martial-weapon-proficiency": {
         "title": "MARTIAL WEAPON PROFICIENCY",
         "kind": "reference",
@@ -334392,6 +335733,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/mobility/selection"
       },
+      "feats.byId/mobility/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/mobility/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/mobility/fighterBonusEligibility/source"
+      },
       "feats.byId/mounted-archery": {
         "title": "MOUNTED ARCHERY",
         "kind": "reference",
@@ -334410,6 +335757,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/mounted-archery/selection"
       },
+      "feats.byId/mounted-archery/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/mounted-archery/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/mounted-archery/fighterBonusEligibility/source"
+      },
       "feats.byId/mounted-combat": {
         "title": "MOUNTED COMBAT",
         "kind": "reference",
@@ -334427,6 +335780,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/mounted-combat/selection"
+      },
+      "feats.byId/mounted-combat/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/mounted-combat/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/mounted-combat/fighterBonusEligibility/source"
       },
       "feats.byId/natural-spell": {
         "title": "NATURAL SPELL",
@@ -334514,6 +335873,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/point-blank-shot/selection"
       },
+      "feats.byId/point-blank-shot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/point-blank-shot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/point-blank-shot/fighterBonusEligibility/source"
+      },
       "feats.byId/power-attack": {
         "title": "POWER ATTACK",
         "kind": "reference",
@@ -334531,6 +335896,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/power-attack/selection"
+      },
+      "feats.byId/power-attack/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/power-attack/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/power-attack/fighterBonusEligibility/source"
       },
       "feats.byId/precise-shot": {
         "title": "PRECISE SHOT",
@@ -334550,6 +335921,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/precise-shot/selection"
       },
+      "feats.byId/precise-shot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/precise-shot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/precise-shot/fighterBonusEligibility/source"
+      },
       "feats.byId/quick-draw": {
         "title": "QUICK DRAW",
         "kind": "reference",
@@ -334567,6 +335944,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/quick-draw/selection"
+      },
+      "feats.byId/quick-draw/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/quick-draw/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/quick-draw/fighterBonusEligibility/source"
       },
       "feats.byId/quicken-spell": {
         "title": "QUICKEN SPELL",
@@ -334623,6 +336006,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/rapid-reload/reloadByWeaponId/weapon:crossbow-heavy"
       },
+      "feats.byId/rapid-reload/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/rapid-reload/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/rapid-reload/fighterBonusEligibility/source"
+      },
       "feats.byId/rapid-shot": {
         "title": "RAPID SHOT",
         "kind": "reference",
@@ -334641,6 +336030,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/rapid-shot/selection"
       },
+      "feats.byId/rapid-shot/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/rapid-shot/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/rapid-shot/fighterBonusEligibility/source"
+      },
       "feats.byId/ride-by-attack": {
         "title": "RIDE-BY ATTACK",
         "kind": "reference",
@@ -334658,6 +336053,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/ride-by-attack/selection"
+      },
+      "feats.byId/ride-by-attack/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/ride-by-attack/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/ride-by-attack/fighterBonusEligibility/source"
       },
       "feats.byId/run": {
         "title": "RUN",
@@ -334746,6 +336147,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/shot-on-the-run/selection"
       },
+      "feats.byId/shot-on-the-run/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/shot-on-the-run/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/shot-on-the-run/fighterBonusEligibility/source"
+      },
       "feats.byId/silent-spell": {
         "title": "SILENT SPELL",
         "kind": "reference",
@@ -334814,6 +336221,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/snatch-arrows/selection"
+      },
+      "feats.byId/snatch-arrows/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/snatch-arrows/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/snatch-arrows/fighterBonusEligibility/source"
       },
       "feats.byId/spell-focus": {
         "title": "SPELL FOCUS",
@@ -334890,6 +336303,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/spirited-charge/selection"
       },
+      "feats.byId/spirited-charge/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/spirited-charge/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/spirited-charge/fighterBonusEligibility/source"
+      },
       "feats.byId/spring-attack": {
         "title": "SPRING ATTACK",
         "kind": "reference",
@@ -334907,6 +336326,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/spring-attack/selection"
+      },
+      "feats.byId/spring-attack/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/spring-attack/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/spring-attack/fighterBonusEligibility/source"
       },
       "feats.byId/stealthy": {
         "title": "STEALTHY",
@@ -334959,6 +336384,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/stunning-fist/selection"
+      },
+      "feats.byId/stunning-fist/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/stunning-fist/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/stunning-fist/fighterBonusEligibility/source"
       },
       "feats.byId/toughness": {
         "title": "TOUGHNESS",
@@ -335030,6 +336461,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/trample/selection"
       },
+      "feats.byId/trample/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/trample/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/trample/fighterBonusEligibility/source"
+      },
       "feats.byId/two-weapon-defense": {
         "title": "TWO-WEAPON DEFENSE",
         "kind": "reference",
@@ -335047,6 +336484,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/two-weapon-defense/selection"
+      },
+      "feats.byId/two-weapon-defense/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/two-weapon-defense/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/two-weapon-defense/fighterBonusEligibility/source"
       },
       "feats.byId/two-weapon-fighting": {
         "title": "TWO-WEAPON FIGHTING",
@@ -335066,6 +336509,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/two-weapon-fighting/selection"
       },
+      "feats.byId/two-weapon-fighting/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/two-weapon-fighting/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/two-weapon-fighting/fighterBonusEligibility/source"
+      },
       "feats.byId/weapon-finesse": {
         "title": "WEAPON FINESSE",
         "kind": "reference",
@@ -335083,6 +336532,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/weapon-finesse/selection"
+      },
+      "feats.byId/weapon-finesse/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/weapon-finesse/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/weapon-finesse/fighterBonusEligibility/source"
       },
       "feats.byId/weapon-focus": {
         "title": "WEAPON FOCUS",
@@ -335122,6 +336577,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/weapon-focus/selection/specialWeaponChoices/weapon:ray"
       },
+      "feats.byId/weapon-focus/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/weapon-focus/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/weapon-focus/fighterBonusEligibility/source"
+      },
       "feats.byId/weapon-specialization": {
         "title": "WEAPON SPECIALIZATION",
         "kind": "reference",
@@ -335140,6 +336601,12 @@
         "kind": "reference",
         "corePath": "/feats/byId/weapon-specialization/selection"
       },
+      "feats.byId/weapon-specialization/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/weapon-specialization/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/weapon-specialization/fighterBonusEligibility/source"
+      },
       "feats.byId/whirlwind-attack": {
         "title": "WHIRLWIND ATTACK",
         "kind": "reference",
@@ -335157,6 +336624,12 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/whirlwind-attack/selection"
+      },
+      "feats.byId/whirlwind-attack/fighterBonusEligibility": {
+        "title": "Fighter bonus eligibility",
+        "kind": "reference",
+        "corePath": "/feats/byId/whirlwind-attack/fighterBonusEligibility",
+        "sourcePath": "/feats/byId/whirlwind-attack/fighterBonusEligibility/source"
       },
       "feats.byId/widen-spell": {
         "title": "WIDEN SPELL",
@@ -335482,6 +336955,77 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/terrifying-rage/selection"
+      },
+      "feats.categoriesById": {
+        "title": "Feats.categories by id",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById"
+      },
+      "feats.categoriesById/combat": {
+        "title": "Combat",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/combat",
+        "textPath": "/feats/categoriesById/combat/description"
+      },
+      "feats.categoriesById/skill": {
+        "title": "Skill",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/skill",
+        "textPath": "/feats/categoriesById/skill/description"
+      },
+      "feats.categoriesById/item-creation": {
+        "title": "Item Creation",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/item-creation",
+        "textPath": "/feats/categoriesById/item-creation/description"
+      },
+      "feats.categoriesById/creature": {
+        "title": "Creature",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/creature",
+        "textPath": "/feats/categoriesById/creature/description"
+      },
+      "feats.categoriesById/metamagic": {
+        "title": "Metamagic",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/metamagic",
+        "textPath": "/feats/categoriesById/metamagic/description"
+      },
+      "feats.categoriesById/fighter-bonus": {
+        "title": "Fighter Bonus",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/fighter-bonus",
+        "textPath": "/feats/categoriesById/fighter-bonus/description"
+      },
+      "feats.categoriesById/spellcasting": {
+        "title": "Spellcasting",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/spellcasting",
+        "textPath": "/feats/categoriesById/spellcasting/description"
+      },
+      "feats.categoriesById/defense": {
+        "title": "Defense",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/defense",
+        "textPath": "/feats/categoriesById/defense/description"
+      },
+      "feats.categoriesById/class-feature": {
+        "title": "Class Feature",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/class-feature",
+        "textPath": "/feats/categoriesById/class-feature/description"
+      },
+      "feats.categoriesById/social": {
+        "title": "Social",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/social",
+        "textPath": "/feats/categoriesById/social/description"
+      },
+      "feats.categoriesById/epic": {
+        "title": "Epic",
+        "kind": "reference",
+        "corePath": "/feats/categoriesById/epic",
+        "textPath": "/feats/categoriesById/epic/description"
       },
       "inventory.itemsById": {
         "title": "Inventory.items by id",
@@ -375623,6 +377167,83 @@
         "kind": "reference",
         "corePath": "/companions/familiarLossByClassId/sorcerer/replacementWait"
       },
+      "companions.familiarMasterBonusesById": {
+        "title": "Companions.familiar master bonuses by id",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById"
+      },
+      "companions.familiarMasterBonusesById/bat": {
+        "title": "Bat",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/bat",
+        "sourcePath": "/companions/familiarMasterBonusesById/bat/source"
+      },
+      "companions.familiarMasterBonusesById/cat": {
+        "title": "Cat",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/cat",
+        "sourcePath": "/companions/familiarMasterBonusesById/cat/source"
+      },
+      "companions.familiarMasterBonusesById/hawk": {
+        "title": "Hawk",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/hawk",
+        "sourcePath": "/companions/familiarMasterBonusesById/hawk/source"
+      },
+      "companions.familiarMasterBonusesById/lizard": {
+        "title": "Lizard",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/lizard",
+        "sourcePath": "/companions/familiarMasterBonusesById/lizard/source"
+      },
+      "companions.familiarMasterBonusesById/owl": {
+        "title": "Owl",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/owl",
+        "sourcePath": "/companions/familiarMasterBonusesById/owl/source"
+      },
+      "companions.familiarMasterBonusesById/rat": {
+        "title": "Rat",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/rat",
+        "sourcePath": "/companions/familiarMasterBonusesById/rat/source"
+      },
+      "companions.familiarMasterBonusesById/raven": {
+        "title": "Raven",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/raven",
+        "sourcePath": "/companions/familiarMasterBonusesById/raven/source"
+      },
+      "companions.familiarMasterBonusesById/snake-viper-tiny": {
+        "title": "Snake viper tiny",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/snake-viper-tiny",
+        "sourcePath": "/companions/familiarMasterBonusesById/snake-viper-tiny/source"
+      },
+      "companions.familiarMasterBonusesById/toad": {
+        "title": "Toad",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/toad",
+        "sourcePath": "/companions/familiarMasterBonusesById/toad/source"
+      },
+      "companions.familiarMasterBonusesById/weasel": {
+        "title": "Weasel",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterBonusesById/weasel",
+        "sourcePath": "/companions/familiarMasterBonusesById/weasel/source"
+      },
+      "companions.familiarMasterRange": {
+        "title": "Companions.familiar master range",
+        "kind": "reference",
+        "corePath": "/companions/familiarMasterRange",
+        "sourcePath": "/companions/familiarMasterRange/source"
+      },
+      "companions.familiarAlertness": {
+        "title": "Companions.familiar alertness",
+        "kind": "reference",
+        "corePath": "/companions/familiarAlertness",
+        "sourcePath": "/companions/familiarAlertness/source"
+      },
       "companions.familiarAdvancement": {
         "title": "Familiar advancement",
         "kind": "reference",
@@ -376475,6 +378096,41 @@
           }
         ]
       },
+      "creature-modifier-review": {
+        "title": "Creature modifiers and source overlap",
+        "kind": "projection",
+        "corePath": "/companions/creaturesById",
+        "fields": [
+          {
+            "path": "/sizeId",
+            "label": "Size id"
+          },
+          {
+            "path": "/creatureEffectOverlayApplied",
+            "label": "Creature effect overlay applied"
+          },
+          {
+            "path": "/pendingCreatureEffects",
+            "label": "Pending creature effects"
+          },
+          {
+            "path": "/naturalWeapons",
+            "label": "Natural weapons"
+          },
+          {
+            "path": "/skillAdvancement",
+            "label": "Skill advancement"
+          },
+          {
+            "path": "/bonusHdAdvancement/featPrerequisitesNeedingReview",
+            "label": "Feat prerequisites needing review"
+          },
+          {
+            "path": "/needsReview",
+            "label": "Needs review"
+          }
+        ]
+      },
       "creature-roles": {
         "title": "Creature roles and default tricks",
         "kind": "projection",
@@ -376879,6 +378535,37 @@
           {
             "path": "/canRegisterLoot",
             "label": "Can register loot"
+          }
+        ]
+      },
+      "skill-sheet": {
+        "title": "Skills and check restrictions",
+        "kind": "projection",
+        "corePath": "/skills/skills",
+        "fields": [
+          {
+            "path": "/skillTotals",
+            "label": "Skill totals"
+          },
+          {
+            "path": "/skillCheckLimitsBySkillId",
+            "label": "Skill check limits by skill id"
+          },
+          {
+            "path": "/purchasedLanguages",
+            "label": "Purchased languages"
+          },
+          {
+            "path": "/armorCheckPenalty",
+            "label": "Armor check penalty"
+          },
+          {
+            "path": "/landSpeedFt",
+            "label": "Land speed ft"
+          },
+          {
+            "path": "/situationalBonuses",
+            "label": "Situational bonuses"
           }
         ]
       },
