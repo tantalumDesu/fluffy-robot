@@ -228,6 +228,13 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 [activation design](magic-item-activation-design.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
 
+**Pinned by the user (2026-12-03): audit the item system before extending the magical items list
+fully.** The catalogue extension is deliberately on hold: first verify that what exists is thorough
+and extensible, since the user intends to add features as they decide on them. The audit must in
+particular confirm that the process of creating a magical item and adding it to an inventory is
+solid end to end — composed/effective item resolution, custody and slotting, sheet effects and loot
+granting — before the list grows. Recorded here as a standing gate, not a completed finding.
+
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
