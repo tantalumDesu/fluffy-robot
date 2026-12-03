@@ -383,6 +383,82 @@ def use_salve(core, inventory, encounter, actor_id, instance_id, *, attempt_id, 
     return updated, spent, receipt
 
 
+def hurl_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, dice,
+              confirmed_action):
+    """Detach and hurl one fireball bead; damage resolves caller-side.
+
+    Canon (necklace of fireballs): the spheres are detachable by the wearer
+    only, can be hurled up to 70 feet, and detonate as a fireball spell with
+    Reflex DC 14 for half damage when they arrive. The bead's dice come from
+    the traditional-combinations table; the damage roll is caller-side like
+    every untyped damage spell. The throwing action is not specified by the
+    text, so the caller confirms it.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('beadProfile')
+    if not profile:
+        raise ValueError('A supported bead necklace is required')
+    state_beads = item['state'].get('beadsByDice')
+    beads = state_beads if state_beads is not None else {b['dice']: b['count'] for b in profile['beads']}
+    if beads.get(dice, 0) <= 0:
+        raise ValueError('No bead of that strength remains')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the necklace can detach a bead')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent hurling the bead')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    beads = dict(beads, **{dice: beads[dice] - 1})
+    updated['itemsByInstanceId'][instance_id]['state']['beadsByDice'] = beads
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   beadDice=dice, action=confirmed_action, beadsRemaining=sum(beads.values()),
+                   fireball=dict(profile['fireball']), status='hurled')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def detonate_remaining_beads(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                             chain_save_failed):
+    """Record the failed-save hazard: every remaining sphere detonates at once.
+
+    Canon: if the wearer fails her saving throw against a magical fire attack,
+    the necklace saves as an item (+7); if it fails, all its remaining spheres
+    detonate simultaneously. The caller rolls both saves and confirms the
+    failure; the damage of the combined detonation is caller-side.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    if not chain_save_failed:
+        raise ValueError('Confirm the necklace failed its own saving throw')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('beadProfile')
+    if not profile:
+        raise ValueError('A supported bead necklace is required')
+    state_beads = item['state'].get('beadsByDice')
+    beads = state_beads if state_beads is not None else {b['dice']: b['count'] for b in profile['beads']}
+    remaining = {dice: count for dice, count in beads.items() if count > 0}
+    if not remaining:
+        raise ValueError('No beads remain to detonate')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the necklace can lose its beads')
+    spent = spend_action(encounter, 'free')
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['beadsByDice'] = {k: 0 for k in beads}
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   detonated=remaining, chainSave=dict(bonus=profile['chainSaveBonus'], failed=True),
+                   fireball=dict(profile['fireball']), status='detonated-simultaneously')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
 def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, attempt_id, slot_id,
                       spell_slots, day_id, confirmed_action):
     """Recall one prepared-and-cast spell through a pearl of power.

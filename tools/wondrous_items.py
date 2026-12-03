@@ -47,6 +47,14 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 ioun['orange'] = ioun[name]
         if len(cells) == 5 and re.fullmatch(r'Type I[V I]*', cells[0]):
             bags[slug(cells[0])] = (i, *(int(re.sub(r'[^0-9]', '', cell)) for cell in cells[1:4]))
+    beads = {}
+    for i, line in enumerate(text, 1):
+        cells = [cell.strip() for cell in line.split('\t')]
+        if len(cells) == 11 and cells[0] == 'Necklace':
+            dice_columns = cells[1:10]
+        elif len(cells) == 11 and re.fullmatch(r'Type [IVX]+', cells[0]):
+            beads[slug(cells[0])] = [(dice, int(count)) for dice, count in zip(dice_columns, cells[1:10])
+                                     if count not in ('—', '-')]
     catalogue['descriptionFamiliesById'] = families = {}
     catalogue['unlinkedRowIds'] = missing = []
     for key, row in catalogue['rowsById'].items():
@@ -160,6 +168,34 @@ def link_wondrous(catalogue, items, lines, source, slug):
             item['pairedWear'] = dict(pieceCount=2, tooltipId='goggles-of-night-pair',
                 summary='The two opaque lenses are equipped together in the face slot; darkvision applies once both are worn. Carrying or removing the pair grants nothing. Partial wear has no transcribed rule, so it requires table confirmation.',
                 partialWearResolution='table-confirmed')
+            item['resolution'] = 'supported-workflow'
+        elif section == 'necklace-of-fireballs':
+            # Bead strengths and counts come from the traditional-combinations
+            # table; each bead detonates as a fireball (Reflex DC 14 half) at
+            # up to 70 feet, and damage resolves caller-side like every
+            # untyped damage spell. The wearer-only detach rule and the
+            # failed-save simultaneous detonation ride the profile.
+            tier = key.removeprefix('necklace-of-fireballs-type-')
+            type_slug = 'type-' + tier
+            if type_slug not in beads:
+                raise ValueError(f'No bead table row for {item_id}')
+            # The simultaneous-detonation hazard sits in the paragraph after
+            # the construction line; guard both passages.
+            after = headings[section][0]
+            hazard = next((text[j] for j in range(after, len(text))
+                           if 'necklace is being worn or carried' in text[j]), '')
+            if ('it detonates as a fireball spell (Reflex DC 14 half' not in description
+                    or 'up to 70 feet' not in description
+                    or 'detachable by the wearer' not in description
+                    or 'all its remaining spheres detonate simultaneously' not in hazard
+                    or 'save bonus of +7' not in hazard):
+                raise ValueError('Necklace of fireballs source changed')
+            item['beadProfile'] = dict(
+                beads=[dict(dice=dice, count=count) for dice, count in beads[type_slug]],
+                fireball=dict(reflexDc=14, halfOnSuccessfulSave=True, rangeFt=70,
+                              damageResolution='caller-adjudicated'),
+                wearerOnlyDetach=True, chainSaveBonus=7,
+                source=source(PROSE, line=headings[section][0]))
             item['resolution'] = 'supported-workflow'
         elif section == 'restorative-ointment':
             # Five applications per jar (stated), three prose modes; the

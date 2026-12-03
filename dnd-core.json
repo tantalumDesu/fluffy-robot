@@ -217862,12 +217862,36 @@
         "name": "Necklace of fireballs type I",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "5d6",
+              "count": 1
+            },
+            {
+              "dice": "3d6",
+              "count": 2
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:dust-of-appearance": {
         "id": "magic:wondrous:dust-of-appearance",
@@ -218188,12 +218212,40 @@
         "name": "Necklace of fireballs type II",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "6d6",
+              "count": 1
+            },
+            {
+              "dice": "4d6",
+              "count": 2
+            },
+            {
+              "dice": "2d6",
+              "count": 2
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:stone-of-alarm": {
         "id": "magic:wondrous:stone-of-alarm",
@@ -218671,12 +218723,40 @@
         "name": "Necklace of fireballs type III",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "7d6",
+              "count": 1
+            },
+            {
+              "dice": "5d6",
+              "count": 2
+            },
+            {
+              "dice": "3d6",
+              "count": 4
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:circlet-of-persuasion": {
         "id": "magic:wondrous:circlet-of-persuasion",
@@ -218899,12 +218979,44 @@
         "name": "Necklace of fireballs type IV",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "8d6",
+              "count": 1
+            },
+            {
+              "dice": "6d6",
+              "count": 2
+            },
+            {
+              "dice": "4d6",
+              "count": 2
+            },
+            {
+              "dice": "2d6",
+              "count": 4
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:boots-of-striding-and-springing": {
         "id": "magic:wondrous:boots-of-striding-and-springing",
@@ -218962,12 +219074,44 @@
         "name": "Necklace of fireballs type V",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "9d6",
+              "count": 1
+            },
+            {
+              "dice": "7d6",
+              "count": 2
+            },
+            {
+              "dice": "5d6",
+              "count": 2
+            },
+            {
+              "dice": "3d6",
+              "count": 2
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:amulet-of-mighty-fists-1": {
         "id": "magic:wondrous:amulet-of-mighty-fists-1",
@@ -219495,12 +219639,44 @@
         "name": "Necklace of fireballs type VI",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "10d6",
+              "count": 1
+            },
+            {
+              "dice": "8d6",
+              "count": 2
+            },
+            {
+              "dice": "6d6",
+              "count": 2
+            },
+            {
+              "dice": "4d6",
+              "count": 4
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:candle-of-invocation": {
         "id": "magic:wondrous:candle-of-invocation",
@@ -219519,12 +219695,48 @@
         "name": "Necklace of fireballs type VII",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 906
         },
-        "descriptionFamilyId": "necklace-of-fireballs"
+        "descriptionFamilyId": "necklace-of-fireballs",
+        "beadProfile": {
+          "beads": [
+            {
+              "dice": "10d6",
+              "count": 1
+            },
+            {
+              "dice": "9d6",
+              "count": 2
+            },
+            {
+              "dice": "7d6",
+              "count": 2
+            },
+            {
+              "dice": "5d6",
+              "count": 2
+            },
+            {
+              "dice": "3d6",
+              "count": 2
+            }
+          ],
+          "fireball": {
+            "reflexDc": 14,
+            "halfOnSuccessfulSave": true,
+            "rangeFt": 70,
+            "damageResolution": "caller-adjudicated"
+          },
+          "wearerOnlyDetach": true,
+          "chainSaveBonus": 7,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 906
+          }
+        }
       },
       "magic:wondrous:bracers-of-armor-3": {
         "id": "magic:wondrous:bracers-of-armor-3",
@@ -349433,6 +349645,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-i",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-i/source"
       },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-i/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-i/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-i/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-i/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-i/beadProfile/fireball"
+      },
       "inventory.itemsById/magic:wondrous:dust-of-appearance": {
         "title": "Dust of appearance",
         "kind": "reference",
@@ -349558,6 +349781,17 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-ii",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-ii/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-ii/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-ii/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-ii/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-ii/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-ii/beadProfile/fireball"
       },
       "inventory.itemsById/magic:wondrous:stone-of-alarm": {
         "title": "Stone of alarm",
@@ -349726,6 +349960,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iii",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iii/source"
       },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iii/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iii/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iii/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iii/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iii/beadProfile/fireball"
+      },
       "inventory.itemsById/magic:wondrous:circlet-of-persuasion": {
         "title": "Circlet of persuasion",
         "kind": "reference",
@@ -349803,6 +350048,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iv",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iv/source"
       },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iv/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iv/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iv/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iv/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-iv/beadProfile/fireball"
+      },
       "inventory.itemsById/magic:wondrous:boots-of-striding-and-springing": {
         "title": "Boots of striding and springing",
         "kind": "reference",
@@ -349820,6 +350076,17 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-v",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-v/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-v/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-v/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-v/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-v/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-v/beadProfile/fireball"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-mighty-fists-1": {
         "title": "Amulet of mighty fists +1",
@@ -350013,6 +350280,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vi",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vi/source"
       },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vi/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vi/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vi/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vi/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vi/beadProfile/fireball"
+      },
       "inventory.itemsById/magic:wondrous:candle-of-invocation": {
         "title": "Candle of invocation",
         "kind": "reference",
@@ -350024,6 +350302,17 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vii",
         "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vii/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vii/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vii/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vii/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vii/beadProfile/fireball": {
+        "title": "Fireball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:necklace-of-fireballs-type-vii/beadProfile/fireball"
       },
       "inventory.itemsById/magic:wondrous:bracers-of-armor-3": {
         "title": "Bracers of armor +3",

@@ -1423,8 +1423,11 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    night (a senses grant: darkvision 60 ft folded into the wearer's highest rating, paired lenses),
    and restorative ointment (`use_salve`: five stated applications, three prose modes, apply or
    swallow delivery, per-application receipts with the spell equivalent and cure amount for
-   caller-side resolution). 190 reference-only wondrous items remain, each with a recorded reason or
-   a per-family design need.
+   caller-side resolution), and all seven necklaces of fireballs (`beadProfile` from the
+   traditional-combinations table; `hurl_bead` spends one bead per confirmed throw at Reflex DC 14
+   up to 70 feet with caller-side damage; `detonate_remaining_beads` records the +7 failed-save
+   simultaneous-detonation hazard). 183 reference-only wondrous items remain, each with a recorded
+   reason or a per-family design need.
 6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
    caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
    spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers
