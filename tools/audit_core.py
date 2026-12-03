@@ -150,6 +150,51 @@ def audit(core):
                 if (entry.get('excerpt') or '').startswith('At the end of the rage') \
                         and entry.get('state') != 'Post-rage fatigue':
                     post_rage_state_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Unconditioned effect rows must not carry a level above the ability's own
+    # onset. Exempt: conditioned ladder rows (their 'class level N' condition
+    # carries the semantics), rows whose excerpt states a true onset ("At Nth
+    # level", ki strike), and static rows superseded by a conditioned ladder
+    # with the same display (the rage/smite uses pairs).
+    effect_level_beyond_gained = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            gained = ability.get('gainedLevel')
+            rows = ability.get('effects') or ()
+            ladder_displays = {entry.get('display') for entry in rows
+                               if isinstance(entry.get('condition'), str)
+                               and entry['condition'].startswith('class level ')}
+            for entry in rows:
+                level, condition, excerpt = entry.get('level'), entry.get('condition'), (entry.get('excerpt') or '')
+                if level is None or gained is None or level <= gained:
+                    continue
+                if isinstance(condition, str) and condition.startswith('class level '):
+                    continue
+                if re.match(r'At \d+(?:st|nd|rd|th) level\b', excerpt) or entry.get('display') in ladder_displays:
+                    continue
+                effect_level_beyond_gained.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Modifier rows must carry the bonus type their own excerpt states.
+    bonus_type_excerpt_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                excerpt, bonus_type = (entry.get('excerpt') or ''), entry.get('bonusType')
+                target_type = (entry.get('target') or {}).get('type')
+                if bonus_type is None:
+                    continue
+                if 'dodge bonus to AC' in excerpt and target_type == 'armor-class' and bonus_type != 'dodge':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+                if 'competence bonus' in excerpt and target_type in ('attack', 'save') and bonus_type != 'competence':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+                if re.search(r'morale bonus on (saving throws|Will saves|attack)', excerpt) \
+                        and target_type in ('attack', 'save') and bonus_type != 'morale':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+    # A row whose own detail scopes it to "this check" must not target a skill.
+    check_targeted_bonus_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                if entry.get('detail') == 'this check' and (entry.get('target') or {}).get('type') == 'skill':
+                    check_targeted_bonus_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
@@ -160,6 +205,9 @@ def audit(core):
         'classAbilityGainedLevelDrift': gained_level_drift,
         'classAbilityEffectLevelDrift': effect_level_drift,
         'classAbilityPostRageStateDrift': post_rage_state_drift,
+        'classAbilityEffectLevelBeyondGained': effect_level_beyond_gained,
+        'classAbilityBonusTypeExcerptDrift': bonus_type_excerpt_drift,
+        'classAbilityCheckTargetedBonusDrift': check_targeted_bonus_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value

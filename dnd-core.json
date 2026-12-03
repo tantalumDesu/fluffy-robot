@@ -3481,36 +3481,6 @@
                 "derivedBy": "generator"
               },
               {
-                "stat": "Skill Checks",
-                "detail": "this check",
-                "amount": 2,
-                "dice": null,
-                "display": "+2",
-                "unit": null,
-                "direction": "bonus",
-                "bonusType": null,
-                "condition": "If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check",
-                "state": null,
-                "gates": [
-                  {
-                    "kind": "skill-use",
-                    "polarity": "requires",
-                    "value": "5+ ranks in Knowledge",
-                    "raw": "5 or more ranks in Knowledge",
-                    "minRanks": 5,
-                    "skillId": "knowledge"
-                  }
-                ],
-                "excerpt": "(If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check.)",
-                "level": 1,
-                "target": {
-                  "type": "skill",
-                  "skillId": "knowledge",
-                  "specialty": "history"
-                },
-                "derivedBy": "generator"
-              },
-              {
                 "stat": "Bardic Knowledge Check",
                 "detail": "roll d20 + Int modifier (+2 if 5+ ranks Knowledge History)",
                 "amount": null,
@@ -3605,7 +3575,46 @@
             "abilityType": "Su",
             "gainedLevel": 1,
             "description": "A bard with 3 or more ranks in a Perform skill can use his music or poetics to counter magical effects that depend on sound (but not spells that simply have verbal components). Each round of the countersong, he makes a Perform check. Any creature within 30 feet of the bard (including the bard himself) that is affected by a sonic or language-dependent magical attack may use the bard's Perform check result in place of its saving throw if, after the saving throw is rolled, the Perform check result proves to be higher. If a creature within range of the countersong is already under the effect of a noninstantaneous sonic or language-dependent magical attack, it gains another saving throw against the effect each round it hears the countersong, but it must use the bard's Perform check result for the save. Countersong has no effect against effects that don't allow saves. The bard may keep up the countersong for 10 rounds.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Save Substitution",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "Perform check result",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "sonic or language-dependent magical attacks",
+                "state": null,
+                "excerpt": "Any creature within 30 feet of the bard (including the bard himself) that is affected by a sonic or language-dependent magical attack may use the bard's Perform check result in place of its saving throw",
+                "level": 1,
+                "target": {
+                  "type": "save-substitution",
+                  "check": "perform"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Saving Throws",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "new save each round",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "already under a noninstantaneous sonic or language-dependent magical attack",
+                "state": null,
+                "excerpt": "it gains another saving throw against the effect each round it hears the countersong, but it must use the bard’s Perform check result for the save",
+                "level": 1,
+                "target": {
+                  "type": "save",
+                  "save": "all"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -3638,6 +3647,13 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "rounds": 10,
+              "source": {
+                "file": "BARD.txt",
+                "line": 121
+              }
             }
           },
           {
@@ -3683,6 +3699,158 @@
                 "target": {
                   "type": "check",
                   "check": "special"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Save DC",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "DC = Perform check result",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "To use the ability, a bard makes a Perform check. His check result is the DC for each affected creature's Will save against the effect.",
+                "level": 1,
+                "target": {
+                  "type": "save-dc",
+                  "save": "will"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 1",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 4",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 7",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "4 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 5,
+                "dice": null,
+                "display": "5 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 13",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 6,
+                "dice": null,
+                "display": "6 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 16",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 7,
+                "dice": null,
+                "display": "7 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 19",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
                 },
                 "derivedBy": "generator"
               }
@@ -3848,6 +4016,13 @@
               "spellResistanceApplies": true,
               "antimagicSuppresses": true,
               "attackOfOpportunity": true
+            },
+            "duration": {
+              "roundsPerLevel": 1,
+              "source": {
+                "file": "BARD.txt",
+                "line": 125
+              }
             }
           },
           {
@@ -3869,7 +4044,7 @@
                 "condition": "against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls",
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "save",
                   "save": "all"
@@ -3888,7 +4063,7 @@
                 "condition": "class level 1",
                 "state": null,
                 "excerpt": "Bard table, level 1: inspire courage +1",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3907,7 +4082,7 @@
                 "condition": "class level 8",
                 "state": null,
                 "excerpt": "Bard table, level 8: Inspire courage +2",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3926,7 +4101,7 @@
                 "condition": "class level 14",
                 "state": null,
                 "excerpt": "Bard table, level 14: Inspire courage +3",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3945,7 +4120,7 @@
                 "condition": "class level 20",
                 "state": null,
                 "excerpt": "Bard table, level 20: Inspire courage +4",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3964,7 +4139,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "attack"
                 },
@@ -3982,7 +4157,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "damage"
                 },
@@ -4051,6 +4226,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 129
+              }
             }
           },
           {
@@ -4119,6 +4302,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileConcentrating": true,
+              "maximumMinutes": 2,
+              "source": {
+                "file": "BARD.txt",
+                "line": 133
+              }
             }
           },
           {
@@ -4211,7 +4402,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves.",
-                "level": 12,
+                "level": 9,
                 "target": {
                   "type": "attack"
                 },
@@ -4229,10 +4420,86 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves.",
-                "level": 12,
+                "level": 9,
                 "target": {
                   "type": "save",
                   "save": "fort"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 12",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "4 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
                 },
                 "derivedBy": "generator"
               }
@@ -4317,6 +4584,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 139
+              }
             }
           },
           {
@@ -4378,6 +4653,13 @@
               "spellResistanceApplies": true,
               "antimagicSuppresses": true,
               "attackOfOpportunity": true
+            },
+            "duration": {
+              "activationMinutes": 1,
+              "source": {
+                "file": "BARD.txt",
+                "line": 141
+              }
             }
           },
           {
@@ -4395,7 +4677,7 @@
                 "display": "+4",
                 "unit": null,
                 "direction": "bonus",
-                "bonusType": "morale",
+                "bonusType": "dodge",
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature so inspired gains a +4 morale bonus on saving throws and a +4 dodge bonus to AC.",
@@ -4423,6 +4705,44 @@
                   "save": "all"
                 },
                 "derivedBy": "pattern"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "For every three bard levels the character attains beyond 15th, he can inspire heroics in one additional creature.",
+                "level": 15,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire heroics"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "For every three bard levels the character attains beyond 15th, he can inspire heroics in one additional creature.",
+                "level": 15,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire heroics"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -4481,6 +4801,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 143
+              }
             }
           },
           {
@@ -4489,7 +4817,27 @@
             "abilityType": "Sp",
             "gainedLevel": 18,
             "description": "This ability functions like suggestion, above, except that a bard of 18th level or higher with 21 or more ranks in a Perform skill can make the suggestion simultaneously to any number of creatures that he has already fascinated (see above). Mass suggestion is an enchantment (compulsion), mind-affecting, language-dependent ability.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Save DC",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "DC 10 +1/2 bard’s level + bard’s Cha modifier",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "This ability functions like suggestion, above, except that a bard of 18th level or higher with 21 or more ranks in a Perform skill can make the suggestion simultaneously to any number of creatures that he has already fascinated",
+                "level": 18,
+                "target": {
+                  "type": "save-dc",
+                  "save": "will"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 18,
@@ -14491,7 +14839,7 @@
                   }
                 ],
                 "excerpt": "When unarmored and unencumbered, the monk adds her Wisdom bonus (if any) to her AC.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "armor-class"
                 },
@@ -20094,7 +20442,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "attack"
                 },
@@ -20112,7 +20460,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "attack"
                 },
@@ -20130,7 +20478,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "damage"
                 },
@@ -22510,6 +22858,63 @@
                 "target": {
                   "type": "uses",
                   "of": null
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 1",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 5",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
                 },
                 "derivedBy": "generator"
               }
@@ -25924,7 +26329,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level.",
-                "level": 5,
+                "level": 2,
                 "target": {
                   "type": "attack"
                 },
@@ -25942,7 +26347,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level.",
-                "level": 5,
+                "level": 2,
                 "target": {
                   "type": "damage"
                 },
@@ -274014,6 +274419,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/4/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/countersong/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/4/duration",
+        "sourcePath": "/progression/classes/1/abilities/4/duration/source"
+      },
       "progression.classes/bard/abilities/fascinate": {
         "title": "Fascinate",
         "kind": "reference",
@@ -274024,6 +274435,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/5/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/fascinate/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/5/duration",
+        "sourcePath": "/progression/classes/1/abilities/5/duration/source"
       },
       "progression.classes/bard/abilities/inspire-courage": {
         "title": "Inspire Courage",
@@ -274036,6 +274453,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/6/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/inspire-courage/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/6/duration",
+        "sourcePath": "/progression/classes/1/abilities/6/duration/source"
+      },
       "progression.classes/bard/abilities/inspire-competence": {
         "title": "Inspire Competence",
         "kind": "reference",
@@ -274046,6 +274469,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/7/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/inspire-competence/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/7/duration",
+        "sourcePath": "/progression/classes/1/abilities/7/duration/source"
       },
       "progression.classes/bard/abilities/suggestion": {
         "title": "Suggestion",
@@ -274070,6 +274499,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/9/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/inspire-greatness/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/9/duration",
+        "sourcePath": "/progression/classes/1/abilities/9/duration/source"
+      },
       "progression.classes/bard/abilities/song-of-freedom": {
         "title": "Song of Freedom",
         "kind": "reference",
@@ -274081,6 +274516,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/10/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/song-of-freedom/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/10/duration",
+        "sourcePath": "/progression/classes/1/abilities/10/duration/source"
+      },
       "progression.classes/bard/abilities/inspire-heroics": {
         "title": "Inspire Heroics",
         "kind": "reference",
@@ -274091,6 +274532,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/11/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/inspire-heroics/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/11/duration",
+        "sourcePath": "/progression/classes/1/abilities/11/duration/source"
       },
       "progression.classes/bard/abilities/mass-suggestion": {
         "title": "Mass Suggestion",

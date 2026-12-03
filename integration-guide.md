@@ -416,6 +416,32 @@ fatigue machine and the `fatigued` condition carries its own −2 Strength/−2 
 no-charge/no-run flags; the rage ability's two prose fatigue rows are retagged to state
 `Post-rage fatigue` so no consumer applies them during the rage itself.
 
+## Bardic music
+
+Bardic music is wired end to end from the corpus.
+`bardic_music_profile(core, class_levels, *, perform_ranks=None)` returns the typed summary or None
+without bard levels: uses per day (one per bard level, from the bardic-music usage record), and one
+entry per song with its minimum bard level, its minimum Perform ranks (from the typed `gates`),
+`available`/`levelLocked`/ `performRanksLocked` flags, the target count from the typed Targets
+ladder (fascinate 1 + one per three levels beyond 1st; greatness beyond 9th; heroics beyond 15th;
+mass suggestion hits any number of fascinated creatures), the save-DC display where the song sets
+one (fascinate's DC is the Perform check result; suggestion/mass suggestion are DC 10 + 1/2 bard
+level + Cha), the courage bonus magnitude at the recorded level, and the attached duration facts
+(countersong 10 rounds, fascinate 1 round per bard level while playing and concentrating, competence
+2 minutes while concentrating, the three combat songs while heard plus 5 rounds thereafter, song of
+freedom 1 minute of concentration). `bardicKnowledge` carries the check formula, the level bonus and
+the +2 Knowledge (history) synergy.
+
+Sheet application: pass `bardic_song='inspire-courage'|'inspire-greatness'|'inspire-heroics'` to
+`derive_sheet` for the songs that can include the bard himself. Inspire courage applies the
+ladder-scaled morale bonus to attack rolls and weapon damage and to saves against charm
+(enchantment-school `saveAgainst` tag) and fear (fear tag); inspire greatness applies the +2
+competence attack and +1 competence Fortitude rows (its 2 bonus Hit Dice stay in the corpus for the
+caller); inspire heroics applies the +4 dodge AC and +4 morale saves rows. `bardic_song_effects`
+fails loudly when the bard level or supplied Perform ranks do not qualify, and the other six songs
+target others — they live in `bardic_music_profile` for the caller to run (fascinated targets take
+the typed −4 reaction-skill-check penalty through the `fascinated` condition).
+
 ## Damage reduction and HP
 
 `derive_sheet` exposes separate `damageReduction` ratings, including Barbarian and Dwarven Defender

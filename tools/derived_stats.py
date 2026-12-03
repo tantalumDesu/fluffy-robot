@@ -53,7 +53,7 @@ SHEET_INPUT_KEYS = (
     'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
-    'bonus_languages', 'literacy_purchased', 'raging',
+    'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -71,7 +71,7 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             fallen_class_ids=(), inventory_state=None, actor_id=None,
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
-                            bonus_languages=(), literacy_purchased=False, raging=False)
+                            bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None)
 
 
 def sheet_inputs(**kwargs):
@@ -108,7 +108,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
-     bonus_languages, literacy_purchased, raging) = (merged[key] for key in SHEET_INPUT_KEYS)
+     bonus_languages, literacy_purchased, raging, bardic_song) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -261,7 +261,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     # An active rage's untyped ability bonuses ride the same path.
     for effect in class_sheet_modifiers(core, history.get('classLevels', {}),
                                         fallen_class_ids=fallen_class_ids,
-                                        alignment_id=alignment_id, raging=raging)[0]:
+                                        alignment_id=alignment_id, raging=raging,
+                                        bardic_song=bardic_song)[0]:
         if effect['statId'].startswith('ability:'):
             effects.append((effect, {}))
     choices_by_feat = {}
@@ -468,7 +469,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     class_effects, class_senses = class_sheet_modifiers(
         core, history.get('classLevels', {}), ability_mod=ability_mod,
         worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band,
-        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id, raging=raging)
+        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id, raging=raging,
+        bardic_song=bardic_song)
     effects.extend((effect, {}) for effect in class_effects)
     racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
     effects.extend((effect, {}) for effect in racial_effects)

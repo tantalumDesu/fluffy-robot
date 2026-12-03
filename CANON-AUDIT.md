@@ -800,6 +800,34 @@ before score computation, morale Will, untyped AC penalty, enchantment save via 
 `rage_blocked_skill_ids` (the sheet omits blocked skill totals and reports them under
 `skillsBlockedWhileRaging`), and `rage_blocked_feat_ids`.
 
+Bardic music had the same gap: the abilities existed but nothing consumed them. Corpus corrections,
+each anchored to its BARD.txt sentence: inspire-heroics' Armor Class row carried bonus type `morale`
+where the prose states a dodge bonus (retyped, with the Saving Throws row pinned to morale); the
+inspire-courage and inspire-greatness effect rows carried legacy level stamps (8 and 12) instead of
+their first-level/ninth-level onsets — every courage row is now stamped 1 and every greatness row 9,
+matching the corrected gainedLevels; the bardic-knowledge +2-with-Knowledge (history) synergy had a
+duplicate row mistargeted at the Knowledge (history) skill itself when the prose scopes it to "this
+check" (the bardic knowledge check) — removed. `audit_core.classAbilityEffectLevelBeyondGained`
+(unconditioned rows may not outlevel their ability), `classAbilityBonusTypeExcerptDrift` (rows carry
+the bonus type their excerpt states) and `classAbilityCheckTargetedBonusDrift` (a row scoped to
+"this check" may not target a skill) keep all of that honest. New typed data: fascinate's
+Perform-check-result save DC and duration (up to 1 round per bard level), countersong's save
+substitution and re-save rows plus its 10-round limit, mass suggestion's save-DC formula,
+target-count ladders for fascinate/greatness/heroics ("every three levels beyond…"), duration facts
+on every song, and arcane-trickster ranged legerdemain's 1/5/9 uses ladder (the flagged static row
+was its true 9th-level onset, now also covered by the ladder display).
+
+Consumers: `class_abilities.bardic_music_profile` (uses per day = bard level from the typed
+per-level usage, per-song level/Perform gates from the typed `gates`, target counts from the
+ladders, courage bonus magnitude, save-DC displays, duration facts, bardic-knowledge summary), and
+`bardic_song_effects` wired through `class_sheet_modifiers(bardic_song=…)` and the `derive_sheet`
+`bardic_song` input for the three songs that can include the bard himself — inspire courage applies
+the ladder-scaled morale attack/weapon-damage bonuses and morale saves against charm
+(enchantment-school tag) and fear; inspire greatness applies the competence attack/Fortitude rows;
+inspire heroics applies the dodge-AC and morale-save rows. Fascinate, countersong, competence,
+suggestion, mass suggestion, and song of freedom target others and stay in the profile for the
+caller to run.
+
 Two transcription quirks are recorded rather than fixed: the monk ability effects carry per-level
 ladder rows whose 'class level N' conditions drift from the table's AC column (the table column is
 authoritative and is what the sheet consumes), and the monk table's speed column is an absolute
