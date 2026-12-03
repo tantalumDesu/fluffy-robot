@@ -217,7 +217,15 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    vocabulary), robe of the archmagi (wearer-class gate and alignment-mismatch negative levels),
    orange ioun prism (+1 caster level has no grant vocabulary), dark blue rhomboid (Alertness is a
    feat grant), the sustaining and absorbing ioun stones, and the pearly white spindle (no
-   sustenance, absorption, or regeneration vocabulary).
+   sustenance, absorption, or regeneration vocabulary). Survey notes for the next continuation: the
+   figurines (and the stone horses, bag of tricks, and bead of summons) need a summoned-creature
+   state machine — creaturesById has griffon, lion, elephant, dog, and owl but not nightmare, the
+   goats, or the fly — and "twice per week for up to 6 hours per use" needs a week-window convention
+   that the source does not define, so nothing is invented; the strands of prayer beads are a bead
+   inventory like the fireball necklaces (bless and remove blindness/deafness are typed; karma's +4
+   caster level, summons, and wind walk are not), scabbard of keen edges needs a cross-item blade
+   relation, and flight items (boots of levitation, wings of flying, broom, horseshoes) need
+   fly/levitation grant vocabulary.
 6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
    as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
    `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):
