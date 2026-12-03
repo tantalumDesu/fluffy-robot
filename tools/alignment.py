@@ -1,7 +1,5 @@
 """Alignment axes, class qualification, and explicit ex-class state."""
 
-OPPOSITES = {'law': 'chaos', 'chaos': 'law', 'good': 'evil', 'evil': 'good'}
-
 
 def alignment_catalog(lines):
     names = {'LG': 'Lawful Good', 'NG': 'Neutral Good', 'CG': 'Chaotic Good',

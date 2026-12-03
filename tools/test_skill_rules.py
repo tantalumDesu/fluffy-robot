@@ -17,6 +17,18 @@ class SkillRulesTest(unittest.TestCase):
     def sheet(self, classes=('fighter',), race='human', **kwargs):
         return derive_sheet(self.core, replay_level_history(self.core, list(classes)), race, self.scores, **kwargs)
 
+    def test_skill_flags_are_corpus_stamped(self):
+        """Specialization and literacy flags come from the skill records."""
+        skills = {row['id']: row for row in self.core['skills']['skills']}
+        for skill_id in ('knowledge', 'craft', 'perform', 'profession', 'speak-language'):
+            row = skills[skill_id]
+            self.assertTrue(row['specialized'], skill_id)
+            self.assertEqual(row['specializedSource']['file'], 'SKILLS.txt')
+        for skill_id in ('climb', 'spellcraft', 'appraise'):
+            self.assertNotIn('specialized', skills[skill_id])
+        self.assertTrue(skills['forgery']['requiresLiteracy'])
+        self.assertEqual(skills['forgery']['requiresLiteracySource']['file'], 'SKILLS.txt')
+
     def test_specialties_and_class_skills(self):
         c = self.core
         for key in ('knowledge:nature', 'craft:weaponsmithing', 'perform:dance', 'profession:sailor', 'speak-language:elven'):

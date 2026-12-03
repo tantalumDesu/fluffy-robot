@@ -860,8 +860,8 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": "Raging",
-                "state": "Raging",
+                "condition": "Post-rage fatigue",
+                "state": "Post-rage fatigue",
                 "excerpt": "At the end of the rage, the barbarian loses the rage modifiers and restrictions and becomes fatigued (-2 penalty to Strength, -2 penalty to Dexterity, can't charge or run) for the duration of the current encounter (unless he is a 17th-level barbarian, at which point this limitation no longer applies; see below).",
                 "level": 1,
                 "target": {
@@ -879,8 +879,8 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": "Raging",
-                "state": "Raging",
+                "condition": "Post-rage fatigue",
+                "state": "Post-rage fatigue",
                 "excerpt": "At the end of the rage, the barbarian loses the rage modifiers and restrictions and becomes fatigued (-2 penalty to Strength, -2 penalty to Dexterity, can't charge or run) for the duration of the current encounter (unless he is a 17th-level barbarian, at which point this limitation no longer applies; see below).",
                 "level": 1,
                 "target": {
@@ -1276,6 +1276,54 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": false,
               "attackOfOpportunity": false
+            },
+            "restrictions": {
+              "blockedSkillAbilityKeys": [
+                "cha",
+                "dex",
+                "int"
+              ],
+              "allowedSkillIds": [
+                "balance",
+                "escape-artist",
+                "intimidate",
+                "ride"
+              ],
+              "blockedSkillIds": [
+                "concentration"
+              ],
+              "cannotCastSpells": true,
+              "blockedActivationMethodIds": [
+                "command-word",
+                "spell-trigger",
+                "spell-completion"
+              ],
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 67
+              }
+            },
+            "featRestrictions": {
+              "blockedFeatCategoryIds": [
+                "item-creation",
+                "metamagic"
+              ],
+              "blockedFeatIds": [
+                "combat-expertise"
+              ],
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 67
+              }
+            },
+            "entry": {
+              "actionCost": "none",
+              "onlyDuringOwnAction": true,
+              "oncePerEncounter": true,
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 68
+              }
             }
           },
           {
@@ -1586,7 +1634,44 @@
             "abilityType": "Ex",
             "gainedLevel": 5,
             "description": "At 5th level and higher, a barbarian can no longer be flanked. This defense denies a rogue the ability to sneak attack the barbarian by flanking him, unless the attacker has at least four more rogue levels than the target has barbarian levels. If a character already has uncanny dodge (see above) from a second class, the character automatically gains improved uncanny dodge instead, and the levels from the classes that grant uncanny dodge stack to determine the minimum level a rogue must be to flank the character.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be flanked",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "Improved Uncanny Dodge (Ex): At 5th level and higher, a barbarian can no longer be flanked.",
+                "level": 5,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Sneak Attack",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be sneak attacked by flanking",
+                "unit": null,
+                "direction": "forbid",
+                "bonusType": null,
+                "condition": "except by a rogue with at least four more rogue levels",
+                "state": null,
+                "excerpt": "unless the attacker has at least four more rogue levels than the target has barbarian levels",
+                "level": 5,
+                "target": {
+                  "type": "damage"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 5,
@@ -1620,37 +1705,91 @@
             "effects": [
               {
                 "stat": "Damage Reduction",
-                "detail": "subtract DR from incoming weapon/natural attack damage; minimum 0",
+                "detail": null,
                 "amount": 1,
                 "dice": null,
-                "display": "subtract 1 per hit",
+                "display": "1/—",
                 "unit": null,
-                "direction": "set",
+                "direction": "formula",
                 "bonusType": null,
-                "condition": null,
+                "condition": "class level 7",
                 "state": null,
-                "excerpt": "Subtract 1 from the damage the barbarian takes each time he is dealt damage from a weapon or a natural attack.",
+                "excerpt": "At 7th level, a barbarian gains Damage Reduction",
                 "level": 7,
                 "target": {
-                  "type": "damage-reduction"
+                  "type": "feature"
                 },
                 "derivedBy": "generator"
               },
               {
                 "stat": "Damage Reduction",
-                "detail": "rises by +1 at 10th, 13th, 16th, 19th levels",
-                "amount": null,
+                "detail": null,
+                "amount": 2,
                 "dice": null,
-                "display": "+1 per 3 levels",
+                "display": "2/—",
                 "unit": null,
                 "direction": "formula",
                 "bonusType": null,
-                "condition": null,
+                "condition": "class level 10",
                 "state": null,
                 "excerpt": "At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level), this damage reduction rises by 1 point.",
                 "level": 7,
                 "target": {
-                  "type": "damage-reduction"
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Damage Reduction",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3/—",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 13",
+                "state": null,
+                "excerpt": "At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level), this damage reduction rises by 1 point.",
+                "level": 7,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Damage Reduction",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "4/—",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 16",
+                "state": null,
+                "excerpt": "At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level), this damage reduction rises by 1 point.",
+                "level": 7,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Damage Reduction",
+                "detail": null,
+                "amount": 5,
+                "dice": null,
+                "display": "5/—",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 19",
+                "state": null,
+                "excerpt": "At 10th level, and every three barbarian levels thereafter (13th, 16th, and 19th level), this damage reduction rises by 1 point.",
+                "level": 7,
+                "target": {
+                  "type": "feature"
                 },
                 "derivedBy": "generator"
               }
@@ -3433,36 +3572,6 @@
                 "derivedBy": "generator"
               },
               {
-                "stat": "Skill Checks",
-                "detail": "this check",
-                "amount": 2,
-                "dice": null,
-                "display": "+2",
-                "unit": null,
-                "direction": "bonus",
-                "bonusType": null,
-                "condition": "If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check",
-                "state": null,
-                "gates": [
-                  {
-                    "kind": "skill-use",
-                    "polarity": "requires",
-                    "value": "5+ ranks in Knowledge",
-                    "raw": "5 or more ranks in Knowledge",
-                    "minRanks": 5,
-                    "skillId": "knowledge"
-                  }
-                ],
-                "excerpt": "(If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check.)",
-                "level": 1,
-                "target": {
-                  "type": "skill",
-                  "skillId": "knowledge",
-                  "specialty": "history"
-                },
-                "derivedBy": "generator"
-              },
-              {
                 "stat": "Bardic Knowledge Check",
                 "detail": "roll d20 + Int modifier (+2 if 5+ ranks Knowledge History)",
                 "amount": null,
@@ -3557,7 +3666,46 @@
             "abilityType": "Su",
             "gainedLevel": 1,
             "description": "A bard with 3 or more ranks in a Perform skill can use his music or poetics to counter magical effects that depend on sound (but not spells that simply have verbal components). Each round of the countersong, he makes a Perform check. Any creature within 30 feet of the bard (including the bard himself) that is affected by a sonic or language-dependent magical attack may use the bard's Perform check result in place of its saving throw if, after the saving throw is rolled, the Perform check result proves to be higher. If a creature within range of the countersong is already under the effect of a noninstantaneous sonic or language-dependent magical attack, it gains another saving throw against the effect each round it hears the countersong, but it must use the bard's Perform check result for the save. Countersong has no effect against effects that don't allow saves. The bard may keep up the countersong for 10 rounds.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Save Substitution",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "Perform check result",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "sonic or language-dependent magical attacks",
+                "state": null,
+                "excerpt": "Any creature within 30 feet of the bard (including the bard himself) that is affected by a sonic or language-dependent magical attack may use the bard's Perform check result in place of its saving throw",
+                "level": 1,
+                "target": {
+                  "type": "save-substitution",
+                  "check": "perform"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Saving Throws",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "new save each round",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "already under a noninstantaneous sonic or language-dependent magical attack",
+                "state": null,
+                "excerpt": "it gains another saving throw against the effect each round it hears the countersong, but it must use the bard’s Perform check result for the save",
+                "level": 1,
+                "target": {
+                  "type": "save",
+                  "save": "all"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 1,
@@ -3590,6 +3738,13 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "rounds": 10,
+              "source": {
+                "file": "BARD.txt",
+                "line": 121
+              }
             }
           },
           {
@@ -3635,6 +3790,158 @@
                 "target": {
                   "type": "check",
                   "check": "special"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Save DC",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "DC = Perform check result",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "To use the ability, a bard makes a Perform check. His check result is the DC for each affected creature's Will save against the effect.",
+                "level": 1,
+                "target": {
+                  "type": "save-dc",
+                  "save": "will"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 1",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 4",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 7",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "4 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 5,
+                "dice": null,
+                "display": "5 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 13",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 6,
+                "dice": null,
+                "display": "6 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 16",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 7,
+                "dice": null,
+                "display": "7 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 19",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability.",
+                "level": 1,
+                "target": {
+                  "type": "targets",
+                  "of": "fascinate"
                 },
                 "derivedBy": "generator"
               }
@@ -3800,6 +4107,13 @@
               "spellResistanceApplies": true,
               "antimagicSuppresses": true,
               "attackOfOpportunity": true
+            },
+            "duration": {
+              "roundsPerLevel": 1,
+              "source": {
+                "file": "BARD.txt",
+                "line": 125
+              }
             }
           },
           {
@@ -3821,7 +4135,7 @@
                 "condition": "against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls",
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "save",
                   "save": "all"
@@ -3840,7 +4154,7 @@
                 "condition": "class level 1",
                 "state": null,
                 "excerpt": "Bard table, level 1: inspire courage +1",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3859,7 +4173,7 @@
                 "condition": "class level 8",
                 "state": null,
                 "excerpt": "Bard table, level 8: Inspire courage +2",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3878,7 +4192,7 @@
                 "condition": "class level 14",
                 "state": null,
                 "excerpt": "Bard table, level 14: Inspire courage +3",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3897,7 +4211,7 @@
                 "condition": "class level 20",
                 "state": null,
                 "excerpt": "Bard table, level 20: Inspire courage +4",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "feature",
                   "name": "inspire courage"
@@ -3916,7 +4230,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "attack"
                 },
@@ -3934,7 +4248,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls.",
-                "level": 8,
+                "level": 1,
                 "target": {
                   "type": "damage"
                 },
@@ -4003,6 +4317,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 129
+              }
             }
           },
           {
@@ -4071,6 +4393,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileConcentrating": true,
+              "maximumMinutes": 2,
+              "source": {
+                "file": "BARD.txt",
+                "line": 133
+              }
             }
           },
           {
@@ -4163,7 +4493,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves.",
-                "level": 12,
+                "level": 9,
                 "target": {
                   "type": "attack"
                 },
@@ -4181,10 +4511,86 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves.",
-                "level": 12,
+                "level": 9,
                 "target": {
                   "type": "save",
                   "save": "fort"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 12",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 4,
+                "dice": null,
+                "display": "4 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "For every three levels a bard attains beyond 9th, he can target one additional ally with a single use of this ability (two at 12th level, three at 15th, four at 18th).",
+                "level": 9,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire greatness"
                 },
                 "derivedBy": "generator"
               }
@@ -4269,6 +4675,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 139
+              }
             }
           },
           {
@@ -4330,6 +4744,13 @@
               "spellResistanceApplies": true,
               "antimagicSuppresses": true,
               "attackOfOpportunity": true
+            },
+            "duration": {
+              "activationMinutes": 1,
+              "source": {
+                "file": "BARD.txt",
+                "line": 141
+              }
             }
           },
           {
@@ -4347,7 +4768,7 @@
                 "display": "+4",
                 "unit": null,
                 "direction": "bonus",
-                "bonusType": "morale",
+                "bonusType": "dodge",
                 "condition": null,
                 "state": null,
                 "excerpt": "A creature so inspired gains a +4 morale bonus on saving throws and a +4 dodge bonus to AC.",
@@ -4375,6 +4796,44 @@
                   "save": "all"
                 },
                 "derivedBy": "pattern"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 target",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "For every three bard levels the character attains beyond 15th, he can inspire heroics in one additional creature.",
+                "level": 15,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire heroics"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Targets",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 targets",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "For every three bard levels the character attains beyond 15th, he can inspire heroics in one additional creature.",
+                "level": 15,
+                "target": {
+                  "type": "targets",
+                  "of": "inspire heroics"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -4433,6 +4892,14 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": true,
               "attackOfOpportunity": false
+            },
+            "duration": {
+              "whileHeard": true,
+              "lingerRounds": 5,
+              "source": {
+                "file": "BARD.txt",
+                "line": 143
+              }
             }
           },
           {
@@ -4441,7 +4908,27 @@
             "abilityType": "Sp",
             "gainedLevel": 18,
             "description": "This ability functions like suggestion, above, except that a bard of 18th level or higher with 21 or more ranks in a Perform skill can make the suggestion simultaneously to any number of creatures that he has already fascinated (see above). Mass suggestion is an enchantment (compulsion), mind-affecting, language-dependent ability.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Save DC",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "DC 10 +1/2 bard’s level + bard’s Cha modifier",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "This ability functions like suggestion, above, except that a bard of 18th level or higher with 21 or more ranks in a Perform skill can make the suggestion simultaneously to any number of creatures that he has already fascinated",
+                "level": 18,
+                "target": {
+                  "type": "save-dc",
+                  "save": "will"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 18,
@@ -5610,7 +6097,26 @@
             "abilityType": null,
             "gainedLevel": null,
             "description": "A good cleric (or a neutral cleric of a good deity) can channel stored spell energy into healing spells that the cleric did not prepare ahead of time. The cleric can \"lose\" any prepared spell that is not a domain spell in order to cast any cure spell of the same spell level or lower (a cure spell is any spell with \"cure\" in its name).\n\nAn evil cleric (or a neutral cleric of an evil deity), can't convert prepared spells to cure spells but can convert them to inflict spells (an inflict spell is one with \"inflict\" in its name).\n\nA cleric who is neither good nor evil and whose deity is neither good nor evil can convert spells to either cure spells or inflict spells (player's choice). Once the player makes this choice, it cannot be reversed. This choice also determines whether the cleric turns or commands undead (see below).\n\nChaotic, Evil, Good, and Lawful Spells: A cleric can't cast spells of an alignment opposed to his own or his deity's (if he has one). Spells associated with particular alignments are indicated by the chaos, evil, good, and law descriptors in their spell descriptions.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Spontaneous Casting",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "lose a prepared non-domain spell to cast any cure spell of the same level or lower",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "good cleric or neutral cleric of a good deity",
+                "state": null,
+                "excerpt": "The cleric can \"lose\" any prepared spell that is not a domain spell in order to cast any cure spell of the same spell level or lower",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [],
             "stateChanges": [],
             "unparsedNumerics": [],
@@ -5662,62 +6168,6 @@
               },
               {
                 "stat": "Turn Undead",
-                "detail": "turning checks against undead",
-                "amount": 2,
-                "dice": null,
-                "display": "+2",
-                "unit": null,
-                "direction": "bonus",
-                "bonusType": null,
-                "condition": "against undead",
-                "state": null,
-                "gates": [
-                  {
-                    "kind": "skill-use",
-                    "polarity": "requires",
-                    "value": "5+ ranks in Knowledge",
-                    "raw": "5 or more ranks in Knowledge",
-                    "minRanks": 5,
-                    "skillId": "knowledge"
-                  }
-                ],
-                "excerpt": "A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks against undead.",
-                "level": 1,
-                "target": {
-                  "type": "turning"
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Turn Undead",
-                "detail": null,
-                "amount": 2,
-                "dice": null,
-                "display": "+2",
-                "unit": null,
-                "direction": "formula",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "gates": [
-                  {
-                    "kind": "skill-use",
-                    "polarity": "requires",
-                    "value": "5+ ranks in Knowledge",
-                    "raw": "5 or more ranks in Knowledge",
-                    "minRanks": 5,
-                    "skillId": "knowledge"
-                  }
-                ],
-                "excerpt": "A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks against undead.",
-                "level": 1,
-                "target": {
-                  "type": "turning"
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Special Checks",
                 "detail": "turning checks",
                 "amount": 2,
                 "dice": null,
@@ -5727,13 +6177,24 @@
                 "bonusType": null,
                 "condition": "against undead",
                 "state": null,
+                "gates": [
+                  {
+                    "kind": "skill-use",
+                    "polarity": "requires",
+                    "value": "5+ ranks in Knowledge (religion)",
+                    "raw": "A cleric with 5 or more ranks in Knowledge (religion)",
+                    "minRanks": 5,
+                    "skillId": "knowledge",
+                    "specialty": "religion"
+                  }
+                ],
                 "excerpt": "A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks against undead.",
                 "level": 1,
                 "target": {
                   "type": "check",
                   "check": "turning"
                 },
-                "derivedBy": "pattern"
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -7195,7 +7656,7 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": null,
+                "condition": "magical beast with an Intelligence score of 1 or 2",
                 "state": null,
                 "excerpt": "A druid can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but she takes a -4 penalty on the check.",
                 "level": 1,
@@ -8148,7 +8609,16 @@
         "ruleIds": [
           "ability-modifiers-and-bonus-spells"
         ],
-        "favoredByRaces": []
+        "favoredByRaces": [],
+        "languages": {
+          "automatic": [
+            "Druidic"
+          ],
+          "source": {
+            "file": "DRUID.txt",
+            "line": 91
+          }
+        }
       },
       {
         "id": "epic-barbarian",
@@ -13172,22 +13642,201 @@
             "effects": [
               {
                 "stat": "Feats",
-                "detail": "bonus feat",
+                "detail": null,
                 "amount": null,
                 "dice": null,
-                "display": "a bonus feat of the player's choice",
+                "display": "bonus fighter feat",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
-                "condition": null,
+                "condition": "class level 1",
                 "state": null,
                 "excerpt": "At 1st level, a fighter gets a bonus combat-oriented feat in addition to the feat that any 1st-level character gets and the bonus feat granted to a human character.",
                 "level": 1,
                 "target": {
-                  "type": "feat",
-                  "name": null
+                  "type": "feature"
                 },
-                "derivedBy": "curated"
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 2",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 4",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 6",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 8",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 12",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 14",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 16",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus fighter feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 20",
+                "state": null,
+                "excerpt": "The fighter gains an additional bonus feat at 2nd level and every two fighter levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -14434,7 +15083,7 @@
                   }
                 ],
                 "excerpt": "When unarmored and unencumbered, the monk adds her Wisdom bonus (if any) to her AC.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "armor-class"
                 },
@@ -15009,10 +15658,10 @@
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
-                "condition": "a choice of one of two",
+                "condition": "class level 2",
                 "state": null,
                 "excerpt": "At 2nd level, she may select either Combat Reflexes or Deflect Arrows as a bonus feat.",
-                "level": 1,
+                "level": 2,
                 "target": {
                   "type": "feat",
                   "name": "Combat Reflexes"
@@ -15028,10 +15677,10 @@
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
-                "condition": "a choice of one of two",
+                "condition": "class level 2",
                 "state": null,
                 "excerpt": "At 2nd level, she may select either Combat Reflexes or Deflect Arrows as a bonus feat.",
-                "level": 1,
+                "level": 2,
                 "target": {
                   "type": "feat",
                   "name": "Deflect Arrows"
@@ -15047,10 +15696,10 @@
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
-                "condition": "a choice of one of two",
+                "condition": "class level 6",
                 "state": null,
                 "excerpt": "At 6th level, she may select either Improved Disarm or Improved Trip as a bonus feat.",
-                "level": 1,
+                "level": 6,
                 "target": {
                   "type": "feat",
                   "name": "Improved Disarm"
@@ -15066,10 +15715,10 @@
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
-                "condition": "a choice of one of two",
+                "condition": "class level 6",
                 "state": null,
                 "excerpt": "At 6th level, she may select either Improved Disarm or Improved Trip as a bonus feat.",
-                "level": 1,
+                "level": 6,
                 "target": {
                   "type": "feat",
                   "name": "Improved Trip"
@@ -15175,20 +15824,110 @@
               {
                 "stat": "Speed",
                 "detail": null,
-                "amount": null,
+                "amount": 10,
                 "dice": null,
-                "display": "by level; see the Speed column of the class table",
+                "display": "+10 ft",
                 "unit": "ft",
-                "direction": "formula",
+                "direction": "bonus",
                 "bonusType": "enhancement",
-                "condition": null,
+                "condition": "class level 3",
                 "state": null,
-                "excerpt": "At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
                 "level": 3,
                 "target": {
                   "type": "speed"
                 },
-                "derivedBy": "pattern"
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": 20,
+                "dice": null,
+                "display": "+20 ft",
+                "unit": "ft",
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 6",
+                "state": null,
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "level": 3,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": 30,
+                "dice": null,
+                "display": "+30 ft",
+                "unit": "ft",
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "level": 3,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": 40,
+                "dice": null,
+                "display": "+40 ft",
+                "unit": "ft",
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 12",
+                "state": null,
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "level": 3,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": 50,
+                "dice": null,
+                "display": "+50 ft",
+                "unit": "ft",
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "level": 3,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Speed",
+                "detail": null,
+                "amount": 60,
+                "dice": null,
+                "display": "+60 ft",
+                "unit": "ft",
+                "direction": "bonus",
+                "bonusType": "enhancement",
+                "condition": "class level 18",
+                "state": null,
+                "excerpt": "Fast Movement (Ex): At 3rd level, a monk gains an enhancement bonus to her speed, as shown on Table: The Monk.",
+                "level": 3,
+                "target": {
+                  "type": "speed"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [],
@@ -15295,7 +16034,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "At 10th level, her unarmed attacks are also treated as lawful weapons for the purpose of dealing damage to creatures with damage reduction.",
-                "level": 4,
+                "level": 10,
                 "target": {
                   "type": "feature",
                   "name": "ki strike"
@@ -15314,7 +16053,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "At 16th level, her unarmed attacks are treated as adamantine weapons for the purpose of dealing damage to creatures with damage reduction and bypassing hardness.",
-                "level": 4,
+                "level": 16,
                 "target": {
                   "type": "feature",
                   "name": "ki strike"
@@ -15464,7 +16203,26 @@
             "abilityType": "Su",
             "gainedLevel": 7,
             "description": "At 7th level or higher, a monk can heal her own wounds. She can heal a number of hit points of damage equal to twice her current monk level each day, and she can spread this healing out among several uses.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Hit Points",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2 x monk level per day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "She can heal a number of hit points of damage equal to twice her current monk level each day",
+                "level": 7,
+                "target": {
+                  "type": "hit-points"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 7,
@@ -18663,7 +19421,14 @@
           "spontaneous": false,
           "abilityStat": "Int",
           "minSpellLevel": 0,
-          "spellListId": "magewright"
+          "spellListId": "magewright",
+          "knownSpellLedger": {
+            "kind": "mastery",
+            "source": {
+              "file": "NPC MAGEWRIGHT.txt",
+              "line": 52
+            }
+          }
         },
         "ruleIds": [
           "ability-modifiers-and-bonus-spells"
@@ -20023,24 +20788,6 @@
                 "detail": "adds Charisma modifier",
                 "amount": null,
                 "dice": null,
-                "display": "add Charisma mod",
-                "unit": null,
-                "direction": "formula",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
-                "target": {
-                  "type": "attack"
-                },
-                "derivedBy": "generator"
-              },
-              {
-                "stat": "Attack Rolls",
-                "detail": "adds Charisma modifier",
-                "amount": null,
-                "dice": null,
                 "display": "add Charisma bonus",
                 "unit": null,
                 "direction": "formula",
@@ -20048,7 +20795,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "attack"
                 },
@@ -20066,7 +20813,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level.",
-                "level": 5,
+                "level": 1,
                 "target": {
                   "type": "damage"
                 },
@@ -20529,13 +21276,13 @@
                 "detail": null,
                 "amount": null,
                 "dice": null,
-                "display": "uses class level",
+                "display": "turns as a cleric of three levels lower",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
                 "condition": null,
                 "state": null,
-                "excerpt": "When a paladin reaches 4th level, she gains the supernatural ability to turn undead.",
+                "excerpt": "She turns undead as a cleric of three levels lower would.",
                 "level": 4,
                 "target": {
                   "type": "turning"
@@ -20591,26 +21338,7 @@
             "abilityType": null,
             "gainedLevel": 4,
             "description": "Beginning at 4th level, a paladin gains the ability to cast a small number of divine spells, which are drawn from the paladin spell list. A paladin must choose and prepare her spells in advance.\n\nTo prepare or cast a spell, a paladin must have a Wisdom score equal to at least 10 + the spell level. The Difficulty Class for a saving throw against a paladin's spell is 10 + the spell level + the paladin's Wisdom modifier.\n\nLike other spellcasters, a paladin can cast only a certain number of spells of each spell level per day. Her base daily spell allotment is given on Table: The Paladin. In addition, she receives bonus spells per day if she has a high Wisdom score. When Table: The Paladin indicates that the paladin gets 0 spells per day of a given spell level, she gains only the bonus spells she would be entitled to based on her Wisdom score for that spell level The paladin does not have access to any domain spells or granted powers, as a cleric does.\n\nA paladin prepares and casts spells the way a cleric does, though she cannot lose a prepared spell to spontaneously cast a cure spell in its place. A paladin may prepare and cast any spell on the paladin spell list, provided that she can cast spells of that level, but she must choose which spells to prepare during her daily meditation.\n\nThrough 3rd level, a paladin has no caster level. At 4th level and higher, her caster level is one-half her paladin level.",
-            "effects": [
-              {
-                "stat": "Spells per Day",
-                "detail": "A paladin prepares and casts spells the way a cleric does, though she cannot lose a prepared spell to spontaneously cast a cure spell in its place.",
-                "amount": null,
-                "dice": null,
-                "display": "spontaneous conversion",
-                "unit": null,
-                "direction": "grant",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "A paladin prepares and casts spells the way a cleric does, though she cannot lose a prepared spell to spontaneously cast a cure spell in its place.",
-                "level": 4,
-                "target": {
-                  "type": "spell-slots"
-                },
-                "derivedBy": "generator"
-              }
-            ],
+            "effects": [],
             "scaling": [],
             "stateChanges": [],
             "unparsedNumerics": [],
@@ -20650,7 +21378,7 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": null,
+                "condition": "During this thirty-day period, the paladin takes a -1 penalty on attack and weapon damage rolls",
                 "state": null,
                 "excerpt": "During this thirty-day period, the paladin takes a -1 penalty on attack and weapon damage rolls.",
                 "level": 5,
@@ -22150,7 +22878,15 @@
           },
           {
             "label": "Special",
-            "text": "Sneak attack +2d6."
+            "text": "Sneak attack +2d6.",
+            "admission": {
+              "kind": "sneak-attack-dice",
+              "minimumDice": 2,
+              "source": {
+                "file": "Prestige Class ARCANE TRICKSTER.txt",
+                "line": 20
+              }
+            }
           }
         ],
         "description": [
@@ -22438,6 +23174,63 @@
                 "target": {
                   "type": "uses",
                   "of": null
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 1",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "2/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 5",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Ranged Legerdemain Uses",
+                "detail": null,
+                "amount": 3,
+                "dice": null,
+                "display": "3/day",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 9",
+                "state": null,
+                "excerpt": "An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher.",
+                "level": 1,
+                "target": {
+                  "type": "uses",
+                  "of": "ranged legerdemain"
                 },
                 "derivedBy": "generator"
               }
@@ -22870,7 +23663,15 @@
                   "minSpellLevel": 7
                 }
               ],
-              "detail": "Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher spells from at least five schools"
+              "detail": "Ability to cast 7th-level arcane spells, knowledge of 5th-level or higher spells from at least five schools",
+              "schoolKnowledge": {
+                "minimumSpellLevel": 5,
+                "schools": 5,
+                "source": {
+                  "file": "Prestige Class ARCHMAGE.txt",
+                  "line": 18
+                }
+              }
             }
           }
         ],
@@ -25844,7 +26645,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level.",
-                "level": 5,
+                "level": 2,
                 "target": {
                   "type": "attack"
                 },
@@ -25862,7 +26663,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level.",
-                "level": 5,
+                "level": 2,
                 "target": {
                   "type": "damage"
                 },
@@ -26601,9 +27402,15 @@
             "text": "Any nondragon (cannot already be a half-dragon).",
             "parsed": {
               "kind": "race",
-              "races": [
-                "Any nondragon (cannot already be a half-dragon)"
-              ]
+              "races": [],
+              "anyNonDragon": true,
+              "excludedRaceIds": [
+                "half-dragon"
+              ],
+              "source": {
+                "file": "Prestige Class DRAGON DISCIPLE.txt",
+                "line": 12
+              }
             }
           },
           {
@@ -29724,7 +30531,15 @@
         "requirements": [
           {
             "label": "Weapon Proficiency",
-            "text": "Must be proficient with all martial weapons."
+            "text": "Must be proficient with all martial weapons.",
+            "admission": {
+              "kind": "restates-class-grant",
+              "source": {
+                "file": "Prestige Class ELDRITCH KNIGHT.txt",
+                "line": 16
+              },
+              "rationale": "Statement of the class's own granted proficiency per the classes audit; not an entry gate."
+            }
           },
           {
             "label": "Spells",
@@ -34436,6 +35251,78 @@
                   "specialty": null
                 },
                 "derivedBy": "pattern"
+              },
+              {
+                "stat": "Favored Enemy Bonus",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "+2 to one favored enemy",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 5",
+                "state": null,
+                "excerpt": "In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Favored Enemy Bonus",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "+2 to one favored enemy",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Favored Enemy Bonus",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "+2 to one favored enemy",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Favored Enemy Bonus",
+                "detail": null,
+                "amount": 2,
+                "dice": null,
+                "display": "+2 to one favored enemy",
+                "unit": null,
+                "direction": "formula",
+                "bonusType": null,
+                "condition": "class level 20",
+                "state": null,
+                "excerpt": "In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.",
+                "level": 1,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
               }
             ],
             "scaling": [
@@ -34580,7 +35467,7 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": null,
+                "condition": "magical beast with an Intelligence score of 1 or 2",
                 "state": null,
                 "excerpt": "The ranger can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but he takes a -4 penalty on the check.",
                 "level": 1,
@@ -36068,7 +36955,7 @@
                 "detail": "critical hits is not vulnerable to sneak attacks",
                 "amount": null,
                 "dice": null,
-                "display": "immune: critical hits is not vulnerable to sneak attacks",
+                "display": "immune: critical hits, is not vulnerable to sneak attacks",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
@@ -36086,7 +36973,7 @@
                 "level": 1,
                 "target": {
                   "type": "immunity",
-                  "to": "critical hits is not vulnerable to sneak attacks"
+                  "to": "critical hits"
                 },
                 "derivedBy": "generator"
               },
@@ -36816,7 +37703,44 @@
             "abilityType": "Ex",
             "gainedLevel": 8,
             "description": "A rogue of 8th level or higher can no longer be flanked. This defense denies another rogue the ability to sneak attack the character by flanking her, unless the attacker has at least four more rogue levels than the target does.\n\nIf a character already has uncanny dodge (see above) from a second class, the character automatically gains improved uncanny dodge instead, and the levels from the classes that grant uncanny dodge stack to determine the minimum rogue level required to flank the character.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Armor Class",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be flanked",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "A rogue of 8th level or higher can no longer be flanked.",
+                "level": 8,
+                "target": {
+                  "type": "armor-class"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Sneak Attack",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "cannot be sneak attacked by flanking",
+                "unit": null,
+                "direction": "forbid",
+                "bonusType": null,
+                "condition": "except by a rogue with at least four more rogue levels",
+                "state": null,
+                "excerpt": "unless the attacker has at least four more rogue levels than the target does",
+                "level": 8,
+                "target": {
+                  "type": "damage"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [
               {
                 "level": 8,
@@ -37087,7 +38011,27 @@
             "abilityType": "Ex",
             "gainedLevel": null,
             "description": "Once per round, the rogue can make an attack of opportunity against an opponent who has just been struck for damage in melee by another character. This attack counts as the rogue's attack of opportunity for that round. Even a rogue with the Combat Reflexes feat can't use the opportunist ability more than once per round.",
-            "effects": [],
+            "effects": [
+              {
+                "stat": "Uses per Round",
+                "detail": null,
+                "amount": 1,
+                "dice": null,
+                "display": "1 per round",
+                "unit": null,
+                "direction": "set",
+                "bonusType": null,
+                "condition": null,
+                "state": null,
+                "excerpt": "Opportunist (Ex): Once per round, the rogue can make an attack of opportunity against an opponent who has just been struck for damage in melee by another character.",
+                "level": null,
+                "target": {
+                  "type": "uses",
+                  "of": "opportunist"
+                },
+                "derivedBy": "generator"
+              }
+            ],
             "scaling": [],
             "stateChanges": [],
             "unparsedNumerics": [],
@@ -38260,24 +39204,6 @@
                   "type": "experience"
                 },
                 "derivedBy": "generator"
-              },
-              {
-                "stat": "Save DC",
-                "detail": "Fortitude save",
-                "amount": 15,
-                "dice": null,
-                "display": "DC 15 Fortitude",
-                "unit": null,
-                "direction": "set",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "If the familiar dies or is dismissed by the sorcerer, the sorcerer must attempt a DC 15 Fortitude saving throw.",
-                "level": 1,
-                "target": {
-                  "type": "save-dc"
-                },
-                "derivedBy": "pattern"
               }
             ],
             "scaling": [
@@ -39336,24 +40262,6 @@
                   "type": "experience"
                 },
                 "derivedBy": "generator"
-              },
-              {
-                "stat": "Save DC",
-                "detail": "Fortitude save",
-                "amount": 15,
-                "dice": null,
-                "display": "DC 15 Fortitude",
-                "unit": null,
-                "direction": "set",
-                "bonusType": null,
-                "condition": null,
-                "state": null,
-                "excerpt": "If the familiar dies or is dismissed by the wizard, the wizard must attempt a DC 15 Fortitude saving throw.",
-                "level": 1,
-                "target": {
-                  "type": "save-dc"
-                },
-                "derivedBy": "pattern"
               }
             ],
             "scaling": [
@@ -39431,20 +40339,91 @@
             "effects": [
               {
                 "stat": "Feats",
-                "detail": "bonus feat",
+                "detail": null,
                 "amount": null,
                 "dice": null,
-                "display": "gains a bonus feat",
+                "display": "bonus feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 5",
+                "state": null,
+                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.",
+                "level": 5,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 10",
+                "state": null,
+                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.",
+                "level": 5,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 15",
+                "state": null,
+                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.",
+                "level": 5,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "bonus feat",
+                "unit": null,
+                "direction": "grant",
+                "bonusType": null,
+                "condition": "class level 20",
+                "state": null,
+                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.",
+                "level": 5,
+                "target": {
+                  "type": "feature"
+                },
+                "derivedBy": "generator"
+              },
+              {
+                "stat": "Feats",
+                "detail": null,
+                "amount": null,
+                "dice": null,
+                "display": "choose a metamagic feat, an item creation feat, or Spell Mastery",
                 "unit": null,
                 "direction": "grant",
                 "bonusType": null,
                 "condition": null,
                 "state": null,
-                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat.",
+                "excerpt": "At 5th, 10th, 15th, and 20th level, a wizard gains a bonus feat. At each such opportunity, she can choose a metamagic feat, an item creation feat, or Spell Mastery.",
                 "level": 5,
                 "target": {
-                  "type": "feat",
-                  "name": null
+                  "type": "feature"
                 },
                 "derivedBy": "generator"
               }
@@ -50121,7 +51100,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 201
+        }
       },
       {
         "id": "decipher-script",
@@ -51198,7 +52182,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "requiresLiteracy": true,
+        "requiresLiteracySource": {
+          "file": "SKILLS.txt",
+          "line": 353
+        }
       },
       {
         "id": "gather-information",
@@ -53306,7 +54295,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 735
+        }
       },
       {
         "id": "listen",
@@ -53994,7 +54988,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 870
+        }
       },
       {
         "id": "profession",
@@ -54420,7 +55419,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 908
+        }
       },
       {
         "id": "ride",
@@ -55357,7 +56361,12 @@
             ],
             "footnotes": []
           }
-        ]
+        ],
+        "specialized": true,
+        "specializedSource": {
+          "file": "SKILLS.txt",
+          "line": 1069
+        }
       },
       {
         "id": "spellcraft",
@@ -173855,7 +174864,7 @@
             "from": [
               "raging"
             ],
-            "to": "inactive",
+            "to": "spent",
             "requires": {
               "tirelessRage": true
             }
@@ -173865,13 +174874,20 @@
             "from": [
               "raging"
             ],
-            "to": "inactive",
+            "to": "spent",
             "requires": {
               "tirelessRage": false
             },
             "emit": [
               "post-rage-fatigue"
             ]
+          },
+          {
+            "event": "encounter-ended",
+            "from": [
+              "spent"
+            ],
+            "to": "inactive"
           }
         ]
       },
@@ -174800,7 +175816,17 @@
               "condition": "score <= 9 (modifier < 0)",
               "effect": "cannot-cast-spells-tied-to-this-ability"
             }
-          ]
+          ],
+          "epicExtension": {
+            "condition": "spell level above 9 (Improved Spell Capacity epic slots)",
+            "formula": "1 + floor((modifier - level) / 4)",
+            "appliesWhen": "modifier >= level",
+            "prose": "If the character has a high enough ability modifier to gain one or more bonus spells for this spell level, she also gains those bonus spells for this spell level.",
+            "source": {
+              "file": "EPIC FEATS.txt",
+              "line": 74
+            }
+          }
         },
         "table": {
           "title": "Ability Modifiers and Bonus Spells",
@@ -273701,6 +274727,24 @@
         "kind": "reference",
         "corePath": "/progression/classes/0/abilities/3/specialAbilityProperties"
       },
+      "progression.classes/barbarian/abilities/rage/restrictions": {
+        "title": "Restrictions",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/restrictions",
+        "sourcePath": "/progression/classes/0/abilities/3/restrictions/source"
+      },
+      "progression.classes/barbarian/abilities/rage/featRestrictions": {
+        "title": "Feat restrictions",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/featRestrictions",
+        "sourcePath": "/progression/classes/0/abilities/3/featRestrictions/source"
+      },
+      "progression.classes/barbarian/abilities/rage/entry": {
+        "title": "Entry",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/entry",
+        "sourcePath": "/progression/classes/0/abilities/3/entry/source"
+      },
       "progression.classes/barbarian/abilities/uncanny-dodge": {
         "title": "Uncanny Dodge",
         "kind": "reference",
@@ -273865,6 +274909,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/4/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/countersong/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/4/duration",
+        "sourcePath": "/progression/classes/1/abilities/4/duration/source"
+      },
       "progression.classes/bard/abilities/fascinate": {
         "title": "Fascinate",
         "kind": "reference",
@@ -273875,6 +274925,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/5/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/fascinate/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/5/duration",
+        "sourcePath": "/progression/classes/1/abilities/5/duration/source"
       },
       "progression.classes/bard/abilities/inspire-courage": {
         "title": "Inspire Courage",
@@ -273887,6 +274943,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/6/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/inspire-courage/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/6/duration",
+        "sourcePath": "/progression/classes/1/abilities/6/duration/source"
+      },
       "progression.classes/bard/abilities/inspire-competence": {
         "title": "Inspire Competence",
         "kind": "reference",
@@ -273897,6 +274959,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/7/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/inspire-competence/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/7/duration",
+        "sourcePath": "/progression/classes/1/abilities/7/duration/source"
       },
       "progression.classes/bard/abilities/suggestion": {
         "title": "Suggestion",
@@ -273921,6 +274989,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/9/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/inspire-greatness/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/9/duration",
+        "sourcePath": "/progression/classes/1/abilities/9/duration/source"
+      },
       "progression.classes/bard/abilities/song-of-freedom": {
         "title": "Song of Freedom",
         "kind": "reference",
@@ -273932,6 +275006,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/10/specialAbilityProperties"
       },
+      "progression.classes/bard/abilities/song-of-freedom/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/10/duration",
+        "sourcePath": "/progression/classes/1/abilities/10/duration/source"
+      },
       "progression.classes/bard/abilities/inspire-heroics": {
         "title": "Inspire Heroics",
         "kind": "reference",
@@ -273942,6 +275022,12 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/1/abilities/11/specialAbilityProperties"
+      },
+      "progression.classes/bard/abilities/inspire-heroics/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/progression/classes/1/abilities/11/duration",
+        "sourcePath": "/progression/classes/1/abilities/11/duration/source"
       },
       "progression.classes/bard/abilities/mass-suggestion": {
         "title": "Mass Suggestion",
@@ -274352,6 +275438,12 @@
         "title": "Alternative Animal Companions",
         "kind": "reference",
         "corePath": "/progression/classes/3/sections/2"
+      },
+      "progression.classes/druid/languages": {
+        "title": "Languages",
+        "kind": "reference",
+        "corePath": "/progression/classes/3/languages",
+        "sourcePath": "/progression/classes/3/languages/source"
       },
       "progression.classes/epic-barbarian": {
         "title": "Epic Barbarian",
@@ -275509,6 +276601,12 @@
         "kind": "reference",
         "corePath": "/progression/classes/21/spellcasting",
         "sourcePath": "/progression/classes/21/spellcasting/source"
+      },
+      "progression.classes/magewright/spellcasting/knownSpellLedger": {
+        "title": "Known spell ledger",
+        "kind": "reference",
+        "corePath": "/progression/classes/21/spellcasting/knownSpellLedger",
+        "sourcePath": "/progression/classes/21/spellcasting/knownSpellLedger/source"
       },
       "progression.classes/warrior": {
         "title": "Warrior",
@@ -280112,6 +281210,12 @@
         "corePath": "/skills/skills/5",
         "sourcePath": "/skills/skills/5/file"
       },
+      "skills.skills/craft/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/5/specializedSource",
+        "sourcePath": "/skills/skills/5/specializedSource/file"
+      },
       "skills.skills/decipher-script": {
         "title": "Decipher Script",
         "kind": "reference",
@@ -280147,6 +281251,12 @@
         "kind": "reference",
         "corePath": "/skills/skills/11",
         "sourcePath": "/skills/skills/11/file"
+      },
+      "skills.skills/forgery/requiresLiteracySource": {
+        "title": "Requires literacy source",
+        "kind": "reference",
+        "corePath": "/skills/skills/11/requiresLiteracySource",
+        "sourcePath": "/skills/skills/11/requiresLiteracySource/file"
       },
       "skills.skills/gather-information": {
         "title": "Gather Information",
@@ -280190,6 +281300,12 @@
         "corePath": "/skills/skills/18",
         "sourcePath": "/skills/skills/18/file"
       },
+      "skills.skills/knowledge/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/18/specializedSource",
+        "sourcePath": "/skills/skills/18/specializedSource/file"
+      },
       "skills.skills/listen": {
         "title": "Listen",
         "kind": "reference",
@@ -280214,11 +281330,23 @@
         "corePath": "/skills/skills/22",
         "sourcePath": "/skills/skills/22/file"
       },
+      "skills.skills/perform/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/22/specializedSource",
+        "sourcePath": "/skills/skills/22/specializedSource/file"
+      },
       "skills.skills/profession": {
         "title": "Profession",
         "kind": "reference",
         "corePath": "/skills/skills/23",
         "sourcePath": "/skills/skills/23/file"
+      },
+      "skills.skills/profession/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/23/specializedSource",
+        "sourcePath": "/skills/skills/23/specializedSource/file"
       },
       "skills.skills/ride": {
         "title": "Ride",
@@ -280249,6 +281377,12 @@
         "kind": "reference",
         "corePath": "/skills/skills/28",
         "sourcePath": "/skills/skills/28/file"
+      },
+      "skills.skills/speak-language/specializedSource": {
+        "title": "Specialized source",
+        "kind": "reference",
+        "corePath": "/skills/skills/28/specializedSource",
+        "sourcePath": "/skills/skills/28/specializedSource/file"
       },
       "skills.skills/spellcraft": {
         "title": "Spellcraft",
@@ -332715,6 +333849,12 @@
         "kind": "reference",
         "corePath": "/mechanics/rules/0/mechanic/lookup"
       },
+      "mechanics.rules/ability-modifiers-and-bonus-spells/mechanic/epicExtension": {
+        "title": "Epic extension",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/0/mechanic/epicExtension",
+        "sourcePath": "/mechanics/rules/0/mechanic/epicExtension/source"
+      },
       "mechanics.rules/ability-score-generation": {
         "title": "Ability Score Generation",
         "kind": "reference",
@@ -379369,6 +380509,10 @@
             "label": "Purchased languages"
           },
           {
+            "path": "/skillsBlockedWhileRaging",
+            "label": "Skills blocked while raging"
+          },
+          {
             "path": "/armorCheckPenalty",
             "label": "Armor check penalty"
           },
@@ -379379,6 +380523,37 @@
           {
             "path": "/situationalBonuses",
             "label": "Situational bonuses"
+          }
+        ]
+      },
+      "language-sheet": {
+        "title": "Languages known",
+        "kind": "projection",
+        "corePath": "/skills/skills",
+        "fields": [
+          {
+            "path": "/race",
+            "label": "Race"
+          },
+          {
+            "path": "/intBonus",
+            "label": "Int bonus"
+          },
+          {
+            "path": "/class",
+            "label": "Class"
+          },
+          {
+            "path": "/purchased",
+            "label": "Purchased"
+          },
+          {
+            "path": "/spoken",
+            "label": "Spoken"
+          },
+          {
+            "path": "/literacy",
+            "label": "Literacy"
           }
         ]
       },
@@ -379719,6 +380894,29 @@
         "kind": "projection",
         "corePath": "/feats/prerequisitePolicy",
         "fields": [
+          {
+            "path": "/status",
+            "label": "Status"
+          },
+          {
+            "path": "/failed",
+            "label": "Failed"
+          },
+          {
+            "path": "/needsReview",
+            "label": "Needs review"
+          }
+        ]
+      },
+      "prestige-admission": {
+        "title": "Prestige class admission",
+        "kind": "projection",
+        "corePath": "/progression/classes",
+        "fields": [
+          {
+            "path": "/classId",
+            "label": "Class id"
+          },
           {
             "path": "/status",
             "label": "Status"

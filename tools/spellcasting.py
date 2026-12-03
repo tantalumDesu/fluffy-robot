@@ -22,28 +22,58 @@ else:
     from game_time import SECONDS, encounter_clock, schedule_cast
 
 
-MASTER_ROD_EXCLUSIONS = {'heighten-spell', 'still-spell', 'widen-spell'}
-
-METAMAGIC = {
-    'empower-spell': (2, 'empower'), 'enlarge-spell': (1, 'double-range'),
-    'extend-spell': (1, 'double-duration'), 'heighten-spell': (None, 'raise-effective-level'),
-    'maximize-spell': (3, 'maximize'), 'quicken-spell': (4, 'quicken'),
-    'silent-spell': (1, 'remove-verbal'), 'still-spell': (1, 'remove-somatic'),
-    'widen-spell': (3, 'double-area'),
+# Display vocabulary for the resolver's per-feat transform semantics (the slot
+# costs themselves are parsed from the feat texts at build time).
+_METAMAGIC_OPERATIONS = {
+    'empower-spell': 'empower', 'enlarge-spell': 'double-range',
+    'extend-spell': 'double-duration', 'heighten-spell': 'raise-effective-level',
+    'maximize-spell': 'maximize', 'quicken-spell': 'quicken',
+    'silent-spell': 'remove-verbal', 'still-spell': 'remove-somatic',
+    'widen-spell': 'double-area',
 }
+
+_NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5}
+
+
+def rod_metamagic_feats(core):
+    """Metamagic feats a rod can supply, from the rod items in the inventory.
+
+    The rods exist for exactly the feats whose adjustment does not depend on
+    choices at casting time (Heighten raises the level itself; Still and Widen
+    have no rod entry in POTIONS RINGS AND RODS.txt).
+    """
+    return {item['metamagicRod']['featId'] for item in core['inventory']['itemsById'].values()
+            if item.get('metamagicRod')}
 
 
 def metamagic_catalog(feats, lines, source):
-    result = {key: dict(slotIncrease=cost, operation=operation, source=feats[key]['source'])
-              for key, (cost, operation) in METAMAGIC.items()}
+    result = {}
+    for key, operation in _METAMAGIC_OPERATIONS.items():
+        text = feats[key]['text'].replace('’', "'")
+        match = re.search(r'uses up a spell slot (\w+) levels? higher than the spell.s actual level', text)
+        if key == 'heighten-spell':
+            if match:
+                raise ValueError('Heighten Spell states no fixed slot increase')
+            result[key] = dict(slotIncrease=None, operation=operation, source=feats[key]['source'])
+            continue
+        if not match or match.group(1) not in _NUMBER_WORDS:
+            raise ValueError(f'Metamagic slot increase missing from source: {key}')
+        result[key] = dict(slotIncrease=_NUMBER_WORDS[match.group(1)], operation=operation,
+                           source=feats[key]['source'])
     file = 'POTIONS RINGS AND RODS.txt'
     line, text = next((i, row) for i, row in enumerate(lines(file), 1) if row.startswith('Metamagic, Quicken:'))
     rule = result['quicken-spell']
     rule.update(spontaneousAllowed=False, provokes=False, action='free', oncePerRound=True,
                 spontaneousRod=dict(allowed=True, retainsMetamagicCastingTime=True, provokes=False,
                                     description=text, source=source(file, line=line)))
-    result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase', reductionPerTake=1,
-                                       minimumIncrease=1, source=feats['improved-metamagic']['source'])
+    text = feats['improved-metamagic']['text'].replace('’', "'")
+    lower = re.search(r'is (\w+) levels? lower than normal \(to a minimum of (\w+) levels? higher', text)
+    if not lower or lower.group(1) not in _NUMBER_WORDS or lower.group(2) not in _NUMBER_WORDS:
+        raise ValueError('Improved Metamagic reduction missing from source')
+    result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase',
+                                       reductionPerTake=_NUMBER_WORDS[lower.group(1)],
+                                       minimumIncrease=_NUMBER_WORDS[lower.group(2)],
+                                       source=feats['improved-metamagic']['source'])
     return result
 
 
@@ -54,11 +84,46 @@ def feat_slot_budget(core, class_id, spellcasting_level, ability_score, *, feat_
                        extra_slots=epic_slot_grants(feat_choices, class_id), specialization=specialization)
 
 
+def bonus_spell_ladder(core, modifier):
+    """Bonus spells by spell level for one ability modifier, from the corpus table.
+
+    Table: Ability Modifiers and Bonus Spells (RULES.txt) is the single source;
+    0-level never receives bonus spells. Spell levels above 9th (epic slots
+    from Improved Spell Capacity) and modifiers above the table's last row
+    (+17) continue the same progression, per the rule's epicExtension. Returns
+    {} for modifiers that cannot cast.
+    """
+    rule = next((rule for rule in core['mechanics']['rules']
+                 if rule['id'] == 'ability-modifiers-and-bonus-spells'), None)
+    if rule is None:
+        raise ValueError('Missing ability-modifiers-and-bonus-spells rule')
+    row = next((row for row in rule['table']['rows'] if row['modifier'] == modifier), None)
+    if row is not None and not row.get('canCast', False):
+        return {}
+    ladder = {}
+    if row is not None:
+        ladder = {level: count for level, count in enumerate(row['bonusSpells'])
+                  if level > 0 and count}
+    elif 'epicExtension' not in rule['mechanic']:
+        raise ValueError(f'No bonus-spell table row for modifier {modifier}')
+    for level in range(10, modifier + 1):
+        ladder[level] = 1 + (modifier - level) // 4
+    if row is None:
+        # Modifiers beyond the printed table keep granting bonus spells of
+        # every ordinary spell level they can cast.
+        for level in range(1, min(modifier, 9) + 1):
+            ladder[level] = 1 + (modifier - level) // 4
+    return ladder
+
+
 def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slots=None, specialization=None):
     """Return castable daily slots by (pool, level), for one effective casting class.
 
     Supply the bonus-slot-eligible ability score (not transient spell boosts).
     Extra slots are caller-validated grants such as Improved Spell Capacity.
+    A table cell of 0 gains only bonus spells; a dash (None in the corpus)
+    grants no slots of that level at all, bonus spells included. Domain spell
+    slots never receive bonus spells.
     """
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     casting = cls.get('spellcasting', {})
@@ -73,11 +138,12 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
         raise ValueError('No slot progression row for this effective spellcasting level')
     result = {}
     mod = (ability_score - 10) // 2
+    bonus_by_level = bonus_spell_ladder(core, mod)
     for pool, field in (('regular', 'spellsPerDay'), ('domain', 'domainSpellsPerDay')):
         for level, base in enumerate(row.get(field, ()), casting['minSpellLevel']):
             if base is None or ability_score < 10 + level:
                 continue
-            bonus = (1 + (mod - level) // 4) if pool == 'regular' and level > 0 and mod >= level else 0
+            bonus = bonus_by_level.get(level, 0) if pool == 'regular' else 0
             if base + bonus:
                 result[pool, level] = base + bonus
     for level, quantity in (extra_slots or {}).items():
@@ -85,7 +151,7 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
             raise ValueError('Invalid extra slot grant')
         if quantity and ability_score >= 10 + level:
             # A newly unlocked spell level also receives its ability bonus once.
-            bonus = (1 + (mod - level) // 4) if ('regular', level) not in result and 0 < level <= mod else 0
+            bonus = bonus_by_level.get(level, 0) if ('regular', level) not in result and level > 0 else 0
             result['regular', level] = result.get(('regular', level), 0) + quantity + bonus
     if class_id == 'wizard' and specialization:
         profile = wizard_specialization(core, specialization.get('specialtySchoolId'), specialization.get('prohibitedSchoolIds', ()))
@@ -187,7 +253,9 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     rod_feat = None
     if metamagic_rod is not None:
         rod_feat = metamagic_rod['featId']
-        if rod_feat in feats or rod_feat not in catalog or 'slotIncrease' not in catalog[rod_feat] or MASTER_ROD_EXCLUSIONS.intersection((rod_feat,)):
+        # Rod feasibility comes from the inventory: a feat is rod-supplied
+        # exactly when a metamagic rod item exists for it.
+        if rod_feat in feats or rod_feat not in rod_metamagic_feats(core):
             raise ValueError('Invalid or duplicate rod metamagic')
         feats = tuple(sorted((*feats, rod_feat)))
     effective = base

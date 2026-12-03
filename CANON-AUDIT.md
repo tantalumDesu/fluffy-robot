@@ -19,13 +19,7 @@ conflict. Previously settled rulings are recorded below rather than re-asked.
    · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
-2. **Prestige-class admission enforcement — optional.** Keep the current DM-gated selection
-   workflow, or enforce typed prestige prerequisites when a class choice is recorded while leaving
-   narrative requirements for review. **Current fallback:** prerequisites are data; class-history
-   replay does not enforce prestige admission.
-   [Evidence](#classes-prestige-classes-epic-classes-and-multiclassing-audit).
-
-3. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
+2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
    candidate with DM permission (standard choices retain their existing status). Newly added
    alternatives without a confirmed advancement profile retain base statistics with a review flag.
    Later, supply or approve specific progression/balance rules; do not infer a profile now.
@@ -33,17 +27,17 @@ conflict. Previously settled rulings are recorded below rather than re-asked.
    assumed rule.
    [Details](#animal-followers-companions-paladin-mounts-familiars-as-mounts-purchased-beasts).
 
-4. **Giant wasp mount eligibility — deferred.** Its supplied speed is land 20 ft., fly 60 ft.
+3. **Giant wasp mount eligibility — deferred.** Its supplied speed is land 20 ft., fly 60 ft.
    (good). Intelligence and training details are absent; it remains in the creature catalog but is
    **not** a mount candidate. Reconsider eligibility only when those details or a source are
    supplied. [Details](#creature-links-training-and-mounts).
 
-5. **Large monstrous spider — deferred.** The known climb speed and silk rules do not establish
+4. **Large monstrous spider — deferred.** The known climb speed and silk rules do not establish
    rider suitability, carrying limits, or training/control. The user found no further details; do
    not invent them. Revisit when a source or specific ruling is available.
    [Details](#spellcasting-integration-audit).
 
-6. **Unusual harness and body-plan fit — deferred.** Unusual barding is already required to be
+5. **Unusual harness and body-plan fit — deferred.** Unusual barding is already required to be
    bespoke for the individual creature; same size alone does not establish fit. Broader harness,
    draft-barding and body-plan classification is pinned for later, not an invitation to assume
    interchangeability. [Details](#open-creature-and-mounted-action-work).
@@ -604,7 +598,11 @@ Approved consolidation of rule data that lived in runtime helpers:
   core table; the module constant is now generator-only, and the audit checks both coverage and
   symmetry.
 - **Metamagic.** `plan_cast` validates against `magic.metamagicByFeatId` instead of a runtime dict;
-  the FEATS.txt-derived generator remains the single writer.
+  the generator parses each feat's slot increase ("uses up a spell slot N levels higher") and
+  Improved Metamagic's reduction and minimum straight out of the FEATS.txt/EPIC FEATS.txt benefit
+  text and fails on drift. Rod feasibility is not a helper set either: a metamagic feat can ride a
+  rod exactly when an inventory item carries `metamagicRod` for it, so Heighten, Still and Widen are
+  excluded by the POTIONS RINGS AND RODS.txt catalog itself.
 - **Time units and physical damage types.** `mechanics.timing.secondsByUnit` (TIMING.txt) and
   `mechanics.physicalDamageTypesById` (WEAPONS.txt) existed in the core but were unread; damage
   resolution now consumes the core damage-type list, and the audit cross-checks the two remaining
@@ -665,11 +663,31 @@ deliberately unparsed adjudication clauses, not parse misses: arcane-trickster's
 (a feature ladder, already typed as a class feature), assassin's evil-act entry interview,
 blackguard's peaceful contact with a summoned evil outsider, dragon- disciple's dragon-variety
 declaration, and eldritch-knight's "proficient with all martial weapons" (a statement of the class's
-own granted proficiency). Prestige requirements are currently advisory at the selection layer: the
-replay engine validates history structure, alignment and XP, but nothing re-checks prestige entry at
-the moment of the class choice. The class choices are DM-gated in play-by-post, so this was left
-as-is rather than adding an enforcement path nobody calls; flagging it here so the decision is on
-record.
+own granted proficiency). Prestige entry is now enforced, not advisory: `check_prestige_admission`
+in `tools/prestige_admission.py` evaluates the typed rows against the character as it stood before
+the level, and `record_level_choices` runs it for every recorded prestige class choice —
+contradictory facts raise, absent facts need recorded `dmConfirmation` (the same contract as feat
+selection), and narrative rows always land in review. Entry is judged on prior state by design:
+skill ranks, feats, BAB, casting tracks, and known spells granted by the prestige level itself do
+not backdate admission, and wizard spellbook (plus `wizardLearning`) contents merge into the wizard
+track exactly as the epic-spell picks read them. Full-list prepared casters (cleric, druid and their
+kin — tracks outside the known-spell tables that are neither the wizard book nor the magewright
+mastery ledger) satisfy known-spell and school requirements from list spells up to their highest
+castable level, slot-gated by casting ability; the eldritch-knight proficiency row is skipped as a
+restatement of the class's own grant, the arcane-trickster sneak-attack row reads the snapshot's
+dice, and the archmage's five-schools knowledge detail is counted from 5th-level+ spells across
+schools. `replay_level_history` stays structural and never enforces admission, so epic
+continuations, level-loss projection, and drain restore paths are untouched; the verdict is recorded
+on the level grant as `prestigeAdmissionResult` and surfaces in the `prestige-admission` tooltip
+binding. The adjudication policy itself lives in the corpus, not in helper special cases: build-time
+stamping parses the prestige sources and attaches typed `admission` blocks to the narrative rows
+(`sneak-attack-dice` with `minimumDice` for the arcane trickster, `restates-class-grant` with the
+audit rationale for the eldritch knight, declarations left unmarked for the assassin, blackguard and
+dragon disciple), types the archmage's five-schools detail as `schoolKnowledge` on the parsed
+spellcasting row, retypes the dragon disciple's race wording as `anyNonDragon` plus
+`excludedRaceIds`, and stamps the magewright's known-spell ledger as
+`spellcasting.knownSpellLedger`. The evaluator reads these blocks and treats any kind it does not
+know as review.
 
 The multiclass XP penalty moved from declared-but-unimplemented to enforced. `multiclass_xp_penalty`
 resolves the rule exactly as transcribed in MULTICLASS CHARACTERS.txt: a class two or more levels
@@ -753,12 +771,69 @@ blows, monk AC bonus, arcane-trickster ranged legerdemain, and magewright spell 
 inspire greatness is 9th (12 → 9); blackguard smite good is 2nd (5 → 2). The audit also gains
 `classAbilityBonusTypeCatalogDrift` (explicit 'untyped' markers excepted).
 
+A sibling legacy defect surfaced in the base-class audit: effect rows stamped with their ability's
+`gainedLevel` instead of the tier onset their own excerpt states. Monk ki-strike carried all three
+tiers ("counts as magic/lawful/adamantine") at level 4; the lawful and adamantine rows are now
+corrected to 10 and 16 via `organize_core.EFFECT_LEVEL_CORRECTIONS`, each anchored to its MONK.txt
+prose sentence, and `audit_core.classAbilityEffectLevelDrift` flags any effect whose excerpt states
+"At Nth level" while `level` undershoots it. Ladder/option phrasing ("every four levels thereafter",
+"may select") is out of scope, and unconditioned grant rows are exempt when the ability's
+conditioned ladder carries the same display — the barbarian rage 1/day + 6/day and druid wild-shape
+3/day rows are recorded superseded duplicates of conditioned ladder data that consumers already
+ignore.
+
+Barbarian rage is now wired end to end from the corpus. The rage ability carries typed
+`restrictions` (blocked Cha/Dex/Int skill keys, the Balance/Escape Artist/Intimidate/Ride
+exceptions, Concentration, no spellcasting, blocked command-word/spell-trigger/spell-completion item
+activation), `featRestrictions` (Combat Expertise, item creation, metamagic), and `entry` (no action
+cost, own action only, once per encounter), each anchored to its RAGE (Ex) prose sentence. The rage
+state machine now ends into a per-encounter `spent` state (reset by `encounter-ended`) instead of
+straight back to `inactive`, enforcing "only once per encounter" at the transition level. The two
+prose fatigue rows on the rage ability ("At the end of the rage…") were mistagged with state
+`Raging`; they are retagged to `Post-rage fatigue` via `EFFECT_STATE_CORRECTIONS`, and
+`audit_core.classAbilityPostRageStateDrift` flags any future regression. Consumers:
+`class_abilities.rage_profile` (tier ladder from rage/greater-rage/ mighty-rage rows, indomitable
+will at 14th, improved-Con duration 3 + improved modifier, hit points per level, uses per day
+through the lawful-alignment gate, tireless-rage fatigue boundary), `rage_sheet_effects` wired
+through `class_sheet_modifiers(raging=…)` and the `derive_sheet` `raging` input (untyped Str/Con
+before score computation, morale Will, untyped AC penalty, enchantment save via `saveAgainst`),
+`rage_blocked_skill_ids` (the sheet omits blocked skill totals and reports them under
+`skillsBlockedWhileRaging`), and `rage_blocked_feat_ids`.
+
+Bardic music had the same gap: the abilities existed but nothing consumed them. Corpus corrections,
+each anchored to its BARD.txt sentence: inspire-heroics' Armor Class row carried bonus type `morale`
+where the prose states a dodge bonus (retyped, with the Saving Throws row pinned to morale); the
+inspire-courage and inspire-greatness effect rows carried legacy level stamps (8 and 12) instead of
+their first-level/ninth-level onsets — every courage row is now stamped 1 and every greatness row 9,
+matching the corrected gainedLevels; the bardic-knowledge +2-with-Knowledge (history) synergy had a
+duplicate row mistargeted at the Knowledge (history) skill itself when the prose scopes it to "this
+check" (the bardic knowledge check) — removed. `audit_core.classAbilityEffectLevelBeyondGained`
+(unconditioned rows may not outlevel their ability), `classAbilityBonusTypeExcerptDrift` (rows carry
+the bonus type their excerpt states) and `classAbilityCheckTargetedBonusDrift` (a row scoped to
+"this check" may not target a skill) keep all of that honest. New typed data: fascinate's
+Perform-check-result save DC and duration (up to 1 round per bard level), countersong's save
+substitution and re-save rows plus its 10-round limit, mass suggestion's save-DC formula,
+target-count ladders for fascinate/greatness/heroics ("every three levels beyond…"), duration facts
+on every song, and arcane-trickster ranged legerdemain's 1/5/9 uses ladder (the flagged static row
+was its true 9th-level onset, now also covered by the ladder display).
+
+Consumers: `class_abilities.bardic_music_profile` (uses per day = bard level from the typed
+per-level usage, per-song level/Perform gates from the typed `gates`, target counts from the
+ladders, courage bonus magnitude, save-DC displays, duration facts, bardic-knowledge summary), and
+`bardic_song_effects` wired through `class_sheet_modifiers(bardic_song=…)` and the `derive_sheet`
+`bardic_song` input for the three songs that can include the bard himself — inspire courage applies
+the ladder-scaled morale attack/weapon-damage bonuses and morale saves against charm
+(enchantment-school tag) and fear; inspire greatness applies the competence attack/Fortitude rows;
+inspire heroics applies the dodge-AC and morale-save rows. Fascinate, countersong, competence,
+suggestion, mass suggestion, and song of freedom target others and stay in the profile for the
+caller to run.
+
 Two transcription quirks are recorded rather than fixed: the monk ability effects carry per-level
 ladder rows whose 'class level N' conditions drift from the table's AC column (the table column is
 authoritative and is what the sheet consumes), and the monk table's speed column is an absolute
 bonus ladder, so epic continuation rows extend it directly. Epilogue for completeness: epic classes
 contribute their own progression columns (epic-monk AC/speed) through the same table path, and
-prestige entry requirements remain advisory per the prior audit note.
+prestige entry requirements are enforced by `record_level_choices` per the prior audit note.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
@@ -1043,6 +1118,14 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
 
 ### Skills implementation status
 
+Skill specialization is stamped onto the skill records at build time (`specialized` with its
+SKILLS.txt source line, parsed from the "actually a number of separate skills" prose plus Speak
+Language's special paragraph) and the same pass stamps `requiresLiteracy` on any skill whose
+Restriction text says it cannot be learned without reading and writing (Forgery). The runtime
+helpers read the flags instead of carrying their own lists, and the illiteracy gate and
+secret-language purchase ban are generic: level_choices consults the flag and the Common Languages
+table's "(only)" marker rather than naming Forgery or Druidic.
+
 Skill purchases distinguish specialties, inherit epic class skills, and include source-anchored
 cleric domain class skills. Sheet projections apply trained-only gating, the untrained Knowledge DC
 limit, skill feats, Nature Sense, size modifiers once, source-backed synergies, speed modifiers, and
@@ -1069,6 +1152,26 @@ excerpts occur in `SKILLS.txt` (normalizing punctuation). Other legacy skill ref
 tables have not been comprehensively reconciled with `SKILLS.txt`; for example, the Appraise
 reference contains additional uses not in the checked-in source. Consult the source rather than
 treating that legacy prose as independently audited.
+
+Language knowledge is tracked as a character fact, not inferred at read time. The starting package
+comes from the race records (automatic languages plus a number of bonus languages equal to the
+starting Intelligence bonus, chosen from the race's own bonus list, or any non-secret language for
+the "Any" races) and is recorded with the first character level as `bonusLanguages`, validated to
+exactly the Intelligence modifier, distinct, and within the race's list — list-restricted races may
+pick languages beyond the Common Languages table (Drow Sign Language), while secret languages,
+marked "(only)" in the table (currently only Druidic), are excluded from "Any". Speak Language ranks
+still buy one language per rank, one at a time, and Druidic cannot be purchased. Class language
+grants are typed on the class records (`languages.automatic` with its source line; the druid's
+secret Druidic, which is free and outside the normal allotment per DRUID.txt). `tools/languages.py`
+categorizes the spoken set as race, intBonus, class and purchased, and derives literacy: everyone is
+literate except a character with barbarian levels, no levels in any other class, and no recorded
+2-point spend (`literacyPurchased`). A barbarian who gains a level in any other class is
+automatically literate (retroactively), later barbarian levels never remove literacy
+(`laterBarbarianLevelGrantsIlliteracy` stays false), and an illiterate barbarian cannot learn
+Forgery (SKILLS.txt restriction, enforced on acquisition). The sheet projects the categories through
+`languages` and the `language-sheet` tooltip binding. Characters recorded before this feature keep
+partial language facts: prestige admission can confirm a required language from explicit lists or
+purchased ranks, but can only review, never fail, until `bonusLanguages` exists.
 
 ### Creature modifier duplication and future imports
 

@@ -8,9 +8,13 @@ from .drain_history import (discard_permanent_losses, effective_xp, forget_level
 from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
+from .prestige_admission import check_prestige_admission
+from .languages import (check_bonus_language_selection, character_languages, literacy_status,
+                        purchasable_language_name)
 from .skill_rules import class_skill, skill_definition, domain_bonus_feats
 from .feat_selection import check_feat_selection
-from .spell_advancement import active_known, record_casting_choices
+from .spell_advancement import active_known, casting_targets, record_casting_choices
+from .spellcasting import spellcasting_levels
 from .level_history import advance_level_history, replay_level_history
 
 
@@ -65,6 +69,58 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
     cleric_key = cls['extends'] or class_id
+    if cls['type'] == 'prestige':
+        # Admission is judged on the character as it stood before this level:
+        # ranks, feats, and slots granted now do not backdate entry.
+        prestige_known = {track: set(ids) for track, ids in
+                          active_known(result, prior, result.get('featChoices', ())).items()}
+        prestige_known.setdefault('wizard', set()).update(
+            result.get('wizardLearning', {}).get('knownSpellIds', ()))
+        for book in (result.get('spellbooksById') or {}).values():
+            if book.get('lost') or book.get('destroyed'):
+                continue
+            prestige_known['wizard'].update(key for key in book.get('spellsById', {})
+                                            if key not in book.get('damagedSpellIds', ()))
+        prestige_facts = dict(
+            raceId=race_id,
+            alignmentId=(alignment_facts or {}).get('alignmentId', result.get('alignment')),
+            baseAttackBonus=prior['classBaseCombat']['bab'],
+            skillRanks=dict(result.get('skillRanks', {})),
+            abilityScores=dict(result['abilityScores']),
+            feats=list(result.get('featChoices', ())),
+            spellcastingLevels=spellcasting_levels(core, prior, casting_targets(result, prior)),
+            knownSpellIdsByClassId={track: sorted(ids) for track, ids in prestige_known.items()},
+        )
+        if result.get('languages'):
+            prestige_facts['languages'] = list(result['languages'])
+        elif 'bonusLanguages' in result:
+            prestige_facts['languages'] = character_languages(core, result, race_id)
+        # Legacy characters without recorded bonus-language choices keep the
+        # partial-fact path: the evaluator can only review, never fail.
+        if class_id == 'arcane-trickster':
+            from .class_abilities import feature_snapshot
+            prestige_facts['sneakAttackDice'] = feature_snapshot(core, prior)['sneakAttackDice']
+        admission = check_prestige_admission(core, class_id, prestige_facts)
+        if admission['status'] == 'ineligible':
+            raise ValueError(f'Prestige class admission not met: {admission}')
+        if admission['status'] == 'needs-review' \
+                and not (choices.get('prestigeAdmission') or {}).get('dmConfirmation'):
+            raise ValueError(f'Prestige class admission needs DM confirmation: {class_id}: {admission}')
+    if choices.get('bonusLanguages') is not None and result['classChoices']:
+        raise ValueError('Bonus languages are chosen with the first character level')
+    literacy_requested = choices.get('literacyPurchased', False)
+    if not isinstance(literacy_requested, bool):
+        raise ValueError('literacyPurchased must be a boolean')
+    if literacy_requested:
+        if history['classLevels'].get('barbarian', 0) < 1:
+            raise ValueError('Only a barbarian may spend skill points to become literate')
+        if literacy_status(core, history['classLevels'], result.get('literacyPurchased', False)) == 'literate':
+            raise ValueError('The character is already literate')
+        result['literacyPurchased'] = True
+    first_character_level = not result['classChoices']
+    if first_character_level:
+        result['bonusLanguages'] = check_bonus_language_selection(
+            core, race_id, result['abilityScores']['int'], choices.get('bonusLanguages', ()))
     domains_choice = choices.get('domains')
     if cleric_key == 'cleric' and history['classLevels'].get('cleric') == 1:
         if domains_choice is None:
@@ -114,10 +170,17 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     if level == 1:
         budget *= cls['skillPoints']['firstLevelMultiplier']
     budget += sum(grant['firstLevel' if level == 1 else 'perLevel'] for grant in race.get('bonusSkillPoints') or ())
-    spent = 0
+    spent = 2 if literacy_requested else 0
+    literate_now = literacy_requested or bool(result.get('literacyPurchased')) \
+        or literacy_status(core, history['classLevels'], literacy_requested) == 'literate'
     for skill, raw in ranks_gained.items():
+        if skill.startswith('speak-language:'):
+            purchasable_language_name(core, skill.partition(':')[2])
         gained = Fraction(str(raw))
-        skill_definition(core, skill)
+        definition = skill_definition(core, skill)
+        if definition.get('requiresLiteracy') and not literate_now:
+            raise ValueError(f'{definition["name"].capitalize()} requires the ability to read and write: '
+                             'a barbarian must first spend 2 skill points to become literate')
         is_class = class_skill(core, class_id, skill, skill_domains, expert_skills)
         ever_class = is_class or any(class_skill(core, cid, skill, skill_domains, expert_skills)
                                      for cid in history['classLevels'])
@@ -126,8 +189,6 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         cap = Fraction(level + 3, 1 if ever_class else 2)
         if skill.startswith('speak-language:') and (total != 1 or gained != 1):
             raise ValueError(f'Languages must be purchased one at a time: {skill}')
-        if skill == 'speak-language:druidic':
-            raise ValueError('Druidic is a secret language and cannot be purchased')
         if gained <= 0 or cost.denominator != 1 or total > cap:
             raise ValueError(f'Invalid skill purchase: {skill}')
         spent += cost
@@ -180,6 +241,12 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     grants = dict(choices, classId=class_id, classLevel=entry['classLevel'], hpGain=hp_gain,
                   featChoices=[*domain_picks, *(feats[-len(picks):] if picks else [])], skillRanks=dict(ranks_gained))
     grants.update(castingTargets=targets, knownSpellChanges=spell_changes)
+    if cls['type'] == 'prestige':
+        grants['prestigeAdmissionResult'] = admission
+    if first_character_level:
+        grants['bonusLanguages'] = list(result['bonusLanguages'])
+    if literacy_requested:
+        grants['literacyPurchased'] = True
     result.setdefault('levelGrantsByLevel', {})[str(level)] = grants
     result['maxHp'] = result.get('maxHp', 0) + hp_gain
     result['classChoices'] = [*result['classChoices'], class_id]

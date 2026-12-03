@@ -2,7 +2,7 @@ import json
 import unittest
 
 from tools.character_advancement import apply_xp_award, character_level_grants, level_for_xp, minimum_xp
-from tools.organize_core import GROUPS, PATH, ROOT, build
+from tools.organize_core import GROUPS, PATH, ROOT, build, lines
 
 
 class CoreTest(unittest.TestCase):
@@ -81,6 +81,15 @@ class CoreTest(unittest.TestCase):
             self.assertNotIn('summary', spell)
             self.assertTrue(spell['longDescription'].strip())
             self.assertTrue(spell['shortDescription'].strip())
+
+    def test_ki_strike_tier_effects_carry_their_own_levels(self):
+        monk = next(row for row in self.core['progression']['classes'] if row['id'] == 'monk')
+        ki_strike = next(ability for ability in monk['abilities'] if ability['id'] == 'ki-strike')
+        levels = {effect['display']: effect['level'] for effect in ki_strike['effects']}
+        self.assertEqual(levels, {'counts as magic': 4, 'counts as lawful': 10, 'counts as adamantine': 16})
+        for level, lead in ((10, 'At 10th level, her unarmed attacks are also treated as lawful'),
+                            (16, 'At 16th level, her unarmed attacks are treated as adamantine')):
+            self.assertTrue(any(lead in line for line in lines('MONK.txt')), lead)
 
     def test_multiclass_and_spell_references(self):
         classes = {row['id']: row for row in self.core['progression']['classes']}

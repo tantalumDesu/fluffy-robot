@@ -88,19 +88,29 @@ class ID; the replay selects the epic progression row automatically.
 award earns a level. With racial Hit Dice or level adjustment, XP is checked against effective
 character level, while general feat and ability grants use actual character level. The API validates
 row existence and Paladin continuity: Paladin can be entered after another class but cannot be
-resumed after advancing a different class. Monk can resume if otherwise eligible. Validate alignment
-and prestige prerequisites before committing a choice. `classBaseCombat` sums the latest class rows
-through character level 20 only (not racial HD). `epicCharacterBonuses` is a separate
-character-level lookup for the sourced levels 21–30; do not add the epic numbers embedded in class
-rows again. Equipment, skill purchases, and other build decisions are not inferred from the
-progression row.
+resumed after advancing a different class. Monk can resume if otherwise eligible. Alignment and
+prestige admission are enforced, not caller-checked: `record_level_choices` evaluates the typed
+prestige rows against the character as it stood before the level, raises on a contradiction, and
+requires `choices['prestigeAdmission']['dmConfirmation']` when narrative or missing facts leave the
+verdict at needs-review; the verdict is stored on the grant as `prestigeAdmissionResult`. The
+adjudication policy for narrative rows is corpus data (`requirements[].admission`) stamped from each
+prestige source at build time; add a row's policy there rather than in the evaluator.
+`classBaseCombat` sums the latest class rows through character level 20 only (not racial HD).
+`epicCharacterBonuses` is a separate character-level lookup for the sourced levels 21–30; do not add
+the epic numbers embedded in class rows again. Equipment, skill purchases, and other build decisions
+are not inferred from the progression row.
 
 ## Keep character and encounter state separate
 
 A future save format should record inputs, not cached totals. Suggested boundaries:
 
 - **Build:** race ID, base abilities, ordered level choices (class ID, HP choice, skill purchases,
-  feats and spellcasting advancement choices), and enabled rule option IDs.
+  feats and spellcasting advancement choices), and enabled rule option IDs. Language state belongs
+  here too: `bonusLanguages` (the starting Intelligence bonus languages, recorded and validated with
+  the first character level through `choices['bonusLanguages']`) and `literacyPurchased` (the
+  barbarian's 2-point literacy spend, via `choices['literacyPurchased']`). Speak Language ranks stay
+  ordinary skill purchases; race and class languages are never stored, they derive from the typed
+  race/class records through `tools.languages.known_languages`.
 - **Actors:** character, familiar, companion and purchased animal each get an instance ID. Links
   identify the master and role. Save damage and other mutable state per actor; derive advancement
   from the associated build.
@@ -373,6 +383,64 @@ catalog gains `racial` and `size` types, published in `mechanics.bonusTypesById`
 (turning with the cleric+paladin stacking rule, wild shape, bardic music, sneak-attack dice summed
 across classes, rage uses, favored-enemy count), so revalidation no longer depends on callers
 hand-assembling features.
+
+## Barbarian rage
+
+Rage is wired end to end from the corpus.
+`rage_profile(core, class_levels, *, ability_mod=None, alignment_id=None, fallen_class_ids=())`
+returns the typed summary or None without barbarian levels: tier bonuses from the rage ability's
+Raging rows overridden by the greater-rage (11th) and mighty-rage (20th) set-rows, the
+indomitable-will enchantment bonus at 14th, hit points per level and the improved Constitution
+modifier plus `durationRounds` (3 + improved Con modifier) when the caller supplies base ability
+modifiers, uses per day through the alignment gate (a lawful barbarian has lost rage: zero uses, and
+sheet effects are suppressed), `fatiguesAfterRage` below tireless rage's 17th level, and the corpus
+`entry`/`restrictions`/`featRestrictions` blocks.
+
+Sheet application: pass `raging=True` to `derive_sheet` (a validated sheet input, default False).
+The untyped Strength/Constitution bonuses land before ability-score computation so attack, melee
+damage, Fortitude and Constitution-derived math all use the improved scores; the Will bonus rides
+`save:will` as morale and the −2 Armor Class penalty rides `ac`; indomitable will rides the
+`saveAgainst: school:enchantment` context. While raging the sheet omits blocked skill totals from
+`skillTotals` and reports them under `skillsBlockedWhileRaging` — every Charisma-, Dexterity-, or
+Intelligence-based skill except Balance, Escape Artist, Intimidate, and Ride, plus Concentration —
+so callers cannot roll a check the barbarian cannot make. `rage_blocked_skill_ids(core)` returns
+that list; `rage_blocked_feat_ids(core, feat_ids)` returns which owned feats are unusable (Combat
+Expertise, item creation, and metamagic feats); casting spells and activating command-word,
+spell-trigger, or spell-completion items are blocked per `restrictions`.
+
+State: `effects.stateChangesById.rage` ends into a per-encounter `spent` state, so
+`end_rage`/`transition(core, 'rage', …, 'rage-started')` cannot re-enter until the caller applies
+`encounter-ended` back to `inactive` ("only once per encounter"). Entry takes no action and is only
+allowed during the barbarian's own action (`entry`). Post-rage fatigue still flows through the
+fatigue machine and the `fatigued` condition carries its own −2 Strength/−2 Dexterity penalties and
+no-charge/no-run flags; the rage ability's two prose fatigue rows are retagged to state
+`Post-rage fatigue` so no consumer applies them during the rage itself.
+
+## Bardic music
+
+Bardic music is wired end to end from the corpus.
+`bardic_music_profile(core, class_levels, *, perform_ranks=None)` returns the typed summary or None
+without bard levels: uses per day (one per bard level, from the bardic-music usage record), and one
+entry per song with its minimum bard level, its minimum Perform ranks (from the typed `gates`),
+`available`/`levelLocked`/ `performRanksLocked` flags, the target count from the typed Targets
+ladder (fascinate 1 + one per three levels beyond 1st; greatness beyond 9th; heroics beyond 15th;
+mass suggestion hits any number of fascinated creatures), the save-DC display where the song sets
+one (fascinate's DC is the Perform check result; suggestion/mass suggestion are DC 10 + 1/2 bard
+level + Cha), the courage bonus magnitude at the recorded level, and the attached duration facts
+(countersong 10 rounds, fascinate 1 round per bard level while playing and concentrating, competence
+2 minutes while concentrating, the three combat songs while heard plus 5 rounds thereafter, song of
+freedom 1 minute of concentration). `bardicKnowledge` carries the check formula, the level bonus and
+the +2 Knowledge (history) synergy.
+
+Sheet application: pass `bardic_song='inspire-courage'|'inspire-greatness'|'inspire-heroics'` to
+`derive_sheet` for the songs that can include the bard himself. Inspire courage applies the
+ladder-scaled morale bonus to attack rolls and weapon damage and to saves against charm
+(enchantment-school `saveAgainst` tag) and fear (fear tag); inspire greatness applies the +2
+competence attack and +1 competence Fortitude rows (its 2 bonus Hit Dice stay in the corpus for the
+caller); inspire heroics applies the +4 dodge AC and +4 morale saves rows. `bardic_song_effects`
+fails loudly when the bard level or supplied Perform ranks do not qualify, and the other six songs
+target others — they live in `bardic_music_profile` for the caller to run (fascinated targets take
+the typed −4 reaction-skill-check penalty through the `fascinated` condition).
 
 ## Damage reduction and HP
 

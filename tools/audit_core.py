@@ -119,6 +119,111 @@ def audit(core):
             gained = ability.get('gainedLevel')
             if gained is not None and gained < first_mention.get(ability['id'], gained):
                 gained_level_drift.append(f"{record['id']}:{ability['id']}")
+    # An effect whose excerpt states its own onset ("At Nth level, ...") must not
+    # carry a level below it. Ladder/option prose ("every four levels thereafter",
+    # "may select") is excluded, and so is any display the ability's conditioned
+    # ladder also carries: those legacy grant rows are superseded duplicates.
+    onset_markers = ('thereafter', 'may select', 'or higher', 'and every', 'every four', 'every three')
+    effect_level_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            ladder_displays = {entry.get('display') for entry in ability.get('effects') or ()
+                               if isinstance(entry.get('condition'), str)
+                               and entry['condition'].startswith('class level ')}
+            for entry in ability.get('effects') or ():
+                excerpt = entry.get('excerpt') or ''
+                match = re.match(r'At (\d+)(?:st|nd|rd|th) level\b', excerpt)
+                level = entry.get('level')
+                if not match or any(marker in excerpt for marker in onset_markers) \
+                        or entry.get('display') in ladder_displays or level is None:
+                    continue
+                if level < int(match.group(1)):
+                    effect_level_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Rows describing what happens after the rage ("At the end of the rage...")
+    # must be tagged with their post-rage state, not 'Raging' — a consumer that
+    # applies Raging rows while the barbarian is raging would otherwise also
+    # apply the fatigue penalties to the rage itself.
+    post_rage_state_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                if (entry.get('excerpt') or '').startswith('At the end of the rage') \
+                        and entry.get('state') != 'Post-rage fatigue':
+                    post_rage_state_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Unconditioned effect rows must not carry a level above the ability's own
+    # onset. Exempt: conditioned ladder rows (their 'class level N' condition
+    # carries the semantics), rows whose excerpt states a true onset ("At Nth
+    # level", ki strike), and static rows superseded by a conditioned ladder
+    # with the same display (the rage/smite uses pairs).
+    effect_level_beyond_gained = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            gained = ability.get('gainedLevel')
+            rows = ability.get('effects') or ()
+            ladder_displays = {entry.get('display') for entry in rows
+                               if isinstance(entry.get('condition'), str)
+                               and entry['condition'].startswith('class level ')}
+            for entry in rows:
+                level, condition, excerpt = entry.get('level'), entry.get('condition'), (entry.get('excerpt') or '')
+                if level is None or gained is None or level <= gained:
+                    continue
+                if isinstance(condition, str) and condition.startswith('class level '):
+                    continue
+                if re.match(r'At \d+(?:st|nd|rd|th) level\b', excerpt) or entry.get('display') in ladder_displays:
+                    continue
+                effect_level_beyond_gained.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Modifier rows must carry the bonus type their own excerpt states.
+    bonus_type_excerpt_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                excerpt, bonus_type = (entry.get('excerpt') or ''), entry.get('bonusType')
+                target_type = (entry.get('target') or {}).get('type')
+                if bonus_type is None:
+                    continue
+                if 'dodge bonus to AC' in excerpt and target_type == 'armor-class' and bonus_type != 'dodge':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+                if 'competence bonus' in excerpt and target_type in ('attack', 'save') and bonus_type != 'competence':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+                if re.search(r'morale bonus on (saving throws|Will saves|attack)', excerpt) \
+                        and target_type in ('attack', 'save') and bonus_type != 'morale':
+                    bonus_type_excerpt_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+    # A row whose own detail scopes it to "this check" must not target a skill.
+    check_targeted_bonus_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                if entry.get('detail') == 'this check' and (entry.get('target') or {}).get('type') == 'skill':
+                    check_targeted_bonus_drift.append(f"{record['id']}:{ability['id']}:{entry.get('stat')}")
+    # The bonus-spell table must match the progression it encodes: a castable
+    # modifier grants 1 + (modifier - level) // 4 bonus spells of each spell
+    # level it can cast (0-level never gains bonus spells), score below 10
+    # cannot cast at all, and the epic extension for spell levels above 9th
+    # states that same progression (EPIC FEATS.txt, Improved Spell Capacity).
+    bonus_spell_table_drift = []
+    bonus_spell_rule = next((rule for rule in rules if rule['id'] == 'ability-modifiers-and-bonus-spells'), None)
+    if bonus_spell_rule is None:
+        bonus_spell_table_drift.append('missing rule')
+    else:
+        extension = bonus_spell_rule['mechanic'].get('epicExtension') or {}
+        if extension.get('formula') != '1 + floor((modifier - level) / 4)':
+            bonus_spell_table_drift.append('epicExtension.formula')
+        if extension.get('appliesWhen') != 'modifier >= level':
+            bonus_spell_table_drift.append('epicExtension.appliesWhen')
+        if [row['modifier'] for row in bonus_spell_rule['table']['rows']] != list(range(-5, 18)):
+            bonus_spell_table_drift.append('rows')
+        for row in bonus_spell_rule['table']['rows']:
+            modifier = row['modifier']
+            if row.get('canCast') != (modifier >= 0):
+                bonus_spell_table_drift.append(f'modifier {modifier}: canCast')
+            cells = row.get('bonusSpells') or []
+            if len(cells) != 10:
+                bonus_spell_table_drift.append(f'modifier {modifier}: cells')
+                continue
+            for level in range(10):
+                expected = None if (level == 0 or modifier < level) else 1 + (modifier - level) // 4
+                if cells[level] != expected:
+                    bonus_spell_table_drift.append(f'modifier {modifier}: spell level {level}')
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
@@ -127,6 +232,12 @@ def audit(core):
                                                     - {'untyped'}
                                                     - core['mechanics']['bonusTypesById'].keys()),
         'classAbilityGainedLevelDrift': gained_level_drift,
+        'classAbilityEffectLevelDrift': effect_level_drift,
+        'classAbilityPostRageStateDrift': post_rage_state_drift,
+        'classAbilityEffectLevelBeyondGained': effect_level_beyond_gained,
+        'classAbilityBonusTypeExcerptDrift': bonus_type_excerpt_drift,
+        'classAbilityCheckTargetedBonusDrift': check_targeted_bonus_drift,
+        'bonusSpellTableFormulaDrift': bonus_spell_table_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value

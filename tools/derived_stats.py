@@ -21,9 +21,10 @@ from .rule_dialogues import driven_work_dialogue
 from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
-from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, situational_rows)
+from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, rage_blocked_skill_ids, situational_rows)
+from .languages import known_languages
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
-from .skill_rules import SPECIALIZED, skill_definition, synergies, domain_bonus_feats
+from .skill_rules import skill_definition, synergies, domain_bonus_feats
 from .spell_components import divine_focus_profile
 from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
 from .weapon_focus import GRAPPLE, RAY, known_spell_entries, weapon_focus_choices, weapon_focus_grants
@@ -52,6 +53,7 @@ SHEET_INPUT_KEYS = (
     'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
+    'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -68,7 +70,8 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             paladin_mount_state=None, game_seconds=0, day_id=0,
                             fallen_class_ids=(), inventory_state=None, actor_id=None,
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
-                            natural_form_source_attack_feats=None, aerial_context=None)
+                            natural_form_source_attack_feats=None, aerial_context=None,
+                            bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None)
 
 
 def sheet_inputs(**kwargs):
@@ -104,7 +107,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      available_natural_form_ids, natural_forms_by_id, confirmed_pounce, mount_link, draft_links,
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
-     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context) = (merged[key] for key in SHEET_INPUT_KEYS)
+     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
+     bonus_languages, literacy_purchased, raging, bardic_song) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -254,9 +258,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     effects.extend(feat_effects(core, feat_choices, skill_feat_ids | {'skill-focus', 'toughness', 'extra-turning'}))
     # Level-only class-ability numbers land before ability computation so boosts
     # (dragon-disciple Strength/Constitution/Intelligence) raise the derived scores.
+    # An active rage's untyped ability bonuses ride the same path.
     for effect in class_sheet_modifiers(core, history.get('classLevels', {}),
                                         fallen_class_ids=fallen_class_ids,
-                                        alignment_id=alignment_id)[0]:
+                                        alignment_id=alignment_id, raging=raging,
+                                        bardic_song=bardic_song)[0]:
         if effect['statId'].startswith('ability:'):
             effects.append((effect, {}))
     choices_by_feat = {}
@@ -463,7 +469,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     class_effects, class_senses = class_sheet_modifiers(
         core, history.get('classLevels', {}), ability_mod=ability_mod,
         worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band,
-        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id)
+        fallen_class_ids=fallen_class_ids, alignment_id=alignment_id, raging=raging,
+        bardic_song=bardic_song)
     effects.extend((effect, {}) for effect in class_effects)
     racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
     effects.extend((effect, {}) for effect in racial_effects)
@@ -624,6 +631,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         ac[key] = dict(total=10 + dex_part + other, base=10, dexterity=dex_part, modifiers=other)
     check_penalty = min(armor_check, load.get('checkPenalty', 0))
     skills, tool_checks, skill_limits = {}, {}, {}
+    # While raging the barbarian cannot use any Charisma-, Dexterity-, or
+    # Intelligence-based skills (except Balance, Escape Artist, Intimidate, and
+    # Ride) or the Concentration skill: blocked skill totals are omitted and
+    # reported under skillsBlockedWhileRaging.
+    rage_blocked = sorted(rage_blocked_skill_ids(core)) if raging else []
     available_tools = {entry['instanceId']: entry['itemId'] for entry in equipped}
     if inventory_view is not None:
         for key in inventory_view['carriedInstanceIds']:
@@ -698,7 +710,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         effects.extend(synergy_effects)
         class_situational_rows.extend(synergy_rows)
         keys = {row['id'] for row in core['skills']['skills']
-                if row['id'] not in SPECIALIZED and not row.get('trainedOnly')}
+                if not row.get('specialized') and not row.get('trainedOnly')}
         keys.update(skill_ranks)
         for key in sorted(keys):
             skill = skill_definition(core, key)
@@ -711,6 +723,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             if base == 'knowledge' and int(ranks) < 1:
                 skill_limits[key] = dict(maxUntrainedDc=10)
             if skill.get('trainedOnly') and int(ranks) < 1 and base != 'knowledge':
+                continue
+            if key in rage_blocked or base in rage_blocked:
                 continue
             ability = (skill.get('keyAbility') or '').lower()
             if ability not in ability_mod:
@@ -935,8 +949,13 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 animalCompanionFeature=companion_feature, paladinMountService=paladin_service, inventory=inventory_view, companions=creatures, mounted=mounted, draftByInstanceId=draft,
                 equipmentSlots=slots, twoWeaponRoutine=routine, fullAttackOptions=full_attack_options,
                 itemDefenses=item_defenses, wornEquipment=worn_equipment, attacks=attacks, lockedGauntlets=gauntlets, carriedWeightAdjustmentLb=weight_adjustment, skillTotals=skills, skillCheckLimitsBySkillId=skill_limits,
+                skillsBlockedWhileRaging=rage_blocked,
                 purchasedLanguages=sorted(k.split(':', 1)[1] for k, ranks in (skill_ranks or {}).items()
-                                          if k.startswith('speak-language:') and ranks >= 1), toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
+                                          if k.startswith('speak-language:') and ranks >= 1),
+                languages=known_languages(core, race_id, history.get('classLevels', {}), skill_ranks,
+                                          bonus_languages=bonus_languages,
+                                          literacy_purchased=literacy_purchased),
+                toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 senses=senses, situationalBonuses=class_situational_rows,
                 landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)

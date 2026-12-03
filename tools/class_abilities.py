@@ -101,7 +101,8 @@ def _ability_stat_key(name):
 
 
 def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_categories=(),
-                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None):
+                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None,
+                          raging=False, bardic_song=None):
     """Deterministic class-ability sheet numbers.
 
     Returns (effects, senses): effects are modifier/operation dicts for the sheet's
@@ -149,6 +150,10 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
         if amount is None:
             raise ValueError('Barbarian fast movement has no typed speed amount')
         effects.append(_modifier('speed:land', amount))
+    effects.extend(rage_sheet_effects(core, class_levels, raging=raging,
+                                      alignment_id=alignment_id,
+                                      fallen_class_ids=fallen_class_ids))
+    effects.extend(bardic_song_effects(core, class_levels, song=bardic_song))
     defender_level = class_levels.get('dwarven-defender', 0)
     if defender_level:
         row = progression_row(core, 'dwarven-defender', defender_level)
@@ -167,6 +172,12 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                           if a['id'] == 'diamond-soul'):
         effects.append(dict(id='class-ability:diamond-soul', operation='spell-resistance',
                             amount=10 + monk_level))
+    still_mind = next((a for a in _class(core, 'monk')['abilities'] if a['id'] == 'still-mind'), None)
+    if still_mind is not None and monk_level >= (still_mind.get('gainedLevel') or 3):
+        for effect in still_mind.get('effects') or ():
+            if effect.get('amount') and 'enchantment' in (effect.get('condition') or '').casefold():
+                effects.append(_modifier('save:will', effect['amount'],
+                                         requires={'saveAgainst': 'school:enchantment'}))
     duelist_level = class_levels.get('duelist', 0)
     if duelist_level:
         ability = next(a for a in _class(core, 'duelist')['abilities'] if a['id'] == 'improved-reaction')
@@ -367,6 +378,274 @@ def favored_enemy_count(class_levels):
     """1st level plus one more per five ranger levels (ranger table)."""
     level = class_levels.get('ranger', 0)
     return 1 + level // 5 if level else 0
+
+
+_RAGE_MISSING = object()
+
+
+def _rage_amount(rows, type_, key=None, value=None, default=_RAGE_MISSING):
+    """The typed rage row amount for one target shape; default when absent."""
+    for row in rows:
+        target = row.get('target') or {}
+        if target.get('type') != type_ or (key is not None and target.get(key) != value):
+            continue
+        return row.get('amount')
+    if default is _RAGE_MISSING:
+        raise ValueError(f'Rage row missing for target {type_}' + (f' {key}={value}' if key else ''))
+    return default
+
+
+def rage_profile(core, class_levels, *, ability_mod=None, alignment_id=None, fallen_class_ids=()):
+    """Typed rage summary for the recorded barbarian level; None without rage.
+
+    Tier bonuses come from the rage ability's Raging rows, overridden by the
+    greater-rage and mighty-rage set-rows once their levels are reached;
+    indomitable will adds an untyped enchantment-save bonus at 14th. Duration
+    and the per-level hit points follow the newly improved Constitution
+    modifier when the caller supplies base ability modifiers.
+    """
+    fallen = set(fallen_class_ids or ())
+    level = 0 if 'barbarian' in fallen else class_levels.get('barbarian', 0)
+    abilities = {ability['id']: ability for ability in _class(core, 'barbarian')['abilities']}
+    rage = abilities['rage']
+    if level < (rage.get('gainedLevel') or 1):
+        return None
+    tier = {}
+    for ability_id in ('rage', 'greater-rage', 'mighty-rage'):
+        rows = [entry for entry in (abilities.get(ability_id) or {}).get('effects') or ()
+                if entry.get('state') == 'Raging']
+        if not rows or level < (abilities[ability_id].get('gainedLevel') or 1):
+            continue
+        for key, type_, key_, value in (('strength', 'ability-score', 'ability', 'Str'),
+                                        ('constitution', 'ability-score', 'ability', 'Con'),
+                                        ('will', 'save', 'save', 'will'),
+                                        ('ac', 'armor-class', None, None)):
+            amount = _rage_amount(rows, type_, key_, value, default=None)
+            if amount is not None:
+                tier[key] = amount
+    missing = {'strength', 'constitution', 'will', 'ac'} - tier.keys()
+    if missing:
+        raise ValueError(f'Barbarian rage is missing typed rows: {sorted(missing)}')
+    indomitable = abilities.get('indomitable-will') or {}
+    will_enchantment = 0
+    if (indomitable.get('effects') or []) and level >= (indomitable.get('gainedLevel') or level + 1):
+        will_enchantment = _rage_amount(indomitable['effects'], 'save', 'save', 'will')
+    con_bonus = tier['constitution']
+    con_improvement = con_bonus // 2
+    uses_per_day = rage_uses_per_day(
+        core, {key: value for key, value in class_levels.items() if key not in fallen},
+        alignment_id=alignment_id) or 0
+    tireless = (abilities.get('tireless-rage') or {}).get('gainedLevel') or 17
+    duration_row = next((entry for entry in rage['effects'] if entry.get('stat') == 'Rage Duration'), None)
+    profile = dict(
+        strengthBonus=tier['strength'],
+        constitutionBonus=con_bonus,
+        willMoraleBonus=tier['will'],
+        acPenalty=tier['ac'],
+        willVsEnchantmentBonus=will_enchantment,
+        hitPointsPerLevel=con_improvement,
+        improvedConstitutionModifier=None,
+        durationRounds=None,
+        durationFormula=duration_row['display'] if duration_row else None,
+        usesPerDay=uses_per_day,
+        fatiguesAfterRage=level < tireless,
+        entry=rage.get('entry'),
+        restrictions=rage.get('restrictions'),
+        featRestrictions=rage.get('featRestrictions'),
+    )
+    if ability_mod is not None:
+        profile['improvedConstitutionModifier'] = (ability_mod.get('con') or 0) + con_improvement
+        profile['durationRounds'] = 3 + profile['improvedConstitutionModifier']
+    return profile
+
+
+def rage_sheet_effects(core, class_levels, *, raging=False, ability_mod=None,
+                       alignment_id=None, fallen_class_ids=()):
+    """Effect-stream modifiers for an active barbarian rage (none otherwise).
+
+    Strength/Constitution bonuses are untyped so derived stats recompute
+    attack, Fortitude and hit-point math from the improved scores; the Will
+    bonus is morale and the Armor Class penalty is untyped. Indomitable will's
+    enchantment bonus rides the saveAgainst context vocabulary. A barbarian
+    whose live alignment is lawful has lost rage entirely (lose-rage-only
+    policy), so zero uses per day suppresses the modifiers.
+    """
+    if not raging:
+        return []
+    profile = rage_profile(core, class_levels, ability_mod=ability_mod,
+                           alignment_id=alignment_id, fallen_class_ids=fallen_class_ids)
+    if profile is None or not profile['usesPerDay']:
+        return []
+    effects = [
+        _modifier('ability:str', profile['strengthBonus']),
+        _modifier('ability:con', profile['constitutionBonus']),
+        _modifier('save:will', profile['willMoraleBonus'], bonus_type='morale'),
+        _modifier('ac', profile['acPenalty']),
+    ]
+    if profile['willVsEnchantmentBonus']:
+        effects.append(_modifier('save:will', profile['willVsEnchantmentBonus'],
+                                 requires={'saveAgainst': 'school:enchantment'}))
+    return effects
+
+
+def rage_blocked_skill_ids(core):
+    """Skill ids unusable while raging, from the rage restrictions and skill keys."""
+    rage = next(ability for ability in _class(core, 'barbarian')['abilities'] if ability['id'] == 'rage')
+    restrictions = rage['restrictions']
+    blocked_keys = {key.casefold() for key in restrictions['blockedSkillAbilityKeys']}
+    allowed = set(restrictions['allowedSkillIds'])
+    blocked = set(restrictions['blockedSkillIds'])
+    return sorted(blocked | {skill['id'] for skill in core['skills']['skills']
+                             if (skill.get('keyAbility') or '').casefold() in blocked_keys
+                             and skill['id'] not in allowed})
+
+
+def rage_blocked_feat_ids(core, feat_ids):
+    """Which of the caller's owned feats are unusable while raging."""
+    rage = next(ability for ability in _class(core, 'barbarian')['abilities'] if ability['id'] == 'rage')
+    restrictions = rage['featRestrictions']
+    blocked_categories = set(restrictions['blockedFeatCategoryIds'])
+    blocked = set(restrictions['blockedFeatIds'])
+    blocked |= {key for key, feat in core['feats']['byId'].items()
+                if blocked_categories & set(feat.get('categoryIds') or [])}
+    return sorted(blocked & set(feat_ids))
+
+
+_BARDIC_SONGS = ('countersong', 'fascinate', 'inspire-courage', 'inspire-competence',
+                 'suggestion', 'inspire-greatness', 'song-of-freedom', 'inspire-heroics',
+                 'mass-suggestion')
+_SELF_SONGS = ('inspire-courage', 'inspire-greatness', 'inspire-heroics')
+
+
+def _perform_min_ranks(ability):
+    return next((gate['minRanks'] for gate in ability.get('gates') or ()
+                 if gate.get('kind') == 'skill-use' and gate.get('skillId') == 'perform'), None)
+
+
+def _song_save_rows(ability, class_level):
+    """Sheet modifier rows for one song, mapped from its typed effect targets.
+
+    A song with a magnitude ladder ('Inspire Courage Bonus' rows keyed by class
+    level) scales its shape rows — attack, damage and saves carry the ladder
+    amount at the recorded level, not the static base row's. Rows whose
+    condition spans charm and fear emit both saveAgainst variants (charm rides
+    the enchantment-school tag, fear the fear tag); 'save' rows named 'all' fan
+    out over the three saves.
+    """
+    ladder = [entry for entry in ability.get('effects') or ()
+              if entry.get('stat') == 'Inspire Courage Bonus' and _condition_level(entry) is not None]
+    magnitude_row = _row_at(ladder, class_level) if ladder else None
+    magnitude = magnitude_row.get('amount') if magnitude_row is not None else None
+    rows = [entry for entry in ability.get('effects') or ()
+            if entry.get('direction') in ('bonus', 'penalty') and entry.get('amount')]
+    effects = []
+    for row in rows:
+        target = row.get('target') or {}
+        bonus_type = row.get('bonusType')
+        amount = magnitude if magnitude is not None else row['amount']
+        if target.get('type') == 'attack':
+            effects.append(_modifier('attack', amount, bonus_type=bonus_type))
+        elif target.get('type') == 'damage':
+            effects.append(_modifier('weapon-damage', amount, bonus_type=bonus_type))
+        elif target.get('type') == 'armor-class':
+            effects.append(_modifier('ac', amount, bonus_type=bonus_type))
+        elif target.get('type') == 'save':
+            condition = row.get('condition') or ''
+            requires_variants = ({'saveAgainst': 'school:enchantment'}, {'saveAgainst': 'fear'}) \
+                if 'charm' in condition and 'fear' in condition else (None,)
+            keys = _SAVE_KEYS if target.get('save') == 'all' else (target.get('save'),)
+            for key in keys:
+                for requires in requires_variants:
+                    effects.append(_modifier('save:' + key, amount, bonus_type=bonus_type,
+                                             **({'requires': requires} if requires else {})))
+    return effects
+
+
+def bardic_music_profile(core, class_levels, *, perform_ranks=None):
+    """Typed bardic-music summary for the recorded bard level; None without a bard.
+
+    Uses per day come from the bardic-music usage record (one per bard level).
+    Each song reports level/Perform-rank availability, its target count from the
+    typed Targets ladder, the save-DC display where the song sets one, and the
+    attached duration facts. Perform ranks unknown (None) skips rank gating;
+    the caller owns the ranks.
+    """
+    level = class_levels.get('bard', 0)
+    if not level:
+        return None
+    bard = _class(core, 'bard')
+    abilities = {ability['id']: ability for ability in bard['abilities']}
+    music = abilities['bardic-music']
+    per_level = next((limit.get('perLevel') for limit in (music.get('usage') or {}).get('limits', ())
+                      if limit.get('per') == 'day' and limit.get('perLevel')), None)
+    if per_level is None:
+        raise ValueError('Bardic music usage has no typed per-level limit')
+    songs = []
+    for song_id in _BARDIC_SONGS:
+        ability = abilities[song_id]
+        min_level = ability.get('gainedLevel') or 1
+        min_ranks = _perform_min_ranks(ability)
+        level_ok = level >= min_level
+        ranks_ok = perform_ranks is None or min_ranks is None or perform_ranks >= min_ranks
+        targets_rows = [entry for entry in ability.get('effects') or () if entry.get('stat') == 'Targets']
+        target_row = _row_at(targets_rows, level) if targets_rows else None
+        if song_id == 'mass-suggestion':
+            targets = 'any number of fascinated creatures'
+        else:
+            targets = (target_row or {}).get('amount', 1)
+        save_dc = next((entry.get('display') for entry in ability.get('effects') or ()
+                        if (entry.get('target') or {}).get('type') == 'save-dc'), None)
+        courage_rows = [entry for entry in ability.get('effects') or ()
+                        if entry.get('stat') == 'Inspire Courage Bonus']
+        courage_row = _row_at(courage_rows, level) if courage_rows else None
+        songs.append(dict(
+            id=song_id,
+            name=ability['name'],
+            available=level_ok and ranks_ok,
+            levelLocked=not level_ok,
+            performRanksLocked=level_ok and not ranks_ok,
+            minimumBardLevel=min_level,
+            minimumPerformRanks=min_ranks,
+            targets=targets,
+            saveDc=save_dc,
+            duration=ability.get('duration'),
+            courageBonus=courage_row['amount'] if courage_row is not None else None,
+        ))
+    return dict(
+        bardLevel=level,
+        usesPerDay=level * per_level,
+        songs=songs,
+        bardicKnowledge=dict(
+            levelBonus=level,
+            formula=next((entry.get('display') for entry in abilities['bardic-knowledge']['effects']
+                          if entry.get('stat') == 'Bardic Knowledge Check'), None),
+            historySynergy=next((entry.get('amount') for entry in abilities['bardic-knowledge']['effects']
+                                 if entry.get('detail') == 'this check' and entry.get('amount')), None),
+        ),
+    )
+
+
+def bardic_song_effects(core, class_levels, *, song=None, perform_ranks=None):
+    """Effect-stream modifiers for the bard's own sheet while performing.
+
+    Only the three songs that can include the bard himself apply sheet
+    modifiers (inspire courage/greatness/heroics); numbers come from the typed
+    song rows so the ladder, competence and dodge/morale types all ride corpus
+    data. Level and, when the caller supplies ranks, Perform gates apply.
+    """
+    if song is None:
+        return []
+    if song not in _SELF_SONGS:
+        raise ValueError(f'{song} does not affect the bard himself')
+    level = class_levels.get('bard', 0)
+    ability = next(a for a in _class(core, 'bard')['abilities'] if a['id'] == song)
+    if level < (ability.get('gainedLevel') or 1):
+        raise ValueError(f'{song} requires bard level {ability["gainedLevel"]}')
+    min_ranks = _perform_min_ranks(ability)
+    if perform_ranks is not None and min_ranks is not None and perform_ranks < min_ranks:
+        raise ValueError(f'{song} requires {min_ranks} ranks in a Perform skill')
+    return _song_save_rows(ability, level)
+
 
 
 def _turning_rule(core):

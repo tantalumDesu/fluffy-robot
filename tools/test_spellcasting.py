@@ -5,8 +5,8 @@ from tools.effect_state import apply_spell
 from tools.level_history import replay_level_history
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
-from tools.spellcasting import (new_slots, numeric_spell_result, plan_cast, prepare_spell, slot_budget,
-                                spellcasting_levels, spend_slot)
+from tools.spellcasting import (bonus_spell_ladder, new_slots, numeric_spell_result, plan_cast,
+                                prepare_spell, slot_budget, spellcasting_levels, spend_slot)
 
 
 class SpellcastingTest(unittest.TestCase):
@@ -29,6 +29,30 @@ class SpellcastingTest(unittest.TestCase):
         self.assertEqual(slot_budget(self.core, 'wizard', 21, 30, extra_slots={10: 1})['regular', 10], 2)
         self.assertEqual(slot_budget(self.core, 'wizard', 21, 20), slot_budget(self.core, 'wizard', 20, 20))
         self.assertEqual(spellcasting_levels(self.core, replay_level_history(self.core, ['wizard'] * 21)), {'wizard': 21})
+
+    def test_bonus_spell_ladder_matches_the_corpus_table(self):
+        # 0-level never gains bonus spells; level L gains 1 + (mod - L) // 4
+        # while mod >= L; a dash (None) grants nothing at that level.
+        for modifier in range(0, 18):
+            ladder = bonus_spell_ladder(self.core, modifier)
+            for level in range(1, 10):
+                expected = 1 + (modifier - level) // 4 if modifier >= level else None
+                self.assertEqual(ladder.get(level), expected, (modifier, level))
+        self.assertEqual(bonus_spell_ladder(self.core, -1), {})
+        self.assertEqual(bonus_spell_ladder(self.core, 19)[10], 3)
+        self.assertEqual(bonus_spell_ladder(self.core, 19)[19], 1)
+        self.assertNotIn(20, bonus_spell_ladder(self.core, 19))
+
+    def test_budget_zero_and_dash_semantics(self):
+        # A 0 cell casts only bonus spells; a dash (missing key) grants no
+        # slots at that level, bonus spells included. Bard L1 1st-level spells
+        # are a dash; bard L2's are 0.
+        self.assertNotIn(('regular', 1), slot_budget(self.core, 'bard', 1, 14))
+        self.assertEqual(slot_budget(self.core, 'bard', 2, 14)['regular', 1], 1)
+        # Domain slots never receive bonus spells.
+        cleric = slot_budget(self.core, 'cleric', 3, 14)
+        self.assertEqual(cleric['regular', 1], 3)  # 2 base + 1 bonus (Wis 14)
+        self.assertEqual(cleric['domain', 1], 1)
 
     def test_prepared_slot_and_extend_effect(self):
         plan = self.plan('wizard', 'mage-armor', 16, 'extend-spell')
