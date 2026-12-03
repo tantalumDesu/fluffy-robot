@@ -9,14 +9,25 @@ This queue is ordered by expected value to routine play and implementation. **Op
 choice that can be made now; **optional** has a working fallback; **deferred** was explicitly pinned
 for later and is not a request to revisit it now. The queue separates policy choices from
 per-character or per-encounter facts, and does not treat unimplemented automation as a rules
-conflict. Previously settled rulings are recorded below rather than re-asked.
+conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-03
+after the base-class ability sweep and the bonus-spell migration: the milestone choice stands with
+sharper candidates, and the four pinned deferrals are unchanged.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
-   to develop: (a) lycanthropy/undead and form changes; (b) a named, frequently used spell or feat
-   family; or (c) item activation, crafting/creation jobs, discovery, and later item-source
-   additions. These are candidates, not a request to implement all at once. Existing source-backed
-   mechanics and deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next)
-   · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
+   to develop. The recent audits sharpen what each candidate would unblock: (a) form/template
+   machinery clears the polymorph cluster judged ambiguous for sheet effects (righteous might, iron
+   body, transformation, alter self), lycanthropy/undead templates, monk perfect self's type shift,
+   and druid elemental wild shape — with magic fang waiting one step behind on natural-weapon sheet
+   numbers; (b) a named, frequently used spell or feat family clears one of the remaining ambiguous
+   clusters — expenditure-driven one-shots (true strike, guidance), dice-based ability damage and
+   curses, or spell-level selection immunities (spell immunity, globe of invulnerability); or (c)
+   item activation, crafting/creation jobs, discovery, and later item-source additions, where the
+   known gap is now concrete: command-word activation has no timing entry in
+   `inventory.magicAccessoryTables.activationTimingByMethodId` (spell-trigger, spell-completion and
+   consumable are timed), and rage's typed restrictions already reference command-word. These are
+   candidates, not a request to implement all at once. Existing source-backed mechanics and
+   deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next) ·
+   [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
 2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
@@ -73,7 +84,9 @@ prerequisites use baseline scores. Fortification is confirmed as 25/75/100% sole
 critical/sneak-attack extra damage. A spontaneous Quicken rod retains increased casting time but
 does not provoke; it remains subject to the existing once-per-round Quicken limit. Unusual barding
 is bespoke. The eagle's training, prices and loads and the wasp/hippogriff flight speeds have been
-entered; the wasp's mount eligibility is deferred.
+entered; the wasp's mount eligibility is deferred. The spells-per-day 0-versus-dash distinction and
+the bonus-spell table are now verified against the class tables and the SRD, and slot consumption
+reads the corpus table (`bonus_spell_ladder`) rather than an inline formula.
 
 ### Current state: core ownership review
 
@@ -106,6 +119,23 @@ recent decisions.
   completed body-plan fit system; additional advancement and balance remain deferred.
 - Projection tooltips now link the aerial interaction, flight-end, baseline-feat and barding-fit
   policies; spell-casting tooltips expose the Quicken rod note.
+- Class-ability data corrections live in `organize_core`'s anchor-keyed tables (levels, states,
+  bonus types, row replacements) plus typed additions, guarded by the `audit_core` drift checks
+  (`classAbilityEffectLevelDrift`, `classAbilityEffectLevelBeyondGained`,
+  `classAbilityBonusTypeExcerptDrift`, `classAbilityCheckTargetedBonusDrift`,
+  `classAbilityPostRageStateDrift`, `bonusSpellTableFormulaDrift`) and pinned by
+  `tools/test_class_ability_corrections.py`; the 2026-12-03 base-class sweep verified all 11 base
+  classes. Notable ownership: cleric turning's Knowledge (religion) synergy is a typed check row
+  matching the `knowledge-religion-to-turning-checks` rule; monk fast movement, wholeness of body
+  and still mind (+2 Will vs enchantment) are typed, and still mind feeds `class_sheet_modifiers`;
+  fighter/wizard bonus-feat and barbarian damage-reduction ladders replace generic grant rows.
+- Bonus spells read the corpus: `slot_budget` consumes the `ability-modifiers-and-bonus-spells`
+  rule's table through `bonus_spell_ladder` — a 0 cell casts only bonus spells, a dash grants no
+  slots of that level at all, domain slots never take bonus spells — with the epic extension above
+  9th level anchored to EPIC FEATS.txt.
+- Prestige entry is enforced at the recorded class choice (`prestigeAdmissionResult`); languages are
+  tracked by source with the barbarian literacy purchase; rage and bardic music expose
+  `rage_profile`/`bardic_music_profile` through `derive_sheet`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -145,7 +175,7 @@ recent decisions.
 
 ## What to tackle next
 
-The following are earlier implementation suggestions, not additional decisions.
+The following are implementation suggestions, not additional decisions.
 
 | Priority                              | Finding                                                                                                                                                                                                         | Next step                                                                                                                                                                    |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -155,8 +185,20 @@ The following are earlier implementation suggestions, not additional decisions.
 **Prior focus: connect timing, activation and discovery.** Passive rings and immediate spell items
 are already wired. Wondrous rows link to definitions and prose, and specific cursed items can be
 granted as masked loot. Prioritize source-backed trigger and timing gaps over treating a catalogue
-entry as an automatic grant. See [activation design](magic-item-activation-design.md) and
+entry as an automatic grant. The concrete known gap is command-word activation timing. See
+[activation design](magic-item-activation-design.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
+
+Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
+each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
+
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prestige-class ability sweep** | The base sweep's tooling is built and 14 prestige classes remain. Entry requirements are already enforced; this pass is about feature rows and consumers. Known untyped: dwarven-defender defensive stance (reuses the rage state machinery), improved uncanny dodge for the assassin, shadowdancer and dwarven defender (extend the typed flank-denial rows the base sweep added), duelist canny defense, blackguard command undead, arcane-archer enhance/imbue arrow, and the thaumaturgist planar-cohort ladder. |
+| **Epic class ability sweep**     | Epic continuations already contribute table columns (epic-monk AC/speed). Verify epic-side abilities and gates against the EPIC \*.txt prose the same way, including epic rage and epic bard song scaling.                                                                                                                                                                                                                                                                                                           |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                                                                                                |
+| **Spell and feat families**      | Unchanged finding above; the unblocked clusters are expenditure-driven one-shots (true strike, guidance), natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses.                                                                                                                                                                                                                                                                                                                  |
+| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method.                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -834,6 +876,52 @@ authoritative and is what the sheet consumes), and the monk table's speed column
 bonus ladder, so epic continuation rows extend it directly. Epilogue for completeness: epic classes
 contribute their own progression columns (epic-monk AC/speed) through the same table path, and
 prestige entry requirements are enforced by `record_level_choices` per the prior audit note.
+
+#### Base-class ability sweep (2026-12-03)
+
+All 11 base classes' abilities were re-checked against their prose, following the same
+correction-table pattern. The spells-per-day sweep verified all 140 rows cell by cell against the
+class tables (bard, cleric, druid, sorcerer, wizard, paladin, ranger): a 0 cell casts only bonus
+spells from a high ability modifier, a dash grants no spells of that level including bonus spells,
+and the cleric 'N+M' cells split into N regular plus M domain slots — no transcription mismatches,
+so the corpus needed no slot corrections.
+
+Row corrections, each anchored to its source sentence: the cleric's Knowledge (religion) turning
+synergy became a typed check row (target `check:turning`, scoped to undead, gated on 5+ ranks)
+replacing a bonus-typed formula row, matching the `knowledge-religion-to-turning-checks` rule; the
+paladin's turn-undead row now states it turns as a cleric of three levels lower instead of "uses
+class level", its smite keeps the prose's single Charisma-bonus attack row, both special-mount
+penalty rows carry the thirty-day mourning condition, and an impossible "spontaneous conversion" row
+was removed (PALADIN.txt states she cannot spontaneously cast); the monk's fast-movement pointer
+became a typed enhancement ladder (+10 ft per three monk levels, 3rd through 18th), with wholeness
+of body typed (2 × monk level per day) and still mind wired into `class_sheet_modifiers` (+2 Will
+against enchantment-school effects); the fighter and wizard generic bonus-feat grants became real
+ladders (fighter at 1, 2, 4 … 20; wizard at 5, 10, 15 and 20 with the metamagic/item-creation/Spell
+Mastery choice); the barbarian's damage-reduction rows are a typed 1/— through 5/— ladder at
+7/10/13/16/19 replacing two stale rows; the druid and ranger wild-empathy −4 penalty rows are scoped
+to magical beasts of Intelligence 1–2; the ranger gained the favored-enemy +2-to-one-enemy
+increments at 5/10/15/20; the rogue's sneak-attack immunity row targets critical hits (its display
+was mangled prose), opportunist is typed at once per round, and improved-uncanny-dodge carries
+"cannot be flanked" plus the four-more-rogue-levels sneak-attack denial for the rogue (8th) and
+barbarian (5th); the sorcerer and wizard familiar death save kept its single conditioned row (DC 15
+Fortitude, familiar dies or is dismissed) with the unconditioned duplicate removed; monk bonus-feat
+rows carry their choice levels (Combat Reflexes and Deflect Arrows at 2nd, Improved Disarm and
+Improved Trip at 6th).
+
+`slot_budget` no longer computes bonus spells inline: `bonus_spell_ladder` reads the
+`ability-modifiers-and-bonus-spells` rule's table, `bonusSpellTableFormulaDrift` checks every row
+against 1 + (modifier − level) / 4 with level 0 excluded and score below 10 unable to cast, and the
+rule's `epicExtension` (EPIC FEATS.txt, Improved Spell Capacity prose) continues the progression for
+spell levels above 9th and modifiers above the table's +17 last row. The sweep is pinned by
+`tools/test_class_ability_corrections.py` and the slot semantics by `test_spellcasting.py` (0 casts
+only bonus spells — bard 2 with Cha 14; a dash grants nothing — bard 1 with Cha 14; domain slots
+never take bonus spells).
+
+Recorded, not fixed: some base-class abilities still carry no typed rows (monk slow fall — the
+amounts live in the class table's special column — empty body's ethereal jaunt, timeless body,
+tongue of the sun and moon, and the always-on druid and ranger movement abilities). They are
+prose-anchored descriptions, not known errors, and typing them is follow-up data work. The cleric's
+inflict-side spontaneous casting for evil clerics is the same kind of follow-up.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
