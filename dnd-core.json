@@ -173171,6 +173171,111 @@
           }
         }
       ],
+      "blur": [
+        {
+          "operation": "defensive-concealment",
+          "applicationMode": "adjudicate",
+          "missChancePercent": 20,
+          "suppressedByTrueSeeing": true,
+          "ignoredWhenAttackerCannotSee": true,
+          "id": "blur:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blur"
+          }
+        }
+      ],
+      "displacement": [
+        {
+          "operation": "defensive-concealment",
+          "applicationMode": "adjudicate",
+          "missChancePercent": 50,
+          "suppressedByTrueSeeing": true,
+          "totalConcealmentLike": true,
+          "targetableNormally": true,
+          "id": "displacement:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Displacement"
+          }
+        }
+      ],
+      "entropic-shield": [
+        {
+          "operation": "defensive-concealment",
+          "applicationMode": "adjudicate",
+          "missChancePercent": 20,
+          "attackKinds": [
+            "ranged"
+          ],
+          "requiresAttackRoll": true,
+          "id": "entropic-shield:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Entropic Shield"
+          }
+        }
+      ],
+      "obscuring-mist": [
+        {
+          "operation": "defensive-concealment",
+          "applicationMode": "adjudicate",
+          "distanceBands": [
+            {
+              "withinFt": 5,
+              "missChancePercent": 20
+            },
+            {
+              "beyondFt": 5,
+              "missChancePercent": 50,
+              "totalConcealment": true
+            }
+          ],
+          "obscuresSightBeyondFt": 5,
+          "windDispersalRounds": {
+            "moderate": 4,
+            "strong": 1
+          },
+          "burnedAwayBySpellIds": [
+            "fireball",
+            "flame-strike",
+            "wall-of-fire"
+          ],
+          "functionsUnderwater": false,
+          "id": "obscuring-mist:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Obscuring Mist"
+          }
+        }
+      ],
       "cause-fear": [
         {
           "operation": "condition-delivery",
@@ -333738,6 +333843,55 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blur/blur:1": {
+        "title": "Blur:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blur/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blur/0/source"
+      },
+      "effects.spellEffectsBySpellId/blur/blur:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blur/0/duration"
+      },
+      "effects.spellEffectsBySpellId/displacement/displacement:1": {
+        "title": "Displacement:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/displacement/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/displacement/0/source"
+      },
+      "effects.spellEffectsBySpellId/displacement/displacement:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/displacement/0/duration"
+      },
+      "effects.spellEffectsBySpellId/entropic-shield/entropic-shield:1": {
+        "title": "Entropic shield:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entropic-shield/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/entropic-shield/0/source"
+      },
+      "effects.spellEffectsBySpellId/entropic-shield/entropic-shield:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entropic-shield/0/duration"
+      },
+      "effects.spellEffectsBySpellId/obscuring-mist/obscuring-mist:1": {
+        "title": "Obscuring mist:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscuring-mist/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/obscuring-mist/0/source"
+      },
+      "effects.spellEffectsBySpellId/obscuring-mist/obscuring-mist:1/windDispersalRounds": {
+        "title": "Wind dispersal rounds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscuring-mist/0/windDispersalRounds"
+      },
+      "effects.spellEffectsBySpellId/obscuring-mist/obscuring-mist:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscuring-mist/0/duration"
       },
       "effects.spellEffectsBySpellId/cause-fear/cause-fear:1": {
         "title": "Cause fear:1",

@@ -152,6 +152,49 @@ def act_normally_chance(effects):
                  and choice_gates_match(effect, params)), 0)
 
 
+def defensive_concealment(effects, *, attack_kind=None, distance_ft=None,
+                          attacker_sees=True, true_seeing=False, underwater=False):
+    """Highest miss-chance percent defending against one identified attack.
+
+    Reads adjudicate-mode `defensive-concealment` rows directly. Miss chances
+    never stack, so the single highest applicable grant is the answer. Ranged
+    rows need the attack kind and distance-banded rows (obscuring mist) need
+    the distance — a missing fact fails closed. True seeing suppresses the
+    grants that say so; an attacker that cannot see the subject ignores blur;
+    spells that do not function underwater (obscuring mist) contribute nothing
+    there.
+    """
+    best = 0
+    for effect, _ in effects:
+        if effect.get('operation') != 'defensive-concealment':
+            continue
+        if underwater and effect.get('functionsUnderwater') is False:
+            continue
+        if effect.get('suppressedByTrueSeeing') and true_seeing:
+            continue
+        if effect.get('ignoredWhenAttackerCannotSee') and not attacker_sees:
+            continue
+        kinds = effect.get('attackKinds')
+        if kinds is not None:
+            if attack_kind is None:
+                raise ValueError('Identify the incoming attack kind')
+            if attack_kind not in kinds:
+                continue
+        bands = effect.get('distanceBands')
+        if bands is not None:
+            if distance_ft is None:
+                raise ValueError('Supply the distance to the attacker')
+            if distance_ft < 0:
+                raise ValueError('Distance must be nonnegative')
+            band = next(b for b in bands
+                        if (distance_ft <= b['withinFt'] if 'withinFt' in b
+                            else distance_ft > b['beyondFt']))
+            best = max(best, band['missChancePercent'])
+            continue
+        best = max(best, effect['missChancePercent'])
+    return best
+
+
 def equipment_enhancement_total(effects, instance_id, kinds):
     """Highest spell-granted enhancement targeting one equipment instance.
 
@@ -339,6 +382,39 @@ def catalogs(spells, feats, skills):
         operation='globe-invulnerability', applicationMode='adjudicate',
         spellLevelMax=4, levelRule='use the level appropriate to the caster',
         suppressesEnteringEffects=True, areaSemantics='caller-adjudicated')])
+    # Defensive concealment: miss-chance grants the attack resolver consumes;
+    # concealment is not a sheet number, so these are adjudicate rows read by
+    # defensive_concealment. Miss chances never stack (combat catalog's
+    # concealment row: stacks=False) — the caller uses the single highest
+    # applicable grant. See invisibility does not counteract blur; only true
+    # seeing suppresses it, and an attacker that cannot see the subject
+    # ignores the spell (their own unseen-opponent penalties live elsewhere).
+    # Displacement is total-concealment-like but targetable normally. Entropic
+    # shield deflects only ranged attacks for which the attacker rolls.
+    # Obscuring mist bands by distance, obscures all sight including
+    # darkvision beyond 5 feet, disperses in the wind table's rounds (strong
+    # wind 1, moderate 4), burns away under the named fiery spells, and does
+    # not function underwater; the caller ends the instance on dispersal.
+    # Canon: SPELLBOOK.txt.
+    spell('blur', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=20, suppressedByTrueSeeing=True,
+        ignoredWhenAttackerCannotSee=True)])
+    spell('displacement', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=50, suppressedByTrueSeeing=True, totalConcealmentLike=True,
+        targetableNormally=True)])
+    spell('entropic-shield', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=20, attackKinds=['ranged'], requiresAttackRoll=True)])
+    spell('obscuring-mist', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        distanceBands=[dict(withinFt=5, missChancePercent=20),
+                       dict(beyondFt=5, missChancePercent=50, totalConcealment=True)],
+        obscuresSightBeyondFt=5,
+        windDispersalRounds={'moderate': 4, 'strong': 1},
+        burnedAwayBySpellIds=['fireball', 'flame-strike', 'wall-of-fire'],
+        functionsUnderwater=False)])
     # Condition spells: the conditions are fully typed, so the spell wiring is
     # the save plus the condition instance its outcome attaches. Fear-family
     # rows carry effectFamily so remove fear's suppression and dispel match;
