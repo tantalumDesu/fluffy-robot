@@ -173099,6 +173099,125 @@
           }
         }
       ],
+      "cause-fear": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "hitDiceMaximum": 5,
+          "effectFamily": "fear",
+          "outcomes": {
+            "failed": {
+              "conditionId": "frightened",
+              "durationRoundsDice": "1d4"
+            },
+            "saved": {
+              "conditionId": "shaken",
+              "durationRounds": 1
+            }
+          },
+          "countersAndDispels": [
+            "remove-fear"
+          ],
+          "id": "cause-fear:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cause Fear"
+          }
+        }
+      ],
+      "doom": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "effectFamily": "fear",
+          "outcomes": {
+            "failed": {
+              "conditionId": "shaken",
+              "durationMinutesPerCasterLevel": 1
+            }
+          },
+          "id": "doom:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Doom"
+          }
+        }
+      ],
+      "blindness-deafness": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "dismissible": true,
+          "choiceFields": [
+            "conditionId"
+          ],
+          "choiceValues": {
+            "conditionId": [
+              "blinded",
+              "deafened"
+            ]
+          },
+          "outcomes": {
+            "failed": {
+              "conditionId": "$conditionId",
+              "permanent": true
+            }
+          },
+          "id": "blindness-deafness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blindness/Deafness"
+          }
+        }
+      ],
+      "fear": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "effectFamily": "fear",
+          "outcomes": {
+            "failed": {
+              "conditionId": "panicked",
+              "durationRoundsPerCasterLevel": 1
+            },
+            "saved": {
+              "conditionId": "shaken",
+              "durationRounds": 1
+            }
+          },
+          "id": "fear:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fear"
+          }
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -223085,7 +223204,7 @@
                 "line": 209
               },
               "spellId": "cause-fear",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "ghoul-touch": {
               "name": "Ghoul touch",
@@ -333514,6 +333633,95 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/break-enchantment/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cause-fear/cause-fear:1": {
+        "title": "Cause fear:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cause-fear/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cause-fear/0/source"
+      },
+      "effects.spellEffectsBySpellId/cause-fear/cause-fear:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cause-fear/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/cause-fear/cause-fear:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cause-fear/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/cause-fear/cause-fear:1/outcomes/saved": {
+        "title": "Saved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cause-fear/0/outcomes/saved"
+      },
+      "effects.spellEffectsBySpellId/doom/doom:1": {
+        "title": "Doom:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/doom/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/doom/0/source"
+      },
+      "effects.spellEffectsBySpellId/doom/doom:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/doom/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/doom/doom:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/doom/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/doom/doom:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/doom/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blindness-deafness/blindness-deafness:1": {
+        "title": "Blindness deafness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blindness-deafness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blindness-deafness/0/source"
+      },
+      "effects.spellEffectsBySpellId/blindness-deafness/blindness-deafness:1/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blindness-deafness/0/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/blindness-deafness/blindness-deafness:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blindness-deafness/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/blindness-deafness/blindness-deafness:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blindness-deafness/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/blindness-deafness/blindness-deafness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blindness-deafness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fear/fear:1": {
+        "title": "Fear:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fear/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fear/0/source"
+      },
+      "effects.spellEffectsBySpellId/fear/fear:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fear/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/fear/fear:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fear/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/fear/fear:1/outcomes/saved": {
+        "title": "Saved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fear/0/outcomes/saved"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

@@ -180,7 +180,12 @@ def catalogs(spells, feats, skills):
         timing = record['timing']['duration']
         derived = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
                    if field in timing}
-        if 'unit' not in derived:
+        if duration is False:
+            # Caller asserts the row is never applied as a spell instance
+            # (adjudicate-only deliveries); its duration lives in the outcome
+            # data instead.
+            duration = None
+        elif 'unit' not in derived:
             if duration is None:
                 # Instantaneous and permanent spells carry no expiry math; the
                 # kind rides the row so apply_spell treats them accordingly.
@@ -311,6 +316,32 @@ def catalogs(spells, feats, skills):
         freesFrom=['enchantment', 'transmutation', 'curse'],
         casterLevelCheckDice='1d20', casterLevelCheckCap=15, dcBase=11,
         cursedItemDc=25, nondispellableSpellMaxLevel=5)])
+    # Condition spells: the conditions are fully typed, so the spell wiring is
+    # the save plus the condition instance its outcome attaches. Fear-family
+    # rows carry effectFamily so remove fear's suppression and dispel match;
+    # durations keep their canon units and the delivery module converts to
+    # seconds. Canon: SPELLBOOK.txt.
+    spell('cause-fear', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', hitDiceMaximum=5, effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='frightened', durationRoundsDice='1d4'),
+                      saved=dict(conditionId='shaken', durationRounds=1)),
+        countersAndDispels=['remove-fear'])], duration=False)
+    spell('doom', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='shaken', durationMinutesPerCasterLevel=1)))])
+    spell('blindness-deafness', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', dismissible=True,
+        choiceFields=['conditionId'],
+        choiceValues={'conditionId': ['blinded', 'deafened']},
+        outcomes=dict(failed=dict(conditionId='$conditionId', permanent=True)))])
+    spell('fear', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='panicked', durationRoundsPerCasterLevel=1),
+                      saved=dict(conditionId='shaken', durationRounds=1)))], duration=False)
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
