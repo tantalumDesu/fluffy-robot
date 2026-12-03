@@ -13,7 +13,8 @@ def application_mode(effect):
     if operation == 'modifier' and isinstance(effect.get('statId'), str) and 'amount' in effect:
         return 'recipient-sheet'
     if operation in ('size-change', 'movement-enhancement', 'temporary-hp', 'equipment-enhancement',
-                     'equipment-threat-range', 'energy-resistance', 'spell-resistance', 'damage-reduction'):
+                     'equipment-threat-range', 'energy-resistance', 'spell-resistance', 'damage-reduction',
+                     'aerial-movement-mode'):
         return 'recipient-sheet'
     return 'adjudicate'
 

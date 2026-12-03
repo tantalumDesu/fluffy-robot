@@ -30,6 +30,12 @@ class FeatSelectionTest(unittest.TestCase):
         self.assertEqual(self.status('power-attack', {'feats': []}), 'needs-review')
         self.assertEqual(self.status('improved-familiar', {'feats': []}), 'needs-review')
 
+    def test_baseline_score_takes_precedence_over_effective(self):
+        self.assertEqual(self.status('power-attack', {'feats': [], 'baselineAbilityScores': {'str': 12},
+                                                      'abilityScores': {'str': 16}}), 'ineligible')
+        self.assertEqual(self.status('power-attack', {'feats': [], 'baselineAbilityScores': {'str': 13},
+                                                      'abilityScores': {'str': 10}}), 'eligible')
+
     def test_targeted_prerequisites_and_repeatability(self):
         snapshot = {'feats': [{'featId': 'spell-focus', 'choices': {'schoolId': 'evocation'}}],
                     'validChoiceIdsByKey': {'schoolId': ['evocation', 'illusion']}}

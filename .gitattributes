@@ -1,0 +1,2 @@
+# Canon tables and parser line references use UTF-8 text with LF line endings.
+/*.txt text eol=lf

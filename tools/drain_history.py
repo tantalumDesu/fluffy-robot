@@ -350,14 +350,14 @@ def derive_level_loss_sheet(core, character, race_id, *, now=None, **sheet_optio
     class_features = feature_snapshot(core, projected['history'], owned_feats=active_feats,
                                       feats_by_id=core['feats']['byId'])
     class_features.update(feats=active_feats,
-                          abilityScores=projected['abilityScores'],
+                          abilityScores=projected['abilityScores'], baselineAbilityScores=projected['abilityScores'],
                           skillRanks=projected['skillRanks'],
                           classLevels=projected['history']['classLevels'],
                           baseAttackBonus=projected['history']['classBaseCombat']['bab'])
     # Domain bonus feats are explicitly granted; their ordinary prerequisites
     # do not negate that grant. An inactive domain is not a prerequisite source.
     ordinary_feats = [pick for pick in active_feats if not str(pick.get('source', '')).startswith('domain:')]
-    sheet['featPrerequisiteAudit'] = audit_owned_feats(core['feats']['byId'], ordinary_feats, class_features)
+    sheet['featPrerequisiteAudit'] = audit_owned_feats(core['feats']['byId'], ordinary_feats, class_features, policy=core['feats']['prerequisitePolicy'])
     sheet['featPrerequisiteAudit'].extend(dict(featId=pick['featId'], choices=dict(pick.get('choices') or {}),
                                                status='eligible', failed=[], needsReview=[], source=pick['source'],
                                                grantedWithoutPrerequisites=True)

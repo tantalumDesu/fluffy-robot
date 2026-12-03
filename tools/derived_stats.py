@@ -2,6 +2,8 @@
 from functools import partial
 from fractions import Fraction
 
+from .tactical_speed import reduced_speed
+from .aerial_modes import project_aerial_modes
 from .condition_rules import condition_policies, condition_state, expand_conditions
 from .companion_sheet import apply_active_conditions, project_creature, stat_block
 from .creature_roles import resolve_creature_option
@@ -49,7 +51,7 @@ SHEET_INPUT_KEYS = (
     'confirmed_pounce', 'mount_link', 'draft_links', 'animal_companion_state',
     'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
     'inventory_state', 'actor_id', 'skill_tool_uses',
-    'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats',
+    'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -66,7 +68,7 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             paladin_mount_state=None, game_seconds=0, day_id=0,
                             fallen_class_ids=(), inventory_state=None, actor_id=None,
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
-                            natural_form_source_attack_feats=None)
+                            natural_form_source_attack_feats=None, aerial_context=None)
 
 
 def sheet_inputs(**kwargs):
@@ -102,7 +104,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      available_natural_form_ids, natural_forms_by_id, confirmed_pounce, mount_link, draft_links,
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
-     fly_maneuverability, domains, natural_form_source_attack_feats) = (merged[key] for key in SHEET_INPUT_KEYS)
+     fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -329,6 +331,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     tower_proficient |= 'tower-shield-proficiency' in owned_feats
     base_speed = race['speed']['landFeet']
     speed_candidates = [base_speed] if base_speed is not None else []
+    speed_reduction_tables = []
     dwarf_style = {(kind, band) for rule in race['speed']['exceptions'] for kind in ('load', 'armor')
                    for band in rule.get(kind, [])}
     fits = []
@@ -336,6 +339,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     equipment_core = dict(core, inventory=dict(core['inventory'], itemsById=items))
     slots = allocate_slots(equipment_core, equipped)
     context = dict(attack_context or {})
+    if 'pinned' in active_conditions and ('attackerIsPinner' not in context or 'incomingAttackKind' not in context):
+        review.append('pinned-defense-requires-attacker-context')
     feat_ids = set(feat_ids)
     weapons = []
     worn_armor = []
@@ -420,6 +425,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
             speed_candidates.append(reduced)
+        if item['kind'] == 'armor' and band in ('medium', 'heavy') and ('armor', band) not in dwarf_style:
+            speed_reduction_tables.append(item['speedByBaseFt'])
     # Spell-granted defenses fold into the same ratings gear traits use (max, never stack).
     for energy, amount in energy_resistance_totals(effects).items():
         item_defenses['energyResistance'][energy] = max(item_defenses['energyResistance'].get(energy, 0), amount)
@@ -447,6 +454,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         caps.append(load['maxDexBonus'])
     if ('load', load_band) not in dwarf_style and str(base_speed) in load.get('speedByBaseFt', {}):
         speed_candidates.append(load['speedByBaseFt'][str(base_speed)])
+    if load_band in ('medium', 'heavy') and ('load', load_band) not in dwarf_style:
+        speed_reduction_tables.append(load['speedByBaseFt'])
     # Gated class-ability and racial numbers: the armor/load facts the gates need
     # are final here, before saves, natural armor, and AC consume the effects.
     armor_categories = [item['category'].lower().split()[0] for item in worn_armor]
@@ -637,13 +646,15 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                        stacking='highest-same-type'), params))
         return bonus_total(stat, augmented)
 
+    speed_policy = core['mechanics']['tacticalGroundMovement']['speedAdjustment']
     speed = min(speed_candidates) if speed_candidates else None
     speed_bonus = movement_bonus('land', base_speed) if base_speed is not None else 0
-    if speed_bonus and speed is not None:
-        if speed == base_speed:
-            speed += speed_bonus
+    if speed is not None:
+        adjusted = max(0, base_speed + speed_bonus)
+        if speed_reduction_tables:
+            speed = min(adjusted, *(reduced_speed(adjusted, table, speed_policy) for table in speed_reduction_tables))
         else:
-            review.append('enhanced-speed-with-armor-or-load-needs-review')
+            speed = adjusted
     # Other movement modes come from the caller's confirmed natural speeds; armor
     # and load reductions stay land-only. Mode modifiers are additive buffs.
     speeds = {} if speed is None else {'land': speed}
@@ -669,6 +680,17 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             value = (entry['speedFt'] if isinstance(entry, dict) else entry) / 2
             value = int(value) if value.is_integer() else value
             speeds[key] = dict(entry, speedFt=value) if isinstance(entry, dict) else value
+    aerial_armor_bands = [entry['effectiveArmorBand'] for entry in worn_equipment if entry['kind'] == 'armor']
+    armor_band = ('heavy' if 'heavy' in aerial_armor_bands else 'medium' if 'medium' in aerial_armor_bands
+                  else 'light' if 'light' in aerial_armor_bands else 'none')
+    air_walk_speed = speed
+    aerial_modes = project_aerial_modes(effects, core=core, land_speed=air_walk_speed, natural_flight=speeds.get('fly'),
+        armor_band=armor_band, load_band=load_band, flags=flags,
+        fly_bonus=lambda base: movement_bonus('fly', base), context=aerial_context)
+    if 'air-walk' in aerial_modes and air_walk_speed is None:
+        aerial_modes['air-walk'].setdefault('needsReview', []).append('Confirm the effective land speed for Air Walk')
+    if any(mode.get('needsReview') for mode in aerial_modes.values()):
+        review.append('aerial-movement-needs-review')
     if skill_ranks is not None:
         for key in skill_ranks:
             skill_definition(core, key)
@@ -905,6 +927,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 conditionFlags=sorted(flags), size=profile['sizeId'], reachFt=profile['reachFt'], abilityScores=abilities, abilityModifiers=ability_mod, ac=ac, saves=saves,
                 weaponFocusChoices=focus_choices, weaponFocusGrants=focus_grants, grappleBonus=grapple,
                 specialAttackModifiers=focused_specials,
+                disarmDefenseModifier=bonus_total('disarm-defense', effects, context),
                 spellFocusChoices={key: school_choices(core, key, feat_choices)
                                    for key in ('spell-focus', 'greater-spell-focus')},
                 spellFocusGrants=focus_grants_for_sheet(core, feat_choices), knownSpells=known_spells, familiarSpellGrants=familiar_spells, familiarSpellChoices=familiar_options,
@@ -915,7 +938,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 purchasedLanguages=sorted(k.split(':', 1)[1] for k, ranks in (skill_ranks or {}).items()
                                           if k.startswith('speak-language:') and ranks >= 1), toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 senses=senses, situationalBonuses=class_situational_rows,
-                landSpeedFt=speed, speedsById=speeds, armorCheckPenalty=check_penalty,
+                landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)
                                for stat, value in ability_mod.items()},
                 damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr, *spell_dr]),

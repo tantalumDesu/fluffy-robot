@@ -1,36 +1,36 @@
 IMPROVED FAMILIARS
-These familiars require the Improved Familiar feat. 
+These familiars require the Improved Familiar feat.
 
 Familiar	Alignment	Minimum Effective Arcane Caster Level	Minimum BAB
-Air elemental, small	N	5	— 
-Badger	N	3	— 
-Blink dog	LG	5 	5
+Air elemental, small	N	5	—
+Badger	N	3	—
+Blink dog	LG	5	5
 Fire elemental, small	N	5	
-Formian worker	LN	7	— 
+Formian worker	LN	7	—
 Hell hound	LE	5	5
 Hippogriff	N	7	7
 Howler	CE	7	7
-Krenshar	N	3	— 
-Mephit, Air	N	7	— 
-Mephit, Dust	N	7	— 
-Mephit, Earth	N	7	— 
-Mephit, Fire	N	7	— 
-Mephit, Ice	N	7	— 
-Mephit, Magma	N	7	— 
-Mephit, Ooze	N	7	— 
-Mephit, Salt	N	7	— 
-Mephit, Steam	N	7	— 
-Mephit, Water	N	7	— 
-Monstrous centipede, small	N	2	— 
-Monstrous scorpion, small	N	3	— 
-Monstrous spider, small	N	4	— 
-Pseudodragon	NG	7	— 
-Quasit	CE	7	— 
-Shocker lizard	N	5	— 
-Stirge	N	5	— 
-Vargouille (without kiss)	NE	6	— 
-Viper, medium	N	3	— 
-Water elemental, small	N	5	— 
+Krenshar	N	3	—
+Mephit, Air	N	7	—
+Mephit, Dust	N	7	—
+Mephit, Earth	N	7	—
+Mephit, Fire	N	7	—
+Mephit, Ice	N	7	—
+Mephit, Magma	N	7	—
+Mephit, Ooze	N	7	—
+Mephit, Salt	N	7	—
+Mephit, Steam	N	7	—
+Mephit, Water	N	7	—
+Monstrous centipede, small	N	2	—
+Monstrous scorpion, small	N	3	—
+Monstrous spider, small	N	4	—
+Pseudodragon	NG	7	—
+Quasit	CE	7	—
+Shocker lizard	N	5	—
+Stirge	N	5	—
+Vargouille (without kiss)	NE	6	—
+Viper, medium	N	3	—
+Water elemental, small	N	5	—
 Winter wolf	NE	7	7
 Worg	NE	3	3
 
@@ -467,7 +467,7 @@ Hit Dice
 Initiative
     +2
 Speed
-    Land 50 ft
+    Land 50 ft, Fly 100 ft (average)
 Armor Class
     15, touch 11, flat-footed 13
 Base Attack / Grapple

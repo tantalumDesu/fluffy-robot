@@ -203,8 +203,30 @@ def ground_movement():
     heading = 'TACTICAL GROUND MOVEMENT'
     text = lines(file)
     start, end = text.index(heading), text.index('TACTICAL AERIAL MOVEMENT')
+    ruling_file = 'RULES.txt'
+    ruling = lines(ruling_file)
+    table_start = ruling.index('CAMPAIGN SPEED REDUCTION TABLE')
+    table_end = ruling.index('FLIGHT SPELL INTERACTIONS (CAMPAIGN RULING)', table_start)
+    formula = ('Multiply the enhanced base speed by two-thirds and round up to the next 5 feet. '
+               'A reduction cannot increase the speed. This rule extends beyond the examples in the table.')
+    if formula not in ruling[table_start:table_end]:
+        raise ValueError('Campaign speed reduction formula changed; update its typed policy')
+    speed_rows = {}
+    for row in ruling[table_start:table_end]:
+        if match := re.fullmatch(r'(\d+)\t(\d+)', row):
+            base, reduced = map(int, match.groups())
+            if base in speed_rows or reduced != min(base, 5 * ((2 * base + 14) // 15)):
+                raise ValueError('Invalid campaign speed reduction table')
+            speed_rows[base] = reduced
+    if set(speed_rows) != set(range(5, 101, 5)):
+        raise ValueError('Incomplete campaign speed reduction table')
     return dict(source=source(file, line=start + 1, endLine=end),
                 adjudicationText='\n'.join(text[start + 1:end]).strip(),
+                speedAdjustment=dict(modifiersBeforeArmorAndLoad=True, unsupportedRate='campaign-reduction',
+                    fallbackReduction=dict(numerator=2, denominator=3, roundUpToFt=5,
+                        cannotIncreaseSpeed=True, speedByBaseFt={str(k): v for k, v in speed_rows.items()},
+                        source=source(ruling_file, line=table_start + 1, endLine=table_end)),
+                    source=source(file, line=next(i for i, row in enumerate(text, 1) if row.startswith('Bonuses to Speed:')))),
                 squareFt=5, diagonals=dict(alternatingSquareCosts=[1, 2], mayCutBlockingCorners=False),
                 occupiedSquares=dict(allowFriendlyTransit=True, allowFriendlyTransitOnCharge=False,
                     allowHelplessTransit=True, helplessObstacleCostSquares=2,
@@ -238,7 +260,12 @@ def aerial_movement():
             turnAfterMovement=turn(after_move), turnInPlace=turn(in_place), maximumTurnDegrees=measure(max_turn),
             upAngleDegrees=measure(up), upSpeedMultiplier=up_speed, downAngleDegrees=measure(down),
             downSpeedMultiplier=int(down_speed), levelDistanceAfterDescentFt=int(level), source=source(file, line=line))
+    rule = lines('RULES.txt').index('FLIGHT SPELL INTERACTIONS (CAMPAIGN RULING)') + 1
     return dict(maxLoadBand='light', runRequiresStraightLine=True, maneuverabilityById=by_grade,
+                spellModeInteraction=dict(modesRemainSeparate=True, addSpeeds=False,
+                    hasteAppliesToEach=True, allowUsableAlternateOnEnd=True,
+                    antimagicSuppressesMagicalAlternatives=True,
+                    source=source('RULES.txt', line=rule)),
                 dive=dict(minDistanceFt=30, minDescentFt=10, naturalAttackIds=['claw', 'talon'], damageMultiplier=2),
                 stall=dict(initialFallFt=150, subsequentFallFt=300, recoverySaveId='ref', recoveryDc=20),
                 source=source(file, heading=heading))
@@ -559,7 +586,12 @@ def paladin_mount_service():
     call_line, call = extract(r'^Once per day, as a (full-round) action,.*? (\d+) hours per paladin level;.*?as a (free) action')
     death_line, death = extract(r'^Should the paladin.s mount die.*?for (thirty) days.*?takes a (-\d+) penalty')
     recovery_line, _ = extract(r'^Special Mount Recovery \(Campaign Rule\): Dismissal or expiry clears')
-    return dict(minimumPaladinLevel=int(gate[1]), callsPerDay=1, callAction=call[1],
+    roles = lines('CREATURE ROLES.txt')
+    ruling_line, = (i for i, row in enumerate(roles, 1) if row.startswith('Campaign ruling: Any creature flagged as a mount'))
+    return dict(alternateCandidates=dict(anyMountFlagged=True, requiresDmApproval=True,
+                    advancementAndBalance='deferred-unless-profile-confirmed',
+                    source=source('CREATURE ROLES.txt', line=ruling_line)),
+                minimumPaladinLevel=int(gate[1]), callsPerDay=1, callAction=call[1],
                 hoursPerPaladinLevel=int(call[2]), dismissAction=call[3],
                 deathLockoutDays={'thirty': 30}[death[1]], deathAttackDamagePenalty=int(death[2]),
                 source=source(file, line=call_line), featureSource=source(file, line=feature_line),
@@ -761,7 +793,7 @@ def build(old):
         'spell-knowledge': dict(spellsPerPick=2, anyArcaneList=True, grantsSlots=False,
                                 automaticInscriptionForWizardTrack=True, preferReceivingListLevel=True),
     }
-    groups['magic']['metamagicByFeatId'] = metamagic_catalog(feat_records)
+    groups['magic']['metamagicByFeatId'] = metamagic_catalog(feat_records, lines, source)
     groups['mechanics']['timing'] = timing_catalog(source)
     groups['mechanics']['timing'].update(timing_audit_catalog(lines, source, slug, classes, spells))
     groups['magic']['spellRecoveryByClassId'] = {
@@ -1102,6 +1134,10 @@ def build(old):
             definition['defaultTrickSourcesById'] = trick_sources
         if paladin != 'no':
             definition['paladinMountRequiresApproval'] = paladin == 'approval'
+        elif mount == 'yes':
+            definition['roleFlags'].append('paladin-mount')
+            definition['paladinMountRequiresApproval'] = True
+            definition['paladinMountAdvancementNeedsReview'] = True
         assigned.add(definition_id)
     for item in items.values():
         key = item.get('creatureId')
@@ -1123,7 +1159,10 @@ def build(old):
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
-    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories},
+    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
+                         'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
+                             explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
+                             source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),

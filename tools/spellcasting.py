@@ -33,9 +33,15 @@ METAMAGIC = {
 }
 
 
-def metamagic_catalog(feats):
+def metamagic_catalog(feats, lines, source):
     result = {key: dict(slotIncrease=cost, operation=operation, source=feats[key]['source'])
               for key, (cost, operation) in METAMAGIC.items()}
+    file = 'POTIONS RINGS AND RODS.txt'
+    line, text = next((i, row) for i, row in enumerate(lines(file), 1) if row.startswith('Metamagic, Quicken:'))
+    rule = result['quicken-spell']
+    rule.update(spontaneousAllowed=False, provokes=False, action='free', oncePerRound=True,
+                spontaneousRod=dict(allowed=True, retainsMetamagicCastingTime=True, provokes=False,
+                                    description=text, source=source(file, line=line)))
     result['improved-metamagic'] = dict(operation='reduce-fixed-slot-increase', reductionPerTake=1,
                                        minimumIncrease=1, source=feats['improved-metamagic']['source'])
     return result
@@ -208,13 +214,27 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
         random_numeric = bool(spell['mechanics'].get('diceRolls'))
     transforms = {}
     if 'quicken-spell' in feats:
-        if spontaneous or quickened_this_round or raw_time.casefold() not in ('1 standard action', '1 round', '1 full-round action'):
+        quicken = catalog['quicken-spell']
+        rod_policy = quicken['spontaneousRod']
+        if ((spontaneous and not quicken['spontaneousAllowed'] and
+             not (rod_feat == 'quicken-spell' and rod_policy['allowed'])) or quickened_this_round or
+                raw_time.casefold() not in ('1 standard action', '1 round', '1 full-round action')):
             raise ValueError('This casting cannot be quickened')
-        time = 'free action'
-        timing.update(action='free', completion='current-turn')
-        timing.pop('elapsed', None)
-        timing.pop('continuous', None)
-        transforms['provokes'] = rod_feat == 'quicken-spell'
+        transforms['provokes'] = rod_policy['provokes'] if spontaneous else quicken['provokes']
+        if spontaneous:
+            if not rod_policy['retainsMetamagicCastingTime']:
+                raise ValueError('Unsupported Quicken rod casting-time policy')
+            time = 'full-round action' if raw_time.casefold() == '1 standard action' else {'base': raw_time, 'extraFullRoundActions': 1}
+            if timing['action'] == 'standard' and timing['completion'] == 'current-turn':
+                timing['action'] = 'full-round'
+            else:
+                timing['extraFullRoundActions'] = 1
+            transforms['quickenRodSpontaneousNote'] = rod_policy['description']
+        else:
+            time = 'free action'
+            timing.update(action='free', completion='current-turn')
+            timing.pop('elapsed', None)
+            timing.pop('continuous', None)
     elif spontaneous and feats:
         time = 'full-round action' if raw_time.casefold() == '1 standard action' else {'base': raw_time, 'extraFullRoundActions': 1}
         if timing['action'] == 'standard' and timing['completion'] == 'current-turn':

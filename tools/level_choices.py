@@ -160,13 +160,13 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
             active_feats += [feat for feat in domain_bonus_feats(core, result.get('domains', ()))
                              if feat['source'] not in active_sources]
         facts = dict(feat_snapshot or {}, feats=active_feats, characterLevel=level, classLevels=history['classLevels'],
-                     abilityScores=scores, skillRanks=ranks, baseAttackBonus=history['classBaseCombat']['bab'])
+                     abilityScores=scores, baselineAbilityScores=scores, skillRanks=ranks, baseAttackBonus=history['classBaseCombat']['bab'])
         facts['spellcastingLevels'] = casting_levels
         if pick['featId'] == NATURAL_ATTACK_FEAT:
             facts['naturalAttackIds'] = selection_ids(race.get('naturalWeapons') or (),
                 result.get('naturalAttacks', ()),
                 *(form_roster(core, key, result.get('naturalFormsById')) for key in result.get('availableNaturalFormIds', ())))
-        checked = check_feat_selection(core['feats']['byId'], pick['featId'], facts,
+        checked = check_feat_selection(core['feats']['byId'], pick['featId'], facts, policy=core['feats']['prerequisitePolicy'],
                                        choices=pick.get('choices'), monk_bonus_slot=pick.get('monkBonusSlot'))
         if checked['status'] == 'ineligible' or checked['status'] == 'needs-review' and not pick.get('dmConfirmation'):
             raise ValueError(f"Feat selection not confirmed: {pick['featId']}: {checked}")

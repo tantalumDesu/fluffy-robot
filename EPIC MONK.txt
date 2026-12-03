@@ -28,7 +28,7 @@ Bonus Feats: The epic monk gains a bonus feat (selected from the list of epic mo
 
 Epic Monk Bonus Feat List: Armor Skin, Blinding Speed, Damage Reduction, Energy Resistance, Epic Prowess, Epic Speed, Epic Toughness, Exceptional Deflection, Fast Healing, Improved Combat Reflexes, Improved Ki Strike, Improved Spell Resistance, Improved Stunning Fist, Infinite Deflection, Keen Strike, Legendary Climber, Legendary Wrestler, Reflect Arrows, Righteous Strike, Self-Concealment, Shattering Strike, Vorpal Strike.
 Table: THE EPIC MONK
-Monk Level 	AC Bonus	Unarmored Speed Bonus	Special
+Monk Level	AC Bonus	Unarmored Speed Bonus	Special
 21st	+4	+70 ft.	-
 22nd	+4	+70 ft.	-
 23rd	+4	+70 ft.	-

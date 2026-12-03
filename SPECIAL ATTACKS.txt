@@ -1,20 +1,20 @@
 SPECIAL ATTACKS
 
 Table: Special Attacks
-Special Attack 	Brief Description
-Aid another 	Grant an ally a +2 bonus on attacks or AC
-Bull rush 	Push an opponent back 5 feet or more
-Charge 	Move up to twice your speed and attack with +2 bonus
-Disarm 	Knock a weapon from your opponent’s hands
-Feint 	Negate your opponent’s Dex bonus to AC
-Grapple 	Wrestle with an opponent
-Mounted Combat 	Fight while riding a mount
-Overrun 	Plow past or over an opponent as you move
-Sunder 	Strike an opponent’s weapon or shield
-Throw splash weapon 	Throw container of dangerous liquid at target
-Trip 	Trip an opponent
-Turn (rebuke) undead 	Channel positive (or negative) energy to turn away (or awe) undead
-Two-weapon fighting 	Fight with a weapon in each hand
+Special Attack	Brief Description
+Aid another	Grant an ally a +2 bonus on attacks or AC
+Bull rush	Push an opponent back 5 feet or more
+Charge	Move up to twice your speed and attack with +2 bonus
+Disarm	Knock a weapon from your opponent’s hands
+Feint	Negate your opponent’s Dex bonus to AC
+Grapple	Wrestle with an opponent
+Mounted Combat	Fight while riding a mount
+Overrun	Plow past or over an opponent as you move
+Sunder	Strike an opponent’s weapon or shield
+Throw splash weapon	Throw container of dangerous liquid at target
+Trip	Trip an opponent
+Turn (rebuke) undead	Channel positive (or negative) energy to turn away (or awe) undead
+Two-weapon fighting	Fight with a weapon in each hand
 
 AID ANOTHER
 
@@ -168,7 +168,7 @@ You can’t draw or use a weapon (against the pinned character or any other char
 
 If You’re Pinned by an Opponent
 
-When an opponent has pinned you, you are held immobile (but not helpless) for 1 round. While you’re pinned, you take a –4 penalty to your AC against opponents other than the one pinning you. At your opponent’s option, you may also be unable to speak. On your turn, you can try to escape the pin by making an opposed grapple check in place of an attack. You can make an Escape Artist check in place of your grapple check if you want, but this requires a standard action. If you win, you escape the pin, but you’re still grappling.
+When an opponent has pinned you, you are held immobile (but not helpless) for 1 round. While you’re pinned, your Dexterity is treated as 0 (−5 modifier) and you take a −4 penalty to AC against melee attacks by opponents other than the one pinning you. At your opponent’s option, you may also be unable to speak. On your turn, you can try to escape the pin by making an opposed grapple check in place of an attack. You can make an Escape Artist check in place of your grapple check if you want, but this requires a standard action. If you win, you escape the pin, but you’re still grappling.
 
 Joining a Grapple
 
@@ -227,23 +227,23 @@ SUNDER
 You can use a melee attack with a slashing or bludgeoning weapon to strike a weapon or shield that your opponent is holding. If you’re attempting to sunder a weapon or shield, follow the steps outlined here. (Attacking held objects other than weapons or shields is covered below.)
 
 Table: Common Armor, Weapon, and Shield Hardness and Hit Points
-Weapon or Shield 	Hardness 	HP
-Light blade 	10 	2
-One-handed blade 	10 	5
-Two-handed blade 	10 	10
-Light metal-hafted weapon 	10 	10
-One-handed metal-hafted weapon 	10 	20
-Light hafted weapon 	5 	2
-One-handed hafted weapon 	5 	5
-Two-handed hafted weapon 	5 	10
-Projectile weapon 	5 	5
-Armor 	Varies by material 	armor bonus × 5
-Buckler 	10 	5
-Light wooden shield 	5 	7
-Heavy wooden shield 	5 	15
-Light steel shield 	10 	10
-Heavy steel shield 	10 	20
-Tower shield 	5 	20
+Weapon or Shield	Hardness	HP
+Light blade	10	2
+One-handed blade	10	5
+Two-handed blade	10	10
+Light metal-hafted weapon	10	10
+One-handed metal-hafted weapon	10	20
+Light hafted weapon	5	2
+One-handed hafted weapon	5	5
+Two-handed hafted weapon	5	10
+Projectile weapon	5	5
+Armor	Varies by material	armor bonus × 5
+Buckler	10	5
+Light wooden shield	5	7
+Heavy wooden shield	5	15
+Light steel shield	10	10
+Heavy steel shield	10	20
+Tower shield	5	20
 The hp value given is for Medium armor, weapons, and shields. Divide by 2 for each size category of the item smaller than Medium, or multiply it by 2 for each size category larger than Medium.
 
 Step 1: Attack of Opportunity. You provoke an attack of opportunity from the target whose weapon or shield you are trying to sunder. (If you have the Improved Sunder feat, you don’t incur an attack of opportunity for making the attempt.)
@@ -307,16 +307,16 @@ Effect and Duration of Turning: Turned undead flee from you by the best and fast
 Destroying Undead: If you have twice as many levels (or more) as the undead have Hit Dice, you destroy any that you would normally turn.
 
 Table: Turning Undead
-Turning Check Result 	Most Powerful Undead Affected (Maximum Hit Dice)
-0 or lower 	Cleric’s level – 4
-1–3 	Cleric’s level – 3
-4–6 	Cleric’s level – 2
-7–9 	Cleric’s level – 1
-10–12 	Cleric’s level
-13–15 	Cleric’s level + 1
-16–18 	Cleric’s level + 2
-19–21 	Cleric’s level + 3
-22 or higher 	Cleric’s level + 4
+Turning Check Result	Most Powerful Undead Affected (Maximum Hit Dice)
+0 or lower	Cleric’s level – 4
+1–3	Cleric’s level – 3
+4–6	Cleric’s level – 2
+7–9	Cleric’s level – 1
+10–12	Cleric’s level
+13–15	Cleric’s level + 1
+16–18	Cleric’s level + 2
+19–21	Cleric’s level + 3
+22 or higher	Cleric’s level + 4
 
 Evil Clerics and Undead
 
@@ -355,10 +355,10 @@ If you wield a second weapon in your off hand, you can get one extra attack per 
     Table: Two-Weapon Fighting Penalties summarizes the interaction of all these factors.
 
 Table: Two-Weapon Fighting Penalties
-Circumstances 	Primary Hand 	Off Hand
-Normal penalties 	–6 	–10
-Off-hand weapon is light 	–4 	–8
-Two-Weapon Fighting feat 	–4 	–4
+Circumstances	Primary Hand	Off Hand
+Normal penalties	–6	–10
+Off-hand weapon is light	–4	–8
+Two-Weapon Fighting feat	–4	–4
 Off-hand weapon is light and Two-Weapon Fighting feat	–2	–2
 
 Double Weapons: You can use a double weapon to make an extra attack with the off-hand end of the weapon as if you were fighting with two weapons. The penalties apply as if the off-hand end of the weapon were a light weapon.

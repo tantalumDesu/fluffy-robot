@@ -27,6 +27,20 @@ class CreatureOverlayTest(unittest.TestCase):
                     attackRoutines={'Full Attack': 'Bite +6 melee (1d6+2)'},
                     baseFields={'Feats': 'Track'}, landSpeedFt=30)
 
+    def test_pinned_creature_context_and_dexterity(self):
+        def project(**ctx):
+            return apply_active_conditions(self.sheet(), self.core, condition_ids=['pinned'], attack_context=ctx)
+        pinner = project(attackerIsPinner=True, incomingAttackKind='melee')
+        outsider = project(attackerIsPinner=False, incomingAttackKind='melee')
+        ranged = project(attackerIsPinner=False, incomingAttackKind='ranged')
+        self.assertEqual(pinner['abilityScores']['dex'], 0)
+        self.assertEqual(pinner['armorClass']['normal'], 9)
+        self.assertEqual(outsider['armorClass']['normal'], 5)
+        self.assertEqual(ranged['armorClass']['normal'], 9)
+        self.assertEqual(pinner['disarmDefenseModifier'], 4)
+        self.assertEqual(outsider['disarmDefenseModifier'], 0)
+        self.assertTrue(any('Pinned defense requires' in note for note in project()['needsReview']))
+
     def test_unknown_bonuses_not_added_or_silently_assumed_zero(self):
         base = self.sheet()
         effects = [self.mod('spell', 'ac', 4, 'deflection'), self.mod('str', 'ability:str', 4, 'enhancement')]
@@ -84,6 +98,16 @@ class CreatureOverlayTest(unittest.TestCase):
                    self.mod('dodge2', 'ac', 2, 'dodge')]
         out = apply_active_conditions(self.sheet(), self.core, active_effects=effects, source_bonuses_by_stat=source)
         self.assertEqual(out['armorClass'], dict(normal=20, touch=16, flatFooted=16))
+
+    def test_creature_circumstance_stack_by_source(self):
+        def circumstance(key, amount, source):
+            effect, _ = self.mod(key, 'ac', amount, 'circumstance')
+            return effect, {'sourceId': source}
+        effects = [circumstance('rain-a', 2, 'rain'), circumstance('rain-b', 4, 'rain'),
+                   circumstance('fog', 3, 'fog')]
+        sheet = apply_active_conditions(self.sheet(), self.core, active_effects=effects)
+        self.assertEqual(sheet['armorClass']['normal'], 22)
+        self.assertEqual(sheet['armorClass']['touch'], 20)
 
     def test_partial_source_breakdown_and_bad_confirmation(self):
         source = {'save:fort': {'resistance': {'bonus': 0, 'penalty': 0}}}

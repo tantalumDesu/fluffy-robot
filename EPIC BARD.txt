@@ -17,14 +17,14 @@ Epic Bard Bonus Feat List: Augmented Alchemy, Deafening Song, Epic Inspiration, 
 Inspire Courage (Su): The epic bard's bonus when this ability is used increases by +1 every six levels higher than 20th.
 
 Table: THE EPIC BARD
-Bard Level 	Special
-21st 	-
-22nd 	-
-23rd 	Bonus feat
-24th 	-
-25th 	-
-26th 	Inspire courage +5, Bonus feat
-27th 	-
-28th 	-
-29th 	Bonus feat
-30th 	-
+Bard Level	Special
+21st	-
+22nd	-
+23rd	Bonus feat
+24th	-
+25th	-
+26th	Inspire courage +5, Bonus feat
+27th	-
+28th	-
+29th	Bonus feat
+30th	-

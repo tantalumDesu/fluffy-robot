@@ -13,8 +13,8 @@ BONUS_TYPES = {
     'morale': dict(stacking='highest-same-type', countsOnTouch=True),
     'enhancement': dict(stacking='highest-same-type', countsOnTouch=True),
     'luck': dict(stacking='highest-same-type', countsOnTouch=True),
-    'dodge': dict(stacking='once-per-effect', countsOnTouch=True, suppressedWhenDeniedDex=True),
-    'circumstance': dict(stacking='sum', countsOnTouch=True),
+    'dodge': dict(stacking='sum', countsOnTouch=True, suppressedWhenDeniedDex=True),
+    'circumstance': dict(stacking='by-source', countsOnTouch=True),
     'competence': dict(stacking='highest-same-type', countsOnTouch=True),
     'insight': dict(stacking='highest-same-type', countsOnTouch=True),
     'profane': dict(stacking='highest-same-type', countsOnTouch=True),
@@ -28,7 +28,8 @@ BONUS_TYPES = {
 
 def modifier(stat, amount, bonus=None, stacking=None, **qualifiers):
     return dict(operation='modifier', statId=stat, amount=amount, bonusType=bonus,
-                stacking=stacking or ('highest-same-type' if bonus and bonus not in ('dodge', 'circumstance') else 'once-per-effect'), **qualifiers)
+                stacking=stacking or ('sum' if bonus == 'dodge' else 'by-source' if bonus == 'circumstance'
+                                      else 'highest-same-type' if bonus else 'once-per-effect'), **qualifiers)
 
 
 def resolve_amount(amount, params):
@@ -182,6 +183,22 @@ def catalogs(spells, feats, skills):
     spell('divine-favor', [modifier(stat, {'kind': 'caster-level-steps', 'base': 0,
           'start': 0, 'every': 3, 'min': 1, 'max': 3}, 'luck') for stat in ('attack', 'weapon-damage')])
 
+    for key, kind, normal, reduced, maneuverability in (
+            ('fly', 'flight', 60, 40, 'good'),
+            ('overland-flight', 'flight', 40, 30, 'average'),
+            ('air-walk', 'air-walk', None, None, None)):
+        spell(key, [dict(operation='aerial-movement-mode', modeId=key, kind=kind,
+              **({'normalSpeedFt': normal, 'reducedSpeedFt': reduced,
+                  'maneuverability': maneuverability, 'reductionFor': ['medium-heavy-armor', 'medium-heavy-load'],
+                  'ascentSpeedMultiplier': 0.5, 'descentSpeedMultiplier': 2,
+                  'canCharge': True, 'canRun': False, 'maximumLoadPlusArmor': True}
+                 if kind == 'flight' else
+                 {'speedFrom': 'land', 'ascentSpeedMultiplier': 0.5, 'descentSpeedMultiplier': 0.5,
+                  'maxSlopeDegrees': 45, 'mountTraining': {'weeks': 1, 'dc': 25},
+                  'windMinimumMph': 21, 'windFeetPerFiveMph': 5}),
+              slowDescent={'feetPerRound': 60, 'durationDice': '1d6', 'on': ['expiration', 'dispel'],
+                           'antimagic': False, 'fallDamageDice': '1d6', 'fallDamagePerFeet': 10})])
+
     spell('haste', [modifier('attack', 1), modifier('ac', 1, 'dodge'),
           modifier('save:ref', 1, 'dodge', suppressedWhen='denied-dex-to-ac'),
           {'operation': 'extra-full-attack-attack', 'amount': 1, 'atFullBab': True, 'stacking': 'noncumulative'},
@@ -324,6 +341,7 @@ def modifier_total(stat_id, instances, context=None, *, bonus_types=None):
     catalog = bonus_types or BONUS_TYPES
     context = context or {}
     best, worst, seen, total = {}, {}, set(), 0
+    circumstance_best, circumstance_worst = {}, {}
     family, _, member = stat_id.partition(':')
     context = dict(context)
     if family == 'skill' and member:
@@ -351,7 +369,21 @@ def modifier_total(stat_id, instances, context=None, *, bonus_types=None):
             distance = context.get('distanceFt')
             if not isinstance(distance, (float, int)) or not 0 <= distance <= effect['maxDistanceFt']:
                 continue
-        if effect.get('bonusType') or effect['stacking'] == 'highest-same-type':
+        bonus_type = effect.get('bonusType')
+        if bonus_type and rule.get('stacking') == 'sum':
+            # A repeated projection of the same effect is not a new bonus.
+            identity = (effect.get('id', id(effect)), params.get('sourceId', effect.get('sourceId')))
+            if identity not in seen:
+                total += amount
+                seen.add(identity)
+        elif bonus_type and rule.get('stacking') == 'by-source':
+            source = params.get('sourceId', effect.get('sourceId', effect.get('id', id(effect))))
+            if not isinstance(source, (str, int)):
+                raise ValueError('Circumstance sourceId must be a string or integer')
+            target = circumstance_worst if amount < 0 else circumstance_best
+            target[source] = (min(target.get(source, 0), amount) if amount < 0
+                              else max(target.get(source, 0), amount))
+        elif bonus_type or effect['stacking'] == 'highest-same-type':
             key = effect['bonusType']
             if amount < 0:
                 worst[key] = min(worst.get(key, 0), amount)
@@ -363,4 +395,5 @@ def modifier_total(stat_id, instances, context=None, *, bonus_types=None):
                 seen.add(effect['id'])
         elif effect['stacking'] == 'sum':
             total += amount
-    return total + sum(best.values()) + sum(worst.values())
+    return (total + sum(best.values()) + sum(worst.values())
+            + sum(circumstance_best.values()) + sum(circumstance_worst.values()))

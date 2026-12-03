@@ -98,6 +98,20 @@ class SpellcastingTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan('wizard', 'mage-armor', 20, 'quicken-spell', quickened_this_round=True)
 
+    def test_quicken_rod_spontaneous_keeps_time_without_provoking(self):
+        rod = {'featId': 'quicken-spell', 'maximumSpellLevel': 3}
+        spontaneous = self.plan('sorcerer', 'mage-armor', 16, metamagic_rod=rod)
+        self.assertEqual(spontaneous['castingTime'], 'full-round action')
+        self.assertEqual(spontaneous['timing']['action'], 'full-round')
+        self.assertFalse(spontaneous['transforms']['provokes'])
+        self.assertIn('full', spontaneous['transforms']['quickenRodSpontaneousNote'])
+        self.assertEqual(spontaneous['requiredSlotLevel'], 1)
+        prepared = self.plan('wizard', 'mage-armor', 16, metamagic_rod=rod)
+        self.assertEqual(prepared['castingTime'], 'free action')
+        self.assertFalse(prepared['transforms']['provokes'])
+        with self.assertRaises(ValueError):
+            self.plan('sorcerer', 'mage-armor', 16, metamagic_rod=rod, quickened_this_round=True)
+
     def test_conversion_cannot_use_domain_slot(self):
         state = new_slots('cleric', slot_budget(self.core, 'cleric', 1, 14))
         domain = self.plan('cleric', 'bless', 14, domain_spell_levels={'bless': 1})

@@ -27,18 +27,18 @@ The blackguard's class skills (and the key ability for each skill) are Concentra
 Skill Points at Each Level: 2 + Int modifier.
 
 Table: The Blackguard
-Level 	Base Attack Bonus 	Fort Save 	Ref Save 	Will Save 	Special 	Spells per Day
- 	 	 	 	 	 	1st 	2nd 	3rd 	4th
-1st 	+1 	+2 	+0 	+0 	Aura of evil, detect good, poison use 	0 	— 	— 	—
-2nd 	+2 	+3 	+0 	+0 	Dark blessing, smite good 1/day 	1 	— 	— 	—
-3rd 	+3 	+3 	+1 	+1 	Command undead, aura of despair 	1 	0 	— 	—
-4th 	+4 	+4 	+1 	+1 	Sneak attack +1d6 	1 	1 	— 	—
-5th 	+5 	+4 	+1 	+1 	Fiendish servant, smite good 2/day 	1 	1 	0 	—
-6th 	+6 	+5 	+2 	+2 	- 	1 	1 	1 	—
-7th 	+7 	+5 	+2 	+2 	Sneak attack +2d6 	2 	1 	1 	0
-8th 	+8 	+6 	+2 	+2 	- 	2 	1 	1 	1
-9th 	+9 	+6 	+3 	+3 	- 	2 	2 	1 	1
-10th 	+10 	+7 	+3 	+3 	Sneak attack +3d6, smite good 3/day 	2 	2 	2 	1
+Level	Base Attack Bonus	Fort Save	Ref Save	Will Save	Special	Spells per Day
+						1st	2nd	3rd	4th
+1st	+1	+2	+0	+0	Aura of evil, detect good, poison use	0	—	—	—
+2nd	+2	+3	+0	+0	Dark blessing, smite good 1/day	1	—	—	—
+3rd	+3	+3	+1	+1	Command undead, aura of despair	1	0	—	—
+4th	+4	+4	+1	+1	Sneak attack +1d6	1	1	—	—
+5th	+5	+4	+1	+1	Fiendish servant, smite good 2/day	1	1	0	—
+6th	+6	+5	+2	+2	-	1	1	1	—
+7th	+7	+5	+2	+2	Sneak attack +2d6	2	1	1	0
+8th	+8	+6	+2	+2	-	2	1	1	1
+9th	+9	+6	+3	+3	-	2	2	1	1
+10th	+10	+7	+3	+3	Sneak attack +3d6, smite good 3/day	2	2	2	1
 Class Features
 
 All of the following are Class Features of the blackguard prestige class.
@@ -116,11 +116,11 @@ A blackguard may have only one fiendish servant at a time.
 Should the blackguard's servant die, he may call for another one after a year and a day. The new fiendish servant has all the accumulated abilities due a servant of the blackguard's current level.
 
 Table: The Blackguard's Fiendish Servant
-Character Level 	Bonus HD 	Natural Armor Adj. 	Str Adj. 	Int 	Special
-12th or lower 	+2 	+1 	+1 	6 	Empathic link, improved evasion, share saving throws, share spells
-13th–15th 	+4 	+3 	+2 	7 	Speak with blackguard
-16th–18th 	+6 	+5 	+3 	8 	Blood bond
-19th–20th 	+8 	+7 	+4 	9 	Spell resistance
+Character Level	Bonus HD	Natural Armor Adj.	Str Adj.	Int	Special
+12th or lower	+2	+1	+1	6	Empathic link, improved evasion, share saving throws, share spells
+13th–15th	+4	+3	+2	7	Speak with blackguard
+16th–18th	+6	+5	+3	8	Blood bond
+19th–20th	+8	+7	+4	9	Spell resistance
 Character Level: The character level of the blackguard (his blackguard level plus his original class level).
 Bonus HD: Extra eight-sided (d8) Hit Dice, each of which gains a Constitution modifier, as normal. Extra Hit Dice improve the servant's base attack and base save bonuses, as normal.
 Natural Armor Adj.: This is an improvement to the servant's existing natural armor bonus.

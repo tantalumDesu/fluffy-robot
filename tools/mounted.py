@@ -3,8 +3,10 @@ from fractions import Fraction
 import re
 
 if __package__:
+    from .tactical_speed import reduced_speed
     from .improved_familiars import check_improved_familiar
 else:
+    from tactical_speed import reduced_speed
     from improved_familiars import check_improved_familiar
 
 
@@ -30,6 +32,9 @@ def mounted_catalog(items, lines, source, table, slug):
     speed = {category.lower(): dict(zip(('40', '50', '60'), map(amount, values)))
              for _, (category, *values) in table('ARMOR.txt', 'Table: Barding Speed')}
     return dict(bardingById=barding, bardingSpeedByCategory=speed, heavyRunMultiplier=3,
+                bardingFitPolicy=dict(unusualMustBeBespokeForIndividual=True, sizeMatchSufficient=False,
+                    broaderBodyPlanRules='deferred',
+                    source=source('ARMOR.txt', heading='Campaign ruling: Barding for an unusual mount')),
                 bardingDonRemoveMultiplier=5, bardingBlocksFlight=['medium', 'heavy'],
                 barebackRidePenalty=-5, illSuitedRidePenalty=-5, controlInBattleDc=20, fightAlongsideMountRideDc=10,
                 encounterActions=dict(fastMountDc=20, softFallDc=15, higherGroundBonus=1,
@@ -76,6 +81,9 @@ def mount_profile(definition):
         definition['combatRidingTraining'] = dict(dc=int(training[2]), weeks=6, requiresFriendly=bool(training[1]),
                                                 source=definition.get('statBlockSource', definition['source']))
     return dict(saddleFamily='exotic' if exotic else 'standard' if quadruped else None,
+                requiresBespokeBarding=key not in ('horse-light', 'horse-heavy', 'pony', 'warpony',
+                                                   'warhorse-light', 'warhorse-heavy', 'dog-riding',
+                                                   'donkey', 'mule', 'ox', 'camel'),
                 suitability='suitable' if standard or source_exotic or key in ('eagle-giant', 'worg') else 'needs-review',
                 **({'requiresFittedSaddle': True} if exotic else {}),
                 **({'locomotion': 'biped'} if key in ('eagle-giant', 'owl-giant', 'ape-dire', 'ape') else {}))
@@ -84,7 +92,7 @@ def mount_profile(definition):
 def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider_weight_lb,
                   rider_inventory_lb=0, training=None, saddle=None, barding_id=None,
                   saddlebags_payload_lb=0, other_cargo_lb=0, suitability=None, saddle_fit=None,
-                  locomotion=None, charging=False, weapon_id=None):
+                  locomotion=None, charging=False, weapon_id=None, barding_bespoke_confirmed=False):
     """Project tack, load and Ride effects without putting the rider in the saddle."""
     from .creature_size import carrying_limits
 
@@ -148,6 +156,9 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     if armor:
         if armor['sizeId'] != size:
             raise ValueError('Barding size does not fit the mount')
+        if (rules['bardingFitPolicy']['unusualMustBeBespokeForIndividual'] and
+                profile.get('requiresBespokeBarding') and barding_bespoke_confirmed is not True):
+            blocked.append('Unusual mount barding must be bespoke for this creature')
         tack += weight(armor['weightLb'])
         if extra:
             blocked.append('Barded mounts cannot carry cargo outside normal saddlebags')
@@ -167,16 +178,16 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
         base_speed = int(match[1]) if match else None
     reduced = base_speed
     speed_rules = rules['bardingSpeedByCategory'].get(armor['category'] if armor else None, {})
-    if speed_rules:
-        reduced = speed_rules.get(str(base_speed))
-        if reduced is None:
-            review.append('Confirm barding speed for this base movement rate')
-    if band in ('medium', 'heavy'):
-        load_speed = core['inventory']['encumbranceByBand'][band]['speedByBaseFt'].get(str(base_speed))
-        if load_speed is not None and reduced is not None:
-            reduced = min(reduced, load_speed)
-        elif str(base_speed) not in speed_rules:
-            review.append('Confirm encumbered speed for this base movement rate')
+    speed_policy = core['mechanics']['tacticalGroundMovement']['speedAdjustment']
+    if base_speed is None:
+        if speed_rules or band in ('medium', 'heavy'):
+            review.append('Confirm base speed before applying barding or load reduction')
+    else:
+        if speed_rules:
+            reduced = min(reduced, reduced_speed(base_speed, speed_rules, speed_policy))
+        if band in ('medium', 'heavy'):
+            load_table = core['inventory']['encumbranceByBand'][band]['speedByBaseFt']
+            reduced = min(reduced, reduced_speed(base_speed, load_table, speed_policy))
     projected_ac = None
     if armor_stats and sheet.get('armorClass'):
         current = sheet['armorClass']
@@ -266,7 +277,8 @@ def mount_candidates(core, history, *, rider_size_id, arcane_snapshot=None,
                 minimumPaladinLevel=catalog['paladinMountService']['minimumPaladinLevel'],
                 paladinLevelSufficient=paladin_level >= catalog['paladinMountService']['minimumPaladinLevel'],
                 dmApprovalRequired=bool(definition.get('paladinMountRequiresApproval')),
-                profileTyped=not ('statBlockText' in definition and not all(
+                advancementNeedsReview=bool(definition.get('paladinMountAdvancementNeedsReview')),
+                profileTyped=not definition.get('paladinMountAdvancementNeedsReview') and not ('statBlockText' in definition and not all(
                     field in definition for field in ('hitDiceText', 'abilityScores', 'saves',
                                                       'baseAttackBonus', 'grappleBonus'))))
         if 'animal-companion' in definition.get('roleFlags', ()):

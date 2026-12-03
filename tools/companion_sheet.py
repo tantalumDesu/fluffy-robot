@@ -47,6 +47,12 @@ def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=
         return dict(sheet, advancementInactive=True, needsReview=['Confirm the mount relationship after level loss.'])
     if base['paladinMountRequiresApproval'] and not link.get('dmConfirmedSpecialMount'):
         raise ValueError('Confirm this nonstandard Paladin mount at the table')
+    if base.get('paladinMountAdvancementNeedsReview'):
+        result = dict(sheet, role='special-mount', advancementInactive=True,
+                      paladinMountAdvancementNeedsReview=True)
+        result['needsReview'] = [*sheet.get('needsReview', ()),
+                                 'Alternative special mount advancement and balance require DM review.']
+        return result
     catalog = core['companions']
     rows = catalog['paladinMountAdvancement']
     row = next(r for r in rows if r['minEffectiveLevel'] <= min(level, 20) <= r['maxEffectiveLevel'])
@@ -111,7 +117,7 @@ def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=
 
 
 def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=(), source_bonuses_by_stat=None,
-                            source_attack_abilities=None):
+                            source_attack_abilities=None, attack_context=None, aerial_context=None):
     """Fold confirmed spell and condition numbers into a projected creature sheet.
 
     Creature sheets project stat-block text, so effects land as overlays on the
@@ -133,17 +139,22 @@ def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=(),
     if condition_ids:
         out['conditionFlags'] = sorted(flags)
     notes = [f'Unknown condition: {key}' for key in review]
+    attack_context = dict(attack_context or {})
+    if 'pinned' in condition_ids and ('attackerIsPinner' not in attack_context or 'incomingAttackKind' not in attack_context):
+        notes.append('Pinned defense requires attacker and attack-kind context.')
     supported_stats = {'ac', 'natural-armor', 'attack', 'save', 'save:fort', 'save:ref', 'save:will',
                        'initiative', 'speed:land',
                        *(f'ability:{stat}' for stat in ('str', 'dex', 'con', 'int', 'wis', 'cha'))}
     for effect, _ in effects:
+        if effect.get('operation') == 'aerial-movement-mode':
+            continue
         if (effect.get('applicationMode') == 'adjudicate' or effect.get('operation') != 'modifier'
                 or effect.get('statId') not in supported_stats):
             notes.append('Creature effect needs separate adjudication: ' + str(effect.get('id', effect.get('operation'))))
     resolver = CreatureOverlayResolver(core, effects, source_bonuses_by_stat)
 
     def total(stat, context=None):
-        return resolver.total(stat, context)
+        return resolver.total(stat, dict(attack_context, **(context or {})))
 
     scores = sheet.get('abilityScores')
     old_scores = dict(scores) if isinstance(scores, dict) else None
@@ -193,6 +204,9 @@ def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=(),
         if adjusted != saves:
             out['saves'] = adjusted
             notes.append('Save modifiers and ability changes folded into the displayed saves.')
+    if 'pinned' in condition_ids:
+        # This is situational; it is not a generic attack modifier.
+        out['disarmDefenseModifier'] = modifier_total('disarm-defense', effects, attack_context)
     ac = sheet.get('armorClass')
     if isinstance(ac, dict):
         dex_delta = score_delta('dex')
@@ -312,6 +326,30 @@ def apply_active_conditions(sheet, core, *, active_effects=(), condition_ids=(),
         if 'flight' in out:
             speeds['fly'] = dict(out['flight'])
         out['speedsById'] = speeds
+    from .aerial_modes import project_aerial_modes
+    from .effect_state import movement_speed
+    aerial_context = dict(aerial_context or {})
+    movement_effect = any(effect.get('operation') == 'movement-enhancement' for effect, _ in effects)
+    air_walk_land = aerial_context.get('airWalkLandSpeedFt', out.get('landSpeedFt'))
+    if movement_effect and 'airWalkLandSpeedFt' not in aerial_context:
+        # A printed creature speed may already include an enhancement. Do not
+        # silently assume it does not; a caller can confirm the final speed.
+        air_walk_land = None
+    natural_flight = out.get('flight')
+    if natural_flight and movement_effect:
+        natural_flight = dict(natural_flight, speedFt=aerial_context.get('naturalFlightSpeedFt'))
+        if natural_flight['speedFt'] is None:
+            notes.append('Confirm natural flight speed after Haste and creature source bonuses.')
+    aerial_modes = project_aerial_modes(effects, core=core, land_speed=air_walk_land,
+        natural_flight=natural_flight, armor_band=aerial_context.get('armorBand'),
+        load_band=aerial_context.get('loadBand'), flags=flags,
+        fly_bonus=lambda base: movement_speed(base, effects) - base, context=aerial_context)
+    if aerial_modes:
+        out['aerialModesById'] = aerial_modes
+        if movement_effect and 'air-walk' in aerial_modes and air_walk_land is None:
+            notes.append('Confirm Air Walk land speed after Haste and creature source bonuses.')
+        if any(mode.get('needsReview') for mode in aerial_modes.values()):
+            notes.append('Confirm aerial movement armor, load, and usability.')
     if 'denied-dex-to-ac' in flags:
         notes.append('Confirm loss of Dexterity to AC against the source AC breakdown.')
     pending = resolver.finish(supported_stats)
@@ -392,7 +430,7 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
                           ('hitDiceText', 'maxHp', 'baseAttackBonus', 'grappleBonus', 'saves')}
         missing = sorted(field for field, value in profile_fields.items()
                          if value in (None, '', {}, ()))
-        if missing:
+        if missing and not base.get('paladinMountAdvancementNeedsReview'):
             raise ValueError(f'This alternative Paladin mount lacks a typed special-mount profile: {missing}')
         sheet = project_paladin_mount(core, history, link, dict(base, **profile_fields), sheet,
                                       after_level_loss=context.get('after_level_loss', False),
@@ -469,7 +507,9 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
             'Skill advancement totals omit overlay effects and require feat, synergy and check-context review.')
     result = apply_active_conditions(sheet, core, active_effects=active_effects,
                                      condition_ids=condition_ids, source_bonuses_by_stat=link.get('sourceBonusesByStat'),
-                                     source_attack_abilities=link.get('sourceAttackAbilitiesById'))
+                                     source_attack_abilities=link.get('sourceAttackAbilitiesById'),
+                                     attack_context=link.get('attackContext'),
+                                     aerial_context=link.get('aerialContext'))
     # Uniform movement view; fly carries its maneuverability like the flight catalog.
     speeds = {'land': result['landSpeedFt']} if result.get('landSpeedFt') is not None else {}
     for field in ('climbSpeedFt', 'swimSpeedFt'):

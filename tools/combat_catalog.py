@@ -75,7 +75,7 @@ def combat_rules(lines, source):
     add('concealment', f, 'CONCEALMENT', 'FLANKING', missChancePercent={'normal': 20, 'total': 50}, stacks=False)
     add('flanking', f, 'FLANKING', 'HELPLESS DEFENDERS', meleeAttackBonus=2)
     add('helpless-and-coup-de-grace', f, 'HELPLESS DEFENDERS', meleeAcPenalty=-4, dexterityForAc=0,
-        action='full-round', fortitudeDc='10 + damageDealt')
+        action='full-round', fortitudeDc='10 + damageDealt', automaticCritical=True, criticalImmuneCannotTarget=True)
     f = 'INJURY AND DEATH'
     add('hit-point-thresholds', f, 'LOSS OF HIT POINTS', 'Massive Damage:', disabledAt=0, dyingFrom=-1, deadAtOrBelow=-10)
     add('massive-damage', f, 'Massive Damage:', 'DISABLED', threshold=50, fortitudeDc=15,
@@ -90,7 +90,7 @@ def combat_rules(lines, source):
         rulesPath='/mechanics/alignmentConsequencesByClassId', classEligibilityPath='/progression/classes/*/alignments')
     add('modifier-definition', 'RULES', 'MODIFIERS', 'STACKING', bonusSign='positive', penaltySign='negative')
     add('modifier-stacking', 'RULES', 'STACKING', 'MODIFIER TYPES', nonstacking=['best-bonus', 'worst-penalty'],
-        sameSource='dm-adjudication', sameTypeBonusExceptions=[])
+        sameSource='dm-adjudication', sameTypeBonusExceptions=['dodge', 'circumstance'], circumstanceSameSource='nonstacking')
     modifier_rows = lines('RULES.txt')
     first = modifier_rows.index('MODIFIER TYPES') + 1
     last = modifier_rows.index('<!-- stage-s49:end -->')
@@ -102,6 +102,7 @@ def combat_rules(lines, source):
         end = headings[position + 1][0] if position + 1 < len(headings) else last
         key = match[1].strip().lower().replace(' ', '-')
         modifier_types[key] = dict(name=modifier_rows[i], description='\n'.join(modifier_rows[i+1:end]).strip(),
-                                   sameTypeBonusStacks=False)
+                                   sameTypeBonusStacks=key in ('dodge', 'circumstance'),
+                                   **({'sameSourceStacks': False} if key == 'circumstance' else {}))
     add('modifier-types', 'RULES', 'MODIFIER TYPES', '<!-- stage-s49:end -->', typesById=modifier_types)
     return records

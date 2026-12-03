@@ -29,6 +29,7 @@ class MountedTest(unittest.TestCase):
         self.assertEqual((sheet['stayMountedRideCircumstance'], sheet['unconsciousStayPercent']), (2, 75))
         self.assertTrue(sheet['flightBlocked'])
         self.assertEqual(sheet['lanceChargeMultiplier'], 2)
+        self.assertNotIn('Confirm encumbered speed for this base movement rate', sheet['needsReview'])
         self.assertEqual(sheet['controlInBattleDc'], 20)
         self.assertEqual(project(saddlebags_payload_lb=151)['status'], 'blocked')
         self.assertEqual(project(other_cargo_lb=1)['status'], 'blocked')
@@ -108,7 +109,8 @@ class MountedTest(unittest.TestCase):
         self.assertEqual(griffon['flight'], {'speedFt': 50, 'maneuverability': 'average'})
         self.assertEqual(griffon['carryingCapacity']['lightLb'], 300)
         self.assertNotIn('dragLb', griffon['carryingCapacity'])
-        self.assertNotIn('flight', catalogue['giant-wasp'])
+        self.assertEqual(catalogue['giant-wasp']['flight'], {'speedFt': 60, 'maneuverability': 'good'})
+        self.assertNotIn('mount', catalogue['giant-wasp']['roleFlags'])
         self.assertIsNone(catalogue['giant-wasp']['abilityScores']['int'])
         self.assertEqual(catalogue['eagle-giant']['mountProfile']['saddleFamily'], 'exotic')
         args = dict(rider_size_id='medium', rider_weight_lb=140)
@@ -118,7 +120,14 @@ class MountedTest(unittest.TestCase):
         heavy_flight = project_mount(core, griffon, saddle=saddle, rider_size_id='medium', rider_weight_lb=400)
         self.assertEqual(heavy_flight['flightStatus'], 'blocked-by-load')
         self.assertTrue(heavy_flight['flightBlocked'])
-        self.assertTrue(project_mount(core, griffon, saddle=saddle, barding_id='barding:large:hide', **args)['flightBlocked'])
+        unconfirmed = project_mount(core, griffon, saddle=saddle, barding_id='barding:large:hide', **args)
+        self.assertEqual(unconfirmed['status'], 'blocked')
+        self.assertTrue(project_mount(core, griffon, saddle=saddle, barding_id='barding:large:hide',
+                                      barding_bespoke_confirmed=True, **args)['flightBlocked'])
+        eagle = catalogue['eagle-giant']
+        self.assertEqual(eagle['combatRidingTraining']['dc'], 25)
+        self.assertTrue(eagle['combatRidingTraining']['requiresFriendly'])
+        self.assertEqual([eagle['carryingCapacity'][k] for k in ('lightLb', 'mediumLb', 'heavyLb')], [300, 600, 900])
         training = core['skills']['animalTraining']
         state = acquisition_training(core, griffon)
         params = dict(kind='purpose', choice_id='combat-riding', handler_ranks=1, purpose_eligible=True)

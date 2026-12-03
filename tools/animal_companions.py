@@ -283,7 +283,8 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
                 # Source and earlier choices were checked above; avoid the generic
                 # unknown-ownership warning for the same question.
                 facts['feats'] = []
-            result = check_feat_selection(feat_catalog, feat['featId'], facts, choices=feat.get('choices'))
+            result = check_feat_selection(feat_catalog, feat['featId'], facts, choices=feat.get('choices'),
+                                          policy=core['feats']['prerequisitePolicy'])
             if result['status'] == 'ineligible':
                 raise ValueError(f"Creature feat prerequisites not met: {feat['featId']}")
             if result['status'] == 'needs-review' and index <= bonus_hd:

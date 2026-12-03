@@ -147,13 +147,17 @@ def _owned_lookup(owned):
     return owns
 
 
-def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_slot=None):
+def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_slot=None, policy=None):
     """Evaluate one feat's typed prerequisite clauses against a snapshot.
 
     Returns (failed, review) label lists: an absent fact is review, a
     contradictory fact fails, and unsupported clauses never silently pass.
     """
     choices = choices or {}
+    # abilityScores is the legacy baseline-only contract; callers with both
+    # baseline and effective scores must supply baselineAbilityScores.
+    policy = policy or {'explicitBaselineField': 'baselineAbilityScores', 'legacyBaselineField': 'abilityScores'}
+    baseline_scores = snapshot.get(policy['explicitBaselineField'], snapshot.get(policy['legacyBaselineField'], {})) or {}
     failed, review = [], []
 
     def check(value, label):
@@ -201,7 +205,7 @@ def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_
             continue
         if kind == 'maximumNormalSpellcasting':
             levels = snapshot.get('spellcastingLevels')
-            scores = snapshot.get('abilityScores', {})
+            scores = baseline_scores
             selected_class = choices.get('castingClassId')
             outcomes = []
             for option in req['anyOf']:
@@ -244,7 +248,7 @@ def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_
             check(None if values is None or expected is None else expected in values, kind + ': ' + str(expected))
             continue
         if kind == 'ability':
-            value = snapshot.get('abilityScores', {}).get(key)
+            value = baseline_scores.get(key)
         elif kind == 'skillRanks':
             ranks = snapshot.get('skillRanks')
             value = (None if ranks is None else max([ranks.get(key, 0),
@@ -261,7 +265,7 @@ def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_
     return failed, review
 
 
-def audit_owned_feats(feats, owned, snapshot):
+def audit_owned_feats(feats, owned, snapshot, *, policy=None):
     """Revalidate each owned feat pick's prerequisites against the current snapshot.
 
     Canon: a character who loses a prerequisite cannot use the feat until it is
@@ -274,14 +278,14 @@ def audit_owned_feats(feats, owned, snapshot):
     for pick in owned or ():
         failed, review = evaluate_requirements(feats, pick['featId'], snapshot,
                                                choices=pick.get('choices'),
-                                               monk_bonus_slot=pick.get('monkBonusSlot'))
+                                               monk_bonus_slot=pick.get('monkBonusSlot'), policy=policy)
         records.append(dict(featId=pick['featId'], choices=dict(pick.get('choices') or {}),
                             status='ineligible' if failed else 'needs-review' if review else 'eligible',
                             failed=failed, needsReview=review))
     return records
 
 
-def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_slot=None):
+def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_slot=None, policy=None):
     """Check a single choice against facts available immediately before it is taken.
 
     Pass an explicit empty collection when a fact is known absent. Absent snapshot
@@ -328,7 +332,7 @@ def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_s
             check(None if score is None else len(selected) == max(0, (score - 10) // 2), 'Choose spells equal to Intelligence modifier')
             check(None if known is None else set(selected) <= set(known), 'Spell Mastery requires known Wizard spells')
     clause_failed, clause_review = evaluate_requirements(feats, feat_id, snapshot, choices=choices,
-                                                         monk_bonus_slot=monk_bonus_slot)
+                                                         monk_bonus_slot=monk_bonus_slot, policy=policy)
     failed.extend(clause_failed)
     review.extend(clause_review)
     return {'status': 'ineligible' if failed else 'needs-review' if review else 'eligible',
@@ -352,7 +356,8 @@ def check_familiar_spell_selection(core, snapshot, spell_id, *, known_spell_leve
     else:
         verified['familiar-spell'] = eligible
     return check_feat_selection(core['feats']['byId'], 'familiar-spell',
-                                dict(snapshot, eligibleChoiceIdsByFeat=verified), choices={'spellId': spell_id})
+                                dict(snapshot, eligibleChoiceIdsByFeat=verified), choices={'spellId': spell_id},
+                                policy=core['feats']['prerequisitePolicy'])
 
 
 def check_weapon_focus_selection(core, snapshot, weapon_id, *, feat_id='weapon-focus'):
@@ -367,7 +372,7 @@ def check_weapon_focus_selection(core, snapshot, weapon_id, *, feat_id='weapon-f
     return check_feat_selection(core['feats']['byId'], feat_id,
                                 dict(snapshot, weaponProficiencies=ids, eligibleChoiceIdsByFeat=verified,
                                      validChoiceIdsByKey=dict(snapshot.get('validChoiceIdsByKey', {}), weaponId=ids)),
-                                choices={'weaponId': weapon_id})
+                                choices={'weaponId': weapon_id}, policy=core['feats']['prerequisitePolicy'])
 
 
 def check_spell_focus_selection(core, snapshot, feat_id, school_id):
@@ -375,4 +380,4 @@ def check_spell_focus_selection(core, snapshot, feat_id, school_id):
     ids = [key for key, school in core['magic']['schoolsById'].items() if school['focusEligible']]
     return check_feat_selection(core['feats']['byId'], feat_id,
                                 dict(snapshot, validChoiceIdsByKey=dict(snapshot.get('validChoiceIdsByKey', {}), schoolId=ids)),
-                                choices={'schoolId': school_id})
+                                choices={'schoolId': school_id}, policy=core['feats']['prerequisitePolicy'])

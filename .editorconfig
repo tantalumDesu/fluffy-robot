@@ -1,0 +1,15 @@
+root = true
+
+[*.md]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+
+[*.txt]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+# A trailing tab can be a meaningful empty table cell.
+trim_trailing_whitespace = false

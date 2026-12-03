@@ -55,7 +55,8 @@ class CoreTest(unittest.TestCase):
         self.assertFalse(paladin['warhorse-heavy']['paladinMountRequiresApproval'])
         self.assertTrue(paladin['dog-riding']['paladinMountRequiresApproval'])
         self.assertTrue(paladin['pegasus']['paladinMountRequiresApproval'])
-        self.assertNotIn('worg', paladin)
+        self.assertTrue(paladin['worg']['paladinMountRequiresApproval'])
+        self.assertTrue(paladin['worg']['paladinMountAdvancementNeedsReview'])
         self.assertEqual(set(paladin['dog-riding']['roleFlags']),
                          {'mount', 'paladin-mount', 'animal-companion'})
         self.assertIn('hippogriff', creature_options_by_role(self.core, 'familiar'))

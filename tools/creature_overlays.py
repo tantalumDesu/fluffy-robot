@@ -2,9 +2,9 @@
 from .sheet_effects import modifier_total, resolve_amount
 
 
-# Effects in these groups stack with existing distinct sources, not by taking
-# the highest. Other listed types need a confirmed baseline for each statistic.
-STACKING_TYPES = frozenset(('dodge', 'circumstance'))
+# The catalog, not a second type list, determines stacking-source behavior.
+def stacks_across_sources(types, bonus_type):
+    return types[bonus_type].get('stacking') in ('sum', 'by-source')
 
 
 def validate_source_bonuses(core, breakdown):
@@ -20,7 +20,7 @@ def validate_source_bonuses(core, breakdown):
         if stat not in valid_stats or not isinstance(entries, dict):
             raise ValueError(f'Invalid source bonus statistic: {stat}')
         for bonus_type, value in entries.items():
-            if bonus_type not in types or bonus_type in STACKING_TYPES:
+            if bonus_type not in types or stacks_across_sources(types, bonus_type):
                 raise ValueError(f'Invalid nonstacking source bonus type: {bonus_type}')
             if not isinstance(value, dict) or set(value) != {'bonus', 'penalty'}:
                 raise ValueError('Each source bonus must explicitly specify bonus and penalty')
@@ -61,16 +61,7 @@ class CreatureOverlayResolver:
                 continue
             if not modifier_total(stat, [(effect, params)], context, bonus_types=self.types):
                 continue
-            if bonus_type in STACKING_TYPES:
-                # Preserve the original type's touch and denied-Dex semantics
-                # while letting distinct dodge/circumstance effects stack.
-                policy = self.types[bonus_type]
-                if (stat == 'ac' and context.get('attackMode') == 'touch' and not policy.get('countsOnTouch', True)
-                        or policy.get('suppressedWhenDeniedDex') and 'denied-dex-to-ac' in context.get('flags', ())):
-                    continue
-                effect = dict(effect, bonusType=None,
-                              stacking='once-per-effect' if bonus_type == 'dodge' else 'sum')
-            elif bonus_type:
+            if bonus_type and not stacks_across_sources(self.types, bonus_type):
                 if bonus_type not in baseline:
                     self._pending(effect, source_stat, 'source-bonus-unknown')
                     continue

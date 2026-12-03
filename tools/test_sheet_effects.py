@@ -67,16 +67,27 @@ class SheetEffectsTest(unittest.TestCase):
         self.assertEqual(modifier_total('skill:listen', focus, {'skillId': 'jump'}), 0)
         effects = [(dict(modifier('ac', amount, 'dodge'), id=id_), {})
                    for id_, amount in [('one', 1), ('two', 2)]]
-        self.assertEqual(modifier_total('ac', effects + effects), 2)
+        self.assertEqual(modifier_total('ac', effects + effects), 3)
         self.assertEqual(modifier_total('ac', effects, {'flags': ['denied-dex-to-ac']}), 0)
 
     def test_named_types_take_best_bonus_and_worst_penalty(self):
-        for tag in ('morale', 'dodge', 'circumstance'):
+        for tag in ('morale',):
             with self.subTest(tag=tag):
                 effects = [(dict(modifier('attack', amount, tag), stacking='sum'), {})
                            for amount in (2, 4, -1, -3)]
                 effects.append((modifier('attack', 3, 'luck'), {}))
                 self.assertEqual(modifier_total('attack', effects), 4)
+
+    def test_dodge_stacks_and_circumstance_stacks_by_source(self):
+        def grant(key, amount, tag, source):
+            return (dict(modifier('ac', amount, tag), id=key), {'sourceId': source})
+        dodge = [grant('one', 1, 'dodge', 'same'), grant('two', 2, 'dodge', 'same')]
+        self.assertEqual(modifier_total('ac', dodge + dodge), 3)
+        self.assertEqual(modifier_total('ac', dodge, {'flags': ['denied-dex-to-ac']}), 0)
+        circumstances = [grant('a', 2, 'circumstance', 'rain'), grant('b', 4, 'circumstance', 'rain'),
+                         grant('c', 3, 'circumstance', 'fog'), grant('d', -1, 'circumstance', 'rain'),
+                         grant('e', -3, 'circumstance', 'rain')]
+        self.assertEqual(modifier_total('ac', circumstances), 4)
 
     def test_equipment_enhancement_targets_one_instance_and_kind(self):
         grant = self.spells['magic-weapon'][0]

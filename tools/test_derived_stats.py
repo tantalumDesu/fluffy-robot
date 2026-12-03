@@ -132,6 +132,23 @@ class DerivedSheetTest(unittest.TestCase):
         self.assertEqual(pinned['attacks'][0]['blockedReason'], 'pinned-weapon-attack-restriction')
         self.assertEqual(pinned['landSpeedFt'], 0)
 
+    def test_pinned_defense_uses_attacker_context(self):
+        def pinned(**ctx):
+            return self.sheet(condition_ids=['pinned'], attack_context=ctx)
+        pinner = pinned(attackerIsPinner=True, incomingAttackKind='melee')
+        outsider = pinned(attackerIsPinner=False, incomingAttackKind='melee')
+        ranged = pinned(attackerIsPinner=False, incomingAttackKind='ranged')
+        self.assertEqual(pinner['abilityScores']['dex'], 0)
+        self.assertEqual(pinner['abilityModifiers']['dex'], -5)
+        self.assertEqual(pinner['ac']['normal']['total'], 5)
+        self.assertEqual(outsider['ac']['normal']['total'], 1)
+        self.assertEqual(ranged['ac']['normal']['total'], 5)
+        self.assertEqual(pinner['disarmDefenseModifier'], 4)
+        self.assertEqual(outsider['disarmDefenseModifier'], 0)
+        self.assertIn('pinned-defense-requires-attacker-context', pinned()['needsReview'])
+        self.assertNotIn('helpless', pinner['conditionFlags'])
+        self.assertTrue(condition_policies(self.core)['helpless']['operations']['coupDeGrace']['cannotTargetCriticalImmune'])
+
     def test_haste_applies_to_known_modes_and_competes_with_enhancement(self):
         from tools.effect_state import active_effects, apply_spell
         catalog = self.core['effects']['spellEffectsBySpellId']
@@ -148,9 +165,12 @@ class DerivedSheetTest(unittest.TestCase):
         self.assertEqual(blinded['landSpeedFt'], 30)
         self.assertEqual(blinded['speedsById']['fly']['speedFt'], 32.5)
         armor = dict(instanceId='armor', itemId='armor:chainmail')
-        unknown = self.sheet(active_effects=haste, equipment=[armor])
-        self.assertEqual(unknown['landSpeedFt'], 20)
-        self.assertIn('enhanced-speed-with-armor-or-load-needs-review', unknown['needsReview'])
+        boosted = self.sheet(active_effects=haste, equipment=[armor])
+        self.assertEqual(boosted['landSpeedFt'], 40)
+        self.assertNotIn('enhanced-speed-with-armor-or-load-needs-review', boosted['needsReview'])
+        known = self.sheet('gnome', active_effects=longstrider, equipment=[dict(armor, sizeId='small')])
+        self.assertEqual(known['landSpeedFt'], 20)
+        self.assertNotIn('enhanced-speed-with-armor-or-load-needs-review', known['needsReview'])
 
     def test_limited_turn_budgets(self):
         for condition in ('staggered', 'disabled', 'nauseated'):

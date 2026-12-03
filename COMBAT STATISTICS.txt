@@ -20,18 +20,18 @@ With a ranged weapon, your attack bonus is:
 
 
 Table: Size Modifiers
-Size 	Size Modifier
-Colossal 	–8
-Gargantuan 	–4
-Huge 	–2
-Large 	–1
-Medium 	+0
-Small 	+1
-Tiny 	+2
-Diminutive 	+4
-Fine 	+8
+Size	Size Modifier
+Colossal	–8
+Gargantuan	–4
+Huge	–2
+Large	–1
+Medium	+0
+Small	+1
+Tiny	+2
+Diminutive	+4
+Fine	+8
 
-	
+
 DAMAGE
 
 When your attack succeeds, you deal damage. The type of weapon used determines the amount of damage you deal. Effects that modify weapon damage apply to unarmed strikes and the natural physical attack forms of creatures.

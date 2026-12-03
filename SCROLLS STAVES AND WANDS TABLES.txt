@@ -283,7 +283,7 @@ mage’s private sanctum	1,125 gp
 nightmare	1,125 gp	
 overland flight	1,125 gp	
 passwall	1,125 gp	
-permanency	10,125 gp	Includes experience point cost up to 2,000 XP. 
+permanency	10,125 gp	Includes experience point cost up to 2,000 XP.
 persistent image	1,125 gp	
 planar binding, lesser	1,125 gp	
 prying eyes	1,125 gp	
@@ -369,7 +369,7 @@ forcecage	23775 gp
 hold person, mass	2,275 gp	
 insanity	2,275 gp	
 invisibility, mass	2,275 gp	
-limited wish	3,775 gp1	Assumes no material component in excess of 1,000 gp and no XP cost in excess of 300 XP. 
+limited wish	3,775 gp1	Assumes no material component in excess of 1,000 gp and no XP cost in excess of 300 XP.
 mage’s magnificent mansion	2,275 gp	
 mage’s sword	2,275 gp	
 phase door	2,275 gp	
@@ -381,7 +381,7 @@ reverse gravity	2,275 gp
 scrying, greater	2,275 gp	
 sequester	2,275 gp	
 shadow conjuration, greater	2,275 gp	
-simulacrum	7,275 gp2	Assumes no XP cost in excess of 1,000 gp. 
+simulacrum	7,275 gp2	Assumes no XP cost in excess of 1,000 gp.
 spell turning	2,275 gp	
 statue	2,275 gp	
 summon monster VII	2,275 gp	
@@ -396,7 +396,7 @@ waves of exhaustion	2,275 gp
 Spell	Market Price	Special
 antipathy	3,000 gp	
 clenched fist	3,000 gp	
-binding	8,500 gp	Assumes a creature of 10 HD or less. 
+binding	8,500 gp	Assumes a creature of 10 HD or less.
 charm monster, mass	3,000 gp	
 clone	4,000 gp	
 create greater undead	3,000 gp	
@@ -428,7 +428,7 @@ symbol of death	8,000 gp
 symbol of insanity	8,000 gp	
 sympathy	4,500 gp	
 temporal stasis	3,500 gp	
-trap the soul	13,000 gp	Assumes a creature of 10 HD or less. 
+trap the soul	13,000 gp	Assumes a creature of 10 HD or less.
 
 9th-Level Arcane Spells
 Spell	Market Price	Special
@@ -455,7 +455,7 @@ teleportation circle	4,825 gp
 time stop	3,825 gp	
 wail of the banshee	3,825 gp	
 weird	3,825 gp	
-wish	28,825 gp	Assumes no material component cost in excess of 10,000 gp and no XP cost in excess of 5,000 XP. 
+wish	28,825 gp	Assumes no material component cost in excess of 10,000 gp and no XP cost in excess of 5,000 XP.
 
 Table: DIVINE SPELL SCROLLS
 0-Level Divine Spells		
@@ -921,5 +921,5 @@ Chaos hammer (8th)	24,000 gp
 Holy smite (8th)	24,000 gp	
 Order’s wrath (8th)	24,000 gp	
 Unholy blight (8th)	24,000 gp	
-Restoration	26,000 gp	The cost to create a wand of restoration is 10,500 gp, 840 XP, plus 5,000 gp for the material components. 
-Stoneskin	33,500 gp	The cost to create a wand of stoneskin is 10,500 gp, 840 XP, plus 12,500 gp for the material components. 
+Restoration	26,000 gp	The cost to create a wand of restoration is 10,500 gp, 840 XP, plus 5,000 gp for the material components.
+Stoneskin	33,500 gp	The cost to create a wand of stoneskin is 10,500 gp, 840 XP, plus 12,500 gp for the material components.

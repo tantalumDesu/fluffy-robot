@@ -191,7 +191,7 @@ Intended typed rule IDs for these shared rules:
 
 - `modifier-definition`: what a modifier is (bonus/penalty on a die roll).
 - `modifier-stacking`: when modifiers stack (different source AND different type / untyped);
-  same type uses the best bonus and worst penalty, including dodge and circumstance.
+  same type uses the best bonus and worst penalty, except dodge bonuses stack and circumstance bonuses stack from different sources.
   The DM adjudicates same-source overlap.
 - `modifier-types`: lookup table of the 18 modifier types with what each applies to,
   whether it stacks with itself, and touch-attack behaviour.
@@ -202,7 +202,7 @@ A modifier is any bonus or penalty applying to a die roll. A positive modifier i
 
 STACKING
 
-In most cases, modifiers to a given check or roll stack (combine for a cumulative effect) if they come from different sources and have different types (or no type at all), but do not stack if they have the same type or come from the same source (such as the same spell cast twice in succession). If the modifiers to a particular roll do not stack, only the best bonus and worst penalty applies. For this table, all named modifier types use the highest bonus and lowest (most negative) penalty of that type, including dodge and circumstance. The DM adjudicates source identity and same-source overlap; do not automatically infer it.
+In most cases, modifiers to a given check or roll stack (combine for a cumulative effect) if they come from different sources and have different types (or no type at all), but do not stack if they have the same type or come from the same source (such as the same spell cast twice in succession). If the modifiers to a particular roll do not stack, only the best bonus and worst penalty applies. For this table, dodge bonuses stack; circumstance bonuses stack when they come from different sources, but not from the same source. Other named modifier types use the highest bonus and lowest (most negative) penalty of that type. The DM adjudicates source identity and same-source overlap; do not automatically infer it.
 
 MODIFIER TYPES
 
@@ -353,3 +353,38 @@ cleric conduct rule (CLERIC.txt): the class is locked behind atonement with
 the cleric feature policy, and atonement requires the recorded domains to be
 valid under the live alignment again. The engine never silently repicks or
 rewrites domains.
+
+CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT
+
+Dodge bonuses stack. Circumstance bonuses stack if they come from different sources, but not if they come from the same source.
+Feat ability-score prerequisites always use baseline ability scores, not temporary enhancements.
+Apply speed bonuses to base speed before the armor or encumbrance reduction. Use a specific printed reduction when available; otherwise use the campaign speed reduction below for armor, load, barding, Fly, and Overland Flight. Apply the reduction once, not separately for armor and load. Existing exemptions and restrictions still apply.
+
+CAMPAIGN SPEED REDUCTION TABLE
+
+Multiply the enhanced base speed by two-thirds and round up to the next 5 feet. A reduction cannot increase the speed. This rule extends beyond the examples in the table.
+Base speed (ft.)	Reduced speed (ft.)
+5	5
+10	10
+15	10
+20	15
+25	20
+30	20
+35	25
+40	30
+45	30
+50	35
+55	40
+60	40
+65	45
+70	50
+75	50
+80	55
+85	60
+90	60
+95	65
+100	70
+
+FLIGHT SPELL INTERACTIONS (CAMPAIGN RULING)
+
+Natural flight, Fly, Overland Flight, and Air Walk remain separate movement modes. Their speeds are not added or substituted. Haste applies to each available mode, subject to its normal doubling cap. When a mode ends, another still-usable mode can be used to avoid descent or falling. The spell-specific armor, load, maneuverability, training, expiration, dispel and antimagic rules remain in force.

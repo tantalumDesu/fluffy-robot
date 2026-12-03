@@ -299,7 +299,7 @@ def link_metamagic_rods(catalogue, items, lines, source, slug, metamagic):
             raise ValueError(f'Review rod usage: {name}')
         key = row['itemId'] = 'magic:rod-' + row_id
         items[key] = dict(id=key, name='Rod of ' + row['name'], kind='magic-accessory', weightLb=5,
-                          source=source(file, line=line), metamagicRod=dict(featId=feat_id, dailyUses=3,
+                          source=source(file, line=line), description=text, metamagicRod=dict(featId=feat_id, dailyUses=3,
                               maximumSpellLevel=limits[tier[0] if tier else 'normal'],
                               tierSource=source(file, line=tier_line)))
 

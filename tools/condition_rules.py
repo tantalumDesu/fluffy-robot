@@ -73,7 +73,7 @@ def catalog(lines):
         enablesSneakAttack=True, coupDeGrace={'action': 'full-round', 'provokes': True,
         'weapons': ['melee', 'bow', 'crossbow'], 'adjacentForRanged': True, 'automaticHit': True,
         'automaticCritical': True, 'sneakAttackApplies': True, 'save': 'fortitude', 'dcBase': 10,
-        'add': 'damage-dealt', 'failure': 'dead', 'skipCriticalAndSaveIfImmuneToCriticals': True})
+        'add': 'damage-dealt', 'failure': 'dead', 'cannotTargetCriticalImmune': True})
     add('incorporeal', allowedDamageSources=['incorporeal-creature', 'magic-weapon-plus-one-or-better',
         'spell', 'spell-like', 'supernatural'], additionalRules='incorporeality')
     add('invisible', ['visually-undetectable'], [('attack', 2, {'opponentSighted': True})],
@@ -89,7 +89,10 @@ def catalog(lines):
         hazards={'wingedFlight': 'fall', 'swimming': 'cannot-swim'}, occupiedSquareMovementCost=2)
     add('petrified', ['no-actions'], implies=['unconscious'], restoration={'intactOrReassembled': 'unharmed',
         'missingParts': ['permanent-hp-loss', 'debilitation']})
-    add('pinned', ['immobile'], implies=['grappling'], actionRules='pinned-in-grapple', grantsHelpless=False)
+    add('pinned', ['immobile'], [('ac', -4, {'incomingAttackKind': 'melee', 'attackerIsPinner': False}),
+        ('disarm-defense', 4, {'attackerIsPinner': True})], implies=['grappling'],
+        effectiveScores={'dex': 0}, actionRules='pinned-in-grapple', grantsHelpless=False)
+    result['pinned']['modifiers'][1].update(bonusType='circumstance', stacking='by-source', sourceId='condition:pinned')
     add('prone', mods=[('attack', -4, {'attackKind': 'melee'}), ('ac', 4, {'incomingAttackKind': 'ranged'}),
         ('ac', -4, {'incomingAttackKind': 'melee'})], prohibitedWeaponUse={'kind': 'ranged', 'exceptWeaponIds': ['weapon:crossbow-light', 'weapon:crossbow-heavy',
             'weapon:crossbow-hand', 'weapon:crossbow-repeating-light', 'weapon:crossbow-repeating-heavy',

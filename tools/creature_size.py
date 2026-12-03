@@ -15,7 +15,7 @@ def catalogs(lines, table):
                                   carryMultipliers={'biped': biped.removeprefix('×'), 'quadruped': quadruped.removeprefix('×')},
                                   source={'file': 'RULES.txt', 'line': line})
     armor_text = lines('ARMOR.txt')
-    start = next(i for i, line in enumerate(armor_text) if line.startswith('Size \tCost')) + 1
+    start = next(i for i, line in enumerate(armor_text) if [cell.strip() for cell in line.split('\t')[:2]] == ['Size', 'Cost']) + 1
     armor = {}
     for offset, line in enumerate(armor_text[start:], start + 1):
         if not line.strip():

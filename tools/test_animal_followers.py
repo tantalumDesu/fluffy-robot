@@ -66,7 +66,7 @@ class AnimalFollowersTest(unittest.TestCase):
         self.assertEqual(projection['mountSizeSteps'], 1)
         self.assertEqual(projection['blockedReasons'], [])
         # The repo's hippogriff block lists no fly speed; the sheet says so, not a guess.
-        self.assertEqual(projection['flightStatus'], 'not-listed')
+        self.assertEqual(projection['flightStatus'], 'available')
 
     def test_worg_improved_familiar_eligibility_gates(self):
         snapshot = dict(feats=[dict(featId='improved-familiar', choices={})], canAcquireFamiliar=True,
@@ -129,6 +129,21 @@ class AnimalFollowersTest(unittest.TestCase):
         self.assertEqual(worg['status'], 'eligible')
         self.assertEqual(worg['minimumEffectiveArcaneCasterLevel'], 3)
 
+    def test_new_paladin_candidate_requires_approval_and_defers_advancement(self):
+        history = self.history(*(['paladin'] * 5))
+        options = mount_candidates(self.core, history, rider_size_id='small')
+        candidate = options['worg']['acquisitionModes']['paladin-mount']
+        self.assertTrue(candidate['dmApprovalRequired'])
+        self.assertTrue(candidate['advancementNeedsReview'])
+        link = dict(instanceId='worg', definitionId='worg', acquiredByClassId='paladin')
+        with self.assertRaisesRegex(ValueError, 'Confirm'):
+            project_creature(self.core, history, link)
+        sheet = project_creature(self.core, history, dict(link, dmConfirmedSpecialMount=True))
+        self.assertEqual(sheet['role'], 'special-mount')
+        self.assertTrue(sheet['advancementInactive'])
+        self.assertTrue(sheet['paladinMountAdvancementNeedsReview'])
+        self.assertNotIn('bonusHitDice', sheet)
+
     def test_unusual_mount_purchase_catalog_matches_source(self):
         purchases = self.core['companions']['unusualMountPurchasesById']
         self.assertEqual(purchases['griffon-egg']['priceCp'], 350000)
@@ -138,6 +153,10 @@ class AnimalFollowersTest(unittest.TestCase):
         self.assertEqual(purchases['pegasus-young']['priceCp'], 300000)
         self.assertEqual(purchases['owl-giant-egg']['priceCp'], 250000)
         self.assertEqual(purchases['owl-giant-young']['priceCp'], 400000)
+        self.assertEqual(purchases['eagle-giant-egg']['priceCp'], 250000)
+        self.assertEqual(purchases['eagle-giant-young']['priceCp'], 400000)
+        self.assertEqual(purchases['eagle-giant-egg']['trainerFeeCp'], 100000)
+        self.assertTrue(purchases['eagle-giant-egg']['requiresFriendly'])
         self.assertEqual(purchases['hippogriff-egg']['priceCp'], 200000)
         self.assertEqual(purchases['hippogriff-young']['trainerFeeCp'], 100000)
         for record in purchases.values():

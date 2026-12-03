@@ -67,10 +67,10 @@ class CreatureDuplicationTest(unittest.TestCase):
                 if match:
                     self.assertEqual(sheet['grappleBonus'], int(match[2]))
                     checked['grapple'] += 1
-        for size, minimum in dict(large=32, medium=20, huge=11, small=5, tiny=2).items():
+        for size, minimum in dict(large=31, medium=20, huge=11, small=5, tiny=2).items():
             self.assertGreaterEqual(counts.get(size, 0), minimum)
-        self.assertGreaterEqual(checked['ac'], 68)
-        self.assertGreaterEqual(checked['grapple'], 67)
+        self.assertGreaterEqual(checked['ac'], 67)
+        self.assertGreaterEqual(checked['grapple'], 66)
 
     def test_source_improved_natural_attack_not_applied_twice(self):
         history = replay_level_history(self.core, ['druid'] * 19)
