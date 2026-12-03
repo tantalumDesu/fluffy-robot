@@ -21,10 +21,13 @@ def catalog():
             mayRequireMinimumCasterLevel=True, doesNotCleanseCursedEquipment=True)),
         'stone-to-flesh': ('Stone to Flesh', dict(operation='remove', conditionIds=['petrified'],
             survivalSave={'type': 'fortitude', 'dc': 15}, onFailedSurvival='dead')),
-        'heal': ('Heal', dict(operation='remove', conditionIds=heal, clearsLedger='abilityDamage', excludesTargetKinds=['undead'])),
-        'heal-mass': ('Heal, Mass', dict(operation='remove', conditionIds=heal, clearsLedger='abilityDamage', excludesTargetKinds=['undead'])),
+        'heal': ('Heal', dict(operation='remove', conditionIds=heal, clearsLedger='abilityDamage', excludesTargetKinds=['undead'],
+                              clearsDiseases=True, cancelsPendingPoisons=True)),
+        'heal-mass': ('Heal, Mass', dict(operation='remove', conditionIds=heal, clearsLedger='abilityDamage', excludesTargetKinds=['undead'],
+                                         clearsDiseases=True, cancelsPendingPoisons=True)),
         'heal-mount': ('Heal Mount', dict(operation='remove', conditionIds=heal, clearsLedger='abilityDamage',
-                                         requiresSpecialMount=True, excludesTargetKinds=['undead'])),
+                                         requiresSpecialMount=True, excludesTargetKinds=['undead'],
+                                         clearsDiseases=True, cancelsPendingPoisons=True)),
         'restoration-lesser': ('Restoration, Lesser', dict(operation='reduce-fatigue', conditionIds=['fatigued', 'exhausted'],
             onExhausted='fatigued', abilityDamageDice='1d4', abilityCount=1, alternative='dispel-magical-ability-penalty')),
         'restoration': ('Restoration', dict(operation='remove', conditionIds=['fatigued', 'exhausted'],
@@ -32,6 +35,8 @@ def catalog():
         'restoration-greater': ('Restoration, Greater', dict(operation='remove', conditionIds=['fatigued', 'exhausted', 'confused'],
             clearsLedger='abilityDamage', clearAbilityDrain=True, negativeLevelOperationId='restoration-greater',
             dispelsMagicalAbilityPenalties=True)),
+        'remove-disease': ('Remove Disease', dict(operation='remove-disease', conditionIds=[],
+            clearsDiseases=True, doesNotPreventReinfection=True)),
     }
     return {key: dict(rule, source={'file': 'SPELLBOOK.txt', 'heading': title}) for key, (title, rule) in rules.items()}
 
@@ -115,6 +120,10 @@ def cure_actor(core, actor, spell_id, now, *, resolved, target_kind='living', sp
         target_kind=target_kind, special_mount=special_mount, **condition_facts)
     if rule.get('clearsLedger'):
         result[rule['clearsLedger']] = {}
+    if rule.get('clearsDiseases'):
+        result['diseases'] = []
+    if rule.get('cancelsPendingPoisons'):
+        result['poisons'] = []
     if rule.get('clearAbilityDrain'):
         result['abilityDrain'] = {}
     elif rule.get('abilityDrainCount'):

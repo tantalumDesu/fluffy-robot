@@ -33,17 +33,43 @@ def modifier(stat, amount, bonus=None, stacking=None, **qualifiers):
 
 
 def resolve_amount(amount, params):
-    """Resolve a flat or caster-level-steps amount; None when the level is unknown."""
+    """Resolve a flat, die-persisted, or caster-level-steps amount; None when unknown.
+
+    Dice-carrying amounts resolve from the roll apply_spell persisted on the
+    cast instance (`rolled`), never re-rolled at projection time; a multiplier
+    sign flips penalties without touching the persisted roll.
+    """
     if not isinstance(amount, dict):
         return amount
+    multiplier = amount.get('multiplier', 1)
+    rolled = params.get('rolled')
+    if amount.get('kind') == 'dice':
+        return multiplier * rolled if isinstance(rolled, int) and not isinstance(rolled, bool) else None
+    if amount.get('kind') == 'dice-plus-caster-level-steps':
+        if not isinstance(rolled, int) or isinstance(rolled, bool):
+            return None
+        level = params.get('casterLevel')
+        if isinstance(level, bool) or not isinstance(level, int) or level < 1:
+            return None
+        steps = amount.get('step', 1)
+        return multiplier * (rolled + min(amount['max'], max(amount.get('min', amount['base']),
+                             amount['base'] + steps * ((level - amount['start']) // amount['every']))))
     level = params.get('casterLevel')
     if isinstance(level, bool) or not isinstance(level, int) or level < 1:
         return None
     if amount.get('kind') == 'base-plus-caster-level':
-        return amount['base'] + amount['perLevel'] * level
+        return multiplier * (amount['base'] + amount['perLevel'] * level)
     step = amount.get('step', 1)
-    return min(amount['max'], max(amount.get('min', amount['base']),
-                 amount['base'] + step * ((level - amount['start']) // amount['every'])))
+    return multiplier * min(amount['max'], max(amount.get('min', amount['base']),
+                            amount['base'] + step * ((level - amount['start']) // amount['every'])))
+
+
+def choice_gates_match(effect, params):
+    """True when the effect's choiceGate clauses all match the persisted choices."""
+    gates = effect.get('choiceGate') or ()
+    if isinstance(gates, dict):
+        gates = [gates]
+    return all(params.get(gate['field']) == gate['equals'] for gate in gates)
 
 
 def typed_effects(instances, operation):
@@ -55,6 +81,8 @@ def typed_effects(instances, operation):
     """
     for effect, params in instances:
         if effect.get('applicationMode') == 'adjudicate' or effect['operation'] != operation:
+            continue
+        if not choice_gates_match(effect, params):
             continue
         yield effect, params, resolve_amount(effect['amount'], params) if 'amount' in effect else None
 
@@ -112,6 +140,18 @@ def natural_enhancement_grants(effects):
     return grants
 
 
+def act_normally_chance(effects):
+    """Percent chance the target acts normally each turn (bestow curse's third form).
+
+    Adjudicate rows never flow through typed_effects, so this reads the row
+    directly, still honoring the persisted curse choice; 0 when no such curse
+    is active.
+    """
+    return next((effect['percent'] for effect, params in effects
+                 if effect.get('operation') == 'act-normally-chance'
+                 and choice_gates_match(effect, params)), 0)
+
+
 def equipment_enhancement_total(effects, instance_id, kinds):
     """Highest spell-granted enhancement targeting one equipment instance.
 
@@ -142,7 +182,12 @@ def catalogs(spells, feats, skills):
                    if field in timing}
         if 'unit' not in derived:
             if duration is None:
-                raise ValueError(f'Missing effect duration: {key}')
+                # Instantaneous and permanent spells carry no expiry math; the
+                # kind rides the row so apply_spell treats them accordingly.
+                if timing.get('kind') in ('instantaneous', 'permanent'):
+                    duration = {'kind': timing['kind']}
+                else:
+                    raise ValueError(f'Missing effect duration: {key}')
         else:
             duration = derived
         if record['duration'].get('dismissible'):
@@ -185,7 +230,87 @@ def catalogs(spells, feats, skills):
     spell('magic-fang-greater', [dict(
         operation='natural-weapon-enhancement',
         amount={'kind': 'caster-level-steps', 'base': 1, 'start': 0, 'every': 4, 'step': 1, 'max': 5},
-        appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1)])
+        appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1,
+        choiceValues={'mode': ['single', 'all']})])
+    # Dice-based ability-score attacks. Ray of Enfeeblement and Touch of
+    # Idiocy are temporary penalties (the die is rolled at application and
+    # persists on the cast instance; the score cannot drop below 1). Bestow
+    # curse is permanent until removed, never dispelled; its three forms are
+    # choice-gated on the persisted curseEffect. Poison and contagion deal
+    # true ability damage caller-side against the cure-ledger actor record.
+    # Canon: SPELLBOOK.txt.
+    spell('ray-of-enfeeblement', [dict(
+        modifier('ability:str',
+                 {'kind': 'dice-plus-caster-level-steps', 'dice': '1d6',
+                  'base': 1, 'start': 1, 'every': 2, 'step': 1, 'max': 5, 'multiplier': -1},
+                 floorScore=1, recalculateDerivedStats=True))])
+    spell('touch-of-idiocy', [dict(
+        modifier('ability:' + ability, {'kind': 'dice', 'dice': '1d6', 'multiplier': -1},
+                 floorScore=1, rollGroup='penalty', recalculateDerivedStats=True,
+                 **({'grantsSkillPoints': False} if ability == 'int' else
+                    {'grantsBonusSpellSlots': False, 'affectsSpellSaveDc': True})))
+        for ability in ('int', 'wis', 'cha')])
+    curse_abilities = []
+    for ability in ('str', 'dex', 'con', 'int', 'wis', 'cha'):
+        qualifiers = dict(recalculateDerivedStats=True)
+        if ability == 'con':
+            qualifiers['hpPolicy'] = 'adjust-current-and-max-by-hd-not-temporary-hp'
+        if ability == 'int':
+            qualifiers['grantsSkillPoints'] = False
+        if ability in ('int', 'wis', 'cha'):
+            qualifiers.update(grantsBonusSpellSlots=False, affectsSpellSaveDc=True)
+        curse_abilities.append(dict(
+            modifier('ability:' + ability, -6, floorScore=1,
+                     choiceFields=['curseEffect', 'ability'],
+                     choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally'],
+                                   'ability': ['str', 'dex', 'con', 'int', 'wis', 'cha']},
+                     choiceRequiredWhen={'ability': {'curseEffect': 'ability-score'}},
+                     choiceGate=[{'field': 'curseEffect', 'equals': 'ability-score'},
+                                 {'field': 'ability', 'equals': ability}], **qualifiers)))
+    curse_rows = curse_abilities + [
+        modifier(stat, -4, choiceFields=['curseEffect'],
+                 choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally']},
+                 choiceGate={'field': 'curseEffect', 'equals': 'penalties'})
+        for stat in ('attack', 'save', 'ability-check', 'skill')
+    ] + [dict(operation='act-normally-chance', percent=50, applicationMode='adjudicate',
+              choiceFields=['curseEffect'],
+              choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally']},
+              choiceGate={'field': 'curseEffect', 'equals': 'act-normally'})]
+    # Bestow curse cannot be dispelled, but break enchantment, limited wish,
+    # miracle, remove curse, or wish remove it; remove curse counters it.
+    spell('bestow-curse', [dict(row, cannotBeDispelled=True) for row in curse_rows])
+    # Poison and contagion deal true ability damage caller-side against the
+    # cure-ledger actor record.
+    spell('poison', [dict(
+        operation='ability-damage', applicationMode='adjudicate',
+        statId='ability:con', dice='1d10',
+        saveType='fortitude', saveMode='negates',
+        saveDcFormula='DC 10 + 1/2 your caster level + your Wis modifier',
+        saveDcBase=10, saveDcHalfCasterLevel=True, saveDcAbility='wis',
+        onsetSeconds=[0, 60])])
+    spell('contagion', [dict(
+        operation='infect-disease', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        choiceFields=['disease'],
+        choiceValues={'disease': ['blinding-sickness', 'cackle-fever', 'filth-fever',
+                                  'mindfire', 'red-ache', 'the-shakes', 'slimy-doom']},
+        strikesImmediately=True, subsequentSavesFrom='disease',
+        diseaseIds=['blinding-sickness', 'cackle-fever', 'filth-fever', 'mindfire',
+                    'red-ache', 'the-shakes', 'slimy-doom'],
+        diseaseNotes={'blinding-sickness': 'Each time a victim takes 2 or more points '
+                      'of Strength damage from blinding sickness, he or she must make '
+                      'another Fortitude save (using the disease\u2019s save DC) or be '
+                      'permanently blinded.'})])
+    spell('remove-curse', [dict(
+        operation='remove-curse', applicationMode='adjudicate',
+        dispelsSpellIds=['bestow-curse'], doesNotCleanseCursedEquipment=True,
+        mayRequireMinimumCasterLevel=True)],
+        countersAndDispels=['bestow-curse'])
+    spell('break-enchantment', [dict(
+        operation='break-enchantment', applicationMode='adjudicate',
+        freesFrom=['enchantment', 'transmutation', 'curse'],
+        casterLevelCheckDice='1d20', casterLevelCheckCap=15, dcBase=11,
+        cursedItemDc=25, nondispellableSpellMaxLevel=5)])
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

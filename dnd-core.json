@@ -170331,8 +170331,16 @@
           "raw": "1d3 Dex, 1d3 Con",
           "components": [
             {
-              "kind": "text",
-              "text": "1d3 Dex, 1d3 Con"
+              "kind": "ability",
+              "dice": "1d3",
+              "ability": "Dex",
+              "drain": false
+            },
+            {
+              "kind": "ability",
+              "dice": "1d3",
+              "ability": "Con",
+              "drain": false
             }
           ]
         },
@@ -172328,6 +172336,12 @@
             "naturalAttackId"
           ],
           "allAttacksBonus": 1,
+          "choiceValues": {
+            "mode": [
+              "single",
+              "all"
+            ]
+          },
           "id": "magic-fang-greater:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -172340,6 +172354,749 @@
             "heading": "Magic Fang, Greater"
           },
           "applicationMode": "recipient-sheet"
+        }
+      ],
+      "ray-of-enfeeblement": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": {
+            "kind": "dice-plus-caster-level-steps",
+            "dice": "1d6",
+            "base": 1,
+            "start": 1,
+            "every": 2,
+            "step": 1,
+            "max": 5,
+            "multiplier": -1
+          },
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "recalculateDerivedStats": true,
+          "id": "ray-of-enfeeblement:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ray of Enfeeblement"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "touch-of-idiocy": [
+        {
+          "operation": "modifier",
+          "statId": "ability:int",
+          "amount": {
+            "kind": "dice",
+            "dice": "1d6",
+            "multiplier": -1
+          },
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "rollGroup": "penalty",
+          "recalculateDerivedStats": true,
+          "grantsSkillPoints": false,
+          "id": "touch-of-idiocy:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Touch of Idiocy"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:wis",
+          "amount": {
+            "kind": "dice",
+            "dice": "1d6",
+            "multiplier": -1
+          },
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "rollGroup": "penalty",
+          "recalculateDerivedStats": true,
+          "grantsBonusSpellSlots": false,
+          "affectsSpellSaveDc": true,
+          "id": "touch-of-idiocy:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Touch of Idiocy"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:cha",
+          "amount": {
+            "kind": "dice",
+            "dice": "1d6",
+            "multiplier": -1
+          },
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "rollGroup": "penalty",
+          "recalculateDerivedStats": true,
+          "grantsBonusSpellSlots": false,
+          "affectsSpellSaveDc": true,
+          "id": "touch-of-idiocy:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Touch of Idiocy"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "bestow-curse": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "str"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:dex",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "dex"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:con",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "con"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "hpPolicy": "adjust-current-and-max-by-hd-not-temporary-hp",
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:int",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "int"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "grantsSkillPoints": false,
+          "grantsBonusSpellSlots": false,
+          "affectsSpellSaveDc": true,
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:wis",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "wis"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "grantsBonusSpellSlots": false,
+          "affectsSpellSaveDc": true,
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:cha",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "choiceFields": [
+            "curseEffect",
+            "ability"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ],
+            "ability": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "choiceRequiredWhen": {
+            "ability": {
+              "curseEffect": "ability-score"
+            }
+          },
+          "choiceGate": [
+            {
+              "field": "curseEffect",
+              "equals": "ability-score"
+            },
+            {
+              "field": "ability",
+              "equals": "cha"
+            }
+          ],
+          "recalculateDerivedStats": true,
+          "grantsBonusSpellSlots": false,
+          "affectsSpellSaveDc": true,
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "choiceFields": [
+            "curseEffect"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ]
+          },
+          "choiceGate": {
+            "field": "curseEffect",
+            "equals": "penalties"
+          },
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:7",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "choiceFields": [
+            "curseEffect"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ]
+          },
+          "choiceGate": {
+            "field": "curseEffect",
+            "equals": "penalties"
+          },
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:8",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability-check",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "choiceFields": [
+            "curseEffect"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ]
+          },
+          "choiceGate": {
+            "field": "curseEffect",
+            "equals": "penalties"
+          },
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:9",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "choiceFields": [
+            "curseEffect"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ]
+          },
+          "choiceGate": {
+            "field": "curseEffect",
+            "equals": "penalties"
+          },
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:10",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "act-normally-chance",
+          "percent": 50,
+          "applicationMode": "adjudicate",
+          "choiceFields": [
+            "curseEffect"
+          ],
+          "choiceValues": {
+            "curseEffect": [
+              "ability-score",
+              "penalties",
+              "act-normally"
+            ]
+          },
+          "choiceGate": {
+            "field": "curseEffect",
+            "equals": "act-normally"
+          },
+          "cannotBeDispelled": true,
+          "id": "bestow-curse:11",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bestow Curse"
+          }
+        }
+      ],
+      "poison": [
+        {
+          "operation": "ability-damage",
+          "applicationMode": "adjudicate",
+          "statId": "ability:con",
+          "dice": "1d10",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "saveDcFormula": "DC 10 + 1/2 your caster level + your Wis modifier",
+          "saveDcBase": 10,
+          "saveDcHalfCasterLevel": true,
+          "saveDcAbility": "wis",
+          "onsetSeconds": [
+            0,
+            60
+          ],
+          "id": "poison:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Poison"
+          }
+        }
+      ],
+      "contagion": [
+        {
+          "operation": "infect-disease",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "choiceFields": [
+            "disease"
+          ],
+          "choiceValues": {
+            "disease": [
+              "blinding-sickness",
+              "cackle-fever",
+              "filth-fever",
+              "mindfire",
+              "red-ache",
+              "the-shakes",
+              "slimy-doom"
+            ]
+          },
+          "strikesImmediately": true,
+          "subsequentSavesFrom": "disease",
+          "diseaseIds": [
+            "blinding-sickness",
+            "cackle-fever",
+            "filth-fever",
+            "mindfire",
+            "red-ache",
+            "the-shakes",
+            "slimy-doom"
+          ],
+          "diseaseNotes": {
+            "blinding-sickness": "Each time a victim takes 2 or more points of Strength damage from blinding sickness, he or she must make another Fortitude save (using the disease’s save DC) or be permanently blinded."
+          },
+          "id": "contagion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Contagion"
+          }
+        }
+      ],
+      "remove-curse": [
+        {
+          "operation": "remove-curse",
+          "applicationMode": "adjudicate",
+          "dispelsSpellIds": [
+            "bestow-curse"
+          ],
+          "doesNotCleanseCursedEquipment": true,
+          "mayRequireMinimumCasterLevel": true,
+          "id": "remove-curse:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Remove Curse"
+          },
+          "countersAndDispels": [
+            "bestow-curse"
+          ]
+        }
+      ],
+      "break-enchantment": [
+        {
+          "operation": "break-enchantment",
+          "applicationMode": "adjudicate",
+          "freesFrom": [
+            "enchantment",
+            "transmutation",
+            "curse"
+          ],
+          "casterLevelCheckDice": "1d20",
+          "casterLevelCheckCap": 15,
+          "dcBase": 11,
+          "cursedItemDc": 25,
+          "nondispellableSpellMaxLevel": 5,
+          "id": "break-enchantment:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Break Enchantment"
+          }
         }
       ],
       "mage-armor": [
@@ -175017,6 +175774,8 @@
         "excludesTargetKinds": [
           "undead"
         ],
+        "clearsDiseases": true,
+        "cancelsPendingPoisons": true,
         "source": {
           "file": "SPELLBOOK.txt",
           "heading": "Heal"
@@ -175040,6 +175799,8 @@
         "excludesTargetKinds": [
           "undead"
         ],
+        "clearsDiseases": true,
+        "cancelsPendingPoisons": true,
         "source": {
           "file": "SPELLBOOK.txt",
           "heading": "Heal, Mass"
@@ -175064,6 +175825,8 @@
         "excludesTargetKinds": [
           "undead"
         ],
+        "clearsDiseases": true,
+        "cancelsPendingPoisons": true,
         "source": {
           "file": "SPELLBOOK.txt",
           "heading": "Heal Mount"
@@ -175112,6 +175875,16 @@
         "source": {
           "file": "SPELLBOOK.txt",
           "heading": "Restoration, Greater"
+        }
+      },
+      "remove-disease": {
+        "operation": "remove-disease",
+        "conditionIds": [],
+        "clearsDiseases": true,
+        "doesNotPreventReinfection": true,
+        "source": {
+          "file": "SPELLBOOK.txt",
+          "heading": "Remove Disease"
         }
       }
     },
@@ -332353,10 +333126,394 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/amount"
       },
+      "effects.spellEffectsBySpellId/magic-fang-greater/magic-fang-greater:1/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/choiceValues"
+      },
       "effects.spellEffectsBySpellId/magic-fang-greater/magic-fang-greater:1/duration": {
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ray-of-enfeeblement/ray-of-enfeeblement:1": {
+        "title": "Ray of enfeeblement:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-enfeeblement/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ray-of-enfeeblement/0/source"
+      },
+      "effects.spellEffectsBySpellId/ray-of-enfeeblement/ray-of-enfeeblement:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-enfeeblement/0/amount"
+      },
+      "effects.spellEffectsBySpellId/ray-of-enfeeblement/ray-of-enfeeblement:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-enfeeblement/0/duration"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:1": {
+        "title": "Touch of idiocy:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/0/source"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/0/amount"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/0/duration"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:2": {
+        "title": "Touch of idiocy:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/1/source"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:2/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/1/amount"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/1/duration"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:3": {
+        "title": "Touch of idiocy:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/2/source"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:3/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/2/amount"
+      },
+      "effects.spellEffectsBySpellId/touch-of-idiocy/touch-of-idiocy:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-idiocy/2/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:1": {
+        "title": "Bestow curse:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/0/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:1/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/0/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:1/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/0/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:1/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/0/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:2": {
+        "title": "Bestow curse:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/1/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:2/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/1/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:2/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/1/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:2/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/1/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/1/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:3": {
+        "title": "Bestow curse:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/2/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:3/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/2/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:3/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/2/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:3/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/2/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/2/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:4": {
+        "title": "Bestow curse:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/3/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:4/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/3/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:4/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/3/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:4/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/3/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/3/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:5": {
+        "title": "Bestow curse:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/4/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:5/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/4/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:5/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/4/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:5/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/4/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/4/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:6": {
+        "title": "Bestow curse:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/5/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:6/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/5/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:6/choiceRequiredWhen": {
+        "title": "Choice required when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/5/choiceRequiredWhen"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:6/choiceRequiredWhen/ability": {
+        "title": "Ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/5/choiceRequiredWhen/ability"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/5/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:7": {
+        "title": "Bestow curse:7",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/6",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/6/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:7/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/6/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:7/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/6/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:7/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/6/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:8": {
+        "title": "Bestow curse:8",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/7",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/7/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:8/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/7/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:8/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/7/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:8/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/7/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:9": {
+        "title": "Bestow curse:9",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/8",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/8/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:9/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/8/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:9/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/8/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:9/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/8/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:10": {
+        "title": "Bestow curse:10",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/9",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/9/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:10/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/9/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:10/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/9/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:10/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/9/duration"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:11": {
+        "title": "Bestow curse:11",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/10",
+        "sourcePath": "/effects/spellEffectsBySpellId/bestow-curse/10/source"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:11/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/10/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:11/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/10/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/bestow-curse/bestow-curse:11/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bestow-curse/10/duration"
+      },
+      "effects.spellEffectsBySpellId/poison/poison:1": {
+        "title": "Poison:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/poison/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/poison/0/source"
+      },
+      "effects.spellEffectsBySpellId/poison/poison:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/poison/0/duration"
+      },
+      "effects.spellEffectsBySpellId/contagion/contagion:1": {
+        "title": "Contagion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contagion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/contagion/0/source"
+      },
+      "effects.spellEffectsBySpellId/contagion/contagion:1/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contagion/0/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/contagion/contagion:1/diseaseNotes": {
+        "title": "Disease notes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contagion/0/diseaseNotes"
+      },
+      "effects.spellEffectsBySpellId/contagion/contagion:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contagion/0/duration"
+      },
+      "effects.spellEffectsBySpellId/remove-curse/remove-curse:1": {
+        "title": "Remove curse:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-curse/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/remove-curse/0/source"
+      },
+      "effects.spellEffectsBySpellId/remove-curse/remove-curse:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-curse/0/duration"
+      },
+      "effects.spellEffectsBySpellId/break-enchantment/break-enchantment:1": {
+        "title": "Break enchantment:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/break-enchantment/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/break-enchantment/0/source"
+      },
+      "effects.spellEffectsBySpellId/break-enchantment/break-enchantment:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/break-enchantment/0/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",
@@ -333896,6 +335053,12 @@
         "kind": "reference",
         "corePath": "/effects/conditionCuresBySpellId/restoration-greater",
         "sourcePath": "/effects/conditionCuresBySpellId/restoration-greater/source"
+      },
+      "effects.conditionCuresBySpellId/remove-disease": {
+        "title": "Remove disease",
+        "kind": "reference",
+        "corePath": "/effects/conditionCuresBySpellId/remove-disease",
+        "sourcePath": "/effects/conditionCuresBySpellId/remove-disease/source"
       },
       "effects.stateChangesById": {
         "title": "Effects.state changes by id",

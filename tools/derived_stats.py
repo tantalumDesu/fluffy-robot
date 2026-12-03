@@ -37,7 +37,7 @@ from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_ros
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
 from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
                             equipment_keen_instances, modifier_total, natural_enhancement_grants,
-                            spell_resistance_total)
+                            resolve_amount, spell_resistance_total)
 
 
 
@@ -312,6 +312,25 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                  bonusType=rule['bonusType'], stacking='highest-same-type'), {}))
     adjusted = size_adjusted_abilities(profile, scores)
     abilities = {key: None if value is None else value + bonus_total('ability:' + key, effects) for key, value in adjusted.items()}
+    # Score floors from penalty effects (e.g. ray of enfeeblement: the subject's
+    # Strength score cannot drop below 1). A floor rides its own penalty row and
+    # clamps the final score only while that penalty is active; conditions that
+    # force an effective score below it still win afterwards.
+    floors = {}
+    for effect, params in effects:
+        floor = effect.get('floorScore')
+        stat_id = effect.get('statId') or ''
+        if floor is None or not stat_id.startswith('ability:'):
+            continue
+        amount = effect.get('amount')
+        if isinstance(amount, dict):
+            amount = resolve_amount(amount, params)
+        if isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount < 0:
+            key = stat_id.partition(':')[2]
+            floors[key] = floor if key not in floors else min(floors[key], floor)
+    for key, floor in floors.items():
+        if abilities.get(key) is not None and abilities[key] < floor:
+            abilities[key] = floor
     policies = condition_policies(core)
     active_conditions = expand_conditions(policies, condition_ids)
     for key in sorted(active_conditions):

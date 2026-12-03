@@ -236,6 +236,8 @@ def expiry_at(clock, unit, amount):
 
 
 def expired(expiry, clock):
+    if expiry.get('kind') == 'permanent':
+        return False
     if (expiry['kind'] == 'initiative' and 'initiativeIndex' in clock
             and expiry.get('encounterId') is not None
             and expiry['encounterId'] == clock.get('encounterId')):

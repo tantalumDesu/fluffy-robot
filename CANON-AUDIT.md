@@ -161,6 +161,15 @@ recent decisions.
   their source-printed values (`attackBonusTotal`, `damageBonus`), and magic fang / greater magic
   fang raise them through `natural-weapon-enhancement` rows (single-attack or all-attacks, choices
   persisted and validated at application, never stacking), pinned by `tools/test_magic_fang.py`.
+  Dice-based ability damage and curses are wired: ray of enfeeblement and touch of idiocy persist
+  their application-time die on the cast instance (`rolled`, shared per `rollGroup`) and floor the
+  scores at 1 via `floorScore` penalty rows; bestow curse is permanent until removed with its three
+  forms choice-gated on the persisted curse (`cannotBeDispelled`, remove curse dispels the instance,
+  break enchantment adjudicates its caster level check); poison and contagion deliver true ability
+  damage through `tools/ability_damage.py` into the same ledgers the cures clear, with disease
+  saves, recovery counts, the slimy-doom drain rider and the blinding-sickness blindness rider
+  transcribed from SPECIAL ABILITIES.txt, pinned by `tools/test_ability_damage.py` (the filth fever
+  damage line in the corpus is now typed as two ability components like its sibling diseases).
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -217,13 +226,13 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                        |
-| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                            |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                             |
-| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance), Stunning Fist joined the declared-per-day family, and natural-weapon sheet numbers now feed magic fang / greater magic fang (`natural-weapon-enhancement`). The remaining clusters are dice-based ability damage and curses, and the condition-spell save wiring. |
-| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                                                        |
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                                                                                          |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                                                                                              |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                               |
+| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance), Stunning Fist joined the declared-per-day family, natural-weapon sheet numbers feed magic fang / greater magic fang (`natural-weapon-enhancement`), and the dice-based ability damage and curse family is wired (`tools/ability_damage.py`; see the dated subsection below). The remaining cluster is the condition-spell save wiring (fear, blindness/deafness, doom, cause fear). |
+| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                                                                                                                                                                          |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -445,10 +454,20 @@ resolved, partially implemented status:
   (`consume_one_shot`); the grants are armed `one-shot` rows consumed by the roll they apply to,
   with true strike's next-round window and guidance's until-discharged scope choice both pinned by
   tests. New one-shot spells fit the same model.
-- **Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family** — dice-based
-  ability damage and instantaneous-permanent curses. Ability-damage ledgers exist for conditions,
-  but spell-side wiring (dice amounts, permanent curse removal by later magic, instantaneous timing)
-  has no effect-state fit.
+- **~~Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family~~** — wired
+  2026-12-03. Ray of Enfeeblement and Touch of Idiocy are temporary penalties whose die roll is made
+  at application and persisted on the cast instance (`rolled`, shared per `rollGroup`), with the
+  scores floored at 1 by `floorScore` rows. Bestow curse is permanent until removed: its three forms
+  ride `choiceGate` on the persisted `curseEffect` choice (`cannotBeDispelled` marks the row),
+  remove curse dispels the instance outright and break enchantment adjudicates the caster level
+  check (DC 11 + effect CL, cap +15, cursed item DC 25, nondispellable spells 5th or lower). Poison
+  and contagion deal true ability damage caller-side through `tools/ability_damage.py` against the
+  same ledgers the cures clear: poison's two Fortitude-negated 1d10 Con instances (DC 10 + 1/2 CL +
+  Wis, the second 1 minute later, cancellable by heal), contagion's chosen disease striking
+  immediately and then per daily save with two consecutive saves to recover (devil chills three,
+  mummy rot never on saves alone, slimy doom's drain rider, blinding sickness's permanent-blindness
+  rider). Heal and the new remove-disease cure clear `actor['diseases']`; heal also cancels pending
+  poison ticks. Pinned by `tools/test_ability_damage.py`.
 - **Fly / Overland Flight / Air Walk** — typed separate movement modes and an explicit spell-end
   helper are now available. Armor/load facts, usable alternate modes, wind, trajectories, mount
   training and descent rolls remain caller-confirmed or table-resolved.

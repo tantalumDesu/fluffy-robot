@@ -13,8 +13,10 @@ else:
 
 def active_spells(instances, now):
     if isinstance(now, dict):
-        return [instance for instance in instances if not expired(instance['expiry'], now)]
-    return [instance for instance in instances if now < instance['expiry']['round']]
+        return [instance for instance in instances
+                if instance['expiry'].get('kind') == 'permanent' or not expired(instance['expiry'], now)]
+    return [instance for instance in instances
+            if instance['expiry'].get('kind') == 'permanent' or now < instance['expiry']['round']]
 
 
 def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, opposed_spell_ids=(), cast_plan=None,
@@ -42,19 +44,50 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
     if opposed.intersection(instance['spellId'] for instance in current):
         return [instance for instance in current if instance['spellId'] not in opposed]
     duration = effects[0]['duration']
-    amount = duration.get('amount') or duration['perCasterLevel'] * caster_level
-    if cast_plan is not None:
-        if cast_plan['spellId'] != spell_id:
-            raise ValueError('Cast plan does not match spell')
-        amount *= cast_plan['transforms'].get('durationMultiplier', 1)
+    if duration.get('kind') == 'instantaneous':
+        # Instantaneous casts leave no lingering instance; their delivery is
+        # caller-adjudicated (poison ticks, contagion infection, curse removal).
+        return current
+    if duration.get('kind') == 'permanent':
+        # Permanent until removed: the instance never expires on its own.
+        permanent = True
+        amount = None
+    else:
+        permanent = False
+        amount = duration.get('amount') or duration['perCasterLevel'] * caster_level
+        if cast_plan is not None:
+            if cast_plan['spellId'] != spell_id:
+                raise ValueError('Cast plan does not match spell')
+            amount *= cast_plan['transforms'].get('durationMultiplier', 1)
+    rolled = {}
     for effect in effects:
-        if effect['operation'] != 'natural-weapon-enhancement':
+        dice = (effect.get('amount') or {}).get('dice') if isinstance(effect.get('amount'), dict) else None
+        if not dice:
             continue
-        provided = {key: (choices or {}).get(key) for key in effect.get('choiceFields') or ()}
-        missing = [key for key, value in provided.items()
-                   if not isinstance(value, str) or not value.strip()]
+        key = effect.get('rollGroup') or effect['id']
+        if key in rolled:
+            continue
+        count, sides = map(int, dice.split('d'))
+        for _ in range(count):
+            result = roll_die(sides)
+            if type(result) is not int or not 1 <= result <= sides:
+                raise ValueError('Die roll out of range')
+            rolled[key] = rolled.get(key, 0) + result
+    for effect in effects:
+        fields = effect.get('choiceFields') or ()
+        if not fields:
+            continue
+        provided = {key: (choices or {}).get(key) for key in fields}
+        when = effect.get('choiceRequiredWhen') or {}
+        missing = [key for key in fields
+                   if all((choices or {}).get(other) == value
+                          for other, value in when.get(key, {}).items())
+                   and (not isinstance(provided[key], str) or not provided[key].strip())]
         if effect.get('allAttacksBonus') and provided.get('mode') == 'all':
             missing = [key for key in missing if key != 'naturalAttackId']
+        for key, allowed_values in (effect.get('choiceValues') or {}).items():
+            if provided.get(key) is not None and provided[key] not in allowed_values:
+                raise ValueError(f"Choice '{key}' must be one of: {allowed_values}")
         if missing:
             raise ValueError(f"Confirm this spell's choices: {missing}")
     pools = {}
@@ -75,7 +108,8 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
         if 'perCasterLevel' in effect:
             pool_amount += effect['perCasterLevel'] * caster_level
         pools[effect['id']] = pool_amount
-    expiry = ({'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
+    expiry = ({'expiry': {'kind': 'permanent'}} if permanent else
+              {'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
               {'expiry': {'kind': 'rounds', 'round': now + SECONDS[duration['unit']] // SECONDS['round'] * amount}})
     one_shots = [dict(effectId=effect['id'], scope=effect['scope'],
                       scopeChoices=list(effect.get('scopeChoices') or ()),
@@ -83,7 +117,8 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
                       endsSpellWhenUsed=bool(effect.get('endsSpellWhenUsed')), used=False)
                  for effect in effects if effect['operation'] == 'one-shot']
     return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools,
-                           oneShots=one_shots, itemInstanceId=item_instance_id,
+                           rolled=dict(rolled), oneShots=one_shots,
+                           itemInstanceId=item_instance_id,
                            choices=dict(choices or {}), **expiry)]
 
 
@@ -194,3 +229,41 @@ def blocks_effect(instances, *, spell_id=None, effect_tags=()):
     return any((e['operation'] == 'spell-defense' and e.get('negatesSpellId') == spell_id)
                or (e['operation'] == 'immunity' and e.get('effectTag') in effect_tags)
                for e, _ in instances)
+
+
+def dispel_spell_instance(instances, now, spell_id):
+    """Remove one active spell instance (remove curse, break enchantment).
+
+    Returns (updated instances, removed). The removal check itself is the
+    caller's: remove curse dispels bestow curse outright, break enchantment
+    adjudicates its caster level check through break_enchantment().
+    """
+    target = next((i for i in active_spells(instances, now) if i['spellId'] == spell_id), None)
+    if target is None:
+        return list(instances), False
+    out = list(instances)
+    out.remove(target)
+    return out, True
+
+
+def break_enchantment(core, instances, now, *, target_spell_id, check_total):
+    """Break Enchantment against one active effect: caster level check (1d20
+    plus caster level, maximum +15 -- the caller caps the level bonus) against
+    DC 11 + the effect's caster level; a cursed item's DC is 25. A spell that
+    dispel magic cannot dispel is freed only while it is 5th level or lower."""
+    if type(check_total) is not int or check_total < 1:
+        raise ValueError('Expected a positive break enchantment check total')
+    row = next(e for e in core['effects']['spellEffectsBySpellId']['break-enchantment']
+               if e['operation'] == 'break-enchantment')
+    target = next((i for i in active_spells(instances, now) if i['spellId'] == target_spell_id), None)
+    if target is None:
+        raise ValueError(f'No active {target_spell_id} to free')
+    target_rows = core['effects']['spellEffectsBySpellId'].get(target_spell_id, ())
+    spell = next(s for s in core['magic']['spells'] if s['id'] == target_spell_id)
+    level = min(entry['level'] for entry in spell['lists'])
+    if any(r.get('cannotBeDispelled') for r in target_rows) and level > row['nondispellableSpellMaxLevel']:
+        return list(instances), False
+    if check_total < row['dcBase'] + target['casterLevel']:
+        return list(instances), False
+    out, removed = dispel_spell_instance(instances, now, target_spell_id)
+    return out, removed
