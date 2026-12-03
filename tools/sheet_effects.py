@@ -152,6 +152,60 @@ def act_normally_chance(effects):
                  and choice_gates_match(effect, params)), 0)
 
 
+def weapon_size_remap(core, effects, item_instance_id, item, weapon_size):
+    """Effective-size damage remap for one targeted weapon instance (shillelagh).
+
+    The weapon deals damage as if its size were `sizeSteps` categories larger,
+    walked through the corpus size-damage ladder (weaponDamageByMediumDice,
+    whose large cell is one step above medium): the medium-base dice step
+    forward once per size above medium, so a Medium 1d6 club becomes 2d6 and a
+    quarterstaff's 1d6/1d6 becomes 2d6/2d6. Double-weapon parts remap
+    independently; the +1 enhancement damage rides the equipment-enhancement
+    row the same casting carries. Only nonmagical wielded club-or-staff
+    instances qualify, and a ladder cell the corpus does not transcribe fails
+    closed. None when no remap spell targets this instance.
+    """
+    row = next(((effect, params) for effect, params in effects
+                if effect.get('operation') == 'weapon-size-remap'
+                and params.get('itemInstanceId') == item_instance_id), None)
+    if row is None:
+        return None
+    effect, _ = row
+    if item.get('kind') != 'weapon':
+        raise ValueError('Expected a weapon')
+    base = item['id'].partition(':')[2] if ':' in item['id'] else item['id']
+    if base not in effect['allowedBaseIds']:
+        raise ValueError(f'This spell only transmutes: {effect["allowedBaseIds"]}')
+    if effect.get('requiresNonmagical') and item.get('enhancementBonus', 0):
+        raise ValueError('Shillelagh targets a nonmagical weapon')
+    sizes = core['mechanics']['sizeCategoriesById']
+    ladder = core['inventory']['equipmentSizeRules']['weaponDamageByMediumDice']
+    steps = sizes[weapon_size]['order'] + effect['sizeSteps'] - sizes['medium']['order']
+
+    def walk(dice, remaining):
+        if remaining == 0:
+            return dice
+        if remaining > 0:
+            cell = ladder.get(dice, {}).get('large')
+            if cell is None or cell == '—':
+                raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+            return walk(cell, remaining - 1)
+        if remaining % 2:
+            raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+        cell = ladder.get(dice, {}).get('tiny')
+        if cell is None or cell == '—':
+            raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+        return walk(cell, remaining + 2)
+
+    medium_base = item.get('damageDice', {}).get('medium')
+    if not medium_base:
+        raise ValueError('The item lacks medium-base damage dice')
+    remapped = '/'.join(walk(part, steps) for part in medium_base.split('/'))
+    result_size = {v['order']: k for k, v in sizes.items()}[sizes[weapon_size]['order'] + effect['sizeSteps']]
+    return dict(damageDice=remapped, baseDamageDice=medium_base, sizeSteps=effect['sizeSteps'],
+                effectiveSizeId=result_size, wieldedOnly=effect['wieldedOnly'])
+
+
 def defensive_concealment(effects, *, attack_kind=None, distance_ft=None,
                           attacker_sees=True, true_seeing=False, underwater=False):
     """Highest miss-chance percent defending against one identified attack.
@@ -559,7 +613,17 @@ def catalogs(spells, feats, skills):
           amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
     spell('magic-vestment', [dict(operation='equipment-enhancement', equipmentKinds=['armor', 'shield'],
           amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
-    spell('shillelagh', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1)])
+    # Shillelagh: the +1 enhancement rides the equipment row; the damage part
+    # is an effective-size remap — the weapon deals damage as if two size
+    # categories larger (Small 1d8, Medium 2d6, Large 3d6 for a club), which
+    # weapon_size_remap walks through the corpus size-damage ladder. Only a
+    # nonmagical wielded club or quarterstaff qualifies; a quarterstaff gains
+    # the enhancement for both ends, so the remap maps each damage part.
+    # Canon: SPELLBOOK.txt.
+    spell('shillelagh', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1),
+                         dict(operation='weapon-size-remap', applicationMode='adjudicate',
+                              sizeSteps=2, requiresNonmagical=True, wieldedOnly=True,
+                              allowedBaseIds=['club', 'quarterstaff'])])
     # Keen edge doubles one weapon's threat range (piercing or slashing only, checked at the
     # sheet); multiple threat-range doublings never stack, so a boolean per instance suffices.
     spell('keen-edge', [dict(operation='equipment-threat-range', equipmentKinds=['weapon'])])

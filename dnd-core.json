@@ -175300,6 +175300,28 @@
             "heading": "Shillelagh"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "weapon-size-remap",
+          "applicationMode": "adjudicate",
+          "sizeSteps": 2,
+          "requiresNonmagical": true,
+          "wieldedOnly": true,
+          "allowedBaseIds": [
+            "club",
+            "quarterstaff"
+          ],
+          "id": "shillelagh:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shillelagh"
+          }
         }
       ],
       "keen-edge": [
@@ -335053,6 +335075,17 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/shillelagh/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shillelagh/shillelagh:2": {
+        "title": "Shillelagh:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shillelagh/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/shillelagh/1/source"
+      },
+      "effects.spellEffectsBySpellId/shillelagh/shillelagh:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shillelagh/1/duration"
       },
       "effects.spellEffectsBySpellId/keen-edge/keen-edge:1": {
         "title": "Keen edge:1",
