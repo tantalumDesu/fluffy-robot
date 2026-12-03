@@ -125,6 +125,31 @@ def project(core, roster, feats, *, source_attack_feats=(), source_feats_ambiguo
     return result
 
 
+def attach_sheet_numbers(roster, enhancements=()):
+    """Add computed sheet numbers to projected roster lines.
+
+    Enhancements are resolved grants: each names its appliesTo ('single-attack'
+    with a naturalAttackId, or 'all-attacks') and amount. Per attack the
+    enhancement is the highest applicable grant — they are all enhancement
+    bonuses and never stack — and it adds to both the attack total and damage.
+    Source-printed attackBonus stays untouched beside the computed total.
+    """
+    result = []
+    for entry in roster:
+        attack = dict(entry)
+        applicable = [grant['amount'] for grant in enhancements
+                      if grant['appliesTo'] == 'all-attacks'
+                      or grant.get('naturalAttackId') == attack['naturalAttackId']]
+        enhancement = max(applicable, default=0)
+        if enhancement:
+            attack['enhancement'] = enhancement
+        if 'attackBonus' in attack:
+            attack['attackBonusTotal'] = attack['attackBonus'] + enhancement
+        attack['damageBonus'] = enhancement
+        result.append(attack)
+    return result
+
+
 def form_roster(core, form_id, custom_forms=None):
     if form_id in (custom_forms or {}):
         return [entry for entry in custom_forms[form_id] if not entry.get('requiresConfirmedPounce')]

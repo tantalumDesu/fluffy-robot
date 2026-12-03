@@ -47,6 +47,16 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
         if cast_plan['spellId'] != spell_id:
             raise ValueError('Cast plan does not match spell')
         amount *= cast_plan['transforms'].get('durationMultiplier', 1)
+    for effect in effects:
+        if effect['operation'] != 'natural-weapon-enhancement':
+            continue
+        provided = {key: (choices or {}).get(key) for key in effect.get('choiceFields') or ()}
+        missing = [key for key, value in provided.items()
+                   if not isinstance(value, str) or not value.strip()]
+        if effect.get('allAttacksBonus') and provided.get('mode') == 'all':
+            missing = [key for key in missing if key != 'naturalAttackId']
+        if missing:
+            raise ValueError(f"Confirm this spell's choices: {missing}")
     pools = {}
     for effect in effects:
         if effect['operation'] != 'temporary-hp':

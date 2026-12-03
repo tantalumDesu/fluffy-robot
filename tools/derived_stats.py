@@ -32,11 +32,12 @@ from .familiar_spell import familiar_spell_choices, familiar_spell_grants
 from .equipment_slots import allocate_slots, fighting_feats, grip_adjustment, two_weapon_routine
 from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
-from .natural_weapons import (form_pounce_roster, form_roster, owned_types, project as project_natural,
-                              selection_ids, source_improved_natural_attacks)
+from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_roster, owned_types,
+                              project as project_natural, selection_ids, source_improved_natural_attacks)
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
 from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
-                            equipment_keen_instances, modifier_total, spell_resistance_total)
+                            equipment_keen_instances, modifier_total, natural_enhancement_grants,
+                            spell_resistance_total)
 
 
 
@@ -947,9 +948,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         effective=(max_hp + temporary_max_hp + temporary_hp)
         if max_hp is not None else None,
     )
-    return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
-                                               source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
-                                               require_source_feat_confirmation=custom_source),
+    return dict(naturalWeapons=attach_sheet_numbers(
+        project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
+                        source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
+                        require_source_feat_confirmation=custom_source),
+        natural_enhancement_grants(effects)),
                 pounceNaturalWeapons=project_natural(core, conditional, feat_choices,
                                                     source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
                                                     require_source_feat_confirmation=custom_source),

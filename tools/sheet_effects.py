@@ -93,6 +93,25 @@ def damage_reduction_rows(effects):
     return rows
 
 
+def natural_enhancement_grants(effects):
+    """Resolved natural-weapon enhancement grants from active fang casts.
+
+    A single-attack grant carries its persisted naturalAttackId choice;
+    greater magic fang's all-attacks mode substitutes the flat alternative
+    bonus. Unresolvable caster-level amounts (level unknown) are skipped.
+    """
+    grants = []
+    for effect, params, amount in typed_effects(effects, 'natural-weapon-enhancement'):
+        if params.get('mode') == 'all':
+            grants.append(dict(appliesTo='all-attacks', amount=effect['allAttacksBonus']))
+            continue
+        if amount is None or not params.get('naturalAttackId'):
+            continue
+        grants.append(dict(appliesTo='single-attack',
+                           naturalAttackId=params['naturalAttackId'], amount=amount))
+    return grants
+
+
 def equipment_enhancement_total(effects, instance_id, kinds):
     """Highest spell-granted enhancement targeting one equipment instance.
 
@@ -157,6 +176,16 @@ def catalogs(spells, feats, skills):
     spell('guidance', [one_shot('any-single-roll', 1, 'competence',
                                 scopeChoices=['attack-roll', 'save', 'skill-check'],
                                 endsSpellWhenUsed=True)])
+    # Magic fang raises one natural weapon's attack and damage rolls (+1
+    # enhancement); greater magic fang scales +1 per four caster levels
+    # (maximum +5) on one natural weapon, or all natural weapons at a flat +1
+    # — the caller's mode and attack choice persist on the cast instance.
+    spell('magic-fang', [dict(operation='natural-weapon-enhancement', amount=1,
+                              appliesTo='single-attack', choiceFields=['naturalAttackId'])])
+    spell('magic-fang-greater', [dict(
+        operation='natural-weapon-enhancement',
+        amount={'kind': 'caster-level-steps', 'base': 1, 'start': 0, 'every': 4, 'step': 1, 'max': 5},
+        appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1)])
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

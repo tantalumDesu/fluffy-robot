@@ -172289,6 +172289,59 @@
           "applicationMode": "adjudicate"
         }
       ],
+      "magic-fang": [
+        {
+          "operation": "natural-weapon-enhancement",
+          "amount": 1,
+          "appliesTo": "single-attack",
+          "choiceFields": [
+            "naturalAttackId"
+          ],
+          "id": "magic-fang:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Fang"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "magic-fang-greater": [
+        {
+          "operation": "natural-weapon-enhancement",
+          "amount": {
+            "kind": "caster-level-steps",
+            "base": 1,
+            "start": 0,
+            "every": 4,
+            "step": 1,
+            "max": 5
+          },
+          "appliesTo": "single-attack",
+          "choiceFields": [
+            "mode",
+            "naturalAttackId"
+          ],
+          "allAttacksBonus": 1,
+          "id": "magic-fang-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Fang, Greater"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -332277,6 +332330,33 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/guidance/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-fang/magic-fang:1": {
+        "title": "Magic fang:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-fang/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-fang/magic-fang:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-fang-greater/magic-fang-greater:1": {
+        "title": "Magic fang greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-fang-greater/magic-fang-greater:1/amount": {
+        "title": "Amount",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/amount"
+      },
+      "effects.spellEffectsBySpellId/magic-fang-greater/magic-fang-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-fang-greater/0/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

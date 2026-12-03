@@ -157,7 +157,10 @@ recent decisions.
   cannot-stun creature list, declaration before the attack roll) and `stunning_fist_profile` — monk
   uses per day equal monk level plus one per four other-class levels, any other character one per
   four character levels — with consumption caller-tracked like rage uses, pinned by
-  `tools/test_stunning_fist.py`.
+  `tools/test_stunning_fist.py`. Natural-attack roster lines carry computed sheet numbers beside
+  their source-printed values (`attackBonusTotal`, `damageBonus`), and magic fang / greater magic
+  fang raise them through `natural-weapon-enhancement` rows (single-attack or all-attacks, choices
+  persisted and validated at application, never stacking), pinned by `tools/test_magic_fang.py`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -214,13 +217,13 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                             |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                          |
-| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                              |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                               |
-| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance) and Stunning Fist joined the declared-per-day family (`stunning_fist_profile`, uses and DC from the typed row). The remaining clusters are natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses. |
-| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                          |
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                        |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                            |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                             |
+| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance), Stunning Fist joined the declared-per-day family, and natural-weapon sheet numbers now feed magic fang / greater magic fang (`natural-weapon-enhancement`). The remaining clusters are dice-based ability damage and curses, and the condition-spell save wiring. |
+| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                                                        |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -425,9 +428,15 @@ Examples from SPELLBOOK.txt with manual, reference-only or partial behavior. Som
 machinery rather than a ruling; Fly, Overland Flight and Air Walk are included to record their
 resolved, partially implemented status:
 
-- **Magic fang / Magic Fang, Greater** — natural-attack roster lines carry no sheet attack/damage
-  totals to modify (natural_weapons projection is descriptive), so an enhancement grant has no
-  consumer. Needs natural-weapon sheet numbers first.
+- **~~Magic fang / Magic Fang, Greater~~** — wired 2026-12-03: natural-attack roster lines now carry
+  computed sheet numbers beside their source-printed values (`attackBonusTotal`, `damageBonus`,
+  `enhancement` via `attach_sheet_numbers`), and both fang spells carry `natural-weapon-enhancement`
+  rows — magic fang +1 on one named attack, greater +1 per four caster levels (max +5) on one named
+  attack or a flat +1 on all of them, mode and attack choice persisted on the cast instance and
+  validated at application. Enhancement grants never stack (highest per attack). The character sheet
+  consumes them end to end (`tools/test_magic_fang.py`); creature/companion sheets adopt the same
+  helper when a caller threads the targeting spell through the overlay, per the existing import-risk
+  policy.
 - **Align Weapon / Bless Weapon** — both mutate or gate on item alignment state and conditional
   bypasses (bless weapon: treated as +1 only against evil DR, automatic critical confirmation vs
   evil, suppresses the weapon's own alignment). No item-state mutation channel from an active spell,
