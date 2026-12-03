@@ -256747,6 +256747,71 @@
             "file": "POTIONS RINGS AND RODS.txt",
             "line": 23
           }
+        },
+        "command-word": {
+          "familyPoliciesById": {
+            "ring": {
+              "defaultAction": "standard",
+              "provokes": false,
+              "source": {
+                "file": "POTIONS RINGS AND RODS.txt",
+                "line": 36
+              }
+            },
+            "armor": {
+              "defaultAction": "standard",
+              "provokes": true,
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 21
+              }
+            },
+            "shield": {
+              "defaultAction": "standard",
+              "provokes": true,
+              "source": {
+                "file": "MAGICAL ARMOR.txt",
+                "line": 21
+              }
+            },
+            "weapon": {
+              "defaultAction": "standard",
+              "provokes": true,
+              "source": {
+                "file": "MAGICAL WEAPONS.txt",
+                "line": 25
+              }
+            },
+            "wondrous": {
+              "defaultAction": null,
+              "provokes": null,
+              "requiresItemProse": true,
+              "source": {
+                "file": "WONDROUS ITEMS.txt",
+                "line": 7
+              }
+            }
+          },
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 36
+          }
+        },
+        "use-activated": {
+          "activation": "works-while-used-in-its-intended-manner",
+          "requiresItemProse": true,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 7
+          },
+          "ringContinualSource": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 36
+          },
+          "rodVariationSource": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 290
+          }
         }
       },
       "spellTriggerSkillRule": {
@@ -369109,6 +369174,65 @@
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/consumable/unconsciousSource",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/consumable/unconsciousSource/file"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word": {
+        "title": "Command word",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById": {
+        "title": "Family policies by id",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/ring": {
+        "title": "Ring",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/ring",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/ring/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor": {
+        "title": "Armor",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield": {
+        "title": "Shield",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon": {
+        "title": "Weapon",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous": {
+        "title": "Wondrous",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/use-activated": {
+        "title": "Use activated",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/use-activated/ringContinualSource": {
+        "title": "Ring continual source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated/ringContinualSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated/ringContinualSource/file"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/use-activated/rodVariationSource": {
+        "title": "Rod variation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated/rodVariationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/use-activated/rodVariationSource/file"
       },
       "inventory.magicAccessoryTables/spellTriggerSkillRule": {
         "title": "Spell trigger skill rule",

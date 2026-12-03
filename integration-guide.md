@@ -1137,6 +1137,18 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to commit the slot, action, and
   daily rod use together. The rod feat modifies the cast but is not part of the preparation
   signature or slot surcharge.
+- **Command-word powers (generic):** `command_word_plan` describes the activation — family timing
+  from the transcribed rules (rings: standard action, no provocation; armor, shields and weapons:
+  standard action, provoking; wondrous items: the caller confirms action and provocation from the
+  item's prose, since details vary item to item). `speak_command_word` commits it: position and rage
+  restrictions (BARBARIAN.txt) validate first, the encounter action is spent, and the instance
+  records an on/off toggle or a per-day use counter (`daily_limit` plus campaign `day_id`, mirroring
+  rod usage) with an idempotent attempt receipt. The engine manages the transaction only; each
+  power's world effect stays with typed consumers or the DM.
+- **Use-activated items:** No activation transaction exists in canon — the power works while the
+  item is used in its intended manner (rings work continually), so passives ride equipment
+  projection. `use_activated_guard` refuses a pack-stored item so callers cannot grant a passive
+  from storage.
 
 Persist all returned states together. Immediate item uses record attempt IDs and reject duplicate
 completion. A successfully released spell uses the same effect catalogue as a cast from a spell

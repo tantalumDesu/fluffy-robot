@@ -126,10 +126,18 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
 2. ~~**Composed-loot sale**~~ — **landed 2026-12-03**: `quote_sale` now honors a recorded
    `marketPriceCp` as the sale basis for composed definitions (still refusing when neither a listed
    price nor a market value exists).
-3. **Command-word / use-activated activation as generic methods** — rings and non-typed passive
-   items outside the existing workflows (already the standing "item timing" candidate). Next up.
+3. ~~**Command-word / use-activated activation as generic methods**~~ — **landed 2026-12-03**
+   (`tools/item_command_word.py`, pinned by `tools/test_item_command_word.py`): generic command-word
+   activation with per-family transcribed timing (rings standard/no-provoke; armor, shield, weapon
+   standard/provoke; wondrous caller-confirmed from item prose — details vary), position checks per
+   family, rage blocking per BARBARIAN.txt's typed `blockedActivationMethodIds`, idempotent attempt
+   receipts, encounter action spend, and toggle/daily-use instance counters (mirroring rod usage).
+   Use-activated items keep no activation transaction (the power rides equipment projection) with
+   `use_activated_guard` refusing pack storage. `activationTimingByMethodId` gained anchored
+   `command-word` and `use-activated` rows. Per-power world effects stay with typed consumers or the
+   DM.
 4. **Named arms/armor effects and the 18 reference-only abilities** — executable behavior per
-   effect, same recipe as item 2 above.
+   effect, same recipe as item 2 above. Next up.
 5. **Remaining wondrous items (219)** — the extension this audit gates; now safe to proceed by the
    typed-family recipe once a priority order is chosen.
 6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as
