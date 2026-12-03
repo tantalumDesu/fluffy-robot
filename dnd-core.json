@@ -217810,12 +217810,34 @@
         "name": "Goggles of minute seeing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 600
         },
-        "descriptionFamilyId": "goggles-of-minute-seeing"
+        "descriptionFamilyId": "goggles-of-minute-seeing",
+        "allowedSlotIds": [
+          "face"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:search",
+              "amount": 5,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:goggles-of-minute-seeing:skill:search"
+            }
+          }
+        ],
+        "pairedWear": {
+          "pieceCount": 2,
+          "tooltipId": "goggles-of-minute-seeing-pair",
+          "summary": "The two lenses are equipped together in the face slot. The pair grants one competence bonus to Search, not one bonus per lens. Carrying or removing the pair grants nothing.",
+          "partialWearResolution": "table-confirmed"
+        }
       },
       "magic:wondrous:brooch-of-shielding": {
         "id": "magic:wondrous:brooch-of-shielding",
@@ -218659,24 +218681,69 @@
         "name": "Helm of comprehend languages and read magic",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 681
         },
-        "descriptionFamilyId": "helm-of-comprehend-languages-and-read-magic"
+        "descriptionFamilyId": "helm-of-comprehend-languages-and-read-magic",
+        "allowedSlotIds": [
+          "head"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:decipher-script",
+              "amount": 5,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:helm-of-comprehend-languages-and-read-magic:skill:decipher-script"
+            }
+          }
+        ],
+        "unwiredAbilityText": "Understanding the spoken words of any creature and reading text in any language and any magical writing are comprehension abilities, not check bonuses; understanding a magical text does not imply spell use;"
       },
       "magic:wondrous:vest-of-escape": {
         "id": "magic:wondrous:vest-of-escape",
         "name": "Vest of escape",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1206
         },
-        "descriptionFamilyId": "vest-of-escape"
+        "descriptionFamilyId": "vest-of-escape",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:open-lock",
+              "amount": 4,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:vest-of-escape:skill:open-lock"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:escape-artist",
+              "amount": 6,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:vest-of-escape:skill:escape-artist"
+            }
+          }
+        ],
+        "unwiredAbilityText": "The lockpicks live in the vest’s secret pockets; escape rules for being bound while wearing it are table adjudication;"
       },
       "magic:wondrous:eversmoking-bottle": {
         "id": "magic:wondrous:eversmoking-bottle",
@@ -220199,12 +220266,47 @@
         "name": "Stone of good luck (luckstone)",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1137
         },
-        "descriptionFamilyId": "stone-of-good-luck-luckstone"
+        "descriptionFamilyId": "stone-of-good-luck-luckstone",
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": 1,
+              "bonusType": "luck",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:stone-of-good-luck-luckstone:save"
+            }
+          },
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill",
+              "amount": 1,
+              "bonusType": "luck",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:stone-of-good-luck-luckstone:skill"
+            }
+          },
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability-check",
+              "amount": 1,
+              "bonusType": "luck",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:stone-of-good-luck-luckstone:ability-check"
+            }
+          }
+        ]
       },
       "magic:wondrous:figurine-of-wondrous-power-ivory-goats": {
         "id": "magic:wondrous:figurine-of-wondrous-power-ivory-goats",
@@ -220436,12 +220538,29 @@
         "name": "Cloak of the bat",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 256
         },
-        "descriptionFamilyId": "cloak-of-the-bat"
+        "descriptionFamilyId": "cloak-of-the-bat",
+        "allowedSlotIds": [
+          "shoulders"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:hide",
+              "amount": 5,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:cloak-of-the-bat:skill:hide"
+            }
+          }
+        ],
+        "unwiredAbilityText": "The wearer can hang upside down from the ceiling like a bat;"
       },
       "magic:wondrous:iron-bands-of-binding": {
         "id": "magic:wondrous:iron-bands-of-binding",
@@ -220768,12 +220887,29 @@
         "name": "Robe of blending",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1007
         },
-        "descriptionFamilyId": "robe-of-blending"
+        "descriptionFamilyId": "robe-of-blending",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:hide",
+              "amount": 10,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-blending:skill:hide"
+            }
+          }
+        ],
+        "unwiredAbilityText": "The wearer can adopt the appearance of another creature as disguise self at will, and creatures acquainted with and friendly to the wearer see him normally;"
       },
       "magic:wondrous:amulet-of-natural-armor-4": {
         "id": "magic:wondrous:amulet-of-natural-armor-4",
@@ -348767,6 +348903,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:goggles-of-minute-seeing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:goggles-of-minute-seeing/source"
+      },
+      "inventory.itemsById/magic:wondrous:goggles-of-minute-seeing/pairedWear": {
+        "title": "Paired wear",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:goggles-of-minute-seeing/pairedWear",
+        "textPath": "/inventory/itemsById/magic:wondrous:goggles-of-minute-seeing/pairedWear/summary"
       },
       "inventory.itemsById/magic:wondrous:brooch-of-shielding": {
         "title": "Brooch of shielding",

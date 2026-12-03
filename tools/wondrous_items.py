@@ -8,6 +8,20 @@ else:
 
 PROSE = 'WONDROUS ITEMS.txt'
 ABILITY = dict(Strength='str', Dexterity='dex', Constitution='con', Intelligence='int', Wisdom='wis', Charisma='cha')
+# Guard phrases for the six typed worn/possessed wondrous items; the transcribed
+# prose must still state each number and each unwired power verbatim.
+WEAR_PROSE = {
+    'stone-of-good-luck-luckstone': ('+1 luck bonus on saving throws, ability checks, and skill checks',),
+    'cloak-of-the-bat': ('+5 competence bonus on Hide checks', 'hang upside down from the ceiling, like a bat'),
+    'robe-of-blending': ('+10 competence bonus on Hide checks', 'as with the disguise self spell, at will',
+                         'All creatures acquainted with and friendly to the wearer see him normally'),
+    'goggles-of-minute-seeing': ('+5 competence bonus on Search checks to find secret doors',
+                                 'Both lenses must be worn for the magic to be effective'),
+    'vest-of-escape': ('lockpicks that provide a +4 competence bonus on Open Lock checks',
+                       '+6 competence bonus on Escape Artist checks'),
+    'helm-of-comprehend-languages-and-read-magic': ('+5 competence bonus on Decipher Script checks',
+                                                    'understanding a magical text does not necessarily imply spell use'),
+}
 BOOSTS = {
     'amulet-of-health': ('con', 'throat'), 'belt-of-giant-strength': ('str', 'waist'),
     'gloves-of-dexterity': ('dex', 'hands'), 'headband-of-intellect': ('int', 'head'),
@@ -114,6 +128,55 @@ def link_wondrous(catalogue, items, lines, source, slug):
             item['pairedWear'] = dict(pieceCount=2, tooltipId='eyes-of-the-eagle-pair',
                 summary='The two lenses are equipped together in the face slot. The pair grants one competence bonus to Spot, not one bonus per lens. Carrying or removing the pair grants nothing. A single lens has separate dizziness and covered-eye rules that require table adjudication.',
                 partialWearResolution='table-confirmed')
+        elif section in ('stone-of-good-luck-luckstone', 'cloak-of-the-bat', 'robe-of-blending',
+                         'goggles-of-minute-seeing', 'vest-of-escape',
+                         'helm-of-comprehend-languages-and-read-magic'):
+            # Typed worn or possessed bonuses from the six remaining items whose
+            # powers fit the existing vocabulary; every other power in these
+            # entries is named in unwiredAbilityText and never auto-applies.
+            for phrase in WEAR_PROSE[section]:
+                if phrase not in description:
+                    raise ValueError(f'{section} source changed: lost {phrase!r}')
+            if section == 'stone-of-good-luck-luckstone':
+                # Possessed, not worn: the prose says possessor, and no slot.
+                grant('save', 1, 'luck')
+                grant('skill', 1, 'luck')
+                grant('ability-check', 1, 'luck')
+            elif section == 'cloak-of-the-bat':
+                value = int(re.search(r'\+(\d+) competence bonus on Hide checks', description)[1])
+                grant('skill:hide', value, 'competence', 'shoulders')
+                item['unwiredAbilityText'] = ('The wearer can hang upside down from the ceiling '
+                                              'like a bat;')
+            elif section == 'robe-of-blending':
+                value = int(re.search(r'\+(\d+) competence bonus on Hide checks', description)[1])
+                grant('skill:hide', value, 'competence', 'body')
+                item['unwiredAbilityText'] = ('The wearer can adopt the appearance of another '
+                                              'creature as disguise self at will, and creatures '
+                                              'acquainted with and friendly to the wearer see him '
+                                              'normally;')
+            elif section == 'goggles-of-minute-seeing':
+                value = int(re.search(r'\+(\d+) competence bonus on Search checks', description)[1])
+                grant('skill:search', value, 'competence', 'face')
+                item['pairedWear'] = dict(pieceCount=2, tooltipId='goggles-of-minute-seeing-pair',
+                    summary='The two lenses are equipped together in the face slot. The pair grants one competence bonus to Search, not one bonus per lens. Carrying or removing the pair grants nothing.',
+                    partialWearResolution='table-confirmed')
+            elif section == 'vest-of-escape':
+                lock = int(re.search(r'lockpicks that provide a \+(\d+) competence bonus on Open Lock', description)[1])
+                escape = int(re.search(r'\+(\d+) competence bonus on Escape Artist checks', description)[1])
+                grant('skill:open-lock', lock, 'competence', 'body')
+                grant('skill:escape-artist', escape, 'competence', 'body')
+                item['unwiredAbilityText'] = ('The lockpicks live in the vest’s secret pockets; '
+                                              'escape rules for being bound while wearing it are '
+                                              'table adjudication;')
+            else:
+                value = int(re.search(r'\+(\d+) competence bonus on Decipher Script checks', description)[1])
+                grant('skill:decipher-script', value, 'competence', 'head')
+                item['unwiredAbilityText'] = ('Understanding the spoken words of any creature and '
+                                              'reading text in any language and any magical writing '
+                                              'are comprehension abilities, not check bonuses; '
+                                              'understanding a magical text does not imply spell '
+                                              'use;')
+            item['resolution'] = 'supported-workflow'
         elif section == 'ioun-stones' and variant_text:
             numeric = re.fullmatch(r'\+(\d+) (enhancement|insight) bonus to (\w+)', variant_text)
             if numeric:

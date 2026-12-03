@@ -165,8 +165,21 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    arrow, slaying arrows, screaming bolt) stay unregistrable until a single-instance ammunition base
    is wired; the javelin of lightning registers manual-only with nothing auto-applied. Gap 4 is
    complete.
-5. **Remaining wondrous items (219)** — the extension this audit gates; now safe to proceed by the
-   typed-family recipe once a priority order is chosen.
+5. **Remaining wondrous items** — **in progress, first slice landed 2026-12-03** (pinned by
+   `tools/test_wondrous_worn.py`): six items whose powers fit the existing typed vocabulary are now
+   `supported-workflow` with prose guards — stone of good luck (+1 luck on saves, all skill checks,
+   and ability checks, possessed not worn), cloak of the bat (Hide +5), robe of blending (Hide +10),
+   goggles of minute seeing (Search +5, paired lenses), vest of escape (Open Lock +4, Escape Artist
+   +6), and the helm of comprehend languages and read magic (Decipher Script +5). Each typed item
+   carries `unwiredAbilityText` for its remaining powers (bat-hanging, disguise self at will,
+   ceiling comprehension), which never auto-apply; 213 reference-only wondrous items remain.
+   Deliberately kept reference for now, with the reason: bracers of archery (bow-conditional attack
+   bonuses need weapon-context requires in the modifier matcher), cloak of arachnida (web immunity
+   and spider climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional
+   bonuses), golem manual (crafting-context bonus), salve of slipperiness (per-flask consumption is
+   unstated — not invented), unguent of timelessness (object-targeted, not a personal grant). The
+   rest are unique-mechanic items (figurines, crystal balls, carpets, bags, pearls of power and so
+   on) needing their own per-family designs.
 6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as
    previously documented.
 
