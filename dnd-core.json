@@ -174719,6 +174719,8 @@
           "bodyWeightMultiplier": "8",
           "resizesWornAndCarriedGear": true,
           "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
           "id": "enlarge-person:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -174750,6 +174752,8 @@
           "bodyWeightMultiplier": "8",
           "resizesWornAndCarriedGear": true,
           "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
           "id": "enlarge-person-mass:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -174782,6 +174786,8 @@
           "bodyWeightMultiplier": "1/8",
           "resizesWornAndCarriedGear": true,
           "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
           "id": "reduce-person:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -174813,6 +174819,8 @@
           "bodyWeightMultiplier": "1/8",
           "resizesWornAndCarriedGear": true,
           "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
           "id": "reduce-person-mass:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -175342,6 +175350,644 @@
             "heading": "Keen Edge"
           },
           "applicationMode": "recipient-sheet"
+        }
+      ],
+      "righteous-might": [
+        {
+          "operation": "size-change",
+          "steps": 1,
+          "sizeAbilityAdjustments": {
+            "str": 4,
+            "con": 2
+          },
+          "minimumAdjustedAbilityScore": 1,
+          "bodyWeightMultiplier": "8",
+          "resizesWornAndCarriedGear": true,
+          "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
+          "id": "righteous-might:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Righteous Might"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "natural-armor",
+          "amount": 2,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "id": "righteous-might:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Righteous Might"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "damage-reduction",
+          "amount": 3,
+          "bypassAnyOf": [
+            [
+              "evil"
+            ]
+          ],
+          "choiceFields": [
+            "channel"
+          ],
+          "choiceValues": {
+            "channel": [
+              "positive",
+              "negative"
+            ]
+          },
+          "choiceGate": {
+            "field": "channel",
+            "equals": "positive"
+          },
+          "id": "righteous-might:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Righteous Might"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "damage-reduction",
+          "amount": 3,
+          "bypassAnyOf": [
+            [
+              "good"
+            ]
+          ],
+          "choiceFields": [
+            "channel"
+          ],
+          "choiceGate": {
+            "field": "channel",
+            "equals": "negative"
+          },
+          "id": "righteous-might:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Righteous Might"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "iron-body": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": 6,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "iron-body:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:dex",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "floorScore": 1,
+          "recalculateDerivedStats": true,
+          "id": "iron-body:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "damage-reduction",
+          "amount": 15,
+          "bypassAnyOf": [
+            [
+              "adamantine"
+            ]
+          ],
+          "id": "iron-body:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "blindness",
+          "id": "iron-body:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "deafness",
+          "id": "iron-body:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "ability-damage",
+          "id": "iron-body:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "disease",
+          "id": "iron-body:7",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "drowning",
+          "id": "iron-body:8",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "electricity",
+          "id": "iron-body:9",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "poison",
+          "id": "iron-body:10",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "stunning",
+          "id": "iron-body:11",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "critical-hits",
+          "id": "iron-body:12",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "energy-half-damage",
+          "energyTypes": [
+            "acid",
+            "fire"
+          ],
+          "applicationMode": "adjudicate",
+          "id": "iron-body:13",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          }
+        },
+        {
+          "operation": "speed-multiplier",
+          "multiplier": 0.5,
+          "mode": "land",
+          "applicationMode": "adjudicate",
+          "id": "iron-body:14",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          }
+        },
+        {
+          "operation": "body-armor-profile",
+          "applicationMode": "adjudicate",
+          "armorCheckPenalty": -8,
+          "arcaneSpellFailurePercent": 50,
+          "likeArmorId": "armor:full-plate",
+          "id": "iron-body:15",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          }
+        },
+        {
+          "operation": "unarmed-damage-override",
+          "applicationMode": "adjudicate",
+          "damageDiceBySize": {
+            "small": "1d4",
+            "medium": "1d6"
+          },
+          "consideredArmed": true,
+          "id": "iron-body:16",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          }
+        },
+        {
+          "operation": "form-properties",
+          "applicationMode": "adjudicate",
+          "weightFactor": 10,
+          "sinksInWater": true,
+          "survivesOceanPressure": true,
+          "cannotDrink": true,
+          "cannotUseWindInstruments": true,
+          "vulnerableToMetalSpecialAttacks": true,
+          "noPhysiologyOrRespiration": true,
+          "prose": "You are immune to blindness, critical hits, ability score damage, deafness, disease, drowning, electricity, poison, stunning, and all spells or attacks that affect your physiology or respiration, because you have no physiology or respiration while this spell is in effect.",
+          "id": "iron-body:17",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Iron Body"
+          }
+        }
+      ],
+      "tensers-transformation": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": 4,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "tensers-transformation:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:dex",
+          "amount": 4,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "id": "tensers-transformation:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:con",
+          "amount": 4,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "recalculateDerivedStats": true,
+          "hpPolicy": "adjust-current-and-max-by-hd-not-temporary-hp",
+          "id": "tensers-transformation:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "natural-armor",
+          "amount": 4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "tensers-transformation:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:fort",
+          "amount": 5,
+          "bonusType": "competence",
+          "stacking": "highest-same-type",
+          "id": "tensers-transformation:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "grants-proficiencies",
+          "categories": [
+            "simple",
+            "martial"
+          ],
+          "applicationMode": "adjudicate",
+          "id": "tensers-transformation:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          }
+        },
+        {
+          "operation": "bab-override",
+          "applicationMode": "adjudicate",
+          "formula": "equals-character-level",
+          "id": "tensers-transformation:7",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          }
+        },
+        {
+          "operation": "blocks-spellcasting",
+          "applicationMode": "adjudicate",
+          "blocks": [
+            "spells",
+            "spell-completion-items",
+            "spell-activation-items"
+          ],
+          "prose": "You lose your spellcasting ability, including your ability to use spell activation or spell completion magic items, just as if the spells were no longer on your class list.",
+          "id": "tensers-transformation:8",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Transformation"
+          }
+        }
+      ],
+      "alter-self": [
+        {
+          "operation": "form-assumption",
+          "applicationMode": "adjudicate",
+          "sameCreatureTypeRequired": true,
+          "maximumSizeSteps": 1,
+          "hitDiceCap": 5,
+          "gains": [
+            "natural-size",
+            "mundane-movement",
+            "natural-armor",
+            "natural-weapons",
+            "racial-skill-bonuses",
+            "racial-bonus-feats",
+            "gross-physical-qualities"
+          ],
+          "movementCaps": {
+            "flying": 120,
+            "nonflying": 60
+          },
+          "retainsAbilityScores": true,
+          "retainsClassBabAndSaves": true,
+          "keepsExtraordinaryFromClassLevels": true,
+          "losesOtherExtraordinary": true,
+          "noNewExtraordinary": true,
+          "noSupernaturalOrSpellLikeFromForm": true,
+          "templateFormsBarred": true,
+          "equipmentMeldsOrStays": true,
+          "disguiseBonus": 10,
+          "choiceFields": [
+            "formCreatureId"
+          ],
+          "id": "alter-self:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Alter Self"
+          }
         }
       ],
       "align-weapon": [
@@ -223874,7 +224520,7 @@
                 "line": 271
               },
               "spellId": "alter-self",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "blink": {
               "name": "Blink",
@@ -335166,6 +335812,366 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/keen-edge/0/duration"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:1": {
+        "title": "Righteous might:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/righteous-might/0/source"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:1/sizeAbilityAdjustments": {
+        "title": "Size ability adjustments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/0/sizeAbilityAdjustments"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/0/duration"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:2": {
+        "title": "Righteous might:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/righteous-might/1/source"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/1/duration"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:3": {
+        "title": "Righteous might:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/righteous-might/2/source"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:3/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/2/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:3/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/2/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/2/duration"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:4": {
+        "title": "Righteous might:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/righteous-might/3/source"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:4/choiceGate": {
+        "title": "Choice gate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/3/choiceGate"
+      },
+      "effects.spellEffectsBySpellId/righteous-might/righteous-might:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/righteous-might/3/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:1": {
+        "title": "Iron body:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/0/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/0/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:2": {
+        "title": "Iron body:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/1/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/1/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:3": {
+        "title": "Iron body:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/2/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/2/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:4": {
+        "title": "Iron body:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/3/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/3/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:5": {
+        "title": "Iron body:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/4/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/4/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:6": {
+        "title": "Iron body:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/5/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/5/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:7": {
+        "title": "Iron body:7",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/6",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/6/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:7/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/6/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:8": {
+        "title": "Iron body:8",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/7",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/7/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:8/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/7/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:9": {
+        "title": "Iron body:9",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/8",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/8/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:9/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/8/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:10": {
+        "title": "Iron body:10",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/9",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/9/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:10/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/9/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:11": {
+        "title": "Iron body:11",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/10",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/10/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:11/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/10/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:12": {
+        "title": "Iron body:12",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/11",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/11/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:12/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/11/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:13": {
+        "title": "Iron body:13",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/12",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/12/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:13/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/12/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:14": {
+        "title": "Iron body:14",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/13",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/13/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:14/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/13/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:15": {
+        "title": "Iron body:15",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/14",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/14/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:15/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/14/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:16": {
+        "title": "Iron body:16",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/15",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/15/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:16/damageDiceBySize": {
+        "title": "Damage dice by size",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/15/damageDiceBySize"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:16/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/15/duration"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:17": {
+        "title": "Iron body:17",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/16",
+        "sourcePath": "/effects/spellEffectsBySpellId/iron-body/16/source"
+      },
+      "effects.spellEffectsBySpellId/iron-body/iron-body:17/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/iron-body/16/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:1": {
+        "title": "Tensers transformation:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/0/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/0/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:2": {
+        "title": "Tensers transformation:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/1/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/1/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:3": {
+        "title": "Tensers transformation:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/2/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/2/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:4": {
+        "title": "Tensers transformation:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/3/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/3/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:5": {
+        "title": "Tensers transformation:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/4/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/4/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:6": {
+        "title": "Tensers transformation:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/5/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/5/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:7": {
+        "title": "Tensers transformation:7",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/6",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/6/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:7/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/6/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:8": {
+        "title": "Tensers transformation:8",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/7",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-transformation/7/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-transformation/tensers-transformation:8/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-transformation/7/duration"
+      },
+      "effects.spellEffectsBySpellId/alter-self/alter-self:1": {
+        "title": "Alter self:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alter-self/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/alter-self/0/source"
+      },
+      "effects.spellEffectsBySpellId/alter-self/alter-self:1/movementCaps": {
+        "title": "Movement caps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alter-self/0/movementCaps"
+      },
+      "effects.spellEffectsBySpellId/alter-self/alter-self:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alter-self/0/duration"
       },
       "effects.spellEffectsBySpellId/align-weapon/align-weapon:1": {
         "title": "Align weapon:1",

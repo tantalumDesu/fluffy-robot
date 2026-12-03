@@ -601,7 +601,8 @@ def catalogs(spells, feats, skills):
             spell(variant, [{'operation': 'size-change', 'steps': steps,
                   'requiresCreatureType': 'humanoid', 'sizeAbilityAdjustments': {'str': strength, 'dex': dexterity},
                   'minimumAdjustedAbilityScore': 1, 'bodyWeightMultiplier': '8' if steps > 0 else '1/8',
-                  'resizesWornAndCarriedGear': True, 'speedChanges': False}],
+                  'resizesWornAndCarriedGear': True, 'speedChanges': False,
+                  'exclusiveGroup': 'magical-size-change', 'multipleSizeEffectsStack': False}],
                   countersAndDispels=[opposite] if variant == key else [opposite, opposite + '-mass'])
 
     # Common divine/transmutation buffs (canon: SPELLBOOK.txt).
@@ -660,6 +661,97 @@ def catalogs(spells, feats, skills):
     # Keen edge doubles one weapon's threat range (piercing or slashing only, checked at the
     # sheet); multiple threat-range doublings never stack, so a boolean per instance suffices.
     spell('keen-edge', [dict(operation='equipment-threat-range', equipmentKinds=['weapon'])])
+    # Polymorph/form stacks. Righteous might is a pure size change: +1 size
+    # category with size bonuses (+4 Str, +2 Con), +2 enhancement natural
+    # armor, and DR 3 bypassed by evil (positive-energy clerics) or good
+    # (negative) — the channeled energy persists as the cast choice. Multiple
+    # magical size effects do not stack, so the row shares the enlarge/reduce
+    # exclusion group. Canon: SPELLBOOK.txt.
+    spell('righteous-might', [
+        {'operation': 'size-change', 'steps': 1,
+         'sizeAbilityAdjustments': {'str': 4, 'con': 2}, 'minimumAdjustedAbilityScore': 1,
+         'bodyWeightMultiplier': '8', 'resizesWornAndCarriedGear': True, 'speedChanges': False,
+         'exclusiveGroup': 'magical-size-change', 'multipleSizeEffectsStack': False},
+        modifier('natural-armor', 2, 'enhancement'),
+        dict(operation='damage-reduction', amount=3, bypassAnyOf=[['evil']],
+             choiceFields=['channel'], choiceValues={'channel': ['positive', 'negative']},
+             choiceGate={'field': 'channel', 'equals': 'positive'}),
+        dict(operation='damage-reduction', amount=3, bypassAnyOf=[['good']],
+             choiceFields=['channel'],
+             choiceGate={'field': 'channel', 'equals': 'negative'})])
+    # Iron body: living iron. +6 enhancement Strength against a -6 Dexterity
+    # penalty floored at score 1, DR 15/adamantine, the prose immunity list,
+    # half acid and fire damage, half speed, full-plate-like armor check and
+    # arcane spell failure, unarmed attacks dealing a club's damage for the
+    # wielder's size while counting as armed, and the weight/physiology facts
+    # the caller adjudicates (sinks in water, survives ocean pressure,
+    # vulnerable to metal-targeting special attacks, cannot drink or play wind
+    # instruments). Canon: SPELLBOOK.txt.
+    spell('iron-body', [
+        modifier('ability:str', 6, 'enhancement', recalculateDerivedStats=True),
+        modifier('ability:dex', -6, floorScore=1, recalculateDerivedStats=True),
+        dict(operation='damage-reduction', amount=15, bypassAnyOf=[['adamantine']]),
+        dict(operation='immunity', effectTag='blindness'),
+        dict(operation='immunity', effectTag='deafness'),
+        dict(operation='immunity', effectTag='ability-damage'),
+        dict(operation='immunity', effectTag='disease'),
+        dict(operation='immunity', effectTag='drowning'),
+        dict(operation='immunity', effectTag='electricity'),
+        dict(operation='immunity', effectTag='poison'),
+        dict(operation='immunity', effectTag='stunning'),
+        dict(operation='immunity', effectTag='critical-hits'),
+        dict(operation='energy-half-damage', energyTypes=['acid', 'fire'], applicationMode='adjudicate'),
+        dict(operation='speed-multiplier', multiplier=0.5, mode='land', applicationMode='adjudicate'),
+        dict(operation='body-armor-profile', applicationMode='adjudicate', armorCheckPenalty=-8,
+             arcaneSpellFailurePercent=50, likeArmorId='armor:full-plate'),
+        dict(operation='unarmed-damage-override', applicationMode='adjudicate',
+             damageDiceBySize={'small': '1d4', 'medium': '1d6'}, consideredArmed=True),
+        dict(operation='form-properties', applicationMode='adjudicate',
+             weightFactor=10, sinksInWater=True, survivesOceanPressure=True,
+             cannotDrink=True, cannotUseWindInstruments=True,
+             vulnerableToMetalSpecialAttacks=True,
+             noPhysiologyOrRespiration=True,
+             prose='You are immune to blindness, critical hits, ability score damage, deafness, '
+                   'disease, drowning, electricity, poison, stunning, and all spells or attacks '
+                   'that affect your physiology or respiration, because you have no physiology '
+                   'or respiration while this spell is in effect.')])
+    # Tenser's transformation: a combat body, not a form swap. Enhancement
+    # bonuses to Str/Dex/Con, +4 natural armor bonus (untyped), +5 competence
+    # on Fortitude, simple and martial weapon proficiency, base attack bonus
+    # equal to character level, and total spellcasting loss including spell
+    # activation and spell completion magic items. Canon: SPELLBOOK.txt.
+    spell('tensers-transformation', [
+        modifier('ability:str', 4, 'enhancement', recalculateDerivedStats=True),
+        modifier('ability:dex', 4, 'enhancement', recalculateDerivedStats=True),
+        dict(modifier('ability:con', 4, 'enhancement', recalculateDerivedStats=True),
+             hpPolicy='adjust-current-and-max-by-hd-not-temporary-hp'),
+        modifier('natural-armor', 4),
+        modifier('save:fort', 5, 'competence'),
+        dict(operation='grants-proficiencies', categories=['simple', 'martial'], applicationMode='adjudicate'),
+        dict(operation='bab-override', applicationMode='adjudicate', formula='equals-character-level'),
+        dict(operation='blocks-spellcasting', applicationMode='adjudicate',
+             blocks=['spells', 'spell-completion-items', 'spell-activation-items'],
+             prose='You lose your spellcasting ability, including your ability to use spell '
+                   'activation or spell completion magic items, just as if the spells were no '
+                   'longer on your class list.')])
+    # Alter self: assume a same-type form within one size category and at most
+    # 5 HD (caster level cap). The row carries the spell's rules; the chosen
+    # form's physical facts are caller-confirmed through
+    # polymorph_forms.alter_self_profile, which validates them and composes
+    # the pieces (size change, natural weapons, movement, natural armor,
+    # racial skills and feats) the sheet inputs consume. Canon: SPELLBOOK.txt.
+    spell('alter-self', [dict(
+        operation='form-assumption', applicationMode='adjudicate',
+        sameCreatureTypeRequired=True, maximumSizeSteps=1, hitDiceCap=5,
+        gains=['natural-size', 'mundane-movement', 'natural-armor', 'natural-weapons',
+               'racial-skill-bonuses', 'racial-bonus-feats', 'gross-physical-qualities'],
+        movementCaps={'flying': 120, 'nonflying': 60},
+        retainsAbilityScores=True, retainsClassBabAndSaves=True,
+        keepsExtraordinaryFromClassLevels=True,
+        losesOtherExtraordinary=True, noNewExtraordinary=True,
+        noSupernaturalOrSpellLikeFromForm=True, templateFormsBarred=True,
+        equipmentMeldsOrStays=True, disguiseBonus=10,
+        choiceFields=['formCreatureId'])])
     # Align weapon and bless weapon: attacker-side alignment grants on one
     # wielded weapon instance, consumed by the caller when resolving attacks
     # against the defender's damage reduction. Align weapon grants the chosen
