@@ -15304,7 +15304,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "At 10th level, her unarmed attacks are also treated as lawful weapons for the purpose of dealing damage to creatures with damage reduction.",
-                "level": 4,
+                "level": 10,
                 "target": {
                   "type": "feature",
                   "name": "ki strike"
@@ -15323,7 +15323,7 @@
                 "condition": null,
                 "state": null,
                 "excerpt": "At 16th level, her unarmed attacks are treated as adamantine weapons for the purpose of dealing damage to creatures with damage reduction and bypassing hardness.",
-                "level": 4,
+                "level": 16,
                 "target": {
                   "type": "feature",
                   "name": "ki strike"

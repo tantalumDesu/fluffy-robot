@@ -34,3 +34,14 @@ class AuditCoreTest(unittest.TestCase):
         self.assertEqual(errors['duplicateRecordIds']['rules'], [core['mechanics']['rules'][0]['id']])
         self.assertIn('wrong-key', errors['mismatchedRecordKeys'])
         self.assertEqual(errors['missingCanonFiles'], ['MISSING CANON.txt'])
+
+    def test_flags_effect_levels_below_their_stated_onset(self):
+        core = json.loads(PATH.read_bytes())
+        monk = next(record for record in core['progression']['classes'] if record['id'] == 'monk')
+        ki_strike = next(ability for ability in monk['abilities'] if ability['id'] == 'ki-strike')
+        lawful = next(effect for effect in ki_strike['effects'] if effect['display'] == 'counts as lawful')
+        self.assertEqual(lawful['level'], 10)
+        monk['abilities'] = [dict(ability, effects=[dict(effect, level=4) for effect in ability['effects']])
+                              if ability['id'] == 'ki-strike' else ability for ability in monk['abilities']]
+        self.assertEqual(audit(core)['errors']['classAbilityEffectLevelDrift'],
+                         ['monk:ki-strike:counts as lawful', 'monk:ki-strike:counts as adamantine'])

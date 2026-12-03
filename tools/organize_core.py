@@ -530,6 +530,40 @@ def correct_gained_levels(record):
     return dict(record, abilities=updated)
 
 
+# Legacy effect rows that carry the ability's gainedLevel instead of the tier's
+# own onset. Keyed by (class id, ability id), then by the effect display; each
+# fix is anchored to the source line stating the tier's level. audit_core's
+# classAbilityEffectLevelDrift keeps effect levels honest from now on.
+EFFECT_LEVEL_CORRECTIONS = {
+    ('monk', 'ki-strike'): {
+        'counts as lawful': (10, ('MONK.txt', 'At 10th level, her unarmed attacks are also treated as lawful')),
+        'counts as adamantine': (16, ('MONK.txt', 'At 16th level, her unarmed attacks are treated as adamantine')),
+    },
+}
+
+
+def correct_effect_levels(record):
+    """Fix transcribed effect levels against the prose that states each tier."""
+    updated = []
+    for ability in record['abilities']:
+        corrections = EFFECT_LEVEL_CORRECTIONS.get((record['id'], ability['id'])) or {}
+        if corrections:
+            text_cache = {}
+            effects = []
+            for effect in ability.get('effects') or ():
+                if effect.get('display') in corrections:
+                    level, (file, prefix) = corrections[effect['display']]
+                    if file not in text_cache:
+                        text_cache[file] = lines(file)
+                    if not any(prefix in row for row in text_cache[file]):
+                        raise ValueError(f'effect-level anchor missing for {record["id"]}.{ability["id"]}: {prefix}')
+                    effect = dict(effect, level=level)
+                effects.append(effect)
+            ability = dict(ability, effects=effects)
+        updated.append(ability)
+    return dict(record, abilities=updated)
+
+
 def refresh_class_text(record):
     bounds = CLASS_TEXT_BOUNDS.get(record['id'])
     if not bounds:
@@ -754,7 +788,7 @@ def build(old):
             description = '\n'.join(text[start:end]).removeprefix(heading).strip()
             record = dict(record, abilities=[dict(ability, description=description)
                 if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
-        refreshed.append(refresh_class_text(correct_gained_levels(record)))
+        refreshed.append(refresh_class_text(correct_effect_levels(correct_gained_levels(record))))
     groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}

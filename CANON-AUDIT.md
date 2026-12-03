@@ -771,6 +771,17 @@ blows, monk AC bonus, arcane-trickster ranged legerdemain, and magewright spell 
 inspire greatness is 9th (12 → 9); blackguard smite good is 2nd (5 → 2). The audit also gains
 `classAbilityBonusTypeCatalogDrift` (explicit 'untyped' markers excepted).
 
+A sibling legacy defect surfaced in the base-class audit: effect rows stamped with their ability's
+`gainedLevel` instead of the tier onset their own excerpt states. Monk ki-strike carried all three
+tiers ("counts as magic/lawful/adamantine") at level 4; the lawful and adamantine rows are now
+corrected to 10 and 16 via `organize_core.EFFECT_LEVEL_CORRECTIONS`, each anchored to its MONK.txt
+prose sentence, and `audit_core.classAbilityEffectLevelDrift` flags any effect whose excerpt states
+"At Nth level" while `level` undershoots it. Ladder/option phrasing ("every four levels thereafter",
+"may select") is out of scope, and unconditioned grant rows are exempt when the ability's
+conditioned ladder carries the same display — the barbarian rage 1/day + 6/day and druid wild-shape
+3/day rows are recorded superseded duplicates of conditioned ladder data that consumers already
+ignore.
+
 Two transcription quirks are recorded rather than fixed: the monk ability effects carry per-level
 ladder rows whose 'class level N' conditions drift from the table's AC column (the table column is
 authoritative and is what the sheet consumes), and the monk table's speed column is an absolute

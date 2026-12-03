@@ -119,6 +119,26 @@ def audit(core):
             gained = ability.get('gainedLevel')
             if gained is not None and gained < first_mention.get(ability['id'], gained):
                 gained_level_drift.append(f"{record['id']}:{ability['id']}")
+    # An effect whose excerpt states its own onset ("At Nth level, ...") must not
+    # carry a level below it. Ladder/option prose ("every four levels thereafter",
+    # "may select") is excluded, and so is any display the ability's conditioned
+    # ladder also carries: those legacy grant rows are superseded duplicates.
+    onset_markers = ('thereafter', 'may select', 'or higher', 'and every', 'every four', 'every three')
+    effect_level_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            ladder_displays = {entry.get('display') for entry in ability.get('effects') or ()
+                               if isinstance(entry.get('condition'), str)
+                               and entry['condition'].startswith('class level ')}
+            for entry in ability.get('effects') or ():
+                excerpt = entry.get('excerpt') or ''
+                match = re.match(r'At (\d+)(?:st|nd|rd|th) level\b', excerpt)
+                level = entry.get('level')
+                if not match or any(marker in excerpt for marker in onset_markers) \
+                        or entry.get('display') in ladder_displays or level is None:
+                    continue
+                if level < int(match.group(1)):
+                    effect_level_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
@@ -127,6 +147,7 @@ def audit(core):
                                                     - {'untyped'}
                                                     - core['mechanics']['bonusTypesById'].keys()),
         'classAbilityGainedLevelDrift': gained_level_drift,
+        'classAbilityEffectLevelDrift': effect_level_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value
