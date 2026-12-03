@@ -329,6 +329,12 @@ def quote_sale(core, state, seller_id, instance_ids):
             raise ValueError('Trade goods require a separate sale ruling')
         price = definition.get(inventory['purchaseRules']['priceField'])
         if price is None:
+            # Composed campaign definitions quote their market value from the
+            # transcribed creation tables at registration; that recorded value
+            # is their sale basis. A definition with neither refuses rather
+            # than guessing.
+            price = definition.get('marketPriceCp')
+        if price is None:
             raise ValueError('Item has no listed sale basis')
         amount = price * rule['priceNumerator'] // rule['priceDenominator']
         if amount <= 0:

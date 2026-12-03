@@ -111,15 +111,23 @@ inferred from bases or names. Adding item _kinds_ (a fourth kind beyond weapon/a
 magic-accessory) is the one extension that does require touching `allocate_slots`, `inventory_for`,
 and `effective_item_core` together — acceptable, but worth knowing before designing any new kind.
 
-## 5. Ordered gap list (post-audit)
+## 5. Ordered gap list (post-audit, updated 2026-12-03 as work lands)
 
-1. **Crafting-job engine** — the named gate for the creation side: job ledger, XP/component spend
-   timing, interruption/completion, upgrade-pricing-of-the-difference, per-head double-weapon
-   accounting, then the design doc's end-to-end regression.
-2. **Composed-loot sale** — let `quote_sale` (or a loot-specific offer) honor a recorded
-   `marketPriceCp`; small, self-contained.
+1. ~~**Crafting-job engine**~~ — **landed 2026-12-03** (`tools/crafting_jobs.py`, pinned by
+   `tools/test_crafting_jobs.py`): the single allowed job per creator, supplies debited at start, XP
+   paid at start by the caller and recorded for audit, one work day per 1,000 gp with the daily
+   prerequisite-slot confirmation, abandonment wasting materials and XP, and completion enchanting
+   the base instance in place (itemId swap preserving instanceId, ownership, custody and state — no
+   duplicate item). The design doc's end-to-end regression is pinned: craft, reject incompatible,
+   equip, transfer, sell on the recorded market value. Fractional quotes refuse rather than round;
+   the glow decision is captured at start, binding and weapon-only; upgrades remain out (no local
+   source text for pricing the difference); double-weapon and ammunition selections stay blocked by
+   the existing preview rules.
+2. ~~**Composed-loot sale**~~ — **landed 2026-12-03**: `quote_sale` now honors a recorded
+   `marketPriceCp` as the sale basis for composed definitions (still refusing when neither a listed
+   price nor a market value exists).
 3. **Command-word / use-activated activation as generic methods** — rings and non-typed passive
-   items outside the existing workflows (already the standing "item timing" candidate).
+   items outside the existing workflows (already the standing "item timing" candidate). Next up.
 4. **Named arms/armor effects and the 18 reference-only abilities** — executable behavior per
    effect, same recipe as item 2 above.
 5. **Remaining wondrous items (219)** — the extension this audit gates; now safe to proceed by the

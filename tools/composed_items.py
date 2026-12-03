@@ -102,6 +102,22 @@ def effective_item_core(core, state):
     return dict(core, inventory=dict(inventory, itemsById=items))
 
 
+def register_composed_definition(core, state, proposal, *, name=None, glow=None):
+    """Record one campaign definition from a validated preview proposal.
+
+    Keys are stable custom IDs that cannot shadow canon; the definition carries
+    the proposal's composition facts so projection, sale and future upgrades
+    stay auditable. No instance is minted and no purse is touched.
+    """
+    out = deepcopy(state)
+    definitions = out.setdefault('composedItemsById', {})
+    key = f'custom:{uuid4().hex}'
+    definitions[key] = dict(proposal, name=name or core['inventory']['itemsById'][proposal['baseItemId']]['name'])
+    if glow is not None:
+        definitions[key]['glow'] = bool(glow)
+    return out, key
+
+
 def register_magic_loot(core, state, location, *, name=None, owner_id=None, instance_id=None, item_state=None, **selection):
     """Add found gear without running a craft job or charging a purse."""
     from .item_custody import add_item
@@ -109,11 +125,7 @@ def register_magic_loot(core, state, location, *, name=None, owner_id=None, inst
     preview = preview_creation(core, acquisition='loot', **selection)
     if not preview['canRegisterLoot']:
         raise ValueError(f"Cannot register magic loot: {preview['blockerIds'] + preview['missingFactIds']}")
-    proposal = preview['proposal']
-    out = deepcopy(state)
-    definitions = out.setdefault('composedItemsById', {})
-    key = f'custom:{uuid4().hex}'
-    definitions[key] = dict(proposal, name=name or core['inventory']['itemsById'][proposal['baseItemId']]['name'])
+    out, key = register_composed_definition(core, state, preview['proposal'], name=name)
     if (preview.get('priceQuote') or {}).get('marketPriceCp') is not None:
-        definitions[key]['marketPriceCp'] = preview['priceQuote']['marketPriceCp']
+        out['composedItemsById'][key]['marketPriceCp'] = preview['priceQuote']['marketPriceCp']
     return add_item(core, out, key, location, owner_id=owner_id, instance_id=instance_id, item_state=item_state)

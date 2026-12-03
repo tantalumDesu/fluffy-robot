@@ -1378,9 +1378,16 @@ machine-checked by CreationPolicyFidelityTest:
 
 Verified at the code level (the helpers refuse, not just the docs claiming):
 
-1. Crafting jobs: `preview_creation`/`priceQuote` are read-only and `canCraft` is hardcoded false
-   even for a fully eligible proposal (pinned by tests). No job ledger, interruption, or completion
-   transactions.
+1. ~~Crafting jobs~~ — **landed 2026-12-03** via `tools.crafting_jobs`: one job per creator,
+   supplies and (caller-confirmed, recorded) XP at start, one work day per 1,000 gp with the daily
+   prerequisite-slot confirmation, abandonment wasting everything spent, and completion enchanting
+   the base instance in place (`itemId` swap preserving identity, custody and state). The end-to-end
+   regression (craft, reject incompatible, equip, transfer, sell on recorded market value) is pinned
+   by `tools/test_crafting_jobs.py`. `preview_creation`/`priceQuote` remain read-only previews, and
+   `canCraft` stays false there — the job engine is the committing path. Still deliberately not
+   implemented: upgrade pricing (no local source text for pricing the difference — not invented),
+   double-weapon per-head crafting transactions (preview blocks selection), and ammunition batches.
+   Composed-loot sale now honors a recorded `marketPriceCp`.
 2. Upgrade pricing of the difference and per-head double-weapon crafting transactions.
 3. Named arms/armor effects: all 54 `specificItemsById` entries are `reference` status — ownable,
    priced, never executable.
