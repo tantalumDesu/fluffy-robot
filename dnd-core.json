@@ -173099,6 +173099,78 @@
           }
         }
       ],
+      "spell-immunity": [
+        {
+          "operation": "spell-immunity",
+          "applicationMode": "adjudicate",
+          "maxSpellLevel": 4,
+          "selectionAllowance": "one per four caster levels",
+          "exclusiveGroup": "spell-immunity",
+          "protectionVia": "unbeatable-spell-resistance",
+          "choiceFields": [
+            "selectedSpells"
+          ],
+          "choiceKind": "spell-selection",
+          "id": "spell-immunity:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spell Immunity"
+          }
+        }
+      ],
+      "spell-immunity-greater": [
+        {
+          "operation": "spell-immunity",
+          "applicationMode": "adjudicate",
+          "maxSpellLevel": 8,
+          "selectionAllowance": "one per four caster levels",
+          "exclusiveGroup": "spell-immunity",
+          "protectionVia": "unbeatable-spell-resistance",
+          "choiceFields": [
+            "selectedSpells"
+          ],
+          "choiceKind": "spell-selection",
+          "id": "spell-immunity-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spell Immunity, Greater"
+          }
+        }
+      ],
+      "globe-of-invulnerability": [
+        {
+          "operation": "globe-invulnerability",
+          "applicationMode": "adjudicate",
+          "spellLevelMax": 4,
+          "levelRule": "use the level appropriate to the caster",
+          "suppressesEnteringEffects": true,
+          "areaSemantics": "caller-adjudicated",
+          "id": "globe-of-invulnerability:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Globe of Invulnerability"
+          }
+        }
+      ],
       "cause-fear": [
         {
           "operation": "condition-delivery",
@@ -223453,7 +223525,7 @@
                 "line": 239
               },
               "spellId": "globe-of-invulnerability",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 15,
@@ -333633,6 +333705,39 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/break-enchantment/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spell-immunity/spell-immunity:1": {
+        "title": "Spell immunity:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-immunity/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spell-immunity/0/source"
+      },
+      "effects.spellEffectsBySpellId/spell-immunity/spell-immunity:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-immunity/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spell-immunity-greater/spell-immunity-greater:1": {
+        "title": "Spell immunity greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-immunity-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spell-immunity-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/spell-immunity-greater/spell-immunity-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-immunity-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability/globe-of-invulnerability:1": {
+        "title": "Globe of invulnerability:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability/0/source"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability/globe-of-invulnerability:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability/0/duration"
       },
       "effects.spellEffectsBySpellId/cause-fear/cause-fear:1": {
         "title": "Cause fear:1",

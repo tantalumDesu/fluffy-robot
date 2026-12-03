@@ -316,6 +316,29 @@ def catalogs(spells, feats, skills):
         freesFrom=['enchantment', 'transmutation', 'curse'],
         casterLevelCheckDice='1d20', casterLevelCheckCap=15, dcBase=11,
         cursedItemDc=25, nondispellableSpellMaxLevel=5)])
+    # Spell immunity wards one specified spell per four caster levels with
+    # unbeatable spell resistance (ceiling 4th; greater 8th), so it never
+    # blocks a spell for which spell resistance does not apply; only one
+    # immunity spell can be active at a time. The selected spells persist on
+    # the cast instance for blocks_effect. Globe of invulnerability excludes
+    # spell effects of 3rd level or lower and "also excludes 4th-level spells"
+    # — 4th or lower net — from affecting its occupants, using the level
+    # appropriate to the incoming spell's caster; crossing-area suppression
+    # stays caller-adjudicated. Canon: SPELLBOOK.txt.
+    spell('spell-immunity', [dict(
+        operation='spell-immunity', applicationMode='adjudicate',
+        maxSpellLevel=4, selectionAllowance='one per four caster levels',
+        exclusiveGroup='spell-immunity', protectionVia='unbeatable-spell-resistance',
+        choiceFields=['selectedSpells'], choiceKind='spell-selection')])
+    spell('spell-immunity-greater', [dict(
+        operation='spell-immunity', applicationMode='adjudicate',
+        maxSpellLevel=8, selectionAllowance='one per four caster levels',
+        exclusiveGroup='spell-immunity', protectionVia='unbeatable-spell-resistance',
+        choiceFields=['selectedSpells'], choiceKind='spell-selection')])
+    spell('globe-of-invulnerability', [dict(
+        operation='globe-invulnerability', applicationMode='adjudicate',
+        spellLevelMax=4, levelRule='use the level appropriate to the caster',
+        suppressesEnteringEffects=True, areaSemantics='caller-adjudicated')])
     # Condition spells: the conditions are fully typed, so the spell wiring is
     # the save plus the condition instance its outcome attaches. Fear-family
     # rows carry effectFamily so remove fear's suppression and dispel match;

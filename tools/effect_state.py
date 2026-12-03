@@ -35,6 +35,10 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
     current = active_spells(instances, now)
     if any(instance['spellId'] == spell_id for instance in current):
         raise ValueError('Choose which casting to keep before applying the spell again')
+    group = effects[0].get('exclusiveGroup')
+    if group and any(catalog[instance['spellId']][0].get('exclusiveGroup') == group
+                     for instance in current if instance['spellId'] != spell_id):
+        raise ValueError('Only one spell from this exclusion group can be active at a time')
     if item_instance_id is None and any(e['operation'] == 'equipment-enhancement' for e in effects):
         raise ValueError('Name the equipment instance this spell targets')
     allowed = set(effects[0].get('countersAndDispels', ()))
@@ -74,6 +78,16 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
                 raise ValueError('Die roll out of range')
             rolled[key] = rolled.get(key, 0) + result
     for effect in effects:
+        if effect.get('choiceKind') == 'spell-selection':
+            selected = (choices or {}).get('selectedSpells')
+            if (not isinstance(selected, list) or not selected
+                    or not all(isinstance(s, str) and s.strip() for s in selected)
+                    or len(set(selected)) != len(selected)):
+                raise ValueError('Select the spells this immunity wards against')
+            allowance = caster_level // 4
+            if allowance < 1 or len(selected) > allowance:
+                raise ValueError(f'Caster level {caster_level} wards {max(allowance, 0)} spells')
+            continue
         fields = effect.get('choiceFields') or ()
         if not fields:
             continue
@@ -224,11 +238,28 @@ def full_attack_extra_attacks(instances, *, full_attack, held_weapon, other_nonc
                                        if effect['operation'] == 'extra-full-attack-attack'])
 
 
-def blocks_effect(instances, *, spell_id=None, effect_tags=()):
-    """Check explicit defenses after the caller has identified the incoming effect."""
-    return any((e['operation'] == 'spell-defense' and e.get('negatesSpellId') == spell_id)
-               or (e['operation'] == 'immunity' and e.get('effectTag') in effect_tags)
-               for e, _ in instances)
+def blocks_effect(instances, *, spell_id=None, effect_tags=(), spell_level=None, sr_applies=True):
+    """Check explicit defenses after the caller has identified the incoming effect.
+
+    Spell immunity wards exactly the spells selected at application (selection
+    already enforced the 4th/8th-level ceiling, so a selected spell stays
+    warded whatever list it comes in from): it is unbeatable spell resistance,
+    so it never blocks a spell for which spell resistance does not apply (pass
+    sr_applies=False for those). A globe excludes incoming effects by spell
+    level regardless of spell resistance; the caller supplies the incoming
+    spell's level using the level appropriate to its caster.
+    """
+    for e, params in instances:
+        if (e['operation'] == 'spell-defense' and e.get('negatesSpellId') == spell_id
+                or e['operation'] == 'immunity' and e.get('effectTag') in effect_tags):
+            return True
+        if (e['operation'] == 'spell-immunity' and sr_applies
+                and spell_id in (params.get('selectedSpells') or [])):
+            return True
+        if (e['operation'] == 'globe-invulnerability' and spell_level is not None
+                and e['spellLevelMax'] >= spell_level):
+            return True
+    return False
 
 
 def dispel_spell_instance(instances, now, spell_id):
