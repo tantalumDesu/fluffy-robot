@@ -88,12 +88,15 @@ class ID; the replay selects the epic progression row automatically.
 award earns a level. With racial Hit Dice or level adjustment, XP is checked against effective
 character level, while general feat and ability grants use actual character level. The API validates
 row existence and Paladin continuity: Paladin can be entered after another class but cannot be
-resumed after advancing a different class. Monk can resume if otherwise eligible. Validate alignment
-and prestige prerequisites before committing a choice. `classBaseCombat` sums the latest class rows
-through character level 20 only (not racial HD). `epicCharacterBonuses` is a separate
-character-level lookup for the sourced levels 21–30; do not add the epic numbers embedded in class
-rows again. Equipment, skill purchases, and other build decisions are not inferred from the
-progression row.
+resumed after advancing a different class. Monk can resume if otherwise eligible. Alignment and
+prestige admission are enforced, not caller-checked: `record_level_choices` evaluates the typed
+prestige rows against the character as it stood before the level, raises on a contradiction, and
+requires `choices['prestigeAdmission']['dmConfirmation']` when narrative or missing facts leave the
+verdict at needs-review; the verdict is stored on the grant as `prestigeAdmissionResult`.
+`classBaseCombat` sums the latest class rows through character level 20 only (not racial HD).
+`epicCharacterBonuses` is a separate character-level lookup for the sourced levels 21–30; do not add
+the epic numbers embedded in class rows again. Equipment, skill purchases, and other build decisions
+are not inferred from the progression row.
 
 ## Keep character and encounter state separate
 

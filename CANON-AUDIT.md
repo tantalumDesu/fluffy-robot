@@ -19,13 +19,7 @@ conflict. Previously settled rulings are recorded below rather than re-asked.
    · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
-2. **Prestige-class admission enforcement — optional.** Keep the current DM-gated selection
-   workflow, or enforce typed prestige prerequisites when a class choice is recorded while leaving
-   narrative requirements for review. **Current fallback:** prerequisites are data; class-history
-   replay does not enforce prestige admission.
-   [Evidence](#classes-prestige-classes-epic-classes-and-multiclassing-audit).
-
-3. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
+2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
    candidate with DM permission (standard choices retain their existing status). Newly added
    alternatives without a confirmed advancement profile retain base statistics with a review flag.
    Later, supply or approve specific progression/balance rules; do not infer a profile now.
@@ -33,17 +27,17 @@ conflict. Previously settled rulings are recorded below rather than re-asked.
    assumed rule.
    [Details](#animal-followers-companions-paladin-mounts-familiars-as-mounts-purchased-beasts).
 
-4. **Giant wasp mount eligibility — deferred.** Its supplied speed is land 20 ft., fly 60 ft.
+3. **Giant wasp mount eligibility — deferred.** Its supplied speed is land 20 ft., fly 60 ft.
    (good). Intelligence and training details are absent; it remains in the creature catalog but is
    **not** a mount candidate. Reconsider eligibility only when those details or a source are
    supplied. [Details](#creature-links-training-and-mounts).
 
-5. **Large monstrous spider — deferred.** The known climb speed and silk rules do not establish
+4. **Large monstrous spider — deferred.** The known climb speed and silk rules do not establish
    rider suitability, carrying limits, or training/control. The user found no further details; do
    not invent them. Revisit when a source or specific ruling is available.
    [Details](#spellcasting-integration-audit).
 
-6. **Unusual harness and body-plan fit — deferred.** Unusual barding is already required to be
+5. **Unusual harness and body-plan fit — deferred.** Unusual barding is already required to be
    bespoke for the individual creature; same size alone does not establish fit. Broader harness,
    draft-barding and body-plan classification is pinned for later, not an invitation to assume
    interchangeability. [Details](#open-creature-and-mounted-action-work).
@@ -665,11 +659,23 @@ deliberately unparsed adjudication clauses, not parse misses: arcane-trickster's
 (a feature ladder, already typed as a class feature), assassin's evil-act entry interview,
 blackguard's peaceful contact with a summoned evil outsider, dragon- disciple's dragon-variety
 declaration, and eldritch-knight's "proficient with all martial weapons" (a statement of the class's
-own granted proficiency). Prestige requirements are currently advisory at the selection layer: the
-replay engine validates history structure, alignment and XP, but nothing re-checks prestige entry at
-the moment of the class choice. The class choices are DM-gated in play-by-post, so this was left
-as-is rather than adding an enforcement path nobody calls; flagging it here so the decision is on
-record.
+own granted proficiency). Prestige entry is now enforced, not advisory: `check_prestige_admission`
+in `tools/prestige_admission.py` evaluates the typed rows against the character as it stood before
+the level, and `record_level_choices` runs it for every recorded prestige class choice —
+contradictory facts raise, absent facts need recorded `dmConfirmation` (the same contract as feat
+selection), and narrative rows always land in review. Entry is judged on prior state by design:
+skill ranks, feats, BAB, casting tracks, and known spells granted by the prestige level itself do
+not backdate admission, and wizard spellbook (plus `wizardLearning`) contents merge into the wizard
+track exactly as the epic-spell picks read them. Full-list prepared casters (cleric, druid and their
+kin — tracks outside the known-spell tables that are neither the wizard book nor the magewright
+mastery ledger) satisfy known-spell and school requirements from list spells up to their highest
+castable level, slot-gated by casting ability; the eldritch-knight proficiency row is skipped as a
+restatement of the class's own grant, the arcane-trickster sneak-attack row reads the snapshot's
+dice, and the archmage's five-schools knowledge detail is counted from 5th-level+ spells across
+schools. `replay_level_history` stays structural and never enforces admission, so epic
+continuations, level-loss projection, and drain restore paths are untouched; the verdict is recorded
+on the level grant as `prestigeAdmissionResult` and surfaces in the `prestige-admission` tooltip
+binding.
 
 The multiclass XP penalty moved from declared-but-unimplemented to enforced. `multiclass_xp_penalty`
 resolves the rule exactly as transcribed in MULTICLASS CHARACTERS.txt: a class two or more levels
@@ -758,7 +764,7 @@ ladder rows whose 'class level N' conditions drift from the table's AC column (t
 authoritative and is what the sheet consumes), and the monk table's speed column is an absolute
 bonus ladder, so epic continuation rows extend it directly. Epilogue for completeness: epic classes
 contribute their own progression columns (epic-monk AC/speed) through the same table path, and
-prestige entry requirements remain advisory per the prior audit note.
+prestige entry requirements are enforced by `record_level_choices` per the prior audit note.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 

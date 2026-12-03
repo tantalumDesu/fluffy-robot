@@ -8,9 +8,11 @@ from .drain_history import (discard_permanent_losses, effective_xp, forget_level
 from .domain_selection import check_domain_selection
 from .epic_spell_feats import CAPACITY, KNOWLEDGE, apply_epic_spell_pick
 from .natural_weapons import FEAT as NATURAL_ATTACK_FEAT, form_roster, selection_ids
+from .prestige_admission import check_prestige_admission
 from .skill_rules import class_skill, skill_definition, domain_bonus_feats
 from .feat_selection import check_feat_selection
-from .spell_advancement import active_known, record_casting_choices
+from .spell_advancement import active_known, casting_targets, record_casting_choices
+from .spellcasting import spellcasting_levels
 from .level_history import advance_level_history, replay_level_history
 
 
@@ -65,6 +67,39 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     cls = next(c for c in core['progression']['classes'] if c['id'] == class_id)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
     cleric_key = cls['extends'] or class_id
+    if cls['type'] == 'prestige':
+        # Admission is judged on the character as it stood before this level:
+        # ranks, feats, and slots granted now do not backdate entry.
+        prestige_known = {track: set(ids) for track, ids in
+                          active_known(result, prior, result.get('featChoices', ())).items()}
+        prestige_known.setdefault('wizard', set()).update(
+            result.get('wizardLearning', {}).get('knownSpellIds', ()))
+        for book in (result.get('spellbooksById') or {}).values():
+            if book.get('lost') or book.get('destroyed'):
+                continue
+            prestige_known['wizard'].update(key for key in book.get('spellsById', {})
+                                            if key not in book.get('damagedSpellIds', ()))
+        prestige_facts = dict(
+            raceId=race_id,
+            alignmentId=(alignment_facts or {}).get('alignmentId', result.get('alignment')),
+            baseAttackBonus=prior['classBaseCombat']['bab'],
+            skillRanks=dict(result.get('skillRanks', {})),
+            abilityScores=dict(result['abilityScores']),
+            feats=list(result.get('featChoices', ())),
+            spellcastingLevels=spellcasting_levels(core, prior, casting_targets(result, prior)),
+            knownSpellIdsByClassId={track: sorted(ids) for track, ids in prestige_known.items()},
+        )
+        if result.get('languages'):
+            prestige_facts['languages'] = list(result['languages'])
+        if class_id == 'arcane-trickster':
+            from .class_abilities import feature_snapshot
+            prestige_facts['sneakAttackDice'] = feature_snapshot(core, prior)['sneakAttackDice']
+        admission = check_prestige_admission(core, class_id, prestige_facts)
+        if admission['status'] == 'ineligible':
+            raise ValueError(f'Prestige class admission not met: {admission}')
+        if admission['status'] == 'needs-review' \
+                and not (choices.get('prestigeAdmission') or {}).get('dmConfirmation'):
+            raise ValueError(f'Prestige class admission needs DM confirmation: {class_id}: {admission}')
     domains_choice = choices.get('domains')
     if cleric_key == 'cleric' and history['classLevels'].get('cleric') == 1:
         if domains_choice is None:
@@ -180,6 +215,8 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     grants = dict(choices, classId=class_id, classLevel=entry['classLevel'], hpGain=hp_gain,
                   featChoices=[*domain_picks, *(feats[-len(picks):] if picks else [])], skillRanks=dict(ranks_gained))
     grants.update(castingTargets=targets, knownSpellChanges=spell_changes)
+    if cls['type'] == 'prestige':
+        grants['prestigeAdmissionResult'] = admission
     result.setdefault('levelGrantsByLevel', {})[str(level)] = grants
     result['maxHp'] = result.get('maxHp', 0) + hp_gain
     result['classChoices'] = [*result['classChoices'], class_id]

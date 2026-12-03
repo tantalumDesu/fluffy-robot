@@ -379733,6 +379733,29 @@
           }
         ]
       },
+      "prestige-admission": {
+        "title": "Prestige class admission",
+        "kind": "projection",
+        "corePath": "/progression/classes",
+        "fields": [
+          {
+            "path": "/classId",
+            "label": "Class id"
+          },
+          {
+            "path": "/status",
+            "label": "Status"
+          },
+          {
+            "path": "/failed",
+            "label": "Failed"
+          },
+          {
+            "path": "/needsReview",
+            "label": "Needs review"
+          }
+        ]
+      },
       "barding-fit": {
         "title": "Barding fit",
         "kind": "projection",

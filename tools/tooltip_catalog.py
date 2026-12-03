@@ -138,6 +138,8 @@ def build_tooltips(core):
                         'dice', 'feetPerRound', 'fallDistanceFt', 'damageRule')),
         'feat-ability-prerequisite': ('Ability score for feat prerequisites', '/feats/prerequisitePolicy',
                                       ('status', 'failed', 'needsReview')),
+        'prestige-admission': ('Prestige class admission', '/progression/classes',
+                               ('classId', 'status', 'failed', 'needsReview')),
         'barding-fit': ('Barding fit', '/mechanics/mountedCombat/bardingFitPolicy',
                         ('status', 'blockedReasons', 'barding', 'needsReview')),
         'feat-selection': ('Feat prerequisites', '/feats/byId', ('status', 'failed', 'needsReview')),
