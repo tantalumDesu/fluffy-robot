@@ -175344,6 +175344,75 @@
           "applicationMode": "recipient-sheet"
         }
       ],
+      "align-weapon": [
+        {
+          "operation": "weapon-alignment",
+          "applicationMode": "adjudicate",
+          "choiceFields": [
+            "alignment"
+          ],
+          "choiceValues": {
+            "alignment": [
+              "chaos",
+              "evil",
+              "good",
+              "law"
+            ]
+          },
+          "noEffectOnAlignedWeapon": true,
+          "notOnNaturalWeapons": true,
+          "bypassesDamageReduction": true,
+          "id": "align-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Align Weapon"
+          }
+        }
+      ],
+      "bless-weapon": [
+        {
+          "operation": "weapon-alignment",
+          "applicationMode": "adjudicate",
+          "alignments": [
+            "good"
+          ],
+          "suppressesOtherAlignments": true,
+          "effectiveEnhancement": {
+            "amount": 1,
+            "againstTags": [
+              "evil"
+            ],
+            "purposes": [
+              "damage-reduction",
+              "incorporeal-touch"
+            ]
+          },
+          "notAnActualEnhancementBonus": true,
+          "autoConfirmsCriticals": {
+            "againstTags": [
+              "evil"
+            ],
+            "excludesWeaponCriticalEffects": true
+          },
+          "id": "bless-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bless Weapon"
+          }
+        }
+      ],
       "good-hope": [
         {
           "operation": "modifier",
@@ -335097,6 +335166,43 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/keen-edge/0/duration"
+      },
+      "effects.spellEffectsBySpellId/align-weapon/align-weapon:1": {
+        "title": "Align weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/align-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/align-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/align-weapon/align-weapon:1/choiceValues": {
+        "title": "Choice values",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/align-weapon/0/choiceValues"
+      },
+      "effects.spellEffectsBySpellId/align-weapon/align-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/align-weapon/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bless-weapon/bless-weapon:1": {
+        "title": "Bless weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bless-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/bless-weapon/bless-weapon:1/effectiveEnhancement": {
+        "title": "Effective enhancement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-weapon/0/effectiveEnhancement"
+      },
+      "effects.spellEffectsBySpellId/bless-weapon/bless-weapon:1/autoConfirmsCriticals": {
+        "title": "Auto confirms criticals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-weapon/0/autoConfirmsCriticals"
+      },
+      "effects.spellEffectsBySpellId/bless-weapon/bless-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-weapon/0/duration"
       },
       "effects.spellEffectsBySpellId/good-hope/good-hope:1": {
         "title": "Good hope:1",

@@ -39,7 +39,8 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
     if group and any(catalog[instance['spellId']][0].get('exclusiveGroup') == group
                      for instance in current if instance['spellId'] != spell_id):
         raise ValueError('Only one spell from this exclusion group can be active at a time')
-    if item_instance_id is None and any(e['operation'] == 'equipment-enhancement' for e in effects):
+    if item_instance_id is None and any(e['operation'] in ('equipment-enhancement', 'weapon-alignment')
+                                        for e in effects):
         raise ValueError('Name the equipment instance this spell targets')
     allowed = set(effects[0].get('countersAndDispels', ()))
     opposed = set(opposed_spell_ids)

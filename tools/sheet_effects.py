@@ -152,6 +152,39 @@ def act_normally_chance(effects):
                  and choice_gates_match(effect, params)), 0)
 
 
+def weapon_alignment_grants(effects, item_instance_id, item_alignment_tags=()):
+    """Attacker-side alignment grants one wielded weapon instance carries.
+
+    Reads adjudicate-mode `weapon-alignment` rows for the targeted instance.
+    Returns the weapon's effective alignment tags (spell-granted, replacing
+    the item's own when a grant suppresses them), bless weapon's conditional
+    +1-for-bypass enhancement (never an actual attack/damage bonus), and its
+    evil-foes critical auto-confirmation flag with the caller's weapon
+    critical-effect exclusion carried through. An align-weapon grant on a
+    weapon that already has an alignment contributes nothing, per its prose.
+    """
+    granted, suppress, enhancement, autoconfirm = [], False, None, None
+    for effect, params in effects:
+        if (effect.get('operation') != 'weapon-alignment'
+                or params.get('itemInstanceId') != item_instance_id):
+            continue
+        if effect.get('effectiveEnhancement'):
+            granted.extend(effect.get('alignments', ()))
+            suppress = suppress or bool(effect.get('suppressesOtherAlignments'))
+            enhancement = dict(effect['effectiveEnhancement'])
+            if effect.get('autoConfirmsCriticals'):
+                autoconfirm = dict(effect['autoConfirmsCriticals'])
+        elif effect.get('noEffectOnAlignedWeapon') and item_alignment_tags:
+            continue
+        else:
+            granted.append(params.get('alignment'))
+    tags = list(dict.fromkeys(tag for tag in granted if tag))
+    return dict(alignments=tags,
+                itemAlignmentSuppressed=suppress if tags else False,
+                effectiveEnhancement=enhancement,
+                autoConfirmsCriticals=autoconfirm)
+
+
 def weapon_size_remap(core, effects, item_instance_id, item, weapon_size):
     """Effective-size damage remap for one targeted weapon instance (shillelagh).
 
@@ -627,6 +660,28 @@ def catalogs(spells, feats, skills):
     # Keen edge doubles one weapon's threat range (piercing or slashing only, checked at the
     # sheet); multiple threat-range doublings never stack, so a boolean per instance suffices.
     spell('keen-edge', [dict(operation='equipment-threat-range', equipmentKinds=['weapon'])])
+    # Align weapon and bless weapon: attacker-side alignment grants on one
+    # wielded weapon instance, consumed by the caller when resolving attacks
+    # against the defender's damage reduction. Align weapon grants the chosen
+    # alignment tag but has no effect on a weapon that already has an
+    # alignment; bless weapon makes the weapon good (overriding and
+    # suppressing any other alignment), treats it as +1 for bypassing evil
+    # creatures' damage reduction and striking evil incorporeal creatures
+    # without granting an actual enhancement bonus, and auto-confirms all
+    # criticals against evil unless the weapon already has a critical-hit
+    # effect (keen, vorpal). Canon: SPELLBOOK.txt.
+    spell('align-weapon', [dict(
+        operation='weapon-alignment', applicationMode='adjudicate',
+        choiceFields=['alignment'], choiceValues={'alignment': ['chaos', 'evil', 'good', 'law']},
+        noEffectOnAlignedWeapon=True, notOnNaturalWeapons=True, bypassesDamageReduction=True)])
+    spell('bless-weapon', [dict(
+        operation='weapon-alignment', applicationMode='adjudicate',
+        alignments=['good'], suppressesOtherAlignments=True,
+        effectiveEnhancement=dict(amount=1, againstTags=['evil'],
+                                  purposes=['damage-reduction', 'incorporeal-touch']),
+        notAnActualEnhancementBonus=True,
+        autoConfirmsCriticals=dict(againstTags=['evil'],
+                                   excludesWeaponCriticalEffects=True))])
 
     # Morale swings per SPELLBOOK.txt; each counters and dispels the other.
     spell('good-hope', [
