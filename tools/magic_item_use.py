@@ -94,13 +94,21 @@ def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=()
         ability = track.get('abilityScore')
         actor_level = track.get('casterLevel')
         level = levels.get(track_list)
-        if track_list not in spell_list_ids or level is None or type(ability) is not int or ability < 1 \
-                or type(actor_level) is not int or actor_level < 0:
-            blockers.append('confirmed-staff-casting-track-required')
-            save_dc = None
-        else:
+        track_ok = track_list in spell_list_ids and level is not None and type(ability) is int and ability >= 1 \
+            and type(actor_level) is int and actor_level >= 0
+        if track_ok:
             caster_level = max(caster_level, actor_level)
             save_dc = 10 + power.get('spellLevelOverride', level) + (ability - 10) // 2 + focus_bonus(core, spell, feat_choices)
+        else:
+            # UMD path: a confirmed casting track is no longer demanded; the
+            # wielder's own caster level and ability are welcome facts but the
+            # engine never conjures the save DC inputs it was not given (the
+            # spell level on the wielder's list is unknown under emulation).
+            if track_list is not None and level is None:
+                blockers.append('confirmed-staff-casting-track-required')
+            elif type(actor_level) is int and actor_level >= 0:
+                caster_level = max(caster_level, actor_level)
+            save_dc = None
     skill = core['inventory']['magicAccessoryTables']['spellTriggerSkillRule']
     lock = item['state'].get('triggerLockUntilByActorId', {}).get(actor_id, 0)
     if not class_access and game_seconds < lock:

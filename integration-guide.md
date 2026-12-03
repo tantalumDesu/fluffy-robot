@@ -1127,16 +1127,40 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   the resolver does not infer them from price. For staffs select `power_id` and provide the
   wielder's confirmed `staff_track` (spell list, ability, caster level) and feat choices. Use
   `preview_trigger` before `use_trigger`. Unsupported effect resolution requires `manual_outcome`;
-  timing beyond the immediate workflow is blocked. Staff UMD without a confirmed casting track
-  remains unresolved.
+  timing beyond the immediate workflow is blocked. Staffs also work under Use Magic Device without a
+  confirmed casting track: `use_trigger(..., umd_roll=(die, total))` resolves the DC 20 check, the
+  staff's own caster level floor applies, the wielder's own caster level may be supplied as a fact
+  via `staff_track=dict(casterLevel=...)`, and the save DC is recorded as uncomputed rather than
+  conjured; a natural 1 with failure locks that actor out of that staff for 24 hours.
 - **Potion, oil, or scroll:** `register_single_use_loot` creates one dose or one inscription.
   `single_use_plan` reports target/access blockers, action, provocation, potential ASF, and any
   caster-level check DC. `use_single` requires the confirmed outcome and explicit failure
-  consumption. This is not yet an automated scroll check, multi-inscription, or mishap engine.
+  consumption. For the automated check layer and multi-inscription scrolls use
+  `tools/scroll_inscriptions.py`: `register_scroll` puts several inscriptions on one physical scroll
+  (any scroll definition may be the shell), `scroll_entry_plan` plans one entry, and
+  `use_scroll_inscription` resolves the automated checks from caller-supplied (die, total) pairs —
+  the caster level check (DC = scroll CL + 1, natural 1 always fails) only when the user's CL is
+  lower, the DC 5 Wisdom mishap check on failure, the seven transcribed mishap outcomes
+  (caller-confirmed; the delayed-effect entry takes rolled hours), Use Magic Device list emulation
+  at DC 20 + scroll CL with the effective ability score at result − 15, and the 24-hour
+  actor-plus-item lock after a natural 1 with failure. Whether a failed or mishap activation
+  consumes the writing stays a confirmed ruling (`consume_on_failure`).
 - **Metamagic rods:** Resolve a held rod with `metamagic_rod_for`, pass its result to
   `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to commit the slot, action, and
   daily rod use together. The rod feat modifies the cast but is not part of the preparation
   signature or slot surcharge.
+- **Delayed activation (downtime):** For a use whose spell casting time is longer than a current
+  turn, `begin_delayed_use` / `begin_delayed_trigger_use` (in `tools/item_delayed.py`) validate the
+  ordinary plan, reserve the resource untouched, and queue an `item-activation` deadline on the
+  campaign clock. Advance the clock (it stops at the deadline), then `complete_delayed_use` debits
+  the inscription or charges and applies the effect — the source-defined consumption phase — while
+  `interrupt_delayed_use` breaks the reservation with a confirmed consumption ruling. These are
+  downtime transactions; in-encounter long activation stays with the encounter's own adjudication.
+- **Item checkout:** `tools/item_checkout.py` lends an item from a keeper to a borrower as its own
+  transaction: `check_out_item` transfers custody and records a loan (optionally queueing an
+  `item-checkout-due` clock deadline), `check_in_item` returns the item and resolves the deadline,
+  and `overdue_loans` only lists what is past due — the clock never enforces a loan. Returned loans
+  remain in the record as history.
 - **Command-word powers (generic):** `command_word_plan` describes the activation — family timing
   from the transcribed rules (rings: standard action, no provocation; armor, shields and weapons:
   standard action, provoking; wondrous items: the caller confirms action and provocation from the

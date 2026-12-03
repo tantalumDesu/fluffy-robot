@@ -1409,13 +1409,28 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
    critical-hit and sneak-attack extra damage.
 5. 219 wondrous items beyond the 81 typed families.
-6. Scrolls: single inscription per entry only; decipher/CL checks and mishaps are caller-confirmed,
-   not automated; multi-spell scrolls are modeled in the count table but not as spendable entries.
+6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
+   caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
+   spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers
+   multi-inscription scrolls with independently spendable entries (only the activated inscription's
+   writing disappears), automates the caster level check (DC = scroll CL + 1, natural 1 always
+   failing) and the DC 5 Wisdom mishap check from caller-supplied rolls, and transcribes the seven
+   mishap outcomes as caller-confirmed ids (the delayed-effect entry takes rolled hours). UMD list
+   emulation uses SKILLS.txt's "Use a scroll — 20 + caster level" with the effective ability score
+   at result − 15, and a natural 1 with failure locks the actor out of that item for 24 hours.
+   Failure consumption stays a confirmed ruling; deciphering itself remains a caller fact.
 7. Command-word and use-activated activation as generic methods: `use_single`/`single_use_plan`
    accept only spell-completion and consumable; `use_trigger` only spell-trigger. Ring command-word
    items that are not among the typed passive rings are not usable automatically.
-8. Staff UMD without a confirmed casting track; delayed activation (the campaign-clock deadline
-   queue is not connected to item use); magic-item checkout.
+8. ~~Staff UMD without a confirmed casting track; delayed activation (the campaign-clock deadline
+   queue is not connected to item use); magic-item checkout.~~ **Landed 2026-12-03:** staffs work
+   under Use Magic Device without a confirmed casting track (DC 20; the staff's own caster level
+   floor; the wielder's own CL welcome as a fact; the save DC recorded as uncomputed, never
+   conjured; a claimed-but-invalid list fails closed). Long-activation uses reserve at begin and
+   debit at completion through the campaign-clock deadline queue (`tools/item_delayed.py`, downtime
+   chunks only — in-encounter long activation stays with the encounter's adjudication). Item
+   checkout is a separate transfer-plus-loan-record transaction (`tools/item_checkout.py`) with
+   optional due deadlines and an informational, never-enforcing overdue listing.
 9. Combat events without resolvers: on-hit saves, target positioning, object damage, complex
    stateful properties (`manualPropertyIds` path).
 10. From pending-rules.md: intelligent items, general cursed-item rules and tables, artifacts, epic

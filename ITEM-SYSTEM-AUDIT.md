@@ -189,8 +189,26 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    (per-flask consumption is unstated — not invented), unguent of timelessness (object-targeted, not
    a personal grant). The rest are unique-mechanic items (figurines, crystal balls, carpets, bags,
    feather tokens, necklaces of fireballs and so on) needing their own per-family designs.
-6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as
-   previously documented.
+6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
+   as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
+   `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):
+   `tools/scroll_inscriptions.py` registers one physical scroll with independently spendable
+   inscriptions (any scroll definition serves as the shell; each entry carries its scroll definition
+   and scribe's caster level, and only the activated inscription's writing disappears). The
+   activation checks are automated with supplied dice: a caster level check (DC = scroll CL + 1)
+   only when the user's CL is lower, a natural 1 always failing it, a DC 5 Wisdom check on failure,
+   and the seven transcribed mishap outcomes (caller-confirmed, the delayed-effect entry taking
+   rolled hours); failure consumption stays a confirmed ruling. Use Magic Device activation uses the
+   SKILLS.txt numbers — list emulation DC 20 + scroll caster level, effective ability score = result
+   − 15 — and a natural 1 with failure locks that actor out of that item for 24 hours. Staffs now
+   work without a confirmed casting track: the UMD path (DC 20) uses the staff's own caster level
+   floor, welcomes the wielder's own CL as a fact, and records an uncomputed save DC rather than
+   conjuring inputs; a claimed-but-invalid list still fails closed. Long-activation uses
+   (`tools/item_delayed.py`) reserve at begin and debit at completion on the campaign-clock deadline
+   queue for downtime chunks (in-encounter long activation stays with the encounter's own
+   adjudication). Item checkout (`tools/item_checkout.py`) is a separate transfer-plus-loan-record
+   transaction with optional due deadlines, early-return deadline resolution, and an informational
+   overdue listing that never enforces itself.
 
 ## 6. Verdict
 
