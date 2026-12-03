@@ -101,7 +101,8 @@ def _ability_stat_key(name):
 
 
 def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_categories=(),
-                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None):
+                          worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None,
+                          raging=False):
     """Deterministic class-ability sheet numbers.
 
     Returns (effects, senses): effects are modifier/operation dicts for the sheet's
@@ -149,6 +150,9 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
         if amount is None:
             raise ValueError('Barbarian fast movement has no typed speed amount')
         effects.append(_modifier('speed:land', amount))
+    effects.extend(rage_sheet_effects(core, class_levels, raging=raging,
+                                      alignment_id=alignment_id,
+                                      fallen_class_ids=fallen_class_ids))
     defender_level = class_levels.get('dwarven-defender', 0)
     if defender_level:
         row = progression_row(core, 'dwarven-defender', defender_level)
@@ -367,6 +371,137 @@ def favored_enemy_count(class_levels):
     """1st level plus one more per five ranger levels (ranger table)."""
     level = class_levels.get('ranger', 0)
     return 1 + level // 5 if level else 0
+
+
+_RAGE_MISSING = object()
+
+
+def _rage_amount(rows, type_, key=None, value=None, default=_RAGE_MISSING):
+    """The typed rage row amount for one target shape; default when absent."""
+    for row in rows:
+        target = row.get('target') or {}
+        if target.get('type') != type_ or (key is not None and target.get(key) != value):
+            continue
+        return row.get('amount')
+    if default is _RAGE_MISSING:
+        raise ValueError(f'Rage row missing for target {type_}' + (f' {key}={value}' if key else ''))
+    return default
+
+
+def rage_profile(core, class_levels, *, ability_mod=None, alignment_id=None, fallen_class_ids=()):
+    """Typed rage summary for the recorded barbarian level; None without rage.
+
+    Tier bonuses come from the rage ability's Raging rows, overridden by the
+    greater-rage and mighty-rage set-rows once their levels are reached;
+    indomitable will adds an untyped enchantment-save bonus at 14th. Duration
+    and the per-level hit points follow the newly improved Constitution
+    modifier when the caller supplies base ability modifiers.
+    """
+    fallen = set(fallen_class_ids or ())
+    level = 0 if 'barbarian' in fallen else class_levels.get('barbarian', 0)
+    abilities = {ability['id']: ability for ability in _class(core, 'barbarian')['abilities']}
+    rage = abilities['rage']
+    if level < (rage.get('gainedLevel') or 1):
+        return None
+    tier = {}
+    for ability_id in ('rage', 'greater-rage', 'mighty-rage'):
+        rows = [entry for entry in (abilities.get(ability_id) or {}).get('effects') or ()
+                if entry.get('state') == 'Raging']
+        if not rows or level < (abilities[ability_id].get('gainedLevel') or 1):
+            continue
+        for key, type_, key_, value in (('strength', 'ability-score', 'ability', 'Str'),
+                                        ('constitution', 'ability-score', 'ability', 'Con'),
+                                        ('will', 'save', 'save', 'will'),
+                                        ('ac', 'armor-class', None, None)):
+            amount = _rage_amount(rows, type_, key_, value, default=None)
+            if amount is not None:
+                tier[key] = amount
+    missing = {'strength', 'constitution', 'will', 'ac'} - tier.keys()
+    if missing:
+        raise ValueError(f'Barbarian rage is missing typed rows: {sorted(missing)}')
+    indomitable = abilities.get('indomitable-will') or {}
+    will_enchantment = 0
+    if (indomitable.get('effects') or []) and level >= (indomitable.get('gainedLevel') or level + 1):
+        will_enchantment = _rage_amount(indomitable['effects'], 'save', 'save', 'will')
+    con_bonus = tier['constitution']
+    con_improvement = con_bonus // 2
+    uses_per_day = rage_uses_per_day(
+        core, {key: value for key, value in class_levels.items() if key not in fallen},
+        alignment_id=alignment_id) or 0
+    tireless = (abilities.get('tireless-rage') or {}).get('gainedLevel') or 17
+    duration_row = next((entry for entry in rage['effects'] if entry.get('stat') == 'Rage Duration'), None)
+    profile = dict(
+        strengthBonus=tier['strength'],
+        constitutionBonus=con_bonus,
+        willMoraleBonus=tier['will'],
+        acPenalty=tier['ac'],
+        willVsEnchantmentBonus=will_enchantment,
+        hitPointsPerLevel=con_improvement,
+        improvedConstitutionModifier=None,
+        durationRounds=None,
+        durationFormula=duration_row['display'] if duration_row else None,
+        usesPerDay=uses_per_day,
+        fatiguesAfterRage=level < tireless,
+        entry=rage.get('entry'),
+        restrictions=rage.get('restrictions'),
+        featRestrictions=rage.get('featRestrictions'),
+    )
+    if ability_mod is not None:
+        profile['improvedConstitutionModifier'] = (ability_mod.get('con') or 0) + con_improvement
+        profile['durationRounds'] = 3 + profile['improvedConstitutionModifier']
+    return profile
+
+
+def rage_sheet_effects(core, class_levels, *, raging=False, ability_mod=None,
+                       alignment_id=None, fallen_class_ids=()):
+    """Effect-stream modifiers for an active barbarian rage (none otherwise).
+
+    Strength/Constitution bonuses are untyped so derived stats recompute
+    attack, Fortitude and hit-point math from the improved scores; the Will
+    bonus is morale and the Armor Class penalty is untyped. Indomitable will's
+    enchantment bonus rides the saveAgainst context vocabulary. A barbarian
+    whose live alignment is lawful has lost rage entirely (lose-rage-only
+    policy), so zero uses per day suppresses the modifiers.
+    """
+    if not raging:
+        return []
+    profile = rage_profile(core, class_levels, ability_mod=ability_mod,
+                           alignment_id=alignment_id, fallen_class_ids=fallen_class_ids)
+    if profile is None or not profile['usesPerDay']:
+        return []
+    effects = [
+        _modifier('ability:str', profile['strengthBonus']),
+        _modifier('ability:con', profile['constitutionBonus']),
+        _modifier('save:will', profile['willMoraleBonus'], bonus_type='morale'),
+        _modifier('ac', profile['acPenalty']),
+    ]
+    if profile['willVsEnchantmentBonus']:
+        effects.append(_modifier('save:will', profile['willVsEnchantmentBonus'],
+                                 requires={'saveAgainst': 'school:enchantment'}))
+    return effects
+
+
+def rage_blocked_skill_ids(core):
+    """Skill ids unusable while raging, from the rage restrictions and skill keys."""
+    rage = next(ability for ability in _class(core, 'barbarian')['abilities'] if ability['id'] == 'rage')
+    restrictions = rage['restrictions']
+    blocked_keys = {key.casefold() for key in restrictions['blockedSkillAbilityKeys']}
+    allowed = set(restrictions['allowedSkillIds'])
+    blocked = set(restrictions['blockedSkillIds'])
+    return sorted(blocked | {skill['id'] for skill in core['skills']['skills']
+                             if (skill.get('keyAbility') or '').casefold() in blocked_keys
+                             and skill['id'] not in allowed})
+
+
+def rage_blocked_feat_ids(core, feat_ids):
+    """Which of the caller's owned feats are unusable while raging."""
+    rage = next(ability for ability in _class(core, 'barbarian')['abilities'] if ability['id'] == 'rage')
+    restrictions = rage['featRestrictions']
+    blocked_categories = set(restrictions['blockedFeatCategoryIds'])
+    blocked = set(restrictions['blockedFeatIds'])
+    blocked |= {key for key, feat in core['feats']['byId'].items()
+                if blocked_categories & set(feat.get('categoryIds') or [])}
+    return sorted(blocked & set(feat_ids))
 
 
 def _turning_rule(core):

@@ -384,6 +384,38 @@ catalog gains `racial` and `size` types, published in `mechanics.bonusTypesById`
 across classes, rage uses, favored-enemy count), so revalidation no longer depends on callers
 hand-assembling features.
 
+## Barbarian rage
+
+Rage is wired end to end from the corpus.
+`rage_profile(core, class_levels, *, ability_mod=None, alignment_id=None, fallen_class_ids=())`
+returns the typed summary or None without barbarian levels: tier bonuses from the rage ability's
+Raging rows overridden by the greater-rage (11th) and mighty-rage (20th) set-rows, the
+indomitable-will enchantment bonus at 14th, hit points per level and the improved Constitution
+modifier plus `durationRounds` (3 + improved Con modifier) when the caller supplies base ability
+modifiers, uses per day through the alignment gate (a lawful barbarian has lost rage: zero uses, and
+sheet effects are suppressed), `fatiguesAfterRage` below tireless rage's 17th level, and the corpus
+`entry`/`restrictions`/`featRestrictions` blocks.
+
+Sheet application: pass `raging=True` to `derive_sheet` (a validated sheet input, default False).
+The untyped Strength/Constitution bonuses land before ability-score computation so attack, melee
+damage, Fortitude and Constitution-derived math all use the improved scores; the Will bonus rides
+`save:will` as morale and the −2 Armor Class penalty rides `ac`; indomitable will rides the
+`saveAgainst: school:enchantment` context. While raging the sheet omits blocked skill totals from
+`skillTotals` and reports them under `skillsBlockedWhileRaging` — every Charisma-, Dexterity-, or
+Intelligence-based skill except Balance, Escape Artist, Intimidate, and Ride, plus Concentration —
+so callers cannot roll a check the barbarian cannot make. `rage_blocked_skill_ids(core)` returns
+that list; `rage_blocked_feat_ids(core, feat_ids)` returns which owned feats are unusable (Combat
+Expertise, item creation, and metamagic feats); casting spells and activating command-word,
+spell-trigger, or spell-completion items are blocked per `restrictions`.
+
+State: `effects.stateChangesById.rage` ends into a per-encounter `spent` state, so
+`end_rage`/`transition(core, 'rage', …, 'rage-started')` cannot re-enter until the caller applies
+`encounter-ended` back to `inactive` ("only once per encounter"). Entry takes no action and is only
+allowed during the barbarian's own action (`entry`). Post-rage fatigue still flows through the
+fatigue machine and the `fatigued` condition carries its own −2 Strength/−2 Dexterity penalties and
+no-charge/no-run flags; the rage ability's two prose fatigue rows are retagged to state
+`Post-rage fatigue` so no consumer applies them during the rage itself.
+
 ## Damage reduction and HP
 
 `derive_sheet` exposes separate `damageReduction` ratings, including Barbarian and Dwarven Defender

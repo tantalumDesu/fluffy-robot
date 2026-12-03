@@ -109,6 +109,7 @@ def build_tooltips(core):
                                 ('status', 'blockerIds', 'missingFactIds', 'proposal', 'enhancementBonus', 'effectiveBonus', 'priceQuote', 'manualPropertyIds', 'canCraft', 'canRegisterLoot')),
         'skill-sheet': ('Skills and check restrictions', '/skills/skills',
                         ('skillTotals', 'skillCheckLimitsBySkillId', 'purchasedLanguages',
+                         'skillsBlockedWhileRaging',
                          'armorCheckPenalty', 'landSpeedFt', 'situationalBonuses')),
         'language-sheet': ('Languages known', '/skills/skills',
                            ('race', 'intBonus', 'class', 'purchased', 'spoken', 'literacy')),

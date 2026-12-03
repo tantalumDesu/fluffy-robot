@@ -860,8 +860,8 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": "Raging",
-                "state": "Raging",
+                "condition": "Post-rage fatigue",
+                "state": "Post-rage fatigue",
                 "excerpt": "At the end of the rage, the barbarian loses the rage modifiers and restrictions and becomes fatigued (-2 penalty to Strength, -2 penalty to Dexterity, can't charge or run) for the duration of the current encounter (unless he is a 17th-level barbarian, at which point this limitation no longer applies; see below).",
                 "level": 1,
                 "target": {
@@ -879,8 +879,8 @@
                 "unit": null,
                 "direction": "penalty",
                 "bonusType": null,
-                "condition": "Raging",
-                "state": "Raging",
+                "condition": "Post-rage fatigue",
+                "state": "Post-rage fatigue",
                 "excerpt": "At the end of the rage, the barbarian loses the rage modifiers and restrictions and becomes fatigued (-2 penalty to Strength, -2 penalty to Dexterity, can't charge or run) for the duration of the current encounter (unless he is a 17th-level barbarian, at which point this limitation no longer applies; see below).",
                 "level": 1,
                 "target": {
@@ -1276,6 +1276,54 @@
               "spellResistanceApplies": false,
               "antimagicSuppresses": false,
               "attackOfOpportunity": false
+            },
+            "restrictions": {
+              "blockedSkillAbilityKeys": [
+                "cha",
+                "dex",
+                "int"
+              ],
+              "allowedSkillIds": [
+                "balance",
+                "escape-artist",
+                "intimidate",
+                "ride"
+              ],
+              "blockedSkillIds": [
+                "concentration"
+              ],
+              "cannotCastSpells": true,
+              "blockedActivationMethodIds": [
+                "command-word",
+                "spell-trigger",
+                "spell-completion"
+              ],
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 67
+              }
+            },
+            "featRestrictions": {
+              "blockedFeatCategoryIds": [
+                "item-creation",
+                "metamagic"
+              ],
+              "blockedFeatIds": [
+                "combat-expertise"
+              ],
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 67
+              }
+            },
+            "entry": {
+              "actionCost": "none",
+              "onlyDuringOwnAction": true,
+              "oncePerEncounter": true,
+              "source": {
+                "file": "BARBARIAN.txt",
+                "line": 68
+              }
             }
           },
           {
@@ -173931,7 +173979,7 @@
             "from": [
               "raging"
             ],
-            "to": "inactive",
+            "to": "spent",
             "requires": {
               "tirelessRage": true
             }
@@ -173941,13 +173989,20 @@
             "from": [
               "raging"
             ],
-            "to": "inactive",
+            "to": "spent",
             "requires": {
               "tirelessRage": false
             },
             "emit": [
               "post-rage-fatigue"
             ]
+          },
+          {
+            "event": "encounter-ended",
+            "from": [
+              "spent"
+            ],
+            "to": "inactive"
           }
         ]
       },
@@ -273776,6 +273831,24 @@
         "title": "Special ability properties",
         "kind": "reference",
         "corePath": "/progression/classes/0/abilities/3/specialAbilityProperties"
+      },
+      "progression.classes/barbarian/abilities/rage/restrictions": {
+        "title": "Restrictions",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/restrictions",
+        "sourcePath": "/progression/classes/0/abilities/3/restrictions/source"
+      },
+      "progression.classes/barbarian/abilities/rage/featRestrictions": {
+        "title": "Feat restrictions",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/featRestrictions",
+        "sourcePath": "/progression/classes/0/abilities/3/featRestrictions/source"
+      },
+      "progression.classes/barbarian/abilities/rage/entry": {
+        "title": "Entry",
+        "kind": "reference",
+        "corePath": "/progression/classes/0/abilities/3/entry",
+        "sourcePath": "/progression/classes/0/abilities/3/entry/source"
       },
       "progression.classes/barbarian/abilities/uncanny-dodge": {
         "title": "Uncanny Dodge",
@@ -379491,6 +379564,10 @@
           {
             "path": "/purchasedLanguages",
             "label": "Purchased languages"
+          },
+          {
+            "path": "/skillsBlockedWhileRaging",
+            "label": "Skills blocked while raging"
           },
           {
             "path": "/armorCheckPenalty",

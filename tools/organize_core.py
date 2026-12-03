@@ -541,27 +541,85 @@ EFFECT_LEVEL_CORRECTIONS = {
     },
 }
 
+# Legacy effect rows tagged with the wrong state. Keyed like
+# EFFECT_LEVEL_CORRECTIONS, then by the excerpt prefix that identifies the row;
+# each fix carries the state the excerpt actually describes. audit_core's
+# classAbilityPostRageStateDrift keeps the retag honest.
+EFFECT_STATE_CORRECTIONS = {
+    ('barbarian', 'rage'): {
+        'At the end of the rage': ('Post-rage fatigue', ('BARBARIAN.txt', 'At the end of the rage, the barbarian loses the rage modifiers')),
+    },
+}
+
 
 def correct_effect_levels(record):
     """Fix transcribed effect levels against the prose that states each tier."""
     updated = []
     for ability in record['abilities']:
-        corrections = EFFECT_LEVEL_CORRECTIONS.get((record['id'], ability['id'])) or {}
-        if corrections:
+        level_corrections = EFFECT_LEVEL_CORRECTIONS.get((record['id'], ability['id'])) or {}
+        state_corrections = EFFECT_STATE_CORRECTIONS.get((record['id'], ability['id'])) or {}
+        if level_corrections or state_corrections:
             text_cache = {}
             effects = []
             for effect in ability.get('effects') or ():
-                if effect.get('display') in corrections:
-                    level, (file, prefix) = corrections[effect['display']]
+                if effect.get('display') in level_corrections:
+                    level, (file, prefix) = level_corrections[effect['display']]
                     if file not in text_cache:
                         text_cache[file] = lines(file)
                     if not any(prefix in row for row in text_cache[file]):
                         raise ValueError(f'effect-level anchor missing for {record["id"]}.{ability["id"]}: {prefix}')
                     effect = dict(effect, level=level)
+                for prefix, (state, (file, excerpt)) in state_corrections.items():
+                    if (effect.get('excerpt') or '').startswith(prefix):
+                        if file not in text_cache:
+                            text_cache[file] = lines(file)
+                        if not any(excerpt in row for row in text_cache[file]):
+                            raise ValueError(f'effect-state anchor missing for {record["id"]}.{ability["id"]}: {excerpt}')
+                        effect = dict(effect, condition=state, state=state)
                 effects.append(effect)
             ability = dict(ability, effects=effects)
         updated.append(ability)
     return dict(record, abilities=updated)
+
+
+# Rage restrictions and entry timing, transcribed from the RAGE (Ex) prose
+# sentences they anchor. The skill key vocabulary must match the skill corpus's
+# keyAbility values; the feat vocabulary matches feats.categoriesById.
+RAGE_RESTRICTION_KEYS = ('cha', 'dex', 'int')
+
+
+def rage_mechanics():
+    """Typed rage restrictions, feat limits and entry timing with prose anchors."""
+    file = 'BARBARIAN.txt'
+    text = lines(file)
+
+    def line_with(prefix):
+        return next(i for i, row in enumerate(text, 1) if prefix in row)
+
+    return dict(
+        restrictions=dict(
+            blockedSkillAbilityKeys=list(RAGE_RESTRICTION_KEYS),
+            allowedSkillIds=['balance', 'escape-artist', 'intimidate', 'ride'],
+            blockedSkillIds=['concentration'],
+            cannotCastSpells=True,
+            blockedActivationMethodIds=['command-word', 'spell-trigger', 'spell-completion'],
+            source=source(file, line=line_with('While raging, a barbarian cannot use any Charisma-, Dexterity-, or Intelligence-based skills'))),
+        featRestrictions=dict(
+            blockedFeatCategoryIds=['item-creation', 'metamagic'],
+            blockedFeatIds=['combat-expertise'],
+            source=source(file, line=line_with('He can use any feat he has except Combat Expertise'))),
+        entry=dict(actionCost='none', onlyDuringOwnAction=True, oncePerEncounter=True,
+                   source=source(file, line=line_with('Entering a rage takes no time itself'))),
+    )
+
+
+def attach_rage_mechanics(record):
+    """Give the barbarian rage ability its typed restrictions and entry rules."""
+    if record['id'] != 'barbarian':
+        return record
+    mechanics = rage_mechanics()
+    return dict(record, abilities=[dict(ability, **mechanics) if ability['id'] == 'rage' else ability
+                                   for ability in record['abilities']])
 
 
 def refresh_class_text(record):
@@ -788,7 +846,7 @@ def build(old):
             description = '\n'.join(text[start:end]).removeprefix(heading).strip()
             record = dict(record, abilities=[dict(ability, description=description)
                 if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
-        refreshed.append(refresh_class_text(correct_effect_levels(correct_gained_levels(record))))
+        refreshed.append(attach_rage_mechanics(refresh_class_text(correct_effect_levels(correct_gained_levels(record)))))
     groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}
@@ -990,8 +1048,11 @@ def build(old):
         'rage': dict(initial='inactive', source=source('BARBARIAN.txt', line=next(
             i for i, text in enumerate(lines('BARBARIAN.txt'), 1) if text.startswith('Rage (Ex):'))), transitions=[
             rule('rage-started', ['inactive'], 'raging'),
-            rule('rage-ended', ['raging'], 'inactive', requires={'tirelessRage': True}),
-            rule('rage-ended', ['raging'], 'inactive', requires={'tirelessRage': False}, emit=['post-rage-fatigue']),
+            # Rage ends into a per-encounter 'spent' state: only once per
+            # encounter, back to 'inactive' when the encounter ends.
+            rule('rage-ended', ['raging'], 'spent', requires={'tirelessRage': True}),
+            rule('rage-ended', ['raging'], 'spent', requires={'tirelessRage': False}, emit=['post-rage-fatigue']),
+            rule('encounter-ended', ['spent'], 'inactive'),
         ]),
         'vampire-sunlight': dict(initial='clear', referenceOnly=True,
             source=dict(file='dnd35_templates.json', templateId='vampire', effectIndex=21),

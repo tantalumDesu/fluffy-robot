@@ -782,6 +782,24 @@ conditioned ladder carries the same display — the barbarian rage 1/day + 6/day
 3/day rows are recorded superseded duplicates of conditioned ladder data that consumers already
 ignore.
 
+Barbarian rage is now wired end to end from the corpus. The rage ability carries typed
+`restrictions` (blocked Cha/Dex/Int skill keys, the Balance/Escape Artist/Intimidate/Ride
+exceptions, Concentration, no spellcasting, blocked command-word/spell-trigger/spell-completion item
+activation), `featRestrictions` (Combat Expertise, item creation, metamagic), and `entry` (no action
+cost, own action only, once per encounter), each anchored to its RAGE (Ex) prose sentence. The rage
+state machine now ends into a per-encounter `spent` state (reset by `encounter-ended`) instead of
+straight back to `inactive`, enforcing "only once per encounter" at the transition level. The two
+prose fatigue rows on the rage ability ("At the end of the rage…") were mistagged with state
+`Raging`; they are retagged to `Post-rage fatigue` via `EFFECT_STATE_CORRECTIONS`, and
+`audit_core.classAbilityPostRageStateDrift` flags any future regression. Consumers:
+`class_abilities.rage_profile` (tier ladder from rage/greater-rage/ mighty-rage rows, indomitable
+will at 14th, improved-Con duration 3 + improved modifier, hit points per level, uses per day
+through the lawful-alignment gate, tireless-rage fatigue boundary), `rage_sheet_effects` wired
+through `class_sheet_modifiers(raging=…)` and the `derive_sheet` `raging` input (untyped Str/Con
+before score computation, morale Will, untyped AC penalty, enchantment save via `saveAgainst`),
+`rage_blocked_skill_ids` (the sheet omits blocked skill totals and reports them under
+`skillsBlockedWhileRaging`), and `rage_blocked_feat_ids`.
+
 Two transcription quirks are recorded rather than fixed: the monk ability effects carry per-level
 ladder rows whose 'class level N' conditions drift from the table's AC column (the table column is
 authoritative and is what the sheet consumes), and the monk table's speed column is an absolute

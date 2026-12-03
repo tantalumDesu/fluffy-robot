@@ -139,6 +139,17 @@ def audit(core):
                     continue
                 if level < int(match.group(1)):
                     effect_level_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
+    # Rows describing what happens after the rage ("At the end of the rage...")
+    # must be tagged with their post-rage state, not 'Raging' — a consumer that
+    # applies Raging rows while the barbarian is raging would otherwise also
+    # apply the fatigue penalties to the rage itself.
+    post_rage_state_drift = []
+    for record in classes:
+        for ability in record.get('abilities') or ():
+            for entry in ability.get('effects') or ():
+                if (entry.get('excerpt') or '').startswith('At the end of the rage') \
+                        and entry.get('state') != 'Post-rage fatigue':
+                    post_rage_state_drift.append(f"{record['id']}:{ability['id']}:{entry.get('display')}")
     errors = {
         'untypedBonusTypeIds': sorted({entry.get('bonusType') for entry in scoped
                                        if isinstance(entry.get('bonusType'), str)}
@@ -148,6 +159,7 @@ def audit(core):
                                                     - core['mechanics']['bonusTypesById'].keys()),
         'classAbilityGainedLevelDrift': gained_level_drift,
         'classAbilityEffectLevelDrift': effect_level_drift,
+        'classAbilityPostRageStateDrift': post_rage_state_drift,
         'bonusTypeCatalogMismatch': sorted(
             key for key, rule in BONUS_TYPES.items()
             if any(core['mechanics']['bonusTypesById'].get(key, {}).get(field) != value
