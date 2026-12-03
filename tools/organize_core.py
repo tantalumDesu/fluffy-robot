@@ -8,11 +8,12 @@ import re
 import unicodedata
 
 if __package__:
+    from .skill_rules import domain_skill_catalog, familiar_master_catalog, UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
     from .tooltip_catalog import build_tooltips
     from .item_skill_tools import catalog as skill_tool_catalog
     from .item_weapon_rules import catalog as item_weapon_catalog
     from .magic_item_catalog import catalog as magic_item_creation_catalog
-    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog
+    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges
     from .magic_item_prices import _coins as magic_price_coins
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
@@ -33,7 +34,9 @@ if __package__:
     from .alignment import alignment_catalog
     from .creature_size import catalogs as size_catalogs
     from .animal_training import training_rules
+    from .domain_selection import prerequisites as domain_prerequisites
     from .mounted import mount_profile, mounted_catalog
+    from .feat_categories import annotate as categorize_feats
     from .feat_selection import encode_feats
     from .natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from .negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
@@ -44,13 +47,14 @@ if __package__:
     from .wondrous_items import link_wondrous
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .spellcasting import metamagic_catalog
-    from .sheet_effects import catalogs
+    from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
+    from skill_rules import domain_skill_catalog, familiar_master_catalog, UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
     from tooltip_catalog import build_tooltips
     from item_skill_tools import catalog as skill_tool_catalog
     from item_weapon_rules import catalog as item_weapon_catalog
     from magic_item_catalog import catalog as magic_item_creation_catalog
-    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog
+    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges
     from magic_item_prices import _coins as magic_price_coins
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
@@ -71,7 +75,9 @@ else:
     from alignment import alignment_catalog
     from creature_size import catalogs as size_catalogs
     from animal_training import training_rules
+    from domain_selection import prerequisites as domain_prerequisites
     from mounted import mount_profile, mounted_catalog
+    from feat_categories import annotate as categorize_feats
     from feat_selection import encode_feats
     from natural_weapons import catalog as natural_weapon_catalog, creature_roster, pounce_roster, weapon as natural_weapon
     from negative_levels import level_loss_catalog, negative_level_rules, spell_drain_catalog
@@ -82,7 +88,7 @@ else:
     from wondrous_items import link_wondrous
     from specific_cursed_items import catalog as specific_cursed_item_catalog
     from spellcasting import metamagic_catalog
-    from sheet_effects import catalogs
+    from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'dnd-core.json'
@@ -375,7 +381,46 @@ CLASS_TEXT_BOUNDS = {
 }
 
 
+# Abilities whose transcribed gainedLevel lagged the level where the class table
+# first lists them. Each correction is anchored to the source line that fixes the
+# level; audit_core.classAbilityGainedLevelDrift keeps the pair honest from now on.
+GAINED_LEVEL_CORRECTIONS = {
+    ('paladin', 'smite-evil'): (1, ('PALADIN.txt', 'smite evil 1/day')),
+    ('bard', 'inspire-courage'): (1, ('BARD.txt', 'inspire courage +1')),
+    ('bard', 'inspire-greatness'): (9, ('BARD.txt', 'Inspire Greatness (Su): A bard of 9th level')),
+    ('monk', 'flurry-of-blows'): (1, ('MONK.txt', 'Bonus feat, flurry of blows')),
+    ('monk', 'ac-bonus'): (1, ('MONK.txt', 'AC Bonus (Ex): When unarmored')),
+    ('arcane-trickster', 'ranged-legerdemain'): (1, ('Prestige Class ARCANE TRICKSTER.txt', 'Ranged legerdemain 1/day')),
+    ('blackguard', 'smite-good'): (2, ('Prestige Class BLACKGUARD.txt', 'Dark blessing, smite good 1/day')),
+    ('magewright', 'spell-mastery'): (1, ('NPC MAGEWRIGHT.txt', 'Spell mastery')),
+}
+
+
+def correct_gained_levels(record):
+    """Fix transcribed gainedLevel values against the class table's first mention."""
+    corrections = {aid: fix for (cid, aid), fix in GAINED_LEVEL_CORRECTIONS.items()
+                   if cid == record['id'] and fix}
+    if not corrections:
+        return record
+    text_cache = {}
+    updated = []
+    for ability in record['abilities']:
+        if ability['id'] in corrections:
+            level, (file, prefix) = corrections[ability['id']]
+            if file not in text_cache:
+                text_cache[file] = lines(file)
+            if not any(row.startswith(prefix) or prefix in row for row in text_cache[file]):
+                raise ValueError(f'gained-level anchor missing for {record["id"]}.{ability["id"]}: {prefix}')
+            ability = dict(ability, gainedLevel=level)
+        updated.append(ability)
+    return dict(record, abilities=updated)
+
+
 def refresh_class_text(record):
+    bounds = CLASS_TEXT_BOUNDS.get(record['id'])
+    if not bounds:
+        return record
+
     bounds = CLASS_TEXT_BOUNDS.get(record['id'])
     if not bounds:
         return record
@@ -392,6 +437,115 @@ def refresh_class_text(record):
                 record = dict(record, proficiencies=dict(record['proficiencies'], raw=description))
         updated.append(ability)
     return dict(record, abilities=updated)
+
+
+def type_stat_block_numbers(entry, source):
+    """Type the fixed stat-block numbers of a standalone Improved Familiar definition.
+
+    Mount projection and the special-mount package read typed fields, so creatures
+    whose only record is a stat block (worg, hippogriff, howler, winter-wolf) get
+    their canon numbers extracted here, with the block itself kept as the source.
+    """
+    text = entry['statBlockText']
+    lines_block = text.splitlines()
+
+    def value(label):
+        if label not in lines_block:
+            return None
+        return lines_block[lines_block.index(label) + 1].strip()
+
+    hit_dice = value('Hit Dice')
+    if hit_dice:
+        entry['hitDiceText'] = hit_dice
+        if (hp := re.search(r'\((\d+)\s*hp\)', hit_dice)):
+            entry['hitPoints'] = int(hp[1])
+    scores = {key: (int(v) if (v := value(key.upper())) and v not in ('—', '-') else None)
+              for key in ('str', 'dex', 'con', 'int', 'wis', 'cha')}
+    if any(score is not None for score in scores.values()):
+        entry['abilityScores'] = scores
+    if (saves := value('Fort / Ref / Will')):
+        parts = [int(part) for part in saves.split('/')]
+        if len(parts) == 3:
+            entry['saves'] = dict(zip(('fort', 'ref', 'will'), parts))
+    if (bab := value('Base Attack / Grapple')):
+        attack, grapple = (int(part) for part in bab.split('/'))
+        entry['baseAttackBonus'], entry['grappleBonus'] = attack, grapple
+    if (initiative := value('Initiative')):
+        try:
+            entry['initiative'] = int(initiative)
+        except ValueError:
+            pass
+    if (speed := value('Speed')):
+        if (land := re.search(r'(?:Land\s+)?(\d+)\s*ft', speed, re.I)):
+            entry['landSpeedFt'] = int(land[1])
+        if (climb := re.search(r'climb (\d+) ft', speed, re.I)):
+            entry['climbSpeedFt'] = int(climb[1])
+        if (fly := re.search(r'fly (\d+) ft\.? \(([^)]+)\)', speed, re.I)):
+            entry['flight'] = dict(speedFt=int(fly[1]), maneuverability=fly[2].lower())
+    for offset, line in enumerate(lines_block):
+        if line.startswith('Carrying Capacity:'):
+            try:
+                entry['carryingCapacity'] = dict(
+                    capacity_from_prose('\n'.join(lines_block[offset:offset + 4])),
+                    source=source(entry['source']['file'],
+                                  line=entry['source']['line'] + offset + 1))
+            except ValueError:
+                pass
+            break
+
+
+def unusual_mount_catalog(source, companions, improved_familiars):
+    """Canon purchase prices for unusual mounts from their stat-block sources.
+
+    The equipment chapters price ordinary stock; unusual mounts list egg, young,
+    and professional-trainer prices inside their own stat blocks instead
+    (UNUSUAL MOUNTS.txt, plus IMPROVED FAMILIARS.txt for the hippogriff). Each
+    entry names its creature definition; the rearing DC and weeks come from that
+    definition's training text, so the purchase record stays price-only.
+    """
+    by_tokens = {}
+    for definition in [*companions.values(),
+                       *(entry for entry in improved_familiars.values() if 'statBlockText' in entry)]:
+        by_tokens[frozenset(definition['name'].casefold().replace(',', ' ').split())] = definition
+    result = {}
+    stage_names = {'egg': 'egg', 'young': 'young', 'chicks': 'chick'}
+    for file in ('UNUSUAL MOUNTS.txt', 'IMPROVED FAMILIARS.txt'):
+      text = lines(file)
+      for line_no, raw in enumerate(text, 1):
+        subject = re.match(r'^([A-Z][\w ]*?) eggs are worth', raw)
+        if not subject:
+            continue
+        definition = by_tokens.get(frozenset(subject[1].casefold().split()))
+        if definition is None:
+            raise ValueError(f'Unusual mount price names no catalog creature: line {line_no}')
+        prices = [(stage.rstrip('s') if stage.startswith('egg') else stage,
+                   int(value.replace(',', ''))) for stage, value in
+                  re.findall(r'\b(eggs?|young|chicks) are worth ([\d,]+) gp', raw)]
+        fee = re.search(r'trainers charge ([\d,]+) gp to rear or train', raw)
+        if not prices or not fee:
+            raise ValueError(f'Incomplete unusual mount purchase record: line {line_no}')
+        training = definition.get('combatRidingTraining')
+        if not training:
+            raise ValueError(f'Unusual mount purchase without typed training: {definition["id"]}')
+        restriction = re.search(r'serves an? (good|neutral|evil|lawful|chaotic)(?: or (good|neutral|evil|lawful|chaotic))? master', raw)
+        allowed_moral = [axis for axis in (restriction[1], restriction[2]) if axis] if restriction else None
+        if re.search(r'is a good creature|serves a good', raw) and not allowed_moral:
+            allowed_moral = ['good']
+        for stage, price_gp in prices:
+            stage_id = 'egg' if stage.startswith('egg') else 'young'
+            key = f'{definition["id"]}-{stage_id}'
+            if key in result:
+                raise ValueError(f'Duplicate unusual mount purchase: {key}')
+            result[key] = dict(id=key, creatureId=definition['id'], stage=stage_id,
+                               name=f'{definition["name"]} {stage_names[stage]}',
+                               priceCp=100 * price_gp, trainerFeeCp=100 * int(fee[1].replace(',', '')),
+                               trainingDc=training['dc'], trainingWeeks=training['weeks'],
+                               requiresFriendly=training.get('requiresFriendly', False),
+                               **({'masterMoralAxes': allowed_moral} if allowed_moral else {}),
+                               source=source(file, line=line_no))
+    if not result:
+        raise ValueError('No unusual mount purchase prices parsed')
+    return result
 
 
 def paladin_mount_service():
@@ -481,13 +635,42 @@ def build(old):
             description = '\n'.join(text[start:end]).removeprefix(heading).strip()
             record = dict(record, abilities=[dict(ability, description=description)
                 if ability['id'] == 'special-mount' else ability for ability in record['abilities']])
-        refreshed.append(refresh_class_text(record))
+        refreshed.append(refresh_class_text(correct_gained_levels(record)))
     groups['progression']['classes'] = refreshed
     generated_rules = progression_rules(lines, copper)
     generated_ids = {rule['id'] for rule in generated_rules}
     groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules']
                                     if rule['id'] not in generated_ids] + generated_rules
     groups['progression']['ruleIds'] = [rule['id'] for rule in generated_rules]
+    # Stamp each domain's alignment requirement from the canon prerequisite lines;
+    # domains without one carry the neutral-on-both-axes default (open to all).
+    parsed_domains = domain_prerequisites(lines('DOMAINS.txt'))
+    domain_skills = domain_skill_catalog(lines('DOMAINS.txt'))
+    stamped_domains = []
+    for record in groups['magic']['domains']:
+        requirement = parsed_domains.get(record['name'].casefold())
+        if requirement is None:
+            raise ValueError(f'Domain missing from DOMAINS.txt: {record["id"]}')
+        line = requirement['line']
+        axes = {axis: requirement[axis] for axis in ('orderAxis', 'moralAxis')}
+        stamped_domains.append(dict(record, alignmentRequirement=dict(
+            axes, source=source('DOMAINS.txt', line=line) if line else None),
+            skillRules=domain_skills.get(record['id'], {})))
+    groups['magic']['domains'] = stamped_domains
+    # Reject catalog-only synergies absent from the checked-in rules source.
+    groups['skills']['synergies'] = [row for row in groups['skills']['synergies']
+                                   if row['id'] not in UNVERIFIED_SYNERGIES]
+    # The legacy skill reference embeds these same unsupported sentences too.
+    for skill in groups['skills']['skills']:
+        for part in skill['parts']:
+            if part['label'] == 'Synergy':
+                part['blocks'] = [block for block in part['blocks']
+                                  if block.get('text') not in UNVERIFIED_SYNERGY_TEXTS]
+        skill['parts'] = [part for part in skill['parts'] if part['blocks']]
+    canon_skills = '\n'.join(lines('SKILLS.txt')).replace('’', "'").replace('–', '-')
+    for row in groups['skills']['synergies']:
+        if row['text'].replace('’', "'").replace('–', '-') not in canon_skills:
+            raise ValueError(f"Synergy source drift: {row['id']}")
     swaps = list(spell_swap_rules(lines, groups['progression']['classes']))
     swap_by_class = {rule['appliesTo']['classIds'][0]: rule['id'] for rule in swaps}
     retired_ids = {'spell-replacement', *swap_by_class.values()}
@@ -557,6 +740,7 @@ def build(old):
                                   if (match := re.match(r'All epic feats require a minimum character level of (\d+)', text)))
     epic_requirement = dict(kind='level', key='character', minimum=epic_minimum,
                             source=source(epic_file, line=epic_line))
+    feat_categories = categorize_feats(feat_records)
     for feat in feat_records.values():
         if feat['epic']:
             feat['prerequisites']['allOf'].append(epic_requirement.copy())
@@ -669,7 +853,7 @@ def build(old):
     }
     size_categories, equipment_size_rules = size_catalogs(lines, table)
     groups['mechanics']['sizeCategoriesById'] = size_categories
-    alignments, alignment_consequences = alignment_catalog(lines)
+    alignments, alignment_consequences, alignment_axes = alignment_catalog(lines)
     groups['mechanics']['physicalDamageTypesById'] = {
         key: dict(id=key, name=key.title(), source=source('WEAPONS.txt', line=next(
             i for i, text in enumerate(lines('WEAPONS.txt'), 1) if text.startswith('Type: Weapons'))))
@@ -693,6 +877,9 @@ def build(old):
     groups['effects']['specialAbilities'] = special_abilities
     groups['mechanics']['negativeLevels'] = negative_level_rules(lines)
     groups['mechanics']['alignmentsById'] = alignments
+    groups['mechanics']['alignmentAxesById'] = alignment_axes
+    groups['mechanics']['bonusTypesById'] = {key: dict(value, id=key, name=key.replace('-', ' ').capitalize())
+                                             for key, value in bonus_types.items()}
     alignment_weapon_tags = {'Good': 'good', 'Evil': 'evil', 'Lawful': 'law', 'Chaotic': 'chaos'}
     weapon_alignment_properties = {
         slug(name): {'name': name, 'alignmentTag': alignment_weapon_tags[tag],
@@ -731,6 +918,31 @@ def build(old):
                                source=source('RACES.txt', line=size_line)))
             race.update(traits=traits, own=dict(race['own'], size='Medium'),
                         effective=dict(race['effective'], size='Medium'))
+        if race['id'] == 'minotaur':
+            traits = []
+            for trait in race['traits']:
+                trait = dict(trait)
+                if trait['id'] == 'minotaur-trait-02':
+                    def size_mechanic(m):
+                        return (m.get('type') == 'bonus' and
+                                ((m.get('kind'), m.get('amount'), m.get('target')) in
+                                 {('ac', -1, 'Armor Class'), ('attack', -1, 'attack rolls'),
+                                  ('skill', -4, 'Hide checks'), ('skill', 4, 'grapple checks')}))
+                    trait['mechanics'] = [dict(m, bonusType='size', sizeModifier=True)
+                                          if size_mechanic(m) else m for m in trait['mechanics']]
+                traits.append(trait)
+            race['traits'] = traits
+            for block in ('own', 'effective'):
+                values = dict(race[block])
+                def size_entry(field, row):
+                    if field in ('acBonuses', 'attackBonuses'):
+                        return (row.get('amount') == -1 and row.get('against') is None and
+                                row.get('target') == ('Armor Class' if field == 'acBonuses' else 'attack rolls'))
+                    return (row.get('skills'), row.get('amount')) in ((['Hide'], -4), (['grapple'], 4))
+                for field in ('acBonuses', 'attackBonuses', 'skillBonuses'):
+                    values[field] = [dict(row, bonusType='size', sizeModifier=True)
+                                     if size_entry(field, row) else row for row in values.get(field, ())]
+                race[block] = values
         for block in ('own', 'effective'):
             entries = race[block].get('naturalWeapons')
             if entries:
@@ -768,6 +980,7 @@ def build(old):
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)
     accessory_tables["spellTriggerSkillRule"] = trigger_skill_rule(lines, source)
+    accessory_tables["creationChargesByFamilyId"] = creation_charges(lines, source)
     link_definitions(accessory_tables, groups['magic']['spells'], items, lines, source, slug,
                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
     link_named_items(accessory_tables, groups["magic"]["spells"], items, lines, source, slug,
@@ -855,9 +1068,11 @@ def build(old):
         entry['sizeId'] = classification.split()[0].lower()
         if entry['sizeId'] not in groups['mechanics']['sizeCategoriesById']:
             raise ValueError(f'Unknown Improved Familiar size: {classification}')
+        type_stat_block_numbers(entry, source)
         entry['mountProfile'] = mount_profile(entry)
         entry['naturalWeapons'] = creature_roster(entry.get('statBlockText', ''))
         entry['pounceNaturalWeapons'] = pounce_roster(entry.get('statBlockText', ''))
+    unusual_mount_purchases = unusual_mount_catalog(source, companions, improved_familiars)
     id_spaces = [set(companions), set(improved_familiars), set(shared_options)]
     if sum(map(len, id_spaces)) != len(set.union(*id_spaces)):
         raise ValueError('Creature and acquisition option IDs must be distinct')
@@ -894,14 +1109,31 @@ def build(old):
             raise ValueError(f"Purchase item requires a mount or beast of burden: {item['id']}")
     if assigned != all_definitions.keys():
         raise ValueError(f'Missing creature role rows: {sorted(all_definitions.keys() - assigned)}')
+    for definition_id, definition in improved_familiars.items():
+        # Companion-catalog creatures project through their stat blocks at runtime;
+        # standalone Improved Familiar records must carry the typed numbers instead.
+        if ('mount' in definition.get('roleFlags', ()) and 'statBlockText' in definition
+                and 'creatureId' not in definition):
+            missing = [field for field in ('abilityScores', 'saves', 'hitDiceText', 'hitPoints',
+                                           'baseAttackBonus', 'grappleBonus')
+                       if field not in definition]
+            if missing:
+                raise ValueError(f'Mount-capable Improved Familiar {definition_id} lacks typed {missing}')
     feat_records['improved-familiar']['acquisition'] = dict(
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
-    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records},
+    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories},
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
+                            'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
+                            'familiarMasterRange': dict(distanceMiles=1,
+                                source=source('WIZARD.txt', line=next(i for i, row in enumerate(lines('WIZARD.txt'), 1)
+                                    if 'These special abilities apply only when the master and familiar are within 1 mile' in row))),
+                            'familiarAlertness': dict(featId='alertness', requiresWithinArmsReach=True,
+                                source=source('FAMILIARS.txt', line=next(i for i, row in enumerate(lines('FAMILIARS.txt'), 1)
+                                                                       if row.startswith('Alertness (Ex):')))),
                             'familiarAdvancement': list(advancement('FAMILIARS.txt', ('naturalArmorAdjustment', 'intelligence'))),
                             'animalCompanionAcquisition': dict(featureFlag='animal-companion',
                                 minimumCompanionLevel=1, classesById={
@@ -929,12 +1161,13 @@ def build(old):
                             'paladinMountService': paladin_mount_service(),
                             'paladinMountAdvancement': list(advancement('PALADIN.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthAdjustment', 'intelligence'))),
                             'paladinMountInitialTrainingPurposeId': 'combat-riding',
+                            'unusualMountPurchasesById': unusual_mount_purchases,
                             'paladinMountEpic': dict(interval=5, afterLevel=20, bonusHitDice=2, naturalArmorAdjustment=2,
                                 strengthAdjustment=1, intelligence=1, source=source('EPIC PALADIN.txt', line=next(
                                     i for i, line in enumerate(lines('EPIC PALADIN.txt'), 1) if line.startswith('Special Mount:'))))},
                 positioning={'automation': 'reference', 'sources': [source(f) for f in ('COMBAT STATISTICS.txt', 'COMBAT MODIFIERS.txt', 'ATTACKS OF OPPORTUNITY.txt', 'SPECIAL INITIATIVE ACTIONS.txt', 'INITIATIVE.txt')]},
                 rulesets={'defaultId': 'baseline', 'byId': {'baseline': {'id': 'baseline', 'optionIds': []}},
-                          'optionsById': {'multiclass-xp-penalty': {'id': 'multiclass-xp-penalty', 'defaultEnabled': False,
+                          'optionsById': {'multiclass-xp-penalty': {'id': 'multiclass-xp-penalty', 'defaultEnabled': True,
                           'automation': 'structured', 'ruleId': 'multiclass-xp-penalty',
                           'source': source('MULTICLASS CHARACTERS.txt', heading='XP FOR MULTICLASS CHARACTERS')}}},
                 sources={path.name: {'file': path.name} for path in sorted(ROOT.glob('*.txt'))})

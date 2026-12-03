@@ -33,6 +33,92 @@ def character_level_grants(level, benefits):
     }
 
 
+def multiclass_xp_penalty(core, class_levels, *, race_id, sex=None, enabled=None):
+    """Resolve the multiclass XP penalty for a character's current class mix.
+
+    Canon (MULTICLASS CHARACTERS.txt): favored classes do not count — compute as
+    if the character did not have them; prestige classes are exempt; each counted
+    class two or more levels below the highest counted class costs 20% of earned
+    XP. A human's or half-elf's highest-level class is always favored (exactly
+    one class tied at the highest is exempted; the survivor sets the same bar).
+    The caller resolves the option: an explicit
+    `enabled` wins, else the rulesets group decides (disabled list, option list,
+    then the option's defaultEnabled).
+    """
+    classes = {record['id']: record for record in core['progression']['classes']}
+    levels = dict(class_levels)
+    if not levels:
+        raise ValueError('Supply the character class levels')
+    unknown = sorted(set(levels) - classes.keys())
+    if unknown:
+        raise ValueError(f'Unknown class levels: {unknown}')
+    if any(type(value) is not int or value < 1 for value in levels.values()):
+        raise ValueError('Class levels must be positive integers')
+    option = core['rulesets']['optionsById']['multiclass-xp-penalty']
+    active = core['rulesets']['byId'][core['rulesets']['defaultId']]
+    if enabled is None:
+        enabled = option['id'] not in active.get('disabledOptionIds', ()) and (
+            option['id'] in active.get('optionIds', ()) or option['defaultEnabled'])
+    rule = next(rule for rule in core['mechanics']['rules']
+                if rule['id'] == option['ruleId'])['mechanic']
+    race = next((record for record in core['progression']['races'] if record['id'] == race_id), None)
+    if race is None:
+        raise ValueError(f'Unknown race: {race_id!r}')
+    favored = race['effective']['favoredClass']
+    favored_ids = set()
+    highest_exempt = False
+    if favored['any']:
+        highest_exempt = True
+    else:
+        for entry in favored['classes']:
+            if entry['condition'] is not None and sex is None:
+                raise ValueError(f'Supply the character sex to resolve {race_id} conditional favored classes')
+            if entry['condition'] is None or entry['condition'] == sex:
+                favored_ids.add(entry['classId'])
+    dangling = sorted(favored_ids - classes.keys())
+    if dangling:
+        raise ValueError(f'Favored classes missing from the class catalog: {dangling}')
+    exempted = set(class_id for class_id in levels
+                   if class_id in favored_ids or classes[class_id]['type'] == 'prestige')
+    counted = {class_id: value for class_id, value in levels.items()
+               if class_id not in exempted}
+    if counted and highest_exempt:
+        # A human's or half-elf's highest-level class is always favored and does
+        # not count. Exactly one class tied at the top of the counted set is
+        # exempted — the survivor sets the same comparison bar whichever it is,
+        # and a favored or prestige class already exempt never absorbs the slot.
+        top = max(counted.values())
+        tied = sorted(class_id for class_id, value in counted.items() if value == top)
+        exempted.add(tied[0])
+        del counted[tied[0]]
+    exempted = sorted(exempted)
+    if not counted:
+        return dict(id=option['id'], enabled=bool(enabled), applied=False, percent=0,
+                    penalizedClassIds=[], referenceClassId=None, exemptedClassIds=exempted,
+                    highestExempt=highest_exempt)
+    highest = max(counted.values())
+    reference = sorted(class_id for class_id, value in counted.items() if value == highest)[-1]
+    penalized = sorted(class_id for class_id, value in counted.items()
+                       if value <= highest - rule['minimumLevelGap'])
+    return dict(id=option['id'], enabled=bool(enabled), applied=bool(enabled and penalized),
+                percent=rule['percentPerClass'] * len(penalized) if enabled else 0,
+                penalizedClassIds=penalized, referenceClassId=reference,
+                exemptedClassIds=exempted, highestExempt=highest_exempt)
+
+
+def apply_multiclass_xp_penalty(core, class_levels, award, *, race_id, sex=None, enabled=None):
+    """Reduce an XP award by the resolved multiclass penalty; 1200 at -20% is 960.
+
+    The -20% penalties stack with no canon cap, so a pathological class count
+    can resolve past -100%; an award reduced that far records zero, never a
+    negative XP change.
+    """
+    penalty = multiclass_xp_penalty(core, class_levels, race_id=race_id, sex=sex, enabled=enabled)
+    award = _integer(award, 0, 'XP award')
+    adjusted = max(0, award * (100 - penalty['percent']) // 100)
+    return penalty, adjusted
+
+
 def apply_xp_award(current_level, xp, award, track, benefits):
     """Resolve an already adjusted award against the applied character level."""
     xp = _integer(xp, 0, 'XP')

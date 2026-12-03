@@ -126,7 +126,8 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(skills['crossClassRanksPerPoint'], 0.5)
         self.assertEqual(rules['multiclassing-progression']['mechanic']['startingBenefits'], 'first-character-level-only')
         option = core['rulesets']['optionsById']['multiclass-xp-penalty']
-        self.assertFalse(option['defaultEnabled'])
+        self.assertTrue(option['defaultEnabled'])
+        self.assertFalse(core['rulesets']['byId']['baseline'].get('disabledOptionIds', []))
         self.assertEqual(rules[option['ruleId']]['mechanic']['percentPerClass'], 20)
 
     def test_mundane_weights_match_source(self):

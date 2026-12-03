@@ -24,17 +24,34 @@ def casting_timing(raw):
     return dict(action=None, completion='manual', raw=raw)
 
 
-def duration_timing(raw):
-    text = raw.strip().lower()
-    for key in ('instantaneous', 'permanent', 'concentration'):
-        if text.startswith(key):
-            return {'kind': key, 'raw': raw}
+def _parse_simple_duration(text):
     if m := re.fullmatch(r'(\d+)\s*(round|min(?:ute)?|hr|hour|day|week)s?\.?(?:(?:/| per )level)?(?: \(d\))?( or until discharged(?:; see text)?)?', text):
         unit = {'min': 'minute', 'hr': 'hour'}.get(m[2], m[2])
         scaling = '/level' in text or ' per level' in text
         return dict(kind='initiative' if unit == 'round' else 'elapsed', unit=unit,
                     **{'perCasterLevel' if scaling else 'amount': int(m[1])},
-                    **({'earlyEndIds': ['discharged']} if m[3] else {}), raw=raw)
+                    **({'earlyEndIds': ['discharged']} if m[3] else {}), raw=text)
+    return None
+
+
+def duration_timing(raw):
+    text = raw.strip().lower()
+    for key in ('instantaneous', 'permanent'):
+        if text.startswith(key):
+            return {'kind': key, 'raw': raw}
+    if parsed := _parse_simple_duration(text):
+        return parsed
+    # "Concentration" is a maintenance requirement, not the duration itself.
+    # "Concentration + 1 round/level" lasts 1 round/level and needs concentration to maintain.
+    if text.startswith('concentration'):
+        rest = text[len('concentration'):].strip().lstrip('+,-( ')
+        rest = re.sub(r'^up to\s*', '', rest, flags=re.I)
+        rest = rest.replace('(d)', '').replace('(D)', '')
+        rest = rest.replace(' / ', '/').replace('/ ', '/').rstrip(')').strip()
+        if rest and not rest.startswith('or '):
+            if parsed := _parse_simple_duration(rest):
+                return dict(parsed, maintenance='concentration', raw=raw)
+        return {'kind': 'concentration', 'raw': raw}
     return {'kind': 'manual', 'raw': raw}
 
 
@@ -86,6 +103,7 @@ def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags
     state['actions'] = dict(standard=1, move=int(state['round'] != 0), quickened=False)
     state['spentActions'] = []
     state['castingConsumedTurn'] = False
+    state['turnBlockedByMountControl'] = False
     flags = (condition_flags_at_turn(state, actor) if condition_flags_at_turn is not None
              else (condition_flags_by_actor or {}).get(actor, ()))
     apply_turn_conditions(state, flags)
@@ -119,7 +137,7 @@ def apply_turn_conditions(state, flags):
             budget[kind] = 0
     if state.get('castingConsumedTurn'):
         budget.update(standard=0, move=0)
-    if flags & {'no-actions', 'attention-only', 'mental-actions-only'}:
+    if state.get('turnBlockedByMountControl') or flags & {'no-actions', 'attention-only', 'mental-actions-only'}:
         budget.update(standard=0, move=0, blocked=True)
     elif 'single-move-only' in flags:
         budget.update(standard=0, move=int(not spent and not state.get('castingConsumedTurn')), allowed=['move'])

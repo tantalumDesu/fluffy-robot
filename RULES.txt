@@ -304,3 +304,52 @@ An absent ability score is not a score of 0. Represent it as null on the sheet. 
 SPELL COMPONENT ACCESS
 
 Unpriced material components are negligible in cost. An equipped spell component pouch supplies all unpriced materials, including named ones, unless the caster has Eschew Materials and needs no pouch. Material components with a stated cost must be accessible as actual items in inventory, even with Eschew Materials. A Focus requires an accessible component pouch. Divine Focus requires an accessible holy symbol for Cleric, Paladin, or Blackguard, or an equipped confirmed deity weapon. A Druid or Ranger instead needs accessible holly or mistletoe. A Cleric may designate the deity weapon type only at first Cleric level and cannot change that designation.
+CAMPAIGN HOUSE RULES: ALIGNMENT
+
+Rulings made by the campaign owner. They extend or constrain the printed rules
+above, and the engine implements them: typed domain requirements carry the
+one-step rule, and live alignment state drives class repercussions
+automatically (see CANON-AUDIT.md for the decision record).
+
+1. One-Step Alignment Rule (one-step-alignment-rule)
+All alignment gating in this campaign uses the per-axis one-step rule: an axis
+passes when the two axis values match or either side is neutral on that axis,
+and a requirement neutral on both axes passes every standard alignment. This
+governs the four alignment domains (CLERIC.txt: "A cleric can select an
+alignment domain ... only if his alignment matches that domain", read one-step),
+all seventeen gated domain prerequisites in DOMAINS.txt, and improved-familiar
+alignment compatibility. The stricter deity-style reading (at most one step
+across both axes) is not used, because it would contradict neutral
+requirements passing every alignment.
+
+2. Cleric Deities (cleric-deities)
+A cleric always has a deity. The deity's name and its domain list are DM fiat:
+the pantheon belongs to the campaign, and the engine never stores or checks
+either. What the engine derives backwards from the cleric's own recorded
+choices are the constraints a fitting deity must satisfy: its alignment must
+be within one step of the cleric's (a neutral cleric requires a neutral
+deity), and its domain list must include the cleric's two recorded domains.
+Recording a cleric's choices produces a prompt stating those constraints as
+feedback for the DM to pick or invent the deity; the DM's decision is
+confirmed by the caller's deity-known fact, or an explicit deity alignment
+when a specific named deity is checked. Domain spell access follows the
+recorded domains.
+
+3. DM-Driven Alignment Changes (dm-driven-alignment-changes)
+The DM changes a character's alignment as roleplay warrants, to punish or to
+reward. A character carries a live alignment beside the selection-time facts
+each level keeps (history checks alignment at selection only). Class
+repercussions apply automatically: paladin and druid fall into atonement
+locks, monk and bard keep features but cannot advance, a lawful barbarian
+loses rage and barbarian advancement, prestige ethos classes are suppressed
+while incompatible and restore on their own, and a fallen class loses
+spellcasting, turning, class sheet numbers, mount service, and companion
+progression until atonement.
+
+4. Cleric Domain Conduct (cleric-domain-conduct)
+A cleric's recorded domains are a standing spiritual obligation. When the live
+alignment can no longer support them, treat it as a gross violation under the
+cleric conduct rule (CLERIC.txt): the class is locked behind atonement with
+the cleric feature policy, and atonement requires the recorded domains to be
+valid under the live alignment again. The engine never silently repicks or
+rewrites domains.

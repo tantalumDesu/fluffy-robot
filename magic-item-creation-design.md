@@ -8,7 +8,13 @@ recipe. This is broader than a catalogue of finished named items. Legal choices 
 
 `dnd-core.json` populates `inventory.magicItemCreation` from the magic creation, arms, armor, and material rules and their price tables. It includes weapon and armor/shield recipes, enhancement tiers,
 crafting economy parameters, and special-ability and material references.
-Entries marked `reference` are not selectable until their behavior is wired. `tools.magic_item_creation.preview_creation`
+Entries marked `reference` are not selectable until their behavior is wired.
+The creation-policy parameters a future job engine must honor are typed and
+source-anchored: component/XP pricing of prerequisite spells (armor pays,
+weapons subsume), the potion one-day exception, spend-at-start, one item at a
+time with wasted materials, the binding weapon glow decision, the +5 actual
+bonus cap distinct from the +10 pricing cap, and creation charges for wands
+and staffs (50) separate from found-instance counts. `tools.magic_item_creation.preview_creation`
 accepts a base, selections, and known creator facts. It returns per-option
 blocker and missing-fact IDs, plus a proposed composition. Its `canCraft`
 remains false even when a proposal is eligible. The

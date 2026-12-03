@@ -23,6 +23,15 @@ def catalog(lines, source, slug, items):
     time_source, daily = find(creation, r'works for (\d+) hours each day')
     days_source, days = find(creation, r'one day per ([\d,]+) gp')
     double_source, _ = find(creation, r'^Creating magic double-headed weapons')
+    xp_component_source, xp_component = find(creation, r'Each XP in the component costs adds (\d+) gp')
+    potion_source, _ = find(creation, r'Potions are an exception to this rule; they always take just one day to brew')
+    spend_source, _ = find(creation, r'The character must spend the gold and XP at the beginning')
+    one_item_source, _ = find(creation, r'work on only one item at a time')
+    armor_policy_source, _ = find(creation, r'^If spells are involved in the prerequisites for making the armor')
+    weapon_policy_source, _ = find(creation, r'^If spells are involved in the prerequisites for making the weapon')
+    glow_source, _ = find(creation, r'^At the time of creation, the creator must decide if the weapon glows')
+    weapon_actual_source, weapon_actual = find('MAGICAL WEAPON TABLES.txt', r'can’t actually have a bonus higher than \+(\d+)')
+    armor_actual_source, armor_actual = find('MAGICAL ARMOR TABLES.txt', r'can’t actually have bonuses higher than \+(\d+)')
     weapon_source, bounds = find(weapon, r'^Magic weapons have enhancement bonuses ranging from \+(\d+) to \+(\d+)')
     armor_source, armor_max = find(armor, r'enhancement bonuses, never rise above \+(\d+)')
     weapon_cap_source, weapon_cap = find(weapon, r'modified bonus .*higher than \+(\d+)')
@@ -36,10 +45,17 @@ def catalog(lines, source, slug, items):
     feat_rows = [i for i, row in enumerate(lines(creation), 1)
                  if row == 'Item Creation Feat Required: Craft Magic Arms and Armor.']
     armor_feat, weapon_feat = feat_rows
+    policies = {'magic-weapon': dict(componentsRequired=False, xpCostIncurred=False, slotsExpendedDaily=True,
+                                     source=weapon_policy_source),
+                'magic-armor-shield': dict(componentsRequired=True, xpCostIncurred=True, slotsExpendedDaily=True,
+                                           source=armor_policy_source)}
     for key, kinds, feat_row in (('magic-weapon', ['weapon'], weapon_feat),
                                  ('magic-armor-shield', ['armor', 'shield'], armor_feat)):
         recipes[key] = dict(baseKinds=kinds, requiresMasterwork=True, requiresEnhancement=True,
-                            requiredFeatIds=['craft-magic-arms-and-armor'], source=source(creation, line=feat_row))
+                            requiredFeatIds=['craft-magic-arms-and-armor'],
+                            prerequisiteSpellPolicy=policies[key], source=source(creation, line=feat_row))
+    recipes['magic-weapon']['creationDecisions'] = [
+        dict(id='glow', binding=True, source=glow_source)]
     effects = {}
     for kinds, limit, src in ((['weapon'], int(bounds[2]), weapon_source),
                               (['armor', 'shield'], int(armor_max[1]), armor_source)):
@@ -129,8 +145,15 @@ def catalog(lines, source, slug, items):
     bind_traits(effects, slug)
     pricing = price_catalog(lines, source, slug, items, effects, caps)
     return dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,
-                limits=dict(effectiveBonusCapByKind=caps, sources=[weapon_cap_source, armor_cap_source, shield_cap_source]),
+                limits=dict(effectiveBonusCapByKind=caps,
+                            actualBonusCapByKind={'weapon': int(weapon_actual[1]), 'armor': int(armor_actual[1]),
+                                                  'shield': int(armor_actual[1])},
+                            sources=[weapon_cap_source, armor_cap_source, shield_cap_source],
+                            actualSources=[weapon_actual_source, armor_actual_source]),
                 crafting=dict(suppliesPriceRatio=[1, 2], xpBasePriceGpRatio=[1, int(denominator[1])],
                               basePriceGpPerDay=int(days[1].replace(',', '')), minimumDays=1,
                               workHoursPerDay=int(daily[1]), doubleWeaponAccounting='per-head',
-                              sources=[economy_source, time_source, days_source, double_source]))
+                              xpComponentMarketGpPerXp=int(xp_component[1]), potionBrewingDays=1,
+                              spendTiming='at-start', oneItemAtATime=True, switchWastesMaterials=True,
+                              sources=[economy_source, time_source, days_source, double_source,
+                                       xp_component_source, potion_source, spend_source, one_item_source]))

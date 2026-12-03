@@ -2,6 +2,11 @@
 from fractions import Fraction
 import re
 
+if __package__:
+    from .improved_familiars import check_improved_familiar
+else:
+    from improved_familiars import check_improved_familiar
+
 
 def mounted_catalog(items, lines, source, table, slug):
     for family in ('standard', 'exotic'):
@@ -198,6 +203,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     climb_speed = sheet.get('climbSpeedFt', definition.get('climbSpeedFt'))
     climbing = dict(climbSpeedFt=climb_speed, **rules['mountedClimbing']) if climb_speed else None
     return dict(status='blocked' if blocked else 'needs-review' if review else 'ready', blockedReasons=blocked,
+                conditionFlags=list(sheet.get('conditionFlags', ())),
                 mountSizeSteps=sizes[size]['order'] - sizes[rider_size_id]['order'],
                 needsReview=review, mountedLoadLb=float(load), loadBand=band,
                 capacityLb={key: float(value) for key, value in limits.items()},
@@ -209,3 +215,80 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
                 controlInBattleDc=None if combat_trained else rules['controlInBattleDc'],
                 fightAlongsideMountRideDc=rules['fightAlongsideMountRideDc'] if combat_trained else None,
                 lanceChargeMultiplier=rules['lanceChargeMultiplier'] if not blocked and not review and charging and weapon_id == 'weapon:lance' else 1)
+
+
+def mount_candidates(core, history, *, rider_size_id, arcane_snapshot=None,
+                     companion_feature=None, familiarity_categories=None):
+    """Every mount-flagged creature with its acquisition prerequisites for one rider.
+
+    The playbook for unusual followers: each candidate lists the modes it can be
+    acquired by — purchased stock (including unusual-mount eggs and young with
+    their rearing plans), the paladin special-mount package (with the approval
+    tier), a class animal-companion package, or an improved familiar for an
+    arcane caster — plus the physical size gate project_mount enforces. Missing
+    prerequisite facts appear as `needsReview` rather than silent exclusion.
+    """
+    catalog = core['companions']
+    sizes = core['mechanics']['sizeCategoriesById']
+    purchases = catalog.get('unusualMountPurchasesById', {})
+    purchases_by_creature = {}
+    for record in purchases.values():
+        purchases_by_creature.setdefault(record['creatureId'], []).append(record)
+    paladin_level = (history or {}).get('classLevels', {}).get('paladin', 0)
+    companion_ok = bool(companion_feature and companion_feature.get('enabled'))
+    companion_level = (companion_feature or {}).get('effectiveDruidLevel', 0)
+    categories = familiarity_categories if familiarity_categories is not None else {'simple', 'martial'}
+    improved_options = catalog['improvedFamiliarOptionsById']
+    improved_bases = {option['creatureId'] for option in improved_options.values() if 'creatureId' in option}
+    result = {}
+    collections = [*catalog['creaturesById'].items(),
+                   *[(key, option) for key, option in improved_options.items() if 'creatureId' not in option]]
+    for definition_id, definition in collections:
+        if 'mount' not in definition.get('roleFlags', ()):
+            continue
+        profile = definition.get('mountProfile') or {}
+        size_id = definition.get('sizeId')
+        size_steps = sizes[size_id]['order'] - sizes[rider_size_id]['order']
+        size_ok = size_steps > 0
+        modes = {}
+        if definition_id in purchases_by_creature:
+            modes['purchase'] = purchases_by_creature[definition_id]
+        elif definition.get('role') == 'ordinary-mount' or 'beast-of-burden' in definition.get('roleFlags', ()):
+            item = next((entry['id'] for entry in core['inventory']['itemsById'].values()
+                         if entry.get('creatureId') == definition_id), None)
+            if item:
+                modes['purchase'] = [dict(id='item:' + item, creatureId=definition_id, stage='trained',
+                                          name=definition['name'], purchaseItemId=item,
+                                          trainingPurposeId=core['inventory']['itemsById'][item].get('trainingPurposeId'),
+                                          source=definition['source'])]
+        if 'paladin-mount' in definition.get('roleFlags', ()):
+            modes['paladin-mount'] = dict(
+                minimumPaladinLevel=catalog['paladinMountService']['minimumPaladinLevel'],
+                paladinLevelSufficient=paladin_level >= catalog['paladinMountService']['minimumPaladinLevel'],
+                dmApprovalRequired=bool(definition.get('paladinMountRequiresApproval')),
+                profileTyped=not ('statBlockText' in definition and not all(
+                    field in definition for field in ('hitDiceText', 'abilityScores', 'saves',
+                                                      'baseAttackBonus', 'grappleBonus'))))
+        if 'animal-companion' in definition.get('roleFlags', ()):
+            modes['animal-companion'] = dict(
+                featureEnabled=companion_ok,
+                minimumEffectiveDruidLevel=definition.get('minimumEffectiveDruidLevel',
+                                                           catalog['animalCompanionAcquisition']['minimumCompanionLevel']),
+                effectiveDruidLevel=companion_level)
+        option_key = definition_id if definition_id in improved_options else (
+            f'{definition_id}-improved-familiar' if definition_id in improved_bases else None)
+        if option_key and option_key in improved_options:
+            option = improved_options[option_key]
+            check = check_improved_familiar(core, option_key, arcane_snapshot) if arcane_snapshot is not None else None
+            modes['improved-familiar'] = dict(
+                optionId=option_key,
+                minimumEffectiveArcaneCasterLevel=option['minimumEffectiveArcaneCasterLevel'],
+                minimumBaseAttackBonus=option.get('minimumBaseAttackBonus'),
+                alignmentId=option['alignmentId'],
+                status=check['status'] if check else 'needs-review')
+        result[definition_id] = dict(
+            definitionId=definition_id, name=definition['name'], role=definition.get('role'),
+            roleFlags=definition.get('roleFlags', ()), sizeStepsOverRider=size_steps,
+            sizeEligible=size_ok, saddleFamily=profile.get('saddleFamily'),
+            suitability=profile.get('suitability'), acquisitionModes=modes)
+    return result

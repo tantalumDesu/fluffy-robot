@@ -68,3 +68,74 @@ class EffectStateTest(unittest.TestCase):
         shield = [(effect, {}) for effect in self.spells['shield']]
         self.assertTrue(blocks_effect(shield, spell_id='magic-missile'))
         self.assertFalse(blocks_effect(shield, spell_id='fireball'))
+
+    def test_divine_power_buff_and_temp_hp(self):
+        inst = apply_spell([], self.spells, 'divine-power', 10, 0, lambda sides: 1)
+        effects = active_effects(inst, self.spells, 0)
+        self.assertEqual(modifier_total('ability:str', effects), 6)
+        effect = next(e for e in self.spells['divine-power'] if e['operation'] == 'temporary-hp')
+        # Temp HP scales with caster level, uncapped per SPELLBOOK.txt (1/CL).
+        self.assertEqual(inst[0]['temporaryHp'][effect['id']], 10)
+        inst25 = apply_spell([], self.spells, 'divine-power', 25, 0, lambda sides: 1)
+        self.assertEqual(inst25[0]['temporaryHp'][effect['id']], 25)
+
+    def test_land_speed_enhancement_buffs(self):
+        exp = apply_spell([], self.spells, 'expeditious-retreat', 1, 0, lambda sides: 1)
+        self.assertEqual(modifier_total('speed:land', active_effects(exp, self.spells, 0)), 30)
+        long = apply_spell([], self.spells, 'longstrider', 1, 0, lambda sides: 1)
+        self.assertEqual(modifier_total('speed:land', active_effects(long, self.spells, 0)), 10)
+
+    def test_jump_cl_steps(self):
+        for cl, expected in ((1, 10), (4, 10), (5, 20), (9, 30)):
+            with self.subTest(caster_level=cl):
+                inst = apply_spell([], self.spells, 'jump', cl, 0, lambda sides: 1)
+                self.assertEqual(modifier_total('skill:jump', active_effects(inst, self.spells, 0)), expected)
+
+    def test_prayer_allegiance_split(self):
+        ally = [(e, {}) for e in self.spells['prayer'] if e.get('requires', {}).get('allegiance') == 'ally']
+        enemy = [(e, {}) for e in self.spells['prayer'] if e.get('requires', {}).get('allegiance') == 'enemy']
+        self.assertEqual(modifier_total('attack', ally, {'allegiance': 'ally'}), 1)
+        self.assertEqual(modifier_total('attack', ally, {'allegiance': 'enemy'}), 0)
+        self.assertEqual(modifier_total('attack', enemy, {'allegiance': 'enemy'}), -1)
+        self.assertEqual(modifier_total('attack', enemy, {'allegiance': 'ally'}), 0)
+        self.assertEqual(modifier_total('save', ally, {'allegiance': 'ally'}), 1)
+
+    def test_rage_concentration_buff(self):
+        inst = apply_spell([], self.spells, 'rage', 5, 0, lambda sides: 1)
+        effects = active_effects(inst, self.spells, 0)
+        self.assertEqual(modifier_total('ability:str', effects), 2)
+        self.assertEqual(modifier_total('ability:con', effects), 2)
+        self.assertEqual(modifier_total('save:will', effects), 1)
+        self.assertEqual(modifier_total('ac', effects), -2)
+
+    def test_item_targeting_spell_records_and_requires_instance(self):
+        inst = apply_spell([], self.spells, 'magic-weapon', 4, 0, lambda sides: 1, item_instance_id='blade')
+        self.assertEqual(inst[0]['itemInstanceId'], 'blade')
+        effects = active_effects(inst, self.spells, 0)
+        self.assertEqual({params['itemInstanceId'] for _, params in effects}, {'blade'})
+        with self.assertRaisesRegex(ValueError, 'equipment instance'):
+            apply_spell([], self.spells, 'magic-weapon', 4, 0, lambda sides: 1)
+        with self.assertRaisesRegex(ValueError, 'equipment instance'):
+            apply_spell([], self.spells, 'magic-vestment', 4, 0, lambda sides: 1)
+        # Item-targeting spells without an instance must resolve to nothing, never leak.
+        untargeted = [(effect, {'casterLevel': 4, 'itemInstanceId': None})
+                      for effect in self.spells['magic-weapon']]
+        self.assertEqual(modifier_total('attack', untargeted), 0)
+
+    def test_selection_spells_persist_choices_and_counters(self):
+        inst = apply_spell([], self.spells, 'resist-energy', 7, 0, lambda sides: 1, choices={'energyType': 'fire'})
+        self.assertEqual(inst[0]['choices'], {'energyType': 'fire'})
+        effects = active_effects(inst, self.spells, 0)
+        self.assertEqual(effects[0][1]['energyType'], 'fire')
+        # Good hope counters and dispels crushing despair (both directions in canon);
+        # an opposed cast dispels the countered instance without applying itself.
+        despair = apply_spell([], self.spells, 'crushing-despair', 6, 0, lambda sides: 1)
+        cleared = apply_spell(despair, self.spells, 'good-hope', 6, 0, lambda sides: 1,
+                              opposed_spell_ids=['crushing-despair'])
+        self.assertEqual(cleared, [])
+        despair_again = apply_spell([], self.spells, 'crushing-despair', 6, 0, lambda sides: 1,
+                                    opposed_spell_ids=['good-hope'])
+        self.assertEqual([entry['spellId'] for entry in despair_again], ['crushing-despair'])
+        with self.assertRaises(ValueError):
+            apply_spell(despair, self.spells, 'good-hope', 6, 0, lambda sides: 1,
+                        opposed_spell_ids=['bane'])

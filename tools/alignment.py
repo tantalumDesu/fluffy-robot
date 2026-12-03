@@ -15,6 +15,11 @@ def alignment_catalog(lines):
         table[key] = dict(name=name, orderAxis={'L': 'law', 'N': 'neutral', 'C': 'chaos'}[order],
                           moralAxis={'G': 'good', 'N': 'neutral', 'E': 'evil'}[morality],
                           playerStandard=morality != 'E', source={'file': 'ALIGNMENT.txt', 'line': line})
+    axes = {tag: dict(id=tag, name=tag.capitalize(), opposes=opposed,
+                     source={'file': 'ALIGNMENT.txt', 'line': next(
+                         i for i, value in enumerate(text, 1) if value.startswith(names[key] + ','))})
+            for tag, opposed, key in (('law', 'chaos', 'LG'), ('chaos', 'law', 'CG'),
+                                      ('good', 'evil', 'NG'), ('evil', 'good', 'NE'))}
     consequences = {}
     for key, lead, policy, atonement, triggers in (
         ('barbarian', 'A barbarian who becomes lawful', 'lose-rage-only', False, []),
@@ -39,7 +44,7 @@ def alignment_catalog(lines):
             featurePolicy='suppress-class-abilities', requiresAtonement=False,
             triggeredByIneligibleAlignment=True, restoresOnCompatibleAlignment=True, conductTriggers=[],
             source={'file': file, 'line': line})
-    return table, consequences
+    return table, consequences, axes
 
 
 def alignment_tags(core, alignment_id):
@@ -100,12 +105,13 @@ def evaluate_alignment_change(core, class_ids, new_alignment, *, fallen=(), cond
 def check_spell_alignment(core, class_id, spell, alignment_id, *, deity_alignment=None, deity_known=False):
     if class_id not in ('cleric', 'druid'):
         return 'eligible'
-    descriptors = {tag.casefold() for tag in spell.get('descriptors', ())} & OPPOSITES.keys()
+    axes = core['mechanics']['alignmentAxesById']
+    descriptors = {tag.casefold() for tag in spell.get('descriptors', ())} & axes.keys()
     if not descriptors:
         return 'eligible'
     personal = alignment_tags(core, alignment_id) if alignment_id is not None else set()
     deity = alignment_tags(core, deity_alignment) if deity_alignment is not None else set()
-    if any(OPPOSITES[tag] in personal | deity for tag in descriptors):
+    if any(axes[tag]['opposes'] in personal | deity for tag in descriptors):
         return 'ineligible'
     if alignment_id is None or (deity_alignment is None and not deity_known):
         return 'needs-review'

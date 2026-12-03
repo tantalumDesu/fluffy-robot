@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from .character_advancement import minimum_xp
+from .domain_selection import check_domain_selection
 from .level_history import _rules, replay_level_history
 from .negative_levels import (active_negative_levels, apply_drain_restoration, resolve_drain_level, restoration_requirements,
                               summarize_negative_levels, drain_death_aftermath)
@@ -176,7 +177,11 @@ def projected_level_grants(core, character):
     feats = list(character.get('featChoices', ()))
     maximum = character.get('maxHp')
     review = []
+    domains = list(character.get('domains', ()))
     for loss in _suppressed_levels(character):
+        for domain_id in loss.get('suppressedGrants', {}).get('domains', ()):
+            if domain_id in domains:
+                domains.remove(domain_id)
         grants = loss.get('suppressedGrants', {})
         for values, key in ((scores, 'abilityIncreases'), (ranks, 'skillRanks')):
             for stat, amount in grants.get(key, {}).items():
@@ -188,9 +193,21 @@ def projected_level_grants(core, character):
         if maximum is not None:
             maximum = max(1, maximum - grants.get('hpGain', 0))
         review.extend(loss.get('needsReview', ()))
+    # A level loss can strand domain picks: revalidate every active pick against
+    # the alignment facts replayed for its own level (loud, never substituted).
+    for level_text, picks in sorted(character.get('domainsByLevel', {}).items(), key=lambda row: int(row[0])):
+        if int(level_text) > history['characterLevel']:
+            continue
+        facts = (character.get('alignmentByLevel', {}).get(level_text)
+                 or character.get('alignmentByLevel', {}).get(int(level_text)))
+        alignment_id = facts.get('alignmentId') if isinstance(facts, dict) else None
+        checked = check_domain_selection(core, picks, alignment_id=alignment_id)
+        if checked['status'] != 'eligible':
+            raise ValueError(f'Recorded domain picks are no longer valid after level loss: {checked}')
     from .spell_advancement import active_known, casting_targets
     from .spellcasting import spellcasting_levels
     return dict(history=history, abilityScores=scores, skillRanks=ranks, featChoices=feats,
+                domains=domains,
                 maxHp=maximum, xp=effective_xp(character), needsReview=review,
                 knownSpellIdsByClassId=active_known(character, history, feats),
                 spellcastingLevels=spellcasting_levels(core, history, casting_targets(character, history)))
@@ -209,8 +226,12 @@ def materialize_active_levels(core, character):
     for key in ('abilityScores', 'skillRanks', 'featChoices', 'maxHp', 'xp'):
         result[key] = view[key]
     result.pop('drainXpOverride', None)
-    for key in ('levelGrantsByLevel', 'alignmentByLevel'):
+    for key in ('levelGrantsByLevel', 'alignmentByLevel', 'domainsByLevel'):
         result[key] = {n: value for n, value in result.get(key, {}).items() if int(n) <= level}
+    if view['domains']:
+        result['domains'] = list(view['domains'])
+    else:
+        result.pop('domains', None)
     result.pop('permanentLosses', None)
     result.pop('drainedLevels', None)
     return result
@@ -240,6 +261,9 @@ def restore_suppressed_suffix(result, records):
         result.setdefault('levelGrantsByLevel', {})[level] = grants
         if loss.get('alignmentFacts') is not None:
             result.setdefault('alignmentByLevel', {})[level] = loss['alignmentFacts']
+        if grants.get('domains'):
+            result.setdefault('domainsByLevel', {})[level] = list(grants['domains'])
+            result['domains'] = list(grants['domains'])
         for field, grant in (('abilityScores', 'abilityIncreases'), ('skillRanks', 'skillRanks')):
             values = result.setdefault(field, {})
             for stat, amount in grants[grant].items():
@@ -299,6 +323,10 @@ def derive_level_loss_sheet(core, character, race_id, *, now=None, **sheet_optio
     projected = projected_level_grants(core, character)
     if now is not None:
         sheet_options.setdefault('negative_levels', active_negative_levels(character.get('negativeLevels', ()), now))
+    sheet_options.setdefault('domains', projected.get('domains', ()))
+    sheet_options.setdefault('fallen_class_ids', character.get('fallenClassIds', ()))
+    sheet_options.setdefault('alignment_id', character.get('alignment'))
+    sheet_options.setdefault('natural_form_source_attack_feats', character.get('naturalFormSourceAttackFeats'))
     sheet_options.setdefault('natural_forms_by_id', character.get('naturalFormsById'))
     sheet_options.setdefault('natural_attacks', character.get('naturalAttacks', ()))
     sheet_options.setdefault('available_natural_form_ids', character.get('availableNaturalFormIds', ()))
@@ -307,9 +335,37 @@ def derive_level_loss_sheet(core, character, race_id, *, now=None, **sheet_optio
                          skill_ranks=projected['skillRanks'], feat_choices=projected['featChoices'],
                          master_max_hp=projected['maxHp'], after_level_loss=bool(_suppressed_levels(character)),
                          **sheet_options)
-    sheet.update(maxHp=projected['maxHp'], xp=projected['xp'], characterLevel=projected['history']['characterLevel'])
-    if projected['maxHp'] is not None:
-        sheet['effectiveMaxHp'] = max(0, projected['maxHp'] + sheet['negativeLevels']['hitPointPenalty'])
+    # Level loss can strand feats whose prerequisites no longer hold; canon makes
+    # them unusable, not lost, so audit and surface them instead of deleting grants.
+    from .feat_selection import audit_owned_feats
+
+    from .class_abilities import feature_snapshot
+    from .skill_rules import domain_bonus_feats
+    active_domains = (projected['domains'] if projected['history']['classLevels'].get('cleric', 0)
+                      and 'cleric' not in sheet_options['fallen_class_ids'] else ())
+    active_feats = [pick for pick in projected['featChoices'] if not str(pick.get('source', '')).startswith('domain:')
+                    or pick['source'].removeprefix('domain:') in active_domains]
+    sources = {pick.get('source') for pick in active_feats}
+    active_feats.extend(pick for pick in domain_bonus_feats(core, active_domains) if pick['source'] not in sources)
+    class_features = feature_snapshot(core, projected['history'], owned_feats=active_feats,
+                                      feats_by_id=core['feats']['byId'])
+    class_features.update(feats=active_feats,
+                          abilityScores=projected['abilityScores'],
+                          skillRanks=projected['skillRanks'],
+                          classLevels=projected['history']['classLevels'],
+                          baseAttackBonus=projected['history']['classBaseCombat']['bab'])
+    # Domain bonus feats are explicitly granted; their ordinary prerequisites
+    # do not negate that grant. An inactive domain is not a prerequisite source.
+    ordinary_feats = [pick for pick in active_feats if not str(pick.get('source', '')).startswith('domain:')]
+    sheet['featPrerequisiteAudit'] = audit_owned_feats(core['feats']['byId'], ordinary_feats, class_features)
+    sheet['featPrerequisiteAudit'].extend(dict(featId=pick['featId'], choices=dict(pick.get('choices') or {}),
+                                               status='eligible', failed=[], needsReview=[], source=pick['source'],
+                                               grantedWithoutPrerequisites=True)
+                                          for pick in active_feats if str(pick.get('source', '')).startswith('domain:'))
+    maximum = None if projected['maxHp'] is None else projected['maxHp'] + sheet['familiarMaxHpBonus']
+    sheet.update(maxHp=maximum, xp=projected['xp'], characterLevel=projected['history']['characterLevel'])
+    if maximum is not None:
+        sheet['effectiveMaxHp'] = max(0, maximum + sheet['negativeLevels']['hitPointPenalty'])
     sheet['knownSpellIdsByClassId'] = projected['knownSpellIdsByClassId']
     sheet['spellcastingLevels'] = projected['spellcastingLevels']
     sheet['classLevels'] = projected['history']['classLevels']
