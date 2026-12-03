@@ -116,13 +116,16 @@ def catalogs(spells, feats, skills):
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
     spell_effects, feat_effects = {}, {}
 
-    def spell(key, effects, **extra):
+    def spell(key, effects, *, duration=None, **extra):
         record = spell_by_id[key]
         timing = record['timing']['duration']
-        duration = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
-                                         if field in timing}
-        if 'unit' not in duration:
-            raise ValueError(f'Missing effect duration: {key}')
+        derived = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
+                   if field in timing}
+        if 'unit' not in derived:
+            if duration is None:
+                raise ValueError(f'Missing effect duration: {key}')
+        else:
+            duration = derived
         if record['duration'].get('dismissible'):
             duration['dismissible'] = True
         spell_effects[key] = [dict(effect, id=f'{key}:{i}', target='recipient',
@@ -139,6 +142,21 @@ def catalogs(spells, feats, skills):
         pointsPerCasterLevel=12, maximumPoints=120, sharedPool=True,
         expiresWhenDepleted=True, precedesEnergyResistance=True)])
     spell('light', [dict(operation='illumination', applicationMode='adjudicate')])
+    # Expenditure-driven one-shots: the bonus is consumed by the single roll it
+    # applies to and is never a standing sheet modifier. True Strike's local
+    # prose scopes it to "Your next single attack roll (if it is made before
+    # the end of the next round)", so its window is two rounds from the cast;
+    # the miss-chance immunity rides the same consumed grant. Guidance lasts
+    # "1 minute or until discharged" and the caller picks the roll beforehand.
+    def one_shot(scope, bonus, bonus_type, **extra):
+        return dict(operation='one-shot', scope=scope, bonus=bonus, bonusType=bonus_type, **extra)
+
+    spell('true-strike', [one_shot('attack-roll', 20, 'insight',
+                                   ignoreMissChance=True)],
+          duration={'unit': 'round', 'amount': 2})
+    spell('guidance', [one_shot('any-single-roll', 1, 'competence',
+                                scopeChoices=['attack-roll', 'save', 'skill-check'],
+                                endsSpellWhenUsed=True)])
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

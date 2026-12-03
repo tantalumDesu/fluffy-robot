@@ -139,7 +139,15 @@ recent decisions.
   sweeps verified all 14 prestige and 11 epic classes against their local prose and typed the
   missing rows (dwarven-defender stance entries and dodge ladder, poison saves, canny defense,
   enhance-arrow ladder, hierophant/archmage 2/day spell-like abilities, epic-monk enhancement
-  speed), pinned by `tools/test_prestige_epic_abilities.py`.
+  speed), pinned by `tools/test_prestige_epic_abilities.py`. The defensive-stance consumer now
+  exists: `defensive_stance_profile`/`defensive_stance_sheet_effects` mirror the rage machinery
+  (untyped Strength/Constitution while stanced, resistance saves, dodge AC, winded penalty after)
+  and thread through `class_sheet_modifiers(defensive_stance=…)` and `derive_sheet`. The
+  expenditure-driven one-shot family is wired: `true strike` (+20 insight on the next attack roll,
+  before the end of the next round, ignoring concealment miss chance) and `guidance` (+1 competence
+  on one caller-chosen attack roll, save or skill check; "1 minute or until discharged") carry
+  `one-shot` adjudicate-mode rows consumed via `consume_one_shot`, never standing sheet modifiers,
+  pinned by `tools/test_one_shot_effects.py`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -196,13 +204,13 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                             |
-| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                 |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                  |
-| **Spell and feat families**      | Unchanged finding above; the unblocked clusters are expenditure-driven one-shots (true strike, guidance), natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses.                                                                                    |
-| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. A consumer for the dwarven-defender defensive-stance entries (a stance profile shaped like the rage one) is the nearest untyped-machinery follow-up. |
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                        |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                            |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                             |
+| **Spell and feat families**      | Expenditure-driven one-shots are wired (true strike, guidance); the same `consume_one_shot` model is the natural fit for declared-per-day feats such as Stunning Fist (per-day uses, declaration before the attack roll, DC 10 + 1/2 character level + Wis). The remaining clusters are natural-weapon sheet numbers (then magic fang), and dice-based ability damage and curses. |
+| **Item timing and discovery**    | Prior focus stands; command-word activation timing is the named gap, and rage's restrictions now exercise it as a blocked method. (The dwarven-defender stance-profile follow-up is done.)                                                                                                                                                                                        |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -414,8 +422,10 @@ resolved, partially implemented status:
   bypasses (bless weapon: treated as +1 only against evil DR, automatic critical confirmation vs
   evil, suppresses the weapon's own alignment). No item-state mutation channel from an active spell,
   and conditional bypass/auto-confirm semantics are not modeled.
-- **True Strike / Guidance** — one-shot consumption ("next single attack", "one roll before making
-  it") does not fit the duration-based effect state; needs an expenditure-driven effect model.
+- **~~True Strike / Guidance~~** — wired 2026-12-03: the expenditure-driven effect model exists
+  (`consume_one_shot`); the grants are armed `one-shot` rows consumed by the roll they apply to,
+  with true strike's next-round window and guidance's until-discharged scope choice both pinned by
+  tests. New one-shot spells fit the same model.
 - **Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family** — dice-based
   ability damage and instantaneous-permanent curses. Ability-damage ledgers exist for conditions,
   but spell-side wiring (dice amounts, permanent curse removal by later magic, instantaneous timing)

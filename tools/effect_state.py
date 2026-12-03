@@ -67,8 +67,14 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
         pools[effect['id']] = pool_amount
     expiry = ({'expiry': expiry_at(now, duration['unit'], amount)} if isinstance(now, dict) else
               {'expiry': {'kind': 'rounds', 'round': now + SECONDS[duration['unit']] // SECONDS['round'] * amount}})
+    one_shots = [dict(effectId=effect['id'], scope=effect['scope'],
+                      scopeChoices=list(effect.get('scopeChoices') or ()),
+                      bonus=effect['bonus'], bonusType=effect['bonusType'],
+                      endsSpellWhenUsed=bool(effect.get('endsSpellWhenUsed')), used=False)
+                 for effect in effects if effect['operation'] == 'one-shot']
     return current + [dict(spellId=spell_id, casterLevel=caster_level, temporaryHp=pools,
-                           itemInstanceId=item_instance_id, choices=dict(choices or {}), **expiry)]
+                           oneShots=one_shots, itemInstanceId=item_instance_id,
+                           choices=dict(choices or {}), **expiry)]
 
 
 def consume_temporary_hp(instance, effects, effect_id, damage):
@@ -82,6 +88,49 @@ def consume_temporary_hp(instance, effects, effect_id, damage):
     if not pools[effect_id] and effect.get('endsWhenPoolDepleted'):
         return None, damage - absorbed
     return dict(instance, temporaryHp=pools), damage - absorbed
+
+
+def one_shot_available(instances, now):
+    """Armed, unused one-shot grants on active casts, for the caller's UI."""
+    grants = []
+    for instance in active_spells(instances, now):
+        for pending in instance.get('oneShots') or ():
+            if not pending['used']:
+                grants.append(dict(spellId=instance['spellId'], effectId=pending['effectId'],
+                                   scope=pending['scope'],
+                                   scopeChoices=list(pending['scopeChoices']),
+                                   bonus=pending['bonus'], bonusType=pending['bonusType']))
+    return grants
+
+
+def consume_one_shot(instances, now, spell_id, *, choice=None):
+    """Consume an armed one-shot grant. Return (instances, consumed grant).
+
+    Guidance-style grants carry scopeChoices the caller must pick before the
+    roll; a consumed grant ends its own spell when the effect says so ("until
+    discharged"). The consumed bonus is caller-threaded into the roll it
+    applies to; it is never a standing sheet modifier.
+    """
+    current = active_spells(instances, now)
+    instance = next((i for i in current if i['spellId'] == spell_id), None)
+    if instance is None:
+        raise ValueError(f'No active {spell_id} effect to discharge')
+    pending = next((o for o in instance.get('oneShots') or () if not o['used']), None)
+    if pending is None:
+        raise ValueError(f'{spell_id} has no unused one-shot effect')
+    if pending['scopeChoices']:
+        if choice is None:
+            raise ValueError('Choose which roll this bonus applies to')
+        if choice not in pending['scopeChoices']:
+            raise ValueError(f'This bonus does not apply to a {choice} roll')
+    consumed = dict(spellId=spell_id, effectId=pending['effectId'], scope=pending['scope'],
+                    choice=choice, bonus=pending['bonus'], bonusType=pending['bonusType'])
+    if pending['endsSpellWhenUsed']:
+        # "Until discharged": the cast ends the moment its bonus is used.
+        return [i for i in instances if i is not instance], consumed
+    one_shots = [dict(o, used=True) if o['effectId'] == pending['effectId'] else o
+                 for o in instance['oneShots']]
+    return [dict(i, oneShots=one_shots) if i is instance else i for i in instances], consumed
 
 
 def constitution_hp_delta(old_score, new_score, hit_dice):

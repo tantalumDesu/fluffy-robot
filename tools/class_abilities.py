@@ -102,7 +102,7 @@ def _ability_stat_key(name):
 
 def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_categories=(),
                           worn_shield=False, load_band=None, fallen_class_ids=(), alignment_id=None,
-                          raging=False, bardic_song=None):
+                          raging=False, bardic_song=None, defensive_stance=False):
     """Deterministic class-ability sheet numbers.
 
     Returns (effects, senses): effects are modifier/operation dicts for the sheet's
@@ -154,6 +154,9 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                                       alignment_id=alignment_id,
                                       fallen_class_ids=fallen_class_ids))
     effects.extend(bardic_song_effects(core, class_levels, song=bardic_song))
+    effects.extend(defensive_stance_sheet_effects(core, class_levels,
+                                                  stance=defensive_stance,
+                                                  ability_mod=ability_mod))
     defender_level = class_levels.get('dwarven-defender', 0)
     if defender_level:
         row = progression_row(core, 'dwarven-defender', defender_level)
@@ -509,6 +512,77 @@ def rage_blocked_feat_ids(core, feat_ids):
     blocked |= {key for key, feat in core['feats']['byId'].items()
                 if blocked_categories & set(feat.get('categoryIds') or [])}
     return sorted(blocked & set(feat_ids))
+
+
+def _stance_amount(rows, stat, direction='bonus'):
+    row = next(e for e in rows if e['stat'] == stat and e.get('direction') == direction
+               and e.get('condition') == 'defensive stance')
+    return row['amount']
+
+
+def defensive_stance_profile(core, class_levels, *, ability_mod=None):
+    """Typed defensive-stance summary for the recorded defender level; None without.
+
+    Mirrors rage_profile: the stance rows carry condition 'defensive stance' and
+    the winded -2 Strength row is the post-stance penalty. Uses per day come
+    from the typed entries ladder; the duration follows the newly improved
+    Constitution modifier when the caller supplies base ability modifiers.
+    """
+    defender = _class(core, 'dwarven-defender')
+    abilities = {ability['id']: ability for ability in defender['abilities']}
+    stance = abilities['defensive-stance']
+    level = class_levels.get('dwarven-defender', 0)
+    if level < (stance.get('gainedLevel') or 1):
+        return None
+    rows = stance['effects']
+    entries = stance.get('entries') or {}
+    ladder = {int(per_day): uses for per_day, uses in
+              (entries.get('perDayByClassLevel') or {}).items()}
+    uses_per_day = max((uses for onset, uses in ladder.items() if onset <= level), default=0)
+    winded = next(e for e in rows if e['stat'] == 'Strength' and e['direction'] == 'penalty')
+    hp_row = next(e for e in rows if e['stat'] == 'Hit Points')
+    mobile = abilities.get('mobile-defense') or {}
+    profile = dict(
+        strengthBonus=_stance_amount(rows, 'Strength'),
+        constitutionBonus=_stance_amount(rows, 'Constitution'),
+        savesResistanceBonus=_stance_amount(rows, 'Saving Throws'),
+        acDodgeBonus=_stance_amount(rows, 'Armor Class'),
+        hitPointsPerLevel=hp_row['amount'],
+        usesPerDay=uses_per_day,
+        durationRounds=None,
+        durationFormula=entries.get('durationRounds'),
+        windedStrengthPenalty=winded['amount'],
+        mobileDefense=level >= (mobile.get('gainedLevel') or 8),
+        noMovement=bool(entries.get('noMovement')),
+        blocksPositionShiftingSkills=bool(entries.get('noPositionShiftingSkills')),
+    )
+    if ability_mod is not None:
+        improved = (ability_mod.get('con') or 0) + profile['constitutionBonus'] // 2
+        profile['improvedConstitutionModifier'] = improved
+        profile['durationRounds'] = 3 + improved
+    return profile
+
+
+def defensive_stance_sheet_effects(core, class_levels, *, stance=False, ability_mod=None):
+    """Effect-stream modifiers for an active defensive stance (none otherwise).
+
+    Strength/Constitution bonuses are untyped so derived stats recompute
+    attack, Fortitude and hit-point math from the improved scores; saves are
+    resistance and the AC bonus is dodge, per the stance prose. The no-movement
+    and position-shifting-skill restrictions stay caller-enforced conditions.
+    """
+    if not stance:
+        return []
+    profile = defensive_stance_profile(core, class_levels, ability_mod=ability_mod)
+    if profile is None or not profile['usesPerDay']:
+        return []
+    return [
+        _modifier('ability:str', profile['strengthBonus']),
+        _modifier('ability:con', profile['constitutionBonus']),
+        *(_modifier('save:' + key, profile['savesResistanceBonus'], bonus_type='resistance')
+          for key in _SAVE_KEYS),
+        _modifier('ac', profile['acDodgeBonus'], bonus_type='dodge'),
+    ]
 
 
 _BARDIC_SONGS = ('countersong', 'fascinate', 'inspire-courage', 'inspire-competence',

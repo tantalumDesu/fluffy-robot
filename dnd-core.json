@@ -172242,6 +172242,53 @@
           }
         }
       ],
+      "true-strike": [
+        {
+          "operation": "one-shot",
+          "scope": "attack-roll",
+          "bonus": 20,
+          "bonusType": "insight",
+          "ignoreMissChance": true,
+          "id": "true-strike:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "True Strike"
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "guidance": [
+        {
+          "operation": "one-shot",
+          "scope": "any-single-roll",
+          "bonus": 1,
+          "bonusType": "competence",
+          "scopeChoices": [
+            "attack-roll",
+            "save",
+            "skill-check"
+          ],
+          "endsSpellWhenUsed": true,
+          "id": "guidance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Guidance"
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -332183,6 +332230,28 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/light/0/duration"
+      },
+      "effects.spellEffectsBySpellId/true-strike/true-strike:1": {
+        "title": "True strike:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-strike/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/true-strike/0/source"
+      },
+      "effects.spellEffectsBySpellId/true-strike/true-strike:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-strike/0/duration"
+      },
+      "effects.spellEffectsBySpellId/guidance/guidance:1": {
+        "title": "Guidance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guidance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/guidance/0/source"
+      },
+      "effects.spellEffectsBySpellId/guidance/guidance:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guidance/0/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",
