@@ -101,11 +101,13 @@ class WornWondrousGrantsTest(unittest.TestCase):
         plain = self.sheet(new_inventory())
         self.assertEqual(sheet['saves']['fort'], plain['saves']['fort'])
 
-    def test_wondrous_reference_count_shrank_by_six(self):
+    def test_wondrous_reference_count_tracks_typed_families(self):
         items = self.core['inventory']['itemsById']
         reference = [v for v in items.values()
                      if v.get('family') == 'wondrous' and v.get('resolution') == 'reference-only']
-        self.assertEqual(len(reference), 213)
+        # Six worn items, ten pearls, five amulets of mighty fists typed so far.
+        self.assertEqual(len(reference), 198)
+        self.assertGreater(len(reference), 150, 'most wondrous items remain prose-only by design')
 
 
 if __name__ == '__main__':

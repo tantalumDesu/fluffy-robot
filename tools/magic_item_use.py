@@ -330,6 +330,76 @@ def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, atte
     return updated, spent, effect
 
 
+def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, attempt_id, slot_id,
+                      spell_slots, day_id, confirmed_action):
+    """Recall one prepared-and-cast spell through a pearl of power.
+
+    Canon: the pearl is an aid to spellcasters who prepare spells; once per day
+    on command it recalls one spell the possessor had prepared and then cast,
+    and the spell is prepared again just as if it had not been cast. The
+    transaction therefore restores an expended slot whose preparation signature
+    is intact, clears the cast timestamp, and counts the pearl's daily use per
+    campaign day. The two-spell pearl recalls two spells per day of different
+    levels, each 6th or lower. "On command" has no transcribed timing, so the
+    caller confirms the action spent.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the possessor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('pearlProfile')
+    if not profile:
+        raise ValueError('A pearl of power is required')
+    carried = item['location'] == dict(kind='carrier', actorId=actor_id)
+    worn = any(e['instanceId'] == instance_id for e in equipment_for(inventory, actor_id))
+    if not (carried or worn):
+        raise ValueError('The possessor must hold or wear the pearl')
+    if type(day_id) is not int or day_id < 0:
+        raise ValueError('Use an explicit campaign day number')
+    usage = item['state'].get('pearlUsage', {})
+    if usage and day_id < usage.get('dayId', day_id):
+        raise ValueError('The pearl usage day cannot move backwards')
+    if usage.get('dayId') != day_id:
+        usage = dict(dayId=day_id, used=0, recalledLevels=[])
+    if usage['used'] >= profile['dailyRecalls']:
+        raise ValueError('The pearl has no daily recalls remaining')
+    if confirmed_action not in ('free', 'swift', 'move', 'standard', 'full-round'):
+        raise ValueError('Confirm the action spent uttering the command')
+    slot = spell_slots.get('slots', {}).get(slot_id)
+    if slot is None:
+        raise ValueError('The named spell slot does not exist')
+    if not slot.get('expended'):
+        raise ValueError('Only an expended slot can be recalled')
+    if slot.get('outsideBudget') or slot.get('negativeLevelLoss'):
+        raise ValueError('A slot outside the budget or lost to a negative level cannot be recalled')
+    if profile.get('requiresPreparedSlots') and slot.get('preparation') is None:
+        raise ValueError('The pearl aids spellcasters who prepare spells; this slot has no preparation')
+    if slot['level'] > profile['maximumRecalledSpellLevel']:
+        raise ValueError(f'This pearl recalls spells of up to level {profile["maximumRecalledSpellLevel"]}')
+    if profile.get('requiresDifferentLevels') and slot['level'] in usage['recalledLevels']:
+        raise ValueError('The two-spell pearl recalls two spells of different levels')
+    spent = spend_action(encounter, confirmed_action)
+    slots_out = deepcopy(spell_slots)
+    restored = slots_out['slots'][slot_id]
+    restored['expended'] = False
+    restored.pop('spentAtSeconds', None)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['pearlUsage'] = dict(
+        dayId=day_id, used=usage['used'] + 1, recalledLevels=usage['recalledLevels'] + [slot['level']])
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   slotId=slot_id, slotLevel=slot['level'], preparation=slot['preparation'],
+                   status='recalled', action=confirmed_action,
+                   pearl=dict(dayId=day_id, used=usage['used'] + 1,
+                              recalledLevels=usage['recalledLevels'] + [slot['level']],
+                              maximumRecalledSpellLevel=profile['maximumRecalledSpellLevel'],
+                              dailyRecalls=profile['dailyRecalls'],
+                              requiresDifferentLevels=profile.get('requiresDifferentLevels', False)))
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
+    return updated, slots_out, spent, receipt
+
+
 def active_wondrous_effects(core, effects, actor_id, clock):
     """Resolve active item-owned modifiers for the existing sheet effect input."""
     from .game_time import expired

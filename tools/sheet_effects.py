@@ -126,11 +126,13 @@ def natural_enhancement_grants(effects):
 
     A single-attack grant carries its persisted naturalAttackId choice;
     greater magic fang's all-attacks mode substitutes the flat alternative
-    bonus. Unresolvable caster-level amounts (level unknown) are skipped.
+    bonus, and a worn amulet of mighty fists carries the same all-attacks
+    bonus on its grant with no per-attack choice at all. Unresolvable
+    caster-level amounts (level unknown) are skipped.
     """
     grants = []
     for effect, params, amount in typed_effects(effects, 'natural-weapon-enhancement'):
-        if params.get('mode') == 'all':
+        if params.get('mode') == 'all' or ('allAttacksBonus' in effect and 'naturalAttackId' not in params):
             grants.append(dict(appliesTo='all-attacks', amount=effect['allAttacksBonus']))
             continue
         if amount is None or not params.get('naturalAttackId'):

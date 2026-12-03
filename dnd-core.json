@@ -217738,12 +217738,18 @@
         "name": "Pearl of power, 1st-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 1,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:phylactery-of-faithfulness": {
         "id": "magic:wondrous:phylactery-of-faithfulness",
@@ -218516,12 +218522,18 @@
         "name": "Pearl of power, 2nd-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 2,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:periapt-of-wisdom-2": {
         "id": "magic:wondrous:periapt-of-wisdom-2",
@@ -218849,12 +218861,53 @@
         "name": "Amulet of mighty fists +1",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 19
         },
-        "descriptionFamilyId": "amulet-of-mighty-fists"
+        "descriptionFamilyId": "amulet-of-mighty-fists",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "natural-weapon-enhancement",
+              "allAttacksBonus": 1,
+              "id": "magic:wondrous:amulet-of-mighty-fists-1:natural"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 1,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-1:attack:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "weapon-damage",
+              "amount": 1,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-1:weapon-damage:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:horseshoes-of-a-zephyr": {
         "id": "magic:wondrous:horseshoes-of-a-zephyr",
@@ -219446,12 +219499,18 @@
         "name": "Pearl of power, 3rd-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 3,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:talisman-of-the-sphere": {
         "id": "magic:wondrous:talisman-of-the-sphere",
@@ -220054,12 +220113,18 @@
         "name": "Pearl of power, 4th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 4,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:periapt-of-wisdom-4": {
         "id": "magic:wondrous:periapt-of-wisdom-4",
@@ -220385,12 +220450,53 @@
         "name": "Amulet of mighty fists +2",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 19
         },
-        "descriptionFamilyId": "amulet-of-mighty-fists"
+        "descriptionFamilyId": "amulet-of-mighty-fists",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "natural-weapon-enhancement",
+              "allAttacksBonus": 2,
+              "id": "magic:wondrous:amulet-of-mighty-fists-2:natural"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 2,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-2:attack:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "weapon-damage",
+              "amount": 2,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-2:weapon-damage:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:cloak-of-displacement-minor": {
         "id": "magic:wondrous:cloak-of-displacement-minor",
@@ -220502,12 +220608,18 @@
         "name": "Pearl of power, 5th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 5,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:maul-of-the-titans": {
         "id": "magic:wondrous:maul-of-the-titans",
@@ -221160,12 +221272,18 @@
         "name": "Pearl of power, 6th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 6,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:periapt-of-wisdom-6": {
         "id": "magic:wondrous:periapt-of-wisdom-6",
@@ -221311,12 +221429,18 @@
         "name": "Pearl of power, 7th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 7,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:amulet-of-natural-armor-5": {
         "id": "magic:wondrous:amulet-of-natural-armor-5",
@@ -221411,12 +221535,53 @@
         "name": "Amulet of mighty fists +3",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 19
         },
-        "descriptionFamilyId": "amulet-of-mighty-fists"
+        "descriptionFamilyId": "amulet-of-mighty-fists",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "natural-weapon-enhancement",
+              "allAttacksBonus": 3,
+              "id": "magic:wondrous:amulet-of-mighty-fists-3:natural"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 3,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-3:attack:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "weapon-damage",
+              "amount": 3,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-3:weapon-damage:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:wings-of-flying": {
         "id": "magic:wondrous:wings-of-flying",
@@ -221734,12 +221899,18 @@
         "name": "Pearl of power, 8th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 8,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:crystal-ball-with-telepathy": {
         "id": "magic:wondrous:crystal-ball-with-telepathy",
@@ -221770,12 +221941,19 @@
         "name": "Pearl of power, two spells",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 6,
+          "dailyRecalls": 2,
+          "requiresDifferentLevels": true,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:helm-of-teleportation": {
         "id": "magic:wondrous:helm-of-teleportation",
@@ -221842,12 +222020,18 @@
         "name": "Pearl of power, 9th-level spell",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 928
         },
-        "descriptionFamilyId": "pearl-of-power"
+        "descriptionFamilyId": "pearl-of-power",
+        "pearlProfile": {
+          "maximumRecalledSpellLevel": 9,
+          "dailyRecalls": 1,
+          "requiresPreparedSlots": true,
+          "restoresPreparation": true
+        }
       },
       "magic:wondrous:well-of-many-worlds": {
         "id": "magic:wondrous:well-of-many-worlds",
@@ -222100,12 +222284,53 @@
         "name": "Amulet of mighty fists +4",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 19
         },
-        "descriptionFamilyId": "amulet-of-mighty-fists"
+        "descriptionFamilyId": "amulet-of-mighty-fists",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "natural-weapon-enhancement",
+              "allAttacksBonus": 4,
+              "id": "magic:wondrous:amulet-of-mighty-fists-4:natural"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 4,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-4:attack:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "weapon-damage",
+              "amount": 4,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-4:weapon-damage:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:eyes-of-petrification": {
         "id": "magic:wondrous:eyes-of-petrification",
@@ -222592,12 +222817,53 @@
         "name": "Amulet of mighty fists +5",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 19
         },
-        "descriptionFamilyId": "amulet-of-mighty-fists"
+        "descriptionFamilyId": "amulet-of-mighty-fists",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "natural-weapon-enhancement",
+              "allAttacksBonus": 5,
+              "id": "magic:wondrous:amulet-of-mighty-fists-5:natural"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 5,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-5:attack:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "weapon-damage",
+              "amount": 5,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:amulet-of-mighty-fists-5:weapon-damage:unarmed",
+              "requires": {
+                "weaponId": "weapon:unarmed-strike"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:chaos-diamond": {
         "id": "magic:wondrous:chaos-diamond",
@@ -348868,6 +349134,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-1st-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-1st-level-spell/source"
       },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-1st-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-1st-level-spell/pearlProfile"
+      },
       "inventory.itemsById/magic:wondrous:phylactery-of-faithfulness": {
         "title": "Phylactery of faithfulness",
         "kind": "reference",
@@ -349173,6 +349444,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-2nd-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-2nd-level-spell/source"
+      },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-2nd-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-2nd-level-spell/pearlProfile"
       },
       "inventory.itemsById/magic:wondrous:periapt-of-wisdom-2": {
         "title": "Periapt of Wisdom +2",
@@ -349521,6 +349797,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-3rd-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-3rd-level-spell/source"
       },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-3rd-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-3rd-level-spell/pearlProfile"
+      },
       "inventory.itemsById/magic:wondrous:talisman-of-the-sphere": {
         "title": "Talisman of the sphere",
         "kind": "reference",
@@ -349790,6 +350071,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-4th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-4th-level-spell/source"
       },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-4th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-4th-level-spell/pearlProfile"
+      },
       "inventory.itemsById/magic:wondrous:periapt-of-wisdom-4": {
         "title": "Periapt of Wisdom +4",
         "kind": "reference",
@@ -349963,6 +350249,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-5th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-5th-level-spell/source"
+      },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-5th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-5th-level-spell/pearlProfile"
       },
       "inventory.itemsById/magic:wondrous:maul-of-the-titans": {
         "title": "Maul of the titans",
@@ -350282,6 +350573,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-6th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-6th-level-spell/source"
       },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-6th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-6th-level-spell/pearlProfile"
+      },
       "inventory.itemsById/magic:wondrous:periapt-of-wisdom-6": {
         "title": "Periapt of Wisdom +6",
         "kind": "reference",
@@ -350341,6 +350637,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-7th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-7th-level-spell/source"
+      },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-7th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-7th-level-spell/pearlProfile"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-natural-armor-5": {
         "title": "Amulet of natural armor +5",
@@ -350600,6 +350901,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-8th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-8th-level-spell/source"
       },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-8th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-8th-level-spell/pearlProfile"
+      },
       "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy": {
         "title": "Crystal ball with telepathy",
         "kind": "reference",
@@ -350617,6 +350923,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-two-spells",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-two-spells/source"
+      },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-two-spells/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-two-spells/pearlProfile"
       },
       "inventory.itemsById/magic:wondrous:helm-of-teleportation": {
         "title": "Helm of teleportation",
@@ -350653,6 +350964,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-9th-level-spell",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-9th-level-spell/source"
+      },
+      "inventory.itemsById/magic:wondrous:pearl-of-power-9th-level-spell/pearlProfile": {
+        "title": "Pearl profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pearl-of-power-9th-level-spell/pearlProfile"
       },
       "inventory.itemsById/magic:wondrous:well-of-many-worlds": {
         "title": "Well of many worlds",

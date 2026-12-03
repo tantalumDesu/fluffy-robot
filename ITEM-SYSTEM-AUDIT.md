@@ -172,14 +172,23 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    goggles of minute seeing (Search +5, paired lenses), vest of escape (Open Lock +4, Escape Artist
    +6), and the helm of comprehend languages and read magic (Decipher Script +5). Each typed item
    carries `unwiredAbilityText` for its remaining powers (bat-hanging, disguise self at will,
-   ceiling comprehension), which never auto-apply; 213 reference-only wondrous items remain.
-   Deliberately kept reference for now, with the reason: bracers of archery (bow-conditional attack
-   bonuses need weapon-context requires in the modifier matcher), cloak of arachnida (web immunity
-   and spider climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional
-   bonuses), golem manual (crafting-context bonus), salve of slipperiness (per-flask consumption is
-   unstated — not invented), unguent of timelessness (object-targeted, not a personal grant). The
-   rest are unique-mechanic items (figurines, crystal balls, carpets, bags, pearls of power and so
-   on) needing their own per-family designs.
+   ceiling comprehension), which never auto-apply. **Second slice, same day** (pinned by
+   `tools/test_pearl_of_power.py` and `tools/test_amulet_of_mighty_fists.py`): all ten pearls of
+   power are `supported-workflow` — `recall_with_pearl` restores an expended slot whose preparation
+   signature is intact exactly as the prose demands (an aid to spellcasters who prepare spells, the
+   spell prepared again as if not cast), with per-pearl daily counters, the two-spell pearl's
+   different-levels-6th-or-lower rule, and fail-closed slot checks (unexpended, outside-budget,
+   negative-level-loss, and spontaneous slots all refuse). The five amulets of mighty fists ride the
+   existing natural-weapon enhancement path: an all-attacks grant feeds `attach_sheet_numbers`
+   (highest wins, never stacks with magic fang), and the unarmed-strike part of the prose rides
+   fallback-weapon-scoped attack/damage modifiers with the magic bypass tag. 198 reference-only
+   wondrous items remain. Deliberately kept reference for now, with the reason: bracers of archery
+   (bow-conditional attack bonuses need weapon-context requires in the modifier matcher), cloak of
+   arachnida (web immunity and spider climb have no typed vocabulary), belt of dwarvenkind
+   (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of slipperiness
+   (per-flask consumption is unstated — not invented), unguent of timelessness (object-targeted, not
+   a personal grant). The rest are unique-mechanic items (figurines, crystal balls, carpets, bags,
+   feather tokens, necklaces of fireballs and so on) needing their own per-family designs.
 6. Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout — as
    previously documented.
 

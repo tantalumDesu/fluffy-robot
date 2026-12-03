@@ -555,8 +555,15 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         if focus:
             line['divineFocus'] = focus
         spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], (item['kind'],))
+        # A worn amulet of mighty fists enchants the unarmed strike line too;
+        # its grant requires the fallback weapon id.
+        unarmed_bonus = max((effect.get('amount', 0) for effect, _ in effects
+                             if effect.get('operation') == 'modifier'
+                             and effect.get('statId') in ('attack', 'weapon-damage')
+                             and effect.get('bonusType') == 'enhancement'
+                             and effect.get('requires', {}).get('weaponId') == base_weapon_id), default=0)
         line['damageBypassTags'] = sorted(set(entry.get('damageBypassTags', ())) |
-                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus else set()))
+                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus or unarmed_bonus else set()))
         if line['status'] == 'wieldable':
             ranged = entry.get('attackKind', 'ranged' if item['category'] == 'Ranged Weapon' else 'melee') == 'ranged'
             kind = 'ranged' if ranged else 'melee'

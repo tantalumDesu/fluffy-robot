@@ -198,6 +198,48 @@ def link_wondrous(catalogue, items, lines, source, slug):
                                           benefit=modifier('ability:' + BOOKS[section], amount, 'inherent'),
                                           consumesMagic=True, resolution='confirmed-study')
             item['resolution'] = 'supported-workflow'
+        elif section == 'amulet-of-mighty-fists':
+            # Enhancement on all natural weapons and unarmed strikes; the
+            # natural roster reads the all-attacks grant, the unarmed line the
+            # fallback-weapon-scoped modifiers.
+            if 'enhancement bonus of +1 to +5 on attack and damage rolls with unarmed attacks and natural weapons' not in description:
+                raise ValueError('Amulet of mighty fists source changed')
+            item['allowedSlotIds'] = ['throat']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='natural-weapon-enhancement',
+                                            allAttacksBonus=amount, id=f'{item_id}:natural')))
+            for stat in ('attack', 'weapon-damage'):
+                item['itemGrants'].append(dict(
+                    scope='worn', modifier=dict(operation='modifier', statId=stat, amount=amount,
+                                                bonusType='enhancement', stacking='highest-same-type',
+                                                id=f'{item_id}:{stat}:unarmed',
+                                                requires={'weaponId': 'weapon:unarmed-strike'})))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'pearl-of-power':
+            # One mechanic, tiered rows: recall one prepared-and-cast spell per
+            # day (two for the two-spell pearl, each a different level, 6th or
+            # lower), prepared again just as if it had not been cast. Prose
+            # restricts the aid to spellcasters who prepare spells.
+            for phrase in ('potent aid to all spellcasters who prepare spells',
+                           'Once per day on command',
+                           'The spell is then prepared again, just as if it had not been cast'):
+                if phrase not in description:
+                    raise ValueError(f'Pearl of power source changed: lost {phrase!r}')
+            tier = re.fullmatch(r'pearl-of-power-(\d+)st-level-spell', key) or \
+                re.fullmatch(r'pearl-of-power-(\d+)nd-level-spell', key) or \
+                re.fullmatch(r'pearl-of-power-(\d+)rd-level-spell', key) or \
+                re.fullmatch(r'pearl-of-power-(\d+)th-level-spell', key)
+            if tier:
+                profile = dict(maximumRecalledSpellLevel=int(tier[1]), dailyRecalls=1)
+            elif key == 'pearl-of-power-two-spells':
+                if 'recall of two spells per day (each of a different level, 6th or lower)' not in description:
+                    raise ValueError('Two-spell pearl source changed')
+                profile = dict(maximumRecalledSpellLevel=6, dailyRecalls=2, requiresDifferentLevels=True)
+            else:
+                raise ValueError(f'Unknown pearl of power tier: {key}')
+            profile.update(requiresPreparedSlots=True, restoresPreparation=True)
+            item['pearlProfile'] = profile
+            item['resolution'] = 'supported-workflow'
         elif section == 'boots-of-speed':
             item['timedPower'] = dict(spellId='haste', action='free', budget=dict(unit='round', amount=10, per='day'),
                                       consecutiveRequired=False, resolution='reference-only')
