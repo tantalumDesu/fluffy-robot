@@ -791,7 +791,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             if ability not in ability_mod:
                 continue
             skill_context = dict(context, blindnessPhysicalSkillPenalty=(base != 'search' and ability in ('str', 'dex')
-                                 and base not in context.get('blindnessSkillExceptions', ())))
+                                 and base not in context.get('blindnessSkillExceptions', ())),
+                                 keyAbility=ability)
             skills[key] = int(ranks) + ability_mod[ability] + bonus_total('skill:' + key, effects, skill_context)
             if key in (skill_tool_uses or {}):
                 tool_checks[key] = project_tool_check(core, available_tools, key, skill_tool_uses[key])

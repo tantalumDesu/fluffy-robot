@@ -181,14 +181,36 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    negative-level-loss, and spontaneous slots all refuse). The five amulets of mighty fists ride the
    existing natural-weapon enhancement path: an all-attacks grant feeds `attach_sheet_numbers`
    (highest wins, never stacks with magic fang), and the unarmed-strike part of the prose rides
-   fallback-weapon-scoped attack/damage modifiers with the magic bypass tag. 198 reference-only
-   wondrous items remain. Deliberately kept reference for now, with the reason: bracers of archery
-   (bow-conditional attack bonuses need weapon-context requires in the modifier matcher), cloak of
-   arachnida (web immunity and spider climb have no typed vocabulary), belt of dwarvenkind
-   (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of slipperiness
-   (per-flask consumption is unstated — not invented), unguent of timelessness (object-targeted, not
-   a personal grant). The rest are unique-mechanic items (figurines, crystal balls, carpets, bags,
-   feather tokens, necklaces of fireballs and so on) needing their own per-family designs.
+   fallback-weapon-scoped attack/damage modifiers with the magic bypass tag. **Third slice, same
+   day** (pinned by `tools/test_wondrous_families.py`): gauntlets of ogre power (+2 Strength
+   enhancement, one pair in the hands slot with paired-wear presentation — the +2 lives in the
+   description, not a row-name tier), circlet of persuasion (+3 competence on every Charisma-based
+   skill through one family grant with a `keyAbility` requires — the sheet resolver now supplies
+   each skill's key ability to the modifier matcher), lens of detection (+5 Search, possessed; the
+   tracking-conditional Survival bonus is unwired text because no tracking context is typed), robe
+   of eyes (+10 competence on Search and Spot from the follow-on paragraph; darkvision,
+   see-invisible, flat-footed-Dex, no-flanking, gaze-averting and light-blinded powers are unwired
+   text), mantle of faith (damage reduction 5/evil as a worn damage-reduction grant riding the same
+   row projection as spell-granted DR), and the pale green ioun stone (+1 competence on attack
+   rolls, saves, skill checks, and ability checks — four family grants gated on the confirmed orbit;
+   the attack-roll grant rides manufactured attack lines, and natural-weapon attack totals consuming
+   attack-roll modifiers remains a documented engine boundary). The handy haversack records its
+   three compartment capacities and its contents-don't-count rule in a `containerProfile` but stays
+   reference-only like the bags of holding (container weight aggregation is separate work). 192
+   reference-only wondrous items remain. Deliberately kept reference for now, with the reason:
+   bracers of archery (bow-conditional attack bonuses need weapon-context requires in the modifier
+   matcher), cloak of arachnida (web immunity and spider climb have no typed vocabulary), belt of
+   dwarvenkind (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of
+   slipperiness (per-flask consumption is unstated — not invented), unguent of timelessness
+   (object-targeted, not a personal grant). The rest are unique-mechanic items (figurines, crystal
+   balls, carpets, bags, feather tokens, necklaces of fireballs and so on) needing their own
+   per-family designs. Also kept reference here: bracers of archery lesser/greater (the competence
+   bonus is gated on _pre-existing_ bow proficiency and the bracers themselves grant proficiency —
+   neither conditional nor proficiency-granting has typed vocabulary), robe of the archmagi
+   (wearer-class gate and alignment-mismatch negative levels), orange ioun prism (+1 caster level
+   has no grant vocabulary), dark blue rhomboid (Alertness is a feat grant), the sustaining and
+   absorbing ioun stones, and the pearly white spindle (no sustenance, absorption, or regeneration
+   vocabulary).
 6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
    as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
    `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):

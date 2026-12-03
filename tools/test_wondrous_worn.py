@@ -105,8 +105,10 @@ class WornWondrousGrantsTest(unittest.TestCase):
         items = self.core['inventory']['itemsById']
         reference = [v for v in items.values()
                      if v.get('family') == 'wondrous' and v.get('resolution') == 'reference-only']
-        # Six worn items, ten pearls, five amulets of mighty fists typed so far.
-        self.assertEqual(len(reference), 198)
+        # Six worn items, ten pearls, five amulets, and the gap-5 family
+        # slice (gauntlets, circlet, lens, robe of eyes, mantle, pale green
+        # prism; the haversack keeps reference-only with its profile).
+        self.assertEqual(len(reference), 192)
         self.assertGreater(len(reference), 150, 'most wondrous items remain prose-only by design')
 
 

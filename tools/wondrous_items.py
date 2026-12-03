@@ -103,6 +103,70 @@ def link_wondrous(catalogue, items, lines, source, slug):
             grant('ability:' + ability, amount, 'enhancement', slot)
             if ability == 'int':
                 item['itemGrants'][0]['modifier']['grantsSkillPoints'] = False
+        elif section == 'gauntlets-of-ogre-power':
+            # The +2 lives in the description, not a row-name suffix, so this
+            # is not a BOOSTS tier. One instance (a pair) occupies the hands slot.
+            if ('+2 enhancement bonus to his Strength score' not in description
+                    or 'Both gauntlets must be worn' not in description):
+                raise ValueError('Gauntlets of ogre power source changed')
+            grant('ability:str', 2, 'enhancement', 'hands')
+            item['pairedWear'] = dict(pieceCount=2, tooltipId='gauntlets-of-ogre-power-pair',
+                summary='The two gauntlets are equipped together in the hands slot. The pair grants one +2 Strength enhancement bonus, not one bonus per gauntlet. Carrying or removing the pair grants nothing. A single gauntlet has no transcribed partial-wear rule, so partial wear requires table confirmation.',
+                partialWearResolution='table-confirmed')
+        elif section == 'circlet-of-persuasion':
+            # One grant across every Charisma-based skill; the sheet resolver
+            # supplies each skill's key ability to the requires matcher.
+            if '+3 competence bonus on the wearer’s Charisma-based checks' not in description:
+                raise ValueError('Circlet of persuasion source changed')
+            item['allowedSlotIds'] = ['head']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=modifier('skill', 3, 'competence',
+                                                id=f'{item_id}:skill', requires={'keyAbility': 'cha'})))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'lens-of-detection':
+            if ('+5 bonus on Search checks' not in description
+                    or '+5 bonus on Survival checks when tracking' not in description):
+                raise ValueError('Lens of detection source changed')
+            grant('skill:search', 5, 'competence')
+            item['unwiredAbilityText'] = ('Aids in following tracks, adding a +5 bonus on Survival '
+                                          'checks when tracking; no tracking context is typed, so the '
+                                          'tracking-conditional bonus is never applied automatically.')
+        elif section == 'robe-of-eyes':
+            # The Search/Spot sentence sits in the paragraph after the heading.
+            after = headings[section][0]
+            continuation = next((text[j] for j in range(after, len(text)) if text[j].strip()), '')
+            if ('+10 competence bonus on Search checks and Spot checks' not in continuation
+                    or '120-foot darkvision' not in description):
+                raise ValueError('Robe of eyes source changed')
+            grant('skill:search', 10, 'competence', 'body')
+            grant('skill:spot', 10, 'competence', 'body')
+            item['unwiredAbilityText'] = ('Sees in all directions at the same moment; 120-foot '
+                                          'darkvision; sees all forms of invisible or ethereal things '
+                                          'within 120 feet; retains her Dexterity bonus to AC even when '
+                                          'flat-footed and cannot be flanked; cannot avert or close her '
+                                          'eyes when confronted by a creature with a gaze attack; a light '
+                                          'or continual flame spell cast directly on it blinds it for '
+                                          '1d3 minutes and a daylight spell for 2d4 minutes.')
+        elif section == 'mantle-of-faith':
+            if 'damage reduction 5/evil' not in description:
+                raise ValueError('Mantle of faith source changed')
+            item['allowedSlotIds'] = ['body']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='damage-reduction', amount=5,
+                                            bypassAnyOf=[['evil']], id=f'{item_id}:dr')))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'handy-haversack':
+            if ('up to 8 cubic feet or 80 pounds of material' not in description
+                    or 'the backpack always weighs only 5 pounds' not in description):
+                raise ValueError('Handy haversack source changed')
+            item['weightLb'] = 5
+            item['containerProfile'] = dict(
+                compartments=[
+                    dict(compartmentId='pouch-left', contentsWeightLimitLb=20, contentsVolumeLimitCuFt=2),
+                    dict(compartmentId='pouch-right', contentsWeightLimitLb=20, contentsVolumeLimitCuFt=2),
+                    dict(compartmentId='main', contentsWeightLimitLb=80, contentsVolumeLimitCuFt=8)],
+                contentsCountTowardCarriedWeight=False,
+                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
         elif section == 'bracers-of-armor':
             grant('ac', amount, 'armor', 'arms')
             item['itemGrants'][0]['modifier']['appliesAgainstIncorporeal'] = True
@@ -184,6 +248,18 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 grant('ac' if stat == 'AC' else 'ability:' + ABILITY[stat], int(value), bonus,
                       requires={'iounOrbitConfirmed': True})
                 item['orbitProfile'] = dict(maxDistanceFt=3, requiresActiveOrbit=True)
+            elif variant_text == '+1 competence bonus on attack rolls, saves, skill checks, and ability checks':
+                # The pale green prism: four family grants, highest-same-type
+                # competence like the luckstone's luck bonuses. The attack-roll
+                # grant rides the manufactured attack lines; natural-weapon
+                # attack totals do not consume attack-roll modifiers (documented
+                # engine boundary).
+                item['orbitProfile'] = dict(maxDistanceFt=3, requiresActiveOrbit=True)
+                item.setdefault('itemGrants', []).extend(
+                    dict(scope='possessed', requiresAssignment={'iounOrbitConfirmed': True},
+                         modifier=modifier(stat, 1, 'competence', id=f'{item_id}:{stat}'))
+                    for stat in ('attack', 'save', 'skill', 'ability-check'))
+                item['resolution'] = 'supported-workflow'
         elif section in ('elixir-of-hiding', 'elixir-of-sneaking', 'elixir-of-swimming', 'elixir-of-vision'):
             skill = {'hiding': 'hide', 'sneaking': 'move-silently', 'swimming': 'swim', 'vision': 'search'}[section.split('-')[-1]]
             bonus, hours = map(int, re.search(r'\+(\d+) competence bonus on .+ checks? for (\d+) hour', description).groups())

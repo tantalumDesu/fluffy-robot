@@ -1408,7 +1408,19 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    tiers. Ki focus requires a monk creator and spell storing a 12th-level creator (new composition
    checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
    critical-hit and sneak-attack extra damage.
-5. 219 wondrous items beyond the 81 typed families.
+5. ~~219 wondrous items beyond the 81 typed families.~~ **In progress — 2026-12-03:** three slices
+   landed (`tools/test_wondrous_worn.py`, `tools/test_pearl_of_power.py`,
+   `tools/test_amulet_of_mighty_fists.py`, `tools/test_wondrous_families.py`): the six fully typed
+   worn/possessed items, all ten pearls of power (`recall_with_pearl` restores the prepared-and-cast
+   slot as if not cast, with per-pearl daily counters and the two-spell pearl's
+   different-levels-6th-or-lower rule), all five amulets of mighty fists (natural-weapon all-attacks
+   grant plus unarmed-strike-scoped attack/damage modifiers with the magic bypass tag), gauntlets of
+   ogre power (paired hands slot, +2 Str enhancement), circlet of persuasion (one family grant with
+   a `keyAbility` requires — the resolver supplies each skill's key ability to the matcher), lens of
+   detection (+5 Search possessed; tracking Survival unwired), robe of eyes (+10 Search and Spot;
+   senses and gaze powers unwired), mantle of faith (worn damage-reduction grant, DR 5/evil), and
+   the pale green ioun stone (four competence family grants on the confirmed orbit). 192
+   reference-only wondrous items remain, each with a recorded reason or a per-family design need.
 6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
    caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
    spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers

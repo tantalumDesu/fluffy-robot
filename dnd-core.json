@@ -217955,7 +217955,33 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 642
         },
-        "descriptionFamilyId": "handy-haversack"
+        "descriptionFamilyId": "handy-haversack",
+        "weightLb": 5,
+        "containerProfile": {
+          "compartments": [
+            {
+              "compartmentId": "pouch-left",
+              "contentsWeightLimitLb": 20,
+              "contentsVolumeLimitCuFt": 2
+            },
+            {
+              "compartmentId": "pouch-right",
+              "contentsWeightLimitLb": 20,
+              "contentsVolumeLimitCuFt": 2
+            },
+            {
+              "compartmentId": "main",
+              "contentsWeightLimitLb": 80,
+              "contentsVolumeLimitCuFt": 8
+            }
+          ],
+          "contentsCountTowardCarriedWeight": false,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 642
+          },
+          "resolution": "reference-only"
+        }
       },
       "magic:wondrous:horn-of-fog": {
         "id": "magic:wondrous:horn-of-fog",
@@ -218258,12 +218284,26 @@
         "name": "Lens of detection",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 824
         },
-        "descriptionFamilyId": "lens-of-detection"
+        "descriptionFamilyId": "lens-of-detection",
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:search",
+              "amount": 5,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:lens-of-detection:skill:search"
+            }
+          }
+        ],
+        "unwiredAbilityText": "Aids in following tracks, adding a +5 bonus on Survival checks when tracking; no tracking context is typed, so the tracking-conditional bonus is never applied automatically."
       },
       "magic:wondrous:vestment-druid-s": {
         "id": "magic:wondrous:vestment-druid-s",
@@ -218404,12 +218444,34 @@
         "name": "Gauntlets of ogre power",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 560
         },
-        "descriptionFamilyId": "gauntlets-of-ogre-power"
+        "descriptionFamilyId": "gauntlets-of-ogre-power",
+        "allowedSlotIds": [
+          "hands"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:str",
+              "amount": 2,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:gauntlets-of-ogre-power:ability:str"
+            }
+          }
+        ],
+        "pairedWear": {
+          "pieceCount": 2,
+          "tooltipId": "gauntlets-of-ogre-power-pair",
+          "summary": "The two gauntlets are equipped together in the hands slot. The pair grants one +2 Strength enhancement bonus, not one bonus per gauntlet. Carrying or removing the pair grants nothing. A single gauntlet has no transcribed partial-wear rule, so partial wear requires table confirmation.",
+          "partialWearResolution": "table-confirmed"
+        }
       },
       "magic:wondrous:gloves-of-arrow-snaring": {
         "id": "magic:wondrous:gloves-of-arrow-snaring",
@@ -218589,12 +218651,31 @@
         "name": "Circlet of persuasion",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 248
         },
-        "descriptionFamilyId": "circlet-of-persuasion"
+        "descriptionFamilyId": "circlet-of-persuasion",
+        "allowedSlotIds": [
+          "head"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill",
+              "amount": 3,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:circlet-of-persuasion:skill",
+              "requires": {
+                "keyAbility": "cha"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:slippers-of-spider-climbing": {
         "id": "magic:wondrous:slippers-of-spider-climbing",
@@ -220974,13 +221055,75 @@
         "name": "Ioun stone, pale green prism",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 781
         },
         "descriptionFamilyId": "ioun-stones",
-        "variantText": "+1 competence bonus on attack rolls, saves, skill checks, and ability checks"
+        "variantText": "+1 competence bonus on attack rolls, saves, skill checks, and ability checks",
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        },
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            },
+            "modifier": {
+              "operation": "modifier",
+              "statId": "attack",
+              "amount": 1,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:ioun-stone-pale-green-prism:attack"
+            }
+          },
+          {
+            "scope": "possessed",
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            },
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": 1,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:ioun-stone-pale-green-prism:save"
+            }
+          },
+          {
+            "scope": "possessed",
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            },
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill",
+              "amount": 1,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:ioun-stone-pale-green-prism:skill"
+            }
+          },
+          {
+            "scope": "possessed",
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            },
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability-check",
+              "amount": 1,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:ioun-stone-pale-green-prism:ability-check"
+            }
+          }
+        ]
       },
       "magic:wondrous:lantern-of-revealing": {
         "id": "magic:wondrous:lantern-of-revealing",
@@ -221996,12 +222139,30 @@
         "name": "Mantle of faith",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 834
         },
-        "descriptionFamilyId": "mantle-of-faith"
+        "descriptionFamilyId": "mantle-of-faith",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "damage-reduction",
+              "amount": 5,
+              "bypassAnyOf": [
+                [
+                  "evil"
+                ]
+              ],
+              "id": "magic:wondrous:mantle-of-faith:dr"
+            }
+          }
+        ]
       },
       "magic:wondrous:crystal-ball-with-true-seeing": {
         "id": "magic:wondrous:crystal-ball-with-true-seeing",
@@ -222595,12 +222756,40 @@
         "name": "Robe of eyes",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1022
         },
-        "descriptionFamilyId": "robe-of-eyes"
+        "descriptionFamilyId": "robe-of-eyes",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:search",
+              "amount": 10,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-eyes:skill:search"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:spot",
+              "amount": 10,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-eyes:skill:spot"
+            }
+          }
+        ],
+        "unwiredAbilityText": "Sees in all directions at the same moment; 120-foot darkvision; sees all forms of invisible or ethereal things within 120 feet; retains her Dexterity bonus to AC even when flat-footed and cannot be flanked; cannot avert or close her eyes when confronted by a creature with a gaze attack; a light or continual flame spell cast directly on it blinds it for 1d3 minutes and a daylight spell for 2d4 minutes."
       },
       "magic:wondrous:helm-of-brilliance": {
         "id": "magic:wondrous:helm-of-brilliance",
@@ -349229,6 +349418,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:handy-haversack",
         "sourcePath": "/inventory/itemsById/magic:wondrous:handy-haversack/source"
       },
+      "inventory.itemsById/magic:wondrous:handy-haversack/containerProfile": {
+        "title": "Container profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:horn-of-fog": {
         "title": "Horn of fog",
         "kind": "reference",
@@ -349402,6 +349597,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:gauntlets-of-ogre-power",
         "sourcePath": "/inventory/itemsById/magic:wondrous:gauntlets-of-ogre-power/source"
+      },
+      "inventory.itemsById/magic:wondrous:gauntlets-of-ogre-power/pairedWear": {
+        "title": "Paired wear",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gauntlets-of-ogre-power/pairedWear",
+        "textPath": "/inventory/itemsById/magic:wondrous:gauntlets-of-ogre-power/pairedWear/summary"
       },
       "inventory.itemsById/magic:wondrous:gloves-of-arrow-snaring": {
         "title": "Gloves of arrow snaring",
@@ -350488,6 +350689,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-green-prism",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-green-prism/source"
+      },
+      "inventory.itemsById/magic:wondrous:ioun-stone-pale-green-prism/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-green-prism/orbitProfile"
       },
       "inventory.itemsById/magic:wondrous:lantern-of-revealing": {
         "title": "Lantern of revealing",
