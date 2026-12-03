@@ -249,12 +249,16 @@ entry as an automatic grant. The concrete known gap is command-word activation t
 [activation design](magic-item-activation-design.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
 
-**Pinned by the user (2026-12-03): audit the item system before extending the magical items list
-fully.** The catalogue extension is deliberately on hold: first verify that what exists is thorough
-and extensible, since the user intends to add features as they decide on them. The audit must in
-particular confirm that the process of creating a magical item and adding it to an inventory is
-solid end to end — composed/effective item resolution, custody and slotting, sheet effects and loot
-granting — before the list grows. Recorded here as a standing gate, not a completed finding.
+**~~Pinned by the user (2026-12-03): audit the item system before extending the magical items list
+fully~~** — done 2026-12-03, scope widened by the user to the whole item system with the
+magical-item creation→inventory flow receiving extra attention. See
+[ITEM-SYSTEM-AUDIT.md](ITEM-SYSTEM-AUDIT.md). Verdict: thorough and extensible; the
+compose→register→equip→project loop was verified live end to end (including the silver −1 damage
+cancelling the +1 enhancement damage, keen's threat doubling, and the magic/silver bypass tags); the
+one unfinished leg is the deliberately unbuilt crafting-job engine, with every parameter it must
+honor already typed and source-anchored; named follow-ups are the craft-job engine and composed-loot
+sale pricing. The gate on extending the magical items list is satisfied — proceed by the
+typed-family recipe.
 
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
