@@ -1766,9 +1766,10 @@ stat-line field parsers moved into `tools.statblock_fields`, used by both creatu
 starts on the line directly before its `Size/Type:` line, all-caps titles keep their parenthetical
 true names as `alternateName` (`BARBED DEVIL (HAMATULA)`), and tab-prefixed variant titles follow
 the established grouped-entry convention. The type word comes from the block itself (the retriever
-is Huge Construct), subtype lists parse verbatim (Devil/Extraplanar/Evil/Lawful, the couatl's plain
-`(Native)` among them), Space/Reach notes ride along as `spaceReachNote` (the barbed devil's whip
-reach, the chain devil's chains), and fractional spaces (the `2-1/2 ft.` Tiny creatures) parse.
+is Huge Construct), subtype lists parse verbatim (Devil/Extraplanar/Evil/Lawful, the couatl's and
+janni's plain `(Native)` among them), Space/Reach notes ride along as `spaceReachNote` (the barbed
+devil's whip reach, the chain devil's chains), and fractional spaces (the `2-1/2 ft.` Tiny
+creatures) parse.
 
 - The summon-list resolver gained the inverted group-title aliases (`Archon, hound` → Hound Archon,
   `Devil, barbed` → Barbed Devil, the salamander/tojanida/xorn/arrowhawk variants) and reads the
