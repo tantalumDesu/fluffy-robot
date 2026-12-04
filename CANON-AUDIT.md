@@ -1754,6 +1754,64 @@ not one of the corpus's improved-familiar small elementals.
   verified values, the no-bleed bounding of the elder water block, and the resolver's new coverage.
   1086 tests OK.
 
+### OUTSIDERS.txt wired and the summoned creatures proven to run (2026-12-04)
+
+The DM's OUTSIDERS.txt transcription — 56 outsider stat blocks from the generic outsiders through
+the demons, devils, angels, archons, genies, salamanders, tojanidas, and xorns — is wired into the
+canon with the same machinery as ELEMENTALS.txt: `companions.outsidersById` (every stat-line field
+plus `statBlockText` verbatim), `companions.outsiderSectionsById` (the seven group intros —
+arrowhawk, angel, archon, genie, salamander, tojanida, xorn — with their shared prose and COMBAT
+text), and `companions.outsiderSharedTraits` (the outsider Features/Traits header). The shared
+stat-line field parsers moved into `tools.statblock_fields`, used by both creature files; a block
+starts on the line directly before its `Size/Type:` line, all-caps titles keep their parenthetical
+true names as `alternateName` (`BARBED DEVIL (HAMATULA)`), and tab-prefixed variant titles follow
+the established grouped-entry convention. The type word comes from the block itself (the retriever
+is Huge Construct), subtype lists parse verbatim (Devil/Extraplanar/Evil/Lawful, the couatl's plain
+`(Native)` among them), Space/Reach notes ride along as `spaceReachNote` (the barbed devil's whip
+reach, the chain devil's chains), and fractional spaces (the `2-1/2 ft.` Tiny creatures) parse.
+
+- The summon-list resolver gained the inverted group-title aliases (`Archon, hound` → Hound Archon,
+  `Devil, barbed` → Barbed Devil, the salamander/tojanida/xorn/arrowhawk variants) and reads the
+  outsiders registry third. Coverage: **167 of the 208 summon-list entries resolve**; the remaining
+  41 are exactly the vermin, animals, and fey families the DM is transcribing next (monstrous
+  centipedes/scorpions/spiders beyond the small familiar blocks, the giant bees and beetles, whales
+  and sea cats, the sprites, the unicorn, the roc, the girallon), all failing closed with "awaiting
+  transcription".
+- **Every resolved summoned creature now runs, proven arithmetically.** New
+  `tools/test_summon_creatures.py` (12 tests) checks each of the 85 transcribed records against the
+  arithmetic its own prose implies: average hit points from the dice text; base attack bonus by the
+  block's own creature type (outsiders a full Hit Die, elementals and constructs 3/4 — the retriever
+  is the construct rule's proof); grapple (BAB + Strength + size, +4 Improved Grapple); initiative
+  (Dexterity, +4 Improved Initiative); saves (good/poor progression by type and element, +2 Great
+  Fortitude/Iron Will/Lightning Reflexes); and exact attack bonuses for single-weapon lines (max of
+  Strength and Dexterity under Weapon Finesse, +1 Weapon Focus, the named weapons' enhancement
+  bonuses). **Zero transcription errors** — every discrepancy traced to the checking formula, not
+  the blocks, and each verified against the SRD text of the same monster (the invisible stalker's
+  `+6/+14` and the fire elders' Weapon Focus were formula gaps, not errors). Two recorded
+  exceptions, both book values: the bebilith's grapple +29 and the night hag's saves, which include
+  the +2 heartstone resistance bonus her prose states.
+- **New typed abilities.** `statblock_fields.defenses` reads the combat defenses out of each Special
+  Qualities line with closed vocabularies, fail-closed: `spellResistance`, `damageReduction`
+  (amount + verbatim damage type, from `10/–` through `15/cold iron and good` and
+  `15/epic and evil`), `energyResistance` (the tojanidas' bare `electricity 10 and fire 10` pairs
+  included), `immunities` (the night hag's charm/sleep/fear among them — the clause stops at the
+  first non-immunity word, so the magmin's melt weapons stays out), and `vulnerabilities`. Wired
+  into every elemental and outsider record; a meta-test re-derives the defenses from the verbatim
+  lines and pins the records.
+- **Transcription correction.** The night hag's two-armor-class line (with and without her
+  heartstone) was wrapped across a blank line, leaving the tail `, or` on the Armor Class line and
+  the alternate AC orphaned; the wrap is joined in OUTSIDERS.txt per the transcription-fix rule,
+  `armor_class` parses the `or` alternate into `alternateArmorClass`, and a drift test pins it.
+- **Recorded, not changed:** the SRD's celestial/fiendish "use the better value" clause for base
+  creatures that already carry SR/DR/resistances is noted but not implemented — no current templated
+  base carries any (checked in test), so the overlay formula is exact today; the djinni's absence of
+  spell resistance is SRD-faithful, not a gap; the lemure's and retriever's `—`
+  Intelligence/Constitution scores parse as None with the construct's 0-Constitution Fort save
+  handled.
+- 1098 tests OK (1086 → 1098), all audits and prettier clean. The full suite now runs in two
+  discover batches in this sandbox (the whole-core JSON loads graze the memory cap when run as a
+  single process; every test still runs, 456 + 642).
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

@@ -21,28 +21,28 @@ An outsider possesses the following traits (unless otherwise noted in a creature
     Outsiders breathe, but do not need to eat or sleep (although they can do so if they wish). Native outsiders breathe, eat, and sleep.
 
 ACHAIERAI
-Size/Type: 	Large Outsider (Evil, Extraplanar, Lawful)
-Hit Dice: 	6d8+12 (39 hp)
-Initiative: 	+1
-Speed: 	50 ft. (10 squares)
-Armor Class: 	20 (–1 size, +1 Dex, +10 natural), touch 10, flat-footed 19
-Base Attack/Grapple: 	+6/+14
-Attack: 	Claw +9 melee (2d6+4)
-Full Attack: 	2 claws +9 melee (2d6+4) and bite +4 melee (4d6+2)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Black cloud
-Special Qualities: 	Darkvision 60 ft., spell resistance 19
-Saves: 	Fort +7, Ref +6, Will +7
-Abilities: 	Str 19, Dex 13, Con 14, Int 11, Wis 14, Cha 16
-Skills: 	Balance +10, Climb +13, Diplomacy +5, Hide +6, Jump +21, Listen +11, Move Silently +10, Sense Motive +11, Spot +11
-Feats: 	Dodge, Mobility, Spring Attack
-Environment: 	A lawful-aligned plane
-Organization: 	Solitary or flock (5–8)
-Challenge Rating: 	5
-Treasure: 	Double standard
-Alignment: 	Always lawful evil
-Advancement: 	7–12 HD (Large); 13–18 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Evil, Extraplanar, Lawful)
+Hit Dice:	6d8+12 (39 hp)
+Initiative:	+1
+Speed:	50 ft. (10 squares)
+Armor Class:	20 (–1 size, +1 Dex, +10 natural), touch 10, flat-footed 19
+Base Attack/Grapple:	+6/+14
+Attack:	Claw +9 melee (2d6+4)
+Full Attack:	2 claws +9 melee (2d6+4) and bite +4 melee (4d6+2)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Black cloud
+Special Qualities:	Darkvision 60 ft., spell resistance 19
+Saves:	Fort +7, Ref +6, Will +7
+Abilities:	Str 19, Dex 13, Con 14, Int 11, Wis 14, Cha 16
+Skills:	Balance +10, Climb +13, Diplomacy +5, Hide +6, Jump +21, Listen +11, Move Silently +10, Sense Motive +11, Spot +11
+Feats:	Dodge, Mobility, Spring Attack
+Environment:	A lawful-aligned plane
+Organization:	Solitary or flock (5–8)
+Challenge Rating:	5
+Treasure:	Double standard
+Alignment:	Always lawful evil
+Advancement:	7–12 HD (Large); 13–18 HD (Huge)
+Level Adjustment:	—
 
 Achaierais are massive, 15-foot-tall flightless birds that inhabit lawful planes of battle and are only occasionally encountered elsewhere.
 
@@ -55,32 +55,32 @@ An achaierai’s natural weapons, as well as any weapons it wields, are treated 
 
 Black Cloud (Ex): Up to three times per day an achaierai can release a choking, toxic black cloud.
 
-Those other than achaierai within 10 feet instantly take 2d6 points of damage. They must also succeed on a DC 15 Fortitude save or be affected for 3 hours as though by an insanity spell (caster level 16th). The save DC is Constitution-based. 
+Those other than achaierai within 10 feet instantly take 2d6 points of damage. They must also succeed on a DC 15 Fortitude save or be affected for 3 hours as though by an insanity spell (caster level 16th). The save DC is Constitution-based.
 
 
 CHAOS BEAST
-Size/Type: 	Medium Outsider (Chaotic, Extraplanar)
-Hit Dice: 	8d8+8 (44 hp)
-Initiative: 	+5
-Speed: 	20 ft. (4 squares)
-Armor Class: 	16 (+1 Dex, +5 natural), touch 11, flat-footed 15
-Base Attack/Grapple: 	+8/+10
-Attack: 	Claw +10 melee (1d3+2 plus corporeal instability)
-Full Attack: 	2 claws +10 melee (1d3+2 plus corporeal instability)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Corporeal instability
-Special Qualities: 	Darkvision 60 ft., immunity to critical hits and transformation, spell resistance 15
-Saves: 	Fort +7, Ref +7, Will +6
-Abilities: 	Str 14, Dex 13, Con 13, Int 10, Wis 10, Cha 10
-Skills: 	Climb +13, Escape Artist +12, Hide +12, Jump +9, Listen +11, Search +11, Spot +11, Survival +0 (+2 following tracks), Tumble +14, Use Rope +1 (+3 with bindings)
-Feats: 	Dodge, Improved Initiative, Mobility
-Environment: 	Chaotic-Aligned Plane
-Organization: 	Solitary
-Challenge Rating: 	7
-Treasure: 	None
-Alignment: 	Always chaotic neutral
-Advancement: 	9–12 HD (Medium); 13–24 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Chaotic, Extraplanar)
+Hit Dice:	8d8+8 (44 hp)
+Initiative:	+5
+Speed:	20 ft. (4 squares)
+Armor Class:	16 (+1 Dex, +5 natural), touch 11, flat-footed 15
+Base Attack/Grapple:	+8/+10
+Attack:	Claw +10 melee (1d3+2 plus corporeal instability)
+Full Attack:	2 claws +10 melee (1d3+2 plus corporeal instability)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Corporeal instability
+Special Qualities:	Darkvision 60 ft., immunity to critical hits and transformation, spell resistance 15
+Saves:	Fort +7, Ref +7, Will +6
+Abilities:	Str 14, Dex 13, Con 13, Int 10, Wis 10, Cha 10
+Skills:	Climb +13, Escape Artist +12, Hide +12, Jump +9, Listen +11, Search +11, Spot +11, Survival +0 (+2 following tracks), Tumble +14, Use Rope +1 (+3 with bindings)
+Feats:	Dodge, Improved Initiative, Mobility
+Environment:	Chaotic-Aligned Plane
+Organization:	Solitary
+Challenge Rating:	7
+Treasure:	None
+Alignment:	Always chaotic neutral
+Advancement:	9–12 HD (Medium); 13–24 HD (Large)
+Level Adjustment:	—
 
 The horrific creatures known as chaos beasts have mutable, ever-changing forms. A chaos beast’s dimensions vary, but it always weighs about 200 pounds.
 
@@ -101,32 +101,32 @@ A victim can regain its own shape by taking a standard action to attempt a DC 15
 
 Corporeal instability is not a disease or a curse and so is hard to remove. A shapechange or stoneskin spell does not cure an afflicted creature but fixes its form for the duration of the spell. A restoration, heal, or greater restoration spell removes the affliction (a separate restoration is necessary to restore any drained points of Wisdom).
 
-Immunity to Transformation (Ex): No mortal magic can permanently affect or fix a chaos beast’s form. Effects such as polymorphing or petrification force the creature into a new shape, but at the start of its next turn it immediately returns to its mutable form as a free action. 
+Immunity to Transformation (Ex): No mortal magic can permanently affect or fix a chaos beast’s form. Effects such as polymorphing or petrification force the creature into a new shape, but at the start of its next turn it immediately returns to its mutable form as a free action.
 
 
 NIGHT HAG
-Size/Type: 	Medium Outsider (Evil, Extraplanar)
-Hit Dice: 	8d8+32 (68 hp)
-Initiative: 	+1
-Speed: 	20 ft. (4 squares)
-Armor Class: 	22 (+1 Dex, +11 natural), touch 11, flat-footed 21
-Base Attack/Grapple: 	+8/+12
-Attack: 	Bite +12 melee (2d6+6 plus disease)
-Full Attack: 	Bite +12 melee (2d6+6 plus disease)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, dream haunting
-Special Qualities: 	Damage reduction 10/cold iron and magic, immunity to fire, cold, charm, sleep, and fear, spell resistance 25
-Saves: 	Fort +12*, Ref +9*, Will +10*
-Abilities: 	Str 19, Dex 12, Con 18, Int 11, Wis 15, Cha 12
-Skills: 	Bluff +12, Concentration +15, Diplomacy +5, Disguise +1 (+3 acting), Intimidate +14, Listen +15, Ride +12, Sense Motive +13, Spellcraft +11, Spot +15
-Feats: 	Alertness, Combat Casting, Mounted Combat
-Environment: 	A evil-aligned plane
-Organization: 	Solitary, mounted (1, on nightmare), or covey (3, on nightmares)
-Challenge Rating: 	9
-Treasure: 	Standard
-Alignment: 	Always neutral evil
-Advancement: 	9–16 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Evil, Extraplanar)
+Hit Dice:	8d8+32 (68 hp)
+Initiative:	+1
+Speed:	20 ft. (4 squares)
+Armor Class:	22 (+1 Dex, +11 natural), touch 11, flat-footed 21
+Base Attack/Grapple:	+8/+12
+Attack:	Bite +12 melee (2d6+6 plus disease)
+Full Attack:	Bite +12 melee (2d6+6 plus disease)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, dream haunting
+Special Qualities:	Damage reduction 10/cold iron and magic, immunity to fire, cold, charm, sleep, and fear, spell resistance 25
+Saves:	Fort +12*, Ref +9*, Will +10*
+Abilities:	Str 19, Dex 12, Con 18, Int 11, Wis 15, Cha 12
+Skills:	Bluff +12, Concentration +15, Diplomacy +5, Disguise +1 (+3 acting), Intimidate +14, Listen +15, Ride +12, Sense Motive +13, Spellcraft +11, Spot +15
+Feats:	Alertness, Combat Casting, Mounted Combat
+Environment:	A evil-aligned plane
+Organization:	Solitary, mounted (1, on nightmare), or covey (3, on nightmares)
+Challenge Rating:	9
+Treasure:	Standard
+Alignment:	Always neutral evil
+Advancement:	9–16 HD (Medium)
+Level Adjustment:	—
 
 A night hag is about the same height and weight as a female human.
 
@@ -148,32 +148,32 @@ Dream Haunting (Su): Night hags can visit the dreams of chaotic or evil individu
 Change Shape (Su): A night hag can assume the form of any Small or Medium humanoid.
 HEARTSTONE
 
-All night hags carry a periapt known as a heartstone, which instantly cures any disease contracted by the holder. In addition, a heartstone provides a +2 resistance bonus on all saving throws (this bonus is included in the statistics block). A night hag that loses this charm can no longer use etherealness until it can manufacture another (which takes one month). Creatures other than the hag can benefit from the heartstone’s powers, but the periapt shatters after ten uses (any disease cured or saving throw affected counts as a use) and it does not bestow etherealness to a bearer that is not a night hag. If sold, an intact heartstone brings 1,800 gp. 
+All night hags carry a periapt known as a heartstone, which instantly cures any disease contracted by the holder. In addition, a heartstone provides a +2 resistance bonus on all saving throws (this bonus is included in the statistics block). A night hag that loses this charm can no longer use etherealness until it can manufacture another (which takes one month). Creatures other than the hag can benefit from the heartstone’s powers, but the periapt shatters after ten uses (any disease cured or saving throw affected counts as a use) and it does not bestow etherealness to a bearer that is not a night hag. If sold, an intact heartstone brings 1,800 gp.
 
 
 SHADOW MASTIFF
-Size/Type: 	Medium Outsider (Extraplanar)
-Hit Dice: 	4d8+12 (30 hp)
-Initiative: 	+5
-Speed: 	50 ft. (10 squares)
-Armor Class: 	14 (+1 Dex, +3 natural), touch 11, flat-footed 13
-Base Attack/Grapple: 	+4/+7
-Attack: 	Bite +7 melee (1d6+4)
-Full Attack: 	Bite +7 melee (1d6+4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Bay, trip
-Special Qualities: 	Darkvision 60 ft., shadow blend, scent
-Saves: 	Fort +7, Ref +5, Will +5
-Abilities: 	Str 17, Dex 13, Con 17, Int 4, Wis 12, Cha 13
-Skills: 	Hide +8, Listen +8, Move Silently +8, Spot +8, Survival +8*
-Feats: 	Dodge, Improved Initiative, TrackB
-Environment: 	Plane of Shadow
-Organization: 	Solitary, pair, or pack (5–12)
-Challenge Rating: 	5
-Treasure: 	None
-Alignment: 	Always neutral evil
-Advancement: 	5–6 HD (Medium); 7–12 HD (Large)
-Level Adjustment: 	+3 (cohort)
+Size/Type:	Medium Outsider (Extraplanar)
+Hit Dice:	4d8+12 (30 hp)
+Initiative:	+5
+Speed:	50 ft. (10 squares)
+Armor Class:	14 (+1 Dex, +3 natural), touch 11, flat-footed 13
+Base Attack/Grapple:	+4/+7
+Attack:	Bite +7 melee (1d6+4)
+Full Attack:	Bite +7 melee (1d6+4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Bay, trip
+Special Qualities:	Darkvision 60 ft., shadow blend, scent
+Saves:	Fort +7, Ref +5, Will +5
+Abilities:	Str 17, Dex 13, Con 17, Int 4, Wis 12, Cha 13
+Skills:	Hide +8, Listen +8, Move Silently +8, Spot +8, Survival +8*
+Feats:	Dodge, Improved Initiative, TrackB
+Environment:	Plane of Shadow
+Organization:	Solitary, pair, or pack (5–12)
+Challenge Rating:	5
+Treasure:	None
+Alignment:	Always neutral evil
+Advancement:	5–6 HD (Medium); 7–12 HD (Large)
+Level Adjustment:	+3 (cohort)
 
 This creature has the body of a large dog, with a smooth black coat and a mouth full of sharp teeth.
 
@@ -192,32 +192,32 @@ Trip (Ex): A shadow mastiff that hits with its bite attack can attempt to trip t
 
 Shadow Blend (Su): In any condition of illumination other than full daylight, a shadow mastiff can disappear into the shadows, giving it total concealment. Artificial illumination, even a light or continual flame spell, does not negate this ability. A daylight spell, however, will.
 
-Skills: *A shadow mastiff has a +4 racial bonus on Survival checks when tracking by scent. 
+Skills: *A shadow mastiff has a +4 racial bonus on Survival checks when tracking by scent.
 
 
 XILL
-Size/Type: 	Medium Outsider (Extraplanar)
-Hit Dice: 	5d8+10 (32 hp)
-Initiative: 	+7
-Speed: 	40 ft. (8 squares)
-Armor Class: 	20 (+3 Dex, +7 natural), touch 13, flat-footed 17
-Base Attack/Grapple: 	+5/+7
-Attack: 	Short Sword +7 melee (1d6+2/19–20) or claw +7 melee (1d4+2) or longbow +8 ranged (1d8/x3)
-Full Attack: 	2 short swords +5 melee (1d6+2/19–20, 1d6+1/19–20) and 2 claws +5 melee (1d4+1); or 4 claws +5 melee (1d4+2, 1d4+1); or 2 longbows +4 ranged (1d8/x3)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Implant, improved grab, paralysis
-Special Qualities: 	Darkvision 60 ft., planewalk, spell resistance 21
-Saves: 	Fort +6, Ref +7, Will +5
-Abilities: 	Str 15, Dex 16, Con 15, Int 12, Wis 12, Cha 11
-Skills: 	Balance +13, Climb +10, Diplomacy +2, Escape Artist +11, Intimidate +8, Listen +9, Move Silently +11, Sense Motive +8, Spot +9, Tumble +11, Use Rope +3 (+5 with bindings)
-Feats: 	Improved Initiative, MultiattackB, Multiweapon Fighting
-Environment: 	Ethereal Plane
-Organization: 	Solitary or gang (2–5)
-Challenge Rating: 	6
-Treasure: 	Standard
-Alignment: 	Always lawful evil
-Advancement: 	6–8 HD (Medium); 9–15 HD (Large)
-Level Adjustment: 	+4
+Size/Type:	Medium Outsider (Extraplanar)
+Hit Dice:	5d8+10 (32 hp)
+Initiative:	+7
+Speed:	40 ft. (8 squares)
+Armor Class:	20 (+3 Dex, +7 natural), touch 13, flat-footed 17
+Base Attack/Grapple:	+5/+7
+Attack:	Short Sword +7 melee (1d6+2/19–20) or claw +7 melee (1d4+2) or longbow +8 ranged (1d8/x3)
+Full Attack:	2 short swords +5 melee (1d6+2/19–20, 1d6+1/19–20) and 2 claws +5 melee (1d4+1); or 4 claws +5 melee (1d4+2, 1d4+1); or 2 longbows +4 ranged (1d8/x3)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Implant, improved grab, paralysis
+Special Qualities:	Darkvision 60 ft., planewalk, spell resistance 21
+Saves:	Fort +6, Ref +7, Will +5
+Abilities:	Str 15, Dex 16, Con 15, Int 12, Wis 12, Cha 11
+Skills:	Balance +13, Climb +10, Diplomacy +2, Escape Artist +11, Intimidate +8, Listen +9, Move Silently +11, Sense Motive +8, Spot +9, Tumble +11, Use Rope +3 (+5 with bindings)
+Feats:	Improved Initiative, MultiattackB, Multiweapon Fighting
+Environment:	Ethereal Plane
+Organization:	Solitary or gang (2–5)
+Challenge Rating:	6
+Treasure:	Standard
+Alignment:	Always lawful evil
+Advancement:	6–8 HD (Medium); 9–15 HD (Large)
+Level Adjustment:	+4
 
 A xill stands 4 to 5 feet tall and weighs about 100 pounds. Xills speak Infernal.
 COMBAT
@@ -232,32 +232,32 @@ Paralysis (Ex): Those bitten by a xill must succeed on a DC 14 Fortitude save or
 
 Planewalk (Su): These planar travelers like to slip between the folds of space to attack enemies as though from thin air. They can cross from the Ethereal Plane with a move action but take 2 rounds to cross back, during which time they are immobile. As a xill fades away, it becomes harder to hit: Opponents have a 20% miss chance in
 
-the first round and a 50% miss chance in the second. A xill can planewalk with a willing or helpless creature. 
+the first round and a 50% miss chance in the second. A xill can planewalk with a willing or helpless creature.
 
 
 YETH HOUND
-Size/Type: 	Medium Outsider (Extraplanar, Evil)
-Hit Dice: 	3d8+6 (19 hp)
-Initiative: 	+6
-Speed: 	40 ft. (8 squares), fly 60 ft. (good)
-Armor Class: 	20 (+2 Dex, +8 natural), touch 12, flat-footed 18
-Base Attack/Grapple: 	+3/+6
-Attack: 	Bite +6 melee (1d8+4)
-Full Attack: 	Bite +6 melee (1d8+4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Bay, trip
-Special Qualities: 	Damage reduction 10/silver, darkvision 60 ft., flight, scent
-Saves: 	Fort +5, Ref +5, Will +5
-Abilities: 	Str 17, Dex 15, Con 15, Int 6, Wis 14, Cha 10
-Skills: 	Listen +11, Spot +11, Search +7, Survival +11 (+13 following tracks)*
-Feats: 	Improved Initiative, Track
-Environment: 	An evil-aligned plane
-Organization: 	Solitary, pair, or pack (6–11)
-Challenge Rating: 	3
-Treasure: 	None
-Alignment: 	Always neutral evil
-Advancement: 	4–6 HD (Medium); 7–9 HD (Large)
-Level Adjustment: 	+3 (cohort)
+Size/Type:	Medium Outsider (Extraplanar, Evil)
+Hit Dice:	3d8+6 (19 hp)
+Initiative:	+6
+Speed:	40 ft. (8 squares), fly 60 ft. (good)
+Armor Class:	20 (+2 Dex, +8 natural), touch 12, flat-footed 18
+Base Attack/Grapple:	+3/+6
+Attack:	Bite +6 melee (1d8+4)
+Full Attack:	Bite +6 melee (1d8+4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Bay, trip
+Special Qualities:	Damage reduction 10/silver, darkvision 60 ft., flight, scent
+Saves:	Fort +5, Ref +5, Will +5
+Abilities:	Str 17, Dex 15, Con 15, Int 6, Wis 14, Cha 10
+Skills:	Listen +11, Spot +11, Search +7, Survival +11 (+13 following tracks)*
+Feats:	Improved Initiative, Track
+Environment:	An evil-aligned plane
+Organization:	Solitary, pair, or pack (6–11)
+Challenge Rating:	3
+Treasure:	None
+Alignment:	Always neutral evil
+Advancement:	4–6 HD (Medium); 7–9 HD (Large)
+Level Adjustment:	+3 (cohort)
 
 A yeth hound stands 5 feet tall at the shoulder and weighs about 400 pounds.
 
@@ -274,7 +274,7 @@ Trip (Ex): A yeth hound that hits with its bite attack can attempt to trip the o
 
 Flight (Su): A yeth hound can cease or resume flight as a free action.
 
-Skills: *A yeth hound has a +4 racial bonus on Survival checks when tracking by scent. 
+Skills: *A yeth hound has a +4 racial bonus on Survival checks when tracking by scent.
 
 
 ARROWHAWK
@@ -286,82 +286,82 @@ COMBAT
 
 Arrowhawks are extremely territorial and always hungry. They attack almost any other creature they meet, seeking a meal or trying to drive away a rival. The primary mode of attack is an electricity ray, fired from the tail. The creature also bites, but it prefers to stay out of reach.
 
-Electricity Ray (Su): An arrowhawk can fire this ray once per round, with a range of 50 feet. 
+Electricity Ray (Su): An arrowhawk can fire this ray once per round, with a range of 50 feet.
 
 
 Juvenile Arrowhawk
-Size/Type: 	Small Outsider (Air, Extraplanar)
-Hit Dice: 	3d8+3 (16 hp)
-Initiative: 	+5
-Speed: 	Fly 60 ft. (perfect) (12 squares)
-Armor Class: 	20 (+1 size, +5 Dex, +4 natural), touch 16, flat-footed 15
-Base Attack/Grapple: 	+3/+0
-Attack: 	Electricity ray +9 ranged touch (2d6) or bite +9 melee (1d6+1)
-Full Attack: 	Electricity ray +9 ranged touch (2d6) or bite +9 melee (1d6+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Electricity ray
-Special Qualities: 	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
-Saves: 	Fort +4, Ref +8, Will +4
-Abilities: 	Str 12, Dex 21, Con 12, Int 10, Wis 13, Cha 13
-Skills: 	Diplomacy +3, Escape Artist +11, Knowledge (the planes) +6, Listen +7, Move Silently +11, Search +6, Sense Motive +7, Spot +7, Survival +7 (+9 following tracks, +9 Plane of Air), Use Rope +5 (+7 with bindings)
-Feats: 	Dodge, Weapon Finesse
-Environment: 	Elemental Plane of Air
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	3
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	4–6 HD (Small)
-Level Adjustment: 	—
+Size/Type:	Small Outsider (Air, Extraplanar)
+Hit Dice:	3d8+3 (16 hp)
+Initiative:	+5
+Speed:	Fly 60 ft. (perfect) (12 squares)
+Armor Class:	20 (+1 size, +5 Dex, +4 natural), touch 16, flat-footed 15
+Base Attack/Grapple:	+3/+0
+Attack:	Electricity ray +9 ranged touch (2d6) or bite +9 melee (1d6+1)
+Full Attack:	Electricity ray +9 ranged touch (2d6) or bite +9 melee (1d6+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Electricity ray
+Special Qualities:	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
+Saves:	Fort +4, Ref +8, Will +4
+Abilities:	Str 12, Dex 21, Con 12, Int 10, Wis 13, Cha 13
+Skills:	Diplomacy +3, Escape Artist +11, Knowledge (the planes) +6, Listen +7, Move Silently +11, Search +6, Sense Motive +7, Spot +7, Survival +7 (+9 following tracks, +9 Plane of Air), Use Rope +5 (+7 with bindings)
+Feats:	Dodge, Weapon Finesse
+Environment:	Elemental Plane of Air
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	3
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	4–6 HD (Small)
+Level Adjustment:	—
 
 
 	Adult Arrowhawk
-Size/Type: 	Medium Outsider (Air, Extraplanar)
-Hit Dice: 	7d8+7 (38 hp)
-Initiative: 	+5
-Speed: 	Fly 60 ft. (perfect) (12 squares)
-Armor Class: 	21 (+5 Dex, +6 natural), touch 15, flat-footed 16
-Base Attack/Grapple: 	+7/+9
-Attack: 	Electricity ray +12 ranged touch (2d8) or bite +12 melee (1d8+3)
-Full Attack: 	Electricity ray +12 ranged touch (2d8) or bite +12 melee (1d8+3)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Electricity ray
-Special Qualities: 	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
-Saves: 	Fort +6, Ref +10, Will +6
-Abilities: 	Str 14, Dex 21, Con 12, Int 10, Wis 13, Cha 13
-Skills: 	Diplomacy +3, Escape Artist +15, Knowledge (the planes) +10, Listen +11, Move Silently +15, Search +10, Sense Motive +11, Spot +11, Survival +11 (+13 following tracks, +13 Plane of Air), Use Rope +5 (+7 with bindings)
-Feats: 	Dodge, Flyby Attack, Weapon Finesse
-Environment: 	Elemental Plane of Air
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	5
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	8–14 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Air, Extraplanar)
+Hit Dice:	7d8+7 (38 hp)
+Initiative:	+5
+Speed:	Fly 60 ft. (perfect) (12 squares)
+Armor Class:	21 (+5 Dex, +6 natural), touch 15, flat-footed 16
+Base Attack/Grapple:	+7/+9
+Attack:	Electricity ray +12 ranged touch (2d8) or bite +12 melee (1d8+3)
+Full Attack:	Electricity ray +12 ranged touch (2d8) or bite +12 melee (1d8+3)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Electricity ray
+Special Qualities:	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
+Saves:	Fort +6, Ref +10, Will +6
+Abilities:	Str 14, Dex 21, Con 12, Int 10, Wis 13, Cha 13
+Skills:	Diplomacy +3, Escape Artist +15, Knowledge (the planes) +10, Listen +11, Move Silently +15, Search +10, Sense Motive +11, Spot +11, Survival +11 (+13 following tracks, +13 Plane of Air), Use Rope +5 (+7 with bindings)
+Feats:	Dodge, Flyby Attack, Weapon Finesse
+Environment:	Elemental Plane of Air
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	5
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	8–14 HD (Medium)
+Level Adjustment:	—
 
 
 	Elder Arrowhawk
-Size/Type: 	Large Outsider (Air, Extraplanar)
-Hit Dice: 	15d8+45 (112 hp)
-Initiative: 	+5
-Speed: 	Fly 60 ft. (perfect) (12 squares)
-Armor Class: 	22 (–1 size, +5 Dex, +8 natural), touch 14, flat-footed 17
-Base Attack/Grapple: 	+15/+25
-Attack: 	Electricity ray +19 ranged touch (2d8) or bite +21 melee (2d6+9)
-Full Attack: 	Electricity ray +19 ranged touch (2d8) or bite +21 melee (2d6+9)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Electricity ray
-Special Qualities: 	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
-Saves: 	Fort +12, Ref +14, Will +10
-Abilities: 	Str 22, Dex 21, Con 16, Int 10, Wis 13, Cha 13
-Skills: 	Diplomacy +3, Escape Artist +23, Knowledge (the planes) +18, Listen +21, Move Silently +23, Search +18, Sense Motive +19, Spot +21, Survival +19 (+21 following tracks, +21 Plane of Air), Use Rope +5 (+7 involving bindings)
-Feats: 	Alertness, Blind Fight, Combat Reflexes, Dodge, Flyby Attack, Weapon Finesse, Weapon Focus (bite)B
-Environment: 	Elemental Plane of Air
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	8
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	16–24 HD (Large); 25–32 HD (Gargantuan)
-Level Adjustment: 	— 
+Size/Type:	Large Outsider (Air, Extraplanar)
+Hit Dice:	15d8+45 (112 hp)
+Initiative:	+5
+Speed:	Fly 60 ft. (perfect) (12 squares)
+Armor Class:	22 (–1 size, +5 Dex, +8 natural), touch 14, flat-footed 17
+Base Attack/Grapple:	+15/+25
+Attack:	Electricity ray +19 ranged touch (2d8) or bite +21 melee (2d6+9)
+Full Attack:	Electricity ray +19 ranged touch (2d8) or bite +21 melee (2d6+9)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Electricity ray
+Special Qualities:	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
+Saves:	Fort +12, Ref +14, Will +10
+Abilities:	Str 22, Dex 21, Con 16, Int 10, Wis 13, Cha 13
+Skills:	Diplomacy +3, Escape Artist +23, Knowledge (the planes) +18, Listen +21, Move Silently +23, Search +18, Sense Motive +19, Spot +21, Survival +19 (+21 following tracks, +21 Plane of Air), Use Rope +5 (+7 involving bindings)
+Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Flyby Attack, Weapon Finesse, Weapon Focus (bite)B
+Environment:	Elemental Plane of Air
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	8
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	16–24 HD (Large); 25–32 HD (Gargantuan)
+Level Adjustment:	—
 
 
 Demon
@@ -376,31 +376,31 @@ Most demons possess the following traits (unless otherwise noted in a creature�
     Summon (Sp): Many demons share the ability to summon others of their kind (the success chance and type of demon summoned are noted in each monster description). Demons are often reluctant to use this power until in obvious peril or extreme circumstances.
     Telepathy.
 
-Except where otherwise noted, demons speak Abyssal, Celestial, and Draconic. 
+Except where otherwise noted, demons speak Abyssal, Celestial, and Draconic.
 
 BABAU
-Size/Type: 	Medium Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	7d8+35 (66 hp)
-Initiative: 	+1
-Speed: 	30 ft. (6 squares)
-Armor Class: 	19 (+1 Dex, +8 natural), touch 11, flat-footed 18
-Base Attack/Grapple: 	+7/+12
-Attack: 	Claw +12 melee (1d6+5)
-Full Attack: 	2 claws +12 melee (1d6+5) and bite +7 melee (1d6+2)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Sneak attack +2d6, spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 10/cold iron or good, darkvision 60 ft., immunity to electricity and poison, protective slime, resistance to acid 10, cold 10, and fire 10, spell resistance 14, telepathy 100 ft.
-Saves: 	Fort +10, Ref +6, Will +6
-Abilities: 	Str 21, Dex 12, Con 20, Int 14, Wis 13, Cha 16
-Skills: 	Climb +15, Disable Device +12, Disguise +13, Escape Artist +11, Hide +19, Listen +19, Move Silently +19, Open Lock +11, Search +20, Sleight of Hand +11, Survival +1 (+3 following tracks), Use Rope +1 (+3 with bindings)
-Feats: 	Cleave, Multiattack, Power Attack
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or gang (3–6)
-Challenge Rating: 	6
-Treasure: 	Standard
-Alignment: 	Always chaotic evil
-Advancement: 	8–14 HD (Large); 15–21 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	7d8+35 (66 hp)
+Initiative:	+1
+Speed:	30 ft. (6 squares)
+Armor Class:	19 (+1 Dex, +8 natural), touch 11, flat-footed 18
+Base Attack/Grapple:	+7/+12
+Attack:	Claw +12 melee (1d6+5)
+Full Attack:	2 claws +12 melee (1d6+5) and bite +7 melee (1d6+2)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Sneak attack +2d6, spell-like abilities, summon demon
+Special Qualities:	Damage reduction 10/cold iron or good, darkvision 60 ft., immunity to electricity and poison, protective slime, resistance to acid 10, cold 10, and fire 10, spell resistance 14, telepathy 100 ft.
+Saves:	Fort +10, Ref +6, Will +6
+Abilities:	Str 21, Dex 12, Con 20, Int 14, Wis 13, Cha 16
+Skills:	Climb +15, Disable Device +12, Disguise +13, Escape Artist +11, Hide +19, Listen +19, Move Silently +19, Open Lock +11, Search +20, Sleight of Hand +11, Survival +1 (+3 following tracks), Use Rope +1 (+3 with bindings)
+Feats:	Cleave, Multiattack, Power Attack
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or gang (3–6)
+Challenge Rating:	6
+Treasure:	Standard
+Alignment:	Always chaotic evil
+Advancement:	8–14 HD (Large); 15–21 HD (Huge)
+Level Adjustment:	—
 
 A babau is about 6 feet tall and weighs about 140 pounds.
 
@@ -418,32 +418,32 @@ Protective Slime (Su): A slimy red jelly coats the babau’s skin. Any weapon th
 
 Summon Demon (Sp):Once per day a babau can attempt to summon 1 babau with a 40% chance of success. This ability is the equivalent of a 3rd-level spell.
 
-Skills: Babaus have a +8 racial bonus on Hide, Listen, Move Silently, and Search checks. 
+Skills: Babaus have a +8 racial bonus on Hide, Listen, Move Silently, and Search checks.
 
 
 BALOR
-Size/Type: 	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	20d8+200 (290 hp)
-Initiative: 	+11
-Speed: 	40 ft. (8 squares), fly 90 ft. (good)
-Armor Class: 	35 (–1 size, +7 Dex, +19 natural), touch 16, flat-footed 28
-Base Attack/Grapple: 	+20/+36
-Attack: 	+1 vorpal longsword +33 melee (2d6+8/19–20)
-Full Attack: 	+1 vorpal longsword +31/+26/+21/+16 melee (2d6+8/19–20) and +1 flaming whip +30/+25 melee (1d4+4 plus 1d6 fire plus entangle); or 2 slams +31 melee (1d10+7)
-Space/Reach: 	10 ft./10 ft. (20 ft. with +1 flaming whip)
-Special Attacks: 	Death throes, entangle, spell-like abilities, summon demon, vorpal sword
-Special Qualities: 	Damage reduction 15/cold iron and good, darkvision 60 ft., flaming body, immunity to electricity, fire, and poison, resistance to acid 10 and cold 10, spell resistance 28, telepathy 100 ft., true seeing
-Saves: 	Fort +22, Ref +19, Will +19
-Abilities: 	Str 35, Dex 25, Con 31, Int 24, Wis 24, Cha 26
-Skills: 	Bluff +31, Concentration +33, Diplomacy +35, Disguise +8 (+10 acting), Hide +26, Intimidate +33, Knowledge (any two) +30, Listen +38, Move Silently +30, Search +30, Sense Motive +30, Spellcraft +30 (+32 scrolls), Spot +38, Survival +7 (+9 following tracks), Use Magic Device +31 (+33 scrolls)
-Feats: 	Cleave, Improved Initiative, Improved Two-Weapon Fighting, Power Attack, Quicken Spell-Like Ability (telekinesis), Two-Weapon Fighting, Weapon Focus (longsword)
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or troupe (1 balor, 1 marilith, and 2–5 hezrous)
-Challenge Rating: 	20
-Treasure: 	Standard coins; double goods; standard items, plus +1 vorpal greatsword and +1 flaming whip
-Alignment: 	Always chaotic evil
-Advancement: 	21–30 HD (Large); 31–60 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	20d8+200 (290 hp)
+Initiative:	+11
+Speed:	40 ft. (8 squares), fly 90 ft. (good)
+Armor Class:	35 (–1 size, +7 Dex, +19 natural), touch 16, flat-footed 28
+Base Attack/Grapple:	+20/+36
+Attack:	+1 vorpal longsword +33 melee (2d6+8/19–20)
+Full Attack:	+1 vorpal longsword +31/+26/+21/+16 melee (2d6+8/19–20) and +1 flaming whip +30/+25 melee (1d4+4 plus 1d6 fire plus entangle); or 2 slams +31 melee (1d10+7)
+Space/Reach:	10 ft./10 ft. (20 ft. with +1 flaming whip)
+Special Attacks:	Death throes, entangle, spell-like abilities, summon demon, vorpal sword
+Special Qualities:	Damage reduction 15/cold iron and good, darkvision 60 ft., flaming body, immunity to electricity, fire, and poison, resistance to acid 10 and cold 10, spell resistance 28, telepathy 100 ft., true seeing
+Saves:	Fort +22, Ref +19, Will +19
+Abilities:	Str 35, Dex 25, Con 31, Int 24, Wis 24, Cha 26
+Skills:	Bluff +31, Concentration +33, Diplomacy +35, Disguise +8 (+10 acting), Hide +26, Intimidate +33, Knowledge (any two) +30, Listen +38, Move Silently +30, Search +30, Sense Motive +30, Spellcraft +30 (+32 scrolls), Spot +38, Survival +7 (+9 following tracks), Use Magic Device +31 (+33 scrolls)
+Feats:	Cleave, Improved Initiative, Improved Two-Weapon Fighting, Power Attack, Quicken Spell-Like Ability (telekinesis), Two-Weapon Fighting, Weapon Focus (longsword)
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or troupe (1 balor, 1 marilith, and 2–5 hezrous)
+Challenge Rating:	20
+Treasure:	Standard coins; double goods; standard items, plus +1 vorpal greatsword and +1 flaming whip
+Alignment:	Always chaotic evil
+Advancement:	21–30 HD (Large); 31–60 HD (Huge)
+Level Adjustment:	—
 
 A balor stands about 12 feet tall. Its skin is usually dark red. It weighs about 4,500 pounds.
 
@@ -496,32 +496,32 @@ Round 2: Power word stun.
 
 Round 3: Insanity or telekinesis to incapacitate or repel a dangerous opponent.
 
-Round 4: Teleport or fly away to reestablish range; repeat round 1 and continue. 
+Round 4: Teleport or fly away to reestablish range; repeat round 1 and continue.
 
 
 BEBILITH
-Size/Type: 	Huge Outsider (Chaotic, Extraplanar, Evil)
-Hit Dice: 	12d8+96 (150 hp)
-Initiative: 	+5
-Speed: 	40 ft. (8 squares), climb 20 ft.
-Armor Class: 	22 (–2 size, +1 Dex, +13 natural), touch 9, flat-footed 21
-Base Attack/Grapple: 	+12/+29
-Attack: 	Bite +19 melee (2d6+9 plus poison) or web +11 ranged
-Full Attack: 	Bite +19 melee (2d6+9 plus poison) and 2 claws +14 melee (2d4+4); or web +11 ranged
-Space/Reach: 	15 ft./10 ft.
-Special Attacks: 	Poison, rend armor, web
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., plane shift, scent, telepathy 100 ft.
-Saves: 	Fort +16, Ref +9, Will +9
-Abilities: 	Str 28, Dex 12, Con 26, Int 11, Wis 13, Cha 13
-Skills: 	Climb +24, Diplomacy +3, Hide +16, Jump +28, Listen +16, Move Silently +16, Search +15, Sense Motive +16, Spot +16, Survival +1 (+3 following tracks)
-Feats: 	Cleave, Improved Initiative, Improved Grapple, Power Attack, Track
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	10
-Treasure: 	None
-Alignment: 	Always chaotic evil
-Advancement: 	13–18 HD (Huge); 19–36 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Huge Outsider (Chaotic, Extraplanar, Evil)
+Hit Dice:	12d8+96 (150 hp)
+Initiative:	+5
+Speed:	40 ft. (8 squares), climb 20 ft.
+Armor Class:	22 (–2 size, +1 Dex, +13 natural), touch 9, flat-footed 21
+Base Attack/Grapple:	+12/+29
+Attack:	Bite +19 melee (2d6+9 plus poison) or web +11 ranged
+Full Attack:	Bite +19 melee (2d6+9 plus poison) and 2 claws +14 melee (2d4+4); or web +11 ranged
+Space/Reach:	15 ft./10 ft.
+Special Attacks:	Poison, rend armor, web
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., plane shift, scent, telepathy 100 ft.
+Saves:	Fort +16, Ref +9, Will +9
+Abilities:	Str 28, Dex 12, Con 26, Int 11, Wis 13, Cha 13
+Skills:	Climb +24, Diplomacy +3, Hide +16, Jump +28, Listen +16, Move Silently +16, Search +15, Sense Motive +16, Spot +16, Survival +1 (+3 following tracks)
+Feats:	Cleave, Improved Initiative, Improved Grapple, Power Attack, Track
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	10
+Treasure:	None
+Alignment:	Always chaotic evil
+Advancement:	13–18 HD (Huge); 19–36 HD (Gargantuan)
+Level Adjustment:	—
 
 Bebiliths are enormous, predatory, arachnid demons that hunt other demons. A bebilith has a body the size of a plow horse, with legs spanning more than 14 feet. It weighs more than two tons.
 
@@ -542,32 +542,32 @@ An entangled creature can escape with a DC 24 Escape Artist check or burst the w
 
 Plane Shift (Su): This ability affects only the bebilith. It is otherwise similar to the spell (caster level 12th).
 
-Skills: A bebilith has mottled coloration that gives it a +8 racial bonus on Hide checks. 
+Skills: A bebilith has mottled coloration that gives it a +8 racial bonus on Hide checks.
 
 
 DRETCH
-Size/Type: 	Small Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	2d8+4 (13 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares)
-Armor Class: 	16 (+1 size, +5 natural), touch 11, flat-footed 16
-Base Attack/Grapple: 	+2/–1
-Attack: 	Claw +4 melee (1d6+1)
-Full Attack: 	2 claws +4 melee (1d6+1) and bite +2 melee (1d4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 5/cold iron or good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, telepathy 100 ft.
-Saves: 	Fort +5, Ref +3, Will +3
-Abilities: 	Str 12, Dex 10, Con 14, Int 5, Wis 11, Cha 11
-Skills: 	Hide +9, Listen +5, Move Silently +5, Spot +5, Search +2, Survival +0 (+2 following tracks)
-Feats: 	Multiattack
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary, pair, gang (3–5), crowd (6–15), or mob (10–40)
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always chaotic evil
-Advancement: 	3–6 HD (Small)
-Level Adjustment: 	+2
+Size/Type:	Small Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	2d8+4 (13 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares)
+Armor Class:	16 (+1 size, +5 natural), touch 11, flat-footed 16
+Base Attack/Grapple:	+2/–1
+Attack:	Claw +4 melee (1d6+1)
+Full Attack:	2 claws +4 melee (1d6+1) and bite +2 melee (1d4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, summon demon
+Special Qualities:	Damage reduction 5/cold iron or good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, telepathy 100 ft.
+Saves:	Fort +5, Ref +3, Will +3
+Abilities:	Str 12, Dex 10, Con 14, Int 5, Wis 11, Cha 11
+Skills:	Hide +9, Listen +5, Move Silently +5, Spot +5, Search +2, Survival +0 (+2 following tracks)
+Feats:	Multiattack
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary, pair, gang (3–5), crowd (6–15), or mob (10–40)
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always chaotic evil
+Advancement:	3–6 HD (Small)
+Level Adjustment:	+2
 
 A dretch is about 4 feet tall and weighs about 60 pounds.
 
@@ -582,32 +582,32 @@ Spell-Like Abilities: 1/day—scare (DC 12), stinking cloud (DC 13). Caster leve
 
 Summon Demon (Sp): Once per day a dretch can attempt to summon another dretch with a 35% chance of success. This ability is the equivalent of a 1st-level spell.
 
-Telepathy (Su): Dretches can communicate telepathically with creatures within 100 feet that speak Abyssal. 
+Telepathy (Su): Dretches can communicate telepathically with creatures within 100 feet that speak Abyssal.
 
 
 GLABREZU
-Size/Type: 	Huge Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	12d8+120 (174 hp)
-Initiative: 	+0
-Speed: 	40 ft. (8 squares)
-Armor Class: 	27 (–2 size, +19 natural), touch 8, flat-footed 27
-Base Attack/Grapple: 	+12/+30
-Attack: 	Pincers +20 melee (2d8+10)
-Full Attack: 	2 pincers +20 melee (2d8+10) and 2 claws +18 melee (1d6+5) and bite +18 melee (1d8+5)
-Space/Reach: 	15 ft./15 ft.
-Special Attacks: 	Improved grab, spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 21, telepathy 100 ft., true seeing
-Saves: 	Fort +18, Ref +8, Will +11
-Abilities: 	Str 31, Dex 10, Con 31, Int 16, Wis 16, Cha 20
-Skills: 	Bluff +22, Concentration +25, Diplomacy +9, Disguise +5 (+7 acting), Intimidate +24, Knowledge (any two) +18, Listen +26, Move Silently +18, Search +18, Sense Motive +18, Spellcraft +18, Spot +26, Survival +3 (+5 following tracks)
-Feats: 	Cleave, Great Cleave, Multiattack, Persuasive, Power Attack
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or troupe (1 glabrezu, 1 succubus, and 2–5 vrocks)
-Challenge Rating: 	13
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always chaotic evil
-Advancement: 	13–18 HD (Huge); 19–36 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Huge Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	12d8+120 (174 hp)
+Initiative:	+0
+Speed:	40 ft. (8 squares)
+Armor Class:	27 (–2 size, +19 natural), touch 8, flat-footed 27
+Base Attack/Grapple:	+12/+30
+Attack:	Pincers +20 melee (2d8+10)
+Full Attack:	2 pincers +20 melee (2d8+10) and 2 claws +18 melee (1d6+5) and bite +18 melee (1d8+5)
+Space/Reach:	15 ft./15 ft.
+Special Attacks:	Improved grab, spell-like abilities, summon demon
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 21, telepathy 100 ft., true seeing
+Saves:	Fort +18, Ref +8, Will +11
+Abilities:	Str 31, Dex 10, Con 31, Int 16, Wis 16, Cha 20
+Skills:	Bluff +22, Concentration +25, Diplomacy +9, Disguise +5 (+7 acting), Intimidate +24, Knowledge (any two) +18, Listen +26, Move Silently +18, Search +18, Sense Motive +18, Spellcraft +18, Spot +26, Survival +3 (+5 following tracks)
+Feats:	Cleave, Great Cleave, Multiattack, Persuasive, Power Attack
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or troupe (1 glabrezu, 1 succubus, and 2–5 vrocks)
+Challenge Rating:	13
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always chaotic evil
+Advancement:	13–18 HD (Huge); 19–36 HD (Gargantuan)
+Level Adjustment:	—
 
 Like succubi, glabrezu tempt victims into ruin, but they lure their prey with power or wealth rather than passion.
 
@@ -628,32 +628,32 @@ Summon Demon (Sp): Once per day a glabrezu can attempt to summon 4d10 dretches o
 
 True Seeing (Su): Glabrezu continuously use true seeing as the spell (caster level 14th).
 
-Skills: Glabrezu have a +8 racial bonus on Listen and Spot checks. 
+Skills: Glabrezu have a +8 racial bonus on Listen and Spot checks.
 
 
 HEZROU
-Size/Type: 	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	10d8+93 (138 hp)
-Initiative: 	+0
-Speed: 	30 ft. (6 squares)
-Armor Class: 	23 (–1 size, +14 natural), touch 9, flat-footed 23
-Base Attack/Grapple: 	+10/+19
-Attack: 	Bite +14 melee (4d4+5)
-Full Attack: 	Bite +14 melee (4d4+5) and 2 claws +9 melee (1d8+2)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Spell-like abilities, stench, improved grab, summon demon
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 19, telepathy 100 ft.
-Saves: 	Fort +16, Ref +7, Will +9
-Abilities: 	Str 21, Dex 10, Con 29, Int 14, Wis 14, Cha 18
-Skills: 	Climb +18, Concentration +22, Hide +13, Escape Artist +13, Intimidate +17, Listen +23, Move Silently +13, Search +15, Spellcraft +15, Spot +23, Survival +2 (+4 following tracks), Use Rope +0 (+2 with bindings)
-Feats: 	Blind Fight, Cleave, Power Attack, Toughness
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or gang (2–4)
-Challenge Rating: 	11
-Treasure: 	Standard
-Alignment: 	Always chaotic evil
-Advancement: 	11–15 HD (Large); 16–30 HD (Huge)
-Level Adjustment: 	+9
+Size/Type:	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	10d8+93 (138 hp)
+Initiative:	+0
+Speed:	30 ft. (6 squares)
+Armor Class:	23 (–1 size, +14 natural), touch 9, flat-footed 23
+Base Attack/Grapple:	+10/+19
+Attack:	Bite +14 melee (4d4+5)
+Full Attack:	Bite +14 melee (4d4+5) and 2 claws +9 melee (1d8+2)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Spell-like abilities, stench, improved grab, summon demon
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 19, telepathy 100 ft.
+Saves:	Fort +16, Ref +7, Will +9
+Abilities:	Str 21, Dex 10, Con 29, Int 14, Wis 14, Cha 18
+Skills:	Climb +18, Concentration +22, Hide +13, Escape Artist +13, Intimidate +17, Listen +23, Move Silently +13, Search +15, Spellcraft +15, Spot +23, Survival +2 (+4 following tracks), Use Rope +0 (+2 with bindings)
+Feats:	Blind Fight, Cleave, Power Attack, Toughness
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or gang (2–4)
+Challenge Rating:	11
+Treasure:	Standard
+Alignment:	Always chaotic evil
+Advancement:	11–15 HD (Large); 16–30 HD (Huge)
+Level Adjustment:	+9
 
 A hezrou can walk both upright and on all fours, but it always fights standing up
 
@@ -672,32 +672,32 @@ Stench (Ex): A hezrou’s skin produces a foul-smelling, toxic liquid whenever i
 
 Summon Demon (Sp): Once per day a hezrou can attempt to summon 4d10 dretches or another hezrou with a 35% chance of success. This ability is the equivalent of a 4th-level spell.
 
-Skills: Hezrous have a +8 racial bonus on Listen and Spot checks. 
+Skills: Hezrous have a +8 racial bonus on Listen and Spot checks.
 
 
 MARILITH
-Size/Type: 	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	16d8+144 (216 hp)
-Initiative: 	+4
-Speed: 	40 ft. (8 squares)
-Armor Class: 	29 (–1 size, +4 Dex, +16 natural), touch 13, flat-footed 25
-Base Attack/Grapple: 	+16/+29
-Attack: 	Longsword +25 melee (2d6+9/19–20) or slam +24 melee (1d8+9) or tail slap +24 melee (4d6+9)
-Full Attack: 	Primary longsword +25/+20/+15/+10 melee (2d6+9/19–20) and 5 longswords +25 melee (2d6+4/19–20) and tail slap +22 melee (4d6+4); or 6 slams +24 melee (1d8+9) and tail slap +22 melee (4d6+4)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Constrict 4d6+13, improved grab, spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 10/good and cold iron, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 25, telepathy 100 ft.
-Saves: 	Fort +19, Ref +14, Will +14
-Abilities: 	Str 29, Dex 19, Con 29, Int 18, Wis 18, Cha 24
-Skills: 	Bluff +26, Concentration +28, Diplomacy +30, Disguise +7 (+9 acting), Hide +19, Intimidate +28, Listen +31, Move Silently +23, Search 23, Sense Motive +23, Spellcraft +23 (+25 scrolls), Spot +31, Survival +4 (+6 following tracks), Use Magic Device +26 (+28 scrolls)
-Feats: 	Combat Expertise, Combat Reflexes, Multiattack, Multiweapon Fighting, Power Attack, Weapon Focus (longsword)
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or pair
-Challenge Rating: 	17
-Treasure: 	Standard coins; double goods; standard items, plus 1d4 magic weapons
-Alignment: 	Always chaotic evil
-Advancement: 	17–20 HD (Large); 21–48 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	16d8+144 (216 hp)
+Initiative:	+4
+Speed:	40 ft. (8 squares)
+Armor Class:	29 (–1 size, +4 Dex, +16 natural), touch 13, flat-footed 25
+Base Attack/Grapple:	+16/+29
+Attack:	Longsword +25 melee (2d6+9/19–20) or slam +24 melee (1d8+9) or tail slap +24 melee (4d6+9)
+Full Attack:	Primary longsword +25/+20/+15/+10 melee (2d6+9/19–20) and 5 longswords +25 melee (2d6+4/19–20) and tail slap +22 melee (4d6+4); or 6 slams +24 melee (1d8+9) and tail slap +22 melee (4d6+4)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Constrict 4d6+13, improved grab, spell-like abilities, summon demon
+Special Qualities:	Damage reduction 10/good and cold iron, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 25, telepathy 100 ft.
+Saves:	Fort +19, Ref +14, Will +14
+Abilities:	Str 29, Dex 19, Con 29, Int 18, Wis 18, Cha 24
+Skills:	Bluff +26, Concentration +28, Diplomacy +30, Disguise +7 (+9 acting), Hide +19, Intimidate +28, Listen +31, Move Silently +23, Search 23, Sense Motive +23, Spellcraft +23 (+25 scrolls), Spot +31, Survival +4 (+6 following tracks), Use Magic Device +26 (+28 scrolls)
+Feats:	Combat Expertise, Combat Reflexes, Multiattack, Multiweapon Fighting, Power Attack, Weapon Focus (longsword)
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or pair
+Challenge Rating:	17
+Treasure:	Standard coins; double goods; standard items, plus 1d4 magic weapons
+Alignment:	Always chaotic evil
+Advancement:	17–20 HD (Large); 21–48 HD (Huge)
+Level Adjustment:	—
 
 A marilith usually holds a longsword in each of its six hands and wears many bangles and jewels.
 
@@ -720,32 +720,32 @@ True Seeing (Su): Mariliths continuously use this ability, as the spell (caster 
 
 Skills: Mariliths have a +8 racial bonus on Listen and Spot checks.
 
-Feats: In combination with its natural abilities, a marilith’s Multiweapon Fighting feat allows it to attack with all its arms at no penalty. 
+Feats: In combination with its natural abilities, a marilith’s Multiweapon Fighting feat allows it to attack with all its arms at no penalty.
 
 
 NALFESHNEE
-Size/Type: 	Huge Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	14d8+112 (175 hp)
-Initiative: 	+1
-Speed: 	30 ft. (6 squares), fly 40 ft. (poor)
-Armor Class: 	27 (–2 size, +1 Dex, +18 natural), touch 9, flat-footed 26
-Base Attack/Grapple: 	+14/+29
-Attack: 	Bite +20 melee (2d8+7)
-Full Attack: 	Bite +20 melee (2d8+7) and 2 claws +17 melee (1d8+3)
-Space/Reach: 	15 ft./15 ft.
-Special Attacks: 	Smite, spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 22, telepathy 100 ft., true seeing
-Saves: 	Fort +17, Ref +10, Will +15
-Abilities: 	Str 25, Dex 13, Con 27, Int 22, Wis 22, Cha 20
-Skills: 	Bluff +22, Concentration +25, Diplomacy +26, Disguise +5 (+7 acting), Hide +10, Intimidate +22, Knowledge (arcana) +23, Listen +31, Move Silently +18, Search +23, Sense Motive +23, Spellcraft +25 (+27 scrolls), Spot +31, Survival +6 (+8 following tracks), Use Magic Device +22 (+24 scrolls)
-Feats: 	Cleave, Improved Bull Rush, Multiattack, Power Attack, Weapon Focus (bite)
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary or troupe (1 nalfeshnee, 1 hezrou, and 2–5 vrocks)
-Challenge Rating: 	14
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always chaotic evil
-Advancement: 	15–20 HD (Huge); 21–42 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Huge Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	14d8+112 (175 hp)
+Initiative:	+1
+Speed:	30 ft. (6 squares), fly 40 ft. (poor)
+Armor Class:	27 (–2 size, +1 Dex, +18 natural), touch 9, flat-footed 26
+Base Attack/Grapple:	+14/+29
+Attack:	Bite +20 melee (2d8+7)
+Full Attack:	Bite +20 melee (2d8+7) and 2 claws +17 melee (1d8+3)
+Space/Reach:	15 ft./15 ft.
+Special Attacks:	Smite, spell-like abilities, summon demon
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 22, telepathy 100 ft., true seeing
+Saves:	Fort +17, Ref +10, Will +15
+Abilities:	Str 25, Dex 13, Con 27, Int 22, Wis 22, Cha 20
+Skills:	Bluff +22, Concentration +25, Diplomacy +26, Disguise +5 (+7 acting), Hide +10, Intimidate +22, Knowledge (arcana) +23, Listen +31, Move Silently +18, Search +23, Sense Motive +23, Spellcraft +25 (+27 scrolls), Spot +31, Survival +6 (+8 following tracks), Use Magic Device +22 (+24 scrolls)
+Feats:	Cleave, Improved Bull Rush, Multiattack, Power Attack, Weapon Focus (bite)
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary or troupe (1 nalfeshnee, 1 hezrou, and 2–5 vrocks)
+Challenge Rating:	14
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always chaotic evil
+Advancement:	15–20 HD (Huge); 21–42 HD (Gargantuan)
+Level Adjustment:	—
 
 A nalfeshnee can fly despite its small wings.
 
@@ -764,32 +764,32 @@ Summon Demon (Sp): Twice per day a nalfeshnee can attempt to summon 1d4 vrocks, 
 
 True Seeing (Su): Nalfeshnees continuously use true seeing, as the spell (caster level 14th).
 
-Skills: Nalfeshnees have a +8 racial bonus on Listen and Spot checks. 
+Skills: Nalfeshnees have a +8 racial bonus on Listen and Spot checks.
 
 
 QUASIT
-Size/Type: 	Tiny Outsider (Chaotic, Extraplanar, Evil)
-Hit Dice: 	3d8 (13 hp)
-Initiative: 	+7
-Speed: 	20 ft. (4 squares), fly 50 ft. (perfect)
-Armor Class: 	18 (+2 size, +3 Dex, +3 natural), touch 15, flat-footed 15
-Base Attack/Grapple: 	+3/–6
-Attack: 	Claw +8 melee (1d3–1 plus poison)
-Full Attack: 	2 claws +8 melee (1d3–1 plus poison) and bite +3 melee (1d4–1)
-Space/Reach: 	2-1/2 ft./0 ft.
-Special Attacks: 	Poison, spell-like abilities
-Special Qualities: 	Alternate form, damage reduction 5/cold iron or good, darkvision 60 ft., fast healing 2, immunity to poison, resistance to fire 10
-Saves: 	Fort +3, Ref +6, Will +4
-Abilities: 	Str 8, Dex 17, Con 10, Int 10, Wis 12, Cha 10
-Skills: 	Bluff +6, Diplomacy +2, Disguise +0 (+2 acting), Hide +17, Intimidate +2, Knowledge (any one) +6, Listen +7, Move Silently +9, Search +6, Spellcraft +6, Spot +6
-Feats: 	Improved Initiative, Weapon Finesse
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always chaotic evil
-Advancement: 	4–6 HD (Tiny)
-Level Adjustment: 	— (Improved Familiar)
+Size/Type:	Tiny Outsider (Chaotic, Extraplanar, Evil)
+Hit Dice:	3d8 (13 hp)
+Initiative:	+7
+Speed:	20 ft. (4 squares), fly 50 ft. (perfect)
+Armor Class:	18 (+2 size, +3 Dex, +3 natural), touch 15, flat-footed 15
+Base Attack/Grapple:	+3/–6
+Attack:	Claw +8 melee (1d3–1 plus poison)
+Full Attack:	2 claws +8 melee (1d3–1 plus poison) and bite +3 melee (1d4–1)
+Space/Reach:	2-1/2 ft./0 ft.
+Special Attacks:	Poison, spell-like abilities
+Special Qualities:	Alternate form, damage reduction 5/cold iron or good, darkvision 60 ft., fast healing 2, immunity to poison, resistance to fire 10
+Saves:	Fort +3, Ref +6, Will +4
+Abilities:	Str 8, Dex 17, Con 10, Int 10, Wis 12, Cha 10
+Skills:	Bluff +6, Diplomacy +2, Disguise +0 (+2 acting), Hide +17, Intimidate +2, Knowledge (any one) +6, Listen +7, Move Silently +9, Search +6, Spellcraft +6, Spot +6
+Feats:	Improved Initiative, Weapon Finesse
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always chaotic evil
+Advancement:	4–6 HD (Tiny)
+Level Adjustment:	— (Improved Familiar)
 
 In its natural form, a quasit stands about 1-1/2 feet tall and weighs about 8 pounds.
 
@@ -808,32 +808,32 @@ The save DCs are Charisma-based.
 
 Once per week a quasit can use commune to ask six questions. The ability otherwise works as the spell (caster level 12th).
 
-Alternate Form (Su): A quasit can assume another form at will as a standard action. Each quasit can assume one or two forms from the following list: bat, Small or Medium monstrous centipede, toad, and wolf. 
+Alternate Form (Su): A quasit can assume another form at will as a standard action. Each quasit can assume one or two forms from the following list: bat, Small or Medium monstrous centipede, toad, and wolf.
 
 
 RETRIEVER
-Size/Type: 	Huge Construct (Extraplanar)
-Hit Dice: 	10d10+80 (135 hp)
-Initiative: 	+3
-Speed: 	50 ft. (10 squares)
-Armor Class: 	21 (–2 size, +3 Dex, +10 natural), touch 11, flat-footed 18
-Base Attack/Grapple: 	+7/+25
-Attack: 	Claw +15 melee (2d6+10) and eye ray +8 ranged touch
-Full Attack: 	4 claws +15 melee (2d6+10) and bite +10 melee (1d8+5) and eye ray +8 ranged touch
-Space/Reach: 	15 ft./10 ft.
-Special Attacks: 	Eye rays, find target, improved grab
-Special Qualities: 	Construct traits, darkvision 60 ft., fast healing 5, low-light vision
-Saves: 	Fort +3, Ref +6, Will +3
-Abilities: 	Str 31, Dex 17, Con —, Int —, Wis 11, Cha 1
-Skills: 	—
-Feats: 	—
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	11
-Treasure: 	None
-Alignment: 	Always chaotic evil
-Advancement: 	11–15 HD (Huge); 16–30 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Huge Construct (Extraplanar)
+Hit Dice:	10d10+80 (135 hp)
+Initiative:	+3
+Speed:	50 ft. (10 squares)
+Armor Class:	21 (–2 size, +3 Dex, +10 natural), touch 11, flat-footed 18
+Base Attack/Grapple:	+7/+25
+Attack:	Claw +15 melee (2d6+10) and eye ray +8 ranged touch
+Full Attack:	4 claws +15 melee (2d6+10) and bite +10 melee (1d8+5) and eye ray +8 ranged touch
+Space/Reach:	15 ft./10 ft.
+Special Attacks:	Eye rays, find target, improved grab
+Special Qualities:	Construct traits, darkvision 60 ft., fast healing 5, low-light vision
+Saves:	Fort +3, Ref +6, Will +3
+Abilities:	Str 31, Dex 17, Con —, Int —, Wis 11, Cha 1
+Skills:	—
+Feats:	—
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	11
+Treasure:	None
+Alignment:	Always chaotic evil
+Advancement:	11–15 HD (Huge); 16–30 HD (Gargantuan)
+Level Adjustment:	—
 
 A retriever specializes in recovering lost or desired objects, runaway slaves, and enemies and bringing them back to its master. A retriever has a body the size of an ox, with legs spanning more than 14 feet. It weighs about 6,500 pounds.
 COMBAT
@@ -856,32 +856,32 @@ Find Target (Sp): When ordered to find an item or a creature, a retriever does s
 
 The being giving the order must have seen (or must have an item belonging to) the creature to be found, or must have touched the object to be located. This ability is the equivalent of an 8th-level spell.
 
-Improved Grab (Ex): To use this ability, a retriever must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and grips the opponent fast in its mouth. This is the method by which it usually “retrieves” things. 
+Improved Grab (Ex): To use this ability, a retriever must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and grips the opponent fast in its mouth. This is the method by which it usually “retrieves” things.
 
 
 SUCCUBUS
-Size/Type: 	Medium Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	6d8+6 (33 hp)
-Initiative: 	+1
-Speed: 	30 ft. (6 squares), fly 50 ft. (average)
-Armor Class: 	20 (+1 Dex, +9 natural), touch 11, flat-footed 19
-Base Attack/Grapple: 	+6/+7
-Attack: 	Claw +7 melee (1d6+1)
-Full Attack: 	2 claws +7 melee (1d6+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Energy drain, spell-like abilities, summon demon
-Special Qualities: 	Damage reduction 10/cold iron or good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 18, telepathy 100 ft., tongues
-Saves: 	Fort +6, Ref +6, Will +7
-Abilities: 	Str 13, Dex 13, Con 13, Int 16, Wis 14, Cha 26
-Skills: 	Bluff +19, Concentration +10, Diplomacy +12, Disguise +17* (+19 acting), Escape Artist +10, Hide +10, Intimidate +19, Knowledge (any one) +12, Listen +19, Move Silently +10, Search +12, Spot +19, Survival +2 (+4 following tracks), Use Rope +1 (+3 with bindings)
-Feats: 	Dodge, Mobility, Persuasive
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	7
-Treasure: 	Standard
-Alignment: 	Always chaotic evil
-Advancement: 	7–12 HD (Medium)
-Level Adjustment: 	+6
+Size/Type:	Medium Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	6d8+6 (33 hp)
+Initiative:	+1
+Speed:	30 ft. (6 squares), fly 50 ft. (average)
+Armor Class:	20 (+1 Dex, +9 natural), touch 11, flat-footed 19
+Base Attack/Grapple:	+6/+7
+Attack:	Claw +7 melee (1d6+1)
+Full Attack:	2 claws +7 melee (1d6+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Energy drain, spell-like abilities, summon demon
+Special Qualities:	Damage reduction 10/cold iron or good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 18, telepathy 100 ft., tongues
+Saves:	Fort +6, Ref +6, Will +7
+Abilities:	Str 13, Dex 13, Con 13, Int 16, Wis 14, Cha 26
+Skills:	Bluff +19, Concentration +10, Diplomacy +12, Disguise +17* (+19 acting), Escape Artist +10, Hide +10, Intimidate +19, Knowledge (any one) +12, Listen +19, Move Silently +10, Search +12, Spot +19, Survival +2 (+4 following tracks), Use Rope +1 (+3 with bindings)
+Feats:	Dodge, Mobility, Persuasive
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	7
+Treasure:	Standard
+Alignment:	Always chaotic evil
+Advancement:	7–12 HD (Medium)
+Level Adjustment:	+6
 
 A succubus is 6 feet tall in its natural form and weighs about 125 pounds.
 COMBAT
@@ -902,32 +902,32 @@ Change Shape (Su): A succubus can assume the form of any Small or Medium humanoi
 
 Skills: Succubi have a +8 racial bonus on Listen and Spot checks.
 
-*While using her change shape ability, a succubus gains a +10 circumstance bonus on Disguise checks. 
+*While using her change shape ability, a succubus gains a +10 circumstance bonus on Disguise checks.
 
 
 VROCK
-Size/Type: 	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
-Hit Dice: 	10d8+70 (115 hp)
-Initiative: 	+2
-Speed: 	30 ft. (6 squares), fly 50 ft. (average)
-Armor Class: 	22 (–1 size, +2 Dex, +11 natural), touch 11, flat-footed 20
-Base Attack/Grapple: 	+10/+20
-Attack: 	Claw +15 melee (2d6+6)
-Full Attack: 	2 claws +15 melee (2d6+6) and bite +13 melee (1d8+3) and 2 talons +13 melee (1d6+3)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Dance of ruin, spell-like abilities, spores, stunning screech, summon demon
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 17, telepathy 100 ft.
-Saves: 	Fort +14, Ref +9, Will +10
-Abilities: 	Str 23, Dex 15, Con 25, Int 14, Wis 16, Cha 16
-Skills: 	Concentration +20, Diplomacy +5, Hide +11, Intimidate +16, Knowledge (any one) +15, Listen +24, Move Silently +15, Search +15, Sense Motive +16, Spellcraft +15, Spot +24, Survival +3 (+5 following tracks)
-Feats: 	Cleave, Combat Reflexes, Multiattack, Power Attack
-Environment: 	A chaotic evil-aligned plane
-Organization: 	Solitary, pair, gang (3–5), or squad (6–10)
-Challenge Rating: 	9
-Treasure: 	Standard
-Alignment: 	Always chaotic evil
-Advancement: 	11–14 HD (Large); 15–30 HD (Huge)
-Level Adjustment: 	+8
+Size/Type:	Large Outsider (Chaotic, Demon, Extraplanar, Evil)
+Hit Dice:	10d8+70 (115 hp)
+Initiative:	+2
+Speed:	30 ft. (6 squares), fly 50 ft. (average)
+Armor Class:	22 (–1 size, +2 Dex, +11 natural), touch 11, flat-footed 20
+Base Attack/Grapple:	+10/+20
+Attack:	Claw +15 melee (2d6+6)
+Full Attack:	2 claws +15 melee (2d6+6) and bite +13 melee (1d8+3) and 2 talons +13 melee (1d6+3)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Dance of ruin, spell-like abilities, spores, stunning screech, summon demon
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to electricity and poison, resistance to acid 10, cold 10, and fire 10, spell resistance 17, telepathy 100 ft.
+Saves:	Fort +14, Ref +9, Will +10
+Abilities:	Str 23, Dex 15, Con 25, Int 14, Wis 16, Cha 16
+Skills:	Concentration +20, Diplomacy +5, Hide +11, Intimidate +16, Knowledge (any one) +15, Listen +24, Move Silently +15, Search +15, Sense Motive +16, Spellcraft +15, Spot +24, Survival +3 (+5 following tracks)
+Feats:	Cleave, Combat Reflexes, Multiattack, Power Attack
+Environment:	A chaotic evil-aligned plane
+Organization:	Solitary, pair, gang (3–5), or squad (6–10)
+Challenge Rating:	9
+Treasure:	Standard
+Alignment:	Always chaotic evil
+Advancement:	11–14 HD (Large); 15–30 HD (Huge)
+Level Adjustment:	+8
 
 A vrock is about 8 feet tall and weighs about 500 pounds.
 COMBAT
@@ -948,7 +948,7 @@ Stunning Screech (Su): Once per hour a vrock can emit a piercing screech. All cr
 
 Summon Demon (Sp): Once per day a vrock can attempt to summon 2d10 dretches or another vrock with a 35% chance of success. This ability is the equivalent of a 3rd-level spell.
 
-Skills: Vrocks have a +8 racial bonus on Listen and Spot checks. 
+Skills: Vrocks have a +8 racial bonus on Listen and Spot checks.
 
 
 Devil
@@ -968,28 +968,28 @@ Most devils possesses the following traits (unless otherwise noted in a creature
 
 
 BARBED DEVIL (HAMATULA)
-Size/Type: 	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	12d8+72 (126 hp)
-Initiative: 	+6
-Speed: 	30 ft. (6 squares)
-Armor Class: 	29 (+6 Dex, +13 natural), touch 16, flat-footed 23
-Base Attack/Grapple: 	+12/+22
-Attack: 	Claw +18 melee (2d8+6 plus fear)
-Full Attack: 	2 claws +18 melee (2d8+6 plus fear)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Fear, improved grab, impale 3d8+9, summon devil
-Special Qualities: 	Barbed defense, damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 23, spell-like abilities, telepathy 100 ft.
-Saves: 	Fort +14, Ref +14, Will +12
-Abilities: 	Str 23, Dex 23, Con 23, Int 12, Wis 14, Cha 18
-Skills: 	Concentration +21, Diplomacy +6, Hide +21, Intimidate +19, Knowledge (any one) +16, Listen +19, Move Silently +21, Search +16, Sense Motive +17, Spot +19, Survival +2 (+4 following tracks)
-Feats: 	Alertness, Cleave, Improved Grapple, Iron Will, Power Attack
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, pair, team (3–5), or squad (6–10)
-Challenge Rating: 	11
-Treasure: 	Standard
-Alignment: 	Always lawful evil
-Advancement: 	13–24 (Medium); 25–36 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	12d8+72 (126 hp)
+Initiative:	+6
+Speed:	30 ft. (6 squares)
+Armor Class:	29 (+6 Dex, +13 natural), touch 16, flat-footed 23
+Base Attack/Grapple:	+12/+22
+Attack:	Claw +18 melee (2d8+6 plus fear)
+Full Attack:	2 claws +18 melee (2d8+6 plus fear)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Fear, improved grab, impale 3d8+9, summon devil
+Special Qualities:	Barbed defense, damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 23, spell-like abilities, telepathy 100 ft.
+Saves:	Fort +14, Ref +14, Will +12
+Abilities:	Str 23, Dex 23, Con 23, Int 12, Wis 14, Cha 18
+Skills:	Concentration +21, Diplomacy +6, Hide +21, Intimidate +19, Knowledge (any one) +16, Listen +19, Move Silently +21, Search +16, Sense Motive +17, Spot +19, Survival +2 (+4 following tracks)
+Feats:	Alertness, Cleave, Improved Grapple, Iron Will, Power Attack
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, pair, team (3–5), or squad (6–10)
+Challenge Rating:	11
+Treasure:	Standard
+Alignment:	Always lawful evil
+Advancement:	13–24 (Medium); 25–36 HD (Large)
+Level Adjustment:	—
 
 A barbed devil is about 7 feet tall and weighs about 300 pounds.
 COMBAT
@@ -1010,32 +1010,32 @@ Summon Devil (Sp): Once per day a barbed devil can attempt to summon 1d6 bearded
 
 Barbed Defense (Su): Any creature striking a barbed devil with handheld weapons or natural weapons takes 1d8+6 points of piercing and slashing damage from the devil’s barbs. Note that weapons with exceptional reach, such as longspears, do not endanger their users in this way.
 
-Spell-Like Abilities: At will—greater teleport (self plus 50 pounds of objects only), hold person (DC 16), major image (DC 17), scorching ray (2 rays only). 1/day—order’s wrath (DC 18), unholy blight (DC 18). Caster level 12th. The save DCs are Charisma-based. 
+Spell-Like Abilities: At will—greater teleport (self plus 50 pounds of objects only), hold person (DC 16), major image (DC 17), scorching ray (2 rays only). 1/day—order’s wrath (DC 18), unholy blight (DC 18). Caster level 12th. The save DCs are Charisma-based.
 
 
 BEARDED DEVIL (BARBAZU)
-Size/Type: 	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	6d8+18 (45 hp)
-Initiative: 	+6
-Speed: 	40 ft. (8 squares)
-Armor Class: 	19 (+2 Dex, +7 natural), touch 12, flat-footed 17
-Base Attack/Grapple: 	+6/+8
-Attack: 	Glaive +9 melee (1d10+3 plus infernal wound) or claw +8 melee (1d6+2)
-Full Attack: 	Glaive +9/+4 melee (1d10+3 plus infernal wound) or 2 claws +8 melee (1d6+2)
-Space/Reach: 	5 ft./5 ft. (10 ft. with glaive)
-Special Attacks: 	Infernal wound, beard, battle frenzy, summon devil
-Special Qualities: 	Damage reduction 5/silver or good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 17, telepathy 100 ft.
-Saves: 	Fort +8, Ref +7, Will +5
-Abilities: 	Str 15, Dex 15, Con 17, Int 6, Wis 10, Cha 10
-Skills: 	Climb +11, Diplomacy +2, Hide +11, Listen +9, Move Silently +9, Sense Motive +9, Spot +9
-Feats: 	Improved Initiative, Power Attack, Weapon Focus (glaive)
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, pair, team (3–5), or squad (6–10)
-Challenge Rating: 	5
-Treasure: 	Standard
-Alignment: 	Always lawful evil
-Advancement: 	7–9 HD (Medium); 10–18 HD (Large)
-Level Adjustment: 	+6
+Size/Type:	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	6d8+18 (45 hp)
+Initiative:	+6
+Speed:	40 ft. (8 squares)
+Armor Class:	19 (+2 Dex, +7 natural), touch 12, flat-footed 17
+Base Attack/Grapple:	+6/+8
+Attack:	Glaive +9 melee (1d10+3 plus infernal wound) or claw +8 melee (1d6+2)
+Full Attack:	Glaive +9/+4 melee (1d10+3 plus infernal wound) or 2 claws +8 melee (1d6+2)
+Space/Reach:	5 ft./5 ft. (10 ft. with glaive)
+Special Attacks:	Infernal wound, beard, battle frenzy, summon devil
+Special Qualities:	Damage reduction 5/silver or good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 17, telepathy 100 ft.
+Saves:	Fort +8, Ref +7, Will +5
+Abilities:	Str 15, Dex 15, Con 17, Int 6, Wis 10, Cha 10
+Skills:	Climb +11, Diplomacy +2, Hide +11, Listen +9, Move Silently +9, Sense Motive +9, Spot +9
+Feats:	Improved Initiative, Power Attack, Weapon Focus (glaive)
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, pair, team (3–5), or squad (6–10)
+Challenge Rating:	5
+Treasure:	Standard
+Alignment:	Always lawful evil
+Advancement:	7–9 HD (Medium); 10–18 HD (Large)
+Level Adjustment:	+6
 
 Every bearded devil carries a sawtoothed glaive.
 
@@ -1056,32 +1056,32 @@ Beard (Ex): If a bearded devil hits a single opponent with both claw attacks, it
 
 Battle Frenzy (Ex): Twice per day, a bearded devil can work itself into a battle frenzy similar to the barbarian’s rage (+4 Strength, +4 Constitution, +2 morale bonus on Will saves, –2 AC penalty). The frenzy lasts for 6 rounds, and the bearded devil suffers no ill effects afterward.
 
-Summon Devil (Sp): Once per day a bearded devil can attempt to summon 2d10 lemures with a 50% chance of success, or another bearded devil with a 35% chance of success. This ability is the equivalent of a 3rd-level spell. 
+Summon Devil (Sp): Once per day a bearded devil can attempt to summon 2d10 lemures with a 50% chance of success, or another bearded devil with a 35% chance of success. This ability is the equivalent of a 3rd-level spell.
 
 
 BONE DEVIL (OSYLUTH)
-Size/Type: 	Large Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	10d8+50 (95 hp)
-Initiative: 	+9
-Speed: 	40 ft. (8 squares)
-Armor Class: 	25 (–1 size, +5 Dex, +11 natural), touch 14, flat-footed 20
-Base Attack/Grapple: 	+10/+19
-Attack: 	Bite +14 melee (1d8+5)
-Full Attack: 	Bite +14 melee (1d8+5) and 2 claws +12 melee (1d4+2) and sting +12 melee (3d4+2 plus poison)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Spell-like abilities, fear aura, poison, summon devil
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 21, telepathy 100 ft.
-Saves: 	Fort +12, Ref +12, Will +11
-Abilities: 	Str 21, Dex 21, Con 21, Int 14, Wis 14, Cha 14
-Skills: 	Bluff +15, Concentration +18, Diplomacy +6, Disguise +2 (+4 acting), Hide +14, Intimidate +17, Knowledge (any one) +15, Listen +17, Move Silently +18, Search +15, Sense Motive +15, Spot +17, Survival +2 (+4 following tracks)
-Feats: 	Alertness, Improved Initiative, Iron Will, Multiattack
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, team (2–4), or squad (6–10)
-Challenge Rating: 	9
-Treasure: 	Standard
-Alignment: 	Always lawful evil
-Advancement: 	11–20 HD (Large); 21–30 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	10d8+50 (95 hp)
+Initiative:	+9
+Speed:	40 ft. (8 squares)
+Armor Class:	25 (–1 size, +5 Dex, +11 natural), touch 14, flat-footed 20
+Base Attack/Grapple:	+10/+19
+Attack:	Bite +14 melee (1d8+5)
+Full Attack:	Bite +14 melee (1d8+5) and 2 claws +12 melee (1d4+2) and sting +12 melee (3d4+2 plus poison)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Spell-like abilities, fear aura, poison, summon devil
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 21, telepathy 100 ft.
+Saves:	Fort +12, Ref +12, Will +11
+Abilities:	Str 21, Dex 21, Con 21, Int 14, Wis 14, Cha 14
+Skills:	Bluff +15, Concentration +18, Diplomacy +6, Disguise +2 (+4 acting), Hide +14, Intimidate +17, Knowledge (any one) +15, Listen +17, Move Silently +18, Search +15, Sense Motive +15, Spot +17, Survival +2 (+4 following tracks)
+Feats:	Alertness, Improved Initiative, Iron Will, Multiattack
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, team (2–4), or squad (6–10)
+Challenge Rating:	9
+Treasure:	Standard
+Alignment:	Always lawful evil
+Advancement:	11–20 HD (Large); 21–30 HD (Huge)
+Level Adjustment:	—
 
 Bone devils stand about 9 feet tall and weigh about 500 pounds.
 COMBAT
@@ -1096,32 +1096,32 @@ Poison (Ex): Injury, Fortitude DC 20, initial damage 1d6 Str, secondary damage 2
 
 Spell-Like Abilities: At will—greater teleport (self plus 50 pounds of objects only), dimensional anchor, fly, invisibility (self only), major image (DC 15), wall of ice. Caster level 12th. The save DC is Charisma-based.
 
-Summon Devil (Sp): Once per day a bone devil can attempt to summon 2d10 lemures with a 50% chance of success, or another bone devil with a 35% chance of success. This ability is the equivalent of a 4th-level spell. 
+Summon Devil (Sp): Once per day a bone devil can attempt to summon 2d10 lemures with a 50% chance of success, or another bone devil with a 35% chance of success. This ability is the equivalent of a 4th-level spell.
 
 
 CHAIN DEVIL (KYTON)
-Size/Type: 	Medium Outsider (Evil, Extraplanar, Lawful)
-Hit Dice: 	8d8+16 (52 hp)
-Initiative: 	+6
-Speed: 	30 ft. (6 squares)
-Armor Class: 	20 (+2 Dex, +8 natural), touch 12, flat-footed 18
-Base Attack/Grapple: 	+8/+10
-Attack: 	Chain +10 melee (2d4+2/19–20)
-Full Attack: 	2 chains +10 melee (2d4+2/19–20)
-Space/Reach: 	5 ft./5 ft. (10 ft. with chains)
-Special Attacks: 	Dancing chains, unnerving gaze
-Special Qualities: 	Damage reduction 5/silver or good, darkvision 60 ft., immunity to cold, regeneration 2, spell resistance 18
-Saves: 	Fort +8, Ref +8, Will +6
-Abilities: 	Str 15, Dex 15, Con 15, Int 6, Wis 10, Cha 12
-Skills: 	Climb +13, Craft (blacksmithing) +17, Escape Artist +13, Intimidate +12, Listen +13, Spot +13, Use Rope +2 (+4 with bindings)
-Feats: 	Alertness, Improved Critical (chain), Improved Initiative
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, gang (2–4), band (6–10), or mob (11–20)
-Challenge Rating: 	6
-Treasure: 	Standard
-Alignment: 	Always lawful evil
-Advancement: 	9–16 HD (Medium)
-Level Adjustment: 	+6
+Size/Type:	Medium Outsider (Evil, Extraplanar, Lawful)
+Hit Dice:	8d8+16 (52 hp)
+Initiative:	+6
+Speed:	30 ft. (6 squares)
+Armor Class:	20 (+2 Dex, +8 natural), touch 12, flat-footed 18
+Base Attack/Grapple:	+8/+10
+Attack:	Chain +10 melee (2d4+2/19–20)
+Full Attack:	2 chains +10 melee (2d4+2/19–20)
+Space/Reach:	5 ft./5 ft. (10 ft. with chains)
+Special Attacks:	Dancing chains, unnerving gaze
+Special Qualities:	Damage reduction 5/silver or good, darkvision 60 ft., immunity to cold, regeneration 2, spell resistance 18
+Saves:	Fort +8, Ref +8, Will +6
+Abilities:	Str 15, Dex 15, Con 15, Int 6, Wis 10, Cha 12
+Skills:	Climb +13, Craft (blacksmithing) +17, Escape Artist +13, Intimidate +12, Listen +13, Spot +13, Use Rope +2 (+4 with bindings)
+Feats:	Alertness, Improved Critical (chain), Improved Initiative
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, gang (2–4), band (6–10), or mob (11–20)
+Challenge Rating:	6
+Treasure:	Standard
+Alignment:	Always lawful evil
+Advancement:	9–16 HD (Medium)
+Level Adjustment:	+6
 
 Kytons are humanlike devils, wrapped in chains instead of clothing. A chain devil is 6 feet tall and weighs about 300 pounds, chains included.
 
@@ -1140,32 +1140,32 @@ Unnerving Gaze (Su): Range 30 ft., Will DC 15 negates. A chain devil can make it
 
 Regeneration (Ex): Chain devils take normal damage from silvered weapons, good-aligned weapons, and spells or effects with the good descriptor. A chain devil that loses a piece of its body regrows it in 2d6x10 minutes. Holding the severed member against the stump enables it to reattach instantly.
 
-Skills: Chain devils have a +8 racial bonus on Craft checks involving metalwork. 
+Skills: Chain devils have a +8 racial bonus on Craft checks involving metalwork.
 
 
 ERINYES
-Size/Type: 	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	9d8+45 (85 hp)
-Initiative: 	+5
-Speed: 	30 ft. (6 squares), fly 50 ft. (good)
-Armor Class: 	23 (+5 Dex, +8 natural), touch 15, flat-footed 18
-Base Attack/Grapple: 	+9/+14
-Attack: 	Longsword +14 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
-Full Attack: 	Longsword +14/+9 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15/+10 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Entangle, spell-like abilities, summon devil
-Special Qualities: 	Damage reduction 5/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 20, telepathy 100 ft., true seeing
-Saves: 	Fort +11, Ref +11, Will +10
-Abilities: 	Str 21, Dex 21, Con 21, Int 14, Wis 18, Cha 20
-Skills: 	Concentration +17, Diplomacy +7, Escape Artist +17, Hide +17, Knowledge (any two) +14, Listen +16, Move Silently +17, Search +14, Sense Motive +16, Spot +16, Survival +4 (+6 following tracks), Use Rope +5 (+7 with bindings)
-Feats: 	DodgeB, MobilityB, Point Blank Shot, Precise Shot, Rapid Shot, Shot on the Run
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	8
-Treasure: 	Standard, plus rope and +1 flaming composite longbow (+5 str bonus)
-Alignment: 	Always lawful evil
-Advancement: 	10–18 HD (Medium)
-Level Adjustment: 	+7
+Size/Type:	Medium Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	9d8+45 (85 hp)
+Initiative:	+5
+Speed:	30 ft. (6 squares), fly 50 ft. (good)
+Armor Class:	23 (+5 Dex, +8 natural), touch 15, flat-footed 18
+Base Attack/Grapple:	+9/+14
+Attack:	Longsword +14 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
+Full Attack:	Longsword +14/+9 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15/+10 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Entangle, spell-like abilities, summon devil
+Special Qualities:	Damage reduction 5/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 20, telepathy 100 ft., true seeing
+Saves:	Fort +11, Ref +11, Will +10
+Abilities:	Str 21, Dex 21, Con 21, Int 14, Wis 18, Cha 20
+Skills:	Concentration +17, Diplomacy +7, Escape Artist +17, Hide +17, Knowledge (any two) +14, Listen +16, Move Silently +17, Search +14, Sense Motive +16, Spot +16, Survival +4 (+6 following tracks), Use Rope +5 (+7 with bindings)
+Feats:	DodgeB, MobilityB, Point Blank Shot, Precise Shot, Rapid Shot, Shot on the Run
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	8
+Treasure:	Standard, plus rope and +1 flaming composite longbow (+5 str bonus)
+Alignment:	Always lawful evil
+Advancement:	10–18 HD (Medium)
+Level Adjustment:	+7
 
 Unlike other devils, erinyes appear attractive to humans, resembling very comely women or men. An erinyes stands about 6 feet tall and weighs about 150 pounds.
 
@@ -1182,32 +1182,32 @@ Spell-Like Abilities: At will—greater teleport (self plus 50 pounds of objects
 
 Summon Devil (Sp): Once per day an erinyes can attempt to summon 2d10 lemures or 1d4 bearded devils with a 50% chance of success. This ability is the equivalent of a 3rd-level spell.
 
-True Seeing (Su): Erinyes continuously use true seeing, as the spell (caster level 14th). 
+True Seeing (Su): Erinyes continuously use true seeing, as the spell (caster level 14th).
 
 
 HELLCAT (BEZEKIRA)
-Size/Type: 	Large Outsider (Evil, Extraplanar, Lawful)
-Hit Dice: 	8d8+24 (60 hp)
-Initiative: 	+9
-Speed: 	40 ft. (8 squares)
-Armor Class: 	21 (–1 size, +5 Dex, +7 natural), touch 14, flat-footed 16
-Base Attack/Grapple: 	+8/+18
-Attack: 	Claw +13 melee (1d8+6)
-Full Attack: 	2 claws +13 melee (1d8+6) and bite +8 melee (2d8+3)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Improved grab, pounce, rake 1d8+3
-Special Qualities: 	Damage reduction 5/good, darkvision 60 ft., invisible in light, resistance to fire 10, scent, spell resistance 19, telepathy 100 ft.
-Saves: 	Fort +9, Ref +11, Will +8
-Abilities: 	Str 23, Dex 21, Con 17, Int 10, Wis 14, Cha 10
-Skills: 	Balance +16, Climb +17, Hide +13, Jump +21, Listen +17, Move Silently +20, Spot +13, Swim +17
-Feats: 	Dodge, Improved Initiative, Track
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, pair, or pride (6–10)
-Challenge Rating: 	7
-Treasure: 	None
-Alignment: 	Always lawful evil
-Advancement: 	9–10 HD (Large); 11–24 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Evil, Extraplanar, Lawful)
+Hit Dice:	8d8+24 (60 hp)
+Initiative:	+9
+Speed:	40 ft. (8 squares)
+Armor Class:	21 (–1 size, +5 Dex, +7 natural), touch 14, flat-footed 16
+Base Attack/Grapple:	+8/+18
+Attack:	Claw +13 melee (1d8+6)
+Full Attack:	2 claws +13 melee (1d8+6) and bite +8 melee (2d8+3)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Improved grab, pounce, rake 1d8+3
+Special Qualities:	Damage reduction 5/good, darkvision 60 ft., invisible in light, resistance to fire 10, scent, spell resistance 19, telepathy 100 ft.
+Saves:	Fort +9, Ref +11, Will +8
+Abilities:	Str 23, Dex 21, Con 17, Int 10, Wis 14, Cha 10
+Skills:	Balance +16, Climb +17, Hide +13, Jump +21, Listen +17, Move Silently +20, Spot +13, Swim +17
+Feats:	Dodge, Improved Initiative, Track
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, pair, or pride (6–10)
+Challenge Rating:	7
+Treasure:	None
+Alignment:	Always lawful evil
+Advancement:	9–10 HD (Large); 11–24 HD (Huge)
+Level Adjustment:	—
 
 While its appearance suggests it is incorporeal, a hellcats has a corporeal body and can be harmed by physical attacks.
 
@@ -1226,32 +1226,32 @@ Rake (Ex): Attack bonus +13 melee, damage 1d8+3.
 
 Invisible in Light (Ex): A hellcat is invisible in any area lit well enough for a human to see. In a darkened area, it shows up as a faintly glowing outline visible up to 30 feet away (60 feet if the viewer has low-light vision). Magical darkness smothers the glow and conceals the outline.
 
-Skills: Hellcats have a +4 racial bonus on Listen and Move Silently checks. 
+Skills: Hellcats have a +4 racial bonus on Listen and Move Silently checks.
 
 
 HORNED DEVIL (CORNUGON)
-Size/Type: 	Large Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	15d8+105 (172 hp)
-Initiative: 	+7
-Speed: 	20 ft. (4 squares), fly 50 ft. (average)
-Armor Class: 	35 (–1 size, +7 Dex, +19 natural), touch 16, flat-footed 28
-Base Attack/Grapple: 	+15/+29
-Attack: 	Spiked chain +25 melee (2d6+15 plus stun) or claw +24 melee (2d6+10) or tail +24 melee (2d6+10 plus infernal wound)
-Full Attack: 	Spiked chain +25/+20/+15 melee (2d6+15 plus stun) and bite +22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound); or 2 claws +24 melee (2d6+10) and bite + 22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound)
-Space/Reach: 	10 ft./10 ft. (20 ft. with spiked chain)
-Special Attacks: 	Fear aura, infernal wound, spell-like abilities, stun, summon devil
-Special Qualities: 	Damage reduction 10/good and silver, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 28, telepathy 100 ft.
-Saves: 	Fort +16, Ref +16, Will +15
-Abilities: 	Str 31, Dex 25, Con 25, Int 14, Wis 18, Cha 22
-Skills: 	Bluff +24, Climb +28, Concentration +24, Diplomacy +10, Disguise +6 (+8 acting), Hide +21, Intimidate +26, Listen +22, Move Silently +23, Search +20, Sense Motive +22, Spot +22, Survival +4 (+6 following tracks)
-Feats: 	Cleave, Improved Sunder, Iron Will, Multiattack, Power Attack, Weapon Focus (spiked chain)
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, team (2–4), or squad (6–10)
-Challenge Rating: 	16
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always lawful evil
-Advancement: 	16–20 HD (Large); 21–45 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	15d8+105 (172 hp)
+Initiative:	+7
+Speed:	20 ft. (4 squares), fly 50 ft. (average)
+Armor Class:	35 (–1 size, +7 Dex, +19 natural), touch 16, flat-footed 28
+Base Attack/Grapple:	+15/+29
+Attack:	Spiked chain +25 melee (2d6+15 plus stun) or claw +24 melee (2d6+10) or tail +24 melee (2d6+10 plus infernal wound)
+Full Attack:	Spiked chain +25/+20/+15 melee (2d6+15 plus stun) and bite +22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound); or 2 claws +24 melee (2d6+10) and bite + 22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound)
+Space/Reach:	10 ft./10 ft. (20 ft. with spiked chain)
+Special Attacks:	Fear aura, infernal wound, spell-like abilities, stun, summon devil
+Special Qualities:	Damage reduction 10/good and silver, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 28, telepathy 100 ft.
+Saves:	Fort +16, Ref +16, Will +15
+Abilities:	Str 31, Dex 25, Con 25, Int 14, Wis 18, Cha 22
+Skills:	Bluff +24, Climb +28, Concentration +24, Diplomacy +10, Disguise +6 (+8 acting), Hide +21, Intimidate +26, Listen +22, Move Silently +23, Search +20, Sense Motive +22, Spot +22, Survival +4 (+6 following tracks)
+Feats:	Cleave, Improved Sunder, Iron Will, Multiattack, Power Attack, Weapon Focus (spiked chain)
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, team (2–4), or squad (6–10)
+Challenge Rating:	16
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always lawful evil
+Advancement:	16–20 HD (Large); 21–45 HD (Huge)
+Level Adjustment:	—
 
 A horned devil is 9 feet tall and weighs about 600 pounds.
 COMBAT
@@ -1270,32 +1270,32 @@ Infernal Wound (Su): The damage a horned devil deals with its tail attack causes
 
 Summon Devil (Sp): Once per day a horned devil can attempt to summon 2d10 lemures or 1d6 bearded devils with a 50% chance of success, 1d6 barbed devils with a 35% chance of success, or another horned devil with a 20% chance of success. This ability is the equivalent of a 6th-level spell.
 
-Regeneration (Ex): A horned devil takes normal damage from good-aligned silvered weapons, and from spells or effects with the good descriptor. 
+Regeneration (Ex): A horned devil takes normal damage from good-aligned silvered weapons, and from spells or effects with the good descriptor.
 
 
 ICE DEVIL (GELUGON)
-Size/Type: 	Large Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	14d8+84 (147 hp)
-Initiative: 	+5
-Speed: 	40 ft. (8 squares)
-Armor Class: 	32 (–1 size, +5 Dex, +18 natural), touch 14, flat-footed 27
-Base Attack/Grapple: 	+14/+24
-Attack: 	Spear +20 melee (2d6+9/x3 plus slow) or claw +19 melee (1d10+6)
-Full Attack: 	Spear +20/+15/+10 melee (2d6+9/x3 plus slow) and bite +14 melee (2d6+3) and tail +14 melee (3d6+3 plus slow); or 2 claws +19 melee (1d10+6) and bite +14 melee (2d6+3) and tail +14 melee (3d6+3 plus slow)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Fear aura, slow, spell-like abilities, summon devil
-Special Qualities: 	Damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 25, telepathy 100 ft.
-Saves: 	Fort +15, Ref +14, Will +15
-Abilities: 	Str 23, Dex 21, Con 23, Int 22, Wis 22, Cha 20
-Skills: 	Bluff +22, Climb +23, Concentration +23, Diplomacy +9, Disguise +5 (+7 acting), Intimidate +24, Jump +27, Knowledge (any three) +23, Listen +25, Move Silently +22, Search +23, Sense Motive +23, Spellcraft +23, Spot +25, Survival +6 (+8 following tracks)
-Feats: 	Alertness, Cleave, Combat Reflexes, Power Attack, Weapon Focus (spear)
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, team (2–4), squad (6–10), or troupe (1–2 ice devils, 7–12 bearded devils, and 1–4 bone devils)
-Challenge Rating: 	13
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always lawful evil
-Advancement: 	15–28 HD (Large); 29–42 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	14d8+84 (147 hp)
+Initiative:	+5
+Speed:	40 ft. (8 squares)
+Armor Class:	32 (–1 size, +5 Dex, +18 natural), touch 14, flat-footed 27
+Base Attack/Grapple:	+14/+24
+Attack:	Spear +20 melee (2d6+9/x3 plus slow) or claw +19 melee (1d10+6)
+Full Attack:	Spear +20/+15/+10 melee (2d6+9/x3 plus slow) and bite +14 melee (2d6+3) and tail +14 melee (3d6+3 plus slow); or 2 claws +19 melee (1d10+6) and bite +14 melee (2d6+3) and tail +14 melee (3d6+3 plus slow)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Fear aura, slow, spell-like abilities, summon devil
+Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 25, telepathy 100 ft.
+Saves:	Fort +15, Ref +14, Will +15
+Abilities:	Str 23, Dex 21, Con 23, Int 22, Wis 22, Cha 20
+Skills:	Bluff +22, Climb +23, Concentration +23, Diplomacy +9, Disguise +5 (+7 acting), Intimidate +24, Jump +27, Knowledge (any three) +23, Listen +25, Move Silently +22, Search +23, Sense Motive +23, Spellcraft +23, Spot +25, Survival +6 (+8 following tracks)
+Feats:	Alertness, Cleave, Combat Reflexes, Power Attack, Weapon Focus (spear)
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, team (2–4), squad (6–10), or troupe (1–2 ice devils, 7–12 bearded devils, and 1–4 bone devils)
+Challenge Rating:	13
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always lawful evil
+Advancement:	15–28 HD (Large); 29–42 HD (Huge)
+Level Adjustment:	—
 
 An ice devil is about 12 feet tall and weighs about 700 pounds.
 COMBAT
@@ -1312,32 +1312,32 @@ Spell-Like Abilities: At will—cone of cold (DC 20), fly, ice storm (DC 19), gr
 
 Summon Devil (Sp): Once per day an ice devil can attempt to summon 2d10 lemures or 1d6 bearded devils, 2d4 bone devils with a 50% chance of success, or another ice devil with a 20% chance of success. This ability is the equivalent of a 4th-level spell.
 
-Regeneration (Ex): An ice devil takes normal damage from good-aligned weapons and from spells or effects with the good descriptor. 
+Regeneration (Ex): An ice devil takes normal damage from good-aligned weapons and from spells or effects with the good descriptor.
 
 
 IMP
-Size/Type: 	Tiny Outsider (Evil, Extraplanar, Lawful)
-Hit Dice: 	3d8 (13 hp)
-Initiative: 	+3
-Speed: 	20 ft. (4 squares), fly 50 ft. (perfect)
-Armor Class: 	20 (+2 size, +3 Dex, +5 natural), touch 15, flat-footed 17
-Base Attack/Grapple: 	+3/–5
-Attack: 	Sting +8 melee (1d4 plus poison)
-Full Attack: 	Sting +8 melee (1d4 plus poison)
-Space/Reach: 	2-1/2 ft./0 ft.
-Special Attacks: 	Poison, spell-like abilities
-Special Qualities: 	Alternate form, damage reduction 5/good or silver, darkvision 60 ft., fast healing 2, immunity to poison, resistance to fire 5
-Saves: 	Fort +3, Ref +6, Will +4
-Abilities: 	Str 10, Dex 17, Con 10, Int 10, Wis 12, Cha 14
-Skills: 	Diplomacy +8, Hide +17, Knowledge (any one) +6, Listen +7, Move Silently +9, Search +6, Spellcraft +6, Spot +7, Survival +1 (+3 following tracks)
-Feats: 	Dodge, Weapon Finesse
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always lawful evil
-Advancement: 	4–6 HD (Tiny)
-Level Adjustment: 	— (Improved Familiar)
+Size/Type:	Tiny Outsider (Evil, Extraplanar, Lawful)
+Hit Dice:	3d8 (13 hp)
+Initiative:	+3
+Speed:	20 ft. (4 squares), fly 50 ft. (perfect)
+Armor Class:	20 (+2 size, +3 Dex, +5 natural), touch 15, flat-footed 17
+Base Attack/Grapple:	+3/–5
+Attack:	Sting +8 melee (1d4 plus poison)
+Full Attack:	Sting +8 melee (1d4 plus poison)
+Space/Reach:	2-1/2 ft./0 ft.
+Special Attacks:	Poison, spell-like abilities
+Special Qualities:	Alternate form, damage reduction 5/good or silver, darkvision 60 ft., fast healing 2, immunity to poison, resistance to fire 5
+Saves:	Fort +3, Ref +6, Will +4
+Abilities:	Str 10, Dex 17, Con 10, Int 10, Wis 12, Cha 14
+Skills:	Diplomacy +8, Hide +17, Knowledge (any one) +6, Listen +7, Move Silently +9, Search +6, Spellcraft +6, Spot +7, Survival +1 (+3 following tracks)
+Feats:	Dodge, Weapon Finesse
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always lawful evil
+Advancement:	4–6 HD (Tiny)
+Level Adjustment:	— (Improved Familiar)
 
 In its natural form, an imp stands almost 2 feet tall and weighs about 8 pounds.
 COMBAT
@@ -1352,32 +1352,32 @@ Spell-Like Abilities: At will—detect good, detect magic, invisibility (self on
 
 Once per week an imp can use commune to ask six questions. The ability otherwise works as the spell (caster level 12th).
 
-Alternate Form (Su): An imp can assume another form at will as a standard action. Each imp can assume one or two forms from the following list: Small or Medium monstrous spider, raven, rat, and boar. 
+Alternate Form (Su): An imp can assume another form at will as a standard action. Each imp can assume one or two forms from the following list: Small or Medium monstrous spider, raven, rat, and boar.
 
 
 LEMURE
-Size/Type: 	Medium Outsider (Evil, Extraplanar, Lawful)
-Hit Dice: 	2d8 (9 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares)
-Armor Class: 	14 (+4 natural), touch 10, flat-footed 14
-Base Attack/Grapple: 	+2/+2
-Attack: 	Claw +2 melee (1d4)
-Full Attack: 	2 claws +2 melee (1d4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	—
-Special Qualities: 	Damage reduction 5/good or silver, darkvision 60 ft., immunity to fire and poison, mindless, resistance to acid 10 and cold 10, see in darkness
-Saves: 	Fort +3, Ref +3, Will +3
-Abilities: 	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 5
-Skills: 	—
-Feats: 	—
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, pair, gang (3–5), swarm (6–15), or mob (10–40)
-Challenge Rating: 	1
-Treasure: 	None
-Alignment: 	Always lawful evil
-Advancement: 	3–6 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Evil, Extraplanar, Lawful)
+Hit Dice:	2d8 (9 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares)
+Armor Class:	14 (+4 natural), touch 10, flat-footed 14
+Base Attack/Grapple:	+2/+2
+Attack:	Claw +2 melee (1d4)
+Full Attack:	2 claws +2 melee (1d4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	—
+Special Qualities:	Damage reduction 5/good or silver, darkvision 60 ft., immunity to fire and poison, mindless, resistance to acid 10 and cold 10, see in darkness
+Saves:	Fort +3, Ref +3, Will +3
+Abilities:	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 5
+Skills:	—
+Feats:	—
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, pair, gang (3–5), swarm (6–15), or mob (10–40)
+Challenge Rating:	1
+Treasure:	None
+Alignment:	Always lawful evil
+Advancement:	3–6 HD (Medium)
+Level Adjustment:	—
 
 A lemure is about 5 feet tall and weighs about 100 pounds.
 
@@ -1388,32 +1388,32 @@ Lemures surge toward anything they meet and try to claw it apart. Only a telepat
 
 A lemure’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
-Mindless (Ex): Immunity to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects). 
+Mindless (Ex): Immunity to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
 
 
 PIT FIEND
-Size/Type: 	Large Outsider (Devil, Extraplanar, Evil, Lawful)
-Hit Dice: 	18d8+144 (225 hp)
-Initiative: 	+12
-Speed: 	40 ft. (8 squares), fly 60 ft. (average)
-Armor Class: 	40 (–1 size, +8 Dex, +23 natural), touch 17, flat-footed 32
-Base Attack/Grapple: 	+18/+35
-Attack: 	Claw +30 melee (2d8+13)
-Full Attack: 	2 claws +30 melee (2d8+13) and 2 wings +28 melee (2d6+6) and bite +28 melee (4d6+6 plus poison plus disease) and tail slap +28 melee (2d8+6)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil
-Special Qualities: 	Damage reduction 15/good and silver, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 32, telepathy 100 ft.
-Saves: 	Fort +19, Ref +19, Will +21
-Abilities: 	Str 37, Dex 27, Con 27, Int 26, Wis 26, Cha 26
-Skills: 	Balance +10, Bluff +29, Climb +34, Concentration +29, Diplomacy +10, Disguise +29 (+31 acting), Hide +25, Intimidate +31, Jump +40, Knowledge (arcana) +29, Knowledge (nature) +10, Knowledge (the planes) +29, Knowledge (religion) +29, Listen +29, Move Silently +29, Search +29, Spellcraft +31, Spot +29, Survival +8 (+10 on other planes, +10 when tracking), Tumble +31
-Feats: 	Cleave, Great Cleave, Improved Initiative, Iron Will, Multiattack, Power Attack, Quicken Spell-Like Ability (fireball)
-Environment: 	A lawful evil-aligned plane
-Organization: 	Solitary, pair, team (3–4), or troupe (1–2 pit fiends, 2–5 horned devils, and 2–5 barbed devils)
-Challenge Rating: 	20
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always lawful evil
-Advancement: 	19–36 HD (Large); 37–54 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Devil, Extraplanar, Evil, Lawful)
+Hit Dice:	18d8+144 (225 hp)
+Initiative:	+12
+Speed:	40 ft. (8 squares), fly 60 ft. (average)
+Armor Class:	40 (–1 size, +8 Dex, +23 natural), touch 17, flat-footed 32
+Base Attack/Grapple:	+18/+35
+Attack:	Claw +30 melee (2d8+13)
+Full Attack:	2 claws +30 melee (2d8+13) and 2 wings +28 melee (2d6+6) and bite +28 melee (4d6+6 plus poison plus disease) and tail slap +28 melee (2d8+6)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil
+Special Qualities:	Damage reduction 15/good and silver, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 32, telepathy 100 ft.
+Saves:	Fort +19, Ref +19, Will +21
+Abilities:	Str 37, Dex 27, Con 27, Int 26, Wis 26, Cha 26
+Skills:	Balance +10, Bluff +29, Climb +34, Concentration +29, Diplomacy +10, Disguise +29 (+31 acting), Hide +25, Intimidate +31, Jump +40, Knowledge (arcana) +29, Knowledge (nature) +10, Knowledge (the planes) +29, Knowledge (religion) +29, Listen +29, Move Silently +29, Search +29, Spellcraft +31, Spot +29, Survival +8 (+10 on other planes, +10 when tracking), Tumble +31
+Feats:	Cleave, Great Cleave, Improved Initiative, Iron Will, Multiattack, Power Attack, Quicken Spell-Like Ability (fireball)
+Environment:	A lawful evil-aligned plane
+Organization:	Solitary, pair, team (3–4), or troupe (1–2 pit fiends, 2–5 horned devils, and 2–5 barbed devils)
+Challenge Rating:	20
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always lawful evil
+Advancement:	19–36 HD (Large); 37–54 HD (Huge)
+Level Adjustment:	—
 
 A pit fiend often wraps its wings around itself like a grotesque cloak, and appears wreathed in flames.
 
@@ -1457,38 +1457,38 @@ Round 3: Full attack against injured enemy.
 
 Round 4: Continue melee against injured enemy, or power word stun against annoying spellcaster.
 
-Round 5: Repeat from round 1, or greater teleport to safety if endangered. 
+Round 5: Repeat from round 1, or greater teleport to safety if endangered.
 
 
 Celestial Creature
 
 Celestial creatures dwell on the upper planes, the realms of good, although they resemble beings found on the Material Plane. They are more regal and more beautiful than their earthly counterparts.
 
-Celestial creatures often come in metallic colors (usually silver, gold, or platinum). They can be mistaken for half-celestials, more powerful creatures that are created when a celestial mates with a non-celestial creature. 
+Celestial creatures often come in metallic colors (usually silver, gold, or platinum). They can be mistaken for half-celestials, more powerful creatures that are created when a celestial mates with a non-celestial creature.
 
 AVORAL
-Size/Type: 	Medium Outsider (Extraplanar, Good)
-Hit Dice: 	7d8+35 (66 hp)
-Initiative: 	+6
-Speed: 	40 ft. (8 squares), fly 90 ft. (good)
-Armor Class: 	24 (+6 Dex, +8 natural), touch 16, flat-footed 18
-Base Attack/Grapple: 	+7/+9
-Attack: 	Claw +13 melee (2d6+2) or wing +13 melee (2d8+2)
-Full Attack: 	2 claws +13 melee (2d6+2) or 2 wings +13 melee (2d8+2)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, fear aura
-Special Qualities: 	Damage reduction 10/evil or silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, resistance to cold 10 and sonic 10, speak with animals, spell resistance 25, true seeing
-Saves: 	Fort +10 (+14 against poison), Ref +11, Will +8
-Abilities: 	Str 15, Dex 23, Con 20, Int 15, Wis 16, Cha 16
-Skills: 	Bluff +13, Concentration +15, Diplomacy +7, Disguise +3 (+5 acting), Handle Animal +13, Hide +16, Intimidate +5, Knowledge (any one) +12, Listen +13, Move Silently +16, Ride +8, Sense Motive +13, Spellcraft +12, Spot +21
-Feats: 	Empower Spell-Like Ability (magic missile), Flyby Attack, Weapon Finesse
-Environment: 	A good-aligned plane.
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	9
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always neutral good
-Advancement: 	8–14 HD (Medium); 15–21 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Extraplanar, Good)
+Hit Dice:	7d8+35 (66 hp)
+Initiative:	+6
+Speed:	40 ft. (8 squares), fly 90 ft. (good)
+Armor Class:	24 (+6 Dex, +8 natural), touch 16, flat-footed 18
+Base Attack/Grapple:	+7/+9
+Attack:	Claw +13 melee (2d6+2) or wing +13 melee (2d8+2)
+Full Attack:	2 claws +13 melee (2d6+2) or 2 wings +13 melee (2d8+2)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, fear aura
+Special Qualities:	Damage reduction 10/evil or silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, resistance to cold 10 and sonic 10, speak with animals, spell resistance 25, true seeing
+Saves:	Fort +10 (+14 against poison), Ref +11, Will +8
+Abilities:	Str 15, Dex 23, Con 20, Int 15, Wis 16, Cha 16
+Skills:	Bluff +13, Concentration +15, Diplomacy +7, Disguise +3 (+5 acting), Handle Animal +13, Hide +16, Intimidate +5, Knowledge (any one) +12, Listen +13, Move Silently +16, Ride +8, Sense Motive +13, Spellcraft +12, Spot +21
+Feats:	Empower Spell-Like Ability (magic missile), Flyby Attack, Weapon Finesse
+Environment:	A good-aligned plane.
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	9
+Treasure:	No coins; double goods; standard items
+Alignment:	Always neutral good
+Advancement:	8–14 HD (Medium); 15–21 HD (Large)
+Level Adjustment:	—
 
 An avoral’s bones are strong but hollow, so even the largest specimens weigh no more than 120 pounds. An avoral is about 7 feet tall. Each of an avoral’s wings has a small hand at the midpoint. When the wings are folded, these appendages are about where human hands would be and can do nearly anything hands can do.
 
@@ -1511,32 +1511,32 @@ Speak with Animals (Su): This ability works like speak with animals (caster leve
 
 True Seeing (Su): This ability is identical with true seeing (caster level 14th), except that it has personal range and the avoral must concentrate for 1 full round before it takes effect. Thereafter the ability remains in effect as long as the avoral concentrates on it.
 
-Skills: An avoral’s sharp eyes give it a +8 racial bonus on Spot checks. 
+Skills: An avoral’s sharp eyes give it a +8 racial bonus on Spot checks.
 
 
 BRALANI
-Size/Type: 	Medium Outsider (Chaotic, Extraplanar, Good)
-Hit Dice: 	6d8+18 (45 hp)
-Initiative: 	+8
-Speed: 	40 ft. (8 squares), fly 100 ft. (perfect)
-Armor Class: 	20 (+4 Dex, +6 natural), touch 14, flat-footed 16
-Base Attack/Grapple: 	+6/+10
-Attack: 	+1 holy scimitar +11 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
-Full Attack: 	+1 holy scimitar +11/+6 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11/+6 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, whirlwind blast
-Special Qualities: 	Alternate form, damage reduction 10/cold iron or evil, darkvision 60 ft., immunity to electricity and petrification, low-light vision, resistance to cold 10 and fire 10, spell resistance 17, tongues
-Saves: 	Fort +8, Ref +9, Will +7
-Abilities: 	Str 18, Dex 18, Con 17, Int 13, Wis 14, Cha 14
-Skills: 	Concentration +12, Diplomacy +4, Escape Artist +13, Handle Animal +11, Hide +13, Jump +10, Listen +13, Move Silently +13, Ride +6, Sense Motive +11, Spot +13, Tumble +13, Use Rope +4 (+6 with bindings)
-Feats: 	Alertness, Blind Fight, Improved Initiative
-Environment: 	A chaotic good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	6
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always chaotic good
-Advancement: 	7–12 HD (Medium); 13–18 HD (Large)
-Level Adjustment: 	+5
+Size/Type:	Medium Outsider (Chaotic, Extraplanar, Good)
+Hit Dice:	6d8+18 (45 hp)
+Initiative:	+8
+Speed:	40 ft. (8 squares), fly 100 ft. (perfect)
+Armor Class:	20 (+4 Dex, +6 natural), touch 14, flat-footed 16
+Base Attack/Grapple:	+6/+10
+Attack:	+1 holy scimitar +11 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
+Full Attack:	+1 holy scimitar +11/+6 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11/+6 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, whirlwind blast
+Special Qualities:	Alternate form, damage reduction 10/cold iron or evil, darkvision 60 ft., immunity to electricity and petrification, low-light vision, resistance to cold 10 and fire 10, spell resistance 17, tongues
+Saves:	Fort +8, Ref +9, Will +7
+Abilities:	Str 18, Dex 18, Con 17, Int 13, Wis 14, Cha 14
+Skills:	Concentration +12, Diplomacy +4, Escape Artist +13, Handle Animal +11, Hide +13, Jump +10, Listen +13, Move Silently +13, Ride +6, Sense Motive +11, Spot +13, Tumble +13, Use Rope +4 (+6 with bindings)
+Feats:	Alertness, Blind Fight, Improved Initiative
+Environment:	A chaotic good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	6
+Treasure:	No coins; double goods; standard items
+Alignment:	Always chaotic good
+Advancement:	7–12 HD (Medium); 13–18 HD (Large)
+Level Adjustment:	+5
 
 In addition to their natural form, bralanis can assume the shape of a whirlwind or zephyr of dust, snow, or sand.
 
@@ -1555,32 +1555,32 @@ Alternate Form (Su): A bralani can shift between its humanoid and whirlwind form
 
 A bralani remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, nor does the bralani revert to any particular form when killed. A true seeing spell, however, reveals both forms simultaneously.
 
-Tongues (Su): Bralanis can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active. 
+Tongues (Su): Bralanis can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active.
 
 
 COUATL
-Size/Type: 	Large Outsider (Native)
-Hit Dice: 	9d8+18 (58 hp)
-Initiative: 	+7
-Speed: 	20 ft. (4 squares), fly 60 ft. (good)
-Armor Class: 	21 (–1 size, +3 Dex, +9 natural), touch 12, flat-footed 18
-Base Attack/Grapple: 	+9/+17
-Attack: 	Bite +12 melee (1d3+6 plus poison)
-Full Attack: 	Bite +12 melee (1d3+6 plus poison)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Constrict 2d8+6, improved grab, poison, psionics, spells
-Special Qualities: 	Darkvision 60 ft., ethereal jaunt, telepathy 90 ft.
-Saves: 	Fort +8, Ref +9, Will +10
-Abilities: 	Str 18, Dex 16, Con 14, Int 17, Wis 19, Cha 17
-Skills: 	Concentration +14, Diplomacy +17, Jump +0, Knowledge (any two) +15, Listen +16, Search +15, Sense Motive +16, Spellcraft +15 (+17 scrolls), Spot +16, Survival +4 (+6 following tracks), Tumble +15, Use Magic Device +15 (+17 scrolls)
-Feats: 	Dodge, Empower Spell, Eschew MaterialsB, Hover, Improved Initiative
-Environment: 	Warm forests
-Organization: 	Solitary, pair, or flight (3–6)
-Challenge Rating: 	10
-Treasure: 	Standard
-Alignment: 	Always lawful good
-Advancement: 	10–13 HD (Large); 14–27 HD (Huge)
-Level Adjustment: 	+7
+Size/Type:	Large Outsider (Native)
+Hit Dice:	9d8+18 (58 hp)
+Initiative:	+7
+Speed:	20 ft. (4 squares), fly 60 ft. (good)
+Armor Class:	21 (–1 size, +3 Dex, +9 natural), touch 12, flat-footed 18
+Base Attack/Grapple:	+9/+17
+Attack:	Bite +12 melee (1d3+6 plus poison)
+Full Attack:	Bite +12 melee (1d3+6 plus poison)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Constrict 2d8+6, improved grab, poison, psionics, spells
+Special Qualities:	Darkvision 60 ft., ethereal jaunt, telepathy 90 ft.
+Saves:	Fort +8, Ref +9, Will +10
+Abilities:	Str 18, Dex 16, Con 14, Int 17, Wis 19, Cha 17
+Skills:	Concentration +14, Diplomacy +17, Jump +0, Knowledge (any two) +15, Listen +16, Search +15, Sense Motive +16, Spellcraft +15 (+17 scrolls), Spot +16, Survival +4 (+6 following tracks), Tumble +15, Use Magic Device +15 (+17 scrolls)
+Feats:	Dodge, Empower Spell, Eschew MaterialsB, Hover, Improved Initiative
+Environment:	Warm forests
+Organization:	Solitary, pair, or flight (3–6)
+Challenge Rating:	10
+Treasure:	Standard
+Alignment:	Always lawful good
+Advancement:	10–13 HD (Large); 14–27 HD (Huge)
+Level Adjustment:	+7
 
 A couatl is about 12 feet long, with a wingspan of about 15 feet. It weighs about 1,800 pounds.
 
@@ -1609,34 +1609,32 @@ Ethereal Jaunt (Su): This ability works like the ethereal jaunt spell (caster le
 
 Telepathy (Su): A couatl can communicate telepathically with any creature within 90 feet that has an Intelligence score. The creature can respond to the couatl if it wishes—no common language is needed.
 
-Change Shape (Su): A couatl can assume the form of any Small or Medium humanoid. 
+Change Shape (Su): A couatl can assume the form of any Small or Medium humanoid.
 
 
 GHAELE
-Size/Type: 	Medium Outsider (Chaotic, Extraplanar, Good)
-Hit Dice: 	10d8+20 (65 hp)
-Initiative: 	+5
-Speed: 	50 ft. (10 squares), fly 150 ft. (perfect)
-Armor Class: 	25 (+1 Dex, +14 natural), touch 11, flat-footed 24, or
-
-14 (+1 Dex, +3 deflection), touch 14, flat-footed 13
-Base Attack/Grapple: 	+10/+17
-Attack: 	+4 holy greatsword +21 melee (2d6+14/19–20) or light ray +11 ranged touch (2d12)
-Full Attack: 	+4 holy greatsword +21/+16 melee (2d6+14/19–20) or 2 light rays +11 ranged touch (2d12)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, spells, gaze
-Special Qualities: 	Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, low-light vision, protective aura, resistance to cold 10 and fire 10 spell resistance 28, tongues
-Saves: 	Fort +9, Ref +8, Will +10
-Abilities: 	Str 25, Dex 12, Con 15, Int 16, Wis 17, Cha 16
-Skills: 	Concentration +15, Diplomacy +5, Escape Artist +14, Handle Animal +16, Hide +14, Knowledge (any two) +16, Listen +16, Move Silently +14, Ride +16, Sense Motive +16, Spot +16, Use Rope +1 (+3 with bindings)
-Feats: 	Combat Expertise, Improved Disarm, Improved Initiative, Improved Trip
-Environment: 	A chaotic good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	13
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always chaotic good
-Advancement: 	11–15 HD (Medium); 16–30 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Chaotic, Extraplanar, Good)
+Hit Dice:	10d8+20 (65 hp)
+Initiative:	+5
+Speed:	50 ft. (10 squares), fly 150 ft. (perfect)
+Armor Class:	25 (+1 Dex, +14 natural), touch 11, flat-footed 24, or 14 (+1 Dex, +3 deflection), touch 14, flat-footed 13
+Base Attack/Grapple:	+10/+17
+Attack:	+4 holy greatsword +21 melee (2d6+14/19–20) or light ray +11 ranged touch (2d12)
+Full Attack:	+4 holy greatsword +21/+16 melee (2d6+14/19–20) or 2 light rays +11 ranged touch (2d12)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, spells, gaze
+Special Qualities:	Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, low-light vision, protective aura, resistance to cold 10 and fire 10 spell resistance 28, tongues
+Saves:	Fort +9, Ref +8, Will +10
+Abilities:	Str 25, Dex 12, Con 15, Int 16, Wis 17, Cha 16
+Skills:	Concentration +15, Diplomacy +5, Escape Artist +14, Handle Animal +16, Hide +14, Knowledge (any two) +16, Listen +16, Move Silently +14, Ride +16, Sense Motive +16, Spot +16, Use Rope +1 (+3 with bindings)
+Feats:	Combat Expertise, Improved Disarm, Improved Initiative, Improved Trip
+Environment:	A chaotic good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	13
+Treasure:	No coins; double goods; standard items
+Alignment:	Always chaotic good
+Advancement:	11–15 HD (Medium); 16–30 HD (Large)
+Level Adjustment:	—
 
 A ghaele can take the form of an incorporeal globe of eldritch colors, 5 feet in diameter. A ghaele is about 6 feet tall and weighs about 170 pounds.
 
@@ -1665,32 +1663,32 @@ A ghaele remains in one form until it chooses to assume a new one. A change in f
 
 Protective Aura (Su): Against attacks made or effects created by evil creatures, this ability provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws to anyone within 20 feet of the ghaele. Otherwise, it functions as a magic circle against evil effect and a lesser globe of invulnerability, both with a radius of 20 feet (caster level equals ghaele’s HD). (The defensive benefits from the circle are not included in a ghaele’s statistics block.)
 
-Tongues (Su): Ghaeles can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active. 
+Tongues (Su): Ghaeles can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active.
 
 
 LEONAL
-Size/Type: 	Medium Outsider (Extraplanar, Good)
-Hit Dice: 	12d8+60 (114 hp)
-Initiative: 	+3
-Speed: 	60 ft. (12 squares)
-Armor Class: 	27 (+3 Dex, +14 natural), touch 13, flat-footed 24
-Base Attack/Grapple: 	+12/+20
-Attack: 	Claw +20 melee (1d6+8)
-Full Attack: 	2 claws +20 melee (1d6+8) and bite +15 melee (1d8+4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Roar, pounce, improved grab, rake 1d6+8, spell-like abilities
-Special Qualities: 	Damage reduction 10/evil and silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, protective aura, resistance to cold 10 and sonic 10, speak with animals, spell resistance 28
-Saves: 	Fort +13 (+17 against poison), Ref +11, Will +10
-Abilities: 	Str 27, Dex 17, Con 20, Int 14, Wis 14, Cha 15
-Skills: 	Balance +22, Concentration +12, Diplomacy +4, Hide +22, Intimidate +10, Jump +35, Knowledge (any) +17, Listen +17, Move Silently +22, Sense Motive +17, Spot +17, Survival +17
-Feats: 	Ability Focus (roar), Dodge, Mobility, Spring Attack, Track
-Environment: 	A good-aligned plane.
-Organization: 	Solitary or pride (4–9)
-Challenge Rating: 	12
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always neutral good
-Advancement: 	13–18 HD (Medium); 19–36 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Extraplanar, Good)
+Hit Dice:	12d8+60 (114 hp)
+Initiative:	+3
+Speed:	60 ft. (12 squares)
+Armor Class:	27 (+3 Dex, +14 natural), touch 13, flat-footed 24
+Base Attack/Grapple:	+12/+20
+Attack:	Claw +20 melee (1d6+8)
+Full Attack:	2 claws +20 melee (1d6+8) and bite +15 melee (1d8+4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Roar, pounce, improved grab, rake 1d6+8, spell-like abilities
+Special Qualities:	Damage reduction 10/evil and silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, protective aura, resistance to cold 10 and sonic 10, speak with animals, spell resistance 28
+Saves:	Fort +13 (+17 against poison), Ref +11, Will +10
+Abilities:	Str 27, Dex 17, Con 20, Int 14, Wis 14, Cha 15
+Skills:	Balance +22, Concentration +12, Diplomacy +4, Hide +22, Intimidate +10, Jump +35, Knowledge (any) +17, Listen +17, Move Silently +22, Sense Motive +17, Spot +17, Survival +17
+Feats:	Ability Focus (roar), Dodge, Mobility, Spring Attack, Track
+Environment:	A good-aligned plane.
+Organization:	Solitary or pride (4–9)
+Challenge Rating:	12
+Treasure:	No coins; double goods; standard items
+Alignment:	Always neutral good
+Advancement:	13–18 HD (Medium); 19–36 HD (Large)
+Level Adjustment:	—
 COMBAT
 
 Leonals like their battles as straightforward as can be. They begin with a roar to put their foes off balance, then follow up with a frenzy of claw and bite attacks. They closely coordinate with others in their pride, watching one another’s flanks and setting up devastating attacks.
@@ -1713,32 +1711,32 @@ Protective Aura (Su): Against attacks made or effects created by evil creatures,
 
 Speak with Animals (Su): This ability works like speak with animals (caster level 8th) but is a free action and does not require sound.
 
-Skills: Leonals have a +4 racial bonus on Balance, Hide, and Move Silently checks. 
+Skills: Leonals have a +4 racial bonus on Balance, Hide, and Move Silently checks.
 
 
 LILLEND
-Size/Type: 	Large Outsider (Chaotic, Extraplanar, Good)
-Hit Dice: 	7d8+14 (45 hp)
-Initiative: 	+3
-Speed: 	20 ft. (4 squares), fly 70 ft. (average)
-Armor Class: 	17 (–1 size, +3 Dex, +5 natural), touch 12, flat-footed 14
-Base Attack/Grapple: 	+7/+16
-Attack: 	Short Sword +11 melee (1d8+5/19–20)
-Full Attack: 	Short Sword +11/+6 melee (1d8+5/19–20) and tail slap +6 melee (2d6+2)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Constrict 2d6+5, improved grab, spells, spell-like abilities
-Special Qualities: 	Darkvision 60 ft., immunity to poison, resistance to fire 10
-Saves: 	Fort +7, Ref +10, Will +8
-Abilities: 	Str 20, Dex 17, Con 15, Int 14, Wis 16, Cha 18
-Skills: 	Appraise +12, Concentration +12, Diplomacy +16, Knowledge (arcana) +12, Listen +13, Perform (any one) +14, Sense Motive +13, Spellcraft +14, Spot +13, Survival +17
-Feats: 	Combat Casting, Extend Spell, Lightning Reflexes
-Environment: 	A chaotic-aligned plane
-Organization: 	Solitary or covey (2–4)
-Challenge Rating: 	7
-Treasure: 	Standard
-Alignment: 	Always chaotic good
-Advancement: 	8–10 HD (Large); 11–21 HD (Huge)
-Level Adjustment: 	+6
+Size/Type:	Large Outsider (Chaotic, Extraplanar, Good)
+Hit Dice:	7d8+14 (45 hp)
+Initiative:	+3
+Speed:	20 ft. (4 squares), fly 70 ft. (average)
+Armor Class:	17 (–1 size, +3 Dex, +5 natural), touch 12, flat-footed 14
+Base Attack/Grapple:	+7/+16
+Attack:	Short Sword +11 melee (1d8+5/19–20)
+Full Attack:	Short Sword +11/+6 melee (1d8+5/19–20) and tail slap +6 melee (2d6+2)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Constrict 2d6+5, improved grab, spells, spell-like abilities
+Special Qualities:	Darkvision 60 ft., immunity to poison, resistance to fire 10
+Saves:	Fort +7, Ref +10, Will +8
+Abilities:	Str 20, Dex 17, Con 15, Int 14, Wis 16, Cha 18
+Skills:	Appraise +12, Concentration +12, Diplomacy +16, Knowledge (arcana) +12, Listen +13, Perform (any one) +14, Sense Motive +13, Spellcraft +14, Spot +13, Survival +17
+Feats:	Combat Casting, Extend Spell, Lightning Reflexes
+Environment:	A chaotic-aligned plane
+Organization:	Solitary or covey (2–4)
+Challenge Rating:	7
+Treasure:	Standard
+Alignment:	Always chaotic good
+Advancement:	8–10 HD (Large); 11–21 HD (Huge)
+Level Adjustment:	+6
 
 A typical lillend’s coils are 20 feet long. The creature weighs about 3,800 pounds. A few lillends have male torsos.
 
@@ -1761,7 +1759,7 @@ Spell-Like Abilities: 3/day—darkness, hallucinatory terrain (DC 18), knock, li
 
 A lillend also has the bardic music ability as a 6th-level bard.
 
-Skills: Lillends have a +4 racial bonus on Survival checks. 
+Skills: Lillends have a +4 racial bonus on Survival checks.
 
 
 ANGEL
@@ -1788,28 +1786,28 @@ Angel Traits: An angel possesses the following traits (unless otherwise noted in
 
 
 ANGEL, ASTRAL DEVA
-Size/Type: 	Medium Outsider (Angel, Extraplanar, Good)
-Hit Dice: 	12d8+48 (102 hp)
-Initiative: 	+8
-Speed: 	50 ft. (10 squares), fly 100 ft. (good)
-Armor Class: 	29 (+4 Dex, +15 natural), touch 14, flat-footed 25
-Base Attack/Grapple: 	+12/+18
-Attack: 	+3 heavy mace of disruption +21 melee (1d8+12 plus stun) or slam +18 melee (1d8+9)
-Full Attack: 	+3 heavy mace of disruption +21/+16/+11 melee (1d8+12 plus stun) or slam +18 melee (1d8+9)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, stun
-Special Qualities: 	Damage reduction 10/evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, resistance to electricity 10 and fire 10, spell resistance 30, tongues, uncanny dodge
-Saves: 	Fort +14 (+18 against poison), Ref +12, Will +12
-Abilities: 	Str 22, Dex 18, Con 18, Int 18, Wis 18, Cha 20
-Skills: 	Concentration +19, Craft or Knowledge (any three) +19, Diplomacy +22, Escape Artist +19, Hide +19, Intimidate +20, Listen +23, Move Silently +19, Sense Motive +19, Spot +23, Use Rope +4 (+6 with bindings)
-Feats: 	Alertness, Cleave, Great Fortitude, Improved Initiative, Power Attack
-Environment: 	Any good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	14
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always good (any)
-Advancement: 	13–18 HD (Medium); 19–36 HD (Large)
-Level Adjustment: 	+8
+Size/Type:	Medium Outsider (Angel, Extraplanar, Good)
+Hit Dice:	12d8+48 (102 hp)
+Initiative:	+8
+Speed:	50 ft. (10 squares), fly 100 ft. (good)
+Armor Class:	29 (+4 Dex, +15 natural), touch 14, flat-footed 25
+Base Attack/Grapple:	+12/+18
+Attack:	+3 heavy mace of disruption +21 melee (1d8+12 plus stun) or slam +18 melee (1d8+9)
+Full Attack:	+3 heavy mace of disruption +21/+16/+11 melee (1d8+12 plus stun) or slam +18 melee (1d8+9)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, stun
+Special Qualities:	Damage reduction 10/evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, resistance to electricity 10 and fire 10, spell resistance 30, tongues, uncanny dodge
+Saves:	Fort +14 (+18 against poison), Ref +12, Will +12
+Abilities:	Str 22, Dex 18, Con 18, Int 18, Wis 18, Cha 20
+Skills:	Concentration +19, Craft or Knowledge (any three) +19, Diplomacy +22, Escape Artist +19, Hide +19, Intimidate +20, Listen +23, Move Silently +19, Sense Motive +19, Spot +23, Use Rope +4 (+6 with bindings)
+Feats:	Alertness, Cleave, Great Fortitude, Improved Initiative, Power Attack
+Environment:	Any good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	14
+Treasure:	No coins; double goods; standard items
+Alignment:	Always good (any)
+Advancement:	13–18 HD (Medium); 19–36 HD (Large)
+Level Adjustment:	+8
 
 An astral deva is about 7-1/2 feet tall and weighs about 250 pounds.
 COMBAT
@@ -1824,32 +1822,32 @@ Stun (Su): If an astral deva strikes an opponent twice in one round with its mac
 
 Uncanny Dodge (Ex): An astral deva retains its Dexterity bonus to AC when flat-footed, and it cannot be flanked except by a rogue of at least 16th level. It can flank characters with the uncanny dodge ability as if it were a 12th-level rogue.
 
-Change Shape (Su): An astral deva can assume the form of any Small or Medium humanoid. 
+Change Shape (Su): An astral deva can assume the form of any Small or Medium humanoid.
 
 
 ANGEL, PLANETAR
-Size/Type: 	Large Outsider (Angel, Extraplanar, Good)
-Hit Dice: 	14d8+70 (133 hp)
-Initiative: 	+8
-Speed: 	30 ft. (6 squares), fly 90 ft. (good)
-Armor Class: 	32 (–1 size, +4 Dex, +19 natural), touch 13, flat-footed 28
-Base Attack/Grapple: 	+14/+25
-Attack: 	+3 greatsword +23 melee (3d6+13/19–20) or slam +20 melee (2d8+10)
-Full Attack: 	+3 greatsword +23/+18/+13 melee (3d6+13/19–20) or slam +20 melee (2d8+10)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Spell-like abilities, spells
-Special Qualities: 	Damage reduction 10/evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, regeneration 10, resistance to electricity 10 and fire 10, spell resistance 30, tongues
-Saves: 	Fort +14 (+18 against poison), Ref +13, Will +15
-Abilities: 	Str 25, Dex 19, Con 20, Int 22, Wis 23, Cha 22
-Skills: 	Concentration +22, Craft or Knowledge (any four) +23, Diplomacy +25, Escape Artist +21, Hide +17, Intimidate +23, Listen +23, Move Silently +21, Sense Motive +23, Search +23, Spot +23, Use Rope +4 (+6 with bindings)
-Feats: 	Blind Fight, Cleave, Improved Initiative, Improved Sunder, Power Attack
-Environment: 	Any good-aligned plane
-Organization: 	Solitary or pair
-Challenge Rating: 	16
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always good (any)
-Advancement: 	15–21 HD (Large); 22–42 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Angel, Extraplanar, Good)
+Hit Dice:	14d8+70 (133 hp)
+Initiative:	+8
+Speed:	30 ft. (6 squares), fly 90 ft. (good)
+Armor Class:	32 (–1 size, +4 Dex, +19 natural), touch 13, flat-footed 28
+Base Attack/Grapple:	+14/+25
+Attack:	+3 greatsword +23 melee (3d6+13/19–20) or slam +20 melee (2d8+10)
+Full Attack:	+3 greatsword +23/+18/+13 melee (3d6+13/19–20) or slam +20 melee (2d8+10)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Spell-like abilities, spells
+Special Qualities:	Damage reduction 10/evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, regeneration 10, resistance to electricity 10 and fire 10, spell resistance 30, tongues
+Saves:	Fort +14 (+18 against poison), Ref +13, Will +15
+Abilities:	Str 25, Dex 19, Con 20, Int 22, Wis 23, Cha 22
+Skills:	Concentration +22, Craft or Knowledge (any four) +23, Diplomacy +25, Escape Artist +21, Hide +17, Intimidate +23, Listen +23, Move Silently +21, Sense Motive +23, Search +23, Spot +23, Use Rope +4 (+6 with bindings)
+Feats:	Blind Fight, Cleave, Improved Initiative, Improved Sunder, Power Attack
+Environment:	Any good-aligned plane
+Organization:	Solitary or pair
+Challenge Rating:	16
+Treasure:	No coins; double goods; standard items
+Alignment:	Always good (any)
+Advancement:	15–21 HD (Large); 22–42 HD (Huge)
+Level Adjustment:	—
 
 A planetar is nearly 9 feet tall and weighs about 500 pounds.
 COMBAT
@@ -1870,32 +1868,32 @@ Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level): 
 
 *Domain spell. Domains: Destruction and Good.
 
-Change Shape (Su): A planetar can assume the form of any Small or Medium humanoid. 
+Change Shape (Su): A planetar can assume the form of any Small or Medium humanoid.
 
 
 ANGEL, SOLAR
-Size/Type: 	Large Outsider (Angel, Extraplanar, Good)
-Hit Dice: 	22d8+110 (209 hp)
-Initiative: 	+9
-Speed: 	50 ft. (10 squares), fly 150 ft. (good)
-Armor Class: 	35 (–1 size, +5 Dex, +21 natural), touch 14, flat-footed 30
-Base Attack/Grapple: 	+22/+35
-Attack: 	+5 dancing greatsword +35 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
-Full Attack: 	+5 dancing greatsword +35/+30/+25/+20 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28/+23/+18/+13 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Spell-like abilities, spells
-Special Qualities: 	Damage reduction 15/epic and evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, regeneration 15, resistance to electricity 10 and fire 10, spell resistance 32, tongues
-Saves: 	Fort +18 (+22 against poison), Ref +18, Will +20
-Abilities: 	Str 28, Dex 20, Con 20, Int 23, Wis 25, Cha 25
-Skills: 	Concentration +30, Craft or Knowledge (any five) +33, Diplomacy +34, Escape Artist +30, Hide +26, Listen +32, Move Silently +30, Search +31, Sense Motive +32, Spellcraft +31, Spot +32, Survival +7 (+9 following tracks), Use Rope +5 (+7 with bindings)
-Feats: 	Cleave, Dodge, Great Cleave, Improved Initiative, Improved Sunder, Mobility, Power Attack, Track
-Environment: 	Any good-aligned plane
-Organization: 	Solitary or pair
-Challenge Rating: 	23
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always good (any)
-Advancement: 	23–33 HD (Large); 34–66 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Angel, Extraplanar, Good)
+Hit Dice:	22d8+110 (209 hp)
+Initiative:	+9
+Speed:	50 ft. (10 squares), fly 150 ft. (good)
+Armor Class:	35 (–1 size, +5 Dex, +21 natural), touch 14, flat-footed 30
+Base Attack/Grapple:	+22/+35
+Attack:	+5 dancing greatsword +35 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
+Full Attack:	+5 dancing greatsword +35/+30/+25/+20 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28/+23/+18/+13 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Spell-like abilities, spells
+Special Qualities:	Damage reduction 15/epic and evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, regeneration 15, resistance to electricity 10 and fire 10, spell resistance 32, tongues
+Saves:	Fort +18 (+22 against poison), Ref +18, Will +20
+Abilities:	Str 28, Dex 20, Con 20, Int 23, Wis 25, Cha 25
+Skills:	Concentration +30, Craft or Knowledge (any five) +33, Diplomacy +34, Escape Artist +30, Hide +26, Listen +32, Move Silently +30, Search +31, Sense Motive +32, Spellcraft +31, Spot +32, Survival +7 (+9 following tracks), Use Rope +5 (+7 with bindings)
+Feats:	Cleave, Dodge, Great Cleave, Improved Initiative, Improved Sunder, Mobility, Power Attack, Track
+Environment:	Any good-aligned plane
+Organization:	Solitary or pair
+Challenge Rating:	23
+Treasure:	No coins; double goods; standard items
+Alignment:	Always good (any)
+Advancement:	23–33 HD (Large); 34–66 HD (Huge)
+Level Adjustment:	—
 
 A solar has a deep and commanding voice, and stands about 9 feet tall. It weighs about 500 pounds.
 Combat
@@ -1918,7 +1916,7 @@ Typical Cleric Spells Prepared (6/8/8/8/7/7/6/6/5/5; save DC 17 + spell level): 
 
 *Domain spell. Domains: Air and War.
 
-Change Shape (Su): A solar can assume the form of any Small or Medium humanoid. 
+Change Shape (Su): A solar can assume the form of any Small or Medium humanoid.
 
 
 ARCHON
@@ -1942,28 +1940,28 @@ Archon Traits: An archon possesses the following traits (unless otherwise noted 
 
 
 LANTERN ARCHON
-Size/Type: 	Small Outsider (Archon, Extraplanar, Good, Lawful)
-Hit Dice: 	1d8 (4 hp)
-Initiative: 	+4
-Speed: 	Fly 60 ft. (perfect) (12 squares)
-Armor Class: 	15 (+1 size, +4 natural), touch 11, flat-footed 15
-Base Attack/Grapple: 	+1/–8
-Attack: 	Light ray +2 ranged touch (1d6)
-Full Attack: 	2 light rays +2 ranged touch (1d6)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities
-Special Qualities: 	Aura of menace, damage reduction 10/evil and magic, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, teleport, tongues
-Saves: 	Fort +2 (+6 against poison), Ref +2, Will +2
-Abilities: 	Str 1, Dex 11, Con 10, Int 6, Wis 11, Cha 10
-Skills: 	Concentration +4, Diplomacy +4, Knowledge (the planes) +2, Listen +4, Sense Motive +4, Spot +4
-Feats: 	Improved Initiative
-Environment: 	A lawful good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always lawful good
-Advancement: 	2–4 HD (Small)
-Level Adjustment: 	—
+Size/Type:	Small Outsider (Archon, Extraplanar, Good, Lawful)
+Hit Dice:	1d8 (4 hp)
+Initiative:	+4
+Speed:	Fly 60 ft. (perfect) (12 squares)
+Armor Class:	15 (+1 size, +4 natural), touch 11, flat-footed 15
+Base Attack/Grapple:	+1/–8
+Attack:	Light ray +2 ranged touch (1d6)
+Full Attack:	2 light rays +2 ranged touch (1d6)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities
+Special Qualities:	Aura of menace, damage reduction 10/evil and magic, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, teleport, tongues
+Saves:	Fort +2 (+6 against poison), Ref +2, Will +2
+Abilities:	Str 1, Dex 11, Con 10, Int 6, Wis 11, Cha 10
+Skills:	Concentration +4, Diplomacy +4, Knowledge (the planes) +2, Listen +4, Sense Motive +4, Spot +4
+Feats:	Improved Initiative
+Environment:	A lawful good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always lawful good
+Advancement:	2–4 HD (Small)
+Level Adjustment:	—
 
 Lantern archons appear as floating balls of light that glow about as brightly as a torch. Only their destruction can extinguish the glow, though they can try to hide it.
 COMBAT
@@ -1974,33 +1972,33 @@ Aura of Menace (Su): Will DC 12 negates.
 
 Light Ray (Ex): A lantern archon’s light rays have a range of 30 feet. This attack overcomes damage reduction of any type.
 
-Spell-Like Abilities At will—'aid detect evil, continual flame. Caster level 3rd. 
+Spell-Like Abilities At will—'aid detect evil, continual flame. Caster level 3rd.
 
 
 HOUND ARCHON
 	Hound Archon
-Size/Type: 	Medium Outsider (Archon, Extraplanar, Good, Lawful)
-Hit Dice: 	6d8+6 (33 hp)
-Initiative: 	+4
-Speed: 	40 ft. (8 squares)
-Armor Class: 	19 (+9 natural), touch 10, flat-footed 19
-Base Attack/Grapple: 	+6/+8
-Attack: 	Bite +8 melee (1d8+2) or greatsword +8 melee (2d6+3/19–20)
-Full Attack: 	Bite +8 melee (1d8+2) and slam +3 melee (1d4+1); or greatsword +8/+3 melee (2d6+3/19–20) and bite +3 melee (1d8+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities
-Special Qualities: 	Aura of menace, change shape, damage reduction 10/evil, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, scent, spell resistance 16, teleport, tongues
-Saves: 	Fort +6 (+10 against poison), Ref +5, Will +6
-Abilities: 	Str 15, Dex 10, Con 13, Int 10, Wis 13, Cha 12
-Skills: 	Concentration +10, Diplomacy +3, Hide +9*, Jump +15, Listen +10, Move Silently +9, Sense Motive +10, Spot +10, Survival +10* (+12 following tracks)
-Feats: 	Improved Initiative, Power Attack, Track
-Environment: 	A lawful good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	4
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always lawful good
-Advancement: 	7–9 HD (Medium); 10–18 HD (Large)
-Level Adjustment: 	+5
+Size/Type:	Medium Outsider (Archon, Extraplanar, Good, Lawful)
+Hit Dice:	6d8+6 (33 hp)
+Initiative:	+4
+Speed:	40 ft. (8 squares)
+Armor Class:	19 (+9 natural), touch 10, flat-footed 19
+Base Attack/Grapple:	+6/+8
+Attack:	Bite +8 melee (1d8+2) or greatsword +8 melee (2d6+3/19–20)
+Full Attack:	Bite +8 melee (1d8+2) and slam +3 melee (1d4+1); or greatsword +8/+3 melee (2d6+3/19–20) and bite +3 melee (1d8+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities
+Special Qualities:	Aura of menace, change shape, damage reduction 10/evil, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, scent, spell resistance 16, teleport, tongues
+Saves:	Fort +6 (+10 against poison), Ref +5, Will +6
+Abilities:	Str 15, Dex 10, Con 13, Int 10, Wis 13, Cha 12
+Skills:	Concentration +10, Diplomacy +3, Hide +9*, Jump +15, Listen +10, Move Silently +9, Sense Motive +10, Spot +10, Survival +10* (+12 following tracks)
+Feats:	Improved Initiative, Power Attack, Track
+Environment:	A lawful good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	4
+Treasure:	No coins; double goods; standard items
+Alignment:	Always lawful good
+Advancement:	7–9 HD (Medium); 10–18 HD (Large)
+Level Adjustment:	+5
 
 Hound archons look like well-muscled humans with canine heads.
 COMBAT
@@ -2037,28 +2035,28 @@ Hound archon characters possess the following racial traits.
 
 
 TRUMPET ARCHON
-Size/Type: 	Medium Outsider (Archon, Extraplanar, Good, Lawful)
-Hit Dice: 	12d8+72 (126 hp)
-Initiative: 	+7
-Speed: 	40 ft. (8 squares), fly 90 ft. (good)
-Armor Class: 	27 (+3 Dex, +14 natural), touch 13, flat-footed 24
-Base Attack/Grapple: 	+12/+17
-Attack: 	+4 greatsword +21 melee (2d6+11/19–20)
-Full Attack: 	+4 greatsword +21/+16/+11 melee (2d6+11/19–20)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Spell-like abilities, spells, trumpet
-Special Qualities: 	Aura of menace, damage reduction 10/evil, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, spell resistance 29, teleport, tongues
-Saves: 	Fort +14 (+18 against poison), Ref +11, Will +11
-Abilities: 	Str 20, Dex 17, Con 23, Int 16, Wis 16, Cha 16
-Skills: 	Concentration +21, Diplomacy +20, Escape Artist +18, Handle Animal +18, Knowledge (any one) +18, Listen +18, Move Silently +18, Perform (wind instruments) +18, Ride +20, Sense Motive +18, Spot +18, Use Rope +3 (+5 with bindings)
-Feats: 	Blind Fight, Cleave, Combat Reflexes, Improved Initiative, Power Attack
-Environment: 	A lawful good-aligned plane
-Organization: 	Solitary, pair, or squad (3–5)
-Challenge Rating: 	14
-Treasure: 	No coins; double goods; standard items
-Alignment: 	Always lawful good
-Advancement: 	13–18 HD (Medium); 19–36 HD (Large)
-Level Adjustment: 	+8
+Size/Type:	Medium Outsider (Archon, Extraplanar, Good, Lawful)
+Hit Dice:	12d8+72 (126 hp)
+Initiative:	+7
+Speed:	40 ft. (8 squares), fly 90 ft. (good)
+Armor Class:	27 (+3 Dex, +14 natural), touch 13, flat-footed 24
+Base Attack/Grapple:	+12/+17
+Attack:	+4 greatsword +21 melee (2d6+11/19–20)
+Full Attack:	+4 greatsword +21/+16/+11 melee (2d6+11/19–20)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Spell-like abilities, spells, trumpet
+Special Qualities:	Aura of menace, damage reduction 10/evil, darkvision 60 ft., immunity to electricity and petrification, magic circle against evil, spell resistance 29, teleport, tongues
+Saves:	Fort +14 (+18 against poison), Ref +11, Will +11
+Abilities:	Str 20, Dex 17, Con 23, Int 16, Wis 16, Cha 16
+Skills:	Concentration +21, Diplomacy +20, Escape Artist +18, Handle Animal +18, Knowledge (any one) +18, Listen +18, Move Silently +18, Perform (wind instruments) +18, Ride +20, Sense Motive +18, Spot +18, Use Rope +3 (+5 with bindings)
+Feats:	Blind Fight, Cleave, Combat Reflexes, Improved Initiative, Power Attack
+Environment:	A lawful good-aligned plane
+Organization:	Solitary, pair, or squad (3–5)
+Challenge Rating:	14
+Treasure:	No coins; double goods; standard items
+Alignment:	Always lawful good
+Advancement:	13–18 HD (Medium); 19–36 HD (Large)
+Level Adjustment:	+8
 
 Each Trumpet Archon carries a gleaming silver trumpet about 6 feet long.
 COMBAT
@@ -2079,7 +2077,7 @@ Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; DC 13 + spell level): 0—detec
 
 Trumpet (Su): An archon’s trumpet produces music of utter clarity, piercing beauty, and, if the trumpet archon wills it, paralyzing awe. All creatures except archons within 100 feet of the blast must succeed on a DC 19 Fortitude save or be paralyzed for 1d4 rounds. The save DC is Charisma-based. The archon can also command its trumpet to become a +4 greatsword as a free action.
 
-If a trumpet is ever stolen, it becomes a chunk of useless metal until the owner can recover it. Woe betide any thief caught with one. 
+If a trumpet is ever stolen, it becomes a chunk of useless metal until the owner can recover it. Woe betide any thief caught with one.
 
 
 GENIE
@@ -2089,32 +2087,32 @@ COMBAT
 
 Genies prefer to outmaneuver and outthink their foes. They are not too proud to flee if it means they’ll live to fight another day. If trapped, they bargain, offering treasure or favors in return for their lives and freedom.
 
-Plane Shift (Sp): A genie can enter any of the elemental planes, the Astral Plane, or the Material Plane. This ability transports the genie and up to eight other creatures, provided they all link hands with the genie. It is otherwise similar to the spell of the same name (caster level 13th). 
+Plane Shift (Sp): A genie can enter any of the elemental planes, the Astral Plane, or the Material Plane. This ability transports the genie and up to eight other creatures, provided they all link hands with the genie. It is otherwise similar to the spell of the same name (caster level 13th).
 
 
 DJINNI
-Size/Type: 	Large Outsider (Air, Extraplanar)
-Hit Dice: 	7d8+14 (45 hp)
-Initiative: 	+8
-Speed: 	20 ft. (4 squares), fly 60 ft. (perfect)
-Armor Class: 	16 (–1 size, +4 Dex, +3 natural), touch 13, flat-footed 12
-Base Attack/Grapple: 	+7/+15
-Attack: 	Slam +10 melee (1d8+4)
-Full Attack: 	2 slams +10 melee (1d8+4)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Air mastery, spell-like abilities, whirlwind
-Special Qualities: 	Darkvision 60 ft., immunity to acid, plane shift, telepathy 100 ft.
-Saves: 	Fort +7, Ref +9, Will +7
-Abilities: 	Str 18, Dex 19, Con 14, Int 14, Wis 15, Cha 15
-Skills: 	Appraise +12, Concentration +12, Craft (any one) +12, Diplomacy +4, Escape Artist +14, Knowledge (any one) +12, Listen +12, Move Silently +14, Sense Motive +12, Spellcraft +12, Spot +12, Use Rope +4 (+6 with bindings)
-Feats: 	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB
-Environment: 	Elemental Plane of Air
-Organization: 	Solitary, company (2–4), or band (6–15)
-Challenge Rating: 	5
-Treasure: 	Standard
-Alignment: 	Always chaotic good
-Advancement: 	8–10 HD (Large); 11–21 (Huge)
-Level Adjustment: 	+6
+Size/Type:	Large Outsider (Air, Extraplanar)
+Hit Dice:	7d8+14 (45 hp)
+Initiative:	+8
+Speed:	20 ft. (4 squares), fly 60 ft. (perfect)
+Armor Class:	16 (–1 size, +4 Dex, +3 natural), touch 13, flat-footed 12
+Base Attack/Grapple:	+7/+15
+Attack:	Slam +10 melee (1d8+4)
+Full Attack:	2 slams +10 melee (1d8+4)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Air mastery, spell-like abilities, whirlwind
+Special Qualities:	Darkvision 60 ft., immunity to acid, plane shift, telepathy 100 ft.
+Saves:	Fort +7, Ref +9, Will +7
+Abilities:	Str 18, Dex 19, Con 14, Int 14, Wis 15, Cha 15
+Skills:	Appraise +12, Concentration +12, Craft (any one) +12, Diplomacy +4, Escape Artist +14, Knowledge (any one) +12, Listen +12, Move Silently +14, Sense Motive +12, Spellcraft +12, Spot +12, Use Rope +4 (+6 with bindings)
+Feats:	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB
+Environment:	Elemental Plane of Air
+Organization:	Solitary, company (2–4), or band (6–15)
+Challenge Rating:	5
+Treasure:	Standard
+Alignment:	Always chaotic good
+Advancement:	8–10 HD (Large); 11–21 (Huge)
+Level Adjustment:	+6
 
 The djinn (singular djinni) are genies from the Elemental Plane of Air.
 
@@ -2145,32 +2143,32 @@ If the whirlwind’s base touches the ground, it creates a swirling cloud of deb
 
 Those caught in the cloud must succeed on a Concentration check (DC 15 + spell level) to cast a spell.
 
-A djinni in whirlwind form cannot make melee attacks and does not threaten the area around it. 
+A djinni in whirlwind form cannot make melee attacks and does not threaten the area around it.
 
 
 EFREETI
-Size/Type: 	Large Outsider (Extraplanar, Fire)
-Hit Dice: 	10d8+20 (65 hp)
-Initiative: 	+7
-Speed: 	20 ft. (4 squares), fly 40 ft. (perfect)
-Armor Class: 	18 (–1 size, +3 Dex, +6 natural), touch 12, flat-footed 15
-Base Attack/Grapple: 	+10/+20
-Attack: 	Slam +15 melee (1d8+6 plus 1d6 fire)
-Full Attack: 	2 slams +15 melee (1d8+6 plus 1d6 fire)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	Change size, heat, spell-like abilities
-Special Qualities: 	Darkvision 60 ft., immunity to fire, plane shift, telepathy 100 ft., vulnerability to cold
-Saves: 	Fort +9, Ref +10, Will +9
-Abilities: 	Str 23, Dex 17, Con 14, Int 12, Wis 15, Cha 15
-Skills: 	Bluff +15, Craft (any one) +14, Concentration +15, Diplomacy +6, Disguise +2 (+4 acting), Intimidate +17, Listen +15, Move Silently +16, Sense Motive +15, Spellcraft +14, Spot +15
-Feats: 	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB, Quicken Spell-Like Ability (scorching ray)
-Environment: 	Elemental Plane of Fire
-Organization: 	Solitary, company (2–4), or band (6–15)
-Challenge Rating: 	8
-Treasure: 	Standard coins; double goods; standard items
-Alignment: 	Always lawful evil
-Advancement: 	11–15 HD (Large); 16–30 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Extraplanar, Fire)
+Hit Dice:	10d8+20 (65 hp)
+Initiative:	+7
+Speed:	20 ft. (4 squares), fly 40 ft. (perfect)
+Armor Class:	18 (–1 size, +3 Dex, +6 natural), touch 12, flat-footed 15
+Base Attack/Grapple:	+10/+20
+Attack:	Slam +15 melee (1d8+6 plus 1d6 fire)
+Full Attack:	2 slams +15 melee (1d8+6 plus 1d6 fire)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Change size, heat, spell-like abilities
+Special Qualities:	Darkvision 60 ft., immunity to fire, plane shift, telepathy 100 ft., vulnerability to cold
+Saves:	Fort +9, Ref +10, Will +9
+Abilities:	Str 23, Dex 17, Con 14, Int 12, Wis 15, Cha 15
+Skills:	Bluff +15, Craft (any one) +14, Concentration +15, Diplomacy +6, Disguise +2 (+4 acting), Intimidate +17, Listen +15, Move Silently +16, Sense Motive +15, Spellcraft +14, Spot +15
+Feats:	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB, Quicken Spell-Like Ability (scorching ray)
+Environment:	Elemental Plane of Fire
+Organization:	Solitary, company (2–4), or band (6–15)
+Challenge Rating:	8
+Treasure:	Standard coins; double goods; standard items
+Alignment:	Always lawful evil
+Advancement:	11–15 HD (Large); 16–30 HD (Huge)
+Level Adjustment:	—
 
 The efreet (singular efreeti) are genies from the Elemental Plane of Fire.
 
@@ -2187,32 +2185,32 @@ Heat (Ex): An efreeti’s red-hot body deals 1d6 points of extra fire damage whe
 
 Spell-Like Abilities: At will—detect magic, produce flame, pyrotechnics (DC 14), scorching ray (1 ray only); 3/day—invisibility, wall of fire (DC 16); 1/day—grant up to three wishes (to nongenies only), gaseous form, permanent image (DC 18). Caster level 12th. The save DCs are Charisma-based.
 
-Change Shape (Su): An efreeti can assume the form of any Small, Medium, or Large humanoid or giant. 
+Change Shape (Su): An efreeti can assume the form of any Small, Medium, or Large humanoid or giant.
 
 
 JANNI
-Size/Type: 	Medium Outsider (Native)
-Hit Dice: 	6d8+6 (33 hp)
-Initiative: 	+6
-Speed: 	20 ft. (4 squares), fly 15 ft. (perfect) in chainmail; base land speed 30 ft., base fly speed 20 ft. (perfect)
-Armor Class: 	18 (+2 Dex, +1 natural, +5 chainmail), touch 12, flat-footed 16
-Base Attack/Grapple: 	+6/+9
-Attack: 	Scimitar +9 melee (1d6+4/18–20) or longbow +8 ranged (1d8/x3)
-Full Attack: 	Scimitar +9/+4 melee (1d6+4/18–20) or longbow +8/+3 ranged (1d8/x3)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Change size, spell-like abilities
-Special Qualities: 	Darkvision 60 ft., elemental endurance, plane shift, resistance to fire 10, telepathy 100 ft.
-Saves: 	Fort +6, Ref +7, Will +7
-Abilities: 	Str 16, Dex 15, Con 12, Int 14, Wis 15, Cha 13
-Skills: 	Appraise +11, Concentration +10, Craft (any two) +11, Diplomacy +3, Escape Artist +6, Listen +11, Move Silently +6, Ride +11, Sense Motive +11, Spot +11, Use Rope +2 (+4 with bindings)
-Feats: 	Combat Reflexes, Dodge, Improved InitiativeB, Mobility
-Environment: 	Warm deserts
-Organization: 	Solitary, company (2–4), or band (6–15)
-Challenge Rating: 	4
-Treasure: 	Standard
-Alignment: 	Usually neutral
-Advancement: 	7–9 HD (Medium); 10–18 HD (Large)
-Level Adjustment: 	+5
+Size/Type:	Medium Outsider (Native)
+Hit Dice:	6d8+6 (33 hp)
+Initiative:	+6
+Speed:	20 ft. (4 squares), fly 15 ft. (perfect) in chainmail; base land speed 30 ft., base fly speed 20 ft. (perfect)
+Armor Class:	18 (+2 Dex, +1 natural, +5 chainmail), touch 12, flat-footed 16
+Base Attack/Grapple:	+6/+9
+Attack:	Scimitar +9 melee (1d6+4/18–20) or longbow +8 ranged (1d8/x3)
+Full Attack:	Scimitar +9/+4 melee (1d6+4/18–20) or longbow +8/+3 ranged (1d8/x3)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Change size, spell-like abilities
+Special Qualities:	Darkvision 60 ft., elemental endurance, plane shift, resistance to fire 10, telepathy 100 ft.
+Saves:	Fort +6, Ref +7, Will +7
+Abilities:	Str 16, Dex 15, Con 12, Int 14, Wis 15, Cha 13
+Skills:	Appraise +11, Concentration +10, Craft (any two) +11, Diplomacy +3, Escape Artist +6, Listen +11, Move Silently +6, Ride +11, Sense Motive +11, Spot +11, Use Rope +2 (+4 with bindings)
+Feats:	Combat Reflexes, Dodge, Improved InitiativeB, Mobility
+Environment:	Warm deserts
+Organization:	Solitary, company (2–4), or band (6–15)
+Challenge Rating:	4
+Treasure:	Standard
+Alignment:	Usually neutral
+Advancement:	7–9 HD (Medium); 10–18 HD (Large)
+Level Adjustment:	+5
 
 The jann (singular janni) are the weakest of the genies. Jann are formed out of all four elements and must therefore spend most of their time on the Material Plane.
 
@@ -2261,33 +2259,33 @@ Spell-Like Abilities: (Noble salamanders only) 3/day—burning hands (DC 13), fi
 
 Skills: Salamanders have a +4 racial bonus on Craft (blacksmithing) checks.
 
-Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons. 
+Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons.
 
 
 FLAMEBROTHER SALAMANDER
 	Flamebrother Salamander
-Size/Type: 	Small Outsider (Extraplanar, Fire)
-Hit Dice: 	4d8+8 (26 hp)
-Initiative: 	+1
-Speed: 	20 ft. (4 squares)
-Armor Class: 	19 (+1 size, +1 Dex, +7 natural), touch 12, flat-footed 18
-Base Attack/Grapple: 	+4/+1
-Attack: 	Spear +6 melee (1d6+1/x3 plus 1d6 fire)
-Full Attack: 	Spear +6 melee (1d6+1/x3 plus 1d6 fire) and tail slap +4 melee (1d4 plus 1d6 fire)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Constrict 1d4 plus 1d6 fire, heat, improved grab
-Special Qualities: 	Darkvision 60 ft., immunity to fire, vulnerability to cold
-Saves: 	Fort +6, Ref +5, Will +6
-Abilities: 	Str 12, Dex 13, Con 14, Int 14, Wis 15, Cha 13
-Skills: 	Craft (blacksmithing) +8, Hide +12, Listen +11, Move Silently +6, Spot +11
-Feats: 	Alertness, Multiattack
-Environment: 	Elemental Plane of Fire
-Organization: 	Solitary, pair, or cluster (3–5)
-Challenge Rating: 	3
-Treasure: 	Standard (nonflammables only)
-Alignment: 	Usually evil (any)
-Advancement: 	4–6 HD (Small)
-Level Adjustment: 	+4
+Size/Type:	Small Outsider (Extraplanar, Fire)
+Hit Dice:	4d8+8 (26 hp)
+Initiative:	+1
+Speed:	20 ft. (4 squares)
+Armor Class:	19 (+1 size, +1 Dex, +7 natural), touch 12, flat-footed 18
+Base Attack/Grapple:	+4/+1
+Attack:	Spear +6 melee (1d6+1/x3 plus 1d6 fire)
+Full Attack:	Spear +6 melee (1d6+1/x3 plus 1d6 fire) and tail slap +4 melee (1d4 plus 1d6 fire)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Constrict 1d4 plus 1d6 fire, heat, improved grab
+Special Qualities:	Darkvision 60 ft., immunity to fire, vulnerability to cold
+Saves:	Fort +6, Ref +5, Will +6
+Abilities:	Str 12, Dex 13, Con 14, Int 14, Wis 15, Cha 13
+Skills:	Craft (blacksmithing) +8, Hide +12, Listen +11, Move Silently +6, Spot +11
+Feats:	Alertness, Multiattack
+Environment:	Elemental Plane of Fire
+Organization:	Solitary, pair, or cluster (3–5)
+Challenge Rating:	3
+Treasure:	Standard (nonflammables only)
+Alignment:	Usually evil (any)
+Advancement:	4–6 HD (Small)
+Level Adjustment:	+4
 
 Salamanders speak Ignan. Some average salamanders and all nobles also speak Common.
 COMBAT
@@ -2302,33 +2300,33 @@ Improved Grab (Ex): To use this ability, a salamander must hit a creature of up 
 
 Skills: Salamanders have a +4 racial bonus on Craft (blacksmithing) checks.
 
-Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons. 
+Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons.
 
 
 AVERAGE SALAMANDER
 	Average Salamander
-Size/Type: 	Medium Outsider (Extraplanar, Fire)
-Hit Dice: 	9d8+18 (58 hp)
-Initiative: 	+1
-Speed: 	20 ft. (4 squares)
-Armor Class: 	18 (+1 Dex, +7 natural), touch 11, flat-footed 17
-Base Attack/Grapple: 	+9/+11
-Attack: 	Spear +11 melee (1d8+3/x3 plus 1d6 fire)
-Full Attack: 	spear +11/+6 melee (1d8+3/x3 plus 1d6 fire) and tail slap +9 melee (2d6+1 plus 1d6 fire)
-Space/Reach: 	5 ft./5 ft. (10 ft. with tail)
-Special Attacks: 	Constrict 2d6+1 plus 1d6 fire, heat, improved grab
-Special Qualities: 	Damage reduction 10/magic, darkvision 60 ft., immunity to fire, vulnerability to cold
-Saves: 	Fort +8, Ref +7, Will +8
-Abilities: 	Str 14, Dex 13, Con 14, Int 14, Wis 15, Cha 13
-Skills: 	Bluff +11, Craft (blacksmithing) +19, Diplomacy +3, Disguise +1 (+3 acting), Hide +11, Intimidate +3, Listen +8, Move Silently +11,Search +12, Spot +8
-Feats: 	Alertness, Multiattack, Power Attack
-Environment: 	Elemental Plane of Fire
-Organization: 	Solitary, pair, or cluster (3–5)
-Challenge Rating: 	6
-Treasure: 	Standard (nonflammables only)
-Alignment: 	Usually evil (any)
-Advancement: 	8–14 HD (Medium)
-Level Adjustment: 	+5
+Size/Type:	Medium Outsider (Extraplanar, Fire)
+Hit Dice:	9d8+18 (58 hp)
+Initiative:	+1
+Speed:	20 ft. (4 squares)
+Armor Class:	18 (+1 Dex, +7 natural), touch 11, flat-footed 17
+Base Attack/Grapple:	+9/+11
+Attack:	Spear +11 melee (1d8+3/x3 plus 1d6 fire)
+Full Attack:	spear +11/+6 melee (1d8+3/x3 plus 1d6 fire) and tail slap +9 melee (2d6+1 plus 1d6 fire)
+Space/Reach:	5 ft./5 ft. (10 ft. with tail)
+Special Attacks:	Constrict 2d6+1 plus 1d6 fire, heat, improved grab
+Special Qualities:	Damage reduction 10/magic, darkvision 60 ft., immunity to fire, vulnerability to cold
+Saves:	Fort +8, Ref +7, Will +8
+Abilities:	Str 14, Dex 13, Con 14, Int 14, Wis 15, Cha 13
+Skills:	Bluff +11, Craft (blacksmithing) +19, Diplomacy +3, Disguise +1 (+3 acting), Hide +11, Intimidate +3, Listen +8, Move Silently +11,Search +12, Spot +8
+Feats:	Alertness, Multiattack, Power Attack
+Environment:	Elemental Plane of Fire
+Organization:	Solitary, pair, or cluster (3–5)
+Challenge Rating:	6
+Treasure:	Standard (nonflammables only)
+Alignment:	Usually evil (any)
+Advancement:	8–14 HD (Medium)
+Level Adjustment:	+5
 
 Salamanders speak Ignan. Some average salamanders and all nobles also speak Common.
 COMBAT
@@ -2343,33 +2341,33 @@ Improved Grab (Ex): To use this ability, a salamander must hit a creature of up 
 
 Skills: Salamanders have a +4 racial bonus on Craft (blacksmithing) checks.
 
-Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons. 
+Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons.
 
 
 NOBLE SALAMANDER
 	Noble Salamander
-Size/Type: 	Large Outsider (Extraplanar, Fire)
-Hit Dice: 	15d8+45 (112 hp)
-Initiative: 	+1
-Speed: 	20 ft. (4 squares)
-Armor Class: 	18 (–1 size, +1 Dex, +8 natural), touch 10, flat-footed 17
-Base Attack/Grapple: 	+15/+25
-Attack: 	+3 longspear +23 melee (1d8+9/x3 plus 1d8 fire)
-Full Attack: 	+3 longspear +23/+18/+13 melee (1d8+9/x3 plus 1d8 fire) and tail slap +18 melee (2d8+3 plus 1d8 fire)
-Space/Reach: 	10 ft./10 ft. (20 ft. with tail or longspear)
-Special Attacks: 	Constrict 2d8+3 plus 1d8 fire, heat, improved grab, spell-like abilities
-Special Qualities: 	Damage reduction 15/magic, darkvision 60 ft., immunity to fire, vulnerability to cold
-Saves: 	Fort +12, Ref +10, Will +11
-Abilities: 	Str 22, Dex 13, Con 16, Int 16, Wis 15, Cha 15
-Skills: 	Bluff +19, Craft (blacksmithing) +25, Diplomacy +4, Hide +15, Intimidate +4, Listen +13, Move Silently +17, Spot +13
-Feats: 	Alertness, Cleave, Great Cleave, Multiattack, Power Attack, Skill Focus (Craft [blacksmithing])
-Environment: 	Elemental Plane of Fire
-Organization: 	Solitary, pair, or noble party (9–14)
-Challenge Rating: 	10
-Treasure: 	Double standard (nonflammables only) and +3 longspear
-Alignment: 	Usually evil (any)
-Advancement: 	16–21 HD (Large); 22–45 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Extraplanar, Fire)
+Hit Dice:	15d8+45 (112 hp)
+Initiative:	+1
+Speed:	20 ft. (4 squares)
+Armor Class:	18 (–1 size, +1 Dex, +8 natural), touch 10, flat-footed 17
+Base Attack/Grapple:	+15/+25
+Attack:	+3 longspear +23 melee (1d8+9/x3 plus 1d8 fire)
+Full Attack:	+3 longspear +23/+18/+13 melee (1d8+9/x3 plus 1d8 fire) and tail slap +18 melee (2d8+3 plus 1d8 fire)
+Space/Reach:	10 ft./10 ft. (20 ft. with tail or longspear)
+Special Attacks:	Constrict 2d8+3 plus 1d8 fire, heat, improved grab, spell-like abilities
+Special Qualities:	Damage reduction 15/magic, darkvision 60 ft., immunity to fire, vulnerability to cold
+Saves:	Fort +12, Ref +10, Will +11
+Abilities:	Str 22, Dex 13, Con 16, Int 16, Wis 15, Cha 15
+Skills:	Bluff +19, Craft (blacksmithing) +25, Diplomacy +4, Hide +15, Intimidate +4, Listen +13, Move Silently +17, Spot +13
+Feats:	Alertness, Cleave, Great Cleave, Multiattack, Power Attack, Skill Focus (Craft [blacksmithing])
+Environment:	Elemental Plane of Fire
+Organization:	Solitary, pair, or noble party (9–14)
+Challenge Rating:	10
+Treasure:	Double standard (nonflammables only) and +3 longspear
+Alignment:	Usually evil (any)
+Advancement:	16–21 HD (Large); 22–45 HD (Huge)
+Level Adjustment:	—
 
 Salamanders speak Ignan. Some average salamanders and all nobles also speak Common.
 COMBAT
@@ -2386,7 +2384,7 @@ Spell-Like Abilities: 3/day—burning hands (DC 13), fireball (DC 15), flaming s
 
 Skills: Salamanders have a +4 racial bonus on Craft (blacksmithing) checks.
 
-Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons. 
+Feats: Salamanders have the Multiattack feat even though they do not have the requisite three natural weapons.
 
 
 TOJANIDA
@@ -2404,33 +2402,33 @@ Ink Cloud (Ex): A tojanida can emit a spherical cloud of jet-black ink with a ra
 
 All-Around Vision (Ex): The multiple apertures in a tojanida’s shell allow it to look in any direction, bestowing a +4 racial bonus on Spot and Search checks. Opponents gain no flanking bonuses when attacking a tojanida.
 
-Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. 
+Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 
 JUVENILE TOJANIDA
 	Juvenile Tojanida
-Size/Type: 	Small Outsider (Extraplanar, Water)
-Hit Dice: 	3d8+6 (19 hp)
-Initiative: 	+1
-Speed: 	10 ft. (2 squares), swim 90 ft.
-Armor Class: 	22 (+1 size, +1 Dex, +10 natural),, touch 12, flat-footed 21
-Base Attack/Grapple: 	+3/+1
-Attack: 	Bite +6 melee (2d6+2)
-Full Attack: 	Bite +6 melee (2d6+2) and 2 claws +1 melee (1d4+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Improved grab, ink cloud
-Special Qualities: 	All-around vision, darkvision 60 ft., immunity to acid and cold, resistance to
-Saves: 	Fort +5, Ref +4, Will +4
-Abilities: 	Str 14, Dex 13, Con 15, Int 10, Wis 12, Cha 9
-Skills: 	Diplomacy +1, Escape Artist +7, Hide +11, Knowledge (the planes) +6, Listen +7, Search +6, Spot +9, Sense Motive +7, Survival +1 (+3 other planes and following tracks), Swim +10, Use Rope +1 (+3 with bindings)
-Feats: 	Blind Fight, Dodge
-Environment: 	Elemental Plane of Water
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	3
-Treasure: 	Standard
-Alignment: 	Always neutral
-Advancement: 	4–6 HD (Small)
-Level Adjustment: 	—
+Size/Type:	Small Outsider (Extraplanar, Water)
+Hit Dice:	3d8+6 (19 hp)
+Initiative:	+1
+Speed:	10 ft. (2 squares), swim 90 ft.
+Armor Class:	22 (+1 size, +1 Dex, +10 natural),, touch 12, flat-footed 21
+Base Attack/Grapple:	+3/+1
+Attack:	Bite +6 melee (2d6+2)
+Full Attack:	Bite +6 melee (2d6+2) and 2 claws +1 melee (1d4+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Improved grab, ink cloud
+Special Qualities:	All-around vision, darkvision 60 ft., immunity to acid and cold, resistance to
+Saves:	Fort +5, Ref +4, Will +4
+Abilities:	Str 14, Dex 13, Con 15, Int 10, Wis 12, Cha 9
+Skills:	Diplomacy +1, Escape Artist +7, Hide +11, Knowledge (the planes) +6, Listen +7, Search +6, Spot +9, Sense Motive +7, Survival +1 (+3 other planes and following tracks), Swim +10, Use Rope +1 (+3 with bindings)
+Feats:	Blind Fight, Dodge
+Environment:	Elemental Plane of Water
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	3
+Treasure:	Standard
+Alignment:	Always neutral
+Advancement:	4–6 HD (Small)
+Level Adjustment:	—
 
 A tojanida’s shell is blue-green in color. Inside the shell is a fleshy body from which extend seven stalks. Four of these stalks have paddles for locomotion, two are tipped with claws, and one bears the creature’s head. Eight vents in the shell, four at each end, allow the tojanida to thrust its stalks out in whatever configuration it finds convenient.
 
@@ -2445,33 +2443,33 @@ Ink Cloud (Ex): A tojanida can emit a spherical cloud of jet-black ink with a ra
 
 All-Around Vision (Ex): The multiple apertures in a tojanida’s shell allow it to look in any direction, bestowing a +4 racial bonus on Spot and Search checks. Opponents gain no flanking bonuses when attacking a tojanida.
 
-Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. 
+Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 
 ADULT TOJANIDA
 	Adult Tojanida
-Size/Type: 	Medium Outsider (Extraplanar, Water)
-Hit Dice: 	7d8+14 (45 hp)
-Initiative: 	+1
-Speed: 	10 ft. (2 squares), swim 90 ft.
-Armor Class: 	23 (+1 Dex, +12 natural),, touch 11, flat-footed 22
-Base Attack/Grapple: 	+7/+10
-Attack: 	Bite +10 melee (2d8+3)
-Full Attack: 	Bite +10 melee (2d8+3) and 2 claws +5 melee (1d6+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Improved grab, ink cloud
-Special Qualities: 	All-around vision, darkvision 60 ft., immunity to acid and cold, electricity 10 and fire 10
-Saves: 	Fort +7, Ref +6, Will +6
-Abilities: 	Str 16, Dex 13, Con 15, Int 10, Wis 12, Cha 9
-Skills: 	Diplomacy +1, Escape Artist +11, Hide +11, Knowledge (the planes) +6, Listen +11, Search +14, Sense Motive +11, Spot +15, Survival +1 (+3 other planes and following tracks), Swim +11, Use Rope+1 (+3 with bindings)
-Feats: 	Blind Fight, Dodge, Power Attack
-Environment: 	Elemental Plane of Water
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	5
-Treasure: 	Standard
-Alignment: 	Always neutral
-Advancement: 	8–14 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Extraplanar, Water)
+Hit Dice:	7d8+14 (45 hp)
+Initiative:	+1
+Speed:	10 ft. (2 squares), swim 90 ft.
+Armor Class:	23 (+1 Dex, +12 natural),, touch 11, flat-footed 22
+Base Attack/Grapple:	+7/+10
+Attack:	Bite +10 melee (2d8+3)
+Full Attack:	Bite +10 melee (2d8+3) and 2 claws +5 melee (1d6+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Improved grab, ink cloud
+Special Qualities:	All-around vision, darkvision 60 ft., immunity to acid and cold, electricity 10 and fire 10
+Saves:	Fort +7, Ref +6, Will +6
+Abilities:	Str 16, Dex 13, Con 15, Int 10, Wis 12, Cha 9
+Skills:	Diplomacy +1, Escape Artist +11, Hide +11, Knowledge (the planes) +6, Listen +11, Search +14, Sense Motive +11, Spot +15, Survival +1 (+3 other planes and following tracks), Swim +11, Use Rope+1 (+3 with bindings)
+Feats:	Blind Fight, Dodge, Power Attack
+Environment:	Elemental Plane of Water
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	5
+Treasure:	Standard
+Alignment:	Always neutral
+Advancement:	8–14 HD (Medium)
+Level Adjustment:	—
 
 A tojanida’s shell is blue-green in color. Inside the shell is a fleshy body from which extend seven stalks. Four of these stalks have paddles for locomotion, two are tipped with claws, and one bears the creature’s head. Eight vents in the shell, four at each end, allow the tojanida to thrust its stalks out in whatever configuration it finds convenient.
 
@@ -2486,33 +2484,33 @@ Ink Cloud (Ex): A tojanida can emit a spherical cloud of jet-black ink with a ra
 
 All-Around Vision (Ex): The multiple apertures in a tojanida’s shell allow it to look in any direction, bestowing a +4 racial bonus on Spot and Search checks. Opponents gain no flanking bonuses when attacking a tojanida.
 
-Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. 
+Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 
 ELDER TOJANIDA
 	Elder Tojanida
-Size/Type: 	Large Outsider (Extraplanar, Water)
-Hit Dice: 	15d8+60 (127 hp)
-Initiative: 	+1
-Speed: 	10 ft. (2 squares), swim 90 ft.
-Armor Class: 	24 (–1 size, +1 Dex, +14 natural),, touch 10, flat-footed 23
-Base Attack/Grapple: 	+15/+25
-Attack: 	Bite +20 melee (4d6+6)
-Full Attack: 	Bite +20 melee (4d6+6) and 2 claws +15 melee (1d8+3)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Improved grab, ink cloud
-Special Qualities: 	All-around vision, darkvision 60 ft., resistance to electricity 10 and fire 10 immunity to acid and cold, resistance to electricity 10 and fire 10
-Saves: 	Fort +13, Ref +10, Will +10
-Abilities: 	Str 22, Dex 13, Con 19, Int 10, Wis 12, Cha 9
-Skills: 	Escape Artist +19, Hide +15, Intimidate +17, Knowledge (the Planes) +18, Listen +21, Search +22, Sense Motive +17, Spot +25, Survival +1 (+3 other planes and following tracks), Swim +14, Use Rope+1 (+3 with bindings)
-Feats: 	Alertness, Blind Fight, Cleave, Dodge, Improved Sunder, Power Attack
-Environment: 	Elemental Plane of Water
-Organization: 	Solitary or clutch (2–4)
-Challenge Rating: 	9
-Treasure: 	Standard
-Alignment: 	Always neutral
-Advancement: 	16–24 HD (Large); 25–45 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Extraplanar, Water)
+Hit Dice:	15d8+60 (127 hp)
+Initiative:	+1
+Speed:	10 ft. (2 squares), swim 90 ft.
+Armor Class:	24 (–1 size, +1 Dex, +14 natural),, touch 10, flat-footed 23
+Base Attack/Grapple:	+15/+25
+Attack:	Bite +20 melee (4d6+6)
+Full Attack:	Bite +20 melee (4d6+6) and 2 claws +15 melee (1d8+3)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Improved grab, ink cloud
+Special Qualities:	All-around vision, darkvision 60 ft., resistance to electricity 10 and fire 10 immunity to acid and cold, resistance to electricity 10 and fire 10
+Saves:	Fort +13, Ref +10, Will +10
+Abilities:	Str 22, Dex 13, Con 19, Int 10, Wis 12, Cha 9
+Skills:	Escape Artist +19, Hide +15, Intimidate +17, Knowledge (the Planes) +18, Listen +21, Search +22, Sense Motive +17, Spot +25, Survival +1 (+3 other planes and following tracks), Swim +14, Use Rope+1 (+3 with bindings)
+Feats:	Alertness, Blind Fight, Cleave, Dodge, Improved Sunder, Power Attack
+Environment:	Elemental Plane of Water
+Organization:	Solitary or clutch (2–4)
+Challenge Rating:	9
+Treasure:	Standard
+Alignment:	Always neutral
+Advancement:	16–24 HD (Large); 25–45 HD (Huge)
+Level Adjustment:	—
 
 A tojanida’s shell is blue-green in color. Inside the shell is a fleshy body from which extend seven stalks. Four of these stalks have paddles for locomotion, two are tipped with claws, and one bears the creature’s head. Eight vents in the shell, four at each end, allow the tojanida to thrust its stalks out in whatever configuration it finds convenient.
 
@@ -2527,7 +2525,7 @@ Ink Cloud (Ex): A tojanida can emit a spherical cloud of jet-black ink with a ra
 
 All-Around Vision (Ex): The multiple apertures in a tojanida’s shell allow it to look in any direction, bestowing a +4 racial bonus on Spot and Search checks. Opponents gain no flanking bonuses when attacking a tojanida.
 
-Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. 
+Skills: A tojanida has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 
 XORN
@@ -2543,32 +2541,32 @@ A xorn’s favorite mode of attack is to wait just beneath a stone surface until
 
 All-Around Vision (Ex): A xorn’s symmetrically placed eyes allow it to look in any direction, providing a +4 racial bonus on Spot and Search checks. A xorn can’t be flanked.
 
-Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save. 
+Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
 
 MINOR XORN
 	Minor Xorn
-Size/Type: 	Small Outsider (Extraplanar, Earth)
-Hit Dice: 	3d8+9 (22 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares), burrow 20 ft.
-Armor Class: 	23 (+1 size, +12 natural), touch 11, flat-footed 23
-Base Attack/Grapple: 	+3/+1
-Attack: 	Bite +6 melee (2d8+2)
-Full Attack: 	Bite +6 melee (2d8+2) and 3 claws +4 melee (1d3+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	—
-Special Qualities: 	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
-Saves: 	Fort +5, Ref +3, Will +3
-Abilities: 	Str 15, Dex 10, Con 15, Int 10, Wis 11, Cha 10
-Skills: 	Hide +10, Intimidate +3, Knowledge (dungeoneering) +6, Listen +6, Move Silently +3, Search +6, Spot +8, Survival +6 (+8 following tracks or underground)
-Feats: 	Multiattack, Toughness
-Environment: 	Elemental Plane of Earth
-Organization: 	Solitary, pair, or cluster (3–5)
-Challenge Rating: 	3
-Treasure: 	None
-Alignment: 	Usually neutral
-Advancement: 	4–6 HD (Small)
-Level Adjustment: 	—
+Size/Type:	Small Outsider (Extraplanar, Earth)
+Hit Dice:	3d8+9 (22 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares), burrow 20 ft.
+Armor Class:	23 (+1 size, +12 natural), touch 11, flat-footed 23
+Base Attack/Grapple:	+3/+1
+Attack:	Bite +6 melee (2d8+2)
+Full Attack:	Bite +6 melee (2d8+2) and 3 claws +4 melee (1d3+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	—
+Special Qualities:	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
+Saves:	Fort +5, Ref +3, Will +3
+Abilities:	Str 15, Dex 10, Con 15, Int 10, Wis 11, Cha 10
+Skills:	Hide +10, Intimidate +3, Knowledge (dungeoneering) +6, Listen +6, Move Silently +3, Search +6, Spot +8, Survival +6 (+8 following tracks or underground)
+Feats:	Multiattack, Toughness
+Environment:	Elemental Plane of Earth
+Organization:	Solitary, pair, or cluster (3–5)
+Challenge Rating:	3
+Treasure:	None
+Alignment:	Usually neutral
+Advancement:	4–6 HD (Small)
+Level Adjustment:	—
 
 Minor xorns are about 3 feet tall and wide and weigh about 120 pounds. Average xorns are about 5 feet tall and wide, weighing about 600 pounds. Elder xorns are about 8 feet tall and wide and weigh about 9,000 pounds.
 
@@ -2581,33 +2579,33 @@ A xorn’s favorite mode of attack is to wait just beneath a stone surface until
 
 All-Around Vision (Ex): A xorn’s symmetrically placed eyes allow it to look in any direction, providing a +4 racial bonus on Spot and Search checks. A xorn can’t be flanked.
 
-Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save. 
+Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
 
 
 AVERAGE XORN
 	Average Xorn
-Size/Type: 	Medium Outsider (Extraplanar, Earth)
-Hit Dice: 	7d8+17 (48 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares), burrow 20 ft.
-Armor Class: 	24 (+14 natural), touch 10, flat-footed 24
-Base Attack/Grapple: 	+7/+10
-Attack: 	Bite +10 melee (4d6+3)
-Full Attack: 	Bite +10 melee (4d6+3) and 3 claws +8 melee (1d4+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	—
-Special Qualities: 	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
-Saves: 	Fort +7, Ref +5, Will +5
-Abilities: 	Str 17, Dex 10, Con 15, Int 10, Wis 11, Cha 10
-Skills: 	Hide +10, Intimidate +10, Knowledge(dungeoneering) +10, Listen +10, Move Silently +10, Search +10, Spot +10, Survival+10 (+12 following tracks or underground)
-Feats: 	CleaveB, Multiattack, Power Attack, Toughness
-Environment: 	Elemental Plane of Earth
-Organization: 	Solitary, pair, or cluster (3–5)
-Challenge Rating: 	6
-Treasure: 	None
-Alignment: 	Usually neutral
-Advancement: 	8–14 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Outsider (Extraplanar, Earth)
+Hit Dice:	7d8+17 (48 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares), burrow 20 ft.
+Armor Class:	24 (+14 natural), touch 10, flat-footed 24
+Base Attack/Grapple:	+7/+10
+Attack:	Bite +10 melee (4d6+3)
+Full Attack:	Bite +10 melee (4d6+3) and 3 claws +8 melee (1d4+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	—
+Special Qualities:	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
+Saves:	Fort +7, Ref +5, Will +5
+Abilities:	Str 17, Dex 10, Con 15, Int 10, Wis 11, Cha 10
+Skills:	Hide +10, Intimidate +10, Knowledge(dungeoneering) +10, Listen +10, Move Silently +10, Search +10, Spot +10, Survival+10 (+12 following tracks or underground)
+Feats:	CleaveB, Multiattack, Power Attack, Toughness
+Environment:	Elemental Plane of Earth
+Organization:	Solitary, pair, or cluster (3–5)
+Challenge Rating:	6
+Treasure:	None
+Alignment:	Usually neutral
+Advancement:	8–14 HD (Medium)
+Level Adjustment:	—
 
 Minor xorns are about 3 feet tall and wide and weigh about 120 pounds. Average xorns are about 5 feet tall and wide, weighing about 600 pounds. Elder xorns are about 8 feet tall and wide and weigh about 9,000 pounds.
 
@@ -2620,33 +2618,33 @@ A xorn’s favorite mode of attack is to wait just beneath a stone surface until
 
 All-Around Vision (Ex): A xorn’s symmetrically placed eyes allow it to look in any direction, providing a +4 racial bonus on Spot and Search checks. A xorn can’t be flanked.
 
-Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save. 
+Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
 
 
 ELDER XORN
 	Elder Xorn
-Size/Type: 	Large Outsider (Extraplanar, Earth)
-Hit Dice: 	15d8+63 (130 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares), burrow 20 ft.
-Armor Class: 	25 (–1 size, +16 natural), touch 9, flat-footed 25
-Base Attack/Grapple: 	+15/26
-Attack: 	Bite +21 melee (4d8+7)
-Full Attack: 	Bite +21 melee (4d8+7) and 3 claws +19 melee (1d6+3)
-Space/Reach: 	10 ft./10 ft.
-Special Attacks: 	—
-Special Qualities: 	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
-Saves: 	Fort +13, Ref +9, Will +9
-Abilities: 	Str 25, Dex 10, Con 19, Int 10, Wis 11, Cha 10
-Skills: 	Hide +14, Intimidate +18, Knowledge (dungeoneering) +18, Listen +18, Move Silently +18, Search +22, Spot +22, Survival+18 (+20 following tracks or underground)
-Feats: 	Awesome Blow, CleaveB, Great Cleave, Improved Bull Rush, Multiattack, Power Attack, Toughness
-Environment: 	Elemental Plane of Earth
-Organization: 	Solitary, pair, or party (6–11)
-Challenge Rating: 	8
-Treasure: 	None
-Alignment: 	Usually neutral
-Advancement: 	16–21 HD (Large); 22–45 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Outsider (Extraplanar, Earth)
+Hit Dice:	15d8+63 (130 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares), burrow 20 ft.
+Armor Class:	25 (–1 size, +16 natural), touch 9, flat-footed 25
+Base Attack/Grapple:	+15/26
+Attack:	Bite +21 melee (4d8+7)
+Full Attack:	Bite +21 melee (4d8+7) and 3 claws +19 melee (1d6+3)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	—
+Special Qualities:	All-around vision, earth glide, damage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold and fire, resistance to electricity 10, tremorsense 60 ft.
+Saves:	Fort +13, Ref +9, Will +9
+Abilities:	Str 25, Dex 10, Con 19, Int 10, Wis 11, Cha 10
+Skills:	Hide +14, Intimidate +18, Knowledge (dungeoneering) +18, Listen +18, Move Silently +18, Search +22, Spot +22, Survival+18 (+20 following tracks or underground)
+Feats:	Awesome Blow, CleaveB, Great Cleave, Improved Bull Rush, Multiattack, Power Attack, Toughness
+Environment:	Elemental Plane of Earth
+Organization:	Solitary, pair, or party (6–11)
+Challenge Rating:	8
+Treasure:	None
+Alignment:	Usually neutral
+Advancement:	16–21 HD (Large); 22–45 HD (Huge)
+Level Adjustment:	—
 
 Minor xorns are about 3 feet tall and wide and weigh about 120 pounds. Average xorns are about 5 feet tall and wide, weighing about 600 pounds. Elder xorns are about 8 feet tall and wide and weigh about 9,000 pounds.
 
@@ -2659,4 +2657,4 @@ A xorn’s favorite mode of attack is to wait just beneath a stone surface until
 
 All-Around Vision (Ex): A xorn’s symmetrically placed eyes allow it to look in any direction, providing a +4 racial bonus on Spot and Search checks. A xorn can’t be flanked.
 
-Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save. 
+Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.

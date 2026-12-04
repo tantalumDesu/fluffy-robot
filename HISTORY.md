@@ -515,3 +515,21 @@ verification of the present.
   stalker, thoqqua, magmin now resolve).
 - Re-applied the Large Air Elemental "+2 slams" → "2 slams" transcription fix and re-normalized the
   file after the upload's merge resolution restored the pre-fix raw text. 1086 tests OK.
+
+## OUTSIDERS.txt wired; the summoned creatures proven to run (2026-12-04)
+
+- The 56-block OUTSIDERS.txt transcription wired into the canon (`outsidersById`, the seven group
+  intros as `outsiderSectionsById`, the shared traits header) on the shared `statblock_fields` field
+  parsers; summon-list aliases added for the inverted group titles. Coverage 126 → **167 of 208
+  entries**; the 41 remaining fail closed until the vermin/animals/fey transcription lands.
+- The summoned creatures proven to run: new arithmetic tests verify all 85 transcribed records
+  against their own prose (Hit Dice, BAB by creature type, grapple, initiative, saves, attack
+  bonuses), each rule SRD-verified. Zero transcription errors; two recorded book-value exceptions
+  (bebilith grapple, night hag heartstone saves).
+- New typed abilities: spell resistance, damage reduction, energy resistance, immunities, and
+  vulnerabilities parsed fail-closed into every elemental and outsider record from the Special
+  Qualities lines, pinned by a re-derivation meta-test.
+- Transcription fix: the night hag's wrapped two-armor-class line joined; the alternate AC now
+  parses (`alternateArmorClass`). Recorded, not changed: the SRD celestial/fiendish "better value"
+  clause (no templated base carries SR/DR/resistances today), the SRD-faithful djinni SR gap, the
+  mindless `—` ability scores. 1098 tests OK.

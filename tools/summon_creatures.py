@@ -34,6 +34,20 @@ ALIASES = {
     'octopus, giant': 'Octopus, Giant', 'shark, huge': 'Shark, Huge',
     'shark, large': 'Shark, Large', 'shark, medium': 'Shark, Medium',
     'whale, orca': 'Whale, Orca', 'orca whale': 'Whale, Orca',
+    # The summon lists invert the OUTSIDERS.txt group titles.
+    'archon, hound': 'Hound Archon', 'archon, lantern': 'Lantern Archon',
+    'arrowhawk, adult': 'Adult Arrowhawk', 'arrowhawk, juvenile': 'Juvenile Arrowhawk',
+    'arrowhawk, elder': 'Elder Arrowhawk',
+    'devil, barbed': 'Barbed Devil', 'devil, bearded': 'Bearded Devil',
+    'devil, bone': 'Bone Devil', 'devil, chain': 'Chain Devil',
+    'salamander, average': 'Average Salamander',
+    'salamander, flamebrother': 'Flamebrother Salamander',
+    'salamander, noble': 'Noble Salamander',
+    'tojanida, adult': 'Adult Tojanida', 'tojanida, juvenile': 'Juvenile Tojanida',
+    'tojanida, elder': 'Elder Tojanida',
+    'xorn, average': 'Average Xorn', 'xorn, minor': 'Minor Xorn',
+    'xorn, elder': 'Elder Xorn',
+    'giant squid': 'Squid, Giant',
 }
 
 
@@ -136,6 +150,7 @@ def resolve_summon_entry(core, name):
         return dict(name=stripped, baseName=normalized, options=_mephit_options(core))
     lookup = ALIASES.get(normalized.casefold(), normalized)
     registries = (('summonCreaturesById', core['companions']['summonCreaturesById']),
+                  ('outsidersById', core['companions']['outsidersById']),
                   ('creaturesById', core['companions']['creaturesById']),
                   ('improvedFamiliarOptionsById', core['companions']['improvedFamiliarOptionsById']))
     for registry_name, registry in registries:

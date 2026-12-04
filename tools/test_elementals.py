@@ -335,27 +335,29 @@ class SummonEntryResolutionTest(unittest.TestCase):
 
     def test_ungated_failures_fail_closed(self):
         with self.assertRaisesRegex(ValueError, 'awaiting transcription'):
-            resolve_summon_entry(CORE, 'Vrock (demon)')
+            resolve_summon_entry(CORE, 'Celestial giant bee')
         with self.assertRaisesRegex(ValueError, 'no celestial or fiendish template'):
             resolve_summon_entry(CORE, 'Celestial Elemental, Small (any)')
 
     def test_the_lists_resolve_against_the_current_coverage_frontier(self):
         # The resolver never invents a block: entries whose blocks the DM has
         # not transcribed yet land in `missing`, and everything else
-        # resolves. 126 of the 208 entries resolve on the current corpus —
-        # the DM's appendix added the invisible stalker, thoqqua, and magmin
-        # to the 123 that resolved before.
+        # resolves. 167 of the 208 entries resolve on the current corpus —
+        # the DM's OUTSIDERS.txt transcription lifted the outsiders, devils,
+        # demons, angels, archons, genies, salamanders, tojanidas, and xorns
+        # into the resolved set.
         resolved_count, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved_count += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved_count, 126)
-        self.assertEqual(len(missing), 81)
-        for name in ('Vrock (demon)', 'Elemental, Huge (any)', 'Celestial dog'):
-            self.assertEqual(name in missing, name == 'Vrock (demon)')
-        self.assertIn('Celestial giant bee', missing)
+        self.assertEqual(resolved_count, 167)
+        self.assertEqual(len(missing), 41)
+        for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
+                     'Pixie* (sprite) [NG; with sleep arrows]'):
+            self.assertIn(name, missing)
+        self.assertNotIn('Vrock (demon)', missing)
         self.assertNotIn('Fiendish raven', missing)
         self.assertNotIn('Invisible stalker', missing)
         self.assertNotIn('Thoqqua', missing)

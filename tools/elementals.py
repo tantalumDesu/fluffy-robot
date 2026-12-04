@@ -23,6 +23,11 @@ weapon records).
 """
 import re
 
+try:
+    from . import statblock_fields
+except ImportError:  # bare-import fallback
+    import statblock_fields
+
 FILE = 'ELEMENTALS.txt'
 SIZES = ('Small', 'Medium', 'Large', 'Huge', 'Greater', 'Elder')
 ELEMENTS = ('Air', 'Earth', 'Fire', 'Water')
@@ -34,127 +39,46 @@ _TITLE = re.compile(r'^(Small|Medium|Large|Huge|Greater|Elder) (Air|Earth|Fire|W
 _SIZE_TABLE_ROW = re.compile(r'^(Small|Medium|Large|Huge|Greater|Elder)\s*\t')
 _APPENDIX_TITLE = re.compile(r"^[A-Z][A-Z ']*$")
 _APPENDIX_EXCLUDED = re.compile(r'^(COMBAT|(AIR|EARTH|FIRE|WATER) ELEMENTAL)$')
-_SIZE_TYPE = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) '
-                        r'Elemental \((.+)\)$')
-_REQUIRED = ('Size/Type', 'Hit Dice', 'Initiative', 'Speed', 'Armor Class',
-             'Base Attack/Grapple', 'Attack', 'Full Attack', 'Space/Reach',
-             'Special Attacks', 'Special Qualities', 'Saves', 'Abilities', 'Skills',
-             'Feats', 'Environment', 'Organization', 'Challenge Rating', 'Treasure',
-             'Alignment', 'Advancement', 'Level Adjustment')
 
 
 def _number(text):
-    text = text.strip().replace(',', '')
-    try:
-        return int(text)
-    except ValueError:
-        return None
-
-
-def _field_value(line):
-    """Read one `Label: \tvalue` stat line."""
-    parts = line.split('\t', 1)
-    if len(parts) != 2 or not parts[0].rstrip().endswith(':'):
-        raise ValueError(f'Unrecognized stat line: {line!r}')
-    return parts[0].strip()[:-1], parts[1].strip()
+    return statblock_fields.number(text)
 
 
 def _fields(block_lines, owner):
-    fields = {}
-    for line in block_lines:
-        if line.startswith('\t'):
-            continue
-        if ':' in line and '\t' in line:
-            label, value = _field_value(line)
-            fields[label] = value
-    missing = [label for label in _REQUIRED if label not in fields]
-    if missing:
-        raise ValueError(f'{owner} block missing {missing}: {block_lines[0]!r}')
-    return fields
+    return statblock_fields.fields(block_lines, owner)
 
 
 def _abilities(text):
-    scores = {}
-    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|—)', text):
-        scores[match.group(1).lower()] = _number(match.group(2))
-    if len(scores) != 6:
-        raise ValueError(f'Incomplete ability scores: {text!r}')
-    return scores
+    return statblock_fields.abilities(text)
 
 
 def _hit_dice(text):
-    match = re.match(r'(\d+)d(\d+)([+-]\d+)? \((\d+) hp\)$', text.strip())
-    if not match:
-        raise ValueError(f'Unreadable Hit Dice: {text!r}')
-    count, sides, bonus, hp = match.groups()
-    return int(count), int(sides), bonus or '', int(hp)
+    return statblock_fields.hit_dice(text)
 
 
 def _armor_class(text):
-    text = text.strip()
-    match = re.match(r'(\d+) \((.*)\),+? touch (\d+), flat-footed (\d+)$', text)
-    if not match:
-        raise ValueError(f'Unreadable Armor Class: {text!r}')
-    total, components, touch, flat = match.groups()
-    return int(total), components.strip(), int(touch), int(flat)
+    return statblock_fields.armor_class(text)
 
 
 def _saves(text):
-    match = re.match(r'Fort ([+-\u2013-]\d+), Ref ([+-\u2013-]\d+), Will ([+-\u2013-]\d+)$',
-                     text.strip())
-    if not match:
-        raise ValueError(f'Unreadable saves: {text!r}')
-    return {key: int(value.replace('\u2013', '-')) for key, value in
-            zip(('fort', 'ref', 'will'), match.groups())}
+    return statblock_fields.saves(text)
 
 
 def _attacks(text):
-    """Parse one single-weapon attack line: '2 slams +23 melee (2d8+5)' or
-    'Slam +5 melee (1d4)'.
-
-    Lines the sheet cannot reduce to one weapon — `or` alternatives ('or slam
-    +4 melee'), `and`-joined multi-weapon routines, and touch-attack variants
-    ('melee touch') — return None and stay verbatim in the record's text
-    fields, flagged by the caller.
-    """
-    text = text.strip()
-    if ' or ' in text or ' and ' in text:
-        return None
-    match = re.match(r'(.+?) ([+-]\d+) melee \(([^()]+)\)$', text)
-    if not match:
-        return None
-    name_part, bonus, damage = match.groups()
-    count_match = re.match(r'(\d+) (.+)$', name_part)
-    return dict(count=int(count_match.group(1)) if count_match else 1,
-                name=(count_match.group(2) if count_match else name_part).strip().lower(),
-                attackBonus=int(bonus), damageText=damage.strip())
+    return statblock_fields.attacks(text)
 
 
 def _speeds(text):
-    speeds = {}
-    for mode in ('burrow', 'climb', 'fly', 'swim'):
-        match = re.search(rf'\b{mode} (\d+) ft', text, re.I)
-        if match:
-            speeds[f'{mode}SpeedFt'] = int(match.group(1))
-    match = re.match(r'(\d+) ft', text.strip())
-    speeds['landSpeedFt'] = int(match.group(1)) if match else 0
-    return speeds
+    return statblock_fields.speeds(text)
 
 
 def _space_reach(text):
-    match = re.match(r'(\d+) ft\.?/(\d+) ft\.?$', text.strip())
-    if not match:
-        raise ValueError(f'Unreadable Space/Reach: {text!r}')
-    return int(match.group(1)), int(match.group(2))
+    return statblock_fields.space_reach(text)
 
 
 def _names_list(text):
-    if text.strip() == '—':
-        return []
-    names = [part.strip() for part in text.split(',') if part.strip()]
-    if not names:
-        raise ValueError(f'Empty list: {text!r}')
-    return names
+    return statblock_fields.names_list(text)
 
 
 def catalog(lines):
@@ -277,14 +201,10 @@ def _blocks(element, section_lines, start, appendix_lines):
 
 
 def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
-    size_match = _SIZE_TYPE.match(fields['Size/Type'])
-    if not size_match:
-        raise ValueError(f'Unreadable Size/Type for {name}: {fields["Size/Type"]!r}')
-    size_id = size_match.group(1).lower()
-    subtypes = [part.strip().lower() for part in size_match.group(2).split(',')]
+    size_id, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
     count, sides, bonus, hp = _hit_dice(fields['Hit Dice'])
-    total, components, touch, flat = _armor_class(fields['Armor Class'])
-    space, reach = _space_reach(fields['Space/Reach'])
+    total, components, touch, flat, alternate_ac = _armor_class(fields['Armor Class'])
+    space, reach, space_reach_note = _space_reach(fields['Space/Reach'])
     bab, grapple = (int(value) for value in fields['Base Attack/Grapple'].replace('–', '-').split('/'))
     attack = _attacks(fields['Attack'])
     full_attack = _attacks(fields['Full Attack'])
@@ -299,15 +219,16 @@ def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
         initiative=int(fields['Initiative'].replace('\u2013', '-')),
         **_speeds(fields['Speed']),
         armorClass=total, armorClassComponents=components, touchAc=touch, flatFootedAc=flat,
-        armorClassText=fields['Armor Class'],
+        armorClassText=fields['Armor Class'], alternateArmorClass=alternate_ac,
         baseAttackBonus=bab, grappleBonus=grapple,
         attackText=fields['Attack'], fullAttackText=fields['Full Attack'],
         meleeAttack=attack, fullAttack=full_attack,
         attackAlternatives=' or ' in fields['Attack'],
         fullAttackMultiweapon=' and ' in fields['Full Attack'],
-        spaceFt=space, reachFt=reach,
+        spaceFt=space, reachFt=reach, spaceReachNote=space_reach_note,
         specialAttackNames=_names_list(fields['Special Attacks']),
         specialQualityNames=_names_list(fields['Special Qualities']),
+        **statblock_fields.defenses(fields['Special Qualities']),
         **_saves(fields['Saves']),
         abilityScores=_abilities(fields['Abilities']),
         skillsText=fields['Skills'], featsText=fields['Feats'],
@@ -328,11 +249,9 @@ def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
 def _block(element, block_lines, offset):
     lines = list(block_lines)
     fields = _fields(lines, element)
-    size_type = fields['Size/Type']
-    size_match = _SIZE_TYPE.match(size_type)
-    if not size_match or [part.strip().lower() for part in size_match.group(2).split(',')] != \
-            [element.lower(), 'extraplanar']:
-        raise ValueError(f'Unreadable Size/Type for {element}: {size_type!r}')
+    _, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
+    if subtypes != [element.lower(), 'extraplanar']:
+        raise ValueError(f'Unreadable Size/Type for {element}: {fields["Size/Type"]!r}')
     alt_name = lines[1].strip()
     inverted = re.match(r'\w+ Elemental, (\w+)$', alt_name)
     direct = re.match(r'(\w+) \w+ Elemental$', alt_name)
@@ -351,10 +270,8 @@ def _appendix_block(block_lines, title_line):
     lines = list(block_lines)
     fields = _fields(lines, lines[0])
     title = lines[0].strip()
-    element = next((subtype for subtype in
-                    [part.strip().lower() for part in
-                     _SIZE_TYPE.match(fields['Size/Type']).group(2).split(',')]
-                    if subtype in _ELEMENTS_LOWER), None)
+    _, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
+    element = next((subtype for subtype in subtypes if subtype in _ELEMENTS_LOWER), None)
     return _record(name=' '.join(word.capitalize() for word in title.split()),
                    element=element, size_rank=None,
                    block_id=re.sub(r'\s+', '-', title.lower()),
