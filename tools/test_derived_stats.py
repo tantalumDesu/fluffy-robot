@@ -325,8 +325,11 @@ class DerivedSheetTest(unittest.TestCase):
         self.assertEqual(focused['attacks'][0]['attackBonus'], clean['attacks'][0]['attackBonus'] + 1)
         self.assertEqual(focused['grappleBonus'], clean['grappleBonus'] + 1)
         self.assertEqual(focused['specialAttackModifiers']['weapon:unarmed-strike'], 1)
-        self.assertEqual({o['weaponId'] for o in focused['weaponFocusChoices']},
-                         {'weapon:longsword', 'weapon:grapple', 'weapon:ray', 'weapon:unarmed-strike'})
+        choices = {o['weaponId'] for o in focused['weaponFocusChoices']}
+        self.assertTrue({'weapon:longsword', 'weapon:grapple', 'weapon:ray',
+                         'weapon:unarmed-strike'} <= choices)
+        # the fighter's own proficiency grant widens the focus choices too
+        self.assertIn('weapon:greataxe', choices)
         self.assertIn('Weapon Focus, Ray', [o['label'] for o in focused['weaponFocusGrants']])
         later = derive_sheet(self.core, history, 'human', scores, feat_choices=picks,
                              **dict(args, known_spell_levels=dict(known, **{'scorching-ray': 2})))

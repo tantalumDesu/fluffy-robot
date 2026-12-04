@@ -1397,11 +1397,39 @@ def purchase_catalog(items):
 def custody_catalog(items):
     file = 'STARTING EQUIPMENT.txt'
     heading = 'Table: Inventory Containers'
-    ids = [key for _, (key,) in table(file, heading)]
-    if len(set(ids)) != len(ids) or not set(ids) <= items.keys():
-        raise ValueError('Invalid inventory container catalogue')
-    storage_line, = (i for i, row in enumerate(lines(file), 1) if row.startswith('World Storage (Campaign Rule):'))
-    return dict(locationKinds=['carrier', 'container', 'world'], containerItemIds=ids,
+    ids, capacities, mount_light, wear_slots, line_by_id = [], {}, [], {}, {}
+    for row_line, row in table(file, heading):
+        item_id = row[0]
+        limit, slot = (list(row[1:]) + ['', ''])[:2]
+        if item_id in ids or item_id not in items:
+            raise ValueError(f'Invalid inventory container catalogue: {item_id}')
+        ids.append(item_id)
+        line_by_id[item_id] = row_line
+        if slot:
+            if slot not in ('back', 'belt', 'saddle'):
+                raise ValueError(f'Unknown container wear slot: {slot}')
+            wear_slots[item_id] = [slot]
+            items[item_id]['allowedSlotIds'] = [slot]
+        if limit == 'mount-light-load':
+            mount_light.append(item_id)
+        elif limit:
+            capacities[item_id] = dict(limitLb=int(limit), source=source(file, line=row_line))
+    vehicle_file = 'PULLED VEHICLES.txt'
+    vehicles = [items['gear:' + slug(name)]['id'] for _, (name, _) in table(vehicle_file, 'Table: Pulled Vehicles')]
+    if len(set(ids + vehicles)) != len(ids + vehicles) or not set(vehicles) <= items.keys():
+        raise ValueError('Invalid vehicle container catalogue')
+    vehicle_line, = (i for i, text in enumerate(lines(file), 1)
+                     if text.startswith('Vehicles as Containers (Campaign Rule'))
+    storage_line, = (i for i, text in enumerate(lines(file), 1) if text.startswith('World Storage (Campaign Rule):'))
+    armor_line, = (i for i, text in enumerate(lines('ARMOR.txt'), 1)
+                   if 'Normal saddlebags can hold up to' in text)
+    return dict(locationKinds=['carrier', 'container', 'world'], containerItemIds=ids + vehicles,
+                containerCapacityLb=capacities,
+                mountLightLoadContainerIds=[dict(itemId=key, source=source('ARMOR.txt', line=armor_line),
+                                                 campaignSource=source(file, line=line_by_id[key]))
+                                            for key in mount_light],
+                vehicleContainerIds=[dict(itemId=key, source=source(file, line=vehicle_line))
+                                     for key in vehicles],
                 worldStorage=dict(source=source(file, line=storage_line)),
                 source=source(file, heading=heading))
 

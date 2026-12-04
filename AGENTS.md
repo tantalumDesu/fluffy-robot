@@ -31,6 +31,9 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
   The helper is not an authorization layer.
 - Update README, integration notes and the relevant design/audit when status changes. Keep pending
   transcription and undecided rulings in `pending-rules.md`.
+- Canon intake is the DM's work: when a source page is supplied, remind the DM that they transcribe
+  canon documents themselves rather than generating canon TXT files for them. Assist with
+  verification, deduplication checks against existing files, and adjudication logging on request.
 - Verify locally only: do not add GitHub Actions. Also run
   `python tools/normalize_templates.py --check` for the standalone catalogue. Share parsed test
   fixtures only when tests treat them as read-only; keep regressions that assert distinct behaviors

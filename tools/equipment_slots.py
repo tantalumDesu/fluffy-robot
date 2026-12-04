@@ -3,6 +3,8 @@
 HANDS = ('primary', 'offhand')
 BODY_SLOTS = ('head', 'face', 'throat', 'shoulders', 'body', 'torso', 'waist', 'arms', 'hands', 'feet',
               'ring-left', 'ring-right')
+# Container wear slots (Campaign Rule, STARTING EQUIPMENT.txt): separate from the body slots.
+CONTAINER_WEAR_SLOTS = ('back', 'belt', 'saddle')
 CROSSBOW_PENALTIES = {'weapon:crossbow-' + kind: penalty for kind, penalty in (
     ('light', -2), ('heavy', -4), ('repeating-light', -2), ('repeating-heavy', -4), ('hand', 0))}
 
@@ -27,6 +29,7 @@ def equipment_rules(items, lines, source):
                                     (6, 'improved-two-weapon-fighting', 'Improved Combat Style (Ex):'),
                                     (11, 'greater-two-weapon-fighting', 'Combat Style Mastery (Ex):'))]
     return dict(handIds=list(HANDS), bodySlotIds=list(BODY_SLOTS), armorSlotId='armor', shieldSlotId='shield',
+                containerWearSlotIds=list(CONTAINER_WEAR_SLOTS),
                 rangerTwoWeaponStyle=dict(classId='ranger', allowedWornArmorBands=['light'], grants=ranger))
 
 
@@ -51,6 +54,9 @@ def allocate_slots(core, equipped):
         hand, grip, slot = entry.get('hand'), entry.get('gripHands'), entry.get('slotId')
         if 'allowedSlotIds' in item and slot not in item['allowedSlotIds']:
             raise ValueError('Item requires an eligible equipment slot')
+        if slot is not None and item['id'] in inventory.get('custodyRules', {}).get('containerItemIds', ()) \
+                and 'allowedSlotIds' not in item:
+            raise ValueError('Container has no wear slot; hold it by hand instead')
         if hand is not None and hand not in hands:
             raise ValueError('Invalid equipment hand')
         if kind == 'weapon' and (grip is not None or hand is not None):
@@ -76,8 +82,8 @@ def allocate_slots(core, equipped):
         elif hand is not None and kind != 'weapon':
             claim('grip-' + hand, instance)
         if slot is not None:
-            if slot not in rules['bodySlotIds']:
-                raise ValueError(f'Unknown body slot: {slot}')
+            if slot not in rules['bodySlotIds'] and slot not in rules.get('containerWearSlotIds', ()):
+                raise ValueError(f'Unknown equipment slot: {slot}')
             claim(slot, instance)
     for hand, secured in gauntlets.items():
         if secured is not None and secured in grips and hand not in grips[secured]:

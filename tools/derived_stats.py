@@ -21,7 +21,7 @@ from .rule_dialogues import driven_work_dialogue
 from .alignment import weapon_alignment_tags
 from .damage_reduction import project_damage_reduction
 from .creature_size import armor_fit, carrying_limits, equipment_size, size_adjusted_abilities, size_profile, weapon_fit
-from .class_abilities import (class_proficiency_categories, class_sheet_modifiers, familiarity_proficiencies, racial_sheet_modifiers, rage_blocked_skill_ids, situational_rows)
+from .class_abilities import (class_sheet_modifiers, class_weapon_proficiencies, racial_sheet_modifiers, rage_blocked_skill_ids, situational_rows)
 from .languages import known_languages
 from .feat_grants import critical_profile, feat_effects, weapon_proficiency_grants
 from .skill_rules import skill_definition, synergies, domain_bonus_feats
@@ -94,6 +94,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
 
     Scores already include racial adjustments; equipped item instances supply
     instanceId, itemId, sizeId and, where relevant, proficiency, fit and held state.
+    Weapon and armor proficiency derive from the recorded classes: categories expand
+    to item IDs, and specific prose names resolve through the class's own source
+    text, parenthetical qualifiers included; extra weapon_proficiencies item IDs
+    merge in for special cases.
     The caller supplies recursively aggregated listed item weights, not vehicle cargo.
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
@@ -260,8 +264,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     picked_ids = {pick['featId'] for pick in feat_choices}
     feat_choices.extend(dict(featId=key) for key in set(feat_ids) - picked_ids)
     weapon_proficiencies = set(weapon_proficiencies) | weapon_proficiency_grants(core, feat_choices)
-    class_categories, _ = class_proficiency_categories(core, history.get('classLevels', {}))
-    weapon_proficiencies |= familiarity_proficiencies(core, race_id, class_categories)
+    weapon_proficiencies |= class_weapon_proficiencies(core, history.get('classLevels', {}), race_id=race_id)
     skill_feat_ids = {key for key, entries in core['effects']['featEffectsByFeatId'].items()
                       if any(row.get('statId', '').startswith('skill:') for row in entries)}
     effects.extend(feat_effects(core, feat_choices, skill_feat_ids | {'skill-focus', 'toughness', 'extra-turning'}))

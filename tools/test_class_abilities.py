@@ -161,3 +161,35 @@ class ClassAbilitiesTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_class_weapon_proficiencies_read_the_prose_qualifiers(self):
+        # Monk: 'crossbow (light or heavy)' grants both simple crossbows but not
+        # the exotic hand or repeating crossbows, and bare 'dagger' is the dagger
+        # only, not the punching dagger.
+        monk = class_weapon_proficiencies(self.core, {'monk': 1})
+        self.assertTrue({'weapon:crossbow-light', 'weapon:crossbow-heavy', 'weapon:kama',
+                         'weapon:siangham', 'weapon:shuriken-5'} <= monk)
+        self.assertNotIn('weapon:crossbow-hand', monk)
+        self.assertNotIn('weapon:crossbow-repeating-light', monk)
+        self.assertNotIn('weapon:dagger-punching', monk)
+        # Assassin: 'crossbow (hand, light, or heavy)' grants the hand crossbow and
+        # 'dagger (any type)' widens to the punching dagger; 'shortbow (normal and
+        # composite)' adds the composite shortbow.
+        assassin = class_weapon_proficiencies(self.core, {'assassin': 1})
+        self.assertIn('weapon:crossbow-hand', assassin)
+        self.assertIn('weapon:dagger-punching', assassin)
+        self.assertIn('weapon:shortbow-composite', assassin)
+        self.assertNotIn('weapon:crossbow-repeating-heavy', assassin)
+        # Shadowdancer: bare 'mace' adopts the SRD variant reading - both maces.
+        shadowdancer = class_weapon_proficiencies(self.core, {'shadowdancer': 1})
+        self.assertIn('weapon:mace-light', shadowdancer)
+        self.assertIn('weapon:mace-heavy', shadowdancer)
+        self.assertIn('weapon:crossbow-hand', shadowdancer)
+        # Wizard: the explicit prose list only; no armor-style auto-widening.
+        wizard = class_weapon_proficiencies(self.core, {'wizard': 1})
+        self.assertEqual(wizard, {'weapon:club', 'weapon:dagger', 'weapon:crossbow-heavy',
+                                  'weapon:crossbow-light', 'weapon:quarterstaff'})
+        # A fighter category grant plus dwarf familiarity merge through race_id.
+        fighter = class_weapon_proficiencies(self.core, {'fighter': 1}, race_id='dwarf')
+        self.assertIn('weapon:greatsword', fighter)
+        self.assertIn('weapon:waraxe-dwarven', fighter)

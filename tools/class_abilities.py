@@ -10,6 +10,8 @@ effects the sheet resolver consumes; everything situational becomes an
 adjudication row carrying its own condition text. Fail-closed throughout: an
 ability whose anchor is missing raises instead of guessing.
 """
+import re
+
 try:
     from .alignment import class_alignment_status
 except ImportError:  # direct (non-package) imports in sandboxed test runs
@@ -886,12 +888,60 @@ def familiarity_proficiencies(core, race_id, categories):
 
 
 def class_weapon_proficiencies(core, class_levels, race_id=None):
-    """Item ids proficient by class grants (categories plus specifics) and race familiarity."""
+    """Item ids proficient by class grants (categories plus specifics) and race familiarity.
+
+    The generated `specific` lists are lossy against the class prose: parenthetical
+    qualifiers were dropped ('crossbow (light or heavy)', 'dagger (any type)'). The
+    matcher therefore re-reads each recorded class's own `raw` text: qualifier lists
+    become qualified weapon names matched exactly ('light crossbow', 'hand
+    crossbow', 'composite shortbow'); 'any type' widens to the one-qualifier comma
+    variants of the named weapon (dagger, dagger punching); and a bare family name
+    that matches no single catalogue item ('mace') adopts the SRD variant reading -
+    both light and heavy. Race familiarity merges through race_id.
+    """
     items = core['inventory']['itemsById']
-    categories, specific = class_proficiency_categories(core, class_levels)
-    result = {item_id for item_id, item in items.items()
-              if item.get('kind') == 'weapon' and item.get('proficiency') in categories}
-    result.update(item_id for item_id in specific if item_id in items)
+    weapons_by_id = {item_id: item for item_id, item in items.items() if item.get('kind') == 'weapon'}
+    tokens_by_id = {item_id: _weapon_tokens(item.get('name')) for item_id, item in weapons_by_id.items()}
+    result, names, family_names, parenthetical = set(), [], [], set()
+    for class_id in class_levels:
+        prof = _class(core, class_id).get('proficiencies') or {}
+        weapons = prof.get('weapons') or {}
+        result |= {item_id for item_id, item in weapons_by_id.items()
+                   if item.get('proficiency') in (weapons.get('categories') or ())}
+        listed = [str(name) for name in (weapons.get('specific') or ())]
+        names.extend(listed)
+        raw = (prof.get('raw') or '').replace('\u2019', "'")
+        for base, qualifiers in re.findall(r'([a-z][a-z ]*?) \(([^)]+)\)', raw):
+            base = base.strip().casefold()
+            # The lazy capture may drag in preceding prose ('the crossbow'); the
+            # grant is the longest listed-name suffix of the captured words.
+            base = next((name for name in listed if base == name or base.endswith(' ' + name)), base)
+            if base not in listed:
+                continue
+            parts = [part.strip() for part in re.split(r',|\bor\b|\band\b', qualifiers) if part.strip()]
+            if parts == ['any type']:
+                parenthetical.add(base)
+                family_names.append(base)
+                continue
+            if not parts or not all(part in ('hand', 'light', 'heavy', 'normal', 'composite')
+                                    for part in parts):
+                continue
+            parenthetical.add(base)
+            names.extend(f'{part} {base}' for part in parts if part != 'normal')
+    for name in names:
+        tokens = _weapon_tokens(name)
+        exact = [item_id for item_id, item_tokens in tokens_by_id.items() if item_tokens == tokens]
+        result.update(exact)
+        if not exact and name not in parenthetical:
+            # A bare family name the catalogue splits into comma variants ('mace'):
+            # one qualifier word on the same weapon family, never a different weapon.
+            result.update(item_id for item_id, item_tokens in tokens_by_id.items()
+                          if len(item_tokens - tokens) == 1 and tokens < item_tokens)
+    for name in family_names:
+        tokens = _weapon_tokens(name)
+        result.update(item_id for item_id, item_tokens in tokens_by_id.items()
+                      if tokens <= item_tokens and len(item_tokens - tokens) <= 1)
     if race_id:
-        result |= familiarity_proficiencies(core, race_id, categories)
+        result |= familiarity_proficiencies(core, race_id,
+                                            class_proficiency_categories(core, class_levels)[0])
     return result

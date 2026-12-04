@@ -4,7 +4,8 @@ import unittest
 from tools.derived_stats import derive_sheet
 from tools.item_custody import (preview_leave_behind, store_item, adjust_purse, purse_for, quote_sale, sell_items, add_item, buy_items, drop_item, equip_item, inventory_for, leave_behind,
                                 move_item, new_inventory, replace_item_definition, transfer_item,
-                                transition_mount_inventory)
+                                transition_mount_inventory, vehicle_cargo_weight_lb)
+from tools.vehicle_load import evaluate_vehicle_load
 from tools.level_history import replay_level_history
 from tools.organize_core import PATH
 
@@ -42,7 +43,7 @@ class CustodyTest(unittest.TestCase):
         core = self.core
         history = replay_level_history(core, ['paladin'] * 5)
         scores = dict(str=14, dex=12, con=12, int=10, wis=14, cha=14)
-        inventory, bag = add_item(core, new_inventory(), 'gear:saddlebags',
+        inventory, bag = add_item(core, new_inventory(), 'gear:chest-empty',
                                   dict(kind='carrier', actorId='paladin'), owner_id='paladin')
         inventory, contents = add_item(core, inventory, 'gear:backpack-empty',
                                        dict(kind='container', containerInstanceId=bag), owner_id='paladin')
@@ -128,3 +129,138 @@ class CustodyTest(unittest.TestCase):
                 self.assertEqual(set(abandoned['itemsByInstanceId']), {pack})
                 with self.assertRaisesRegex(ValueError, 'not a recognized container'):
                     move_item(core, abandoned, pack, target, access_confirmed=True)
+
+    def test_stated_container_content_limits_are_enforced(self):
+        core = self.core
+        inventory, chest = add_item(core, new_inventory(), 'gear:chest-empty',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, lab = add_item(core, inventory, 'gear:alchemist-s-lab',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, mail = add_item(core, inventory, 'armor:chainmail',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        # 40 lb of contents against the chest's stated 100 lb limit
+        inventory = move_item(core, inventory, lab, dict(kind='container', containerInstanceId=chest),
+                              access_confirmed=True)
+        inventory = move_item(core, inventory, mail, dict(kind='container', containerInstanceId=chest),
+                              access_confirmed=True)
+        # nested containers count with their own weight: the 2 lb pack rides along
+        inventory, pack = add_item(core, inventory, 'gear:backpack-empty',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory = move_item(core, inventory, pack, dict(kind='container', containerInstanceId=chest),
+                              access_confirmed=True)
+        inventory, overload = add_item(core, inventory, 'gear:alchemist-s-lab',
+                                       dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'content limit'):
+            move_item(core, inventory, overload, dict(kind='container', containerInstanceId=chest),
+                      access_confirmed=True)
+        self.assertEqual(inventory_for(core, inventory, 'hero')['carriedWeightLb'],
+                         25 + 40 + 40 + 2 + 40)
+
+    def test_saddlebags_hold_only_a_recorded_mount_light_load(self):
+        core = self.core
+        inventory, bags = add_item(core, new_inventory(), 'gear:saddlebags',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, lab = add_item(core, inventory, 'gear:alchemist-s-lab',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'mount'):
+            move_item(core, inventory, lab, dict(kind='container', containerInstanceId=bags),
+                      access_confirmed=True)
+        inventory, steed = add_item(core, inventory, 'gear:warhorse-heavy',
+                                    dict(kind='world', locationId='yard'), owner_id='hero')
+        inventory['mountCreatureIdByInstanceId'][steed] = 'warhorse-heavy'
+        inventory = move_item(core, inventory, bags, dict(kind='carrier', actorId=steed),
+                              access_confirmed=True)
+        inventory = move_item(core, inventory, lab, dict(kind='container', containerInstanceId=bags),
+                              access_confirmed=True)
+        self.assertEqual(inventory_for(core, inventory, steed)['carriedWeightLb'], 8 + 40)
+        # the heavy warhorse's light load is 300 lb: six 40 lb items fit (280), the seventh exceeds it
+        for _ in range(6):
+            inventory, mail = add_item(core, inventory, 'armor:chainmail',
+                                       dict(kind='carrier', actorId=steed), owner_id='hero')
+            inventory = move_item(core, inventory, mail, dict(kind='container', containerInstanceId=bags),
+                                  access_confirmed=True)
+        self.assertEqual(inventory_for(core, inventory, steed)['carriedWeightLb'], 8 + 280)
+        inventory, mail = add_item(core, inventory, 'armor:chainmail',
+                                   dict(kind='carrier', actorId=steed), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'content limit'):
+            move_item(core, inventory, mail, dict(kind='container', containerInstanceId=bags),
+                      access_confirmed=True)
+
+    def test_container_wear_slots_are_distinct_from_body_slots(self):
+        core = self.core
+        inventory, pack = add_item(core, new_inventory(), 'gear:backpack-empty',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, pouch = add_item(core, inventory, 'gear:pouch-belt-empty',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, chest = add_item(core, inventory, 'gear:chest-empty',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory = equip_item(core, inventory, 'hero', pack, slotId='back')
+        inventory = equip_item(core, inventory, 'hero', pouch, slotId='belt')
+        with self.assertRaisesRegex(ValueError, 'no wear slot'):
+            equip_item(core, inventory, 'hero', chest, slotId='back')
+        with self.assertRaisesRegex(ValueError, 'no wear slot'):
+            equip_item(core, inventory, 'hero', chest, slotId='hands')
+        inventory, spare_pack = add_item(core, inventory, 'gear:backpack-empty',
+                                         dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'already occupied'):
+            equip_item(core, inventory, 'hero', spare_pack, slotId='back')
+        with self.assertRaisesRegex(ValueError, 'eligible'):
+            equip_item(core, inventory, 'hero', spare_pack, slotId='belt')
+        # containers stay usable while worn
+        inventory, lab = add_item(core, inventory, 'gear:alchemist-s-lab',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory = move_item(core, inventory, lab, dict(kind='container', containerInstanceId=pack),
+                              access_confirmed=True)
+        # pack 2 + pouch 0.5 + chest 25 + spare pack 2 + lab 40, the lab counted once inside the pack
+        self.assertEqual(inventory_for(core, inventory, 'hero')['carriedWeightLb'], 69.5)
+
+    def test_saddlebags_wear_only_on_a_recorded_mount_saddle(self):
+        core = self.core
+        inventory, bags = add_item(core, new_inventory(), 'gear:saddlebags',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'mount'):
+            equip_item(core, inventory, 'hero', bags, slotId='saddle')
+        inventory, steed = add_item(core, inventory, 'gear:warhorse-heavy',
+                                    dict(kind='world', locationId='yard'), owner_id='hero')
+        inventory['mountCreatureIdByInstanceId'][steed] = 'warhorse-heavy'
+        inventory = move_item(core, inventory, bags, dict(kind='carrier', actorId=steed),
+                              access_confirmed=True)
+        inventory = equip_item(core, inventory, steed, bags, slotId='saddle')
+        self.assertEqual(inventory_for(core, inventory, steed)['equipment'][0]['slotId'], 'saddle')
+
+    def test_vehicles_are_world_containers_with_cargo_for_the_pull(self):
+        core = self.core
+        inventory, wagon = add_item(core, new_inventory(), 'gear:wagon',
+                                    dict(kind='world', locationId='yard'), owner_id='hero')
+        inventory, chest = add_item(core, inventory, 'gear:chest-empty',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, lab = add_item(core, inventory, 'gear:alchemist-s-lab',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory = move_item(core, inventory, chest, dict(kind='container', containerInstanceId=wagon),
+                              access_confirmed=True)
+        inventory = move_item(core, inventory, lab, dict(kind='container', containerInstanceId=chest),
+                              access_confirmed=True)
+        # the chest rides in the wagon with its contents, and the wagon carries it all
+        self.assertEqual(vehicle_cargo_weight_lb(core, inventory, wagon), 25 + 40)
+        with self.assertRaisesRegex(ValueError, 'world location'):
+            move_item(core, inventory, wagon, dict(kind='container', containerInstanceId=chest),
+                      access_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'world location'):
+            move_item(core, inventory, wagon, dict(kind='carrier', actorId='hero'), access_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'world location'):
+            add_item(core, inventory, 'gear:cart', dict(kind='container', containerInstanceId=wagon),
+                     owner_id='hero')
+        pull = evaluate_vehicle_load(core, 'gear:wagon', {'mule': 'mule'},
+                                     cargo_weight_lb=vehicle_cargo_weight_lb(core, inventory, wagon))
+        self.assertTrue(pull['canPull'])
+        self.assertEqual(pull['totalWeightLb'], 400 + 65)
+        # the nested chest's own stated limit still governs what it can hold
+        inventory, mail = add_item(core, inventory, 'armor:chainmail',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory = move_item(core, inventory, mail, dict(kind='container', containerInstanceId=chest),
+                              access_confirmed=True)
+        inventory, mail = add_item(core, inventory, 'armor:chainmail',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'content limit'):
+            move_item(core, inventory, mail, dict(kind='container', containerInstanceId=chest),
+                      access_confirmed=True)

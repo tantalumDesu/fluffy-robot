@@ -300,3 +300,41 @@ verification of the present.
   wilderness/environment files, with their adjudication log and pointers) was rolled back at the
   DM's direction; only the section above remains of that day's work. The removed transcription stays
   recoverable from the merge history of pull request #20.
+
+## Stated container limits, mount-only saddlebags, and vehicles as containers (2026-12-04)
+
+- **The rulings, decided by the DM and recorded in canon** (STARTING EQUIPMENT.txt, campaign-rule
+  paragraphs with the date): fixed content limits for the six unstated containers (backpack 60 lb,
+  belt pouch 10 lb, sack 30 lb, basket 50 lb, barrel 400 lb, chest 100 lb, contents by weight,
+  nested containers counting with their own weight); saddlebags hold up to the mount's light load
+  (ARMOR.txt) and only on a mount recorded in the ledger; container wear slots separate from body
+  slots (backpack "back", belt pouch "belt", saddlebags "saddle"; barrel, basket, chest hand grip
+  only); and pulled vehicles are custody containers at world locations whose contents are the cargo
+  the pull evaluation counts, with no payload limit of their own.
+- **Enforcement:** `item_custody.py` refuses placements exceeding a stated limit, refuses unknown
+  weights, resolves the saddlebags' capacity from the recorded mount creature, rejects vehicle
+  placements off world locations, and exposes `vehicle_cargo_weight_lb` for the pull evaluation.
+  `equipment_slots.py` gains the container wear slots; `organize_core.py` parses the extended
+  container table (capacity and wear-slot columns, plus the fourteen vehicle definitions) into
+  `custodyRules`.
+- **Tests:** the custody suite gains stated-limit, saddlebags, wear-slot, and vehicle-container
+  coverage (including the chest-on-a-wagon / wagon-never-in-a-chest pairing and a pull evaluation
+  over ledger cargo). The older nested-load fixture, which loaded a backpack into humanoid-carried
+  saddlebags, now carries it in a chest — the saddlebags ruling changed what that fixture may do.
+
+## Class weapon proficiencies read the prose qualifiers (2026-12-04)
+
+- The first-level generation test surfaced the contract edge: the sheet's `weapon_proficiencies`
+  input took catalogue item IDs while callers naturally passed class categories, and the
+  pre-existing `class_weapon_proficiencies` helper discarded the generated `specific` weapon names
+  entirely (they are prose names like 'heavy crossbow', never catalogue keys), so monk, wizard,
+  assassin, and shadowdancer weapon proficiency was silently unapplied.
+- `class_weapon_proficiencies` now resolves the recorded classes faithfully: categories expand to
+  every weapon of the category, and the record's own `raw` text re-supplies the parenthetical
+  qualifiers the generation dropped — 'crossbow (light or heavy)' grants both simple crossbows but
+  no exotic variant, 'dagger (any type)' widens to the punching dagger, 'shortbow (normal and
+  composite)' adds the composite shortbow, and a bare family name matching no single catalogue item
+  ('mace') adopts the SRD variant reading (both maces). `derive_sheet` auto-derives the grant (plus
+  racial familiarity) like armor proficiency; caller IDs merge for special cases.
+- Logged for the DM in pending-rules.md: the two readings the prose leaves implicit (bare 'mace' =
+  both maces; bare 'dagger' = not the punching dagger), confirmed by the DM the same day.

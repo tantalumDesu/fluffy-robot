@@ -34,3 +34,16 @@ design decision, not an open question.
 
 Until those sources are included, keep unsupported mechanics reference-only rather than inferring
 them from ordinary magic-item rules.
+
+**Resolved (2026-12-04): container capacity, saddlebags, wear slots, and vehicle cargo.** The DM
+ruled stated content limits (STARTING EQUIPMENT.txt campaign-rule paragraphs), saddlebags as
+mount-only with the mount's light load, container wear slots distinct from body slots, and pulled
+vehicles as world-location custody containers whose contents feed the pull evaluation. Implemented
+in `item_custody.py` and `equipment_slots.py`; see [the custody design](item-custody-design.md).
+Still open from the same conversation: none — reach stays caller-confirmed by design.
+
+**Resolved (2026-12-04): class weapon list readings.** The class prose parentheticals now drive
+weapon proficiency ('crossbow (hand, light, or heavy)' includes the hand crossbow; 'dagger (any
+type)' includes the punching dagger). The DM confirmed the two readings the prose leaves implicit:
+bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, rogue, bard, druid)
+means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
