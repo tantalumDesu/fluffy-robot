@@ -7,7 +7,8 @@ combat engine.
 
 ## Capabilities and implementation
 
-- **Canon:** The TXT files preserve the rules and explicit campaign rulings.
+- **Canon:** The TXT files preserve the rules and explicit campaign rulings — including the DM
+  screen, dungeon and wilderness environment, traps, and treasure chapters.
 - **Shared data:** [`dnd-core.json`](dnd-core.json) contains definitions, typed mechanics, source
   references, and dynamic tooltip descriptors. A reference entry does not imply automatic
   resolution.
@@ -43,7 +44,9 @@ adjudication records in campaign ledgers. The DM layer exists as a library
 ([`campaign_ledger.py`](tools/campaign_ledger.py)): an authoritative ledger the player layer never
 holds — party, custody, concealed grants, identification with per-observer reveals, recorded
 economy, a DM-granted campaign clock on which combat resolves, and the rulings log. The player
-boundary is an exact allowlist and fail-closed guards, not authentication.
+boundary is an exact allowlist and fail-closed guards, not authentication. One recorded session
+composes all of it end to end (`tools/test_session_scenario.py`), and `audit_docs.py` keeps the
+documentation naming only what the repository has.
 
 Potential direction, roughly in impact order:
 
@@ -84,6 +87,7 @@ python tools/organize_core.py                    # Refresh generated data
 python tools/organize_core.py --check            # Check that it is up to date
 python tools/audit_core.py                       # Check structure and references
 python tools/source_audit.py                     # Compare retained text against TXT sources
+python tools/audit_docs.py                       # Check the docs name only what exists
 python tools/normalize_templates.py --check     # Verify standalone template data
 python -m unittest discover -s tools             # Run the tests
 ```

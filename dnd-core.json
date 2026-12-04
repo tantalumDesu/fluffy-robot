@@ -279456,6 +279456,9 @@
     "CREATURE ROLES.txt": {
       "file": "CREATURE ROLES.txt"
     },
+    "DM SCREEN.txt": {
+      "file": "DM SCREEN.txt"
+    },
     "DOMAINS.txt": {
       "file": "DOMAINS.txt"
     },
@@ -279672,6 +279675,12 @@
     "TIMING.txt": {
       "file": "TIMING.txt"
     },
+    "TRAPS.txt": {
+      "file": "TRAPS.txt"
+    },
+    "TREASURE.txt": {
+      "file": "TREASURE.txt"
+    },
     "UNUSUAL MOUNTS.txt": {
       "file": "UNUSUAL MOUNTS.txt"
     },
@@ -279680,6 +279689,9 @@
     },
     "WEAPONS.txt": {
       "file": "WEAPONS.txt"
+    },
+    "WILDERNESS AND ENVIRONMENT.txt": {
+      "file": "WILDERNESS AND ENVIRONMENT.txt"
     },
     "WIZARD.txt": {
       "file": "WIZARD.txt"
@@ -386760,6 +386772,12 @@
         "corePath": "/sources/CREATURE ROLES.txt",
         "sourcePath": "/sources/CREATURE ROLES.txt/file"
       },
+      "canon/DM SCREEN.txt": {
+        "title": "DM SCREEN.txt",
+        "kind": "reference",
+        "corePath": "/sources/DM SCREEN.txt",
+        "sourcePath": "/sources/DM SCREEN.txt/file"
+      },
       "canon/DOMAINS.txt": {
         "title": "DOMAINS.txt",
         "kind": "reference",
@@ -387192,6 +387210,18 @@
         "corePath": "/sources/TIMING.txt",
         "sourcePath": "/sources/TIMING.txt/file"
       },
+      "canon/TRAPS.txt": {
+        "title": "TRAPS.txt",
+        "kind": "reference",
+        "corePath": "/sources/TRAPS.txt",
+        "sourcePath": "/sources/TRAPS.txt/file"
+      },
+      "canon/TREASURE.txt": {
+        "title": "TREASURE.txt",
+        "kind": "reference",
+        "corePath": "/sources/TREASURE.txt",
+        "sourcePath": "/sources/TREASURE.txt/file"
+      },
       "canon/UNUSUAL MOUNTS.txt": {
         "title": "UNUSUAL MOUNTS.txt",
         "kind": "reference",
@@ -387209,6 +387239,12 @@
         "kind": "reference",
         "corePath": "/sources/WEAPONS.txt",
         "sourcePath": "/sources/WEAPONS.txt/file"
+      },
+      "canon/WILDERNESS AND ENVIRONMENT.txt": {
+        "title": "WILDERNESS AND ENVIRONMENT.txt",
+        "kind": "reference",
+        "corePath": "/sources/WILDERNESS AND ENVIRONMENT.txt",
+        "sourcePath": "/sources/WILDERNESS AND ENVIRONMENT.txt/file"
       },
       "canon/WIZARD.txt": {
         "title": "WIZARD.txt",

@@ -4,9 +4,10 @@ User pin: audit the whole item system for thoroughness and extensibility before 
 magical items list fully, with the create-a-magical-item → add-to-inventory process receiving extra
 attention. Everything below was verified by executing the live code paths, not by reading the design
 docs alone. Verdict up front: **the item system is thorough for what it claims, fails closed
-everywhere it should, and extends through clean per-class recipes; the one unfinished leg of the
-creation→inventory process is the crafting-job engine, which is deliberately unbuilt,
-source-anchored, and the named next step.**
+everywhere it should, and extends through clean per-class recipes; the one leg this audit found
+unfinished — the crafting-job engine — has since landed honoring every source-anchored parameter,
+completing the creation→inventory process end to end (the dated record is
+[HISTORY.md](HISTORY.md)).**
 
 ## 1. System map (what exists)
 
@@ -172,8 +173,10 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
 
 The system is thorough for everything it claims to own, honest about everything it does not, and
 extends through per-class data-and-consumer recipes without cross-layer edits (except new item
-kinds). The create-magical-item → add-to-inventory process is solid end to end for found/composed
-items and stops exactly where the design says it stops — the crafting-job engine — with every
-parameter that engine must honor already typed and anchored. The gate this audit was pinned against
-is satisfied: extending the magical items list can proceed on the typed-family recipe, with the
-crafting-job engine as the follow-up that completes the creation side.
+kinds). The create-magical-item → add-to-inventory process is solid end to end: found and composed
+items, and — with the crafting-job engine landed, honoring every parameter this audit typed and
+anchored — crafted items too. The gate this audit was pinned against is satisfied: extending the
+magical items list proceeds on the typed-family recipe, with the reference-only remainder tracked in
+[`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). The whole composition — ledger custody and the clock,
+crafting on granted days, activation transactions, the player boundary — is pinned end to end by
+`tools/test_session_scenario.py`.
