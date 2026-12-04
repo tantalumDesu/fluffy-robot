@@ -290,7 +290,7 @@ Ice Sheet: The ground is covered with slippery ice. It costs 2 squares of moveme
 
 Light Rubble: Small rocks are strewn across the ground, making nimble movement more difficult. The DC of Balance and Tumble checks increases by 2.
 
-Dense Rubble: This terrain feature consists of more and larger stones. It costs 2 squares of movement to enter a square with dense rubble. The DC of Balance and Tumble checks increases by
+Dense Rubble: This terrain feature consists of more and larger stones. It costs 2 squares of movement to enter a square with dense rubble. The DC of Balance and Tumble checks increases by 5, and the DC of Move Silently checks increases by 2.
 5, and the DC of Move Silently checks increases by 2.
 
 Sand Dunes: Created by the action of wind on sand, sand dunes function as hills that move. If the wind is strong and consistent, a sand dune can move several hundred feet in a week's time. Sand dunes can cover hundreds of squares. They always have a gentle slope pointing in the direction of the prevailing wind and a steep slope on the leeward side.
