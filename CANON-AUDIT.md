@@ -1724,6 +1724,36 @@ lighter, and no eating, sleeping, or breathing).
   anomalies, the correction, and the resolver's aliasing, templating, coverage, and fail-closed
   behavior. 1079 tests OK.
 
+### ELEMENTALS.txt appendix: the named elemental creatures (2026-12-04)
+
+The DM's follow-up upload appended five named elemental creatures after the six size-rank sections,
+and they parse into `companions.summonCreaturesById` beside the 24 classic blocks (29 records):
+**belker** (Large Air, CR 6, usually neutral evil), **crysmal** (Small Earth with the Psionic
+subtype, CR 3, any lawful, Underground, double goods in gems), **invisible stalker** (Large Air, CR
+7, em-dash Special Attacks), **magmin** (Small Fire, CR 3, always chaotic neutral), and **thoqqua**
+(Medium Elemental (Earth, Extraplanar, Fire), CR 2, burrow 20). The parser generalized: the
+Size/Type line takes any subtype list (the element comes from the first elemental subtype), an
+em-dash Special Attacks value parses as an empty list, and attack routines the sheet cannot reduce
+to one weapon — the magmin's touch-or-slam `or` alternatives and the belker's three-weapon
+`and`-joined Full Attack — stay verbatim in the text fields, flagged with `attackAlternatives` and
+`fullAttackMultiweapon` rather than parsed into weapon records. Each record carries its Size/Type
+line verbatim as `classification`, and the small crysmal gets no `improvedFamiliarOptionId` — it is
+not one of the corpus's improved-familiar small elementals.
+
+- Summon-list coverage rises **123 → 126 of 208 entries**: the invisible stalker (summon monster
+  VI), thoqqua (summon monster II), and magmin (summon monster IV) now resolve; 81 entries remain,
+  failing closed with "awaiting transcription" (OUTSIDERS.txt is in progress).
+- **Merge reversion recorded:** the follow-up upload was made from a copy that predated the Large
+  Air Elemental Full-Attack fix, so the merge that landed it restored the raw "+2 slams +12 melee
+  (2d6+2)" line and the unnormalized `Label: \t` spacing. The transcription fix was re-applied and
+  the file re-normalized through the canon formatter; the drift test pins it again.
+- Recorded, not changed: the appendix blocks keep their all-caps title lines (with no tab-indented
+  alt name), the crysmal's Psionic subtype, the thoqqua's dual earth/fire subtyping with the fire
+  plane environment, and the belker/stalker/magmin/thoqqua prose with its embedded COMBAT headers.
+- `tools/test_elementals.py` grows to 29 tests with an appendix class pinning each creature's
+  verified values, the no-bleed bounding of the elder water block, and the resolver's new coverage.
+  1086 tests OK.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

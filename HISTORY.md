@@ -505,3 +505,13 @@ verification of the present.
   changed: 12 doubled-comma armor-class lines, the all-caps ELDER block title, Greater/Elder statted
   as Huge (sizeRank separates the ranks), and the small elementals kept in both improved-familiar
   and summon registries without deduping. 1079 tests OK.
+
+## ELEMENTALS.txt appendix: the named elemental creatures (2026-12-04)
+
+- The DM's follow-up upload appended five named elementals — belker, crysmal, invisible stalker,
+  magmin, thoqqua — parsing into `companions.summonCreaturesById` beside the 24 classic blocks with
+  generalized subtype parsing, verbatim `or`/`and` attack routines flagged instead of parsed, and
+  the em-dash empty Special Attacks list. Summon-list coverage 123 → 126 of 208 entries (invisible
+  stalker, thoqqua, magmin now resolve).
+- Re-applied the Large Air Elemental "+2 slams" → "2 slams" transcription fix and re-normalized the
+  file after the upload's merge resolution restored the pre-fix raw text. 1086 tests OK.
