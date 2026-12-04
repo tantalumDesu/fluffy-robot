@@ -84,6 +84,7 @@ python tools/organize_core.py                    # Refresh generated data
 python tools/organize_core.py --check            # Check that it is up to date
 python tools/audit_core.py                       # Check structure and references
 python tools/source_audit.py                     # Compare retained text against TXT sources
+python tools/audit_docs.py                       # Check the docs name only what exists
 python tools/normalize_templates.py --check     # Verify standalone template data
 python -m unittest discover -s tools             # Run the tests
 ```

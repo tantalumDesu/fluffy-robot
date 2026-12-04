@@ -256,3 +256,34 @@ ownership review (correction-table/drift-guard pattern, corpus-read bonus spells
 sweep subsection preserving the recorded-not-fixed evidence (monk slow fall, empty body, timeless
 body, tongue of the sun and moon; the cleric inflict-side follow-up), and the ordered next-audit
 candidates.
+
+## 2026-12-04, later — consolidation: the session scenario and the docs-drift guard
+
+Commit `fb1473f`. With the branch's feature work merged (PR #19), the direction turned to proving
+everything already built composes, before any new canon: no new rules, no new content — only
+verification of the present.
+
+- **The session scenario** (`tools/test_session_scenario.py`): one recorded session through every
+  subsystem on the ledger's own clock — the morning watch granted, the cursed net granted under an
+  honest name and identified (identify at 1% per caster level; the broom needing no roll), the
+  knowledge shared with the ally, the multi-inscription scroll's delayed augury completing only when
+  the full quoted minute had been granted, the ambush resolved on the campaign clock with the bless
+  inscription riding the round-1 standard action and the round boundary at six seconds, the economy
+  (treasure adjustment, purchase, sale at the standard merchant offer), eight granted forge days
+  carrying the crafting job to completion in place (the purchased longsword enchanted, instance
+  identity preserved), the boots of speed's timed power on the next fight, and the allowlist
+  boundary holding at the end — with one monotonic entry counter across every record kind. It
+  invents nothing: every fixture is one already pinned by its own slice test. What it pins is the
+  composition contract: caller-held item, crafting, and encounter states are written back into the
+  authoritative ledger, and the crafting clock, the activation deadlines, and the encounter rounds
+  are the same clock the grants move.
+- **Boundary hardening found by the scenario**: `record_ruling` crashed with a `KeyError` on a
+  player view instead of the designed fail-closed refusal. The rulings log lives DM-side with the
+  clock, so it now runs through the same guard — pinned as the fifth refusing operation in
+  `test_the_clock_is_outside_any_player`, with the guard's docstring broadened to DM-side records.
+- **The docs-drift guard** (`tools/audit_docs.py`, pinned by `tools/test_audit_docs.py`): every
+  backticked helper call in the living docs (README, integration guide, and the design docs) must be
+  a defined function or method, every referenced module and test file must exist, and every relative
+  document link must resolve — 32 call references, 77 file references, 35 links, zero findings. The
+  test also proves drift is actually detected on a synthetic repository, so the clean bill is never
+  vacuous; the README's verify list includes the audit.
