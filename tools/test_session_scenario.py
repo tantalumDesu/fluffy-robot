@@ -89,7 +89,8 @@ class SessionScenarioTest(unittest.TestCase):
                                          hand='primary', held=True)
         ledger = begin_delayed_activation(CORE, ledger, 'hero', scroll, attempt_id='augury-1',
                                           target_id='hero', target_confirmed=True,
-                                          scroll_access=AUGURY_FACTS, entry_index=1)
+                                          scroll_access=AUGURY_FACTS, entry_index=1,
+                                          caller_provokes=True)
         # The quoted minute is rule-owned: half a grant leaves it unfinished.
         ledger, _ = grant_time(ledger, 'round', 5, reason='The party waits while it is read')
         with self.assertRaisesRegex(ValueError, 'not yet due'):
@@ -119,7 +120,7 @@ class SessionScenarioTest(unittest.TestCase):
         ledger['inventory'], spent, _, receipt = use_scroll_inscription(
             CORE, ledger['inventory'], encounter, 'hero', scroll, attempt_id='bless-1',
             entry_index=0, target_id='hero', roll_die=lambda sides: 3,
-            scroll_access=BLESS_FACTS, target_confirmed=True)
+            scroll_access=BLESS_FACTS, target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'applied')
         # Only the spent inscriptions are consumed: the augury at its delayed
         # completion, the bless now; the cure-light entry still awaits.

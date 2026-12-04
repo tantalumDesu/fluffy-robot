@@ -37,6 +37,10 @@ def catalog():
             dispelsMagicalAbilityPenalties=True)),
         'remove-disease': ('Remove Disease', dict(operation='remove-disease', conditionIds=[],
             clearsDiseases=True, doesNotPreventReinfection=True)),
+        'heroes-feast': ('Heroes\u2019 Feast', dict(operation='remove', conditionIds=['nauseated'],
+            clearsDiseases=True,
+            sicknessNote='The prose cures "all diseases, sickness, and nausea"; the typed '
+                         'conditions are the nauseated state and the disease ledger.')),
     }
     return {key: dict(rule, source={'file': 'SPELLBOOK.txt', 'heading': title}) for key, (title, rule) in rules.items()}
 

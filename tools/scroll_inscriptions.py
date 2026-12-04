@@ -77,14 +77,17 @@ def register_scroll(core, inventory, actor_id, shell_item_id, entries, *, locati
 
 
 def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, target_id,
-                      target_confirmed=False, scroll_access=None, game_seconds=0):
+                      target_confirmed=False, scroll_access=None, game_seconds=0,
+                      caller_provokes=None):
     """Describe activating one inscription; checks are returned, never rolled.
 
     Real access means the stated tradition and a class list carrying the spell;
     anything else is a Use Magic Device activation (list emulation DC 20 +
     scroll caster level), whose roll the transaction resolves. The caster level
     check DC appears only when the user's own caster level is below the
-    inscription's.
+    inscription's. `caller_provokes` is the prose-confirmed provocation: the
+    corpus never states a scroll activation's provocation, so the plan stays
+    fail-closed None until confirmed.
     """
     item = inventory['itemsByInstanceId'][instance_id]
     shell = core['inventory']['itemsById'][item['itemId']]
@@ -130,11 +133,22 @@ def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, ta
     timing = spell['timing']['casting']
     if timing['completion'] != 'current-turn':
         blockers.append('long-or-manual-activation-not-implemented')
-    action = 'full-round' if timing.get('action') == 'full-round' else policy['defaultAction']
+    # The activated spell works exactly like a normally cast spell, so the
+    # spell's own typed casting time governs; the corpus never states a
+    # scroll's action type or provocation directly, so a spell without a
+    # typed action, and provocation itself, stay caller-confirmed.
+    action = timing.get('action') or policy.get('defaultAction')
+    provokes = policy.get('provokes')
+    if isinstance(caller_provokes, bool):
+        provokes = caller_provokes
+    if action is None:
+        blockers.append('activation-action-unknown-confirm-from-the-item-prose')
+    if provokes is None:
+        blockers.append('confirm-provocation-from-the-item-prose')
     return dict(spellId=spell['id'], spellLevel=spell_level, casterLevel=caster_level,
                 method='spell-completion', itemInstanceId=instance_id, entryIndex=entry_index,
                 effectiveCasterId=actor_id, targetId=target_id, action=action,
-                provokes=policy['provokes'],
+                provokes=provokes,
                 arcaneSpellFailureApplies=power['tradition'] in policy.get('arcaneSpellFailureTraditionIds', ()),
                 casterLevelCheckDc=cl_check, umdRequired=not real_access,
                 abilityEmulationRequired=not ability_ok,
@@ -168,7 +182,7 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
                            entry_index, target_id, target_effects=(), roll_die, scroll_access=None,
                            umd=None, cl_check=None, wis_check=None, mishap=None,
                            mishap_delay_hours=None, table_outcome=None, consume_on_failure=None,
-                           target_confirmed=False):
+                           target_confirmed=False, caller_provokes=None):
     """Commit one inscription with the automated checks the canon spells out.
 
     The caller rolls every die and supplies (die, total) pairs. A caster level
@@ -189,7 +203,8 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
     now = encounter_clock(encounter)
     plan = scroll_entry_plan(core, inventory, actor_id, instance_id, entry_index=entry_index,
                              target_id=target_id, target_confirmed=target_confirmed,
-                             scroll_access=scroll_access, game_seconds=now['gameSeconds'])
+                             scroll_access=scroll_access, game_seconds=now['gameSeconds'],
+                             caller_provokes=caller_provokes)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     status = 'applied'

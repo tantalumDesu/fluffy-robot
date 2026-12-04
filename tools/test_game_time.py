@@ -11,9 +11,22 @@ from tools.spellcasting import (begin_encounter_cast, new_slots, plan_cast, prep
 
 
 class TimingTest(unittest.TestCase):
+    """2026-12-04 item-timing audit pins for the TIMING.txt turn contract."""
+
     @classmethod
     def setUpClass(cls):
         cls.core = json.loads(PATH.read_bytes())
+
+    def test_regular_turn_contract_matches_the_prose(self):
+        timing = self.core['mechanics']['timing']
+        self.assertEqual(timing['secondsByUnit']['round'], 6)
+        self.assertEqual(timing['regularTurn'],
+                         {'standard': 1, 'move': 1, 'fullRoundReplacesBoth': True,
+                          'standardExchangesForMove': True,
+                          'source': {'file': 'TIMING.txt', 'line': 5}})
+        self.assertEqual(timing['surpriseTurn'],
+                         {'standardOrMove': 1, 'source': {'file': 'TIMING.txt', 'line': 5}})
+        self.assertEqual(timing['freeActions'], 'dm-limited')
 
     def test_round_cast_completes_on_same_initiative_next_round(self):
         plan = plan_cast(self.core, 'wizard', 'summon-monster-i', 14)

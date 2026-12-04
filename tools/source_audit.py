@@ -7,9 +7,11 @@ from functools import lru_cache
 
 if __package__:
     from .source_text import normalized, spell_sources
+    from .domain_selection import HEADING
     from .organize_core import PATH, lines
 else:
     from source_text import normalized, spell_sources
+    from domain_selection import HEADING
     from organize_core import PATH, lines
 
 
@@ -72,6 +74,13 @@ def audit_source(core):
         for i, paragraph in enumerate(record.get('paragraphs', [])):
             compare('specialAbilityParagraph', f"{record['id']}:{i + 1}", paragraph['text'], special_source,
                     contained=True)
+    domain_lines = read_lines('DOMAINS.txt')
+    domain_headings = [i + 1 for i, line in enumerate(domain_lines) if HEADING.match(line)]
+    for record in core['magic']['domains']:
+        start = record['source']['line']
+        end = next((heading for heading in domain_headings if heading > start), len(domain_lines) + 1)
+        compare('domainGrantedPower', record['id'], record.get('grantedPower') or '',
+                '\n'.join(domain_lines[start - 1:end - 1]), contained=True)
     return {'compared': dict(counts), 'findings': dict(findings)}
 
 

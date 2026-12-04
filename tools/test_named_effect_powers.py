@@ -170,11 +170,13 @@ class ArrowCatchingConsumerTest(unittest.TestCase):
         self.assertEqual(sheet['itemDefenses']['deflectionVsRangedAc'], 1)
         encounter = battle()
         state, _, _ = speak_command_word(CORE, state, encounter, 'hero', shield_instance,
-                                         attempt_id='off', power_id='armor-arrow-catching', toggle=False)
+                                         attempt_id='off', power_id='armor-arrow-catching', toggle=False,
+                                         caller_provokes=True)
         sheet = base_sheet(history, state)
         self.assertEqual(sheet['itemDefenses']['deflectionVsRangedAc'], 0)
         state, _, _ = speak_command_word(CORE, state, encounter, 'hero', shield_instance,
-                                         attempt_id='on', power_id='armor-arrow-catching', toggle=True)
+                                         attempt_id='on', power_id='armor-arrow-catching', toggle=True,
+                                         caller_provokes=True)
         self.assertEqual(base_sheet(history, state)['itemDefenses']['deflectionVsRangedAc'], 1)
 
 

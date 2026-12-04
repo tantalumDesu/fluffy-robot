@@ -150,6 +150,24 @@ class ClassAbilityCorrectionsTest(unittest.TestCase):
         self.assertIn('cure spell', rows[0]['display'])
         self.assertIn('good', rows[0]['condition'])
 
+    def test_sla_effect_targets_name_the_prose_spell(self):
+        # 2026-12-04 whole-core audit: the paladin's "use detect evil, as the
+        # spell" and the blackguard's "use detect good as a spell-like ability"
+        # pointed at a composite detect-chaos-evil-good-law id that exists in no
+        # spell record — a leftover that survived regeneration in a carried-over
+        # field. The targets now name the spells the prose names.
+        classes = {c['id']: c for c in CORE['progression']['classes']}
+        for class_id, ability_id, spell_id in (('paladin', 'detect-evil', 'detect-evil'),
+                                               ('blackguard', 'detect-good', 'detect-good')):
+            target = next(a for a in classes[class_id]['abilities'] if a['id'] == ability_id)
+            self.assertEqual(target['effects'][0]['target'], {'type': 'spell', 'spellId': spell_id}, class_id)
+        rows = {row['ability']: row['target']['spellId']
+                for row in CORE['referenceIndexes']['stats']['Spell-Like Abilities']
+                if isinstance(row, dict) and row.get('ownerId') in ('paladin', 'blackguard')
+                and row['ability'] in ('Detect Evil', 'Detect Good')
+                and isinstance(row.get('target'), dict)}
+        self.assertEqual(rows, {'Detect Evil': 'detect-evil', 'Detect Good': 'detect-good'})
+
 
 if __name__ == '__main__':
     unittest.main()

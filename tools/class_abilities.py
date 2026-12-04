@@ -625,7 +625,8 @@ def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_lev
                    saveDcFormula=row['saveDcFormula'],
                    cannotStun=list(row['cannotStun']),
                    declaration=row['declaration'],
-                   requiresUnarmedDamage=bool(row['requiresUnarmedDamage']))
+                   requiresUnarmedDamage=bool(row['requiresUnarmedDamage']),
+                   oncePerRound=bool(row.get('oncePerRound')))
     if ability_mod is not None:
         profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0)
     return profile
@@ -897,7 +898,9 @@ def class_weapon_proficiencies(core, class_levels, race_id=None):
     crossbow', 'composite shortbow'); 'any type' widens to the one-qualifier comma
     variants of the named weapon (dagger, dagger punching); and a bare family name
     that matches no single catalogue item ('mace') adopts the SRD variant reading -
-    both light and heavy. Race familiarity merges through race_id.
+    both light and heavy. Race grants merge through race_id: weapon familiarity and
+    the race's typed weapon-proficiency list (elf bows including their composite
+    variants; minotaur's greataxe and all simple weapons).
     """
     items = core['inventory']['itemsById']
     weapons_by_id = {item_id: item for item_id, item in items.items() if item.get('kind') == 'weapon'}
@@ -944,4 +947,17 @@ def class_weapon_proficiencies(core, class_levels, race_id=None):
     if race_id:
         result |= familiarity_proficiencies(core, race_id,
                                             class_proficiency_categories(core, class_levels)[0])
+        race = next(record for record in core['progression']['races'] if record['id'] == race_id)
+        for name in race['effective'].get('weaponProficiency') or ():
+            if name.casefold() == 'simple weapons':
+                result |= {item_id for item_id, item in weapons_by_id.items()
+                           if item.get('proficiency') == 'simple'}
+                continue
+            tokens = _weapon_tokens(name)
+            # The prose grants composite variants with the bare bow, so a
+            # one-qualifier variant of the named weapon matches ('longbow' to
+            # the longbow and its composite); never a different weapon.
+            result.update(item_id for item_id, item_tokens in tokens_by_id.items()
+                          if item_tokens == tokens
+                          or (tokens < item_tokens and len(item_tokens - tokens) <= 1))
     return result

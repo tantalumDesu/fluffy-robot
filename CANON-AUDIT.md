@@ -264,13 +264,13 @@ the typed-family recipe; the reference-only remainder is tracked in
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Spell and feat families**      | The named clusters are all wired: expenditure-driven one-shots (true strike, guidance), Stunning Fist's declared-per-day family, magic fang / greater magic fang through natural-weapon sheet numbers (`natural-weapon-enhancement`), dice-based ability damage and curses (`tools/ability_damage.py`), the condition-spell save wiring (`tools/condition_spells.py`), the spell-immunity selection family (`tools/spell_defenses.py`), the defensive-concealment family (`sheet_effects.defensive_concealment`), shillelagh's effective-size damage remap (`sheet_effects.weapon_size_remap`), the align/bless weapon attacker-side grants (`sheet_effects.weapon_alignment_grants`), and the polymorph/form stack family including `polymorph_forms.alter_self_profile` (see the dated subsections). The named list is complete; further families would come from new priorities — the remaining `spellsWithoutTypedEffects` count is deliberate scope, not debt. |
-| **Item timing and discovery**    | Command-word activation landed 2026-12-03 as a generic method (`tools/item_command_word.py`, 18 pinning tests): per-family transcribed timing (rings standard/no-provoke, armor/shield/weapon standard/provoke, wondrous caller-confirmed prose facts), position checks, rage blocking consuming the typed `blockedActivationMethodIds`, toggle/daily-use instance counters, and idempotent attempt receipts; use-activated keeps no transaction (passives ride projection, `use_activated_guard` refuses pack storage). Remaining item-timing work: delayed activation, scroll mishaps/multi-inscriptions, staff UMD tracks, checkout.                                                                                                                                                                                                                                                                                                                             |
+| Candidate                        | Why now                                                                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                    |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                        |
+| ~~Racial trait sweep~~           | **Done 2026-12-04** — all 163 traits across 15 races verified against their prose; see the [dated subsection](#racial-trait-sweep-2026-12-04).                                                                |
+| ~~Spell and feat families~~      | **Done 2026-12-04** — all 101 typed spell effects and 36 typed feat effects verified against their prose; see the [dated subsection](#spell-and-feat-families-audit-2026-12-04).                              |
+| ~~Item timing and discovery~~    | **Done 2026-12-04** — every activation-timing policy, the identification chain, and `mechanics.timing` verified against their prose; see the [dated subsection](#item-timing-and-discovery-audit-2026-12-04). |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -1169,6 +1169,560 @@ servant and the epic druid/ranger/paladin companion and mount progressions remai
 stack's typed packages; the dragon disciple's claws-and-bite routine and the arcane archer's
 seeker/phase/hail-of-arrows once-per-day rows are correctly leveled to their prose onsets (the
 prose, not the table column, states each onset).
+
+#### Spell and feat families audit (2026-12-04)
+
+Every typed spell effect (101 records) and typed feat effect (36 records) was re-checked against its
+own prose in the local sources — the typed catalogue's numbers, bonus types, ladders, save formulas,
+counters/dispels pairs, and per-family conditions. The resolvers the families feed
+(`ability_damage.py`, `condition_spells.py`, `spell_defenses.py`,
+`sheet_effects.defensive_concealment`, `weapon_size_remap`, `weapon_alignment_grants`,
+`polymorph_forms.alter_self_profile`, `stunning_fist_profile`, the one-shot rows, and
+`natural-weapon-enhancement`) consume the verified rows. Roughly 120 of the 137 records were already
+faithful, including every caster-level ladder (barkskin, shield of faith, divine favor, jump,
+greater magic weapon, magic vestment, greater magic fang, and resist energy — the last pinned
+explicitly after an audit-pass misread was caught by the new drift guard, not by the data), the
+dice-penalty floors, the Stunning Fist save formula and its monk/non-monk uses split, and the
+teleport and scrying tables.
+
+Corrections, each anchored to its source sentence:
+
+- **Crushing despair** is now an untyped –2 penalty. Its prose states "takes a –2 penalty" with no
+  bonus type, while good hope's prose explicitly names a "morale bonus"; the penalty rows previously
+  asserted morale without an anchor (bane, prayer's foe penalties, and the rage AC penalty were
+  already untyped).
+- **Protection from alignment** and **magic circle against alignment** (eight spells) carried only
+  the two modifiers from the barrier's first effect; the prose's second and third effects are now
+  typed as one adjudicate row each: the barrier blocks possession and mental control (suppressing an
+  existing effect for the protection's duration, regardless of alignment, and — for magic circles —
+  regardless of spell resistance), and summoned creatures of the opposed alignment cannot touch the
+  warded creature (magic circle: none of the opposed kind can enter the area; keeping one at bay
+  requires overcoming its SR; the contact block ends if the warded creature attacks or forces the
+  barrier against the blocked creature).
+- **Light** now states its bright radius (20 ft) and dim fringe (20 ft beyond), that it counters and
+  dispels darkness of equal or lower level, and that it is inert inside magical darkness. The
+  light-versus-darkness countering itself remains a descriptor-level convention in SPELLBOOK.txt,
+  not per-spell wiring.
+- **Magic fang** and **greater magic fang** record the prose parenthetical that the spell does not
+  change an unarmed strike's nonlethal damage to lethal.
+- **Stunning Fist** records "no more than once per round"; `stunning_fist_profile` surfaces the cap.
+
+Recorded, not changed: the typed `allowedWhileFlatFooted` on Combat Reflexes is a play reading, not
+a corpus fact — the corpus's Combat Reflexes rule and flat-footed condition never mention the feat
+opening attacks of opportunity (open question in [pending rules](pending-rules.md)); haste's
+"multiple haste effects don't stack" is enforced by `apply_spell` refusing a second active casting
+of the same spell ID; divine power's BAB-equals-character-level and turning-as-twice-level stay
+reference-only beside its typed Strength and temporary-HP rows; the condition spells' outcome
+durations follow their stat lines ("1d4 rounds or 1 round; see text", "1 round/level or 1 round");
+and two-weapon defense's +2 fighting-defensively/total-defense tier is verified as sourced. The
+twenty-one skill and save feats resolve from their own Benefit lines by construction.
+
+#### Racial trait sweep (2026-12-04)
+
+All 163 traits across the 15 race records were re-checked against their RACES.txt prose: every
+trait's typed mechanics were compared with its own text, and every `own`/`effective` aggregate was
+re-derived from the trait mechanics and diffed against the stored values (bonus families compared
+semantically — type, size flag, skills, amount, and condition presence — with the drow/elf
+inheritance split verified separately: `own` holds the race's own traits, `effective` the merged
+record, and the drow's weapon-proficiency trait replaces the elf's exactly as its prose states).
+Roughly 155 of the 163 traits were already faithful, including every ability-adjustment block (the
+minotaur's "(minimum 3)" Intelligence floor and the half-orc's prose-stated floor both typed), the
+save bonuses with their against-contexts, the small-size bonus bundles, speed exceptions, natural
+armor and hit-dice blocks, and the languages and favored-class records.
+
+Corrections, each anchored to its source sentence:
+
+- **Elf weapon proficiency** listed only the bare weapon names; the prose grants "longbow (including
+  composite longbow), and shortbow (including composite shortbow)", so the composite variants are
+  now in the typed list (trait mechanic plus `own`/`effective`).
+- **Spell-like casting rules were never materialized**: the drow's darkness trait ("caster level
+  equal to class levels") and the gnome's SLA cluster ("caster level 1st", save DC "10 + gnome's Cha
+  modifier + spell level") carried `spellLikeCasting` mechanics that the aggregates lacked. Both now
+  materialize into `own`/`effective`.
+- **Goblin's Small-size attack bonus** lost its `sizeModifier` flag in the stored aggregate (its AC
+  and Hide siblings kept theirs); restored.
+
+Wired in the same pass: the race records' typed weapon-proficiency lists had **no consumer at all**
+— the elf's bonus feats and the minotaur's "greataxe and all simple weapons" never reached a sheet.
+`class_weapon_proficiencies` now resolves them through `race_id` beside weapon familiarity: names
+match catalogue items exactly or as one-qualifier variants ('longbow' to the longbow and its
+composite), and 'simple weapons' expands to the simple category. The drow's replacement rule
+inherits correctly through `effective`. An elf wizard's sheet now gains the six elf weapons beside
+the wizard's club, crossbows, dagger, and quarterstaff; drift-guard tests pin the elf, minotaur, and
+drow grants.
+
+Recorded, not changed — the reference-only racial families (typed in the records, consumed by no
+resolver; callers and the DM read them from the core): immunities (elf/drow magic sleep, minotaur
+maze spells), racial energy resistance (tiefling and aasimar resistance 5), racial spell resistance
+(drow 11 + class levels), the ability-score floors, and the racial SLA casting rule just
+materialized; the once-per-day SLA frequencies are audited against spell timing (`timing_audit.py`).
+Conditional racial skill bonuses (dwarf stonecunning, gnome Craft (alchemy)) fail closed to
+`conditional-racial-skill-bonus` review flags — the corpus has no 'Craft (alchemy)' skill, so the
+gnome bonus never silently applies — and conditional racial attack bonuses (dwarf vs orcs and
+goblinoids, gnome vs kobolds and goblinoids, halfling with thrown weapons and slings) surface as
+adjudication rows with their conditions, never silent modifiers. The elf prose's "all elves are
+familiar with these weapons" has no mechanical consequence (all four are already martial), matching
+the corpus's dwarf/gnome-only `weaponFamiliarity` records.
+
+#### Item timing and discovery audit (2026-12-04)
+
+Every magic-item activation-timing record was re-checked against its prose anchors (SCROLLS STAVES
+AND WANDS.txt, POTIONS RINGS AND RODS.txt, MAGICAL ARMOR.txt, MAGICAL WEAPONS.txt, WONDROUS
+ITEMS.txt), and the consumers were walked end to end: `item_command_word`, `magic_item_use`,
+`scroll_inscriptions`, `item_delayed`, `item_checkout`, `loot_visibility`, and the ledger's
+activation and identification wrappers. The identification chain was verified with no finding:
+SPECIFIC CURSED ITEMS.txt grounds identify's 1%-per-caster-level reveal (cursed items only) beside
+analyze dweomer, non-cursed items reveal to the Identify spell's "determines all magic properties"
+without a roll, and `campaign_ledger.identify_item` implements both correctly. Already faithful: the
+spell-trigger policy (wand/staff prose states the standard action "doesn't provoke" and defers
+longer casting times to the spell), the consumable policy (standard action, provokes, unconscious
+recipient full-round), ring command-word (no provoke), wondrous caller-prose facts, the UMD numbers
+with the 24-hour retry lock, the scroll activation check (DC = CL + 1, a natural 1 always fails, DC
+5 Wisdom on failure) and its seven mishaps including the delayed 1d12-hour one, the staff's wielder
+CL/ability-score save DCs with the minimum caster level of 8th, and the rage activation blockers
+consuming `blockedActivationMethodIds`.
+
+Two policies had asserted facts the corpus never states, each now fail-closed:
+
+- **Command-word armor, shield, and weapon provocation** was typed `provokes: true`, but the prose
+  (MAGICAL ARMOR.txt:21, MAGICAL WEAPONS.txt:25) states only "(a standard action)" and never
+  mentions attacks of opportunity — the corpus's AoO rules defer to a Table: Actions in Combat it
+  never transcribed. The flag is now `None` with `provokesRequiresRuling: true`; the plan surfaces
+  `confirm-provocation-from-the-item-prose` and the caller confirms with `caller_provokes`. The
+  standard action itself stays grounded. Rings keep their prose-grounded no-provoke.
+- **Spell-completion items (scrolls, oils) defaulted to a standard action**, but the scroll prose
+  contains no activation-action statement at all; it grounds only that activation "is subject to
+  disruption just as casting a normally prepared spell would be" and that the effect "works exactly
+  like a spell prepared and cast the normal way" (SCROLLS STAVES AND WANDS.txt:19, :31). The action
+  now follows the activated spell's own typed casting time (`actionFrom: 'spell-casting-time'`),
+  with the spell-completion `provokes` also left for a ruling; a scroll spell with an untyped
+  casting action additionally raises `activation-action-unknown-confirm-from-the-item-prose`.
+
+The confirmation surfaces through the whole stack, not just the plans: `single_use_plan`,
+`scroll_entry_plan`, `use_scroll_inscription`, `begin_delayed_use`, and
+`campaign_ledger.begin_delayed_activation` all accept the `caller_provokes` ruling, and
+`command_word_plan`/`speak_command_word` take action and provocation as independent confirmations (a
+caller may confirm the standard action while the provocation still needs a ruling). Drift-guard
+tests pin the fail-closed plans, the confirmed variants, and the spell-typed scroll action.
+
+`mechanics.timing` was verified against TIMING.txt in the same pass: the unit table, both clocks,
+campaign advance and encounter handoff, the casting-completion clock mapping, `castingInjury`'s
+Concentration DC (base 10, continuous damage halved, an ended continuous source ignored), and
+`spellRecoveryByClassId` all match the prose exactly, including the assassin→bard inheritance and
+the NPC-class profiles from their own sources. One correction: TIMING.txt:5's "a standard action can
+be exchanged for a move action" was missing from `regularTurn` — typed as `standardExchangesForMove`
+with prose anchors added to the turn records.
+
+Recorded, not changed: the corpus has no Table: Actions in Combat, so spell-casting provocation
+itself is untyped (open question in [pending rules](pending-rules.md)); combatActionsById stays
+sourced to the transcribed combat files; the cadence candidates and manual casting/duration spell
+indices remain extraction tooling, not canon claims.
+
+### Whole-core structural audit (2026-12-04)
+
+A full audit of `dnd-core.json` as an artifact — referential integrity, provenance, corpus coverage,
+tooltip resolution, and consumer health — complementing the per-family prose sweeps that cover the
+records' _content_. Swept: every typed id reference in the file (13,771 across 5,230 distinct ids in
+404 record registries), every `ruleTooltips` pointer (all 19,799 `corePath` / `sourcePath` entries
+resolve), corpus coverage (all 93 canon TXT files are cited somewhere in the core; no citation names
+a missing file), and a provenance census of every record registry with five or more records (5,570
+records: 5,008 carry their own source anchor, the rest are covered by a parent- or table-level
+anchor — synergy rows deliberately carry none because the build itself refuses any drift from
+SKILLS.txt's Synergy sentences).
+
+One dangling family found and fixed: the paladin's "use detect evil, as the spell" and the
+blackguard's "use detect good as a spell-like ability" SLA effects (plus their two
+`referenceIndexes` mirror rows) targeted the composite spell id `detect-chaos-evil-good-law`, which
+exists in no spell record — a leftover from the pre-generator hand-built JSON that survived every
+regeneration because the field is carried over and no audit checked that reference class. The
+targets now name the spells the prose names (`detect-evil`, `detect-good`), and `audit_core` gained
+a `danglingAbilitySpellTargets` check asserting that every class-ability and reference-index spell
+target resolves, so this reference class can never dangle silently again.
+
+Provenance gap closed: domain records were the last large registry without record-level anchoring
+(16 of 39 carried no anchor at all — exactly those without typed powers or a prerequisite line).
+Each domain now stamps its DOMAINS.txt heading line, and `source_audit` re-derives every domain's
+granted power from its own block (39 compared, contained), the same per-run enforcement the spells,
+conditions, feats, class abilities, race traits, and special abilities already had.
+
+Recorded, not changed: the wildcard pointer conventions in `mechanics.rules`
+(`/progression/classes/*/alignments`) are resolver expansions, not broken paths; the `$skillId` and
+`*` placeholders (skill focus choices, masterwork tool coverage) are typed caller-choice
+conventions; `ownerId` fields on class-derived index rows hold class ids by established naming.
+
+### Source re-derivation sweep (2026-12-04)
+
+The five record families whose numbers no per-run check re-derived were swept with independent
+re-parsers (the `test_magic_item_fidelity` pattern: parse the canon tables fresh, diff against the
+stored records, and leave the checks in as drift guards in
+[`tools/test_source_rederivation.py`](tools/test_source_rederivation.py)). Every family came back
+faithful, with zero corrections:
+
+- **Class progression ladders (42 classes, 575 rows).** Every stored row — BAB and iterated attacks,
+  Fort/Ref/Will, the Special column, and the epic attack/save bonuses against EPIC SAVE AND ATTACK
+  BONUSES.txt's shared table — matches its class TXT table, as do all hit dice and skill-point
+  bases. The ×4 first-level skill multiplier is pinned to MULTICLASS CHARACTERS.txt's "characters
+  who begin their careers in that class" wording: base classes and NPC classes qualify; prestige and
+  epic classes carry no multiplier.
+- **Diseases and poisons (44 records).** Every DC, incubation, damage line, delivery vector, price,
+  creation DC, note number and footnote text, and each disease's description (contained in its
+  Types-of-Diseases paragraph) matches SPECIAL ABILITIES.txt's tables.
+- **Spell list membership (611 spells).** Every `Class Spell Level` tag, the derived listId/level
+  pairs, and every `Domain:` level (including comma-separated and empty forms) re-derives exactly
+  from the SPELLBOOK.txt blocks.
+- **Skill headings (36 skills).** Key ability, trained-only, and armor-check-penalty flags all match
+  the SKILLS.txt heading annotations.
+- **Shared rules (51 records).** Every anchor resolves in its cited file (line in range, heading
+  present, cited table heading exists), and the typed bonus-spell table's 23 rows — score ranges,
+  modifiers, per-level bonus spells, and the canCast flag — re-derive from RULES.txt's table.
+
+Recorded, not changed: `mechanics.rules` `name` fields are engine labels ("Character Advancement",
+"Favourable and Unfavourable Conditions" beside FAVORABLE AND UNFAVORABLE CONDITIONS in prose), not
+prose quotes — only the anchors and typed tables are checked; creature raw stat blocks stay
+confirm-gated by design and are not re-derived.
+
+### Untyped spell and feat typing batch (2026-12-04)
+
+The implementation backlog began systematically with the family whose delivery engine already
+exists: save-or-condition spells whose outcomes are the fully typed conditions. Twenty spells joined
+`spellEffectsBySpellId` (101 → 121) through the `condition-delivery` pattern
+(`condition_spells.condition_spell_actor`), every row fail-closed to adjudication — the save and its
+outcomes are typed, the caller rolls and answers the gates:
+
+**daze, daze-monster, sleep, stinking-cloud, confusion, confusion-lesser, touch-of-fatigue,
+waves-of-fatigue, waves-of-exhaustion, flare, sound-burst, shout, shout-greater, glitterdust, scare,
+hypnotism, hypnotic-pattern, animal-trance, rainbow-pattern, tashas-hideous-laughter.**
+
+Each row carries exactly the restrictions its prose states as fail-closed gates the caller answers
+for the target (the row refuses rather than guess): creature-type allow/exclude lists (daze's
+humanoids, the living-creature waves, sleep's construct/undead exclusion), required senses
+(sightless targets for flare and the patterns, hearing for sound burst), Intelligence bands
+(animal-trance's 1–2 cap, tasha's 3+ floor), Hit-Die ceilings (daze 4, daze-monster 6, scare 5),
+already-affected refusals (the fatigue and exhaustion spells, flare, sleep vs unconscious), and
+Hit-Dice pools with their selection order for the area spells (sleep 4, the fascinate family's
+2d4/2d6/24 pools — allocations stay caller-side). Durations keep their canon units: flat minutes
+(flare's 1 minute), dice rolls (stinking cloud's 1d4+1 after leaving the area, the deafness rolls),
+per-caster-level rounds, and no-expiry instances for conditions that recover per their own rules
+(the waves). Greater shout demonstrates multi-row spells: its stun and deafness are two rows
+applying the same save, the saved deafness carrying the prose's halved duration as
+`durationMultiplier: 0.5` on the rolled 4d6. Tasha's hideous laughter delivers the bespoke "prone,
+can take no actions, not helpless" outcome as prone plus dazed, both ending with the spell. The
+sleep row records its awakening rules (slapping or wounding, the standard-action awakening).
+
+Resolver-side: `condition_spell_actor` now applies every condition-delivery row of a spell (same
+save result per row, per-row duration rolls when several rows roll), and takes the gates
+(`target_creature_types`, `target_senses`, `target_intelligence`) with fail-closed refusals when the
+row declares a restriction the caller hasn't answered.
+
+The feat side typed six (36 → 42), all new `conditional-bonus`-family rows that never auto-apply and
+record the exact numbers with their exact triggers: **combat-casting** (+4 Concentration on the
+defensive/grappling/pinned), **endurance** (+4 on the prose's exact check and save list, plus the
+light/medium armor-sleep flag), **run** (the ×5/×4 running multipliers by load with retained
+Dexterity to AC, and +4 Jump after a running start), **augment-summoning** (+4 enhancement Str and
+Con targeted at the summoned creature, so it can never land on the caster's sheet), **blind-fight**
+(the concealment reroll, the melee-invisible-attacker neutralization, three-quarters speed in poor
+visibility, no use against blink), and **diehard** — the one feat wired into a resolver:
+`resolve_damage(diehard=True)` automatically stabilizes between −1 and −9 hit points, refuses to
+rescue a massive-damage death, and leaves the act-as-disabled choice as the caller's
+`consciousBelowZero` flag exactly as the prose requires (decided immediately at negative hit
+points).
+
+Recorded feat triage for the remaining untyped records: thirty of the 91 are already wired through
+other records (the nine metamagic feats and Improved Metamagic in `magic.metamagicByFeatId`,
+Improved Spell Capacity and Spell Knowledge in `magic.epicSpellFeatRules`, the eight item-creation
+feats in the creation policies, the eight proficiency feats in the proficiency resolvers, Improved
+Familiar in the companion options, Multiattack in the creature overlays); roughly fifty
+combat-option feats (Power Attack, Combat Expertise, Weapon Finesse, the Improved maneuver feats,
+the two-weapon-fighting family, mounted feats, the shot-and-run mobility set) stay reference-only
+because their tradeoffs live in attack and movement declarations the caller makes — typed rows would
+either duplicate caller decisions or assert sheet numbers the prose scopes to declared actions; and
+eschew-materials (a corpus table rule about unpriced components) and spell-mastery (preparation
+without a spellbook) await the component and preparation resolvers, noted here as the next wiring
+candidates.
+
+### Second typing batch: holds, bands, and the great auras (2026-12-04)
+
+Fourteen more spells joined the typed catalogue (121 → 135), extending the delivery engines rather
+than only feeding them:
+
+- **The hold family (4 spells).** `hold-person`, `hold-person-mass`, `hold-monster`, and
+  `hold-monster-mass` deliver paralysis for 1 round/level through `condition-delivery` with the
+  prose's retry clause typed as an escape save: the subject attempts a new saving throw each round
+  on its turn (a full-round action that does not provoke) and a success ends the effect.
+  `condition_spells.attempt_condition_escape` answers it against the DC the instance already
+  carries, ending every instance the spell attached. Target scopes stay fail-closed gates (humanoids
+  for the person pair; the monster pair refuses undead and constructs where stated; the mass forms'
+  target-point pools are caller allocations).
+- **Banded delivery.** `color-spray` types its Hit-Dice bands as ordered condition stages over
+  cumulative windows (2 HD or less: blinded/stunned/unconscious 2d4 rounds — unconscious only for
+  living creatures — then blinded/stunned 1d4 rounds, then stunned 1 round; 3–4 HD and 5+ HD bands
+  collapse accordingly; sightless creatures are refused). `power-word-blind` and `power-word-stun`
+  band on the target's current hit points with no save, exactly the prose's durations per band and
+  no effect above the stated ceilings; `power-word-kill` types as a `death-effect` row with the
+  100-hit-point boundary — the caller marks death through the injury state, so no condition instance
+  pretends to carry it.
+- **The four great auras (holy/unholy aura, shield of law, cloak of chaos).** Five rows each: the
+  blanket +4 deflection and +4 resistance bonuses (recipient-sheet — the prose states they apply
+  against all attacks), SR 25 typed as `qualified-spell-resistance` so it never reads as blanket
+  spell resistance (it applies only to spells of one alignment and casters of that alignment), the
+  protection-family mental-control block, and a `strike-retaliation` row against a successful melee
+  attack by that alignment — blinded as blindness/deafness (holy), 1d6 Strength damage (unholy),
+  slowed as the slow spell (shield of law), confused 1 round (cloak), each with its stated save.
+- **shield-other** types its +1 deflection/+1 resistance beside the half-damage split: an adjudicate
+  row limited to hit-point damage, excluding charm, temporary ability damage, level draining, death
+  effects, and lowered-Constitution reductions exactly as the prose lists, ending when warder and
+  warded move out of range.
+- **heroes' feast** types the +1 morale attack and Will bonuses, 1d8+1-per-two-caster-levels
+  (maximum +10) temporary hit points — the pool resolver gained a `casterLevelSteps` qualifier
+  (aid's +1-per-level rows unchanged) — poison and fear immunity, a `conditionCuresBySpellId` entry
+  for the nausea cure and disease clearing, and the 12-hour benefit window with the one-hour
+  consumption and interruption-ruins rules recorded on the row.
+
+Recorded, not changed: heroes' feast's "sickness" clause has no typed condition behind it (the
+nauseated state and the disease ledger are typed; the row notes the prose's full wording), and the
+mass holds' 30-foot target-point pools remain caller allocations the rows describe but never
+compute.
+
+### Third typing batch: sanctified ground and the prismatic family (2026-12-04)
+
+Eight more spells joined the typed catalogue (135 → 143) — area enchantments and death delivery this
+time:
+
+- **consecrate and desecrate** type their full area arithmetic: the turning-check bonus/penalty (+3
+  sacred / −3 profane), the undead-in-area modifiers on attack, damage, and saves (desecrate names
+  the profane type; consecrate's penalty carries none because the prose names none), the creation
+  and summoning blocks (consecrate) or the +1 hit point per Hit Die for created and summoned undead
+  plus the doubled animate-dead capacity (desecrate: 4 HD per caster level against the base 2).
+  Every modifier row carries the fixture-doubling flag; the curse-the-area secondary function is its
+  own row on each spell, and the counters-and-dispels pair is recorded spell-against-spell.
+- **hallow and unhallow** type the site ward as a magic-circle row, the turning/command/rebuke
+  modifiers with their sacred or profane types and the prose's two riders (spell resistance does not
+  apply to these effects; the druid version is excluded), hallow's interment protection, and the
+  one-year fixed site effect chosen from the prose's 26-spell list — the two lists differ exactly
+  where the prose differs (detect evil versus detect good). Both counters record that they counter
+  but do not dispel the opposite site spell.
+- **implosion** types as a death-effect row: fortitude negates per concentrated round (up to 4), one
+  corporeal creature per round, once per target per casting, with no effect on gaseous or
+  incorporeal creatures and the instantaneous-kill-cannot-be-dispelled note.
+- **prismatic spray** types its automatic blindness (8 HD or less, no save — a new skip-not-refuse
+  band, `appliesUpToHitDice`) and the 1d8 beam table with every color's damage, save, and the
+  green/blue/indigo/violet rider effects.
+- **prismatic wall and prismatic sphere** share the ordered seven-color table (stopping effects,
+  damage and saves, negated-by spells, the violet field) and the under-8-HD sight-gated blindness —
+  2d4 rounds at the wall, 2d4×10 minutes around the sphere — plus the sphere's projection block and
+  both spells' color-by-color destruction, per-color SR checks, and antimagic/dispel riders.
+
+Resolver extensions: skip-not-refuse Hit-Die bands (`appliesUpToHitDice` / `appliesBelowHitDice`),
+automatic no-save rows, and a duration multiplier on minutes dice for the sphere's ten-minute steps.
+
+Recorded, not changed: the prismatic tables are caller-rolled adjudication data (the beam roll and
+color walk stay in the caller's hands), and consecrate's "curses the area" function records the
+deity-connection cut without modeling what the severed connection then allows.
+
+### Fourth typing batch: the word spells and the sight-and-mind family (2026-12-04)
+
+Seven more spells joined the typed catalogue (143 → 150) — the strongest banding extension yet:
+
+- **The four word spells (blasphemy, dictum, holy word, word of chaos)** type as
+  caster-level-relative Hit-Dice bands: the band keys on target Hit Dice against the caster's level
+  ("equal to caster level", "up to caster level −1", "−5", "−10"), effects are cumulative and
+  concurrent so each band lists its full effect set, and no save governs the effects. Each word
+  carries its own effect vocabulary from its prose (blasphemy's daze and the 2d6-Strength decrease
+  for 2d4 rounds; dictum's slow and deafened; holy word's blinded and deafened; word of chaos's
+  confused 1d10 minutes tagged mind-affecting, stunned, deafened) plus the killed effect as
+  caller-side data (living creatures die, undead are destroyed — the caller marks death through the
+  injury state). Slowed stays caller-side as an applies-spell rider, exactly as in the aura
+  retaliation rows. Each spell also types its home-plane banishment rider: extraplanar creatures of
+  the excluded alignment banished regardless of hearing, Will save at a −4 penalty, 24-hour no
+  return. The alignment gate (`excludesAlignmentTags`) and holy word's and word of chaos's hearing
+  requirement are fail-closed gates the caller answers; creatures above the caster's level are
+  unaffected (band-skip, not refusal).
+- **eyebite** types its per-round strikes as Hit-Dice bands with concurrent effects: sickened 10
+  minutes per caster level at every band (with the prose's cure rules — remove disease and heal do
+  not work, remove curse does), panicked 1d4 rounds plus the after-panic shaken window that starts
+  when the panic ends and during which the subject re-panics on sight, and the ≤4-HD comatose state
+  typed as flagged unconscious (cannot be awakened short of dispelling, not a sleep effect, elves
+  not immune). Fortitude negates per strike; the target must be living.
+- **ray-of-exhaustion** types the fort-partial pair (saved fatigued, failed exhausted) with the
+  prose's interactions: an already-fatigued target is exhausted regardless of the save
+  (`ifAlreadyConditionId`), an already-exhausted target is refused, and the effect ends exactly with
+  the spell's one-minute-per-level duration.
+- **scintillating-pattern** types the Hit-Dice pool (one per caster level, maximum 20) with the
+  fewest-first, closest-first, wasted-remainder allocation and the color-spray-shaped bands — the
+  ≤6-HD unconscious stage carries the nonliving substitution (treat unconscious as stunned) — and
+  the sight gate.
+
+Resolver extensions: `relativeHitDiceBands` (caster-level-relative selection, strongest band wins),
+concurrent band effect lists with per-effect roll indexing and `startsAfterConditionId` windows,
+`nonlivingSubstituteConditionId`, `ifAlreadyConditionId` upgrades, alignment-tag gates, and outcome
+extras (fear tags, cure exclusions, awakening flags) flowing onto the instances. The band paths also
+now honor negating saves, which color spray's saved save always should have skipped.
+
+Recorded, not changed: blasphemy's Strength decrease is recorded as a bounded rider (the prose's
+"score decreases by 2d6 points for 2d4 rounds" is neither ability damage nor drain in the strict
+recovery tables), and the word spells' killed effect never becomes a condition instance.
+
+### Fifth typing batch: aligned smites, ghoul touch, and the command spells (2026-12-04)
+
+Seven more spells joined the typed catalogue (150 → 157) — the small condition-delivery stragglers:
+
+- **The aligned smites (unholy blight, holy smite, order's wrath)** type their condition riders with
+  the partial-save semantics exactly as the prose splits them: the rider (sickened 1d4 rounds /
+  blinded 1 round / dazed 1 round) appears only on a failed save, the damage is caller-side with the
+  neutral half-damage and saved quarter-damage recorded in the note, each spell gates on its
+  excluded alignment (fail-closed like the word spells), and unholy blight carries the prose cure
+  rules (remove disease and heal don't work; remove curse does).
+- **ghoul touch** types the melee-touch paralysis (Fortitude negates, living humanoids only, 1d6+2
+  rounds through a new flat-add on the rolled duration) with the carrion stench left to the caller —
+  it sickens bystanders in a 10-foot radius, not the subject — and the neutralize-poison and
+  poison-immunity rules recorded on the row.
+- **otto's irresistible dance** (no save in the corpus) types the exact numeric penalties — −4 AC,
+  −10 Reflex, the held shield's AC bonus negated, provoking attacks of opportunity each round — as
+  an adjudicate row bounded by the rolled 1d4+1 rounds, with the caper-in-place compulsion as
+  adjudication data rather than an invented condition.
+- **status** types the monitoring row: the prose's typed condition list (disabled, staggered,
+  unconscious, dying, nauseated, panicked, stunned, confused), the poisoned/diseased state ledgers,
+  and the plane, distance, and death rules — while the spell instance keeps its honest one-hour-per-
+  level duration.
+- **lesser geas** types the command row: Will negates, the 7-Hit-Die ceiling, the must-understand
+  requirement, the cannot-compel-certain-death limit, the one-day-per-level cap for open-ended
+  tasks, the −2-per-day disobedience penalty progression (−8 cap, floor 1, cleared 24 hours after
+  resuming), dispel-magic's failure, and the exact ending-spell list. The instance rides the
+  dismissible day-per-level duration.
+
+Resolver extension: `durationRoundsFlatAdd` for the prose's "XdY+Z rounds" durations (ghoul touch,
+Otto's dance).
+
+Recorded, not changed: the smites' damage arithmetic (1d8 per two levels, the outsider variant, the
+neutral split) stays caller-side as it is everywhere damage is dealt by an area spell, and Otto's
+dance compulsion never claims the staggered condition the prose doesn't name.
+
+### Sixth typing batch: prescience, the alignment dispels, and animal growth (2026-12-04)
+
+Seven more spells joined the typed catalogue (157 → 164), exhausting the prose-verified scoping
+list:
+
+- **foresight** types the sixth sense as a `never-flat-footed` row (never surprised, never
+  flat-footed) beside the +2 insight bonuses to AC and Reflex saves, each carried with the prose's
+  loss condition (lost whenever a Dexterity bonus to AC would be lost) and the caster-subject scope
+  (cast on another creature the subject receives warnings only — the communication requirement and
+  the no-bonus rule are recorded on the row).
+- **moment of prescience** types as a one-shot grant whose bonus is the caster level, maximum +25
+  (`caster-level-steps` amount resolved at the roll), on any single attack roll, opposed ability or
+  skill check, saving throw, or AC against one attack even flat-footed — scope choices recorded, no
+  action to activate, chosen before the roll, and using it ends the spell through the established
+  `endsSpellWhenUsed` discharge.
+- **The alignment dispels (dispel chaos/evil/good/law)** type three rows each. Recorded source
+  quirk, typed faithfully: the long description repeats the dispel-evil first effect verbatim in all
+  four siblings ("a +4 deflection bonus to AC against attacks by evil creatures"), so all four
+  deflection rows gate on evil attackers while each row notes that its short description names the
+  opposed alignment. The banishment touch (Will negates, SR applies, discharges) and the one-touch
+  auto-dispel of an evil enchantment or evil spell (no save, no SR, the dispel-magic immunity
+  exception, discharges) complete the trio.
+- **animal growth** types as a one-step `size-change` row (animal targets, +8 Str / −2 Dex / +4 Con
+  with the two extra hit points per Hit Die riding the normal Constitution math, eight-times weight,
+  gear resized, speed unchanged, the size-change exclusive group with no stacking) beside the
+  natural-armor enhancement, DR 10/magic, and the +4 resistance bonus; the Gargantuan cap, the
+  burst-or-constrained rule, and the no-command rule are row notes.
+
+Recorded, not changed: the dispels' banishment and auto-dispel rows carry the touch delivery but no
+touch-attack arithmetic (the caller rolls melee touch attacks as it does for every touch spell), and
+foresight's warning communication is never modeled — only recorded.
+
+### Dispel transcription correction and the summoning wiring (2026-12-04)
+
+**Transcription correction.** The transcription error that repeated the dispel-evil wording in the
+long descriptions, targets, and (for dispel good and dispel law) short descriptions of the three
+sibling dispels is fixed in the canon: each spell's text now names its own opposed alignment
+(chaotic, good, lawful), the self-referential dispel-magic exception names the spell itself, the
+override paragraphs and the target/override field notes are gone, and the carried spell records'
+target fields are corrected per spell in the generator (the metadata fields are carried-forward base
+data, so the correction lives beside the spell loop with a dated comment). The typed rows now gate
+each spell on its own opposed alignment, and drift guards pin every fixed field against the source
+text.
+
+**Summoning wiring.** The summon machinery is in place for the transcribed stat blocks to plug into:
+
+- `companions.summonTemplatesById` types the **celestial-creature** and **fiendish-creature**
+  templates from the normalized standalone catalogue (MM p31 / p107): the forced alignment axis and
+  the good/evil eligibility mirror, animals and vermin becoming magical beasts while other types
+  keep theirs, the extraplanar-on-the-Material-Plane trait, darkvision 60, the Intelligence minimum
+  of 3, the +2 level adjustment, the CR bands (+1 at 4–7 Hit Dice, +2 at 8+), the once-per-day smite
+  (+Hit Dice damage, maximum +20), spell resistance HD + 5 (maximum 25), the Hit-Dice-banded energy
+  resistance and damage reduction tables (celestial 5/5/10/10 against acid, cold, and electricity;
+  fiendish 5/10/15/20 against cold and fire; DR 5/magic from 4 Hit Dice and 10/magic from 12), and
+  the natural-weapons-count-as-magic rider.
+- `tools.summon_templates.apply_summon_template` layers a template over a base creature block: it
+  reads the creature type and Hit Dice from the block, refuses non-eligible types and unreadable
+  blocks outright, selects the band, and returns an overlay that keeps the base creature untouched —
+  type change, forced alignment (the law/chaos half supplied by the caller, defaulting to neutral),
+  darkvision, the Intelligence floor (a mindless base reaches 3), band resistance and damage
+  reduction, spell resistance, the smite record with its per-Hit-Dice damage, and the level
+  adjustment and CR band as recorded data.
+- All **18 summon spells** are now typed (164 → 182) with `summon-list` rows carrying their level
+  lists verbatim from the corpus — every entry with its name string, template reference, alignment
+  tag (the tab column on the summon monster lists; the bracketed tags elsewhere, defaulting to
+  neutral per the nature's-ally prose), and aquatic-only flag — plus the three pixie dance footnotes
+  as row-level footnotes and the shared prose rules (appears where designated and acts on the
+  caster's turn, attacks to the best of its ability, cannot summon or conjure, no teleportation or
+  planar travel, needs a supporting environment, the spell takes the summoned creature's alignment
+  type).
+
+Recorded, not changed: the lists reference creatures by their corpus names — name-to-block
+resolution lands as the remaining stat blocks are transcribed, and the list rows carry no count or
+level-swap arithmetic the corpus text does not state.
+
+### ELEMENTALS.txt: the transcribed summoned elemental blocks (2026-12-04)
+
+The DM's ELEMENTALS.txt transcription is wired into the canon: all 24 stat blocks (Small, Medium,
+Large, Huge, Greater, and Elder across air, earth, fire, and water) parse into
+`companions.summonCreaturesById` — every field the sheet needs (Hit Dice with average hit points,
+initiative, speeds, armor class with its component breakdown, BAB/grapple, attacks, space/reach,
+special attacks and qualities, saves, ability scores, skills, feats, environment, organization, CR,
+treasure, alignment, advancement, the `—` level adjustment) with each block's `statBlockText` kept
+verbatim. Each element also carries its COMBAT prose verbatim with the size tables parsed
+(`companions.summonElementSectionsById`: the air whirlwind and water vortex save DC/damage/height
+columns, the fire burn save DCs, the earth heights and weights), and the shared Features/Traits
+bullets ride along as `companions.summonSharedTraits` (8-sided Hit Dice, BAB equal to 3/4 Hit Dice
+as a cleric, good Fort saves for earth and water or Reflex saves for air and fire, the 2 + Int skill
+progression, darkvision 60, immunity to poison/sleep/paralysis/stunning, crit and flanking immunity,
+the no-dual-nature language that fails raise dead/reincarnate/resurrection but allows limited
+wish/wish/miracle/true resurrection, natural-weapon-only proficiency, armor proficiency as worn plus
+lighter, and no eating, sleeping, or breathing).
+
+- `tools.summon_creatures.resolve_summon_entry` resolves a verbatim summon-list entry name to its
+  creature block across three registries in order — the transcribed summon creatures, the companion
+  blocks, and the improved-familiar blocks — with an explicit alias table for the corpus's inverted
+  dire-animal and dinosaur names, the aquatic `1` suffix, and the `(any)` scope markers. A
+  Celestial/Fiendish prefix applies `apply_summon_template` to the resolved block. The fractional
+  ¼d8 Hit Dice of the raven and toad count as one die for template math and are recorded
+  (`fractionalHitDice`). `resolve_summon_list` resolves a whole spell's list and reports the entries
+  whose blocks are not transcribed yet.
+- Coverage: 123 of the 208 summon-list entries resolve on the current corpus. The remaining 83 — the
+  outsider and fey entries (demons, devils, archons, guardinals, eladrins, the djinni, the night
+  hag, the xill), the giant vermin and insects beyond the small familiar blocks, the
+  whales/dolphins/sea cats and other aquatic animals outside the companion registry, the
+  salamanders, thoqqua, tojanidas, xorns, arrowhawks, unicorns, and the rest — fail closed with an
+  "awaiting transcription" error and land in the resolver's missing list; they resolve as the DM's
+  transcription lands.
+- **Transcription correction.** The Large Air Elemental's Full Attack read "+2 slams +12 melee
+  (2d6+2)" — a one-character slip of "2 slams" (the block's own Attack line reads "Slam +12 melee
+  (2d6+2)", and every other Large-and-up elemental carries a two-slam Full Attack). Fixed in
+  ELEMENTALS.txt per the transcription-fix rule; the parse and the drift test pin it.
+- Recorded, not changed: the earth and water armor-class lines carry a doubled comma before "touch"
+  (12 lines) — parsed through, `armorClassText` kept verbatim; the elder water block's title line is
+  "ELDER" (all caps, unlike the other 23 blocks); Greater and Elder elementals stat as Huge on their
+  Size/Type line, so records carry both `sizeId` (from the Size/Type line) and `sizeRank` (from the
+  name) and the summon-list sizes resolve on `sizeRank` — "Elemental, Huge (any)" covers four
+  blocks, not six; the small elementals remain in both `improvedFamiliarOptionsById` (as familiar
+  options with their own blocks) and `summonCreaturesById` (as transcribed summon blocks) without
+  deduping, the summon records linking their improved-familiar option by id.
+- `tools/test_elementals.py` (22 tests) pins prose-verified blocks (small air CR 1 with 2d8 (9 hp)
+  and fly 100; greater air CR 9 with 21d8+84 (178 hp); elder water CR 11 with 24d8+120 (228 hp)),
+  the shared prose, all four size tables (air whirlwind 11/13/16/22/25/28; fire burn
+  11/14/17/22/24/26; earth weights to 60,000 lb.; water vortex 13/15/19/25/28/31), the recorded
+  anomalies, the correction, and the resolver's aliasing, templating, coverage, and fail-closed
+  behavior. 1079 tests OK.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 

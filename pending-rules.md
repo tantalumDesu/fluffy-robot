@@ -42,6 +42,20 @@ vehicles as world-location custody containers whose contents feed the pull evalu
 in `item_custody.py` and `equipment_slots.py`; see [the custody design](item-custody-design.md).
 Still open from the same conversation: none — reach stays caller-confirmed by design.
 
+**Open question, 2026-12-04 (do spell-completion items and command-word armor provoke?):** the
+corpus never transcribes Table: Actions in Combat (ATTACKS OF OPPORTUNITY.txt defers to it), the
+scroll prose states no activation action or provocation at all, and the command-word armor, shield,
+and weapon prose states only "(a standard action)". The item plans keep the provocation `None` and
+surface `confirm-provocation-from-the-item-prose` until the caller confirms. Confirm from the table:
+does activating a scroll (casting its spell) provoke? Does uttering a command word while wearing or
+wielding armor, a shield, or a weapon?
+
+**Open question, 2026-12-04 (Combat Reflexes while flat-footed):** the corpus's Combat Reflexes rule
+(ATTACKS OF OPPORTUNITY.txt) never mentions flat-footedness, and CONDITIONS.txt's flat-footed
+condition carries a no-opportunity-attacks flag. The typed feat row asserts
+`allowedWhileFlatFooted: true` — the standard play reading — but no source line anchors it. Confirm:
+may a flat-footed character with Combat Reflexes make attacks of opportunity?
+
 **Resolved (2026-12-04): class weapon list readings.** The class prose parentheticals now drive
 weapon proficiency ('crossbow (hand, light, or heavy)' includes the hand crossbow; 'dagger (any
 type)' includes the punching dagger). The DM confirmed the two readings the prose leaves implicit:

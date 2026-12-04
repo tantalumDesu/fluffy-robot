@@ -194,3 +194,45 @@ class SheetEffectsTest(unittest.TestCase):
         self.assertLessEqual(
             {entry.get('bonusType') for entries in self.spells.values() for entry in entries
              if isinstance(entry.get('bonusType'), str)}, set(BONUS_TYPES))
+
+    def test_prose_audit_drift_guards(self):
+        """2026-12-04 spell-and-feat-families audit pins (see CANON-AUDIT.md)."""
+        from tools.sheet_effects import resolve_amount
+        # Resist energy resolves to its prose: 10 at 1st, 20 at 7th, 30 at 11th.
+        ladder = self.spells['resist-energy'][0]['amount']
+        self.assertEqual({level: resolve_amount(ladder, {'casterLevel': level})
+                          for level in (1, 6, 7, 10, 11, 20)},
+                         {1: 10, 6: 10, 7: 20, 10: 20, 11: 30, 20: 30})
+        # Crushing despair's prose states an untyped penalty (good hope alone
+        # names its morale bonus); the row must not carry a bonus type.
+        for row in self.spells['crushing-despair']:
+            self.assertIsNone(row.get('bonusType'))
+        # Protection spells and magic circles carry the barrier's second and
+        # third effects as adjudicate rows beside the two modifiers.
+        for key in ('protection-from-evil', 'protection-from-good',
+                    'protection-from-law', 'protection-from-chaos',
+                    'magic-circle-against-evil', 'magic-circle-against-good',
+                    'magic-circle-against-law', 'magic-circle-against-chaos'):
+            rows = self.spells[key]
+            self.assertEqual(len(rows), 3, key)
+            barrier = rows[-1]
+            self.assertEqual(barrier['operation'], 'blocks-mental-control', key)
+            self.assertTrue(barrier['blocksPossession'] and barrier['blocksMentalControl'])
+            self.assertTrue(barrier['summonedContactBlocked'])
+        # The magic circle's control block applies regardless of spell
+        # resistance; keeping a summoned creature at bay must overcome SR.
+        circle = self.spells['magic-circle-against-evil'][-1]
+        self.assertTrue(circle['controlBlockRegardlessOfSpellResistance'])
+        self.assertTrue(circle['atBayRequiresOvercomingSpellResistance'])
+        # Light states its 20-foot bright radius, 20-foot dim fringe, and the
+        # light-versus-darkness countering convention.
+        light = self.spells['light'][0]
+        self.assertEqual((light['brightRadiusFt'], light['dimBeyondFt']), (20, 20))
+        self.assertTrue(light['countersDarknessOfEqualOrLowerLevel'])
+        self.assertTrue(light['inertInsideMagicalDarkness'])
+        # Magic fang can affect a fist but never makes the unarmed strike
+        # nonlethal damage lethal.
+        for key in ('magic-fang', 'magic-fang-greater'):
+            self.assertTrue(self.spells[key][0]['doesNotMakeUnarmedStrikeLethal'], key)
+        # Stunning Fist's prose caps attempts at one per round.
+        self.assertTrue(self.feats['stunning-fist'][0]['oncePerRound'])

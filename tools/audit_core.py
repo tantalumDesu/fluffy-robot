@@ -289,6 +289,13 @@ def audit(core):
                                       if effects['applicationPolicy'].get(key) != value],
         'danglingRuleIds': sorted(missing_rules - rule_ids),
         'danglingSpellIds': sorted((missing_spells | typed_spell_ids) - spell_ids),
+        'danglingAbilitySpellTargets': sorted((
+            {e['target']['spellId'] for c in classes for a in c.get('abilities', [])
+             for e in a.get('effects', []) if isinstance((e.get('target') or {}).get('spellId'), str)}
+            | {row['target']['spellId'] for rows in core['referenceIndexes']['stats'].values()
+               for row in rows if isinstance(row, dict)
+               and isinstance((row.get('target') or {}).get('spellId'), str)})
+            - spell_ids),
         'danglingSpellConditionIds': sorted(missing_conditions - conditions),
         'danglingFeatEffectIds': sorted(set(effects['featEffectsByFeatId']) - feats.keys()),
         'spellsWithMissingDescriptions': sorted(s['id'] for s in spells if not all(

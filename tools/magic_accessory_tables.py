@@ -338,24 +338,35 @@ def activation_timing_catalog(lines, source):
         return source(file, line=line)
 
     ring_activation = anchor(dose_file, "Activation: Usually, a ring")
+    # The corpus states each family's action type where shown, but provocation
+    # only where the sentence says so: rings "does not provoke", potions
+    # "provokes", wands and staffs "doesn't provoke". The armor, shield, and
+    # weapon prose states only "(a standard action)" and the scroll prose never
+    # states an action type or provocation (the activated spell works exactly
+    # like a normally cast spell, SCROLLS STAVES AND WANDS.txt's Determine
+    # Effect, so the spell's own typed casting time governs); the corpus never
+    # transcribed the Actions-in-Combat table the AoO rules point at. Unstated
+    # provocation is a fail-closed None the caller confirms, never a default.
     return {
         'spell-trigger': dict(defaultAction='standard', longerTiming='use-spell-casting-time',
                               provokes=False, source=anchor(spell_file, 'Activation: Wands use'),
                               staffSource=anchor(spell_file, 'Activation: Staffs use')),
-        'spell-completion': dict(defaultAction='standard', longerTiming='requires-source-review',
-                                 provokes=True, arcaneSpellFailureTraditionIds=['arcane'],
-                                 source=anchor(spell_file, 'Activating a scroll spell requires')),
+        'spell-completion': dict(actionFrom='spell-casting-time', provokes=None,
+                                 provokesRequiresRuling=True,
+                                 arcaneSpellFailureTraditionIds=['arcane'],
+                                 source=anchor(spell_file, 'Activating a scroll spell requires'),
+                                 spellRuleSource=anchor(spell_file, 'Determine Effect: A spell successfully activated')),
         'consumable': dict(defaultAction='standard', unconsciousRecipientAction='full-round',
                            completion='current-turn', provokes=True,
                            source=anchor(dose_file, 'Drinking a potion or using an oil'),
                            unconsciousSource=anchor(dose_file, 'A character can carefully administer')),
         'command-word': dict(familyPoliciesById={
             'ring': dict(defaultAction='standard', provokes=False, source=ring_activation),
-            'armor': dict(defaultAction='standard', provokes=True,
+            'armor': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
                           source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
-            'shield': dict(defaultAction='standard', provokes=True,
+            'shield': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
                            source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
-            'weapon': dict(defaultAction='standard', provokes=True,
+            'weapon': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
                            source=anchor(weapon_file, 'Activation: Usually a character benefits from a magic weapon')),
             # Wondrous activation details vary from item to item, so the action
             # and provocation are caller-confirmed prose facts, never defaults.

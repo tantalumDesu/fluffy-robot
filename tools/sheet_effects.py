@@ -1,6 +1,11 @@
 """Source-backed effects and a resolver for numeric sheet modifiers."""
 import re
 
+try:
+    from . import summon_lists
+except ImportError:  # pragma: no cover - direct execution
+    import summon_lists
+
 # The bonus-type vocabulary with its stacking and touch-AC semantics. organize_core
 # publishes this catalog into core mechanics (bonusTypesById); the resolver reads
 # core's copy when threaded through, falling back to this definition for direct calls.
@@ -327,7 +332,7 @@ def catalogs(spells, feats, skills):
                     raise ValueError(f'Missing effect duration: {key}')
         else:
             duration = derived
-        if record['duration'].get('dismissible'):
+        if record['duration'].get('dismissible') and duration is not None:
             duration['dismissible'] = True
         spell_effects[key] = [dict(effect, id=f'{key}:{i}', target='recipient',
                                    application='confirmed-by-player', duration=duration,
@@ -342,7 +347,10 @@ def catalogs(spells, feats, skills):
         operation='absorb-energy-damage', energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
         pointsPerCasterLevel=12, maximumPoints=120, sharedPool=True,
         expiresWhenDepleted=True, precedesEnergyResistance=True)])
-    spell('light', [dict(operation='illumination', applicationMode='adjudicate')])
+    spell('light', [dict(operation='illumination', applicationMode='adjudicate',
+        brightRadiusFt=20, dimBeyondFt=20,
+        countersDarknessOfEqualOrLowerLevel=True,
+        inertInsideMagicalDarkness=True)])
     # Expenditure-driven one-shots: the bonus is consumed by the single roll it
     # applies to and is never a standing sheet modifier. True Strike's local
     # prose scopes it to "Your next single attack roll (if it is made before
@@ -363,11 +371,13 @@ def catalogs(spells, feats, skills):
     # (maximum +5) on one natural weapon, or all natural weapons at a flat +1
     # — the caller's mode and attack choice persist on the cast instance.
     spell('magic-fang', [dict(operation='natural-weapon-enhancement', amount=1,
-                              appliesTo='single-attack', choiceFields=['naturalAttackId'])])
+                              appliesTo='single-attack', choiceFields=['naturalAttackId'],
+                              doesNotMakeUnarmedStrikeLethal=True)])
     spell('magic-fang-greater', [dict(
         operation='natural-weapon-enhancement',
         amount={'kind': 'caster-level-steps', 'base': 1, 'start': 0, 'every': 4, 'step': 1, 'max': 5},
         appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1,
+        doesNotMakeUnarmedStrikeLethal=True,
         choiceValues={'mode': ['single', 'all']})])
     # Dice-based ability-score attacks. Ray of Enfeeblement and Touch of
     # Idiocy are temporary penalties (the die is rolled at application and
@@ -530,6 +540,740 @@ def catalogs(spells, feats, skills):
         saveType='will', saveMode='partial', effectFamily='fear',
         outcomes=dict(failed=dict(conditionId='panicked', durationRoundsPerCasterLevel=1),
                       saved=dict(conditionId='shaken', durationRounds=1)))], duration=False)
+    # The 2026-12-04 condition-delivery batch: one save, one known condition per
+    # outcome, every restriction the prose states kept as a fail-closed gate the
+    # caller answers for the target. Hit-dice pools (sleep, the fascinate family)
+    # are caller allocations; the rows record the pool and its selection order.
+    # Canon: SPELLBOOK.txt.
+    spell('daze', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=4,
+        affectsCreatureTypes=['humanoid'],
+        outcomes=dict(failed=dict(conditionId='dazed', durationRounds=1)),
+        targetNote='A dazed subject is not stunned, so attackers get no special advantage against it.')],
+        duration=False)
+    spell('daze-monster', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=6,
+        excludesCreatureTypes=['undead', 'construct'],
+        targetNote='Daze monster can affect any one living creature of any type; '
+                   'a dazed subject is not stunned, so attackers get no special advantage against it.',
+        outcomes=dict(failed=dict(conditionId='dazed', durationRounds=1)))],
+        duration=False)
+    spell('sleep', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePool=4,
+        poolAllocation='fewest-first-closest-first-wasted-remainder',
+        excludesCreatureTypes=['construct', 'undead'],
+        refusesWhenActive=['unconscious'],
+        wakeOnDamage=True, wakeByStandardAction=True,
+        wakeNote='Slapping or wounding awakens an affected creature, but normal noise does not; '
+                 'awakening a creature is a standard action (an application of the aid another action).',
+        targetNote='Sleeping creatures are helpless.',
+        outcomes=dict(failed=dict(conditionId='helpless', permanent=True)))], duration=False)
+    spell('stinking-cloud', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='nauseated', durationRoundsDice='1d4+1')),
+        durationBegins='when-the-target-leaves-the-area', nauseatingWhileInsideArea=True,
+        reSaveEachRoundInArea=True)], duration=False)
+    spell('confusion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='confused', durationRoundsPerCasterLevel=1)),
+        behaviorRidesCondition=True)], duration=False)
+    spell('confusion-lesser', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='confused', durationRounds=1)),
+        behaviorRidesCondition=True)], duration=False)
+    spell('touch-of-fatigue', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='fatigued', durationRoundsPerCasterLevel=1)),
+        refusesWhenActive=['fatigued'],
+        targetNote='This spell has no effect on a creature that is already fatigued; unlike with '
+                   'normal fatigue, the effect ends as soon as the spell\u2019s duration expires.')],
+        duration=False)
+    spell('waves-of-fatigue', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, excludesCreatureTypes=['undead', 'construct'],
+        refusesWhenActive=['fatigued'],
+        targetNote='This spell has no effect on a creature that is already fatigued.',
+        outcomes=dict(failed=dict(conditionId='fatigued', recoversPerConditionRules=True)))],
+        duration=False)
+    spell('waves-of-exhaustion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, excludesCreatureTypes=['undead', 'construct'],
+        refusesWhenActive=['exhausted'],
+        targetNote='This spell has no effect on a creature that is already exhausted.',
+        outcomes=dict(failed=dict(conditionId='exhausted', recoversPerConditionRules=True)))],
+        duration=False)
+    spell('flare', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', requiresAnySense=['sight'],
+        refusesWhenActive=['dazzled'],
+        targetNote='Sightless creatures, as well as creatures already dazzled, are not affected by flare.',
+        outcomes=dict(failed=dict(conditionId='dazzled', durationMinutes=1)))], duration=False)
+    spell('sound-burst', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial', requiresAnySense=['hearing'],
+        targetNote='Creatures that cannot hear are not stunned but are still damaged.',
+        outcomes=dict(failed=dict(conditionId='stunned', durationRounds=1)))], duration=False)
+    spell('shout', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial',
+        outcomes=dict(failed=dict(conditionId='deafened', durationRoundsDice='2d6')),
+        targetNote='A successful save negates the deafness and halves the damage (caller side).')],
+        duration=False)
+    spell('shout-greater', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial',
+        outcomes=dict(failed=dict(conditionId='stunned', durationRounds=1)),
+        targetNote='The stun is negated by a successful save.'),
+        dict(operation='condition-delivery', applicationMode='adjudicate',
+             saveType='fortitude', saveMode='partial',
+             outcomes=dict(failed=dict(conditionId='deafened', durationRoundsDice='4d6'),
+                           saved=dict(conditionId='deafened', durationRoundsDice='4d6',
+                                      durationMultiplier=0.5)),
+             targetNote='A successful save negates the stunning and halves the deafness duration.')], duration=False)
+    spell('glitterdust', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='1d4')))],
+        duration=False)
+    spell('scare', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', hitDiceMaximum=5, effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='frightened', durationRoundsPerCasterLevel=1),
+                      saved=dict(conditionId='shaken', durationRounds=1)),
+        countersAndDispels=['cause-fear'])], duration=False)
+    spell('hypnotism', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d4',
+        poolAllocation='fewest-first', requiresAnySense=['sight', 'hearing'],
+        saveModifierContexts=dict(inCombat=2, singleTargetOutOfCombat=-2), dismissible=True,
+        attitudeShiftSteps=2,
+        targetNote='While the subject is fascinated it reacts as though two steps more friendly; '
+                   'a creature that fails its save does not remember being enspelled.',
+        outcomes=dict(failed=dict(conditionId='fascinated', durationRoundsDice='2d4')))],
+        duration=False)
+    spell('hypnotic-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d4+caster level (maximum 10)',
+        poolAllocation='fewest-first-closest-first-wasted-remainder', requiresAnySense=['sight'],
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('animal-trance', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d6',
+        poolAllocation='closest-first', requiresIntelligenceMaximum=2,
+        saveExceptions='A magical beast, a dire animal, or an animal trained to attack or guard '
+                       'is allowed a saving throw; an animal not trained to attack or guard is not.',
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('rainbow-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePool=24,
+        poolAllocation='fewest-first-closest-first', requiresAnySense=['sight'],
+        patternMayMoveFt=30, secondSaveWhenLedIntoDanger=True, dismissible=True,
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('tashas-hideous-laughter', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', requiresIntelligenceMinimum=3,
+        saveModifierCrossType=4,
+        targetNote='It collapses into gales of manic laughter, falling prone; it can take no actions '
+                   'while laughing but is not considered helpless, and acts normally after the spell ends.',
+        outcomes=dict(failed=dict(conditionId='prone', durationRoundsPerCasterLevel=1))),
+        dict(operation='condition-delivery', applicationMode='adjudicate',
+             saveType='will', saveMode='negates', requiresIntelligenceMinimum=3,
+             saveModifierCrossType=4,
+             outcomes=dict(failed=dict(conditionId='dazed', durationRoundsPerCasterLevel=1)))],
+        duration=False)
+    # The hold family: paralysis with the prose's retry clause — the subject
+    # attempts a new saving throw each round on its turn (a full-round action
+    # that does not provoke) and a success ends the effect, so the rows record
+    # the escape save the resolver answers from the instance's stored DC.
+    # Canon: SPELLBOOK.txt.
+    hold_targets = {
+        'hold-person': 'One humanoid creature',
+        'hold-person-mass': 'All humanoids within 30 feet of the target point '
+                            '(no two of which can be more than 30 feet apart)',
+        'hold-monster': 'One living creature (unlike hold person, any monster instead of a humanoid)',
+        'hold-monster-mass': 'All creatures within 30 feet (no two of which can be more than 30 feet apart)'}
+    for key in hold_targets:
+        spell(key, [dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType='will', saveMode='negates', dismissible=True,
+            affectsCreatureTypes=['humanoid'] if 'person' in key else None,
+            excludesCreatureTypes=['undead', 'construct'] if key == 'hold-monster' else None,
+            escapeSave=dict(onOwnTurn='each-round', actionCost='full-round', doesNotProvoke=True),
+            targetRange=hold_targets[key],
+            targetNote='A winged creature who is paralyzed cannot flap its wings and falls; '
+                       'a swimmer can\u2019t swim and may drown.',
+            outcomes=dict(failed=dict(conditionId='paralyzed', durationRoundsPerCasterLevel=1)))],
+            duration=False)
+    # Color spray's Hit-Dice bands carry ordered condition stages over cumulative
+    # windows; only living creatures are knocked unconscious, and sightless
+    # creatures are unaffected. Canon: SPELLBOOK.txt.
+    spell('color-spray', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', requiresAnySense=['sight'],
+        hitDiceBands=[
+            dict(maxHitDice=2, stages=[
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='2d4',
+                     livingConditionIds=['unconscious']),
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['stunned'], durationRounds=1)]),
+            dict(minHitDice=3, maxHitDice=4, stages=[
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['stunned'], durationRounds=1)]),
+            dict(minHitDice=5, stages=[
+                dict(conditionIds=['stunned'], durationRounds=1)])])],
+        duration=False)
+    # The power words band on the target's current hit points, with no save and
+    # no effect above the stated ceiling. Canon: SPELLBOOK.txt.
+    spell('power-word-blind', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None,
+        hitPointBands=[
+            dict(maximumHitPoints=50, outcomes=[dict(conditionId='blinded', permanent=True)]),
+            dict(minimumHitPoints=51, maximumHitPoints=100,
+                 outcomes=[dict(conditionId='blinded', durationMinutesDice='1d4+1')]),
+            dict(minimumHitPoints=101, maximumHitPoints=200,
+                 outcomes=[dict(conditionId='blinded', durationRoundsDice='1d4+1')])],
+        unaffectedAtHitPoints=201)], duration=False)
+    spell('power-word-stun', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None,
+        hitPointBands=[
+            dict(maximumHitPoints=50, outcomes=[dict(conditionId='stunned', durationRoundsDice='4d4')]),
+            dict(minimumHitPoints=51, maximumHitPoints=100,
+                 outcomes=[dict(conditionId='stunned', durationRoundsDice='2d4')]),
+            dict(minimumHitPoints=101, maximumHitPoints=150,
+                 outcomes=[dict(conditionId='stunned', durationRoundsDice='1d4')])],
+        unaffectedAtHitPoints=151)], duration=False)
+    spell('power-word-kill', [dict(
+        operation='death-effect', applicationMode='adjudicate',
+        hitPointMaximum=100, unaffectedAtHitPoints=101,
+        targetNote='The target dies instantly; the caller marks the actor dead through the '
+                   'injury state.')], duration=False)
+    # The four great auras: a blanket deflection and resistance bonus, SR 25
+    # against spells of one alignment cast by creatures of that alignment, the
+    # protection-family mental-control block, and a strike retaliation against
+    # an attacker of that alignment. Canon: SPELLBOOK.txt.
+    retaliation = {
+        'holy-aura': ('evil', 'fortitude', dict(conditionId='blinded', permanent=True),
+                      'as blindness/deafness, but against holy aura\u2019s save DC'),
+        'unholy-aura': ('good', 'fortitude', dict(abilityDamage='str', dice='1d6'),
+                        '1d6 temporary Strength damage (Fortitude negates)'),
+        'shield-of-law': ('chaos', 'will', dict(appliesSpellId='slow'),
+                          'as the slow spell, but against shield of law\u2019s save DC'),
+        'cloak-of-chaos': ('law', 'will', dict(conditionId='confused', durationRounds=1),
+                           'as with the confusion spell, but against the save DC of cloak of chaos'),
+    }
+    for key, (tag, save_type, effect, note) in retaliation.items():
+        effect_rows = [modifier('ac', 4, 'deflection'), modifier('save', 4, 'resistance'),
+                       dict(operation='qualified-spell-resistance', applicationMode='adjudicate',
+                            amount=25, appliesToSpellsCastByTag=tag,
+                            appliesToSpellsWithTag=tag),
+                       dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                            blocksPossession=True, blocksMentalControl=True,
+                            suppressesControlForDuration=True, controlBlockIgnoresAlignment=True),
+                       dict(operation='strike-retaliation', applicationMode='adjudicate',
+                            onSuccessfulMeleeAttackByTag=tag, saveType=save_type, saveMode='negates',
+                            outcome=effect, saveNote=note)]
+        spell(key, effect_rows)
+    spell('shield-other', [modifier('ac', 1, 'deflection'), modifier('save', 1, 'resistance'),
+                           dict(operation='damage-split', applicationMode='adjudicate',
+                                splitFraction=0.5, splitTo='warder',
+                                hitPointDamageOnly=True,
+                                notSplit=['charm-effects', 'temporary-ability-damage',
+                                          'level-draining', 'death-effects',
+                                          'lowered-constitution-hit-points'],
+                                endsWhenOutOfRange=True)])
+    spell('heroes-feast', [modifier('attack', 1, 'morale'), modifier('save:will', 1, 'morale'),
+                           dict(operation='temporary-hp', dice='1d8', casterLevelSteps=2,
+                                casterLevelBonusMax=10),
+                           dict(operation='immunity', effectTag='poison'),
+                           dict(operation='immunity', effectTag='fear')],
+          duration={'unit': 'hour', 'amount': 12},
+          targetNote='The feast takes 1 hour to consume and the benefits then last 12 hours; '
+                     'if the feast is interrupted the spell is ruined and all effects are negated.')
+
+    # Area sanctification: turning modifiers, undead disruption, and creation
+    # blocks, each doubling at a fixture of the caster's own faith. The undead
+    # penalty rows carry no bonus type — the prose names none for consecrate.
+    # Canon: SPELLBOOK.txt.
+    spell('consecrate', [modifier('turning-check', 3, 'sacred', doublesWithAlignedFixture=True),
+                         modifier('attack', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         modifier('weapon-damage', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         modifier('save', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         dict(operation='blocks-undead-creation', applicationMode='adjudicate',
+                              blocksCreationInArea=True, blocksSummoningIntoArea=True),
+                         dict(operation='curse-area', applicationMode='adjudicate',
+                              cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
+                              requiresFixtureOfAnotherDeity=True)],
+          countersAndDispels=['desecrate'],
+          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+                     'the spell instead curses the area (the secondary function grants none of the '
+                     'undead modifiers).')
+    spell('desecrate', [modifier('turning-check', -3, 'profane', doublesWithAlignedFixture=True),
+                        modifier('attack', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        modifier('weapon-damage', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        modifier('save', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        dict(operation='undead-hit-point-bonus', applicationMode='adjudicate',
+                             hitPointsPerHitDice=1, appliesTo=['created', 'summoned'],
+                             doublesWithAlignedFixture=True),
+                        dict(operation='animate-dead-capacity', applicationMode='adjudicate',
+                             hitDicePerCasterLevel=4, baseHitDicePerCasterLevel=2,
+                             appliesWhenCastingAnimateDeadInArea=True),
+                        dict(operation='curse-area', applicationMode='adjudicate',
+                             cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
+                             requiresFixtureOfAnotherDeity=True)],
+          countersAndDispels=['consecrate'],
+          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+                     'the spell instead curses the area (the secondary function grants none of the '
+                     'undead modifiers).')
+    # Site hallowing: a magic-circle ward, turning modifiers that spell
+    # resistance cannot touch (druid castings excluded), and the one-year
+    # fixable spell effect chosen from the prose's list. Canon: SPELLBOOK.txt.
+    hallow_fixables = ['aid', 'bane', 'bless', 'cause-fear', 'darkness', 'daylight', 'death-ward',
+                       'deeper-darkness', 'detect-evil', 'detect-magic', 'dimensional-anchor',
+                       'discern-lies', 'dispel-magic', 'endure-elements', 'freedom-of-movement',
+                       'invisibility-purge', 'protection-from-acid', 'protection-from-frost',
+                       'protection-from-lightning', 'protection-from-fire', 'protection-from-thunder',
+                       'remove-fear', 'resist-energy', 'silence', 'tongues', 'zone-of-truth']
+    unhallow_fixables = ['aid', 'bane', 'bless', 'cause-fear', 'darkness', 'daylight', 'death-ward',
+                         'deeper-darkness', 'detect-good', 'detect-magic', 'dimensional-anchor',
+                         'discern-lies', 'dispel-magic', 'endure-elements', 'freedom-of-movement',
+                         'invisibility-purge', 'protection-from-acid', 'protection-from-frost',
+                         'protection-from-lightning', 'protection-from-fire',
+                         'protection-from-thunder', 'remove-fear', 'resist-energy', 'silence',
+                         'tongues', 'zone-of-truth']
+    spell('hallow', [dict(operation='magic-circle-ward', applicationMode='adjudicate',
+                          alignmentTag='evil'),
+                     modifier('turning-check', 4, 'sacred', spellResistanceDoesNotApply=True,
+                              notForDruidVersion=True),
+                     modifier('command-undead-check', -4, None, spellResistanceDoesNotApply=True,
+                              notForDruidVersion=True),
+                     dict(operation='interment-protection', applicationMode='adjudicate',
+                          blocksUndeadCreationFromInterredBodies=True),
+                     dict(operation='fixed-site-effect', applicationMode='adjudicate',
+                          durationYears=1, choiceFromSpellIds=hallow_fixables,
+                          savingThrowsAndSpellResistanceMayApply=True,
+                          onePerArea=True)],
+          countersSpellId='unhallow', doesNotDispel=True)
+    spell('unhallow', [dict(operation='magic-circle-ward', applicationMode='adjudicate',
+                            alignmentTag='good'),
+                       modifier('turning-check', -4, None, spellResistanceDoesNotApply=True,
+                                notForDruidVersion=True),
+                       modifier('rebuke-undead-check', 4, 'profane', spellResistanceDoesNotApply=True,
+                                notForDruidVersion=True),
+                       dict(operation='fixed-site-effect', applicationMode='adjudicate',
+                            durationYears=1, choiceFromSpellIds=unhallow_fixables,
+                            savingThrowsAndSpellResistanceMayApply=True,
+                            onePerArea=True)],
+          countersSpellId='hallow', doesNotDispel=True)
+    # Implosion: one corporeal creature per round of concentration dies; the
+    # kill is instantaneous and cannot be dispelled. Canon: SPELLBOOK.txt.
+    spell('implosion', [dict(
+        operation='death-effect', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', oneCreaturePerConcentratedRound=True,
+        concentrationMaximumRounds=4, oncePerTargetPerCasting=True,
+        noEffectOn=['gaseous-form', 'incorporeal'],
+        targetNote='The target collapses in on itself and dies; the caller marks death through the '
+                   'injury state. The kill is instantaneous and cannot be dispelled.')])
+    # Prismatic spray: creatures of 8 HD or less are automatically blinded, and
+    # every creature in the area is struck by a rolled beam. Canon: SPELLBOOK.txt.
+    spell('prismatic-spray', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesUpToHitDice=8,
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='2d4'))),
+        dict(operation='prismatic-beam-table', applicationMode='adjudicate', rollDie='1d8',
+             entries=[
+                 dict(color='red', energy='fire', damage=20, saveType='reflex', saveMode='half'),
+                 dict(color='orange', energy='acid', damage=40, saveType='reflex', saveMode='half'),
+                 dict(color='yellow', energy='electricity', damage=80, saveType='reflex',
+                      saveMode='half'),
+                 dict(color='green', effect='poison-kill', saveType='fortitude', saveMode='partial',
+                      partialEffect=dict(abilityDamage='con', dice='1d6')),
+                 dict(color='blue', effect='petrified', saveType='fortitude', saveMode='negates'),
+                 dict(color='indigo', effect='insane', asSpellId='insanity', saveType='will',
+                      saveMode='negates'),
+                 dict(color='violet', effect='sent-to-another-plane', saveType='will',
+                      saveMode='negates'),
+                 dict(color='two-beams', rerollTwiceIgnoringResult=8)])])
+    # Prismatic wall and sphere share the seven-color table; only creatures
+    # under 8 HD that look at the wall are blinded (2d4 rounds at the wall,
+    # 2d4x10 minutes around the sphere). Canon: SPELLBOOK.txt.
+    prismatic_colors = [
+        dict(order=1, color='red', stops=['nonmagical-ranged-weapons'], energy='fire', damage=20,
+             saveType='reflex', saveMode='half', negatedBy=['cone-of-cold']),
+        dict(order=2, color='orange', stops=['magical-ranged-weapons'], energy='acid', damage=40,
+             saveType='reflex', saveMode='half', negatedBy=['gust-of-wind']),
+        dict(order=3, color='yellow', stops=['poisons', 'gases', 'petrification'],
+             energy='electricity', damage=80, saveType='reflex', saveMode='half',
+             negatedBy=['disintegrate']),
+        dict(order=4, color='green', stops=['breath-weapons'], effect='poison-kill',
+             saveType='fortitude', saveMode='partial',
+             partialEffect=dict(abilityDamage='con', dice='1d6'), negatedBy=['passwall']),
+        dict(order=5, color='blue', stops=['divination', 'mental-attacks'], effect='petrified',
+             saveType='fortitude', saveMode='negates', negatedBy=['magic-missile']),
+        dict(order=6, color='indigo', stops=['all-spells'], effect='insane', asSpellId='insanity',
+             saveType='will', saveMode='negates', negatedBy=['daylight']),
+        dict(order=7, color='violet', destroysObjectsAndEffects=True,
+             effect='sent-to-another-plane', saveType='will', saveMode='negates',
+             negatedBy=['dispel-magic'])]
+    spell('prismatic-wall', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesBelowHitDice=8, requiresAnySense=['sight'], rangeFt=20,
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='2d4'))),
+        dict(operation='prismatic-color-table', applicationMode='adjudicate', entries=prismatic_colors,
+             destroyedColorByColorInOrder=True,
+             rodOfCancellationOrMagesDisjunctionDestroys=True, antimagicFieldFailsToPenetrate=True,
+             dispelMagicCannotDispelWallOrBeyond=True, srCasterLevelCheckPerColorPresent=True,
+             canBeMadePermanent=True)],
+        targetNote='A wall cast to materialize in a creature\u2019s space is disrupted and the '
+                   'spell is wasted.')
+    spell('prismatic-sphere', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesBelowHitDice=8, requiresAnySense=['sight'], rangeFt=20,
+        outcomes=dict(failed=dict(conditionId='blinded', durationMinutesDice='2d4',
+                                  durationMultiplier=10))),
+        dict(operation='prismatic-color-table', applicationMode='adjudicate', entries=prismatic_colors,
+             destroyedColorByColorInOrder=True,
+             rodOfCancellationOrMagesDisjunctionDestroys=True, antimagicFieldFailsToPenetrate=True,
+             dispelMagicCannotDispelWallOrBeyond=True, srCasterLevelCheckPerColorPresent=True,
+             canBeMadePermanent=True),
+        dict(operation='blocks-projection', applicationMode='adjudicate',
+             blocksProjectionThroughBarrier=True, whenSubjectInside=True)],
+        targetNote='The caster may pass into and out of the sphere without harm; typically only '
+                   'the upper hemisphere exists.')
+
+    # The four word spells: caster-level-relative Hit-Dice bands with
+    # cumulative, concurrent effect sets (each band lists its full effect
+    # list), no save against the effects, and a home-plane banishment rider
+    # with its own Will save at a -4 penalty. Killed and the non-condition
+    # riders (blasphemy's Strength decrease, dictum's slow) are caller-side
+    # effect data the resolver never turns into instances. Canon: SPELLBOOK.txt.
+    word_spells = {
+        'blasphemy': dict(
+            excludes=['evil'], requiresHearing=False,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='dazed', durationRounds=1)])]),
+        'dictum': dict(
+            excludes=['lawful'], requiresHearing=False,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+        'holy-word': dict(
+            excludes=['good'], requiresHearing=True,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+        'word-of-chaos': dict(
+            excludes=['chaotic'], requiresHearing=True,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='confused', durationMinutesDice='1d10',
+                         mindAffectingEnchantment=True),
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='confused', durationMinutesDice='1d10',
+                         mindAffectingEnchantment=True),
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+    }
+    for key, spec in word_spells.items():
+        row = dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType=None, saveMode=None,
+            excludesAlignmentTags=[tag for tag in ('evil', 'lawful', 'good', 'chaotic')
+                                   if tag in spec['excludes']],
+            relativeHitDiceBands=spec['bands'])
+        if spec['requiresHearing']:
+            row['requiresAnySense'] = ['hearing']
+        spell(key, [row, dict(
+            operation='banish-extraplanar', applicationMode='adjudicate',
+            whenCasterOnHomePlane=True, excludesAlignmentTags=spec['excludes'],
+            saveType='will', saveMode='negates', saveModifier=-4,
+            cannotReturnHours=24, regardlessOfHearing=True)])
+    # Eyebite: per-round strikes on one living creature, banded by Hit Dice
+    # with cumulative concurrent effects; the shaken window starts when the
+    # panic ends and the subject re-panics on sight during it. Canon:
+    # SPELLBOOK.txt.
+    spell('eyebite', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        excludesCreatureTypes=['undead', 'construct'],
+        targetNote='One living creature per round; spend a move action each round after the first '
+                   'to retarget.',
+        hitDiceBands=[
+            dict(minHitDice=10, effects=[
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])]),
+            dict(minHitDice=5, maxHitDice=9, effects=[
+                dict(conditionId='panicked', durationRoundsDice='1d4', fearEffect=True),
+                dict(conditionId='shaken', durationMinutesPerCasterLevel=10,
+                     startsAfterConditionId='panicked', rePanicsOnSightOfCaster=True,
+                     fearEffect=True),
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])]),
+            dict(maxHitDice=4, effects=[
+                dict(conditionId='unconscious', durationMinutesPerCasterLevel=10,
+                     awakeningBlockedShortOfDispelling=True, notASleepEffect=True,
+                     elvesNotImmune=True),
+                dict(conditionId='panicked', durationRoundsDice='1d4', fearEffect=True),
+                dict(conditionId='shaken', durationMinutesPerCasterLevel=10,
+                     startsAfterConditionId='panicked', rePanicsOnSightOfCaster=True,
+                     fearEffect=True),
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])])])],
+        duration=False)
+    # Ray of exhaustion: ranged touch, fort partial; a fatigued target is
+    # exhausted regardless of the save, an exhausted target is refused, and
+    # the effect ends exactly with the spell's 1-minute-per-level duration.
+    # Canon: SPELLBOOK.txt.
+    spell('ray-of-exhaustion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial', requiresRangedTouchAttack=True,
+        refusesWhenActive=['exhausted'], ifAlreadyConditionId={'fatigued': 'exhausted'},
+        targetNote='Unlike normal exhaustion or fatigue, the effect ends as soon as the spell\u2019s '
+                   'duration expires.',
+        outcomes=dict(saved=dict(conditionId='fatigued', durationRoundsPerCasterLevel=10),
+                      failed=dict(conditionId='exhausted', durationRoundsPerCasterLevel=10)))],
+        duration=False)
+    # Scintillating pattern: a Hit-Dice pool of one HD per caster level
+    # (maximum 20) allocated fewest-first, closest-first, with insufficient HD
+    # wasted; each affected creature rides its Hit-Dice band's staged windows,
+    # and nonliving creatures substitute stunned for the unconscious stage.
+    # Canon: SPELLBOOK.txt.
+    spell('scintillating-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, requiresAnySense=['sight'],
+        hitDicePool=dict(perCasterLevel=1, maximum=20),
+        poolAllocation='fewest-first-closest-first-wasted-remainder',
+        hitDiceBands=[
+            dict(maxHitDice=6, stages=[
+                dict(conditionIds=['unconscious'], durationRoundsDice='1d4',
+                     nonlivingSubstituteConditionId='stunned'),
+                dict(conditionIds=['stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')]),
+            dict(minHitDice=7, maxHitDice=12, stages=[
+                dict(conditionIds=['stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')]),
+            dict(minHitDice=13, stages=[
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')])])],
+        duration=False)
+
+    # The aligned smites: damage is caller-side (the half/quarter split for
+    # neutrals rides the save note), the condition rider is typed with the
+    # partial save negating it on success. Canon: SPELLBOOK.txt.
+    smites = {'unholy-blight': ('evil', 'sickened', '1d4',
+                                '1d8 points of damage per two caster levels (maximum 5d8; or '
+                                '1d6 per caster level, maximum 10d6, to a good outsider); '
+                                'creatures neither evil nor good take half damage, quarter on a '
+                                'successful save, and are never sickened'),
+              'holy-smite': ('good', 'blinded', None,
+                             '1d8 points of damage per two caster levels (maximum 5d8; or '
+                             '1d6 per caster level, maximum 10d6, to an evil outsider); '
+                             'creatures neither good nor evil take half damage, quarter on a '
+                             'successful save, and are never blinded'),
+              'orders-wrath': ('lawful', 'dazed', None,
+                               '1d8 points of damage per two caster levels (maximum 5d8; or '
+                               '1d6 per caster level, maximum 10d6, to a chaotic outsider); '
+                               'creatures neither chaotic nor lawful take half damage, quarter '
+                               'on a successful save, and are never dazed')}
+    for key, (tag, condition_id, dice, damage_note) in smites.items():
+        outcome = dict(conditionId=condition_id, durationRounds=1,
+                       cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])
+        if dice:
+            del outcome['durationRounds']
+            outcome['durationRoundsDice'] = dice
+        spell(key, [dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType='will', saveMode='partial', excludesAlignmentTags=[tag],
+            targetNote=damage_note, outcomes=dict(failed=outcome))])
+    # Ghoul touch: paralysis for the rolled spell duration, with the carrion
+    # stench left to the caller (it sickens bystanders, not the subject).
+    # Canon: SPELLBOOK.txt.
+    spell('ghoul-touch', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', requiresMeleeTouchAttack=True,
+        affectsCreatureTypes=['humanoid'],
+        targetNote='The paralyzed subject exudes a carrion stench: living creatures other than the '
+                   'caster in a 10-foot-radius spread are sickened (Fortitude negates); '
+                   'neutralize poison removes the sickened effect and poison-immune creatures are '
+                   'unaffected.',
+        outcomes=dict(failed=dict(conditionId='paralyzed', durationRoundsDice='1d6',
+                                  durationRoundsFlatAdd=2)))], duration=False)
+    # Otto's irresistible dance carries no save in the corpus; the numeric
+    # penalties are typed and the compulsion stays adjudication data.
+    # Canon: SPELLBOOK.txt.
+    spell('ottos-irresistible-dance', [dict(
+        operation='compelled-dance', applicationMode='adjudicate',
+        saveType=None, saveMode=None, durationRoundsDice='1d4', durationRoundsFlatAdd=1,
+        acPenalty=-4, reflexSavePenalty=-10, negatesHeldShieldAcBonus=True,
+        provokesAttacksOfOpportunityEachRound=True,
+        targetNote='The subject can do nothing but caper and prance in place for the spell\u2019s '
+                   'duration.')], duration=False)
+    spell('status', [dict(
+        operation='status-monitor', applicationMode='adjudicate',
+        monitoredConditionIds=['disabled', 'staggered', 'unconscious', 'dying', 'nauseated',
+                               'panicked', 'stunned', 'confused'],
+        monitoredStates=['poisoned', 'diseased'],
+        unharmedWoundedSummarized=True, distanceUnaffected=True, samePlaneOnly=True,
+        endsWhenSubjectDiesOrLeavesPlane=True)])
+    spell('geas-lesser', [dict(
+        operation='geas-command', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=7,
+        requiresUnderstandingTheCaster=True,
+        cannotCompelSuicideOrCertainDeath=True,
+        openEndedTaskMaximumDaysPerCasterLevel=1,
+        disobediencePenalty=dict(abilityPenaltyPerDayBlocked=-2, maximumPenalty=-8,
+                                 minimumAbilityScore=1, removedAfterResuming24Hours=True),
+        notDispelledBy=['dispel-magic'],
+        endedBy=['break-enchantment', 'limited-wish', 'remove-curse', 'miracle', 'wish'],
+        targetNote='A clever recipient can subvert some instructions.')],
+        duration={'unit': 'day', 'perCasterLevel': 1})
+
+    # The alignment dispels: each spell gates on its own opposed alignment
+    # (the transcription error that repeated the dispel-evil wording in the
+    # three sibling texts was corrected in the canon on 2026-12-04).
+    # Canon: SPELLBOOK.txt.
+    dispel_opposed = {'dispel-chaos': 'chaotic', 'dispel-evil': 'evil',
+                      'dispel-good': 'good', 'dispel-law': 'lawful'}
+    ARTICLE = {'chaotic': 'a', 'evil': 'an', 'good': 'a', 'lawful': 'a'}
+    for key, tag in dispel_opposed.items():
+        spell(key, duration={'unit': 'round', 'perCasterLevel': 1}, effects=[modifier('ac', 4, 'deflection',
+                             requires={'sourceAlignmentTag': tag}),
+                    dict(operation='banish-extraplanar', applicationMode='adjudicate',
+                         excludesAlignmentTags=[tag], saveType='will', saveMode='negates',
+                         spellResistanceApplies=True, requiresSuccessfulMeleeTouchAttack=True,
+                         dischargesSpellWhenUsed=True,
+                         targetNote=f'Drive a touched {tag} creature from another plane back to '
+                                    'its home plane.'),
+                    dict(operation='dispel-by-alignment', applicationMode='adjudicate',
+                         dischargesSpellWhenUsed=True,
+                         dispelsOneEnchantmentCastByTag=tag, dispelsOneSpellWithTag=tag,
+                         savingThrowsAndSpellResistanceDoNotApply=True,
+                         spellsImmuneToDispelMagicAlsoImmune=True,
+                         targetNote=f'A touch automatically dispels one enchantment spell cast by '
+                                    f'{ARTICLE[tag]} {tag} creature or one {tag} spell.')])
+    # Foresight: the sixth sense never leaves the caster surprised or
+    # flat-footed, and the +2 insight bonuses to AC and Reflex saves are lost
+    # whenever a Dexterity bonus to AC would be lost. Cast on another creature
+    # the subject receives warnings only — never the insight bonuses.
+    # Canon: SPELLBOOK.txt.
+    spell('foresight', [dict(operation='never-flat-footed', applicationMode='adjudicate',
+                             neverSurprised=True, neverFlatFooted=True),
+                        modifier('ac', 2, 'insight', lostWhenDexterityBonusToAcLost=True,
+                                 appliesWhenSubjectIsCaster=True),
+                        modifier('save:ref', 2, 'insight', lostWhenDexterityBonusToAcLost=True,
+                                 appliesWhenSubjectIsCaster=True)],
+          targetNote='When another creature is the subject, the caster must communicate each '
+                     'warning before it is useful; the subject gains no insight bonuses.')
+    # Moment of prescience: a one-shot insight bonus equal to the caster level
+    # (maximum +25) on one roll the caller names — attack, opposed check,
+    # saving throw, or AC against one attack even flat-footed — chosen before
+    # the roll, with no action to activate; using it ends the spell.
+    # Canon: SPELLBOOK.txt.
+    spell('moment-of-prescience', [one_shot('any-single-roll-or-ac',
+                                            {'kind': 'caster-level-steps', 'base': 1,
+                                             'start': 1, 'every': 1, 'max': 25},
+                                            'insight',
+                                            scopeChoices=['attack-roll', 'opposed-ability-check',
+                                                          'opposed-skill-check', 'save',
+                                                          'ac-vs-one-attack'],
+                                            endsSpellWhenUsed=True, evenIfFlatFooted=True,
+                                            noActionToActivate=True,
+                                            chosenBeforeTheRoll=True,
+                                            onlyOneActiveAtATime=True)])
+    # The summon lists: each spell's level list verbatim from the corpus
+    # (names, template references, alignment tags, aquatic-only flags), with
+    # the shared prose rules and the nature's-ally pixie footnotes on the
+    # rows. Canon: SPELLBOOK.txt; creature blocks resolve through
+    # companions.creaturesById as they are transcribed.
+    summon_lists_data = summon_lists.catalog()
+    for key, data in summon_lists_data.items():
+        row = dict(operation='summon-list', applicationMode='adjudicate',
+                   levels=data['levels'], footnotes=data['footnotes'],
+                   sourceHeading=data['source']['heading'], **data['rules'])
+        if 'allCreaturesNeutralUnlessOtherwiseNoted' in data:
+            row['allCreaturesNeutralUnlessOtherwiseNoted'] = True
+        spell(key, [row])
+    # Animal growth: a one-step size change with the prose's exact ability
+    # adjustments (the +4 Constitution delivers its two extra hit points per
+    # Hit Die through the normal Constitution math), natural-armor
+    # enhancement, DR 10/magic, and the resistance bonus. Canon: SPELLBOOK.txt.
+    spell('animal-growth', [dict(
+        operation='size-change', applicationMode='recipient-sheet', steps=1,
+        requiresCreatureType='animal', sizeAbilityAdjustments={'str': 8, 'dex': -2, 'con': 4},
+        conHitPointsPerHitDice=2, bodyWeightMultiplier='8', resizesWornAndCarriedGear=True,
+        speedChanges=False, exclusiveGroup='magical-size-change', multipleSizeEffectsStack=False,
+        targetNote='Animals of Gargantuan size or smaller; with insufficient room the creature '
+                   'reaches the largest possible size and may attempt a Strength check to burst '
+                   'free, else it is constrained without harm. The spell gives no command or '
+                   'influence over the enlarged animals.'),
+        modifier('natural-armor', 2, 'enhancement'),
+        dict(operation='damage-reduction', amount=10, bypassAnyOf=[['magic']]),
+        modifier('save', 4, 'resistance')])
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
@@ -542,7 +1286,12 @@ def catalogs(spells, feats, skills):
     for alignment in ('chaos', 'evil', 'good', 'law'):
         spell('protection-from-' + alignment,
               [modifier(stat, 2, bonus, requires={'sourceAlignmentTag': alignment})
-               for stat, bonus in (('ac', 'deflection'), ('save', 'resistance'))])
+               for stat, bonus in (('ac', 'deflection'), ('save', 'resistance'))] +
+              [dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                    blocksPossession=True, blocksMentalControl=True,
+                    suppressesControlForDuration=True, controlBlockIgnoresAlignment=True,
+                    summonedContactBlocked=True, summonedContactIgnoresAlignment=False,
+                    contactBlockEndsOnAttackByWarded=True, contactBlockOvercomeBySpellResistance=True)])
     spell('death-ward', [{'operation': 'immunity', 'effectTag': tag}
           for tag in ('death-spell', 'magical-death', 'energy-drain', 'negative-energy')])
     spell('resistance', [modifier('save', 1, 'resistance')])
@@ -900,15 +1649,18 @@ def catalogs(spells, feats, skills):
                                    excludesWeaponCriticalEffects=True))])
 
     # Morale swings per SPELLBOOK.txt; each counters and dispels the other.
+    # Good hope's prose names its +2 a morale bonus; crushing despair's prose
+    # states only "a –2 penalty" with no bonus type, so the penalty is untyped
+    # like the bane, prayer, and rage AC penalties.
     spell('good-hope', [
         modifier('attack', 2, 'morale'), modifier('weapon-damage', 2, 'morale'),
         modifier('save', 2, 'morale'), modifier('skill', 2, 'morale'),
         modifier('ability-check', 2, 'morale'),
     ], countersAndDispels=['crushing-despair'])
     spell('crushing-despair', [
-        modifier('attack', -2, 'morale'), modifier('weapon-damage', -2, 'morale'),
-        modifier('save', -2, 'morale'), modifier('skill', -2, 'morale'),
-        modifier('ability-check', -2, 'morale'),
+        modifier('attack', -2), modifier('weapon-damage', -2),
+        modifier('save', -2), modifier('skill', -2),
+        modifier('ability-check', -2),
     ], countersAndDispels=['good-hope'])
 
     # Magic circle mirrors its protection spell's sheet numbers; the summon-binding
@@ -916,13 +1668,22 @@ def catalogs(spells, feats, skills):
     for key, tag in (('magic-circle-against-evil', 'evil'), ('magic-circle-against-good', 'good'),
                      ('magic-circle-against-law', 'law'), ('magic-circle-against-chaos', 'chaos')):
         spell(key, [modifier('ac', 2, 'deflection', requires={'sourceAlignmentTag': tag}),
-                    modifier('save', 2, 'resistance', requires={'sourceAlignmentTag': tag})])
+                    modifier('save', 2, 'resistance', requires={'sourceAlignmentTag': tag})] +
+              [dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                    blocksPossession=True, blocksMentalControl=True,
+                    suppressesControlForDuration=True, controlBlockIgnoresAlignment=True,
+                    controlBlockRegardlessOfSpellResistance=True,
+                    summonedContactBlocked=True, summonedContactIgnoresAlignment=False,
+                    atBayRequiresOvercomingSpellResistance=True,
+                    contactBlockEndsOnAttackByWarded=True)])
     spell('protection-from-spells', [
         modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell'}),
         modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell-like-ability'}),
     ])
 
     # Defensive ratings fold into the sheet's item defenses and damage reduction.
+    # Resist energy's ladder resolves to its prose: resistance 10 at 1st,
+    # 20 at 7th level, and 30 (the maximum) at 11th.
     spell('resist-energy', [dict(operation='energy-resistance',
           energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
           amount={'kind': 'caster-level-steps', 'base': 10, 'step': 10, 'start': 3, 'every': 4, 'max': 30})])
@@ -957,6 +1718,7 @@ def catalogs(spells, feats, skills):
         saveDcFormula='DC 10 + 1/2 your character level + your Wis modifier',
         saveDcBase=10, saveDcHalfCharacterLevel=True, saveDcAbility='wis',
         declaration='before the attack roll', requiresUnarmedDamage=True,
+        oncePerRound=True,
         cannotStun=['construct', 'ooze', 'plant', 'undead', 'incorporeal',
                     'immune-to-critical-hits']))
     feat('extra-turning', modifier('turning-uses-per-day', 4, stacking='sum'))
@@ -976,6 +1738,48 @@ def catalogs(spells, feats, skills):
          modifier('ac', 2, 'shield', requires={'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}))
     feat('combat-reflexes', {'operation': 'opportunity-attacks', 'extraFrom': 'positive-dexterity-modifier',
                              'allowedWhileFlatFooted': True})
+    # 2026-12-04 untyped-feat batch: context-gated numbers the caller confirms
+    # at the moment the context holds. `conditional-bonus` rows never auto-apply
+    # (application_mode fails closed to adjudicate); the values and their exact
+    # triggers are typed so the caller never guesses. Canon: FEATS.txt.
+    feat('combat-casting', dict(
+        operation='conditional-bonus', statId='skill:concentration', amount=4,
+        bonusType=None,
+        whenCastingSpellOrSpellLike=True,
+        contexts=['on-the-defensive', 'grappling', 'pinned']))
+    feat('endurance',
+         dict(operation='conditional-bonus', statId='skill:swim', amount=4, bonusType=None,
+              whenResistingNonlethalDamage=True),
+         dict(operation='conditional-bonus', statId='ability-check', amount=4, bonusType=None,
+              contexts=['continue-running', 'avoid-nonlethal-from-forced-march',
+                        'hold-breath', 'avoid-nonlethal-from-starvation-or-thirst']),
+         dict(operation='conditional-bonus', statId='save:fort', amount=4, bonusType=None,
+              contexts=['avoid-nonlethal-from-hot-or-cold-environments',
+                        'resist-damage-from-suffocation']),
+         dict(operation='armor-sleep', armorClasses=['light', 'medium'], fatigueGrant=False))
+    feat('run',
+         dict(operation='conditional-bonus', statId='skill:jump', amount=4, bonusType=None,
+              afterRunningStart=True),
+         dict(operation='run-speed', multipliersByLoad=dict(lightOrNo=5, heavyOrHeavyLoad=4),
+              retainDexterityToAcWhileRunning=True))
+    feat('diehard', dict(
+        operation='auto-stabilize', applicationMode='adjudicate',
+        hitPointRange=[-9, -1], automaticStable=True,
+        actAsDisabledChoice=True,
+        choiceNote='When reduced to negative hit points you may choose to act as if disabled '
+                   'rather than dying; a single move or standard action per turn, and a strenuous '
+                   'standard action costs 1 point of damage. Requires Endurance.'),
+        dict(operation='prerequisite', featId='endurance'))
+    feat('augment-summoning',
+         modifier('ability:str', 4, 'enhancement', target='summoned-creature'),
+         modifier('ability:con', 4, 'enhancement', target='summoned-creature'))
+    feat('blind-fight', dict(
+        operation='melee-concealment-reroll', applicationMode='adjudicate', rerolls=1,
+        meleeInvisibleAttackerNote='An invisible attacker gets no advantages related to hitting '
+                                   'you in melee: you keep your Dexterity bonus to AC and the '
+                                   'attacker does not get the usual +2 for being invisible.',
+        poorVisibilitySpeedFactor=0.75,
+        noUseAgainstBlink=True))
     return spell_effects, feat_effects
 
 

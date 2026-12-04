@@ -263,7 +263,11 @@ class AccessoryFidelityTest(unittest.TestCase):
         self.assertEqual(timing['spell-trigger']['defaultAction'], 'standard')
         self.assertFalse(timing['spell-trigger']['provokes'])
         self.assertEqual(timing['spell-trigger']['longerTiming'], 'use-spell-casting-time')
-        self.assertTrue(timing['spell-completion']['provokes'])
+        self.assertIn('works exactly like a spell prepared and cast the normal way',
+                      source_lines('SCROLLS STAVES AND WANDS.txt')[30])
+        self.assertEqual(timing['spell-completion']['actionFrom'], 'spell-casting-time')
+        self.assertTrue(timing['spell-completion']['provokesRequiresRuling'])
+        self.assertIsNone(timing['spell-completion']['provokes'])
         self.assertEqual(timing['spell-completion']['arcaneSpellFailureTraditionIds'], ['arcane'])
         self.assertEqual(timing['consumable']['unconsciousRecipientAction'], 'full-round')
 

@@ -29,6 +29,8 @@ if __package__:
     from .source_text import normalized, spell_sources
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
+    from . import summon_templates
+    from . import elementals
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -70,6 +72,8 @@ else:
     from source_text import normalized, spell_sources
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
+    import summon_templates
+    import elementals
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -1509,7 +1513,8 @@ def build(old):
             raise ValueError(f'Domain missing from DOMAINS.txt: {record["id"]}')
         line = requirement['line']
         axes = {axis: requirement[axis] for axis in ('orderAxis', 'moralAxis')}
-        stamped_domains.append(dict(record, alignmentRequirement=dict(
+        stamped_domains.append(dict(record, source=source('DOMAINS.txt', line=requirement['headingLine']),
+                                    alignmentRequirement=dict(
             axes, source=source('DOMAINS.txt', line=line) if line else None),
             skillRules=domain_skills.get(record['id'], {})))
     groups['magic']['domains'] = stamped_domains
@@ -1580,6 +1585,17 @@ def build(old):
                 del spell[alias]
         if spell['file'] == 'SPELLBOOK.txt':
             spell['shortDescription'], spell['longDescription'] = source_spells[normalized(spell['name'])]
+        # Transcription fix (2026-12-04): the pre-generator spell records for
+        # dispel chaos, dispel good, and dispel law carried the dispel-evil
+        # target verbatim ("a touched evil creature", "an evil spell"). The
+        # prose and each spell's descriptor name its own opposed alignment, so
+        # the carried target is corrected per spell here.
+        dispel_opposed = {'dispel-chaos': 'chaotic', 'dispel-good': 'good', 'dispel-law': 'lawful'}
+        if spell['id'] in dispel_opposed:
+            word = dispel_opposed[spell['id']]
+            spell['target'] = dict(spell['target'], raw=(
+                f'You and a touched {word} creature from another plane; or you and an '
+                f'enchantment or {word} spell on a touched creature or object'))
         if attack := spell_attack_profile(spell):
             spell['attackProfile'] = attack
         else:
@@ -1780,6 +1796,41 @@ def build(old):
                                 if race_text[i].strip().startswith('Medium size:'))
     for record in groups['progression']['races']:
         race = record.copy()
+        if race['id'] == 'elf':
+            # RACES.txt grants the composite variants with the bows ("longbow
+            # (including composite longbow), and shortbow (including composite
+            # shortbow)"); the typed proficiency list carried only the bare names.
+            def _with_composite(names):
+                names = list(names)
+                for base in ('longbow', 'shortbow'):
+                    if base in names and base + ' composite' not in names:
+                        names.insert(names.index(base) + 1, base + ' composite')
+                return names
+            traits = []
+            for trait in race['traits']:
+                trait = dict(trait)
+                trait['mechanics'] = [dict(m, weapons=_with_composite(m['weapons']))
+                                      if m.get('type') == 'weaponProficiency' else m
+                                      for m in trait['mechanics']]
+                traits.append(trait)
+            race['traits'] = traits
+            for block in ('own', 'effective'):
+                race[block] = dict(race[block], weaponProficiency=_with_composite(race[block].get('weaponProficiency') or ()))
+        # The spell-like casting rule rides the race's own SLA trait (drow
+        # darkness, gnome's SLA cluster with its save-DC formula); the drow and
+        # gnome aggregates never carried it.
+        rule = next((dict(m) for t in race['traits'] if not t.get('inheritedFrom')
+                     for m in t['mechanics'] if m.get('type') == 'spellLikeCasting'), None)
+        if rule and 'spellLikeCasting' not in race['own']:
+            for block in ('own', 'effective'):
+                race[block] = dict(race[block], spellLikeCasting=rule)
+        if race['id'] == 'goblin':
+            # The Small-size attack bonus is a size modifier like its AC and
+            # Hide siblings; the stored row dropped the flag.
+            for block in ('own', 'effective'):
+                rows = [dict(r, sizeModifier=True) if r.get('bonusType') == 'size' and 'sizeModifier' not in r
+                        else r for r in race[block].get('attackBonuses') or ()]
+                race[block] = dict(race[block], attackBonuses=rows)
         if race['id'] == 'hobgoblin':
             traits = [trait for trait in race['traits'] if trait['id'] != 'hobgoblin-trait-size']
             traits.append(dict(id='hobgoblin-trait-size', index=len(traits) + 1, label='Medium size', text=size_text,
@@ -1996,12 +2047,16 @@ def build(old):
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
+    summon_shared, summon_sections, summon_creatures = elementals.catalog(lines)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
+                            'summonTemplatesById': summon_templates.catalog(),
+                            'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
+                            'summonCreaturesById': summon_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

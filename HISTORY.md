@@ -338,3 +338,170 @@ verification of the present.
   racial familiarity) like armor proficiency; caller IDs merge for special cases.
 - Logged for the DM in pending-rules.md: the two readings the prose leaves implicit (bare 'mace' =
   both maces; bare 'dagger' = not the punching dagger), confirmed by the DM the same day.
+
+## Spell and feat families audit (2026-12-04)
+
+- All 101 typed spell effects and 36 typed feat effects were verified against their own prose in the
+  local sources (see the dated subsection in CANON-AUDIT.md). Corrections: crushing despair's
+  penalty is now untyped (the prose names no bonus type; good hope alone states morale); the eight
+  protection and magic-circle spells gained a typed adjudicate row for the barrier's second and
+  third effects (possession/mental-control block, opposed-alignment summoned-creature contact
+  block); light states its radius and darkness-countering facts; the magic fang family records the
+  unarmed-strike nonlethal note; Stunning Fist records its once-per-round cap, surfaced through
+  `stunning_fist_profile`.
+- A drift-guard test pins the corrected rows, the resist-energy ladder resolution (10 at 1st, 20 at
+  7th, 30 at 11th — a suspected defect proved to be an audit-pass arithmetic slip, caught by the
+  pin), and the Combat Reflexes flat-footed reading is logged in pending-rules.md for DM
+  confirmation. 945 tests OK.
+
+## Racial trait sweep (2026-12-04)
+
+- All 163 traits across the 15 race records were verified against their RACES.txt prose: trait
+  mechanics versus their own text, plus a full re-derivation of the `own`/`effective` aggregates
+  with the drow/elf inheritance split checked separately (see the dated subsection in
+  CANON-AUDIT.md). Corrections: the elf's composite-bow variants entered the typed proficiency list;
+  the drow and gnome spell-like casting rules materialized into the aggregates; the goblin
+  Small-size attack bonus regained its size-modifier flag.
+- Racial weapon proficiency is now wired: `class_weapon_proficiencies` resolves the race records'
+  typed lists (elf bonus feats with composite variants, minotaur's greataxe and all simple weapons,
+  drow's replacement of the elf list) beside weapon familiarity; drift-guard tests pin the grants
+  and the reference-only families (immunities, racial energy resistance and spell resistance,
+  ability floors) are recorded as such. 946 tests OK.
+
+## Item timing and discovery audit (2026-12-04)
+
+- Every magic-item activation-timing policy was verified against its prose (wands/staffs
+  spell-trigger, potions/oils consumable, rings and wondrous command-word, use-activated) beside the
+  identification chain (identify's cursed-only 1%/level reveal, analyze dweomer, non-cursed Identify
+  reveal) and `mechanics.timing` against TIMING.txt — the unit table, clocks, campaign advance,
+  casting-injury Concentration DC, and the spell-recovery profiles all match. See the dated
+  subsection in CANON-AUDIT.md.
+- Fail-closed corrections: command-word armor/shield/weapon provocation is now an unconfirmed ruling
+  (`None` + `provokesRequiresRuling`) because the prose states only "(a standard action)";
+  spell-completion items take the activated spell's typed casting time
+  (`actionFrom: 'spell-casting-time'`) instead of a hardcoded standard action, with both surfacing
+  `confirm-provocation-from-the-item-prose` until the caller confirms via the new `caller_provokes`
+  parameter threaded through `single_use_plan`, `scroll_entry_plan`, `use_scroll_inscription`,
+  `begin_delayed_use`, and `campaign_ledger.begin_delayed_activation`. Wands/staffs keep their
+  grounded no-provoke spell-trigger policy unchanged.
+- TIMING.txt:5's "a standard action can be exchanged for a move action" entered `regularTurn` as
+  `standardExchangesForMove` with prose anchors on the turn records. The missing Table: Actions in
+  Combat (spell-casting provocation) is logged as an open question in pending-rules.md. Drift guards
+  pin the fail-closed plans, the confirmed variants, and the turn contract. 949 tests OK.
+
+## Whole-core structural audit (2026-12-04)
+
+- A full artifact-level audit of dnd-core.json: all 13,771 typed id references swept (one dangling
+  family found), all 19,799 rule-tooltip pointers resolve, all 93 canon TXT files cited (no orphans,
+  no dangling names), every top-level section consumed, and a provenance census of every ≥5-record
+  registry (5,008 of 5,570 records self-anchored, the rest parent/table-covered). See the dated
+  subsection in CANON-AUDIT.md.
+- Fixed: the paladin/blackguard detect-evil/detect-good SLA targets (and their referenceIndexes
+  mirrors) pointed at a composite spell id that exists in no record — a carried-over leftover from
+  the pre-generator JSON; corrected to the prose-named spells with a `danglingAbilitySpellTargets`
+  audit_core guard so class-ability spell targets can never dangle silently again.
+- Closed the last provenance gap: every domain now stamps its DOMAINS.txt heading line and
+  source_audit re-derives each granted power from its own block (39 compared). 950 tests OK.
+
+## Source re-derivation sweep (2026-12-04)
+
+- The five record families with no per-run re-derivation were swept with independent TXT re-parsers,
+  all faithful with zero corrections: class progression ladders (42 classes, 575 rows:
+  BAB/attacks/saves/special, epic bonuses, hit dice, skill points), diseases and poisons (44
+  records: DCs, incubation, damage, delivery, prices, notes, descriptions), spell list membership
+  (611 spells: Class Spell Level tags, listId/level pairs, domain levels), skill headings (36
+  skills: key ability, trained-only, armor-check flags), and shared rules (51 anchors plus the
+  23-row bonus-spell table). See the dated subsection in CANON-AUDIT.md.
+- The re-derivation checks now live on as drift guards in `tools/test_source_rederivation.py` —
+  parser regressions, canon edits, and carried-over data drift surface on every run. 956 tests OK.
+
+## Untyped spell and feat typing batch (2026-12-04)
+
+- Twenty save-or-condition spells typed through the condition-delivery pattern (101 → 121 typed
+  spells), every row fail-closed to adjudication with prose-exact gates: creature types, senses,
+  Intelligence bands, Hit-Die ceilings and pools, already-affected refusals, and canon-unit
+  durations including greater shout's multi-row stun + halved deafness. Resolver extensions:
+  multi-row application, the fail-closed target gates, per-row duration rolls, flat-minute and
+  no-expiry outcome durations. See the dated subsection in CANON-AUDIT.md.
+- Six context-gated feats typed (36 → 42): combat-casting, endurance, run, augment-summoning,
+  blind-fight, and diehard — the last wired into `resolve_damage(diehard=True)` for automatic
+  stabilization between −1 and −9 (massive-damage death still wins; the act-as-disabled choice stays
+  the caller's flag). The remaining 85 untyped feats are triaged and recorded: 30 already wired
+  through other records, ~50 combat-option feats reference-only by design, eschew-materials and
+  spell-mastery noted as the next wiring candidates.
+- 977 tests OK.
+
+## Second typing batch: holds, bands, and the great auras (2026-12-04)
+
+- Fourteen more spells typed (121 → 135): the hold family with the prose's per-round escape save
+  (`attempt_condition_escape` answers it from the instance's stored DC), color-spray's Hit-Dice
+  bands as ordered stages over cumulative windows (living-only unconscious), the power words banding
+  on current hit points (kill as a death-effect row), the four great auras (blanket bonuses,
+  qualified SR 25, mental-control block, alignment strike retaliation), shield-other's half-damage
+  split, and heroes' feast (morale, temp HP with a new `casterLevelSteps` pool qualifier,
+  immunities, cures entry). See the dated subsection in CANON-AUDIT.md.
+- Resolver extensions: Hit-Dice and hit-point band selection, staged cumulative windows, minutes
+  dice, living-only stage conditions, and the escape-save resolver. 996 tests OK.
+
+## Third typing batch: sanctified ground and the prismatic family (2026-12-04)
+
+- Eight more spells typed (135 → 143): consecrate/desecrate's full area arithmetic (turning, undead
+  modifiers with named-vs-unnamed bonus types, creation blocks, animate-dead doubling, fixture
+  doubling, the curse secondary function), hallow/unhallow's site wards and one-year fixable spell
+  effects, implosion's death effect, and the prismatic family (spray beam table, the shared
+  seven-color wall/sphere table, sight-gated blindness with a ×10 minutes multiplier around the
+  sphere). Resolver: skip-not-refuse Hit-Die bands, automatic no-save rows, minutes dice
+  multipliers. See the dated subsection in CANON-AUDIT.md. 1007 tests OK.
+
+## Fourth typing batch: the word spells and the sight-and-mind family (2026-12-04)
+
+- Seven more spells typed (143 → 150): the four word spells (caster-level-relative bands with
+  cumulative concurrent effect sets, alignment and hearing gates, home-plane banishment riders),
+  eyebite (banded concurrent effects with the after-panic shaken window), ray-of-exhaustion (the
+  already-fatigued upgrade), and scintillating-pattern (Hit-Dice pool + nonliving substitution).
+- Resolver: relative Hit-Dice bands, concurrent effect lists with per-effect roll indexing and
+  starts-after windows, nonliving substitutes, already-carried upgrades, alignment gates, outcome
+  extras on instances, and negating saves honored on band paths. 1026 tests OK.
+
+## Fifth typing batch: aligned smites, ghoul touch, and the command spells (2026-12-04)
+
+- Seven more spells typed (150 → 157): unholy-blight / holy-smite / orders-wrath (partial-save
+  riders with alignment gates and the prose cure rules), ghoul-touch (paralysis with the rolled +2
+  flat add, stench left caller-side), otto's irresistible dance (exact numeric penalties, no
+  invented condition), status (monitoring row, honest instance duration), and lesser geas (the full
+  command-rule set on one row). Resolver: durationRoundsFlatAdd. 1037 tests OK.
+
+## Sixth typing batch: prescience, the alignment dispels, and animal growth (2026-12-04)
+
+- Seven more spells typed (157 → 164): foresight (never-flat-footed row + loss-conditioned insight
+  bonuses + the other-subject rules), moment of prescience (CL-scaled one-shot grant, +25 cap, ends
+  on use), the four alignment dispels (deflection rows faithfully gating on evil attackers per the
+  source's repeated long description, plus the banishment and auto-dispel touch rows), and animal
+  growth (size-change row with the exact adjustments, natural-armor enhancement, DR 10/magic,
+  resistance). The prose-verified scoping list is now exhausted. 1043 tests OK.
+
+## Dispel transcription correction and the summoning wiring (2026-12-04)
+
+- Canon fix: the three sibling dispels' repeated dispel-evil wording corrected per alignment in
+  SPELLBOOK.txt (descriptions, targets, short descriptions, the self-referential exception), the
+  override scaffolding removed, and the carried spell records' targets corrected in the generator.
+  The typed rows gate each spell on its own opposed alignment; drift guards pin the fix.
+- Summoning wired: celestial-creature and fiendish-creature template records typed from
+  dnd35_templates.json (MM p31/p107) with a fail-closed overlay resolver (`apply_summon_template`),
+  and all 18 summon spells typed (164 → 182) with verbatim level lists (208 entries), template
+  references, alignment tags, aquatic flags, pixie footnotes, and the shared prose rules. 1057 tests
+  OK.
+
+## ELEMENTALS.txt: the transcribed summoned elemental blocks (2026-12-04)
+
+- The 24-elemental transcription wired into the canon: per-block records
+  (`companions.summonCreaturesById`), per-element COMBAT prose with parsed size tables
+  (`companions.summonElementSectionsById`), and the shared Features/Traits prose
+  (`companions.summonSharedTraits`).
+- New summon-list resolver: entry names resolve to blocks across the summon creatures, companions,
+  and improved familiars, applying the celestial/fiendish templates; fractional ¼d8 Hit Dice count
+  as one die. 123 of 208 entries resolve; the rest fail closed until the transcription lands.
+- Transcription fix: "+2 slams" → "2 slams" on the Large Air Elemental's Full Attack. Recorded, not
+  changed: 12 doubled-comma armor-class lines, the all-caps ELDER block title, Greater/Elder statted
+  as Huge (sizeRank separates the ranks), and the small elementals kept in both improved-familiar
+  and summon registries without deduping. 1079 tests OK.

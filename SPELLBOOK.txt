@@ -4657,13 +4657,12 @@ Short Description: +4 bonus against attacks by chaotic creatures.
 Long Description:
 Shimmering, white, holy energy surrounds you. This power has three effects.
 
-First, you gain a +4 deflection bonus to AC against attacks by evil creatures.
+First, you gain a +4 deflection bonus to AC against attacks by chaotic creatures.
 
-Second, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
+Second, on making a successful melee touch attack against a chaotic creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
 
-Third, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
+Third, with a touch you can automatically dispel any one enchantment spell cast by a chaotic creature or any one chaotic spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel chaos. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
 
-Except that you are surrounded by constant, blue, lawful energy, and the spell affects chaotic creatures and spells rather than evil ones.
 Class: Cleric, Paladin
 Class Spell Level: Cleric 5, Paladin 4
 Type: Divine
@@ -4671,7 +4670,7 @@ School: Abjuration [Lawful]
 Domain: Law 5
 Duration: 1 round/level or until discharged, whichever comes first
 Range: Touch Target or
-Target: You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object
+Target: You and a touched chaotic creature from another plane; or you and an enchantment or chaotic spell on a touched creature or object
 Components: V, S, DF (Verbal, Somatic, Divine Focus)
 Casting Time: 1 standard action
 Saving Throw: See text
@@ -4679,7 +4678,7 @@ Spell Resistance: See text
 Damage Type: —
 Dice Rolls: —
 Healing: No
-Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil); target (from Dispel Evil); Cleric 5 added from upstream grouped entry Dispel Chaos/Evil/Good/Law; Override stated in text: you are surrounded by constant, blue, lawful energy, and the spell affects chaotic creatures and spells rather than evil ones
+Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil); Cleric 5 added from upstream grouped entry Dispel Chaos/Evil/Good/Law
 
 Dispel Evil
 
@@ -4712,17 +4711,16 @@ Field Notes: Cleric 5 added from upstream grouped entry Dispel Chaos/Evil/Good/L
 
 Dispel Good
 
-Short Description: +4 bonus against attacks.
+Short Description: +4 bonus against attacks by good creatures.
 Long Description:
 Shimmering, white, holy energy surrounds you. This power has three effects.
 
-First, you gain a +4 deflection bonus to AC against attacks by evil creatures.
+First, you gain a +4 deflection bonus to AC against attacks by good creatures.
 
-Second, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
+Second, on making a successful melee touch attack against a good creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
 
-Third, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
+Third, with a touch you can automatically dispel any one enchantment spell cast by a good creature or any one good spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel good. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
 
-Except that you are surrounded by dark, wavering, unholy energy, and the spell affects good creatures and spells rather than evil ones.
 Class: Cleric
 Class Spell Level: Cleric 5
 Type: Divine
@@ -4730,7 +4728,7 @@ School: Abjuration [Evil]
 Domain: Evil 5
 Duration: 1 round/level or until discharged, whichever comes first
 Range: Touch Target or
-Target: You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object
+Target: You and a touched good creature from another plane; or you and an enchantment or good spell on a touched creature or object
 Components: V, S, DF (Verbal, Somatic, Divine Focus)
 Casting Time: 1 standard action
 Saving Throw: See text
@@ -4738,21 +4736,20 @@ Spell Resistance: See text
 Damage Type: —
 Dice Rolls: —
 Healing: No
-Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil); target (from Dispel Evil); Override stated in text: you are surrounded by dark, wavering, unholy energy, and the spell affects good creatures and spells rather than evil ones
+Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil)
 
 Dispel Law
 
-Short Description: +4 bonus against attacks.
+Short Description: +4 bonus against attacks by lawful creatures.
 Long Description:
 Shimmering, white, holy energy surrounds you. This power has three effects.
 
-First, you gain a +4 deflection bonus to AC against attacks by evil creatures.
+First, you gain a +4 deflection bonus to AC against attacks by lawful creatures.
 
-Second, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
+Second, on making a successful melee touch attack against a lawful creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.
 
-Third, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
+Third, with a touch you can automatically dispel any one enchantment spell cast by a lawful creature or any one lawful spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel law. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.
 
-Except that you are surrounded by flickering, yellow, chaotic energy, and the spell affects lawful creatures and spells rather than evil ones.
 Class: Cleric
 Class Spell Level: Cleric 5
 Type: Divine
@@ -4760,7 +4757,7 @@ School: Abjuration [Chaotic]
 Domain: Chaos 5
 Duration: 1 round/level or until discharged, whichever comes first
 Range: Touch Target or
-Target: You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object
+Target: You and a touched lawful creature from another plane; or you and an enchantment or lawful spell on a touched creature or object
 Components: V, S, DF (Verbal, Somatic, Divine Focus)
 Casting Time: 1 standard action
 Saving Throw: See text
@@ -4768,7 +4765,7 @@ Spell Resistance: See text
 Damage Type: —
 Dice Rolls: —
 Healing: No
-Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil); target (from Dispel Evil); Override stated in text: you are surrounded by flickering, yellow, chaotic energy, and the spell affects lawful creatures and spells rather than evil ones
+Field Notes: components (from Dispel Evil); castingTime (from Dispel Evil); range (from Dispel Evil); duration (from Dispel Evil); savingThrow (from Dispel Evil); spellResistance (from Dispel Evil)
 
 Dispel Magic
 

@@ -37,7 +37,7 @@ class DelayedActivationTest(unittest.TestCase):
         clock = new_campaign_clock()
         inventory, clock, receipt = begin_delayed_use(self.core, state, clock, 'hero', key,
                                                       attempt_id='d1', target_id='hero',
-                                                      target_confirmed=True,
+                                                      target_confirmed=True, caller_provokes=True,
                                                       scroll_access=SCROLL_FACTS, entry_index=0)
         self.assertEqual(receipt['status'], 'reserved')
         self.assertEqual(receipt['completesAtGameSeconds'], clock['gameSeconds'] + 60)  # augury: 1 minute
@@ -51,7 +51,7 @@ class DelayedActivationTest(unittest.TestCase):
         clock = new_campaign_clock()
         inventory, clock, _ = begin_delayed_use(self.core, state, clock, 'hero', key,
                                                 attempt_id='d1', target_id='hero',
-                                                target_confirmed=True,
+                                                target_confirmed=True, caller_provokes=True,
                                                 scroll_access=SCROLL_FACTS, entry_index=0)
         # Not yet due.
         with self.assertRaisesRegex(ValueError, 'not yet due'):
@@ -59,7 +59,7 @@ class DelayedActivationTest(unittest.TestCase):
         # A duplicate begin is refused while reserved.
         with self.assertRaisesRegex(ValueError, 'already exists'):
             begin_delayed_use(self.core, inventory, clock, 'hero', key, attempt_id='d1',
-                              target_id='hero', target_confirmed=True,
+                              target_id='hero', target_confirmed=True, caller_provokes=True,
                               scroll_access=SCROLL_FACTS, entry_index=0)
         clock, _ = advance_time(clock, 'minute', 10)
         inventory, clock, effects, receipt = complete_delayed_use(
@@ -78,7 +78,7 @@ class DelayedActivationTest(unittest.TestCase):
         clock = new_campaign_clock()
         inventory, clock, _ = begin_delayed_use(self.core, state, clock, 'hero', key,
                                                 attempt_id='d2', target_id='hero',
-                                                target_confirmed=True,
+                                                target_confirmed=True, caller_provokes=True,
                                                 scroll_access=SCROLL_FACTS, entry_index=0)
         with self.assertRaisesRegex(ValueError, 'Confirm whether the interruption'):
             interrupt_delayed_use(self.core, inventory, clock, attempt_id='d2', consume_on_failure=None)
@@ -91,7 +91,7 @@ class DelayedActivationTest(unittest.TestCase):
         # And the slot is free to begin again.
         inventory, clock, _ = begin_delayed_use(self.core, inventory, clock, 'hero', key,
                                                 attempt_id='d3', target_id='hero',
-                                                target_confirmed=True,
+                                                target_confirmed=True, caller_provokes=True,
                                                 scroll_access=SCROLL_FACTS, entry_index=0)
         self.assertIn('item-activation:d3', clock['deadlinesById'])
 
@@ -100,7 +100,7 @@ class DelayedActivationTest(unittest.TestCase):
         clock = new_campaign_clock()
         inventory, clock, receipt = begin_delayed_use(self.core, state, clock, 'hero', key,
                                                       attempt_id='d4', target_id='hero',
-                                                      target_confirmed=True,
+                                                      target_confirmed=True, caller_provokes=True,
                                                       scroll_access=SCROLL_FACTS)
         self.assertEqual(receipt['kind'], 'single-use')
         clock, _ = advance_time(clock, 'minute', 10)
@@ -140,7 +140,7 @@ class DelayedActivationTest(unittest.TestCase):
         clock = new_campaign_clock()
         with self.assertRaisesRegex(ValueError, 'current turn'):
             begin_delayed_use(self.core, state, clock, 'hero', key, attempt_id='x1',
-                              target_id='hero', target_confirmed=True,
+                              target_id='hero', target_confirmed=True, caller_provokes=True,
                               scroll_access=dict(SCROLL_FACTS, casterLevel=3))
 
 

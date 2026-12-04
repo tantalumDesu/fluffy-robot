@@ -37,12 +37,12 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         state, key = self.scroll()
         enc = turn()
         plan = scroll_entry_plan(self.core, state, 'hero', key, entry_index=0, target_id='hero',
-                                 target_confirmed=True, scroll_access=self.FACTS, game_seconds=0)
+                                 target_confirmed=True, caller_provokes=True, scroll_access=self.FACTS, game_seconds=0)
         self.assertEqual((plan['spellId'], plan['casterLevel'], plan['entriesRemaining']), ('bless', 3, 3))
         self.assertIsNone(plan['casterLevelCheckDc'])
         inventory, spent, effects, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='s1', entry_index=0, target_id='hero',
-            roll_die=lambda sides: 3, scroll_access=self.FACTS, target_confirmed=True)
+            roll_die=lambda sides: 3, scroll_access=self.FACTS, target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'applied')
         self.assertTrue(receipt['consumed'])
         self.assertEqual(inventory['itemsByInstanceId'][key]['state']['entries'][0]['consumed'], True)
@@ -52,10 +52,10 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'entry-already-consumed'):
             use_scroll_inscription(self.core, inventory, enc, 'hero', key, attempt_id='s2',
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
-                                   scroll_access=self.FACTS, target_confirmed=True)
+                                   scroll_access=self.FACTS, target_confirmed=True, caller_provokes=True)
         inventory2, _, _, receipt2 = use_scroll_inscription(
             self.core, inventory, enc, 'hero', key, attempt_id='s3', entry_index=2, target_id='hero',
-            roll_die=lambda sides: 3, scroll_access=self.FACTS, target_confirmed=True,
+            roll_die=lambda sides: 3, scroll_access=self.FACTS, target_confirmed=True, caller_provokes=True,
             table_outcome='resolved-by-table')
         self.assertEqual(receipt2['entriesRemaining'], 1)
 
@@ -64,17 +64,17 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         enc = turn()
         low = dict(self.FACTS, casterLevel=1)
         plan = scroll_entry_plan(self.core, state, 'hero', key, entry_index=0, target_id='hero',
-                                 target_confirmed=True, scroll_access=low, game_seconds=0)
+                                 target_confirmed=True, caller_provokes=True, scroll_access=low, game_seconds=0)
         self.assertEqual(plan['casterLevelCheckDc'], 4)  # scroll CL 3 + 1
         # A natural 1 fails whatever the total.
         with self.assertRaisesRegex(ValueError, 'DC 5 Wisdom check'):
             use_scroll_inscription(self.core, state, enc, 'hero', key, attempt_id='c1',
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
-                                   scroll_access=low, cl_check=(1, 20), target_confirmed=True)
+                                   scroll_access=low, cl_check=(1, 20), target_confirmed=True, caller_provokes=True)
         # A high roll succeeds without a Wisdom check.
         inventory, _, effects, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='c2', entry_index=0, target_id='hero',
-            roll_die=lambda sides: 3, scroll_access=low, cl_check=(15, 16), target_confirmed=True)
+            roll_die=lambda sides: 3, scroll_access=low, cl_check=(15, 16), target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'applied')
         self.assertEqual(receipt['clCheck']['dc'], 4)
         self.assertTrue(receipt['clCheck']['naturalOneFails'])
@@ -90,7 +90,7 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         inventory, _, effects, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='m1', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=low, cl_check=(2, 2), wis_check=(9, 9),
-            consume_on_failure=False, target_confirmed=True)
+            consume_on_failure=False, target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'caster-level-check-failed')
         self.assertEqual(receipt['wisCheck']['dc'], WIS_MISHAP_DC)
         self.assertFalse(receipt['consumed'])
@@ -100,19 +100,19 @@ class MultiInscriptionScrollTest(unittest.TestCase):
             use_scroll_inscription(self.core, inventory, enc, 'hero', key, attempt_id='m2',
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
                                    scroll_access=low, cl_check=(2, 2), wis_check=(1, 1),
-                                   target_confirmed=True)
+                                   target_confirmed=True, caller_provokes=True)
         # Whether the writing is consumed is not settled by the source.
         with self.assertRaisesRegex(ValueError, 'consumes the writing'):
             use_scroll_inscription(self.core, inventory, enc, 'hero', key, attempt_id='m3',
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
                                    scroll_access=low, cl_check=(2, 2), wis_check=(1, 1),
                                    mishap=dict(mishapId='uncontrolled-magical-energy'),
-                                   target_confirmed=True)
+                                   target_confirmed=True, caller_provokes=True)
         inventory, _, effects, receipt = use_scroll_inscription(
             self.core, inventory, enc, 'hero', key, attempt_id='m4', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=low, cl_check=(2, 2), wis_check=(1, 1),
             mishap=dict(mishapId='uncontrolled-magical-energy'), consume_on_failure=True,
-            target_confirmed=True)
+            target_confirmed=True, caller_provokes=True)
         self.assertEqual((receipt['status'], receipt['mishap'], receipt['consumed']),
                          ('mishap', 'uncontrolled-magical-energy', True))
         # The delayed-effect mishap needs the rolled hours (next entry: cure light wounds).
@@ -121,7 +121,7 @@ class MultiInscriptionScrollTest(unittest.TestCase):
                                    entry_index=2, target_id='hero', roll_die=lambda sides: 3,
                                    scroll_access=low, cl_check=(2, 2), wis_check=(1, 1),
                                    mishap=dict(mishapId='spell-has-delayed-effect'),
-                                   consume_on_failure=False, target_confirmed=True)
+                                   consume_on_failure=False, target_confirmed=True, caller_provokes=True)
 
     def test_mishap_table_is_the_transcribed_seven(self):
         self.assertEqual({m['mishapId'] for m in SCROLL_MISHAPS}, {
@@ -136,7 +136,7 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         enc = turn()
         # An arcane reader needs the "Use a scroll" check: DC 20 + scroll CL 3 = 23.
         plan = scroll_entry_plan(self.core, state, 'hero', key, entry_index=0, target_id='hero',
-                                 target_confirmed=True,
+                                 target_confirmed=True, caller_provokes=True,
                                  scroll_access=dict(deciphered=True, canRead=True, tradition='arcane',
                                                     spellListId='sorcerer', abilityScore=14, casterLevel=3),
                                  game_seconds=0)
@@ -148,13 +148,13 @@ class MultiInscriptionScrollTest(unittest.TestCase):
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
                                    scroll_access=dict(deciphered=True, canRead=True, tradition='arcane',
                                                       spellListId='sorcerer', abilityScore=14, casterLevel=3),
-                                   target_confirmed=True)
+                                   target_confirmed=True, caller_provokes=True)
         # A plain failure wastes the attempt; nothing is consumed.
         inventory, _, _, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='u1', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=dict(deciphered=True, canRead=True, tradition='arcane',
                                                          spellListId='sorcerer', abilityScore=14, casterLevel=3),
-            umd=dict(listDie=10, listTotal=20), target_confirmed=True)
+            umd=dict(listDie=10, listTotal=20), target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'umd-failed')
         self.assertFalse(receipt['consumed'])
         self.assertNotIn('umdLockoutUntilByActorId', inventory['itemsByInstanceId'][key]['state'])
@@ -163,16 +163,16 @@ class MultiInscriptionScrollTest(unittest.TestCase):
             self.core, state, enc, 'hero', key, attempt_id='u2', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=dict(deciphered=True, canRead=True, tradition='arcane',
                                                          spellListId='sorcerer', abilityScore=14, casterLevel=3),
-            umd=dict(listDie=1, listTotal=10), target_confirmed=True)
+            umd=dict(listDie=1, listTotal=10), target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'umd-failed-natural-one')
         lock = inventory['itemsByInstanceId'][key]['state']['umdLockoutUntilByActorId']['hero']
         self.assertEqual(lock, 24 * 3600)
         locked = scroll_entry_plan(self.core, inventory, 'hero', key, entry_index=0, target_id='hero',
-                                   target_confirmed=True, scroll_access=self.FACTS, game_seconds=60)
+                                   target_confirmed=True, caller_provokes=True, scroll_access=self.FACTS, game_seconds=60)
         self.assertEqual(locked['blockerIds'], ['umd-lockout'])
         # The lock expires after 24 hours.
         later = scroll_entry_plan(self.core, inventory, 'hero', key, entry_index=0, target_id='hero',
-                                  target_confirmed=True, scroll_access=self.FACTS, game_seconds=86401)
+                                  target_confirmed=True, caller_provokes=True, scroll_access=self.FACTS, game_seconds=86401)
         self.assertEqual(later['blockerIds'], [])
 
     def test_umd_ability_emulation_is_result_minus_fifteen(self):
@@ -182,19 +182,19 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         # A low-Wisdom cleric (ability 10 < 10 + spell level 1 + ... i.e. 11) needs the emulation.
         facts = dict(self.FACTS, abilityScore=10)
         plan = scroll_entry_plan(self.core, state, 'hero', key, entry_index=0, target_id='hero',
-                                 target_confirmed=True, scroll_access=facts, game_seconds=0)
+                                 target_confirmed=True, caller_provokes=True, scroll_access=facts, game_seconds=0)
         self.assertFalse(plan['umdRequired'])
         self.assertTrue(plan['abilityEmulationRequired'])
         self.assertEqual(plan['abilityEmulationOffset'], 15)
         with self.assertRaisesRegex(ValueError, 'ability emulation'):
             use_scroll_inscription(self.core, state, enc, 'hero', key, attempt_id='e1',
                                    entry_index=0, target_id='hero', roll_die=lambda sides: 3,
-                                   scroll_access=facts, target_confirmed=True)
+                                   scroll_access=facts, target_confirmed=True, caller_provokes=True)
         # Result 26 emulates Wisdom 11 — enough for a 1st-level divine spell.
         inventory, _, effects, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='e2', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=facts,
-            umd=dict(abilityDie=12, abilityTotal=26), target_confirmed=True)
+            umd=dict(abilityDie=12, abilityTotal=26), target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'applied')
         self.assertTrue(inventory['itemsByInstanceId'][key]['state']['entries'][0]['consumed'])
         # Result 24 emulates Wisdom 9 — insufficient, no consumption.
@@ -203,16 +203,48 @@ class MultiInscriptionScrollTest(unittest.TestCase):
         inventory, _, _, receipt = use_scroll_inscription(
             self.core, state, enc, 'hero', key, attempt_id='e3', entry_index=0, target_id='hero',
             roll_die=lambda sides: 3, scroll_access=dict(self.FACTS, abilityScore=10),
-            umd=dict(abilityDie=6, abilityTotal=24), target_confirmed=True)
+            umd=dict(abilityDie=6, abilityTotal=24), target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'umd-ability-emulation-failed')
         self.assertFalse(receipt['consumed'])
 
     def test_long_inscriptions_route_to_the_delayed_workflow(self):
         state, key = self.scroll()
         plan = scroll_entry_plan(self.core, state, 'hero', key, entry_index=1, target_id='hero',
-                                 target_confirmed=True, scroll_access=self.FACTS, game_seconds=0)
+                                 target_confirmed=True, caller_provokes=True, scroll_access=self.FACTS, game_seconds=0)
         self.assertEqual(plan['blockerIds'], ['long-or-manual-activation-not-implemented'])
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ScrollProvocationGuardTest(unittest.TestCase):
+    """2026-12-04 item-timing audit pins.
+
+    A scroll's action follows the activated spell's own typed casting time
+    ('works exactly like a spell prepared and cast the normal way') and the
+    corpus never states a scroll's provocation, so the plan stays None until
+    the caller confirms.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = CORE
+
+    def test_action_follows_the_spell_and_provocation_stays_unconfirmed(self):
+        state, key = register_scroll(self.core, new_inventory(), 'hero',
+                                     'magic:arcane-scrolls:1:mage-armor',
+                                     [dict(scrollItemId='magic:arcane-scrolls:1:mage-armor', casterLevel=1)])
+        held = equip_item(self.core, state, 'hero', key, hand='primary', held=True)
+        facts = dict(deciphered=True, canRead=True, tradition='arcane',
+                     spellListId='sorcerer-wizard', abilityScore=12, casterLevel=1)
+        plan = scroll_entry_plan(self.core, held, 'hero', key, entry_index=0, target_id='hero',
+                                 target_confirmed=True, scroll_access=facts, game_seconds=0)
+        self.assertEqual(plan['action'], 'standard')  # the spell's own casting time
+        self.assertIsNone(plan['provokes'])
+        self.assertIn('confirm-provocation-from-the-item-prose', plan['blockerIds'])
+        confirmed = scroll_entry_plan(self.core, held, 'hero', key, entry_index=0, target_id='hero',
+                                      target_confirmed=True, scroll_access=facts, game_seconds=0,
+                                      caller_provokes=False)
+        self.assertEqual(confirmed['provokes'], False)
+        self.assertNotIn('confirm-provocation-from-the-item-prose', confirmed['blockerIds'])
