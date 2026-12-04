@@ -7,7 +7,8 @@ combat engine.
 
 ## Capabilities and implementation
 
-- **Canon:** The TXT files preserve the rules and explicit campaign rulings.
+- **Canon:** The TXT files preserve the rules and explicit campaign rulings — including the DM
+  screen, dungeon and wilderness environment, traps, and treasure chapters.
 - **Shared data:** [`dnd-core.json`](dnd-core.json) contains definitions, typed mechanics, source
   references, and dynamic tooltip descriptors. A reference entry does not imply automatic
   resolution.
