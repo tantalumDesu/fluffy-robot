@@ -3,7 +3,7 @@ import unittest
 
 from tools.drain_history import derive_level_loss_sheet
 from tools.level_choices import record_level_choices
-from tools.natural_weapons import form_roster, project
+from tools.natural_weapons import attach_sheet_numbers, form_roster, project
 from tools.organize_core import PATH
 
 
@@ -22,7 +22,7 @@ class NaturalWeaponsTest(unittest.TestCase):
             sheet = derive_level_loss_sheet(core, dict(actor, activeNaturalFormId=form), 'elf')
             claw, bite = sheet['naturalWeapons']
             self.assertEqual((claw['naturalAttackId'], claw['count'], claw['damageDice']), ('claw', 2, die))
-            self.assertEqual(bite, form_roster(core, form)[1])
+            self.assertEqual(bite, attach_sheet_numbers(form_roster(core, form))[1])
             self.assertEqual(sheet['improvedNaturalAttackChoices'], ['bite'])
         charge = derive_level_loss_sheet(core, dict(actor, activeNaturalFormId=tiger), 'elf', confirmed_pounce=True)
         rake = charge['naturalWeapons'][-1]

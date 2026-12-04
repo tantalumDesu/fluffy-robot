@@ -2,11 +2,17 @@
 
 **Status: catalogue linked and core workflows implemented.** All market rows link to item
 definitions; grouped rows keep one price and can link to several variants. Immediate spell-trigger
-use, single-use spell completion and doses, continuous Protection and skill rings, and metamagic
-rods are wired. Some named items remain reference-only. Delayed use, multiple inscriptions per
-scroll, fully automated scroll checks and mishaps, and magic-item checkout are still design targets.
-See the [integration guide](integration-guide.md#magic-accessory-workflows) for callable APIs and
-current boundaries.
+use, single-use spell completion and doses, continuous Protection and skill rings, metamagic rods,
+and wondrous timed spell-equivalent powers (the timed-power transaction in
+`tools/magic_item_use.py`) are wired. Some named items remain reference-only — the generated
+adjudication list is [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). Delayed use, multiple inscriptions
+per scroll (automated with the transcribed natural-1 and DC 5 Wisdom mishap rules), staff UMD
+without a confirmed casting track, delayed activation on the campaign clock, and item checkout have
+landed; identification and the campaign clock live in the DM layer
+([`campaign_ledger.py`](tools/campaign_ledger.py)), with reveals tracked per observer.
+Blind-activation mishaps (Activate Blindly, DC 25) remain design targets. See the
+[integration guide](integration-guide.md#magic-accessory-workflows) for callable APIs and current
+boundaries.
 
 ## 1. Import the tables without turning names into rules
 

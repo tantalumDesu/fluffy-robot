@@ -69,11 +69,18 @@ def _state_effects(core, swept, now):
     catalog = core['effects']['spellEffectsBySpellId']
     if now is None:
         return []
-    return [(effect, {'casterLevel': instance['casterLevel'],
+    pairs = []
+    for instance in swept['spellInstances']:
+        rolled = instance.get('rolled', {})
+        for effect in catalog[instance['spellId']]:
+            params = {'casterLevel': instance['casterLevel'],
                       'itemInstanceId': instance.get('itemInstanceId'),
-                      **instance.get('choices', {})})
-            for instance in swept['spellInstances']
-            for effect in catalog[instance['spellId']]]
+                      **instance.get('choices', {})}
+            key = effect.get('rollGroup') or effect['id']
+            if key in rolled:
+                params['rolled'] = rolled[key]
+            pairs.append((effect, params))
+    return pairs
 
 
 def project_sheet(core, history, race_id, scores, state, *, now=None, inputs=None, **options):

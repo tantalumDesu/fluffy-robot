@@ -32,11 +32,12 @@ from .familiar_spell import familiar_spell_choices, familiar_spell_grants
 from .equipment_slots import allocate_slots, fighting_feats, grip_adjustment, two_weapon_routine
 from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
-from .natural_weapons import (form_pounce_roster, form_roster, owned_types, project as project_natural,
-                              selection_ids, source_improved_natural_attacks)
+from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_roster, owned_types,
+                              project as project_natural, selection_ids, source_improved_natural_attacks)
 from .negative_levels import summarize_negative_levels, weapon_negative_levels
 from .sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
-                            equipment_keen_instances, modifier_total, spell_resistance_total)
+                            equipment_keen_instances, modifier_total, natural_enhancement_grants,
+                            resolve_amount, spell_resistance_total, typed_effects)
 
 
 
@@ -53,7 +54,8 @@ SHEET_INPUT_KEYS = (
     'paladin_mount_state', 'game_seconds', 'day_id', 'fallen_class_ids',
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
-    'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song',
+    'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song', 'defensive_stance',
+    'max_hp', 'temporary_hp',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -71,7 +73,8 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             fallen_class_ids=(), inventory_state=None, actor_id=None,
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
-                            bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None)
+                            bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
+                            defensive_stance=False, max_hp=None, temporary_hp=0)
 
 
 def sheet_inputs(**kwargs):
@@ -95,6 +98,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
     merged = sheet_inputs(**{**(inputs or {}), **options})
+    if max_hp := merged['max_hp']:
+        if type(max_hp) is not int or max_hp < 1:
+            raise ValueError('max_hp must be a positive integer')
+    if type(merged['temporary_hp']) is not int or merged['temporary_hp'] < 0:
+        raise ValueError('temporary_hp must be a nonnegative integer')
     if merged['alignment_id'] is not None:
         merged['alignment_id'] = str(merged['alignment_id']).upper()
         if merged['alignment_id'] not in core['mechanics']['alignmentsById']:
@@ -108,7 +116,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      animal_companion_state, paladin_mount_state, game_seconds, day_id, fallen_class_ids,
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
-     bonus_languages, literacy_purchased, raging, bardic_song) = (merged[key] for key in SHEET_INPUT_KEYS)
+     bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance, max_hp,
+     temporary_hp) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -262,8 +271,9 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     for effect in class_sheet_modifiers(core, history.get('classLevels', {}),
                                         fallen_class_ids=fallen_class_ids,
                                         alignment_id=alignment_id, raging=raging,
-                                        bardic_song=bardic_song)[0]:
-        if effect['statId'].startswith('ability:'):
+                                        bardic_song=bardic_song,
+                                        defensive_stance=defensive_stance)[0]:
+        if (effect.get('statId') or '').startswith('ability:'):
             effects.append((effect, {}))
     choices_by_feat = {}
     for pick in feat_choices:
@@ -302,6 +312,25 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                  bonusType=rule['bonusType'], stacking='highest-same-type'), {}))
     adjusted = size_adjusted_abilities(profile, scores)
     abilities = {key: None if value is None else value + bonus_total('ability:' + key, effects) for key, value in adjusted.items()}
+    # Score floors from penalty effects (e.g. ray of enfeeblement: the subject's
+    # Strength score cannot drop below 1). A floor rides its own penalty row and
+    # clamps the final score only while that penalty is active; conditions that
+    # force an effective score below it still win afterwards.
+    floors = {}
+    for effect, params in effects:
+        floor = effect.get('floorScore')
+        stat_id = effect.get('statId') or ''
+        if floor is None or not stat_id.startswith('ability:'):
+            continue
+        amount = effect.get('amount')
+        if isinstance(amount, dict):
+            amount = resolve_amount(amount, params)
+        if isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount < 0:
+            key = stat_id.partition(':')[2]
+            floors[key] = floor if key not in floors else min(floors[key], floor)
+    for key, floor in floors.items():
+        if abilities.get(key) is not None and abilities[key] < floor:
+            abilities[key] = floor
     policies = condition_policies(core)
     active_conditions = expand_conditions(policies, condition_ids)
     for key in sorted(active_conditions):
@@ -355,7 +384,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     def physical_item_state(entry):
         return (inventory_state or {}).get('itemsByInstanceId', {}).get(entry['instanceId'], {}).get('state', {})
     item_dr = []
-    item_defenses = dict(energyResistance={}, fortificationPercent=0, spellResistance=0, sources=[])
+    item_defenses = dict(energyResistance={}, fortificationPercent=0, spellResistance=0,
+                         deflectionVsRangedAc=0, sources=[])
     for entry in equipped:
         item = items[entry['itemId']]
         if item['kind'] not in ('weapon', 'armor', 'shield'):
@@ -412,6 +442,12 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 ratings[energy] = max(ratings.get(energy, 0), amount)
             for field in ('fortificationPercent', 'spellResistance'):
                 item_defenses[field] = max(item_defenses[field], trait.get(field, 0))
+            if catch := trait.get('deflectionBonusVsRangedAc'):
+                # Arrow catching rides a command-word toggle: an explicit
+                # deactivation on the instance silences the bonus.
+                powers = physical_item_state(entry).get('commandWordPowersById', {})
+                if powers.get(trait['propertyId'], {}).get('active', trait.get('initiallyActive', True)):
+                    item_defenses['deflectionVsRangedAc'] = max(item_defenses.get('deflectionVsRangedAc', 0), catch)
             if 'damageReduction' in trait:
                 item_dr.append(dict(trait['damageReduction'], sourceId=entry['instanceId'], source=trait['source']))
             if skill := trait.get('skillBonus'):
@@ -470,11 +506,40 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         core, history.get('classLevels', {}), ability_mod=ability_mod,
         worn_armor_categories=armor_categories, worn_shield=worn_shield, load_band=load_band,
         fallen_class_ids=fallen_class_ids, alignment_id=alignment_id, raging=raging,
-        bardic_song=bardic_song)
+        bardic_song=bardic_song, defensive_stance=defensive_stance)
     effects.extend((effect, {}) for effect in class_effects)
     racial_effects, racial_senses, racial_rows = racial_sheet_modifiers(core, race_id)
     effects.extend((effect, {}) for effect in racial_effects)
     senses = dict(class_senses, **racial_senses)
+    for effect, params, amount in typed_effects(effects, 'senses'):
+        if effect.get('darkvisionFt'):
+            senses['darkvisionFt'] = max(senses.get('darkvisionFt', 0), effect['darkvisionFt'])
+        if effect.get('lowLightVision'):
+            senses['lowLightVision'] = True
+        if effect.get('trueSeeingFt'):
+            senses['trueSeeingFt'] = max(senses.get('trueSeeingFt', 0), effect['trueSeeingFt'])
+        if effect.get('seeInvisible'):
+            senses['seeInvisible'] = True
+    # Environmental adaptations (e.g. the pearl of the sirines): water
+    # breathing and the underwater check exception surface as senses facts,
+    # and a granted swim speed joins the speed block like a natural one —
+    # earning the same swim-skill bonus and staying exempt from land-only
+    # armor reductions.
+    adaptation_swim = 0
+    for effect, _, _ in typed_effects(effects, 'adaptation'):
+        if effect.get('swimSpeedFt'):
+            adaptation_swim = max(adaptation_swim, effect['swimSpeedFt'])
+        if effect.get('waterBreathing'):
+            senses['waterBreathing'] = True
+        if effect.get('underwaterChecksExempt'):
+            senses['underwaterChecksExempt'] = True
+    # Spider climb and levitate grant movement rates the same way the pearl
+    # grants its swim speed: they join the speed block like natural modes,
+    # and a granted climb speed earns the existing +8 racial Climb bonus.
+    climb_speed = max(((effect.get('climbSpeedFt') or 0)
+                       for effect, _, _ in typed_effects(effects, 'climb-movement')), default=0)
+    levitate_speed = max(((effect.get('feetPerRound') or 0)
+                          for effect, _, _ in typed_effects(effects, 'levitation')), default=0)
     class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
@@ -519,8 +584,15 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         if focus:
             line['divineFocus'] = focus
         spell_bonus = equipment_enhancement_total(effects, entry['instanceId'], (item['kind'],))
+        # A worn amulet of mighty fists enchants the unarmed strike line too;
+        # its grant requires the fallback weapon id.
+        unarmed_bonus = max((effect.get('amount', 0) for effect, _ in effects
+                             if effect.get('operation') == 'modifier'
+                             and effect.get('statId') in ('attack', 'weapon-damage')
+                             and effect.get('bonusType') == 'enhancement'
+                             and effect.get('requires', {}).get('weaponId') == base_weapon_id), default=0)
         line['damageBypassTags'] = sorted(set(entry.get('damageBypassTags', ())) |
-                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus else set()))
+                                           weapon_alignment_tags(core, item_alignment_properties(entry, item)) | set(item.get('materialBypassTags', ())) | ({'magic'} if item.get('enhancementBonus') or spell_bonus or unarmed_bonus else set()))
         if line['status'] == 'wieldable':
             ranged = entry.get('attackKind', 'ranged' if item['category'] == 'Ranged Weapon' else 'melee') == 'ranged'
             kind = 'ranged' if ranged else 'melee'
@@ -571,6 +643,24 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                           for stat in ('attack', 'weapon-damage'))
                 weapon_effects.extend((grant['modifier'], {'itemInstanceId': entry['instanceId']})
                                       for grant in item.get('itemGrants', ()) if grant['scope'] == 'wielded-weapon')
+                if any(t.get('propertyId') == 'weapon-defending' for t in item.get('combatProfiles', ())):
+                    # A defending weapon moves part of its own enhancement bonus
+                    # to AC as a free-action turn-start allocation recorded on
+                    # the instance; what moves away no longer enhances attack
+                    # or damage, and the AC part stacks with all others.
+                    transferred = physical_state.get('defendingAcAllocation', 0)
+                    bonus = item.get('enhancementBonus', 0)
+                    if not isinstance(transferred, int) or isinstance(transferred, bool) or not 0 <= transferred <= bonus:
+                        raise ValueError(f'The defending allocation must be a whole number from 0 to {bonus}')
+                    if transferred:
+                        effects.append((dict(id='weapon-defending:' + entry['instanceId'], operation='modifier',
+                                             statId='ac', amount=transferred, bonusType=None, stacking='sum'),
+                                        dict(itemInstanceId=entry['instanceId'])))
+                        weapon_effects = [
+                            (dict(effect, amount=effect['amount'] - transferred)
+                             if effect.get('id') in ('magic-enhancement:attack', 'magic-enhancement:weapon-damage')
+                             else effect, needs)
+                            for effect, needs in weapon_effects]
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
                          ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
                          proficiency=line['nonproficiencyPenalty'], effects=bonus_total('attack', weapon_effects, attack_facts))
@@ -679,6 +769,12 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             speeds['fly'] = dict(speedFt=total_speed, maneuverability=fly_maneuverability)
         else:
             speeds[mode] = total_speed
+    if adaptation_swim:
+        speeds['swim'] = max(speeds.get('swim', 0), adaptation_swim)
+    if climb_speed:
+        speeds['climb'] = max(speeds.get('climb', 0), climb_speed)
+    if levitate_speed:
+        speeds['levitate'] = max(speeds.get('levitate', 0), levitate_speed)
     if 'immobile' in flags:
         speed = 0
     elif speed is not None and 'half-speed' in flags:
@@ -730,7 +826,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             if ability not in ability_mod:
                 continue
             skill_context = dict(context, blindnessPhysicalSkillPenalty=(base != 'search' and ability in ('str', 'dex')
-                                 and base not in context.get('blindnessSkillExceptions', ())))
+                                 and base not in context.get('blindnessSkillExceptions', ())),
+                                 keyAbility=ability)
             skills[key] = int(ranks) + ability_mod[ability] + bonus_total('skill:' + key, effects, skill_context)
             if key in (skill_tool_uses or {}):
                 tool_checks[key] = project_tool_check(core, available_tools, key, skill_tool_uses[key])
@@ -926,15 +1023,30 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         fields = stat_block(form.get('statBlockText') or form.get('raw', ''))
         source_feats, source_ambiguous = source_improved_natural_attacks(
             fields.get('Feats'), current_natural, (natural_form_source_attack_feats or {}).get(active_natural_form_id))
-    return dict(naturalWeapons=project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
-                                               source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
-                                               require_source_feat_confirmation=custom_source),
+    # Rolled hit points stay a caller fact (the character record owns them);
+    # the sheet reports the threaded maximum plus the temporary maximums from
+    # active rage/stance Constitution gains and the remaining spell pools.
+    temporary_max_hp = sum(effect.get('amount', 0) for effect, _ in effects
+                           if effect.get('operation') == 'temporary-max-hit-points')
+    hit_points = dict(
+        max=max_hp,
+        temporaryMaxHitPoints=temporary_max_hp,
+        temporaryHp=temporary_hp,
+        effective=(max_hp + temporary_max_hp + temporary_hp)
+        if max_hp is not None else None,
+    )
+    return dict(naturalWeapons=attach_sheet_numbers(
+        project_natural(core, [*current_natural, *(conditional if confirmed_pounce else ())], feat_choices,
+                        source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
+                        require_source_feat_confirmation=custom_source),
+        natural_enhancement_grants(effects)),
                 pounceNaturalWeapons=project_natural(core, conditional, feat_choices,
                                                     source_attack_feats=source_feats, source_feats_ambiguous=source_ambiguous,
                                                     require_source_feat_confirmation=custom_source),
                 improvedNaturalAttackChoices=sorted(natural_options), skillFocusChoices=[dict(skillId=key, name=name) for key, name in skill_names.items()
                                   if key not in {grant['skillId'] for grant in skill_focus_grants}],
                 skillFocusGrants=skill_focus_grants, featMaxHpBonus=max_hp_bonus,
+                hitPoints=hit_points,
                 familiarMaxHpBonus=familiar_hp_bonus, familiarMasterBenefits=familiar_benefits,
                 extraTurningUsesByPool={key: extra_turning for key in turning_pool_ids},
                 initiativeModifier=ability_mod['dex'] + bonus_total('initiative', effects),

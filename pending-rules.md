@@ -5,13 +5,15 @@ This is a decision log, not canon or an implementation backlog. Do not wire an e
 duplicating rule text. When the table decides, record whether the rule was approved, kept manual, or
 dropped.
 
-| Rule                                     | Status               | Decision still open                                                        |
-| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------- |
-| Giant wasp mount eligibility             | Deferred             | Intelligence and training details are absent; it is not a mount candidate. |
-| Large monstrous spider                   | Deferred             | Suitability, carrying limits and training/control details.                 |
-| Unusual harnesses and body plans         | Deferred             | Fit beyond the confirmed bespoke unusual barding rule.                     |
-| Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.   |
-| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                        |
+| Rule                                     | Status               | Decision still open                                                                                                                                                  |
+| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giant wasp mount eligibility             | Deferred             | Intelligence and training details are absent; it is not a mount candidate.                                                                                           |
+| Large monstrous spider                   | Deferred             | Suitability, carrying limits and training/control details.                                                                                                           |
+| Unusual harnesses and body plans         | Deferred             | Fit beyond the confirmed bespoke unusual barding rule.                                                                                                               |
+| Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.                                                                                             |
+| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                                                                                                                  |
+| Encounter membership mechanics           | Deferred             | What encounter membership means for custody availability, shared party state, and per-actor availability windows; initiative already resolves on the campaign clock. |
+| Figurine and summoning week windows      | Deferred             | "Twice per week" needs a week-window convention (rolling vs calendar) the source never defines; no convention is invented.                                           |
 
 **Resolved:** Flight modes stay separate; Haste applies to each under its cap; a still-usable
 alternative can prevent descent/falling. See

@@ -10,8 +10,9 @@ D&D 3.5 RAW. There is no automatic deletion.
 - **Transfer:** A permanent transfer sets `currentOwnerId` to the new owner and clears the former
   holder’s equipment assignment. It preserves `instanceId`, original ownership, and item state.
   Dropping changes location, not ownership; lending changes custody, not ownership.
-- **Concealed loot:** An apparent name and confirmed reveal state travel with the item instance.
-  Player-facing inventory uses an allowlisted view; raw sheet and inventory projections stay
+- **Concealed loot:** An apparent name and reveal state travel with the item instance. Reveals are
+  tracked per observer — a reveal can name the observers who know (cumulative) or be public — and
+  player-facing inventory uses an allowlisted view; raw sheet and inventory projections stay
   private.
 - **Dropped items:** Keep the item instance visible on the character sheet as **Dropped**. It is no
   longer equipped or part of the character's carried load. It remains tracked until picked up or

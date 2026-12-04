@@ -1,0 +1,36 @@
+import json
+import unittest
+
+from tools.organize_core import PATH
+from tools.untyped_entries import DOC as UNTYPED_ENTRIES_DOC
+from tools.untyped_entries import ROOT, build_document
+
+CORE = json.loads(PATH.read_bytes())
+
+
+class UntypedEntriesDocTest(unittest.TestCase):
+    """UNTYPED-ENTRIES.md is generated, current, and covers every reference-only entry."""
+
+    def test_document_is_current(self):
+        document, _ = build_document(CORE)
+        committed = UNTYPED_ENTRIES_DOC.read_text(encoding='utf-8')
+        self.assertEqual(document, committed,
+                         'UNTYPED-ENTRIES.md is stale — run: python tools/untyped_entries.py')
+
+    def test_document_covers_every_reference_only_entry(self):
+        document, reference = build_document(CORE)
+        self.assertEqual(len(reference), 254)
+        for item_id in reference:
+            self.assertIn(f'`{item_id}`', document, item_id)
+        for section, count in (('Wondrous items (171)', 171), ('Rings (35)', 35),
+                               ('Rods (18)', 18), ('Specific cursed items (30)', 30)):
+            self.assertIn(f'## {section}', document)
+        self.assertIn('with its canon text, for adjudication outside the engine.',
+                      ' '.join(document.split()))
+
+    def test_document_lives_at_repo_root(self):
+        self.assertEqual(UNTYPED_ENTRIES_DOC, ROOT / 'UNTYPED-ENTRIES.md')
+
+
+if __name__ == '__main__':
+    unittest.main()

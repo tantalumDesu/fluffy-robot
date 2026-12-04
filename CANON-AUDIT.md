@@ -9,14 +9,25 @@ This queue is ordered by expected value to routine play and implementation. **Op
 choice that can be made now; **optional** has a working fallback; **deferred** was explicitly pinned
 for later and is not a request to revisit it now. The queue separates policy choices from
 per-character or per-encounter facts, and does not treat unimplemented automation as a rules
-conflict. Previously settled rulings are recorded below rather than re-asked.
+conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-03
+after the base-class ability sweep and the bonus-spell migration: the milestone choice stands with
+sharper candidates, and the four pinned deferrals are unchanged.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
-   to develop: (a) lycanthropy/undead and form changes; (b) a named, frequently used spell or feat
-   family; or (c) item activation, crafting/creation jobs, discovery, and later item-source
-   additions. These are candidates, not a request to implement all at once. Existing source-backed
-   mechanics and deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next)
-   · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
+   to develop. The recent audits sharpen what each candidate would unblock: (a) form/template
+   machinery clears the polymorph cluster judged ambiguous for sheet effects (righteous might, iron
+   body, transformation, alter self), lycanthropy/undead templates, monk perfect self's type shift,
+   and druid elemental wild shape — with magic fang waiting one step behind on natural-weapon sheet
+   numbers; (b) a named, frequently used spell or feat family clears one of the remaining ambiguous
+   clusters — expenditure-driven one-shots (true strike, guidance), dice-based ability damage and
+   curses, or spell-level selection immunities (spell immunity, globe of invulnerability); or (c)
+   item activation, crafting/creation jobs, discovery, and later item-source additions, where the
+   known gap is now concrete: command-word activation has no timing entry in
+   `inventory.magicAccessoryTables.activationTimingByMethodId` (spell-trigger, spell-completion and
+   consumable are timed), and rage's typed restrictions already reference command-word. These are
+   candidates, not a request to implement all at once. Existing source-backed mechanics and
+   deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next) ·
+   [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
 2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
@@ -73,7 +84,9 @@ prerequisites use baseline scores. Fortification is confirmed as 25/75/100% sole
 critical/sneak-attack extra damage. A spontaneous Quicken rod retains increased casting time but
 does not provoke; it remains subject to the existing once-per-round Quicken limit. Unusual barding
 is bespoke. The eagle's training, prices and loads and the wasp/hippogriff flight speeds have been
-entered; the wasp's mount eligibility is deferred.
+entered; the wasp's mount eligibility is deferred. The spells-per-day 0-versus-dash distinction and
+the bonus-spell table are now verified against the class tables and the SRD, and slot consumption
+reads the corpus table (`bonus_spell_ladder`) rather than an inline formula.
 
 ### Current state: core ownership review
 
@@ -106,6 +119,83 @@ recent decisions.
   completed body-plan fit system; additional advancement and balance remain deferred.
 - Projection tooltips now link the aerial interaction, flight-end, baseline-feat and barding-fit
   policies; spell-casting tooltips expose the Quicken rod note.
+- Class-ability data corrections live in `organize_core`'s anchor-keyed tables (levels, states,
+  bonus types, row replacements) plus typed additions, guarded by the `audit_core` drift checks
+  (`classAbilityEffectLevelDrift`, `classAbilityEffectLevelBeyondGained`,
+  `classAbilityBonusTypeExcerptDrift`, `classAbilityCheckTargetedBonusDrift`,
+  `classAbilityPostRageStateDrift`, `bonusSpellTableFormulaDrift`) and pinned by
+  `tools/test_class_ability_corrections.py`; the 2026-12-03 base-class sweep verified all 11 base
+  classes. Notable ownership: cleric turning's Knowledge (religion) synergy is a typed check row
+  matching the `knowledge-religion-to-turning-checks` rule; monk fast movement, wholeness of body
+  and still mind (+2 Will vs enchantment) are typed, and still mind feeds `class_sheet_modifiers`;
+  fighter/wizard bonus-feat and barbarian damage-reduction ladders replace generic grant rows.
+- Bonus spells read the corpus: `slot_budget` consumes the `ability-modifiers-and-bonus-spells`
+  rule's table through `bonus_spell_ladder` — a 0 cell casts only bonus spells, a dash grants no
+  slots of that level at all, domain slots never take bonus spells — with the epic extension above
+  9th level anchored to EPIC FEATS.txt.
+- Prestige entry is enforced at the recorded class choice (`prestigeAdmissionResult`); languages are
+  tracked by source with the barbarian literacy purchase; rage and bardic music expose
+  `rage_profile`/`bardic_music_profile` through `derive_sheet`. The 2026-12-03 prestige and epic
+  sweeps verified all 14 prestige and 11 epic classes against their local prose and typed the
+  missing rows (dwarven-defender stance entries and dodge ladder, poison saves, canny defense,
+  enhance-arrow ladder, hierophant/archmage 2/day spell-like abilities, epic-monk enhancement
+  speed), pinned by `tools/test_prestige_epic_abilities.py`. The defensive-stance consumer now
+  exists: `defensive_stance_profile`/`defensive_stance_sheet_effects` mirror the rage machinery
+  (untyped Strength/Constitution while stanced, resistance saves, dodge AC, winded penalty after)
+  and thread through `class_sheet_modifiers(defensive_stance=…)` and `derive_sheet`. The
+  expenditure-driven one-shot family is wired: `true strike` (+20 insight on the next attack roll,
+  before the end of the next round, ignoring concealment miss chance) and `guidance` (+1 competence
+  on one caller-chosen attack roll, save or skill check; "1 minute or until discharged") carry
+  `one-shot` adjudicate-mode rows consumed via `consume_one_shot`, never standing sheet modifiers,
+  pinned by `tools/test_one_shot_effects.py`. The derived sheet now exposes `hitPoints` — the
+  threaded rolled maximum (HP rolls stay caller facts, from the character record), the temporary
+  maximum from active rage/stance Constitution gains (`temporary-max-hit-points`, reported
+  separately because the defensive-stance prose says these extra points are not lost first the way
+  temporary hit points are), the remaining spell temp-HP pools (threaded via
+  `effect_state.current_temporary_hp`), and their sum as `effective`. Stunning Fist joined the
+  declared-per-day family: a typed `stunning-attack` row (DC 10 + 1/2 character level + Wis,
+  cannot-stun creature list, declaration before the attack roll) and `stunning_fist_profile` — monk
+  uses per day equal monk level plus one per four other-class levels, any other character one per
+  four character levels — with consumption caller-tracked like rage uses, pinned by
+  `tools/test_stunning_fist.py`. Natural-attack roster lines carry computed sheet numbers beside
+  their source-printed values (`attackBonusTotal`, `damageBonus`), and magic fang / greater magic
+  fang raise them through `natural-weapon-enhancement` rows (single-attack or all-attacks, choices
+  persisted and validated at application, never stacking), pinned by `tools/test_magic_fang.py`.
+  Dice-based ability damage and curses are wired: ray of enfeeblement and touch of idiocy persist
+  their application-time die on the cast instance (`rolled`, shared per `rollGroup`) and floor the
+  scores at 1 via `floorScore` penalty rows; bestow curse is permanent until removed with its three
+  forms choice-gated on the persisted curse (`cannotBeDispelled`, remove curse dispels the instance,
+  break enchantment adjudicates its caster level check); poison and contagion deliver true ability
+  damage through `tools/ability_damage.py` into the same ledgers the cures clear, with disease
+  saves, recovery counts, the slimy-doom drain rider and the blinding-sickness blindness rider
+  transcribed from SPECIAL ABILITIES.txt, pinned by `tools/test_ability_damage.py` (the filth fever
+  damage line in the corpus is now typed as two ability components like its sibling diseases). The
+  condition spells joined them: cause fear, doom, blindness/deafness and fear carry
+  `condition-delivery` rows and `tools/condition_spells.py` attaches the save outcome's typed
+  condition instance with its canon duration (1d4 rounds, minute per caster level, round per caster
+  level, or the chosen permanent blindness/deafness), pinned by `tools/test_condition_spells.py` —
+  completing the four spell/feat-family clusters named for this pass. The spell-immunity selection
+  family joined them: spell immunity and greater spell immunity persist per-spell selections on the
+  cast instance (`spell_defenses.spell_immunity_profile` validates count, uniqueness and the
+  4th/8th-level ceiling by each spell's lowest listed level), only one immunity spell can be active
+  at a time (`exclusiveGroup`), and `blocks_effect` now answers unbeatable spell resistance for
+  warded spells plus the globe's level-based exclusion, pinned by `tools/test_spell_defenses.py`.
+  The defensive-concealment family joined them: blur, displacement, entropic shield and obscuring
+  mist carry `defensive-concealment` adjudicate rows and `defensive_concealment` resolves one
+  identified attack to the highest applicable miss-chance percent (never stacking), with blur's
+  true-seeing-only suppression, displacement's targetable-normally note, entropic shield's
+  ranged-only deflection and the mist's distance bands and dispersal data on the rows, pinned by
+  `tools/test_concealment.py`. Shillelagh's damage part joined them: a `weapon-size-remap` row
+  beside its +1 enhancement and `weapon_size_remap` walking the targeted instance's dice through the
+  corpus size-damage ladder (Small 1d8, Medium 2d6, Large 3d6 per the prose; quarterstaff ends remap
+  independently), pinned by `tools/test_shillelagh.py`. Align weapon and bless weapon joined them as
+  attacker-side grants: `weapon_alignment_grants` resolves one instance's effective alignment tags
+  plus bless weapon's conditional +1-for-bypass and evil-foes critical auto-confirmation, pinned by
+  `tools/test_weapon_alignment.py`. The polymorph/form stack family completed the list: righteous
+  might's size change shares the enlarge/reduce `magical-size-change` exclusion group (magical size
+  effects no longer stack), iron body's resistances and penalties, Tenser's combat stack with its
+  BAB override and spellcasting block, and alter self through `polymorph_forms.alter_self_profile`,
+  pinned by `tools/test_polymorph_forms.py`.
 
 ### Optional policy changes — no answer required to keep current behavior
 
@@ -145,7 +235,7 @@ recent decisions.
 
 ## What to tackle next
 
-The following are earlier implementation suggestions, not additional decisions.
+The following are implementation suggestions, not additional decisions.
 
 | Priority                              | Finding                                                                                                                                                                                                         | Next step                                                                                                                                                                    |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -155,8 +245,31 @@ The following are earlier implementation suggestions, not additional decisions.
 **Prior focus: connect timing, activation and discovery.** Passive rings and immediate spell items
 are already wired. Wondrous rows link to definitions and prose, and specific cursed items can be
 granted as masked loot. Prioritize source-backed trigger and timing gaps over treating a catalogue
-entry as an automatic grant. See [activation design](magic-item-activation-design.md) and
+entry as an automatic grant. The concrete known gap is command-word activation timing. See
+[activation design](magic-item-activation-design.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
+
+**~~Pinned by the user (2026-12-03): audit the item system before extending the magical items list
+fully~~** — done 2026-12-03, scope widened by the user to the whole item system with the
+magical-item creation→inventory flow receiving extra attention. See
+[ITEM-SYSTEM-AUDIT.md](ITEM-SYSTEM-AUDIT.md). Verdict: thorough and extensible; the
+compose→register→equip→project loop was verified live end to end (including the silver −1 damage
+cancelling the +1 enhancement damage, keen's threat doubling, and the magic/silver bypass tags); the
+one unfinished leg is the deliberately unbuilt crafting-job engine, with every parameter it must
+honor already typed and source-anchored; named follow-ups are the craft-job engine and composed-loot
+sale pricing. The gate on extending the magical items list is satisfied — proceed by the
+typed-family recipe.
+
+Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
+each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
+
+| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Spell and feat families**      | The named clusters are all wired: expenditure-driven one-shots (true strike, guidance), Stunning Fist's declared-per-day family, magic fang / greater magic fang through natural-weapon sheet numbers (`natural-weapon-enhancement`), dice-based ability damage and curses (`tools/ability_damage.py`), the condition-spell save wiring (`tools/condition_spells.py`), the spell-immunity selection family (`tools/spell_defenses.py`), the defensive-concealment family (`sheet_effects.defensive_concealment`), shillelagh's effective-size damage remap (`sheet_effects.weapon_size_remap`), the align/bless weapon attacker-side grants (`sheet_effects.weapon_alignment_grants`), and the polymorph/form stack family including `polymorph_forms.alter_self_profile` (see the dated subsections). The named list is complete; further families would come from new priorities — the remaining `spellsWithoutTypedEffects` count is deliberate scope, not debt. |
+| **Item timing and discovery**    | Command-word activation landed 2026-12-03 as a generic method (`tools/item_command_word.py`, 18 pinning tests): per-family transcribed timing (rings standard/no-provoke, armor/shield/weapon standard/provoke, wondrous caller-confirmed prose facts), position checks, rage blocking consuming the typed `blockedActivationMethodIds`, toggle/daily-use instance counters, and idempotent attempt receipts; use-activated keeps no transaction (passives ride projection, `use_activated_guard` refuses pack storage). Remaining item-timing work: delayed activation, scroll mishaps/multi-inscriptions, staff UMD tracks, checkout.                                                                                                                                                                                                                                                                                                                             |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -296,14 +409,57 @@ exception or policy change requires a new decision.
   ranged respectively; each row carries its `bypassAnyOf` clauses and the arrows ward carries
   `attackKinds`); the 10-points-per-caster-level discharge pools are caller-tracked, like protection
   from energy's absorb pool. Keen edge (`equipment-threat-range`) doubles one weapon instance's
-  threat range, piercing or slashing only, never stacking with other doublings. Morale swings: good
-  hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each
-  other. The magic circle family mirrors its protection spell's deflection/resistance numbers gated
-  on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on
-  `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type,
-  targeted item instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail
-  closed to zero. All 127 feats have selection metadata. Those counts do not measure every
-  implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
+  threat range, piercing or slashing only, never stacking with other doublings. Movement, senses,
+  and environmental spells are typed with the same folds the item vocabulary uses: spider climb
+  (`climb-movement`, climb speed 20 with the hands-free rule and the no-Climb-checks/no-run facts)
+  and levitate (`levitation`, 20 ft. per round vertical-only with the growing attack-instability
+  penalty) join the sheet's speed block like natural modes — a granted climb speed earns the
+  existing +8 racial Climb bonus — while true seeing (`senses`, trueSeeingFt 120 with the
+  through-darkness/illusions/ethereal facts) and see invisibility (seeInvisible) join the senses
+  record, and water breathing and endure elements ride the `adaptation` fold the pearl of the
+  sirines established (comfort band −50 to 140 °F, equipment protected, no Fortitude saves). The
+  caller-adjudicated spell records land beside them with `applicationMode: adjudicate` — never sheet
+  numbers: nondetection (`divination-defense`, caster-level DC 11 + ward level, or 15 + own for
+  self/possessed items), dimensional anchor (`blocks-extradimensional-travel`, ranged touch, no
+  save, the transcribed barred list, gate/teleportation-circle prevention), scrying
+  (`scrying-sensor` with the knowledge/connection save-modifier tables, +5 other plane, sensor
+  facts, the 24-hour lockout, and the learn/return/break counter-tasks), grease (`slippery-surface`,
+  both surface and item modes), and teleport (`teleport-travel` carrying the transcribed d% arrival
+  table with the false-destination 1d20+80 roll and mishap rules). Morale swings: good hope (+2
+  morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each other. The
+  magic circle family mirrors its protection spell's deflection/resistance numbers gated on
+  `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on `saveAgainst`
+  of spell or spell-like ability. Selections a caller must confirm (energy type, targeted item
+  instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail closed to
+  zero. All 127 feats have selection metadata. Those counts do not measure every implementation:
+  some mechanics live in casting plans, item profiles, or actor-state helpers.
+- **Campaign ledger (DM layer):** `tools/campaign_ledger.py` (pinned by
+  `tools/test_campaign_ledger.py`) owns the authoritative campaign state, separate from the player
+  layer: roster, custody, grants with concealed identities, identification per SPECIFIC CURSED
+  ITEMS.txt's convention (identify 1%/caster level on cursed items with the roll recorded failed or
+  not; analyze dweomer with the confirmed save outcome; no failure chance invented for non-cursed
+  identifies), record-only XP awards (advancement application stays caller-side), a day counter that
+  never moves backwards, and an append-only rulings log with one monotonic entry counter. Reveals
+  are tracked per observer: the corpus reveals a spell's properties to its caster, so
+  `identify_item` takes `observer_id` and `share_identification` widens the observer set
+  cumulatively (a public reveal supersedes); the sharing decision is the DM's and the `reveals` log
+  stays DM-side. The economy composes the ordinary flows and records every transaction:
+  `purchase_for` funds from the shared purse and grants each unit to the buyer's custody, `sell_to`
+  credits the standard merchant offer and transfers to the merchant, and `adjust_purses` records
+  confirmed awards and expenses with a required reason — refusals match the standalone flows (no
+  listed sale basis, insufficient funds). The ledger owns the campaign clock as the single time
+  authority and the passage of time is a recorded DM grant, never automatic — and DM fiat decides
+  only how much time has passed, never how long anything takes: rule-owned durations are inviolable,
+  a grant covering less than an activity needs leaves it unfinished (interrupted activities resolve
+  by their own rules), queued activation deadlines stop the grant, and combat resolves on the same
+  clock (`open_encounter`/`advance_encounter_turn`/`close_encounter` wrappers; the fiat wrappers
+  refuse while an encounter is active). `set_campaign_day` moves by fiat with a required reason,
+  refusing while activations are queued or an encounter is open. `player_campaign_view` is the
+  boundary; the tests pin that rulings, identification attempts, other members' awards, and
+  concealed true identities never appear in it — and that the clock itself is outside any player:
+  the view is an exact allowlist whose only time fact is the derived day, and every clock-moving
+  operation runs on the ledger, refusing a player view fail-closed for a future multi-user
+  deployment.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.
@@ -361,37 +517,115 @@ Examples from SPELLBOOK.txt with manual, reference-only or partial behavior. Som
 machinery rather than a ruling; Fly, Overland Flight and Air Walk are included to record their
 resolved, partially implemented status:
 
-- **Magic fang / Magic Fang, Greater** — natural-attack roster lines carry no sheet attack/damage
-  totals to modify (natural_weapons projection is descriptive), so an enhancement grant has no
-  consumer. Needs natural-weapon sheet numbers first.
-- **Align Weapon / Bless Weapon** — both mutate or gate on item alignment state and conditional
-  bypasses (bless weapon: treated as +1 only against evil DR, automatic critical confirmation vs
-  evil, suppresses the weapon's own alignment). No item-state mutation channel from an active spell,
-  and conditional bypass/auto-confirm semantics are not modeled.
-- **True Strike / Guidance** — one-shot consumption ("next single attack", "one roll before making
-  it") does not fit the duration-based effect state; needs an expenditure-driven effect model.
-- **Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family** — dice-based
-  ability damage and instantaneous-permanent curses. Ability-damage ledgers exist for conditions,
-  but spell-side wiring (dice amounts, permanent curse removal by later magic, instantaneous timing)
-  has no effect-state fit.
+- **~~Magic fang / Magic Fang, Greater~~** — wired 2026-12-03: natural-attack roster lines now carry
+  computed sheet numbers beside their source-printed values (`attackBonusTotal`, `damageBonus`,
+  `enhancement` via `attach_sheet_numbers`), and both fang spells carry `natural-weapon-enhancement`
+  rows — magic fang +1 on one named attack, greater +1 per four caster levels (max +5) on one named
+  attack or a flat +1 on all of them, mode and attack choice persisted on the cast instance and
+  validated at application. Enhancement grants never stack (highest per attack). The character sheet
+  consumes them end to end (`tools/test_magic_fang.py`); creature/companion sheets adopt the same
+  helper when a caller threads the targeting spell through the overlay, per the existing import-risk
+  policy.
+- **~~Align Weapon / Bless Weapon~~** — wired 2026-12-03 as attacker-side grants rather than
+  item-state mutation: both carry `weapon-alignment` adjudicate rows on one targeted weapon instance
+  and `sheet_effects.weapon_alignment_grants` resolves the instance's effective alignment tags,
+  bless weapon's conditional +1-for-bypass enhancement (against evil, for damage-reduction bypass
+  and evil-incorporeal strikes, never an actual attack/damage bonus), and its evil-foes critical
+  auto-confirmation with the weapon-critical-effect exclusion carried through. Align weapon's chosen
+  tag persists on the cast instance but contributes nothing on a weapon that already has an
+  alignment; bless weapon's grant overrides and suppresses the item's own alignment tags while
+  active, which is how the prose's "overrides and suppresses" models without mutating the item
+  record. The caller intersects the returned tags with the defender's DR bypass clauses and applies
+  the auto-confirm at confirmation rolls. Canon: SPELLBOOK.txt, pinned by
+  `tools/test_weapon_alignment.py`.
+- **~~True Strike / Guidance~~** — wired 2026-12-03: the expenditure-driven effect model exists
+  (`consume_one_shot`); the grants are armed `one-shot` rows consumed by the roll they apply to,
+  with true strike's next-round window and guidance's until-discharged scope choice both pinned by
+  tests. New one-shot spells fit the same model.
+- **~~Bestow Curse / Touch of Idiocy / Ray of Enfeeblement / Contagion / Poison family~~** — wired
+  2026-12-03. Ray of Enfeeblement and Touch of Idiocy are temporary penalties whose die roll is made
+  at application and persisted on the cast instance (`rolled`, shared per `rollGroup`), with the
+  scores floored at 1 by `floorScore` rows. Bestow curse is permanent until removed: its three forms
+  ride `choiceGate` on the persisted `curseEffect` choice (`cannotBeDispelled` marks the row),
+  remove curse dispels the instance outright and break enchantment adjudicates the caster level
+  check (DC 11 + effect CL, cap +15, cursed item DC 25, nondispellable spells 5th or lower). Poison
+  and contagion deal true ability damage caller-side through `tools/ability_damage.py` against the
+  same ledgers the cures clear: poison's two Fortitude-negated 1d10 Con instances (DC 10 + 1/2 CL +
+  Wis, the second 1 minute later, cancellable by heal), contagion's chosen disease striking
+  immediately and then per daily save with two consecutive saves to recover (devil chills three,
+  mummy rot never on saves alone, slimy doom's drain rider, blinding sickness's permanent-blindness
+  rider). Heal and the new remove-disease cure clear `actor['diseases']`; heal also cancels pending
+  poison ticks. Pinned by `tools/test_ability_damage.py`.
 - **Fly / Overland Flight / Air Walk** — typed separate movement modes and an explicit spell-end
   helper are now available. Armor/load facts, usable alternate modes, wind, trajectories, mount
   training and descent rolls remain caller-confirmed or table-resolved.
-- **Spell Immunity / Greater Spell Immunity / Globe of Invulnerability** — require spell-level
-  selection sets and area semantics; the immunity op only carries fixed effect tags.
-- **Righteous Might / Iron Body / Transformation / Alter Self** — multi-mechanic size and polymorph
-  stacks (size change + natural armor + movement + ability set swaps) that need the polymorph/form
-  machinery, not single modifiers.
-- **Blur / Displacement / Entropic Shield / Obscuring Mist** — miss-chance concealment is not a
-  sheet number; concealment lives in caller-supplied context.
+- **~~Spell Immunity / Greater Spell Immunity / Globe of Invulnerability~~** — wired 2026-12-03: the
+  selection-set family exists. `spell-immunity` and `spell-immunity-greater` carry `spell-immunity`
+  adjudicate rows (maxSpellLevel 4/8, `exclusiveGroup` so only one immunity spell is active at a
+  time, enforced by apply_spell) whose per-spell selections persist on the cast instance;
+  `spell_defenses.spell_immunity_profile` validates them against the corpus lists (one specified
+  spell per four caster levels, each at or below the ceiling by its lowest listed level, unique and
+  within the allowance). `blocks_effect` consumes them — a selected spell is warded by unbeatable
+  spell resistance (never a spell for which SR does not apply), whatever list it comes in from — and
+  the personal-facing globe exclusion is there too: `globe-of-invulnerability` (4th-or-lower net
+  from the prose's 3rd-or-lower base plus the 4th-level extension line) blocks incoming effects by
+  level regardless of SR, using the level appropriate to the incoming spell's caster. Crossing-area
+  suppression and geometry stay caller-adjudicated. Pinned by `tools/test_spell_defenses.py`.
+- **~~Righteous Might / Iron Body / Transformation / Alter Self~~** — wired 2026-12-03 as typed
+  stacks with a form module, not single modifiers. Righteous might: a `size-change` row (+1 step,
+  size bonuses Str +4/Con +2, weight ×8, gear resizes) that shares the enlarge/reduce
+  `magical-size-change` exclusion group (apply_spell refuses a second magical size effect — the
+  prose's "multiple magical effects that increase size do not stack", now enforced across
+  enlarge/reduce/mass and righteous might), +2 enhancement natural armor, and DR 3 choice-gated on
+  the persisted `channel` choice (positive → bypassed by evil, negative → by good). Iron body: +6
+  enhancement Str against a −6 Dex penalty floored at score 1, DR 15/adamantine, nine immunity tags
+  (blindness, deafness, ability damage, disease, drowning, electricity, poison, stunning, critical
+  hits), half acid and fire damage, half land speed, full-plate-like armor check −8 and ASF 50%,
+  club-damage unarmed attacks (1d4 Small/1d6 Medium) counting as armed, and the weight/physiology
+  facts (sinks, ocean-pressure survival, metal-vulnerability, cannot drink or play wind instruments,
+  no physiology or respiration) on a `form-properties` row. Tenser's transformation: Str/Dex/Con +4
+  enhancement (Con with the HD-based HP policy), +4 untyped natural armor, +5 competence on
+  Fortitude, simple/martial proficiency, a `bab-override` (equals-character-level) row, and a
+  `blocks-spellcasting` row covering spell completion and activation items. Alter self: a
+  `form-assumption` row with the spell's rules and `polymorph_forms.alter_self_profile` — the form
+  machinery — validating the caller-confirmed form (same type, within one size step, HD at most 5
+  and at most caster level, movement caps 120/60, non-templated) and composing the pieces the sheet
+  consumes: the equivalent `size-change` row, the natural-weapon roster, mundane movement, natural
+  armor, racial skills and feats, plus the retained/lost ability notes and the +10 Disguise bonus.
+  There is no local one-polymorph-at-a-time rule in SPELLBOOK.txt, so no form exclusion group is
+  invented. Pinned by `tools/test_polymorph_forms.py`.
+- **~~Blur / Displacement / Entropic Shield / Obscuring Mist~~** — wired 2026-12-03, still true to
+  the boundary: concealment is not a sheet number. Each spell carries a `defensive-concealment`
+  adjudicate row and `sheet_effects.defensive_concealment` answers one identified attack with the
+  single highest applicable miss-chance percent (miss chances never stack, matching the combat
+  catalog's `stacks=False`): blur 20% suppressed by true seeing only (see invisibility does not
+  counteract it) and ignored by attackers that cannot see the subject; displacement 50%
+  total-concealment-like but targetable normally, true seeing reveals; entropic shield 20% against
+  ranged attacks for which the attacker rolls; obscuring mist banded by distance (20% within 5 ft.,
+  50% beyond), obscuring all sight including darkvision beyond 5 feet, with its wind-dispersal
+  rounds, fiery burn-away spell list and underwater non-function on the row for the caller. Missing
+  attack kind or distance fails closed. Pinned by `tools/test_concealment.py`.
 - **Stoneskin / Protection from Arrows (pool part)** — the DR number and bypasses are typed and
   sheet-applied; the 10-point-per-caster-level discharge pool stays caller-tracked (same stance as
-  protection from energy's absorb pool).
-- **Shillelagh (damage part)** — the +1 enhancement is typed; "deals damage as if two size
-  categories larger" needs an effective-size damage remap on the item instance.
-- **Fear / Blindness/Deafness / Doom / Cause Fear (condition spells)** — they deliver a save plus a
-  condition; the conditions themselves are fully typed, so the spell wiring is only the save, which
-  the caller adjudicates.
+  protection from energy's absorb pool), with `effect_state.current_temporary_hp` now summing
+  remaining pools for the sheet's `hitPoints.temporaryHp`.
+- **~~Shillelagh (damage part)~~** — wired 2026-12-03: the casting carries a `weapon-size-remap`
+  adjudicate row beside its equipment-enhancement +1, and `sheet_effects.weapon_size_remap` walks
+  the targeted instance's medium-base dice through the corpus size-damage ladder
+  (`weaponDamageByMediumDice`, whose large cell is one step above medium) — reproducing the prose
+  examples exactly (Small club 1d8, Medium 2d6, Large 3d6) and remapping a quarterstaff's two ends
+  independently (1d6/1d6 to 2d6/2d6). Only nonmagical wielded club-or-quarterstaff instances
+  qualify; untranscribed ladder cells (e.g. a huge club's fourth step) fail closed for table
+  resolution. Canon: SPELLBOOK.txt, pinned by `tools/test_shillelagh.py`.
+- **~~Fear / Blindness/Deafness / Doom / Cause Fear (condition spells)~~** — wired 2026-12-03: each
+  carries a `condition-delivery` adjudicate row (save type and mode, outcome table, fear-family
+  `effectFamily`) and `tools/condition_spells.py` attaches the outcome's condition instance — fright
+  duration from the rolled 1d4, doom's shaken minute per caster level, fear's panicked round per
+  caster level with the partial-save shaken fallback, blindness/deafness's chosen permanent
+  dismissible condition. Cause fear refuses targets above its 5-Hit-Die ceiling; negating spells
+  leave successful saves untouched. The instances carry `sourceSpellId` and `effectFamily`, so
+  remove fear suppresses them for its ten-minute window and dispels cause fear outright, and remove
+  blindness/deafness cures by choice. Pinned by `tools/test_condition_spells.py`.
 
 ## Verification
 
@@ -835,6 +1069,103 @@ bonus ladder, so epic continuation rows extend it directly. Epilogue for complet
 contribute their own progression columns (epic-monk AC/speed) through the same table path, and
 prestige entry requirements are enforced by `record_level_choices` per the prior audit note.
 
+#### Base-class ability sweep (2026-12-03)
+
+All 11 base classes' abilities were re-checked against their prose, following the same
+correction-table pattern. The spells-per-day sweep verified all 140 rows cell by cell against the
+class tables (bard, cleric, druid, sorcerer, wizard, paladin, ranger): a 0 cell casts only bonus
+spells from a high ability modifier, a dash grants no spells of that level including bonus spells,
+and the cleric 'N+M' cells split into N regular plus M domain slots — no transcription mismatches,
+so the corpus needed no slot corrections.
+
+Row corrections, each anchored to its source sentence: the cleric's Knowledge (religion) turning
+synergy became a typed check row (target `check:turning`, scoped to undead, gated on 5+ ranks)
+replacing a bonus-typed formula row, matching the `knowledge-religion-to-turning-checks` rule; the
+paladin's turn-undead row now states it turns as a cleric of three levels lower instead of "uses
+class level", its smite keeps the prose's single Charisma-bonus attack row, both special-mount
+penalty rows carry the thirty-day mourning condition, and an impossible "spontaneous conversion" row
+was removed (PALADIN.txt states she cannot spontaneously cast); the monk's fast-movement pointer
+became a typed enhancement ladder (+10 ft per three monk levels, 3rd through 18th), with wholeness
+of body typed (2 × monk level per day) and still mind wired into `class_sheet_modifiers` (+2 Will
+against enchantment-school effects); the fighter and wizard generic bonus-feat grants became real
+ladders (fighter at 1, 2, 4 … 20; wizard at 5, 10, 15 and 20 with the metamagic/item-creation/Spell
+Mastery choice); the barbarian's damage-reduction rows are a typed 1/— through 5/— ladder at
+7/10/13/16/19 replacing two stale rows; the druid and ranger wild-empathy −4 penalty rows are scoped
+to magical beasts of Intelligence 1–2; the ranger gained the favored-enemy +2-to-one-enemy
+increments at 5/10/15/20; the rogue's sneak-attack immunity row targets critical hits (its display
+was mangled prose), opportunist is typed at once per round, and improved-uncanny-dodge carries
+"cannot be flanked" plus the four-more-rogue-levels sneak-attack denial for the rogue (8th) and
+barbarian (5th); the sorcerer and wizard familiar death save kept its single conditioned row (DC 15
+Fortitude, familiar dies or is dismissed) with the unconditioned duplicate removed; monk bonus-feat
+rows carry their choice levels (Combat Reflexes and Deflect Arrows at 2nd, Improved Disarm and
+Improved Trip at 6th).
+
+`slot_budget` no longer computes bonus spells inline: `bonus_spell_ladder` reads the
+`ability-modifiers-and-bonus-spells` rule's table, `bonusSpellTableFormulaDrift` checks every row
+against 1 + (modifier − level) / 4 with level 0 excluded and score below 10 unable to cast, and the
+rule's `epicExtension` (EPIC FEATS.txt, Improved Spell Capacity prose) continues the progression for
+spell levels above 9th and modifiers above the table's +17 last row. The sweep is pinned by
+`tools/test_class_ability_corrections.py` and the slot semantics by `test_spellcasting.py` (0 casts
+only bonus spells — bard 2 with Cha 14; a dash grants nothing — bard 1 with Cha 14; domain slots
+never take bonus spells).
+
+Recorded, not fixed: some base-class abilities still carry no typed rows (monk slow fall — the
+amounts live in the class table's special column — empty body's ethereal jaunt, timeless body,
+tongue of the sun and moon, and the always-on druid and ranger movement abilities). They are
+prose-anchored descriptions, not known errors, and typing them is follow-up data work. The cleric's
+inflict-side spontaneous casting for evil clerics is the same kind of follow-up.
+
+#### Prestige and epic class ability sweep (2026-12-03)
+
+All 14 prestige classes and 11 epic classes were re-checked against their local prose, reusing the
+base sweep's correction-table pattern; the local TXT files are the canon baseline, so wording the
+SRD renders differently (the epic paladin's "cleric of two levels lower", a 3.0 Epic Level Handbook
+survival) is retained as transcribed.
+
+Prestige corrections, each anchored to its source sentence: the dwarven defender's AC bonus is now a
+dodge-typed ladder from 1st level (its `gainedLevel` wrongly said 10; the prose starts the bonus at
++1 and the class table's AC Bonus column agrees) and its defensive stance is fully conditioned — the
+resistance save, dodge AC, Strength, Constitution and stance HP pool rows carry condition "defensive
+stance", the −2 Strength row is retagged to "after the defensive stance ends" (the prose winded
+penalty), and the ability carries a typed `entries` block (duration 3 + the newly improved
+Constitution modifier, one to five uses per day by level, no movement, no position-shifting skills,
+voluntary end) shaped like the rage entry data; the assassin's poison-save ladder targets the
+Fortitude save against poison (it targeted all saves) and its death-attack save DC lost a duplicate
+"DC scales with class level" row with the surviving display un-truncated from "Int mo" to "Int
+modifier"; the shadowdancer, assassin (5th) and dwarven defender (6th) gained typed
+improved-uncanny-dodge rows (cannot be flanked, sneak-attack denial except a rogue four levels
+higher), matching the base-class pattern; the blackguard's smite-good kept a single Charisma-bonus
+attack row (an earlier duplicate with a mangled display existed), its aura of despair is scoped to
+"enemies within 10 feet of him", and aura-of-evil, command-undead ("commands undead as a cleric of
+two levels lower") and poison-use became typed rows; the duelist's canny defense is typed (Int bonus
+× duelist level, unarmored/unshielded while wielding a melee weapon) and its precise strike gained
+the +2d6 tier at 10th level with the critical-immunity display unmangled and retargeted to critical
+hits; the hierophant's mastery of energy now encodes exactly the prose's two grants — a +4 to
+turning checks (typed check row) and a +4 to turning damage rolls (the Damage Rolls row, whose
+detail carries the prose scope) — instead of three overlapping rows; the archmage's and hierophant's
+spell-like-ability high arcana rows said 4/day and 6/day where both prose sources state twice per
+day, so both now carry one 2/day row; the arcane archer gained the enhance-arrow enhancement ladder
+(+1 at 1st through +5 at 9th, every two levels) and a typed imbue-arrow grant; the dragon disciple's
+breath weapon gained its 6d8 apotheosis tier at 10th level and its 9th-level wings are typed (fly at
+normal land speed, average maneuverability).
+
+Epic corrections: the epic monk's fast-movement rows (+10 ft standard, +5 ft for Small and dwarven
+monks) now carry the enhancement bonus type their prose states; the epic monk's AC-bonus "+1 every
+five levels" row and the epic bonus-feat grant rows remain cadence-pointer rows whose cadence lives
+in the description (verified: barbarian 24th/every four, fighter 22nd/every two, monk 25th/every
+five, and the three-level classes at 23rd), and the epic level ladders (rage uses to 8/day at 28th,
+trap sense to +10 at 30th, wild shape to 9/day at 30th, epic sneak attack to +15d6 at 29th, epic
+inspire courage +5 at 26th) are verified as typed ladders reaching level 30; epic spell progressions
+record their level-20 caps.
+
+Recorded, not fixed: selection-driven prestige abilities (archmage high arcana options beyond
+spell-like-ability, hierophant blast infidel/faith healing/gift of the divine/power of nature,
+loremaster secrets) stay prose-anchored with their feat grants typed; the blackguard's fiendish
+servant and the epic druid/ranger/paladin companion and mount progressions remain in the follower
+stack's typed packages; the dragon disciple's claws-and-bite routine and the arcane archer's
+seeker/phase/hail-of-arrows once-per-day rows are correctly leveled to their prose onsets (the
+prose, not the table column, states each onset).
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the
@@ -1090,25 +1421,69 @@ machine-checked by CreationPolicyFidelityTest:
 
 Verified at the code level (the helpers refuse, not just the docs claiming):
 
-1. Crafting jobs: `preview_creation`/`priceQuote` are read-only and `canCraft` is hardcoded false
-   even for a fully eligible proposal (pinned by tests). No job ledger, interruption, or completion
-   transactions.
+1. ~~Crafting jobs~~ — **landed 2026-12-03** via `tools.crafting_jobs`: one job per creator,
+   supplies and (caller-confirmed, recorded) XP at start, one work day per 1,000 gp with the daily
+   prerequisite-slot confirmation, abandonment wasting everything spent, and completion enchanting
+   the base instance in place (`itemId` swap preserving identity, custody and state). The end-to-end
+   regression (craft, reject incompatible, equip, transfer, sell on recorded market value) is pinned
+   by `tools/test_crafting_jobs.py`. `preview_creation`/`priceQuote` remain read-only previews, and
+   `canCraft` stays false there — the job engine is the committing path. Still deliberately not
+   implemented: upgrade pricing (no local source text for pricing the difference — not invented),
+   double-weapon per-head crafting transactions (preview blocks selection), and ammunition batches.
+   Composed-loot sale now honors a recorded `marketPriceCp`.
 2. Upgrade pricing of the difference and per-head double-weapon crafting transactions.
-3. Named arms/armor effects: all 54 `specificItemsById` entries are `reference` status — ownable,
-   priced, never executable.
-4. 18 arms/armor abilities are reference-only (animated, arrow catching/ deflection, bashing,
+3. ~~Named arms/armor effects: all 54 `specificItemsById` entries are `reference` status — ownable,
+   priced, never executable.~~ **Landed 2026-12-03:** every row now carries a prose-anchored
+   `composition` (base item, material, typed effects) with the row's listed market price kept as the
+   canon value and composed-quote divergences recorded, never reconciled; `register_specific_item`
+   registers them cost-free through the loot preview as composed definitions carrying
+   `specificItemId` and the unwired ability text. The pricing rows keep `reference` status — they
+   are market rows, not catalog definitions; executability flows through the compositions. Four
+   single-ammunition rows (sleep arrow, slaying arrows, screaming bolt) refuse until a
+   single-instance ammunition base is wired; the javelin of lightning registers manual-only with
+   nothing auto-applied.
+4. ~~18 arms/armor abilities are reference-only (animated, arrow catching/ deflection, bashing,
    blinding, etherealness, the fortification and SR family records, glamered, reflecting, undead
-   controlling, wild, brilliant energy, dancing, defending, ki focus, returning, spell storing).
-   These catalog family entries are reference-only; separately, `item_combat.py` provides
-   fortification profiles and a percentage check for critical-hit and sneak-attack extra damage.
-5. 219 wondrous items beyond the 81 typed families.
-6. Scrolls: single inscription per entry only; decipher/CL checks and mishaps are caller-confirmed,
-   not automated; multi-spell scrolls are modeled in the count table but not as spendable entries.
+   controlling, wild, brilliant energy, dancing, defending, ki focus, returning, spell storing).~~
+   **Landed 2026-12-03:** the 16 special abilities are typed `combatProfile` payloads with prose
+   guards and construction-line prerequisite spells; the two generic prose rows (fortification,
+   spell resistance) stay reference-only tier selectors via `tierVariantsById` over their typed
+   tiers. Ki focus requires a monk creator and spell storing a 12th-level creator (new composition
+   checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
+   critical-hit and sneak-attack extra damage.
+5. ~~219 wondrous items beyond the 81 typed families.~~ **Landed across seven slices and a
+   correction, 2026-12-03/04 — the dated slice record is [HISTORY.md](HISTORY.md):** the worn/
+   possessed grants, all ten pearls of power, all five amulets of mighty fists, the named single
+   items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes, mantle of
+   faith, pale green ioun stone), goggles of night, restorative ointment, all seven necklaces of
+   fireballs, the chime of opening, the robe of useful items, the pearl of the sirines (typed per
+   its prose reading rather than left reference-only), and the spell-equivalence family through the
+   generic timed-power transaction. The efficient quiver records its `containerProfile` but stays
+   reference-only with the other containers. 171 reference-only wondrous items remain, each with a
+   recorded reason or a per-family design need; the full adjudication list with canon text is
+   generated to [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md).
+6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
+   caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
+   spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers
+   multi-inscription scrolls with independently spendable entries (only the activated inscription's
+   writing disappears), automates the caster level check (DC = scroll CL + 1, natural 1 always
+   failing) and the DC 5 Wisdom mishap check from caller-supplied rolls, and transcribes the seven
+   mishap outcomes as caller-confirmed ids (the delayed-effect entry takes rolled hours). UMD list
+   emulation uses SKILLS.txt's "Use a scroll — 20 + caster level" with the effective ability score
+   at result − 15, and a natural 1 with failure locks the actor out of that item for 24 hours.
+   Failure consumption stays a confirmed ruling; deciphering itself remains a caller fact.
 7. Command-word and use-activated activation as generic methods: `use_single`/`single_use_plan`
    accept only spell-completion and consumable; `use_trigger` only spell-trigger. Ring command-word
    items that are not among the typed passive rings are not usable automatically.
-8. Staff UMD without a confirmed casting track; delayed activation (the campaign-clock deadline
-   queue is not connected to item use); magic-item checkout.
+8. ~~Staff UMD without a confirmed casting track; delayed activation (the campaign-clock deadline
+   queue is not connected to item use); magic-item checkout.~~ **Landed 2026-12-03:** staffs work
+   under Use Magic Device without a confirmed casting track (DC 20; the staff's own caster level
+   floor; the wielder's own CL welcome as a fact; the save DC recorded as uncomputed, never
+   conjured; a claimed-but-invalid list fails closed). Long-activation uses reserve at begin and
+   debit at completion through the campaign-clock deadline queue (`tools/item_delayed.py`, downtime
+   chunks only — in-encounter long activation stays with the encounter's adjudication). Item
+   checkout is a separate transfer-plus-loan-record transaction (`tools/item_checkout.py`) with
+   optional due deadlines and an informational, never-enforcing overdue listing.
 9. Combat events without resolvers: on-hit saves, target positioning, object damage, complex
    stateful properties (`manualPropertyIds` path).
 10. From pending-rules.md: intelligent items, general cursed-item rules and tables, artifacts, epic

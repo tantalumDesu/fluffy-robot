@@ -108,7 +108,12 @@ class RageSheetEffectsTest(unittest.TestCase):
         self.assertEqual(len(will), 1)
         self.assertEqual((will[0]['amount'], will[0]['bonusType']), (2, 'morale'))
         self.assertEqual(by_stat['ac'][0]['amount'], -2)
-        self.assertEqual({effect['stacking'] for effect in effects if not effect['bonusType']}, {'sum'})
+        temp_max = [e for e in effects if e['operation'] == 'temporary-max-hit-points']
+        self.assertEqual(len(temp_max), 1)
+        # The improved Constitution raises hit points 2 per level while raging.
+        self.assertEqual((temp_max[0]['amount'], temp_max[0]['perLevel']), (20, 2))
+        self.assertEqual({effect['stacking'] for effect in effects
+                          if effect.get('bonusType') is None and 'stacking' in effect}, {'sum'})
         self.assertEqual(next(effect['stacking'] for effect in effects if effect['bonusType']),
                          'highest-same-type')
 

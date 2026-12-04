@@ -12,7 +12,8 @@ def _in_hand(inventory, actor_id, instance_id):
                for e in equipment_for(inventory, actor_id))
 
 
-def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charges, spell_level=None, caster_level=None):
+def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charges, spell_level=None,
+                          caster_level=None, location=None):
     """Found charge counts are explicit; registering loot never debits funds."""
     item = core['inventory']['itemsById'][item_id]
     power = item.get('itemUse', {})
@@ -25,7 +26,7 @@ def register_trigger_loot(core, inventory, actor_id, item_id, *, remaining_charg
         state.update(_spell_profile(power, spell_level, caster_level, maximum_level=4))
     elif spell_level is not None or caster_level is not None:
         raise ValueError('Staff spell parameters are defined per power or by the wielder')
-    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+    return add_item(core, inventory, item_id, location or dict(kind='carrier', actorId=actor_id),
                     owner_id=actor_id, item_state=state)
 
 
@@ -93,13 +94,21 @@ def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=()
         ability = track.get('abilityScore')
         actor_level = track.get('casterLevel')
         level = levels.get(track_list)
-        if track_list not in spell_list_ids or level is None or type(ability) is not int or ability < 1 \
-                or type(actor_level) is not int or actor_level < 0:
-            blockers.append('confirmed-staff-casting-track-required')
-            save_dc = None
-        else:
+        track_ok = track_list in spell_list_ids and level is not None and type(ability) is int and ability >= 1 \
+            and type(actor_level) is int and actor_level >= 0
+        if track_ok:
             caster_level = max(caster_level, actor_level)
             save_dc = 10 + power.get('spellLevelOverride', level) + (ability - 10) // 2 + focus_bonus(core, spell, feat_choices)
+        else:
+            # UMD path: a confirmed casting track is no longer demanded; the
+            # wielder's own caster level and ability are welcome facts but the
+            # engine never conjures the save DC inputs it was not given (the
+            # spell level on the wielder's list is unknown under emulation).
+            if track_list is not None and level is None:
+                blockers.append('confirmed-staff-casting-track-required')
+            elif type(actor_level) is int and actor_level >= 0:
+                caster_level = max(caster_level, actor_level)
+            save_dc = None
     skill = core['inventory']['magicAccessoryTables']['spellTriggerSkillRule']
     lock = item['state'].get('triggerLockUntilByActorId', {}).get(actor_id, 0)
     if not class_access and game_seconds < lock:
@@ -158,7 +167,8 @@ def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id
     return updated, spent, effects, receipt
 
 
-def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level, spell_level=None):
+def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level, spell_level=None,
+                             location=None):
     """Register one inscription or dose; no market or crafting assumptions."""
     item = core['inventory']['itemsById'][item_id]
     power = item.get('itemUse', {})
@@ -172,7 +182,7 @@ def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level
             timing['completion'] == 'elapsed' and seconds(**timing['elapsed']) >= 60 or
             timing['completion'] == 'initiative' and seconds(**timing['elapsed']) >= 60):
         raise ValueError('Spell is not confirmed eligible for a consumable')
-    return add_item(core, inventory, item_id, dict(kind='carrier', actorId=actor_id),
+    return add_item(core, inventory, item_id, location or dict(kind='carrier', actorId=actor_id),
                     owner_id=actor_id, item_state=profile)
 
 
@@ -328,13 +338,379 @@ def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, atte
     return updated, spent, effect
 
 
+def use_salve(core, inventory, encounter, actor_id, instance_id, *, attempt_id, mode_id,
+              delivery, confirmed_action):
+    """Apply one dose of a multi-application salve; effects resolve caller-side.
+
+    Canon (restorative ointment): a jar contains five applications; placed on
+    a poisoned wound or swallowed it detoxifies poison as neutralize poison,
+    applied to a diseased area it removes disease, rubbed on a wound it cures
+    1d8+5 damage as cure light wounds. The transaction spends one application
+    and records the confirmed mode, delivery and the caller-side resolution
+    facts (spell equivalent, cure amount) in the receipt. The action timing is
+    not specified by the text, so the caller confirms it.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the applying actor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('salveProfile')
+    if not profile:
+        raise ValueError('A supported salve is required')
+    applications = item['state'].get('applications', profile['applications'])
+    if applications <= 0:
+        raise ValueError('The salve has no applications remaining')
+    mode = next((m for m in profile['modes'] if m['modeId'] == mode_id), None)
+    if not mode:
+        raise ValueError('Confirm a mode from the item description')
+    if delivery not in profile['delivery']:
+        raise ValueError('Confirm a delivery the item description names')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('The salve must be carried by the applying actor')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent applying the salve')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['applications'] = applications - 1
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   modeId=mode_id, appliedTo=mode['appliedTo'], delivery=delivery,
+                   action=confirmed_action, applicationsRemaining=applications - 1,
+                   spellEquivalent=mode['spellEquivalent'], cures=mode.get('cures'),
+                   effectResolution=mode['effectResolution'], status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def hurl_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, dice,
+              confirmed_action):
+    """Detach and hurl one fireball bead; damage resolves caller-side.
+
+    Canon (necklace of fireballs): the spheres are detachable by the wearer
+    only, can be hurled up to 70 feet, and detonate as a fireball spell with
+    Reflex DC 14 for half damage when they arrive. The bead's dice come from
+    the traditional-combinations table; the damage roll is caller-side like
+    every untyped damage spell. The throwing action is not specified by the
+    text, so the caller confirms it.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('beadProfile')
+    if not profile:
+        raise ValueError('A supported bead necklace is required')
+    state_beads = item['state'].get('beadsByDice')
+    beads = state_beads if state_beads is not None else {b['dice']: b['count'] for b in profile['beads']}
+    if beads.get(dice, 0) <= 0:
+        raise ValueError('No bead of that strength remains')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the necklace can detach a bead')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent hurling the bead')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    beads = dict(beads, **{dice: beads[dice] - 1})
+    updated['itemsByInstanceId'][instance_id]['state']['beadsByDice'] = beads
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   beadDice=dice, action=confirmed_action, beadsRemaining=sum(beads.values()),
+                   fireball=dict(profile['fireball']), status='hurled')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def detonate_remaining_beads(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                             chain_save_failed):
+    """Record the failed-save hazard: every remaining sphere detonates at once.
+
+    Canon: if the wearer fails her saving throw against a magical fire attack,
+    the necklace saves as an item (+7); if it fails, all its remaining spheres
+    detonate simultaneously. The caller rolls both saves and confirms the
+    failure; the damage of the combined detonation is caller-side.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    if not chain_save_failed:
+        raise ValueError('Confirm the necklace failed its own saving throw')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('beadProfile')
+    if not profile:
+        raise ValueError('A supported bead necklace is required')
+    state_beads = item['state'].get('beadsByDice')
+    beads = state_beads if state_beads is not None else {b['dice']: b['count'] for b in profile['beads']}
+    remaining = {dice: count for dice, count in beads.items() if count > 0}
+    if not remaining:
+        raise ValueError('No beads remain to detonate')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the necklace can lose its beads')
+    spent = spend_action(encounter, 'free')
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['beadsByDice'] = {k: 0 for k in beads}
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   detonated=remaining, chainSave=dict(bonus=profile['chainSaveBonus'], failed=True),
+                   fireball=dict(profile['fireball']), status='detonated-simultaneously')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def strike_chime(core, inventory, encounter, actor_id, instance_id, *, attempt_id, confirmed_action):
+    """Strike a chime of opening; one locking form per sounding, ten per chime.
+
+    Canon: the chime must be pointed at a visible, known target; in 1 round
+    the lock is unlocked (one form of locking per sounding), it dispels hold
+    portal or arcane lock cast by a wizard below 15th, silence negates it,
+    and a brand-new chime works ten times before cracking. The opening itself
+    is caller-adjudicated; the transaction spends the use.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the striking actor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('chimeProfile')
+    if not profile:
+        raise ValueError('A supported chime is required')
+    uses = item['state'].get('remainingUses', profile['totalUses'])
+    if uses <= 0:
+        raise ValueError('The chime has cracked: no uses remain')
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('The chime must be carried by the striking actor')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent striking the chime')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['remainingUses'] = uses - 1
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   usesRemaining=uses - 1, action=confirmed_action,
+                   facts=dict(profile['facts']), status='struck')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def detach_patch(core, inventory, encounter, actor_id, instance_id, *, attempt_id, patch_index,
+                 confirmed_action='free'):
+    """Detach one robe-of-useful-items patch; item patches become real items.
+
+    Canon: only the wearer sees, recognizes, and detaches patches; one patch
+    detaches per round and detaching causes it to become the actual item. The
+    engine detaches only the standard patches that map to exact catalog items;
+    the special mirror and every rolled extra patch resolve caller-side. The
+    detachment action is free (one per round is the stated limit).
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('patchProfile')
+    if not profile:
+        raise ValueError('A supported patch robe is required')
+    patches = item['state'].get('patches')
+    if patches is None:
+        patches = [dict(patchId=p['patchId'], itemId=p['itemId'], resolution=p['resolution'])
+                   for p in profile['standardPatches'] for _ in range(p['count'])]
+    if not 0 <= patch_index < len(patches):
+        raise ValueError('Choose a valid patch index')
+    patch = patches[patch_index]
+    if patch['resolution'] != 'supported-workflow':
+        raise ValueError('This patch resolves caller-side: ' + patch['patchId'])
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('Only the wearer carrying the robe can detach a patch')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['patches'] = [
+        dict(p) for i, p in enumerate(patches) if i != patch_index]
+    from .item_custody import add_item
+    updated, new_key = add_item(core, updated, patch['itemId'],
+                                dict(kind='carrier', actorId=actor_id), owner_id=actor_id)
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   patchId=patch['patchId'], patchItemId=patch['itemId'],
+                   spawnedItemInstanceId=new_key, patchesRemaining=len(patches) - 1,
+                   status='detached')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, attempt_id, slot_id,
+                      spell_slots, day_id, confirmed_action):
+    """Recall one prepared-and-cast spell through a pearl of power.
+
+    Canon: the pearl is an aid to spellcasters who prepare spells; once per day
+    on command it recalls one spell the possessor had prepared and then cast,
+    and the spell is prepared again just as if it had not been cast. The
+    transaction therefore restores an expended slot whose preparation signature
+    is intact, clears the cast timestamp, and counts the pearl's daily use per
+    campaign day. The two-spell pearl recalls two spells per day of different
+    levels, each 6th or lower. "On command" has no transcribed timing, so the
+    caller confirms the action spent.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the possessor’s turn')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('pearlProfile')
+    if not profile:
+        raise ValueError('A pearl of power is required')
+    carried = item['location'] == dict(kind='carrier', actorId=actor_id)
+    worn = any(e['instanceId'] == instance_id for e in equipment_for(inventory, actor_id))
+    if not (carried or worn):
+        raise ValueError('The possessor must hold or wear the pearl')
+    if type(day_id) is not int or day_id < 0:
+        raise ValueError('Use an explicit campaign day number')
+    usage = item['state'].get('pearlUsage', {})
+    if usage and day_id < usage.get('dayId', day_id):
+        raise ValueError('The pearl usage day cannot move backwards')
+    if usage.get('dayId') != day_id:
+        usage = dict(dayId=day_id, used=0, recalledLevels=[])
+    if usage['used'] >= profile['dailyRecalls']:
+        raise ValueError('The pearl has no daily recalls remaining')
+    if confirmed_action not in ('free', 'swift', 'move', 'standard', 'full-round'):
+        raise ValueError('Confirm the action spent uttering the command')
+    slot = spell_slots.get('slots', {}).get(slot_id)
+    if slot is None:
+        raise ValueError('The named spell slot does not exist')
+    if not slot.get('expended'):
+        raise ValueError('Only an expended slot can be recalled')
+    if slot.get('outsideBudget') or slot.get('negativeLevelLoss'):
+        raise ValueError('A slot outside the budget or lost to a negative level cannot be recalled')
+    if profile.get('requiresPreparedSlots') and slot.get('preparation') is None:
+        raise ValueError('The pearl aids spellcasters who prepare spells; this slot has no preparation')
+    if slot['level'] > profile['maximumRecalledSpellLevel']:
+        raise ValueError(f'This pearl recalls spells of up to level {profile["maximumRecalledSpellLevel"]}')
+    if profile.get('requiresDifferentLevels') and slot['level'] in usage['recalledLevels']:
+        raise ValueError('The two-spell pearl recalls two spells of different levels')
+    spent = spend_action(encounter, confirmed_action)
+    slots_out = deepcopy(spell_slots)
+    restored = slots_out['slots'][slot_id]
+    restored['expended'] = False
+    restored.pop('spentAtSeconds', None)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['pearlUsage'] = dict(
+        dayId=day_id, used=usage['used'] + 1, recalledLevels=usage['recalledLevels'] + [slot['level']])
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   slotId=slot_id, slotLevel=slot['level'], preparation=slot['preparation'],
+                   status='recalled', action=confirmed_action,
+                   pearl=dict(dayId=day_id, used=usage['used'] + 1,
+                              recalledLevels=usage['recalledLevels'] + [slot['level']],
+                              maximumRecalledSpellLevel=profile['maximumRecalledSpellLevel'],
+                              dailyRecalls=profile['dailyRecalls'],
+                              requiresDifferentLevels=profile.get('requiresDifferentLevels', False)))
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
+    return updated, slots_out, spent, receipt
+
+
+def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                             duration, day_id, confirmed_action, rage_state=None):
+    """Activate a timed spell-equivalent power against its daily budget.
+
+    Canon: boots of speed — as a free action the wearer clicks her heels and
+    is affected by haste for up to 10 rounds per day, not necessarily
+    consecutive (a pooled round budget). Boots, winged — on command the
+    wearer flies without maintaining concentration as if affected by a fly
+    spell, three times per day for up to 5 minutes per flight (per-use
+    capped). The spell effects are typed (haste, fly), so activation applies
+    the catalog spell facts until expiry; the caller tracks the active effect
+    and passes it to the sheet via active_wondrous_effects. The activation
+    action follows the prose where the item states one (boots of speed: free)
+    and is caller-confirmed otherwise; command-word-activated items are
+    blocked while raging.
+    """
+    from .game_time import expiry_at
+    from .item_command_word import _rage_blocks_activation
+
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    if type(day_id) is not int or day_id < 0:
+        raise ValueError('Use an explicit campaign day number')
+    if type(duration) is not int or duration < 1:
+        raise ValueError('Confirm a positive activation duration in the item’s own unit')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('timedPower')
+    if not profile:
+        raise ValueError('A supported timed power is required')
+    if profile['spellId'] not in core['effects']['spellEffectsBySpellId']:
+        raise ValueError('The compared spell has no typed effects')
+    allowed = definition.get('allowedSlotIds')
+    worn = any(e['instanceId'] == instance_id
+               and (allowed is None or e.get('slotId') in allowed) for e in equipment_for(inventory, actor_id))
+    if not worn:
+        raise ValueError('The item must be worn to activate its power')
+    if _rage_blocks_activation(core, rage_state):
+        raise ValueError('Activation is blocked while raging')
+    if profile.get('action'):
+        if confirmed_action != profile['action']:
+            raise ValueError(f'The prose activation is a {profile["action"]} action')
+    elif confirmed_action not in ('free', 'swift', 'move', 'standard', 'full-round'):
+        raise ValueError('Confirm the action spent activating the power')
+    usage = dict(item['state'].get('timedPowerUsage') or {})
+    if usage and day_id < usage.get('dayId', day_id):
+        raise ValueError('The timed power usage day cannot move backwards')
+    if usage.get('dayId') != day_id:
+        usage = dict(dayId=day_id, consumed=0, uses=0)
+    if profile.get('budget'):
+        budget = profile['budget']
+        remaining = budget['amount'] - usage.get('consumed', 0)
+        if duration > remaining:
+            raise ValueError(f'Only {remaining} {budget["unit"]} remain in the daily budget')
+    else:
+        if duration > profile['maxDurationPerUse']:
+            raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
+                             f'{profile["unit"]}')
+        if usage.get('uses', 0) >= profile['usesPerDay']:
+            raise ValueError('The timed power has no daily uses remaining')
+    clock = encounter_clock(encounter)
+    expiry = expiry_at(clock, profile.get('unit', profile.get('budget', {}).get('unit')), duration)
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'] = dict(
+        dayId=day_id, consumed=usage.get('consumed', 0) + duration,
+        uses=usage.get('uses', 0) + 1)
+    effect = dict(itemId=item['itemId'], itemInstanceId=instance_id, activationId=attempt_id,
+                  recipientId=actor_id, expiry=expiry, spellId=profile['spellId'])
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   spellId=profile['spellId'], unit=profile.get('unit', profile.get('budget', {}).get('unit')),
+                   duration=duration, expiry=expiry,
+                   usage=updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'],
+                   noConcentrationRequired=profile.get('noConcentrationRequired', False),
+                   status='activated')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, effect, receipt
+
+
 def active_wondrous_effects(core, effects, actor_id, clock):
-    """Resolve active item-owned modifiers for the existing sheet effect input."""
+    """Resolve active item-owned effects for the existing sheet effect input.
+
+    Timed doses carry a single modifier; timed powers apply the compared
+    spell's full typed effect set (haste's bonuses, the fly spell's aerial
+    movement mode) until the recorded expiry.
+    """
     from .game_time import expired
 
     items = core['inventory']['itemsById']
-    return [(items[e['itemId']]['timedDose']['modifier'], {'itemInstanceId': e['itemInstanceId']})
-            for e in effects if e['recipientId'] == actor_id and not expired(e['expiry'], clock)]
+    result = []
+    for e in effects:
+        if e['recipientId'] != actor_id or expired(e['expiry'], clock):
+            continue
+        definition = items[e['itemId']]
+        if 'timedDose' in definition:
+            result.append((definition['timedDose']['modifier'], {'itemInstanceId': e['itemInstanceId']}))
+        elif 'timedPower' in definition:
+            for effect in core['effects']['spellEffectsBySpellId'][e['spellId']]:
+                result.append((effect, {'itemInstanceId': e['itemInstanceId']}))
+    return result
 
 
 def study_wondrous_book(core, inventory, actor_id, instance_id, *, start_seconds, end_seconds):

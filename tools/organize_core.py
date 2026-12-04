@@ -507,6 +507,8 @@ GAINED_LEVEL_CORRECTIONS = {
     ('arcane-trickster', 'ranged-legerdemain'): (1, ('Prestige Class ARCANE TRICKSTER.txt', 'Ranged legerdemain 1/day')),
     ('blackguard', 'smite-good'): (2, ('Prestige Class BLACKGUARD.txt', 'Dark blessing, smite good 1/day')),
     ('magewright', 'spell-mastery'): (1, ('NPC MAGEWRIGHT.txt', 'Spell mastery')),
+    ('dwarven-defender', 'ac-bonus'): (1, ('Prestige Class DWARVEN DEFENDER.txt',
+                                           'AC Bonus (Ex): The dwarven defender receives a dodge bonus')),
 }
 
 
@@ -578,6 +580,17 @@ EFFECT_BONUS_TYPE_CORRECTIONS = {
     ('bard', 'inspire-heroics'): {
         ('Armor Class', '+4'): ('dodge', ('BARD.txt', 'A creature so inspired gains a +4 morale bonus on saving throws and a +4 dodge bonus to AC')),
         ('Saving Throws', '+4'): ('morale', ('BARD.txt', 'A creature so inspired gains a +4 morale bonus on saving throws and a +4 dodge bonus to AC')),
+    },
+    ('dwarven-defender', 'ac-bonus'): {
+        (stat, display): ('dodge', ('Prestige Class DWARVEN DEFENDER.txt',
+                                    'AC Bonus (Ex): The dwarven defender receives a dodge bonus'))
+        for stat, display in (('Armor Class', '+1'), ('Armor Class', '+2'),
+                              ('Armor Class', '+3'), ('Armor Class', '+4'))
+    },
+    ('epic-monk', 'fast-movement'): {
+        (stat, display): ('enhancement', ('EPIC MONK.txt',
+                                          'speed when wearing no armor increases by 10 feet at 21st level'))
+        for stat, display in (('Speed', '+10 ft'), ('Speed', '+5 ft'))
     },
 }
 
@@ -689,6 +702,89 @@ EFFECT_ROW_REPLACEMENTS = {
             (dict(display='immune: critical hits, is not vulnerable to sneak attacks',
                   target={'type': 'immunity', 'to': 'critical hits'}),
              ('ROGUE.txt', 'Any creature that is immune to critical hits is not vulnerable to sneak attacks')),
+    },
+    ('dwarven-defender', 'defensive-stance'): {
+        # The stance rows are conditioned like the rage rows: the bonuses exist
+        # only while the stance is held (DWARVEN DEFENDER.txt, Defensive Stance).
+        ('Saving Throws', '+2', 'bonus'): (dict(condition='defensive stance'),
+            ('Prestige Class DWARVEN DEFENDER.txt',
+             'He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves')),
+        ('Armor Class', '+4', 'bonus'): (dict(condition='defensive stance'),
+            ('Prestige Class DWARVEN DEFENDER.txt', 'and a +4 dodge bonus to AC')),
+        ('Strength', '+2', 'bonus'): (dict(condition='defensive stance'),
+            ('Prestige Class DWARVEN DEFENDER.txt', 'He gains +2 to Strength, +4 to Constitution')),
+        ('Constitution', '+4', 'bonus'): (dict(condition='defensive stance'),
+            ('Prestige Class DWARVEN DEFENDER.txt', 'He gains +2 to Strength, +4 to Constitution')),
+        # The stance HP pool is stance-conditioned; the -2 Strength is the
+        # post-stance winded penalty, not part of the stance itself.
+        ('Hit Points', '+2 hp per level', 'formula'): (dict(condition='defensive stance'),
+            ('Prestige Class DWARVEN DEFENDER.txt', 'The increase in Constitution increases')),
+        ('Strength', '-2', 'penalty'): (dict(condition='after the defensive stance ends'),
+            ('Prestige Class DWARVEN DEFENDER.txt', 'the defender is winded and takes a')),
+    },
+    ('assassin', 'save-bonus-against-poison'): {
+        # The prose scopes the bonus to the Fortitude save against poison.
+        ('Saves vs. Poison', '+1', 'formula'): (dict(target={'type': 'save', 'save': 'fort'},
+                                                     condition='against poison'),
+            ('Prestige Class ASSASSIN.txt', 'This is a bonus to the Fortitude saving throw to resist poison')),
+        ('Saves vs. Poison', '+2', 'formula'): (dict(target={'type': 'save', 'save': 'fort'},
+                                                     condition='against poison'),
+            ('Prestige Class ASSASSIN.txt', 'This is a bonus to the Fortitude saving throw to resist poison')),
+        ('Saves vs. Poison', '+3', 'formula'): (dict(target={'type': 'save', 'save': 'fort'},
+                                                     condition='against poison'),
+            ('Prestige Class ASSASSIN.txt', 'This is a bonus to the Fortitude saving throw to resist poison')),
+        ('Saves vs. Poison', '+4', 'formula'): (dict(target={'type': 'save', 'save': 'fort'},
+                                                     condition='against poison'),
+            ('Prestige Class ASSASSIN.txt', 'This is a bonus to the Fortitude saving throw to resist poison')),
+        ('Saves vs. Poison', '+5', 'formula'): (dict(target={'type': 'save', 'save': 'fort'},
+                                                     condition='against poison'),
+            ('Prestige Class ASSASSIN.txt', 'This is a bonus to the Fortitude saving throw to resist poison')),
+    },
+    ('assassin', 'death-attack'): {
+        # The first Save DC row carries the full formula; the duplicate
+        # 'DC scales with class level' row adds nothing, and the surviving
+        # display was truncated at 'Int mo'.
+        ('Save DC', 'DC scales with class level', 'formula'): (None,
+            ('Prestige Class ASSASSIN.txt', 'studies his victim for 3 rounds')),
+        ('Save DC', 'DC 10 + the assassin\'s class level + the assassin\'s Int mo', 'formula'):
+            (dict(display='DC 10 + the assassin\'s class level + the assassin\'s Int modifier'),
+             ('Prestige Class ASSASSIN.txt', 'DC 10 + the assassin\'s class level')),
+    },
+    ('blackguard', 'aura-of-despair'): {
+        # The aura targets enemies within 10 feet.
+        ('Saving Throws', '-2', 'penalty'): (dict(condition='enemies within 10 feet of him'),
+            ('Prestige Class BLACKGUARD.txt', 'causes enemies within 10 feet of him to take a')),
+    },
+    ('duelist', 'precise-strike'): {
+        # The immunity targets critical hits; its mangled display said
+        # "critical hits is not vulnerable to a precise strik".
+        ('Immunity', 'immune: critical hits is not vulnerable to a precise strik', 'grant'):
+            (dict(display='immune: critical hits, is not vulnerable to a precise strike',
+                  target={'type': 'immunity', 'to': 'critical hits'}),
+             ('Prestige Class DUELIST.txt',
+              'Any creature that is immune to critical hits is not vulnerable to a precise strike')),
+    },
+    ('hierophant', 'mastery-of-energy'): {
+        # The prose grants +4 to turning checks and to turning damage rolls;
+        # the two turning rows duplicated the checks bonus.
+        ('Special Checks', '+4', 'bonus'): (None,
+            ('Prestige Class HIEROPHANT.txt', 'turning checks and turning damage rolls')),
+        ('Turn Undead', '+4', 'formula'): (dict(direction='bonus', detail='turning checks',
+                                                target={'type': 'check', 'check': 'turning'}),
+            ('Prestige Class HIEROPHANT.txt', 'turning checks and turning damage rolls')),
+    },
+    ('archmage', 'spell-like-ability'): {
+        # The prose states twice per day; 4/day and 6/day were wrong.
+        ('Uses per Day', '4/day', 'grant'): (dict(display='2/day', amount=2),
+            ('Prestige Class ARCHMAGE.txt', 'that can be used twice per day')),
+        ('Uses per Day', '6/day', 'grant'): (None,
+            ('Prestige Class ARCHMAGE.txt', 'that can be used twice per day')),
+    },
+    ('hierophant', 'spell-like-ability'): {
+        ('Uses per Day', '4/day', 'grant'): (dict(display='2/day', amount=2),
+            ('Prestige Class HIEROPHANT.txt', 'that can be used twice per day')),
+        ('Uses per Day', '6/day', 'grant'): (None,
+            ('Prestige Class HIEROPHANT.txt', 'that can be used twice per day')),
     },
     ('wizard', 'bonus-feats'): {
         ('Feats', 'gains a bonus feat', 'grant'): (None,
@@ -930,6 +1026,8 @@ def _attach_ability_additions(record, additions):
         ability = dict(ability, effects=effects)
         if addition.get('duration'):
             ability = dict(ability, duration=addition['duration'])
+        if addition.get('entries'):
+            ability = dict(ability, entries=addition['entries'])
         updated.append(ability)
     return dict(record, abilities=updated)
 
@@ -1024,6 +1122,101 @@ def class_ability_additions():
             direction='formula', condition=f'class level {level}', level=7,
             excerpt=anchor('BARBARIAN.txt', dr_ladder))
         for level in (7, 10, 13, 16, 19)])
+    # Prestige and epic sweeps (2026-12-03): typed rows for facts the
+    # transcription left untyped, each anchored to its local source sentence.
+    additions[('assassin', 'improved-uncanny-dodge')] = dict(effects=[
+        row(stat='Armor Class', display='cannot be flanked', direction='set', level=5,
+            target={'type': 'armor-class'}, excerpt=anchor(
+                'Prestige Class ASSASSIN.txt', 'At 5th level, an assassin can no longer be flanked')),
+        row(stat='Sneak Attack', display='cannot be sneak attacked by flanking', direction='forbid',
+            level=5, target={'type': 'damage'},
+            condition='except by a rogue with at least four more rogue levels', excerpt=anchor(
+                'Prestige Class ASSASSIN.txt',
+                'a rogue at least four levels higher than the assassin can flank him'))])
+    additions[('shadowdancer', 'improved-uncanny-dodge')] = dict(effects=[
+        row(stat='Armor Class', display='cannot be flanked', direction='set', level=5,
+            target={'type': 'armor-class'}, excerpt=anchor(
+                'Prestige Class SHADOWDANCER.txt', 'At 5th level, a shadowdancer can no longer be flanked')),
+        row(stat='Sneak Attack', display='cannot be sneak attacked by flanking', direction='forbid',
+            level=5, target={'type': 'damage'},
+            condition='except by a rogue with at least four more rogue levels', excerpt=anchor(
+                'Prestige Class SHADOWDANCER.txt',
+                'a rogue at least four levels higher than the shadowdancer can flank her'))])
+    additions[('dwarven-defender', 'improved-uncanny-dodge')] = dict(effects=[
+        row(stat='Armor Class', display='cannot be flanked', direction='set', level=6,
+            target={'type': 'armor-class'}, excerpt=anchor(
+                'Prestige Class DWARVEN DEFENDER.txt',
+                'At 6th level, a dwarven defender can no longer be flanked')),
+        row(stat='Sneak Attack', display='cannot be sneak attacked by flanking', direction='forbid',
+            level=6, target={'type': 'damage'},
+            condition='except by a rogue with at least four more rogue levels', excerpt=anchor(
+                'Prestige Class DWARVEN DEFENDER.txt',
+                'a rogue at least four levels higher than the dwarven defender can flank him'))])
+    poison_use = 'never risk accidentally poisoning themselves when applying poison to a blade'
+    additions[('assassin', 'poison-use')] = dict(effects=[
+        row(stat='Poison Use', display='never risks accidentally poisoning herself when applying poison',
+            level=1, excerpt=anchor('Prestige Class ASSASSIN.txt', poison_use))])
+    additions[('blackguard', 'poison-use')] = dict(effects=[
+        row(stat='Poison Use', display='never risks accidentally poisoning himself when applying poison',
+            level=1, excerpt=anchor('Prestige Class BLACKGUARD.txt', poison_use))])
+    additions[('blackguard', 'aura-of-evil')] = dict(effects=[
+        row(stat='Aura of Evil', display='power of the aura equals class level + cleric level',
+            direction='formula', level=1, target={'type': 'feature', 'name': 'aura of evil'},
+            excerpt=anchor('Prestige Class BLACKGUARD.txt',
+                           'The power of a blackguard\'s aura of evil (see the detect evil spell)'))])
+    additions[('blackguard', 'smite-good')] = dict(effects=[
+        row(stat='Attack Rolls', display='add Charisma bonus', direction='formula', level=2,
+            target={'type': 'attack'}, excerpt=anchor(
+                'Prestige Class BLACKGUARD.txt',
+                'He adds his Charisma modifier (if positive) to his attack roll'))])
+    additions[('blackguard', 'command-undead')] = dict(effects=[
+        row(stat='Turn Undead', display='commands undead as a cleric of two levels lower',
+            direction='grant', level=3, target={'type': 'turning'}, excerpt=anchor(
+                'Prestige Class BLACKGUARD.txt',
+                'He commands undead as would a cleric of two levels lower'))])
+    enhance_ladder = ('For every two levels the character advances past 1st level in the prestige '
+                      'class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, '
+                      '+2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level).')
+    additions[('arcane-archer', 'enhance-arrow')] = dict(effects=[
+        row(stat='Enhance Arrow', amount=1 + (level - 1) // 2, display=f'+{1 + (level - 1) // 2} enhancement on nonmagical arrows',
+            direction='bonus', bonusType='enhancement', condition=f'class level {level}', level=1,
+            target={'type': 'feature', 'name': 'enhance arrow'},
+            excerpt=anchor('Prestige Class ARCANE ARCHER.txt', enhance_ladder))
+        for level in (1, 3, 5, 7, 9)])
+    additions[('arcane-archer', 'imbue-arrow')] = dict(effects=[
+        row(stat='Imbue Arrow', display='place an area spell upon an arrow', level=2,
+            excerpt=anchor('Prestige Class ARCANE ARCHER.txt',
+                           'At 2nd level, an arcane archer gains the ability to place an area spell upon an arrow'))])
+    additions[('duelist', 'canny-defense')] = dict(effects=[
+        row(stat='Armor Class', display='Intelligence bonus x duelist level', direction='formula',
+            level=1, target={'type': 'armor-class'}, excerpt=anchor(
+                'Prestige Class DUELIST.txt',
+                'When not wearing armor or using a shield, a duelist adds 1 point of Intelligence bonus'))])
+    additions[('duelist', 'precise-strike')] = dict(effects=[
+        row(stat='Damage Rolls', display='+2d6', dice={'count': 2, 'sides': 6}, direction='bonus',
+            condition='class level 10', level=5, target={'type': 'damage'}, excerpt=anchor(
+                'Prestige Class DUELIST.txt',
+                'At 10th level, the extra damage on a precise strike increases to +2d6'))])
+    additions[('dragon-disciple', 'breath-weapon')] = dict(effects=[
+        row(stat='Breath Weapon', display='+6d8', direction='formula', condition='class level 10',
+            level=3, target={'type': 'feature', 'name': 'breath weapon'}, excerpt=anchor(
+                'Prestige Class DRAGON DISCIPLE.txt',
+                'when a disciple attains dragon apotheosis at 10th level it reaches its full power at 6d8'))])
+    additions[('dragon-disciple', 'wings')] = dict(effects=[
+        row(stat='Speed', display='fly at normal land speed, average maneuverability', direction='grant',
+            level=9, target={'type': 'speed'}, excerpt=anchor(
+                'Prestige Class DRAGON DISCIPLE.txt',
+                'He may now fly at a speed equal to his normal land speed, with average maneuverability'))])
+    defender_file = 'Prestige Class DWARVEN DEFENDER.txt'
+    additions[('dwarven-defender', 'defensive-stance')] = dict(entries=dict(
+        condition='defensive stance',
+        durationRounds='3 + the newly improved Constitution modifier',
+        perDayByClassLevel={'1': 1, '3': 2, '5': 3, '7': 4, '9': 5},
+        after="winded: -2 Strength for the remainder of the encounter",
+        voluntaryEnd=True, noMovement=True, noPositionShiftingSkills=True,
+        source=source(defender_file, line=next(
+            i for i, r in enumerate(lines(defender_file), 1)
+            if 'A defensive stance lasts for a number of rounds equal to 3' in r))))
     return additions
 
 

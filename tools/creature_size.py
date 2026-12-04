@@ -73,7 +73,8 @@ def size_profile(core, race_id, *, active_effects=()):
         change = changes[0]
         if any(effect['steps'] != change['steps'] for effect in changes):
             raise ValueError('Resolve opposing size changes before deriving size')
-        if change['requiresCreatureType'] != (race['effective'].get('creatureType') or {}).get('type'):
+        required_type = change.get('requiresCreatureType')
+        if required_type and required_type != (race['effective'].get('creatureType') or {}).get('type'):
             raise ValueError('Creature type is not eligible for this size change')
         size = stepped_size(sizes, size, change['steps'])
     result = dict(sizes[size], sizeId=size, equipmentSizeSteps=changes[0]['steps'] if changes else 0)
@@ -82,9 +83,9 @@ def size_profile(core, race_id, *, active_effects=()):
                            for stat, amount in (('ac', result['acAndAttack']), ('attack', result['acAndAttack']),
                                                 ('grapple', result['grapple']), ('skill:hide', result['hide']))}
     if changes:
-        result.update(sizeAbilityAdjustments=change['sizeAbilityAdjustments'],
-                      minimumAdjustedAbilityScore=change['minimumAdjustedAbilityScore'],
-                      bodyWeightMultiplier=change['bodyWeightMultiplier'])
+        result.update({key: change[key] for key in
+                       ('sizeAbilityAdjustments', 'minimumAdjustedAbilityScore', 'bodyWeightMultiplier')
+                       if key in change})
     if not changes and (reach := race['effective'].get('reach')):
         result.update(spaceFt=reach['space'], reachFt=reach['reach'])
     return result
@@ -95,7 +96,7 @@ def size_adjusted_abilities(profile, scores):
     adjusted = scores.copy()
     for ability, delta in profile.get('sizeAbilityAdjustments', {}).items():
         if scores[ability] is not None:
-            adjusted[ability] = max(profile['minimumAdjustedAbilityScore'], scores[ability] + delta)
+            adjusted[ability] = max(profile.get('minimumAdjustedAbilityScore', 1), scores[ability] + delta)
     return adjusted
 
 

@@ -33,17 +33,43 @@ def modifier(stat, amount, bonus=None, stacking=None, **qualifiers):
 
 
 def resolve_amount(amount, params):
-    """Resolve a flat or caster-level-steps amount; None when the level is unknown."""
+    """Resolve a flat, die-persisted, or caster-level-steps amount; None when unknown.
+
+    Dice-carrying amounts resolve from the roll apply_spell persisted on the
+    cast instance (`rolled`), never re-rolled at projection time; a multiplier
+    sign flips penalties without touching the persisted roll.
+    """
     if not isinstance(amount, dict):
         return amount
+    multiplier = amount.get('multiplier', 1)
+    rolled = params.get('rolled')
+    if amount.get('kind') == 'dice':
+        return multiplier * rolled if isinstance(rolled, int) and not isinstance(rolled, bool) else None
+    if amount.get('kind') == 'dice-plus-caster-level-steps':
+        if not isinstance(rolled, int) or isinstance(rolled, bool):
+            return None
+        level = params.get('casterLevel')
+        if isinstance(level, bool) or not isinstance(level, int) or level < 1:
+            return None
+        steps = amount.get('step', 1)
+        return multiplier * (rolled + min(amount['max'], max(amount.get('min', amount['base']),
+                             amount['base'] + steps * ((level - amount['start']) // amount['every']))))
     level = params.get('casterLevel')
     if isinstance(level, bool) or not isinstance(level, int) or level < 1:
         return None
     if amount.get('kind') == 'base-plus-caster-level':
-        return amount['base'] + amount['perLevel'] * level
+        return multiplier * (amount['base'] + amount['perLevel'] * level)
     step = amount.get('step', 1)
-    return min(amount['max'], max(amount.get('min', amount['base']),
-                 amount['base'] + step * ((level - amount['start']) // amount['every'])))
+    return multiplier * min(amount['max'], max(amount.get('min', amount['base']),
+                            amount['base'] + step * ((level - amount['start']) // amount['every'])))
+
+
+def choice_gates_match(effect, params):
+    """True when the effect's choiceGate clauses all match the persisted choices."""
+    gates = effect.get('choiceGate') or ()
+    if isinstance(gates, dict):
+        gates = [gates]
+    return all(params.get(gate['field']) == gate['equals'] for gate in gates)
 
 
 def typed_effects(instances, operation):
@@ -55,6 +81,8 @@ def typed_effects(instances, operation):
     """
     for effect, params in instances:
         if effect.get('applicationMode') == 'adjudicate' or effect['operation'] != operation:
+            continue
+        if not choice_gates_match(effect, params):
             continue
         yield effect, params, resolve_amount(effect['amount'], params) if 'amount' in effect else None
 
@@ -93,6 +121,169 @@ def damage_reduction_rows(effects):
     return rows
 
 
+def natural_enhancement_grants(effects):
+    """Resolved natural-weapon enhancement grants from active fang casts.
+
+    A single-attack grant carries its persisted naturalAttackId choice;
+    greater magic fang's all-attacks mode substitutes the flat alternative
+    bonus, and a worn amulet of mighty fists carries the same all-attacks
+    bonus on its grant with no per-attack choice at all. Unresolvable
+    caster-level amounts (level unknown) are skipped.
+    """
+    grants = []
+    for effect, params, amount in typed_effects(effects, 'natural-weapon-enhancement'):
+        if params.get('mode') == 'all' or ('allAttacksBonus' in effect and 'naturalAttackId' not in params):
+            grants.append(dict(appliesTo='all-attacks', amount=effect['allAttacksBonus']))
+            continue
+        if amount is None or not params.get('naturalAttackId'):
+            continue
+        grants.append(dict(appliesTo='single-attack',
+                           naturalAttackId=params['naturalAttackId'], amount=amount))
+    return grants
+
+
+def act_normally_chance(effects):
+    """Percent chance the target acts normally each turn (bestow curse's third form).
+
+    Adjudicate rows never flow through typed_effects, so this reads the row
+    directly, still honoring the persisted curse choice; 0 when no such curse
+    is active.
+    """
+    return next((effect['percent'] for effect, params in effects
+                 if effect.get('operation') == 'act-normally-chance'
+                 and choice_gates_match(effect, params)), 0)
+
+
+def weapon_alignment_grants(effects, item_instance_id, item_alignment_tags=()):
+    """Attacker-side alignment grants one wielded weapon instance carries.
+
+    Reads adjudicate-mode `weapon-alignment` rows for the targeted instance.
+    Returns the weapon's effective alignment tags (spell-granted, replacing
+    the item's own when a grant suppresses them), bless weapon's conditional
+    +1-for-bypass enhancement (never an actual attack/damage bonus), and its
+    evil-foes critical auto-confirmation flag with the caller's weapon
+    critical-effect exclusion carried through. An align-weapon grant on a
+    weapon that already has an alignment contributes nothing, per its prose.
+    """
+    granted, suppress, enhancement, autoconfirm = [], False, None, None
+    for effect, params in effects:
+        if (effect.get('operation') != 'weapon-alignment'
+                or params.get('itemInstanceId') != item_instance_id):
+            continue
+        if effect.get('effectiveEnhancement'):
+            granted.extend(effect.get('alignments', ()))
+            suppress = suppress or bool(effect.get('suppressesOtherAlignments'))
+            enhancement = dict(effect['effectiveEnhancement'])
+            if effect.get('autoConfirmsCriticals'):
+                autoconfirm = dict(effect['autoConfirmsCriticals'])
+        elif effect.get('noEffectOnAlignedWeapon') and item_alignment_tags:
+            continue
+        else:
+            granted.append(params.get('alignment'))
+    tags = list(dict.fromkeys(tag for tag in granted if tag))
+    return dict(alignments=tags,
+                itemAlignmentSuppressed=suppress if tags else False,
+                effectiveEnhancement=enhancement,
+                autoConfirmsCriticals=autoconfirm)
+
+
+def weapon_size_remap(core, effects, item_instance_id, item, weapon_size):
+    """Effective-size damage remap for one targeted weapon instance (shillelagh).
+
+    The weapon deals damage as if its size were `sizeSteps` categories larger,
+    walked through the corpus size-damage ladder (weaponDamageByMediumDice,
+    whose large cell is one step above medium): the medium-base dice step
+    forward once per size above medium, so a Medium 1d6 club becomes 2d6 and a
+    quarterstaff's 1d6/1d6 becomes 2d6/2d6. Double-weapon parts remap
+    independently; the +1 enhancement damage rides the equipment-enhancement
+    row the same casting carries. Only nonmagical wielded club-or-staff
+    instances qualify, and a ladder cell the corpus does not transcribe fails
+    closed. None when no remap spell targets this instance.
+    """
+    row = next(((effect, params) for effect, params in effects
+                if effect.get('operation') == 'weapon-size-remap'
+                and params.get('itemInstanceId') == item_instance_id), None)
+    if row is None:
+        return None
+    effect, _ = row
+    if item.get('kind') != 'weapon':
+        raise ValueError('Expected a weapon')
+    base = item['id'].partition(':')[2] if ':' in item['id'] else item['id']
+    if base not in effect['allowedBaseIds']:
+        raise ValueError(f'This spell only transmutes: {effect["allowedBaseIds"]}')
+    if effect.get('requiresNonmagical') and item.get('enhancementBonus', 0):
+        raise ValueError('Shillelagh targets a nonmagical weapon')
+    sizes = core['mechanics']['sizeCategoriesById']
+    ladder = core['inventory']['equipmentSizeRules']['weaponDamageByMediumDice']
+    steps = sizes[weapon_size]['order'] + effect['sizeSteps'] - sizes['medium']['order']
+
+    def walk(dice, remaining):
+        if remaining == 0:
+            return dice
+        if remaining > 0:
+            cell = ladder.get(dice, {}).get('large')
+            if cell is None or cell == '—':
+                raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+            return walk(cell, remaining - 1)
+        if remaining % 2:
+            raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+        cell = ladder.get(dice, {}).get('tiny')
+        if cell is None or cell == '—':
+            raise ValueError(f'No size-damage ladder cell for {dice}; resolve by table')
+        return walk(cell, remaining + 2)
+
+    medium_base = item.get('damageDice', {}).get('medium')
+    if not medium_base:
+        raise ValueError('The item lacks medium-base damage dice')
+    remapped = '/'.join(walk(part, steps) for part in medium_base.split('/'))
+    result_size = {v['order']: k for k, v in sizes.items()}[sizes[weapon_size]['order'] + effect['sizeSteps']]
+    return dict(damageDice=remapped, baseDamageDice=medium_base, sizeSteps=effect['sizeSteps'],
+                effectiveSizeId=result_size, wieldedOnly=effect['wieldedOnly'])
+
+
+def defensive_concealment(effects, *, attack_kind=None, distance_ft=None,
+                          attacker_sees=True, true_seeing=False, underwater=False):
+    """Highest miss-chance percent defending against one identified attack.
+
+    Reads adjudicate-mode `defensive-concealment` rows directly. Miss chances
+    never stack, so the single highest applicable grant is the answer. Ranged
+    rows need the attack kind and distance-banded rows (obscuring mist) need
+    the distance — a missing fact fails closed. True seeing suppresses the
+    grants that say so; an attacker that cannot see the subject ignores blur;
+    spells that do not function underwater (obscuring mist) contribute nothing
+    there.
+    """
+    best = 0
+    for effect, _ in effects:
+        if effect.get('operation') != 'defensive-concealment':
+            continue
+        if underwater and effect.get('functionsUnderwater') is False:
+            continue
+        if effect.get('suppressedByTrueSeeing') and true_seeing:
+            continue
+        if effect.get('ignoredWhenAttackerCannotSee') and not attacker_sees:
+            continue
+        kinds = effect.get('attackKinds')
+        if kinds is not None:
+            if attack_kind is None:
+                raise ValueError('Identify the incoming attack kind')
+            if attack_kind not in kinds:
+                continue
+        bands = effect.get('distanceBands')
+        if bands is not None:
+            if distance_ft is None:
+                raise ValueError('Supply the distance to the attacker')
+            if distance_ft < 0:
+                raise ValueError('Distance must be nonnegative')
+            band = next(b for b in bands
+                        if (distance_ft <= b['withinFt'] if 'withinFt' in b
+                            else distance_ft > b['beyondFt']))
+            best = max(best, band['missChancePercent'])
+            continue
+        best = max(best, effect['missChancePercent'])
+    return best
+
+
 def equipment_enhancement_total(effects, instance_id, kinds):
     """Highest spell-granted enhancement targeting one equipment instance.
 
@@ -116,13 +307,26 @@ def catalogs(spells, feats, skills):
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
     spell_effects, feat_effects = {}, {}
 
-    def spell(key, effects, **extra):
+    def spell(key, effects, *, duration=None, **extra):
         record = spell_by_id[key]
         timing = record['timing']['duration']
-        duration = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
-                                         if field in timing}
-        if 'unit' not in duration:
-            raise ValueError(f'Missing effect duration: {key}')
+        derived = {field: timing[field] for field in ('unit', 'perCasterLevel', 'amount')
+                   if field in timing}
+        if duration is False:
+            # Caller asserts the row is never applied as a spell instance
+            # (adjudicate-only deliveries); its duration lives in the outcome
+            # data instead.
+            duration = None
+        elif 'unit' not in derived:
+            if duration is None:
+                # Instantaneous and permanent spells carry no expiry math; the
+                # kind rides the row so apply_spell treats them accordingly.
+                if timing.get('kind') in ('instantaneous', 'permanent'):
+                    duration = {'kind': timing['kind']}
+                else:
+                    raise ValueError(f'Missing effect duration: {key}')
+        else:
+            duration = derived
         if record['duration'].get('dismissible'):
             duration['dismissible'] = True
         spell_effects[key] = [dict(effect, id=f'{key}:{i}', target='recipient',
@@ -139,6 +343,193 @@ def catalogs(spells, feats, skills):
         pointsPerCasterLevel=12, maximumPoints=120, sharedPool=True,
         expiresWhenDepleted=True, precedesEnergyResistance=True)])
     spell('light', [dict(operation='illumination', applicationMode='adjudicate')])
+    # Expenditure-driven one-shots: the bonus is consumed by the single roll it
+    # applies to and is never a standing sheet modifier. True Strike's local
+    # prose scopes it to "Your next single attack roll (if it is made before
+    # the end of the next round)", so its window is two rounds from the cast;
+    # the miss-chance immunity rides the same consumed grant. Guidance lasts
+    # "1 minute or until discharged" and the caller picks the roll beforehand.
+    def one_shot(scope, bonus, bonus_type, **extra):
+        return dict(operation='one-shot', scope=scope, bonus=bonus, bonusType=bonus_type, **extra)
+
+    spell('true-strike', [one_shot('attack-roll', 20, 'insight',
+                                   ignoreMissChance=True)],
+          duration={'unit': 'round', 'amount': 2})
+    spell('guidance', [one_shot('any-single-roll', 1, 'competence',
+                                scopeChoices=['attack-roll', 'save', 'skill-check'],
+                                endsSpellWhenUsed=True)])
+    # Magic fang raises one natural weapon's attack and damage rolls (+1
+    # enhancement); greater magic fang scales +1 per four caster levels
+    # (maximum +5) on one natural weapon, or all natural weapons at a flat +1
+    # — the caller's mode and attack choice persist on the cast instance.
+    spell('magic-fang', [dict(operation='natural-weapon-enhancement', amount=1,
+                              appliesTo='single-attack', choiceFields=['naturalAttackId'])])
+    spell('magic-fang-greater', [dict(
+        operation='natural-weapon-enhancement',
+        amount={'kind': 'caster-level-steps', 'base': 1, 'start': 0, 'every': 4, 'step': 1, 'max': 5},
+        appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1,
+        choiceValues={'mode': ['single', 'all']})])
+    # Dice-based ability-score attacks. Ray of Enfeeblement and Touch of
+    # Idiocy are temporary penalties (the die is rolled at application and
+    # persists on the cast instance; the score cannot drop below 1). Bestow
+    # curse is permanent until removed, never dispelled; its three forms are
+    # choice-gated on the persisted curseEffect. Poison and contagion deal
+    # true ability damage caller-side against the cure-ledger actor record.
+    # Canon: SPELLBOOK.txt.
+    spell('ray-of-enfeeblement', [dict(
+        modifier('ability:str',
+                 {'kind': 'dice-plus-caster-level-steps', 'dice': '1d6',
+                  'base': 1, 'start': 1, 'every': 2, 'step': 1, 'max': 5, 'multiplier': -1},
+                 floorScore=1, recalculateDerivedStats=True))])
+    spell('touch-of-idiocy', [dict(
+        modifier('ability:' + ability, {'kind': 'dice', 'dice': '1d6', 'multiplier': -1},
+                 floorScore=1, rollGroup='penalty', recalculateDerivedStats=True,
+                 **({'grantsSkillPoints': False} if ability == 'int' else
+                    {'grantsBonusSpellSlots': False, 'affectsSpellSaveDc': True})))
+        for ability in ('int', 'wis', 'cha')])
+    curse_abilities = []
+    for ability in ('str', 'dex', 'con', 'int', 'wis', 'cha'):
+        qualifiers = dict(recalculateDerivedStats=True)
+        if ability == 'con':
+            qualifiers['hpPolicy'] = 'adjust-current-and-max-by-hd-not-temporary-hp'
+        if ability == 'int':
+            qualifiers['grantsSkillPoints'] = False
+        if ability in ('int', 'wis', 'cha'):
+            qualifiers.update(grantsBonusSpellSlots=False, affectsSpellSaveDc=True)
+        curse_abilities.append(dict(
+            modifier('ability:' + ability, -6, floorScore=1,
+                     choiceFields=['curseEffect', 'ability'],
+                     choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally'],
+                                   'ability': ['str', 'dex', 'con', 'int', 'wis', 'cha']},
+                     choiceRequiredWhen={'ability': {'curseEffect': 'ability-score'}},
+                     choiceGate=[{'field': 'curseEffect', 'equals': 'ability-score'},
+                                 {'field': 'ability', 'equals': ability}], **qualifiers)))
+    curse_rows = curse_abilities + [
+        modifier(stat, -4, choiceFields=['curseEffect'],
+                 choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally']},
+                 choiceGate={'field': 'curseEffect', 'equals': 'penalties'})
+        for stat in ('attack', 'save', 'ability-check', 'skill')
+    ] + [dict(operation='act-normally-chance', percent=50, applicationMode='adjudicate',
+              choiceFields=['curseEffect'],
+              choiceValues={'curseEffect': ['ability-score', 'penalties', 'act-normally']},
+              choiceGate={'field': 'curseEffect', 'equals': 'act-normally'})]
+    # Bestow curse cannot be dispelled, but break enchantment, limited wish,
+    # miracle, remove curse, or wish remove it; remove curse counters it.
+    spell('bestow-curse', [dict(row, cannotBeDispelled=True) for row in curse_rows])
+    # Poison and contagion deal true ability damage caller-side against the
+    # cure-ledger actor record.
+    spell('poison', [dict(
+        operation='ability-damage', applicationMode='adjudicate',
+        statId='ability:con', dice='1d10',
+        saveType='fortitude', saveMode='negates',
+        saveDcFormula='DC 10 + 1/2 your caster level + your Wis modifier',
+        saveDcBase=10, saveDcHalfCasterLevel=True, saveDcAbility='wis',
+        onsetSeconds=[0, 60])])
+    spell('contagion', [dict(
+        operation='infect-disease', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        choiceFields=['disease'],
+        choiceValues={'disease': ['blinding-sickness', 'cackle-fever', 'filth-fever',
+                                  'mindfire', 'red-ache', 'the-shakes', 'slimy-doom']},
+        strikesImmediately=True, subsequentSavesFrom='disease',
+        diseaseIds=['blinding-sickness', 'cackle-fever', 'filth-fever', 'mindfire',
+                    'red-ache', 'the-shakes', 'slimy-doom'],
+        diseaseNotes={'blinding-sickness': 'Each time a victim takes 2 or more points '
+                      'of Strength damage from blinding sickness, he or she must make '
+                      'another Fortitude save (using the disease\u2019s save DC) or be '
+                      'permanently blinded.'})])
+    spell('remove-curse', [dict(
+        operation='remove-curse', applicationMode='adjudicate',
+        dispelsSpellIds=['bestow-curse'], doesNotCleanseCursedEquipment=True,
+        mayRequireMinimumCasterLevel=True)],
+        countersAndDispels=['bestow-curse'])
+    spell('break-enchantment', [dict(
+        operation='break-enchantment', applicationMode='adjudicate',
+        freesFrom=['enchantment', 'transmutation', 'curse'],
+        casterLevelCheckDice='1d20', casterLevelCheckCap=15, dcBase=11,
+        cursedItemDc=25, nondispellableSpellMaxLevel=5)])
+    # Spell immunity wards one specified spell per four caster levels with
+    # unbeatable spell resistance (ceiling 4th; greater 8th), so it never
+    # blocks a spell for which spell resistance does not apply; only one
+    # immunity spell can be active at a time. The selected spells persist on
+    # the cast instance for blocks_effect. Globe of invulnerability excludes
+    # spell effects of 3rd level or lower and "also excludes 4th-level spells"
+    # — 4th or lower net — from affecting its occupants, using the level
+    # appropriate to the incoming spell's caster; crossing-area suppression
+    # stays caller-adjudicated. Canon: SPELLBOOK.txt.
+    spell('spell-immunity', [dict(
+        operation='spell-immunity', applicationMode='adjudicate',
+        maxSpellLevel=4, selectionAllowance='one per four caster levels',
+        exclusiveGroup='spell-immunity', protectionVia='unbeatable-spell-resistance',
+        choiceFields=['selectedSpells'], choiceKind='spell-selection')])
+    spell('spell-immunity-greater', [dict(
+        operation='spell-immunity', applicationMode='adjudicate',
+        maxSpellLevel=8, selectionAllowance='one per four caster levels',
+        exclusiveGroup='spell-immunity', protectionVia='unbeatable-spell-resistance',
+        choiceFields=['selectedSpells'], choiceKind='spell-selection')])
+    spell('globe-of-invulnerability', [dict(
+        operation='globe-invulnerability', applicationMode='adjudicate',
+        spellLevelMax=4, levelRule='use the level appropriate to the caster',
+        suppressesEnteringEffects=True, areaSemantics='caller-adjudicated')])
+    # Defensive concealment: miss-chance grants the attack resolver consumes;
+    # concealment is not a sheet number, so these are adjudicate rows read by
+    # defensive_concealment. Miss chances never stack (combat catalog's
+    # concealment row: stacks=False) — the caller uses the single highest
+    # applicable grant. See invisibility does not counteract blur; only true
+    # seeing suppresses it, and an attacker that cannot see the subject
+    # ignores the spell (their own unseen-opponent penalties live elsewhere).
+    # Displacement is total-concealment-like but targetable normally. Entropic
+    # shield deflects only ranged attacks for which the attacker rolls.
+    # Obscuring mist bands by distance, obscures all sight including
+    # darkvision beyond 5 feet, disperses in the wind table's rounds (strong
+    # wind 1, moderate 4), burns away under the named fiery spells, and does
+    # not function underwater; the caller ends the instance on dispersal.
+    # Canon: SPELLBOOK.txt.
+    spell('blur', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=20, suppressedByTrueSeeing=True,
+        ignoredWhenAttackerCannotSee=True)])
+    spell('displacement', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=50, suppressedByTrueSeeing=True, totalConcealmentLike=True,
+        targetableNormally=True)])
+    spell('entropic-shield', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        missChancePercent=20, attackKinds=['ranged'], requiresAttackRoll=True)])
+    spell('obscuring-mist', [dict(
+        operation='defensive-concealment', applicationMode='adjudicate',
+        distanceBands=[dict(withinFt=5, missChancePercent=20),
+                       dict(beyondFt=5, missChancePercent=50, totalConcealment=True)],
+        obscuresSightBeyondFt=5,
+        windDispersalRounds={'moderate': 4, 'strong': 1},
+        burnedAwayBySpellIds=['fireball', 'flame-strike', 'wall-of-fire'],
+        functionsUnderwater=False)])
+    # Condition spells: the conditions are fully typed, so the spell wiring is
+    # the save plus the condition instance its outcome attaches. Fear-family
+    # rows carry effectFamily so remove fear's suppression and dispel match;
+    # durations keep their canon units and the delivery module converts to
+    # seconds. Canon: SPELLBOOK.txt.
+    spell('cause-fear', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', hitDiceMaximum=5, effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='frightened', durationRoundsDice='1d4'),
+                      saved=dict(conditionId='shaken', durationRounds=1)),
+        countersAndDispels=['remove-fear'])], duration=False)
+    spell('doom', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='shaken', durationMinutesPerCasterLevel=1)))])
+    spell('blindness-deafness', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', dismissible=True,
+        choiceFields=['conditionId'],
+        choiceValues={'conditionId': ['blinded', 'deafened']},
+        outcomes=dict(failed=dict(conditionId='$conditionId', permanent=True)))])
+    spell('fear', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='panicked', durationRoundsPerCasterLevel=1),
+                      saved=dict(conditionId='shaken', durationRounds=1)))], duration=False)
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
@@ -199,6 +590,128 @@ def catalogs(spells, feats, skills):
               slowDescent={'feetPerRound': 60, 'durationDice': '1d6', 'on': ['expiration', 'dispel'],
                            'antimagic': False, 'fallDamageDice': '1d6', 'fallDamagePerFeet': 10})])
 
+    # Movement and environmental effects (canon: SPELLBOOK.txt). Spider
+    # climb grants a climb speed of 20 (no Climb checks on vertical or
+    # horizontal surfaces, even upside down, hands free required); the sheet
+    # folds it into the speed block like a natural climb speed, earning the
+    # same +8 racial Climb bonus. Levitate moves its willing subject up or
+    # down 20 feet per round (a move action per change) with no horizontal
+    # movement; the instability penalty grows one per additional attack to a
+    # maximum of 5 until a full round spent stabilizing resets it.
+    spell('spider-climb', [dict(
+        operation='climb-movement', climbSpeedFt=20, noClimbChecksOnTraversedSurfaces=True,
+        upsideDownOk=True, handsFreeRequired=True, retainsDexBonusToAcWhileClimbing=True,
+        noOpponentAttackBonusWhileClimbing=True, cannotRunWhileClimbing=True)])
+    spell('levitate', [dict(
+        operation='levitation', feetPerRound=20, moveActionPerChange=True, verticalOnly=True,
+        horizontalPushAtHalfBaseLandSpeed=True, willingTargetOnly=True,
+        objectWeightPerCasterLevel=100, attackPenaltyFirstAttack=1,
+        attackPenaltyPerAdditionalAttack=1, attackPenaltyMax=5,
+        fullRoundStabilizingResets=True)])
+    # True seeing and see invisibility join the senses fold like darkvision
+    # and low-light vision: the sheet's senses record carries the range and
+    # the facts a caller needs to resolve concealment questions.
+    spell('true-seeing', [dict(
+        operation='senses', trueSeeingFt=120, seesThroughNormalAndMagicalDarkness=True,
+        noticesMagicallyHiddenSecretDoors=True, seesExactLocationsUnderBlurOrDisplacement=True,
+        seesInvisibleCreaturesOrObjects=True, seesThroughIllusions=True,
+        seesTrueFormOfPolymorphedOrTransmuted=True, seesIntoEtherealPlane=True,
+        seesIntoExtradimensionalSpaces=False)])
+    spell('see-invisibility', [dict(
+        operation='senses', seeInvisible=True, etherealAsTranslucent=True)])
+    # Environmental adaptations mirror the item-side adaptation vocabulary
+    # (the pearl of the sirines): water breathing joins the senses fold, and
+    # endure elements records its comfort band with the equipment protection
+    # and the dropped Fortitude saves.
+    # The row's "2 hours/level; see text" duration is divided among the
+    # touched creatures, so the cast instance carries the per-caster-level
+    # hours and the caller records the division.
+    spell('water-breathing', [dict(
+        operation='adaptation', waterBreathing=True, durationSharedAmongTouched=True)],
+        duration={'unit': 'hour', 'perCasterLevel': 2})
+    spell('endure-elements', [dict(
+        operation='adaptation', coldComfortDegreesF=-50, hotComfortDegreesF=140,
+        equipmentProtectedToo=True, noFortitudeSavesForEnvironment=True)])
+
+    # Caller-adjudicated spell records: their numbers are outcome facts the
+    # DM resolves, not recipient sheet numbers, so applicationMode is
+    # 'adjudicate' and typed_effects never treats them as modifiers.
+    # Nondetection wards against divination and scrying; a diviner needs a
+    # caster level check against 11 + the ward's caster level, or 15 + own
+    # caster level when the ward is cast on oneself or a possessed item.
+    spell('nondetection', [dict(
+        operation='divination-defense', applicationMode='adjudicate',
+        casterLevelCheckDcFormula='11 + ward caster level',
+        selfOrPossessedItemDcFormula='15 + own caster level',
+        blocksDetectionBy=['clairaudience/clairvoyance', 'locate-object', 'detect-spells',
+                           'crystal-balls'])])
+    # Dimensional anchor bars extradimensional travel: a ranged touch ray, no
+    # save, SR applies, and gate/teleportation circle use fails for the
+    # duration.
+    spell('dimensional-anchor', [dict(
+        operation='blocks-extradimensional-travel', applicationMode='adjudicate',
+        appliedBy='ranged-touch', savingThrow='none', spellResistance=True,
+        barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
+                     'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
+                     'similar-spell-like-or-psionic-abilities'],
+        preventsUseOf=['gate', 'teleportation-circle'])])
+    # Scrying is the full scrying procedure: knowledge and connection adjust
+    # the subject's Will save, an other-plane subject saves at +5, a failed
+    # save plants the sensor (10-ft. surroundings, follows at up to 150 ft.,
+    # full visual acuity, detect-X family at 5% per caster level through it),
+    # success locks the scryer out for 24 hours, and the subject's
+    # counter-tasks (learn 30, return 50, break opposed with 21st-level CL)
+    # stay with the caller.
+    spell('scrying', [dict(
+        operation='scrying-sensor', applicationMode='adjudicate',
+        knowledgeSaveModifiers=dict(none=10, secondhand=5, firsthand=0, familiar=-5),
+        knowledgeNoneRequiresConnection=True,
+        connectionSaveModifiers=dict(likenessOrPicture=-2, possessionOrGarment=-4,
+                                     bodyPartEtc=-10),
+        otherPlaneSaveBonus=5, sensorSurroundingsFt=10, sensorFollowSpeedFt=150,
+        sensorHasFullVisualAcuity=True, spellsThroughSensorPercentPerCasterLevel=5,
+        spellsThroughSensor=['detect-chaos', 'detect-evil', 'detect-good', 'detect-law',
+                             'detect-magic', 'message'],
+        successfulSaveLockoutHours=24,
+        counterTasks=dict(learnScryerDc=30, returnScryingDc=50,
+                          breakScrying='opposed-caster-level', breakScryingMinimumLevel=21))])
+    # Grease covers a surface or coats an item; every slip, Balance check,
+    # drop and Escape Artist/grapple-resist bonus is caller-rolled.
+    spell('grease', [dict(
+        operation='slippery-surface', applicationMode='adjudicate',
+        surface=dict(reflexSaveOrFallOnCast=True, saveRepeatedEachRoundInArea=True,
+                     halfSpeedBalanceDc=10, failedBalanceMeansNoMoveThenReflexOrFall=True,
+                     balanceFailByFiveOrMoreFalls=True),
+        item=dict(unattendedAlwaysAffected=True, wieldedGetsReflexSave=True,
+                  droppedOnInitialFailure=True, reflexEachRoundToPickUpOrUse=True,
+                  wearingGreasedArmorEscapeArtistBonus=10,
+                  wearingGreasedArmorGrappleResistBonus=10))])
+    # Teleport carries its own d% arrival table: distance is 100 miles per
+    # caster level, no interplanar travel, the party size rules (one willing
+    # Medium per three caster levels with the size equivalence, contact
+    # required, attended objects get saves and SR) are facts, and the table
+    # below is transcribed from SPELLBOOK.txt; the caller rolls d% (or
+    # 1d20+80 for a false destination) and reads the outcome.
+    spell('teleport', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        distanceMilesPerCasterLevel=100, interplanarTravel=False,
+        carriedObjectsLimit='caster-maximum-load',
+        willingCreaturesPerThreeCasterLevels=1, largeCountsAsTwoMedium=True,
+        hugeCountsAsTwoLarge=True, contactRequired=True,
+        attendedObjectsGetSavesAndSpellResistance=True,
+        familiarityTable=dict(
+            veryFamiliar=dict(onTarget='01-97', offTarget='98-99', similarArea='100', mishap='—'),
+            studiedCarefully=dict(onTarget='01-94', offTarget='95-97', similarArea='98-99',
+                                  mishap='100'),
+            seenCasually=dict(onTarget='01-88', offTarget='89-94', similarArea='95-98',
+                              mishap='99-100'),
+            viewedOnce=dict(onTarget='01-76', offTarget='77-88', similarArea='89-96',
+                            mishap='97-100'),
+            falseDestination=dict(onTarget='—', offTarget='—', similarArea='81-92',
+                                  mishap='93-100')),
+        falseDestinationRoll='1d20+80', mishapDamageDice='1d10',
+        mishapReroll='1d20+80')])
+
     spell('haste', [modifier('attack', 1), modifier('ac', 1, 'dodge'),
           modifier('save:ref', 1, 'dodge', suppressedWhen='denied-dex-to-ac'),
           {'operation': 'extra-full-attack-attack', 'amount': 1, 'atFullBab': True, 'stacking': 'noncumulative'},
@@ -212,7 +725,8 @@ def catalogs(spells, feats, skills):
             spell(variant, [{'operation': 'size-change', 'steps': steps,
                   'requiresCreatureType': 'humanoid', 'sizeAbilityAdjustments': {'str': strength, 'dex': dexterity},
                   'minimumAdjustedAbilityScore': 1, 'bodyWeightMultiplier': '8' if steps > 0 else '1/8',
-                  'resizesWornAndCarriedGear': True, 'speedChanges': False}],
+                  'resizesWornAndCarriedGear': True, 'speedChanges': False,
+                  'exclusiveGroup': 'magical-size-change', 'multipleSizeEffectsStack': False}],
                   countersAndDispels=[opposite] if variant == key else [opposite, opposite + '-mass'])
 
     # Common divine/transmutation buffs (canon: SPELLBOOK.txt).
@@ -257,10 +771,133 @@ def catalogs(spells, feats, skills):
           amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
     spell('magic-vestment', [dict(operation='equipment-enhancement', equipmentKinds=['armor', 'shield'],
           amount={'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 4, 'max': 5})])
-    spell('shillelagh', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1)])
+    # Shillelagh: the +1 enhancement rides the equipment row; the damage part
+    # is an effective-size remap — the weapon deals damage as if two size
+    # categories larger (Small 1d8, Medium 2d6, Large 3d6 for a club), which
+    # weapon_size_remap walks through the corpus size-damage ladder. Only a
+    # nonmagical wielded club or quarterstaff qualifies; a quarterstaff gains
+    # the enhancement for both ends, so the remap maps each damage part.
+    # Canon: SPELLBOOK.txt.
+    spell('shillelagh', [dict(operation='equipment-enhancement', equipmentKinds=['weapon'], amount=1),
+                         dict(operation='weapon-size-remap', applicationMode='adjudicate',
+                              sizeSteps=2, requiresNonmagical=True, wieldedOnly=True,
+                              allowedBaseIds=['club', 'quarterstaff'])])
     # Keen edge doubles one weapon's threat range (piercing or slashing only, checked at the
     # sheet); multiple threat-range doublings never stack, so a boolean per instance suffices.
     spell('keen-edge', [dict(operation='equipment-threat-range', equipmentKinds=['weapon'])])
+    # Polymorph/form stacks. Righteous might is a pure size change: +1 size
+    # category with size bonuses (+4 Str, +2 Con), +2 enhancement natural
+    # armor, and DR 3 bypassed by evil (positive-energy clerics) or good
+    # (negative) — the channeled energy persists as the cast choice. Multiple
+    # magical size effects do not stack, so the row shares the enlarge/reduce
+    # exclusion group. Canon: SPELLBOOK.txt.
+    spell('righteous-might', [
+        {'operation': 'size-change', 'steps': 1,
+         'sizeAbilityAdjustments': {'str': 4, 'con': 2}, 'minimumAdjustedAbilityScore': 1,
+         'bodyWeightMultiplier': '8', 'resizesWornAndCarriedGear': True, 'speedChanges': False,
+         'exclusiveGroup': 'magical-size-change', 'multipleSizeEffectsStack': False},
+        modifier('natural-armor', 2, 'enhancement'),
+        dict(operation='damage-reduction', amount=3, bypassAnyOf=[['evil']],
+             choiceFields=['channel'], choiceValues={'channel': ['positive', 'negative']},
+             choiceGate={'field': 'channel', 'equals': 'positive'}),
+        dict(operation='damage-reduction', amount=3, bypassAnyOf=[['good']],
+             choiceFields=['channel'],
+             choiceGate={'field': 'channel', 'equals': 'negative'})])
+    # Iron body: living iron. +6 enhancement Strength against a -6 Dexterity
+    # penalty floored at score 1, DR 15/adamantine, the prose immunity list,
+    # half acid and fire damage, half speed, full-plate-like armor check and
+    # arcane spell failure, unarmed attacks dealing a club's damage for the
+    # wielder's size while counting as armed, and the weight/physiology facts
+    # the caller adjudicates (sinks in water, survives ocean pressure,
+    # vulnerable to metal-targeting special attacks, cannot drink or play wind
+    # instruments). Canon: SPELLBOOK.txt.
+    spell('iron-body', [
+        modifier('ability:str', 6, 'enhancement', recalculateDerivedStats=True),
+        modifier('ability:dex', -6, floorScore=1, recalculateDerivedStats=True),
+        dict(operation='damage-reduction', amount=15, bypassAnyOf=[['adamantine']]),
+        dict(operation='immunity', effectTag='blindness'),
+        dict(operation='immunity', effectTag='deafness'),
+        dict(operation='immunity', effectTag='ability-damage'),
+        dict(operation='immunity', effectTag='disease'),
+        dict(operation='immunity', effectTag='drowning'),
+        dict(operation='immunity', effectTag='electricity'),
+        dict(operation='immunity', effectTag='poison'),
+        dict(operation='immunity', effectTag='stunning'),
+        dict(operation='immunity', effectTag='critical-hits'),
+        dict(operation='energy-half-damage', energyTypes=['acid', 'fire'], applicationMode='adjudicate'),
+        dict(operation='speed-multiplier', multiplier=0.5, mode='land', applicationMode='adjudicate'),
+        dict(operation='body-armor-profile', applicationMode='adjudicate', armorCheckPenalty=-8,
+             arcaneSpellFailurePercent=50, likeArmorId='armor:full-plate'),
+        dict(operation='unarmed-damage-override', applicationMode='adjudicate',
+             damageDiceBySize={'small': '1d4', 'medium': '1d6'}, consideredArmed=True),
+        dict(operation='form-properties', applicationMode='adjudicate',
+             weightFactor=10, sinksInWater=True, survivesOceanPressure=True,
+             cannotDrink=True, cannotUseWindInstruments=True,
+             vulnerableToMetalSpecialAttacks=True,
+             noPhysiologyOrRespiration=True,
+             prose='You are immune to blindness, critical hits, ability score damage, deafness, '
+                   'disease, drowning, electricity, poison, stunning, and all spells or attacks '
+                   'that affect your physiology or respiration, because you have no physiology '
+                   'or respiration while this spell is in effect.')])
+    # Tenser's transformation: a combat body, not a form swap. Enhancement
+    # bonuses to Str/Dex/Con, +4 natural armor bonus (untyped), +5 competence
+    # on Fortitude, simple and martial weapon proficiency, base attack bonus
+    # equal to character level, and total spellcasting loss including spell
+    # activation and spell completion magic items. Canon: SPELLBOOK.txt.
+    spell('tensers-transformation', [
+        modifier('ability:str', 4, 'enhancement', recalculateDerivedStats=True),
+        modifier('ability:dex', 4, 'enhancement', recalculateDerivedStats=True),
+        dict(modifier('ability:con', 4, 'enhancement', recalculateDerivedStats=True),
+             hpPolicy='adjust-current-and-max-by-hd-not-temporary-hp'),
+        modifier('natural-armor', 4),
+        modifier('save:fort', 5, 'competence'),
+        dict(operation='grants-proficiencies', categories=['simple', 'martial'], applicationMode='adjudicate'),
+        dict(operation='bab-override', applicationMode='adjudicate', formula='equals-character-level'),
+        dict(operation='blocks-spellcasting', applicationMode='adjudicate',
+             blocks=['spells', 'spell-completion-items', 'spell-activation-items'],
+             prose='You lose your spellcasting ability, including your ability to use spell '
+                   'activation or spell completion magic items, just as if the spells were no '
+                   'longer on your class list.')])
+    # Alter self: assume a same-type form within one size category and at most
+    # 5 HD (caster level cap). The row carries the spell's rules; the chosen
+    # form's physical facts are caller-confirmed through
+    # polymorph_forms.alter_self_profile, which validates them and composes
+    # the pieces (size change, natural weapons, movement, natural armor,
+    # racial skills and feats) the sheet inputs consume. Canon: SPELLBOOK.txt.
+    spell('alter-self', [dict(
+        operation='form-assumption', applicationMode='adjudicate',
+        sameCreatureTypeRequired=True, maximumSizeSteps=1, hitDiceCap=5,
+        gains=['natural-size', 'mundane-movement', 'natural-armor', 'natural-weapons',
+               'racial-skill-bonuses', 'racial-bonus-feats', 'gross-physical-qualities'],
+        movementCaps={'flying': 120, 'nonflying': 60},
+        retainsAbilityScores=True, retainsClassBabAndSaves=True,
+        keepsExtraordinaryFromClassLevels=True,
+        losesOtherExtraordinary=True, noNewExtraordinary=True,
+        noSupernaturalOrSpellLikeFromForm=True, templateFormsBarred=True,
+        equipmentMeldsOrStays=True, disguiseBonus=10,
+        choiceFields=['formCreatureId'])])
+    # Align weapon and bless weapon: attacker-side alignment grants on one
+    # wielded weapon instance, consumed by the caller when resolving attacks
+    # against the defender's damage reduction. Align weapon grants the chosen
+    # alignment tag but has no effect on a weapon that already has an
+    # alignment; bless weapon makes the weapon good (overriding and
+    # suppressing any other alignment), treats it as +1 for bypassing evil
+    # creatures' damage reduction and striking evil incorporeal creatures
+    # without granting an actual enhancement bonus, and auto-confirms all
+    # criticals against evil unless the weapon already has a critical-hit
+    # effect (keen, vorpal). Canon: SPELLBOOK.txt.
+    spell('align-weapon', [dict(
+        operation='weapon-alignment', applicationMode='adjudicate',
+        choiceFields=['alignment'], choiceValues={'alignment': ['chaos', 'evil', 'good', 'law']},
+        noEffectOnAlignedWeapon=True, notOnNaturalWeapons=True, bypassesDamageReduction=True)])
+    spell('bless-weapon', [dict(
+        operation='weapon-alignment', applicationMode='adjudicate',
+        alignments=['good'], suppressesOtherAlignments=True,
+        effectiveEnhancement=dict(amount=1, againstTags=['evil'],
+                                  purposes=['damage-reduction', 'incorporeal-touch']),
+        notAnActualEnhancementBonus=True,
+        autoConfirmsCriticals=dict(againstTags=['evil'],
+                                   excludesWeaponCriticalEffects=True))])
 
     # Morale swings per SPELLBOOK.txt; each counters and dispels the other.
     spell('good-hope', [
@@ -311,6 +948,17 @@ def catalogs(spells, feats, skills):
         feat(key, modifier('spell-save-dc', 1, requires={'schoolId': '$schoolId'}))
     for key in ('spell-penetration', 'greater-spell-penetration'):
         feat(key, modifier('spell-resistance-check', 2))
+    # Stunning Fist: declaration before the attack roll; on hit the foe makes a
+    # Fortitude save (DC 10 + 1/2 character level + Wis modifier) or is
+    # stunned for 1 round. Uses per day are level-derived at runtime (monk:
+    # monk level + 1 per four other-class levels; others: 1 per four levels).
+    feat('stunning-fist', dict(
+        operation='stunning-attack',
+        saveDcFormula='DC 10 + 1/2 your character level + your Wis modifier',
+        saveDcBase=10, saveDcHalfCharacterLevel=True, saveDcAbility='wis',
+        declaration='before the attack roll', requiresUnarmedDamage=True,
+        cannotStun=['construct', 'ooze', 'plant', 'undead', 'incorporeal',
+                    'immune-to-critical-hits']))
     feat('extra-turning', modifier('turning-uses-per-day', 4, stacking='sum'))
     feat('skill-focus', modifier('skill', 3, requires={'skillId': '$skillId'}))
     for key, stat, amount in [('weapon-focus', 'attack', 1), ('greater-weapon-focus', 'attack', 1),

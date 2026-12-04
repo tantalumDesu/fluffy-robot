@@ -1127,16 +1127,79 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   the resolver does not infer them from price. For staffs select `power_id` and provide the
   wielder's confirmed `staff_track` (spell list, ability, caster level) and feat choices. Use
   `preview_trigger` before `use_trigger`. Unsupported effect resolution requires `manual_outcome`;
-  timing beyond the immediate workflow is blocked. Staff UMD without a confirmed casting track
-  remains unresolved.
+  timing beyond the immediate workflow is blocked. Staffs also work under Use Magic Device without a
+  confirmed casting track: `use_trigger(..., umd_roll=(die, total))` resolves the DC 20 check, the
+  staff's own caster level floor applies, the wielder's own caster level may be supplied as a fact
+  via `staff_track=dict(casterLevel=...)`, and the save DC is recorded as uncomputed rather than
+  conjured; a natural 1 with failure locks that actor out of that staff for 24 hours.
 - **Potion, oil, or scroll:** `register_single_use_loot` creates one dose or one inscription.
   `single_use_plan` reports target/access blockers, action, provocation, potential ASF, and any
   caster-level check DC. `use_single` requires the confirmed outcome and explicit failure
-  consumption. This is not yet an automated scroll check, multi-inscription, or mishap engine.
+  consumption. For the automated check layer and multi-inscription scrolls use
+  `tools/scroll_inscriptions.py`: `register_scroll` puts several inscriptions on one physical scroll
+  (any scroll definition may be the shell), `scroll_entry_plan` plans one entry, and
+  `use_scroll_inscription` resolves the automated checks from caller-supplied (die, total) pairs —
+  the caster level check (DC = scroll CL + 1, natural 1 always fails) only when the user's CL is
+  lower, the DC 5 Wisdom mishap check on failure, the seven transcribed mishap outcomes
+  (caller-confirmed; the delayed-effect entry takes rolled hours), Use Magic Device list emulation
+  at DC 20 + scroll CL with the effective ability score at result − 15, and the 24-hour
+  actor-plus-item lock after a natural 1 with failure. Whether a failed or mishap activation
+  consumes the writing stays a confirmed ruling (`consume_on_failure`).
 - **Metamagic rods:** Resolve a held rod with `metamagic_rod_for`, pass its result to
   `plan_cast(..., metamagic_rod=...)`, then use `begin_rod_cast` to commit the slot, action, and
   daily rod use together. The rod feat modifies the cast but is not part of the preparation
   signature or slot surcharge.
+- **Delayed activation (downtime):** For a use whose spell casting time is longer than a current
+  turn, `begin_delayed_use` / `begin_delayed_trigger_use` (in `tools/item_delayed.py`) validate the
+  ordinary plan, reserve the resource untouched, and queue an `item-activation` deadline on the
+  campaign clock. Advance the clock (it stops at the deadline), then `complete_delayed_use` debits
+  the inscription or charges and applies the effect — the source-defined consumption phase — while
+  `interrupt_delayed_use` breaks the reservation with a confirmed consumption ruling. These are
+  downtime transactions; in-encounter long activation stays with the encounter's own adjudication.
+- **Item checkout:** `tools/item_checkout.py` lends an item from a keeper to a borrower as its own
+  transaction: `check_out_item` transfers custody and records a loan (optionally queueing an
+  `item-checkout-due` clock deadline), `check_in_item` returns the item and resolves the deadline,
+  and `overdue_loans` only lists what is past due — the clock never enforces a loan. Returned loans
+  remain in the record as history.
+- **Command-word powers (generic):** `command_word_plan` describes the activation — family timing
+  from the transcribed rules (rings: standard action, no provocation; armor, shields and weapons:
+  standard action, provoking; wondrous items: the caller confirms action and provocation from the
+  item's prose, since details vary item to item). `speak_command_word` commits it: position and rage
+  restrictions (BARBARIAN.txt) validate first, the encounter action is spent, and the instance
+  records an on/off toggle or a per-day use counter (`daily_limit` plus campaign `day_id`, mirroring
+  rod usage) with an idempotent attempt receipt. The engine manages the transaction only; each
+  power's world effect stays with typed consumers or the DM.
+- **Use-activated items:** No activation transaction exists in canon — the power works while the
+  item is used in its intended manner (rings work continually), so passives ride equipment
+  projection. `use_activated_guard` refuses a pack-stored item so callers cannot grant a passive
+  from storage.
+- **Named arms and armor abilities:** All special abilities (animated through spell storing) are
+  typed `combatProfile` payloads on the creation effects, priced as bonus equivalents, and
+  composable through the ordinary craft/loot flows. Defending's turn-start transfer reads
+  `defendingAcAllocation` from the instance state (bounded by the weapon's enhancement bonus, moving
+  attack/damage enhancement to AC); arrow catching exposes `deflectionVsRangedAc` in `itemDefenses`
+  and silences through its command-word toggle; activation powers (blinding, etherealness, glamered,
+  reflecting, undead controlling, dancing, animated) activate through the generic command-word
+  engine with their prose per-day limits as caller-confirmed `daily_limit` facts. Ki focus requires
+  a monk creator; spell storing requires a 12th-level creator. The remaining world effects are
+  visible payload shapes (`dance`, `storedSpell`, `kiFocus`, `returns`, brilliant energy's AC
+  interaction) for typed consumers to pick up — not yet automated.
+  - **Named specific arms and armor:** Every market row in
+    `magicItemCreation.pricing.specificItemsById` carries a prose-anchored `composition`. Grant one
+    with `register_magic_item(..., specific_id='flame-tongue')` or `register_specific_item(...)`:
+    the composition validates through the loot preview, and the definition carries the row's listed
+    market price (the canon sale basis — composed quotes that disagree are recorded as
+    `named-item-price-divergence`, never reconciled), the `specificItemId`, and the
+    `unwiredAbilityText` naming the powers no engine automates. Material pieces compose from the
+    typed materials with caller-attested base facts; composed definitions honor an attested
+    `masterwork` base fact. Four single-ammunition rows refuse until a single-instance base is
+    wired; the javelin of lightning registers manual-only.
+
+- **Cost-free grants:** `tools.magic_item_grants.register_magic_item` is the one no-purchase entry
+  point for adding magical loot or owned items: composed selections route to validated loot
+  registration, wands and staffs require explicit `charges`, doses and inscriptions require
+  `caster_level`, everything else (rings, rods, wondrous items) grants with optional `item_state` at
+  any location. Cursed loot keeps `grant_cursed_loot`; nothing touches a purse.
 
 Persist all returned states together. Immediate item uses record attempt IDs and reject duplicate
 completion. A successfully released spell uses the same effect catalogue as a cast from a spell
@@ -1206,11 +1269,20 @@ the reader, not as a worn or carried effect. The returned inventory and permanen
 persisted together. This does not by itself recalculate historical skill points or apply campaign
 rules for character advancement.
 
-Bag of Holding capacity and weight, and Boots of Speed's round budget, are structured reference
-profiles, not executable yet. Don't put items into a bag of holding via ordinary container custody
-or tick Boots of Speed as though it were an ordinary Haste cast. Striding and Springing projects its
-speed bonus before any applicable armor or load speed reduction, using the specific table or
-campaign fallback.
+Bag of Holding capacity and weight are a structured reference profile, not executable yet: don't put
+items into a bag of holding via ordinary container custody. Boots of Speed and winged boots are
+timed spell-equivalent powers: `use_wondrous_timed_power` (in `tools/magic_item_use.py`) validates
+that the boots are worn, spends the transcribed activation action (Boots of Speed: free; winged
+boots: caller-confirmed, the prose states none), tracks the daily budget on the instance — a pooled
+10 rounds per day, not necessarily consecutive, for Boots of Speed; three flights of up to 5 minutes
+each for winged boots — and returns the active effect. Feed it to `active_wondrous_effects` so the
+compared spell's full typed effect set (haste, fly without concentration) reaches the sheet until
+expiry. Don't tick Boots of Speed as though it were an ordinary Haste cast. Striding and Springing
+projects its speed bonus before any applicable armor or load speed reduction, using the specific
+table or campaign fallback. The other spell-equivalent gear types as worn grants and recorded
+profiles (manta ray cloak's polymorph exception with water adaptation, mantle/scarab spell
+resistance, winterlands and necklace adaptations); circlet blasts and the scarab's absorption stay
+caller-adjudicated via `blastProfile` and `scarabProfile`.
 
 ### DM loot and concealed item identities
 
@@ -1230,6 +1302,91 @@ universally reveal a curse: some descriptions require a later trigger. The suppl
 introduction gives Identify a 1% chance per caster level and Analyze Dweomer reveals the true
 nature. This helper does not roll discovery or execute the curse; use the source until item-specific
 triggers and identification are wired.
+
+## Campaign ledger and the DM layer
+
+`tools/campaign_ledger.py` owns the authoritative campaign state, separate from the player layer:
+player helpers receive explicit views and never the ledger. The ledger composes the ordinary helpers
+— item custody, concealment, the game clock — rather than duplicating them.
+
+- `new_campaign_ledger(day_id=0)` starts a campaign: party roster, the item-custody ledger,
+  identification records, XP awards, the rulings log, and one monotonic entry counter shared by
+  every record kind.
+- `add_party_member` / `remove_party_member` manage the roster. Leaving while still holding or
+  wearing gear refuses; pass `drop_location` (a world location) to drop everything carried or worn,
+  contents included. Owned items in tracked storage stay owned — transfer them deliberately.
+- `grant_item` grants any catalogue item through ordinary custody. Specific cursed items conceal by
+  default (`Unidentified item` unless an `apparent_name` is supplied); non-cursed items conceal only
+  when the DM names them. Canon: SPECIFIC CURSED ITEMS.txt's introduction — detect magic yields a
+  misleading aura.
+- `identify_item` adjudicates discovery per the corpus convention. Identify reveals a non-cursed
+  item outright (no failure chance is stated for non-cursed items, so it is a DM confirmation, not a
+  roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level
+  chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
+  with `save_failed=True` (failed, or unattended — unattended objects never save) or
+  `save_failed=False` (the save succeeded, nothing learned).
+- `purchase_for(core, ledger, actor_id, quantities_by_item_id)` buys catalogue units through the
+  ordinary purchase flow, funded from the buyer's purse in the shared custody ledger; each unit
+  lands in the buyer's carried custody as its own instance (quantities count catalogue units), and
+  the transaction is recorded with the granted instance IDs. Insufficient funds refuse exactly like
+  the standalone flow. `initial_generation` with `character_level` restricts to the
+  starting-equipment shortlist.
+- `sell_to(core, ledger, seller_id, merchant_id, instance_ids)` runs the standard merchant offer:
+  the sale credits the seller's purse and moves the instances to the merchant in one state, recorded
+  with each line's offer. Items with no sale basis (cursed loot included) refuse in the quote, per
+  the custody rules.
+- `adjust_purses(core, ledger, adjustments_cp, reason=...)` records confirmed treasure awards or
+  expenses outside a purchase or sale: a mapping of party member to a nonzero whole-copper delta
+  with the reason. The split is the DM's decision, recorded as made; negative deltas refuse when the
+  purse cannot cover them.
+- The ledger owns the campaign clock (game_time's elapsed-seconds state) as the single time
+  authority, and the passage of time is the DM's grant, never automatic: `campaign_day(ledger)`
+  derives the day from it, and every record stamps the day it happened.
+- `grant_time(ledger, unit, amount, reason=...)` grants a window of downtime in rounds, minutes,
+  hours, days, or weeks. DM fiat decides how much time has passed — never how long anything takes:
+  rule-owned durations (a crafting job's quoted work days, an activation's completion time) are
+  inviolable, and a grant covering less than an activity needs leaves it unfinished, not
+  accelerated; an activity interrupted by events resolves through its own rules (abandonment, the
+  activation interrupt), never through a shorter grant. A queued item activation stops the grant
+  where the clock reaches it (`elapsedSeconds` can be less than granted): resolve the due
+  activation, then grant the remainder. Every grant is recorded with its reason, granted versus
+  actually elapsed, and which deadlines stopped it. Day boundaries are not rests or recoveries.
+- `begin_delayed_activation` reserves a long scroll/oil/wand/staff activation on the ledger's clock
+  (party member, ordinary plan checks); `complete_delayed_activation` resolves a due one — debiting
+  the resource at the canon phase, applying typed spell effects or recording the confirmed table
+  outcome — and `interrupt_delayed_activation` breaks it with the caller-confirmed consumption. Each
+  step is recorded in the DM-side `activations` log.
+- The clock is outside any player, ready for a multi-user deployment: `player_campaign_view` is an
+  exact allowlist (day, party, own inventory rows, own XP) — the clock's state, the time-passage and
+  encounter and activation logs, and every other DM-side record never cross, and the only time fact
+  a player sees is the derived day (fictional calendar knowledge, not the mechanism). Every
+  clock-moving operation runs on the ledger and refuses a player view fail-closed
+  (`The campaign clock is DM-side`). Progression happens only in the guarded safe circumstances: an
+  encounter on the clock blocks grants and day moves (combat resolves in sync with the players),
+  queued activation deadlines stop a grant rather than being skipped, and every grant carries its
+  recorded reason.
+- `set_campaign_day(ledger, day_id, reason=...)` moves the campaign to a given day by fiat, keeping
+  the time of day; the day never moves backwards, it refuses while activations are queued so nothing
+  silently lapses, and it refuses while an encounter is active. Recorded like any other grant of
+  time.
+- Combat resolves on the same timeline the players experience: `open_encounter` opens initiative on
+  the campaign clock (settling due events first), `advance_encounter_turn` moves it turn by turn —
+  each round boundary is six seconds of the same clock — and `close_encounter` returns to downtime
+  at a DM-confirmed end time. The time-granting wrappers refuse while an encounter is open, so a
+  fight can never be skipped, fast-forwarded, or taken out of sync. The encounter object is
+  caller-held between turns (the engine's own convention); opened/closed encounters are logged
+  DM-side.
+- `award_xp` records per-member awards (positive whole numbers, party members only) and
+  `campaign_xp_totals` sums them; applying advancement stays with the character-advancement flow —
+  the ledger records, it does not advance levels.
+- `record_ruling` appends to the adjudication log with the campaign day: the campaign's memory of DM
+  rulings.
+- `player_campaign_view(core, ledger, actor_id)` is the whole player-side boundary: campaign day,
+  the party list, the actor's own allowlisted inventory rows (via `player_inventory`, concealed
+  identities hidden until revealed), and the actor's own XP total. Rulings, identification attempts,
+  other members' awards, and concealed true identities never cross it. This is a presentation
+  boundary, not authentication: a real deployment must keep the ledger server-side and authorize
+  reads.
 
 ## Cleric domains
 

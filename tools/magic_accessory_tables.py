@@ -331,11 +331,13 @@ def link_reference_accessories(catalogue, items, lines, source, slug):
 def activation_timing_catalog(lines, source):
     """Shared activation defaults; spell duration remains on the spell record."""
     dose_file, spell_file = 'POTIONS RINGS AND RODS.txt', 'SCROLLS STAVES AND WANDS.txt'
+    armor_file, weapon_file, wondrous_file = 'MAGICAL ARMOR.txt', 'MAGICAL WEAPONS.txt', 'WONDROUS ITEMS.txt'
 
     def anchor(file, prefix):
         line, = (i for i, text in enumerate(lines(file), 1) if text.startswith(prefix))
         return source(file, line=line)
 
+    ring_activation = anchor(dose_file, "Activation: Usually, a ring")
     return {
         'spell-trigger': dict(defaultAction='standard', longerTiming='use-spell-casting-time',
                               provokes=False, source=anchor(spell_file, 'Activation: Wands use'),
@@ -347,6 +349,23 @@ def activation_timing_catalog(lines, source):
                            completion='current-turn', provokes=True,
                            source=anchor(dose_file, 'Drinking a potion or using an oil'),
                            unconsciousSource=anchor(dose_file, 'A character can carefully administer')),
+        'command-word': dict(familyPoliciesById={
+            'ring': dict(defaultAction='standard', provokes=False, source=ring_activation),
+            'armor': dict(defaultAction='standard', provokes=True,
+                          source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
+            'shield': dict(defaultAction='standard', provokes=True,
+                           source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
+            'weapon': dict(defaultAction='standard', provokes=True,
+                           source=anchor(weapon_file, 'Activation: Usually a character benefits from a magic weapon')),
+            # Wondrous activation details vary from item to item, so the action
+            # and provocation are caller-confirmed prose facts, never defaults.
+            'wondrous': dict(defaultAction=None, provokes=None, requiresItemProse=True,
+                             source=anchor(wondrous_file, 'Activation: Usually use activated')),
+        }, source=ring_activation),
+        'use-activated': dict(activation='works-while-used-in-its-intended-manner',
+                              requiresItemProse=True, source=anchor(wondrous_file, 'Activation: Usually use activated'),
+                              ringContinualSource=ring_activation,
+                              rodVariationSource=anchor(dose_file, 'Activation: Details relating to rod use')),
     }
 
 
