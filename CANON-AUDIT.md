@@ -1350,6 +1350,37 @@ Recorded, not changed: the wildcard pointer conventions in `mechanics.rules`
 `*` placeholders (skill focus choices, masterwork tool coverage) are typed caller-choice
 conventions; `ownerId` fields on class-derived index rows hold class ids by established naming.
 
+### Source re-derivation sweep (2026-12-04)
+
+The five record families whose numbers no per-run check re-derived were swept with independent
+re-parsers (the `test_magic_item_fidelity` pattern: parse the canon tables fresh, diff against the
+stored records, and leave the checks in as drift guards in
+[`tools/test_source_rederivation.py`](tools/test_source_rederivation.py)). Every family came back
+faithful, with zero corrections:
+
+- **Class progression ladders (42 classes, 575 rows).** Every stored row — BAB and iterated attacks,
+  Fort/Ref/Will, the Special column, and the epic attack/save bonuses against EPIC SAVE AND ATTACK
+  BONUSES.txt's shared table — matches its class TXT table, as do all hit dice and skill-point
+  bases. The ×4 first-level skill multiplier is pinned to MULTICLASS CHARACTERS.txt's "characters
+  who begin their careers in that class" wording: base classes and NPC classes qualify; prestige and
+  epic classes carry no multiplier.
+- **Diseases and poisons (44 records).** Every DC, incubation, damage line, delivery vector, price,
+  creation DC, note number and footnote text, and each disease's description (contained in its
+  Types-of-Diseases paragraph) matches SPECIAL ABILITIES.txt's tables.
+- **Spell list membership (611 spells).** Every `Class Spell Level` tag, the derived listId/level
+  pairs, and every `Domain:` level (including comma-separated and empty forms) re-derives exactly
+  from the SPELLBOOK.txt blocks.
+- **Skill headings (36 skills).** Key ability, trained-only, and armor-check-penalty flags all match
+  the SKILLS.txt heading annotations.
+- **Shared rules (51 records).** Every anchor resolves in its cited file (line in range, heading
+  present, cited table heading exists), and the typed bonus-spell table's 23 rows — score ranges,
+  modifiers, per-level bonus spells, and the canCast flag — re-derive from RULES.txt's table.
+
+Recorded, not changed: `mechanics.rules` `name` fields are engine labels ("Character Advancement",
+"Favourable and Unfavourable Conditions" beside FAVORABLE AND UNFAVORABLE CONDITIONS in prose), not
+prose quotes — only the anchors and typed tables are checked; creature raw stat blocks stay
+confirm-gated by design and are not re-derived.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

@@ -402,3 +402,15 @@ verification of the present.
   audit_core guard so class-ability spell targets can never dangle silently again.
 - Closed the last provenance gap: every domain now stamps its DOMAINS.txt heading line and
   source_audit re-derives each granted power from its own block (39 compared). 950 tests OK.
+
+## Source re-derivation sweep (2026-12-04)
+
+- The five record families with no per-run re-derivation were swept with independent TXT re-parsers,
+  all faithful with zero corrections: class progression ladders (42 classes, 575 rows:
+  BAB/attacks/saves/special, epic bonuses, hit dice, skill points), diseases and poisons (44
+  records: DCs, incubation, damage, delivery, prices, notes, descriptions), spell list membership
+  (611 spells: Class Spell Level tags, listId/level pairs, domain levels), skill headings (36
+  skills: key ability, trained-only, armor-check flags), and shared rules (51 anchors plus the
+  23-row bonus-spell table). See the dated subsection in CANON-AUDIT.md.
+- The re-derivation checks now live on as drift guards in `tools/test_source_rederivation.py` —
+  parser regressions, canon edits, and carried-over data drift surface on every run. 956 tests OK.
