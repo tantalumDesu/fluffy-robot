@@ -1,0 +1,574 @@
+FEY
+
+A fey is a creature with supernatural abilities and connections to nature or to some other force or place. Fey are usually human-shaped.
+Features
+
+A fey has the following features.
+
+    6-sided Hit Dice.
+    Base attack bonus equal to 1/2 total Hit Dice (as wizard).
+    Good Reflex and Will saves.
+    Skill points equal to (6 + Int modifier, minimum 1) per Hit Die, with quadruple skill points for the first Hit Die.
+
+Traits
+
+A fey possesses the following traits (unless otherwise noted in a creature’s entry).
+
+    Low-light vision.
+    Proficient with all simple weapons and any weapons mentioned in its entry.
+    Proficient with whatever type of armor (light, medium, or heavy) that it is described as wearing, as well as all lighter types. Fey not indicated as wearing armor are not proficient with armor. Fey are proficient with shields if they are proficient with any form of armor.
+    Fey eat, sleep, and breathe.
+
+DRYAD
+Size/Type: 	Medium Fey
+Hit Dice: 	4d6 (14 hp)
+Initiative: 	+4
+Speed: 	30 ft. (6 squares)
+Armor Class: 	17 (+4 Dex, +3 natural), touch 14, flat-footed 13
+Base Attack/Grapple: 	+2/+2
+Attack: 	Dagger +6 melee (1d4/19–20) or masterwork longbow +7 ranged (1d8/x3)
+Full Attack: 	Dagger +6 melee (1d4/19–20) or masterwork longbow +7 ranged (1d8/x3)
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Spell-like abilities
+Special Qualities: 	Damage reduction 5/cold iron, tree dependent, wild empathy
+Saves: 	Fort +3, Ref +8, Will +6
+Abilities: 	Str 10, Dex 19, Con 11, Int 14, Wis 15, Cha 18
+Skills: 	Escape Artist +11, Handle Animal +11, Hide +11, Knowledge (nature) +11, Listen +9, Move Silently +11, Ride +6, Spot +9, Survival +9, Use Rope +4 (+6 with bindings)
+Feats: 	Great Fortitude, Weapon Finesse
+Environment: 	Temperate forests
+Organization: 	Solitary or grove (4–7)
+Challenge Rating: 	3
+Treasure: 	Standard
+Alignment: 	Usually chaotic good
+Advancement: 	By character class
+Level Adjustment: 	—
+
+A dryad’s delicate features are much like a female elf ’s, though her flesh is like bark or fine wood, and her hair is like a canopy of leaves that changes color with the seasons.
+
+Although they are generally solitary, up to seven dryads have been encountered in one place on rare occasions.
+
+Dryads speak Common, Elven, and Sylvan.
+COMBAT
+
+Shy, intelligent, and resolute, dryads are as elusive as they are alluring—they avoid physical combat and are rarely seen unless they wish to be. If threatened, or in need of an ally, a dryad uses charm person or suggestion, attempting to gain control of the attacker(s) who could help the most against the rest. Any attack on her tree, however, provokes the dryad into a frenzied defense.
+
+Spell-Like Abilities: At will—entangle (DC 13), speak with plants, tree shape; 3/day— charm person (DC 13), deep slumber (DC 15), tree stride; 1/day—suggestion (DC 15). Caster level 6th. The save DCs are Wisdom-based.
+
+Tree Dependent (Su): Each dryad is mystically bound to a single, enormous oak tree and must never stray more than 300 yards from it. Any who do become ill and die within 4d6 hours. A dryad’s oak does not radiate magic.
+
+Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that the dryad has a +6 racial bonus on the check. 
+
+
+GRIG
+Size/Type: 	Tiny Fey
+Hit Dice: 	1/2 d6+1 (2 hp)
+Initiative: 	+4
+Speed: 	20 ft. (4 squares), fly 40 ft. (poor)
+Armor Class: 	18 (+2 size, +4 Dex, +2 natural), touch 16, flat-footed 16
+Base Attack/Grapple: 	+0/–11
+Attack: 	Short Sword +6 melee (1d3–3/19–20) or longbow +6 ranged (1d4–3/x3)
+Full Attack: 	Short Sword +6 melee (1d3–3/19–20) or longbow +6 ranged (1d4–3/x3)
+Space/Reach: 	2-1/2 ft./0 ft.
+Special Attacks: 	Spell-like abilities, fiddle
+Special Qualities: 	Damage reduction 5/cold iron, low-light vision, spell resistance 17
+Saves: 	Fort +1, Ref +6, Will +3
+Abilities: 	Str 5, Dex 18, Con 13, Int 10, Wis 13, Cha 14
+Skills: 	Craft (any one) +4, Escape Artist +8, Hide +16 +18, Jump +3, Listen +3, Move Silently +8 +10*, Perform (string instruments) +6, Search +2, Spot +3
+Feats: 	DodgeB, Stealthy, Weapon FinesseB
+Environment: 	Temperate forests
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	1
+Treasure: 	No coins; 50% goods; 50% items
+Alignment: 	Always neutral good
+Advancement: 	1–3 HD (Tiny)
+Level Adjustment: 	+3
+
+Grigs can leap great distances. They have light blue skin, forest-green hair, and brown hairy legs, and usually wear tunics or brightly colored vests with buttons made from tiny gems. A grig stands 1-1/2 feet tall and weighs about 1 pound.
+
+Grigs speak Sylvan. Some also speak Common.
+COMBAT
+
+Grigs are fierce by sprite standards, attacking opponents fearlessly with bow and dagger.
+
+Spell-Like Abilities: 3/day—disguise self, entangle (DC 13), invisibility (self only), pyrotechnics (DC 14), ventriloquism (DC 13). Caster level 9th. The save DCs are Charisma-based.
+
+Fiddle (Su): One grig in each band carries a tiny, grig-sized fiddle. When the fiddler plays, any nonsprite within 30 feet of the instrument must succeed on a DC 12 Will save or be affected as though by irresistible dance for as long as the playing continues. The save DC is Charisma-based.
+
+Skills: Grigs have a +8 racial bonus on Jump checks. *They also have a +5 racial bonus on Move Silently checks in a forest setting. 
+
+
+HOARY HUNTER
+Size/Type: 	Medium Fey (Cold)
+Hit Dice: 	46d6+598 (759 hp)
+Initiative: 	+19 (+11 Dex, +8 Superior Initiative)
+Speed: 	30 ft.
+Armor Class: 	46 (+11 Dex, +15 insight, +10 natural), touch 36, flat-footed 20
+Base Attack/Grapple: 	+23/+37
+Attack: 	+6 keen longsword of binding +46 (1d8+27/17-20 plus 1d6 plus binding) melee
+Full Attack: 	+6 keen longsword of binding +46/+41/+36/+31 (1d8+27/17–20 plus 1d6 plus binding) melee
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Spell-like abilities
+Special Qualities: 	Cold immunity, fire vulnerability, SR 36, DR 10/epic and cold iron
+Saves: 	Fort +28, Ref +36, Will +31
+Abilities: 	Str 38, Dex 33, Con 36, Int 21, Wis 23, Cha 26
+Skills: 	Diplomacy +14, Hide +60, Intimidate +57, Knowledge (geography, nature) +54, Listen +55, Move Silently +60, Ride +60, Search +54, Sense Motive +55, Spot +55, Survival +55
+Feats: 	Blind Fight, Cleave, Dire Charge, Epic Weapon Focus (longsword), Great Cleave, Improved Critical (longsword), Improved Initiative, Mounted Combat, Overwhelming Critical (longsword), Power Attack, Ride-by Attack, Spirited Charge, Superior Initiative, Track, Trample, Weapon Focus (longsword)
+Environment: 	Any cold
+Organization: 	Solitary or company (2–5)
+Challenge Rating: 	25
+Treasure: 	None
+Alignment: 	Always neutral evil
+Advancement: 	47+ HD (Medium)
+Level Adjustment: 	—
+
+A hoary hunter’s natural weapons are treated as epic for the purpose of overcoming damage reduction.
+COMBAT
+
+A critical hit (or the blow that would kill or render a foe unconscious) from the hoary hunter’s blade does not wound the hunter’s prey. Instead, the victim is bodily transported as per a soul bind spell heightened to 16th level (DC 30) into a diamond at the end of the sword’s hilt.
+
+Spell-Like At will—discern location, true strike, fog cloud, hold monster, plane shift; 3/day—dimensional anchor, dominate monster, greater dispel magic; 1/day—mage's disjunction, contingent recall and resurrection*. Caster level 23rd; save DC 18 + spell level. *Contingent recall and resurrection is a variation on an epic spell. When slain, the hoary hunter is actually transported, with its mount, back to the fey realm, where it is resurrected. The only way to truly slay the hoary hunter is to defeat it in its home realm after this epic spell has been exhausted for the day.
+Hoary Steed
+	Hoary Steed
+Size/Type: 	Medium Fey (Cold)
+Hit Dice: 	12d10+36 (102 hp hp)
+Initiative: 	+8 (+4 Dex, +4 Improved Initiative)
+Speed: 	40 ft., fly 90 ft. (good)
+Armor Class: 	23 (–1 size, +4 Dex, +10 natural), touch 13, flat-footed 17
+Base Attack/Grapple: 	+12/+22
+Attack: 	—
+Full Attack: 	2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee
+Space/Reach: 	10 ft./5 ft.
+Special Attacks: 	
+Special Qualities: 	Cold immunity, fire vulnerability, air walk, astral projection and etherealness, magic circle against good, misty breath, SR 20, DR 5/magic and cold iron, immunities
+Saves: 	Fort +11, Ref +12, Will +5
+Abilities: 	Str 22, Dex 18, Con 17, Int 6, Wis 13, Cha 14
+Skills: 	Jump +10, Listen +8, Spot +13
+Feats: 	Alertness, Endurance, Flyby Attack, Improved Initiative, Multiattack
+Environment: 	Any cold
+Organization: 	Solitary (with rider)
+Challenge Rating: 	9
+Treasure: 	None
+Alignment: 	Always neutral evil
+Advancement: 	13–24 HD (Large); 25–36 HD (Huge)
+Level Adjustment: 	—
+
+A hoary steed’s natural weapons are treated as magic for the purpose of overcoming damage reduction.
+Combat
+
+Air Walk (Su): A hoary steed can ride through the air as well as on the ground, as though affected by a permanent air walk spell.
+
+Astral Projection and Etherealness (Su): These abilities function just like the spells of the same names as cast by a 20th-level caster.
+
+Magic Circle Against Good (Su): This ability continuously duplicates the effects of the spell. A hoary steed cannot suppress this ability.
+
+Misty Breath (Su): The breath of a hoary steed functions like a constant obscuring mist spell.
+
+Immunities (Ex): A hoary steed is immune to all charm and hold spells or abilities. 
+
+
+LESHAY
+Size/Type: 	Medium Fey
+Hit Dice: 	50d6+650 (825 hp)
+Initiative: 	+21 (+17 Dex, +4 Improved Initiative)
+Speed: 	40 ft.
+Armor Class: 	52 (+17 Dex, +20 insight, +5 natural armor), touch 47, flat-footed 15
+Base Attack/Grapple: 	+25/+30
+Attack: 	+10 keen brilliant energy bastard sword +53 (1d10+15/17-20) melee
+Full Attack: 	2 +10 keen brilliant energy bastard swords +53/+48/+43/+38 (1d10+15/17-20) melee
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Gaze, spell-like abilities, leShay weapons
+Special Qualities: 	Superior two-weapon fighting, DR 15/epic and cold iron, elf traits, immune to poison and disease, low-light vision, SR 42, fast healing 10
+Saves: 	Fort +29, Ref +44, Will +35
+Abilities: 	Str 21, Dex 45, Con 37, Int 33, Wis 23, Cha 47
+Skills: 	Bluff +71, Concentration +66, Diplomacy +77, Disguise +71, Escape Artist +70, Gather Information +24, Hide +70, Intimidate +24, Jump +5, Knowledge (local, nature) +59, Listen +59, Move Silently +70, Search +59, Speak Language (any five), Spot +59
+Feats: 	Blind Fight, Blinding Speed, Cleave, Dodge, Expertise, Improved Critical (leShay weapon), Improved Initiative, Iron Will, Mobility, Polyglot, Power Attack, Quick Draw, Spell Stowaway (heal), Spring Attack, Weapon Finesse, Weapon Focus (leShay weapon), Whirlwind Attack
+Environment: 	Any
+Organization: 	Solitary
+Challenge Rating: 	28
+Treasure: 	Standard
+Alignment: 	Any
+Advancement: 	None
+Level Adjustment: 	—
+
+A leshay’s natural weapons are treated as epic for the purpose of overcoming damage reduction.
+COMBAT
+
+Spell-Like At will—disguise self, detect thoughts, displacement, freedom, greater dispel magic, heal, greater invisibility, knock, speak with plants, spell turning, greater teleport], water breathing. Caster level 28th; save DC 28 + spell level. The DCs are Charisma-based.
+
+LeShay Weapons (Su): Each leShay carries two personal melee weapons that he or she manifests from his or her own life essence. The weapon can change form as he or she shifts from class to class, typically appearing as a bastard sword (one in each hand). When not in combat, the weapons simply do not exist, but leShay can “draw” their weapons from nowhere as a free action. LeShay weapons are considered light weapons for a leShay, regardless of their size.
+
+Superior Two-Weapon Fighting (Ex): A leShay fights with a leShay weapon in each hand. Because these weapons are extensions of its own body, the leShay does not take an attack or Damage penalty for attacking with two weapons.
+
+Gaze (Su): All creatures within 30 feet who meet the gaze of a leShay become affected as if by charm monster. A Will save (DC 53) negates the effect. Each opponent within range of a gaze attack must attempt a saving throw each round at the beginning of his or her turn in the initiative order. A leShay can also actively gaze as an attack action by choosing a target within range, who must then attempt a saving throw. LeShay are immune to their own gaze. The DC is Charisma-based.
+
+Elf Traits: Immune to magic sleep spells and effects; +2 racial bonus on Will saves against enchantment spells or effects; low-light vision (can see twice as far as a human in low-light conditions); entitled to a Search check when within 5 feet of a secret or concealed door as though actively looking for it; Martial Weapon Proficiency (composite longbow, composite shortbow, longbow, longsword, and rapier) as bonus feats; +2 racial bonus on Listen, Spot, and Search checks (already figured into the statistics given above). 
+
+
+NIXIE
+Size/Type: 	Small Fey (Aquatic)
+Hit Dice: 	1d6 (3 hp)
+Initiative: 	+3
+Speed: 	20 ft. (4 squares), swim 30 ft.
+Armor Class: 	14 (+1 size, +3 Dex), touch 14, flat-footed 11
+Base Attack/Grapple: 	+0/–6
+Attack: 	Short Sword +4 melee (1d4–2/19–20) or light crossbow +4 ranged (1d6/19–20)
+Full Attack: 	Short Sword +4 melee (1d4–2/19–20) or light crossbow +4 ranged (1d6/19–20)
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Charm person
+Special Qualities: 	Amphibious, damage reduction 5/cold iron, low-light vision, spell resistance 16, water breathing, wild empathy
+Saves: 	Fort +0, Ref +5, Will +3
+Abilities: 	Str 7, Dex 16, Con 11, Int 12, Wis 13, Cha 18
+Skills: 	Bluff +8, Craft (any one) +5, Escape Artist +6, Handle Animal +8, Hide +7*, Listen +6 +8, Perform (sing) +7, Search +3, Sense Motive +5, Spot +6 +8, Swim +6
+Feats: 	DodgeB, Alertness, Weapon FinesseB
+Environment: 	Temperate aquatic
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	1
+Treasure: 	No coins; 50% goods (metal or stone only); 50% items (no scrolls)
+Alignment: 	Always neutral
+Advancement: 	2–3 HD (Small)
+Level Adjustment: 	+3
+
+Most nixies are slim and comely, with lightly scaled, pale green skin and dark green hair. Females often twine shells and pearl strings in their hair and dress in wraps woven from colorful seaweed. Males wear loincloths of the same materials. Nixies prefer not to leave their lakes.
+
+A nixie stands about 4 feet tall and weighs about 45 pounds.
+
+Nixies speak Aquan and Sylvan. Some also speak Common.
+COMBAT
+
+Nixies rely on their charm person ability to deter enemies, entering combat only to protect themselves and their territory.
+
+Charm Person (Sp): A nixie can use charm person three times per day as the spell (caster level 4th). Those affected must succeed on a DC 15 Will save or be charmed for 24 hours. Most charmed creatures are used to perform heavy labor, guard duty, and other onerous tasks for the nixie community. Shortly before the effect wears off, the nixie escorts the charmed creature away and orders it to keep walking. The save DC is Charisma-based.
+
+Amphibious (Ex): Although nixies are aquatic, they can survive indefinitely on land.
+
+Water Breathing (Sp): Once per day a nixie can use water breathing as the spell (caster level 12th). Nixies usually bestow this effect on those they have charmed.
+
+Wild Empathy (Ex): This ability works like the druid’s wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
+
+Skills: A nixie has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. *Nixies have a +5 racial bonus on Hide checks when in the water. 
+
+
+NYMPH
+Size/Type: 	Medium Fey
+Hit Dice: 	6d6+6 (27 hp)
+Initiative: 	+3
+Speed: 	30 ft. (6 squares), swim 20 ft.
+Armor Class: 	17 (+3 Dex, +4 deflection), touch 17, flat-footed 14
+Base Attack/Grapple: 	+3/+3
+Attack: 	Dagger +6 melee (1d4/19–20)
+Full Attack: 	Dagger +6 melee (1d4/19–20)
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Blinding beauty, spells, spell-like abilities, stunning glance
+Special Qualities: 	Damage reduction 10/cold iron, low-light vision, unearthly grace, wild empathy
+Saves: 	Fort +7, Ref +12, Will +12
+Abilities: 	Str 10, Dex 17, Con 12, Int 16, Wis 17, Cha 19
+Skills: 	Concentration +10, Diplomacy +6, Escape Artist +12, Handle Animal +13, Heal +12, Hide +12, Listen +12, Move Silently +12, Ride +5, Sense Motive +12, Spot +12, Swim +8, Use Rope +3 (+5 with bindings)
+Feats: 	Combat Casting, Dodge, Weapon Finesse
+Environment: 	Temperate forests
+Organization: 	Solitary
+Challenge Rating: 	7
+Treasure: 	Standard
+Alignment: 	Usually chaotic good
+Advancement: 	7–12 HD (Medium)
+Level Adjustment: 	+7
+
+A nymph is about the height and weight of a female elf.
+
+Nymphs speak Sylvan and Common.
+COMBAT
+
+Blinding Beauty (Su): This ability affects all humanoids within 30 feet of a nymph. Those who look directly at a nymph must succeed on a DC 17 Fortitude save or be blinded permanently as though by the blindness spell. A nymph can suppress or resume this ability as a free action.
+
+The save DC is Charisma-based.
+
+Spell-Like Abilities: 1/day—dimension door. Caster level 7th.
+
+Spells: A nymph casts divine spells as a 7th-level druid.
+
+Typical Druid Spells Prepared (6/5/4/3/1, save DC 13 + spell level): 0—cure minor wounds, detect magic, flare, guidance, light, resistance; 1st—calm animals, cure light wounds, entangle, longstrider, speak with animals; 2nd—barkskin, heat metal, lesser restoration, tree shape; 3rd— call lightning, cure moderate wounds, protection from energy; 4th—rusting grasp.
+
+Stunning Glance (Su): As a standard action, a wrathful nymph can stun a creature within 30 feet with a look. The target creature must succeed on a DC 17 Fortitude save or be stunned for 2d4 rounds. The save DC is Charisma-based.
+
+Unearthly Grace (Su): A nymph adds her Charisma modifier as a bonus on all her saving throws, and as a deflection bonus to her Armor Class. (The statistics block already reflects these bonuses).
+
+Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a nymph has a +6 racial bonus on the check.
+
+Skills: A nymph has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. She can always choose to take 10 on a Swim check, even if distracted or endangered. She can use the run action while swimming, provided she swims in a straight line. 
+
+
+Pixie
+Size/Type: 	Small Fey
+Hit Dice: 	1d6 (3 hp)
+Initiative: 	+4
+Speed: 	20 ft. (4 squares), fly 60 ft. (good)
+Armor Class: 	16 (+1 size, +4 Dex, +1 natural), touch 15, flat-footed 12
+Base Attack/Grapple: 	+0/–6
+Attack: 	Short Sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/x3)
+Full Attack: 	Short Sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2)/x3
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Spell-like abilities, special arrows
+Special Qualities: 	Damage reduction 10/cold iron, greater invisibility, low-light vision, spell resistance 15
+Saves: 	Fort +0, Ref +6, Will +4
+Abilities: 	Str 7, Dex 18, Con 11, Int 16, Wis 15, Cha 16
+Skills: 	Bluff +7, Concentration +4, Escape Artist +8, Hide +8, Listen +8 +10, Move Silently +8, Ride +8, Search +9, Sense Motive +6, Spot +8 +10
+Feats: 	Alertness, DodgeB, Weapon FinesseB
+Environment: 	Temperate forests
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	4 (5 with irresistible dance)
+Treasure: 	No coins; 50% goods; 50% items
+Alignment: 	Always neutral good
+Advancement: 	2–3 HD (Small)
+Level Adjustment: 	+4 (+6 with irresistible dance)
+
+Pixies wear bright clothing, often including a cap and shoes with curled and pointed toes.
+
+A pixie stands about 2-1/2 feet tall and weighs about 30 pounds.
+
+Pixies speak Sylvan and Common, and may know other languages as well.
+COMBAT
+
+The normally carefree pixies ferociously attack evil creatures and unwanted intruders. They take full advantage of their invisibility and other abilities to harass and drive away opponents.
+
+Greater Invisibility (Su): A pixie remains invisible even when it attacks. This ability is constant, but the pixie can suppress or resume it as a free action.
+
+Spell-Like Abilities: 1/day—lesser confusion (DC 14), dancing lights, detect chaos, detect good, detect evil, detect law, detect thoughts (DC 15), dispel magic, entangle (DC 14), permanent image (DC 19; visual and auditory elements only), polymorph (self only). Caster level 8th. The save DCs are Charisma-based.
+
+One pixie in ten can use irresistible dance (caster level 8th) once per day.
+
+Special Arrows (Ex): Pixies sometimes employ arrows that deal no damage but can erase memory or put a creature to sleep.
+
+Memory Loss: An opponent struck by this arrow must succeed on a DC 15 Will save or lose all memory. The save DC is Charisma-based and includes a +2 racial bonus. The subject retains skills, languages, and class abilities but forgets everything else until he or she receives a heal spell or memory restoration with limited wish, wish, or miracle.
+
+Sleep: Any opponent struck by this arrow, regardless of Hit Dice, must succeed on a DC 15 Fortitude save or be affected as though by a sleep spell. The save DC is Charisma-based and includes a +2 racial bonus.
+Pixies as Characters
+
+A pixie character exchanges its 1 HD of fey for its first class level.
+
+Pixie characters possess the following racial traits.
+
+    –4 Strength, +8 Dexterity, +6 Intelligence, +4 Wisdom, +6 Charisma.
+    Small size. +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
+    A pixie’s base land speed is 20 feet. It also has a fly speed of 60 feet (good).
+    Low-light vision.
+    Skills: Pixies have a +2 racial bonus on Listen, Search, and Spot checks.
+    Racial Feats: A pixie receives Dodge as a bonus feat.
+    +1 natural armor bonus.
+    Special Attacks (see above): Spell-like abilities.
+    Special Qualities (see above): Damage reduction 10/cold iron, greater invisibility, spell resistance equal to 15 + class levels.
+    Automatic Languages: Common, Sylvan. Bonus Languages: Elven, Gnome, Halfling.
+    Favored Class: Sorcerer.
+    Level adjustment +4 (+6 if the pixie can use irresistible dance).
+
+
+SATYR
+Size/Type: 	Medium Fey
+Hit Dice: 	5d6+5 (22 hp)
+Initiative: 	+1
+Speed: 	40 ft. (8 squares)
+Armor Class: 	15 (+1 Dex, +4 natural), touch 11, flat-footed 14
+Base Attack/Grapple: 	+2/+2
+Attack: 	Head butt +2 melee (1d6) or Shortbow +3 ranged (1d6/x3)
+Full Attack: 	Head butt +2 melee (1d6) and dagger –3 melee (1d4/19–20); or Shortbow +3 ranged (1d6/x3)
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Pipes
+Special Qualities: 	Damage reduction 5/cold iron, low-light vision
+Saves: 	Fort +2, Ref +5, Will +5
+Abilities: 	Str 10, Dex 13, Con 12, Int 12, Wis 13, Cha 13
+Skills: 	Bluff +9, Diplomacy +3, Disguise +1 (+3 acting), Hide +13, Intimidate +3, Knowledge (nature) +9, Listen +15, Move Silently +13, Perform (wind instruments) +9, Spot +15, Survival +1 (+3 aboveground)
+Feats: 	AlertnessB, Dodge, Mobility
+Environment: 	Temperate forests
+Organization: 	Solitary, pair, band (3–5), or troop (6–11)
+Challenge Rating: 	2 (without pipes) or 4 (with pipes)
+Treasure: 	Standard
+Alignment: 	Usually chaotic neutral
+Advancement: 	6–10 HD (Medium)
+Level Adjustment: 	+2
+
+A satyr’s hair is red or chestnut brown, while its hooves and horns are jet black. A satyr is about as tall and heavy as a half-elf.
+
+Satyrs speak Sylvan, and most also speak Common.
+COMBAT
+
+The keen senses of a satyr make it almost impossible to surprise one in the wild. Conversely, with their own natural grace and agility, satyrs can sneak up on travelers who are not carefully watching the surrounding wilderness. Once engaged in battle, an unarmed satyr attacks with a powerful head butt. A satyr expecting trouble is likely to be armed with a bow and a [[SRD:Dagger (SRD Weapon)|Dagger]] and typically looses arrows from hiding, weakening an enemy before closing.
+
+Pipes (Su): Satyrs can play a variety of magical tunes on their pan pipes. Usually, only one satyr in a group carries pipes. When it plays, all creatures within a 60-foot spread (except satyrs) must succeed on a DC 13 Will save or be affected by charm person, sleep, or fear (caster level 10th; the satyr chooses the tune and its effect).
+
+In the hands of other beings, these pipes have no special powers. A creature that successfully saves against any of the pipe’s effects cannot be affected by the same set of pipes for 24 hours. The save DC is Charisma-based.
+
+Skills: Satyrs have a +4 racial bonus on Hide, Listen, Move Silently, Perform, and Spot checks.
+SATYRS AS CHARACTERS
+
+Satyr characters possess the following racial traits.
+
+    +2 Dexterity, +2 Constitution, +2 Intelligence, +2 Wisdom, +2 Charisma.
+    Medium size.
+    Type: Fey.
+    A satyr’s base land speed is 40 feet.
+    Low-light vision.
+    Racial Hit Dice: A satyr begins with five levels of fey, which provide 5d8 Hit Dice, a base attack bonus of +2, and base saving throw bonuses of Fort +1, Ref +4, and Will +4.
+    Racial Skills: A satyr’s fey levels give it skill points equal to 8 x (6 + Int modifier). Its class skills are Bluff, Hide, Knowledge (nature), Listen, Move Silently, Perform, and Spot. Satyrs have a +4 racial bonus on Hide, Listen, Move Silently, Perform, and Spot checks.
+    Racial Feats: A satyr’s fey levels give it two feats. A satyr receives Alertness as a bonus feat.
+    +4 natural armor bonus.
+    Natural Weapons: Head butt (1d6).
+    Special Attacks (see above): Pipes.
+    Special Qualities (see above): Damage reduction 5/cold iron.
+    Automatic Languages: Sylvan. Bonus Languages: Common, Elven, Gnome.
+    Favored Class: Bard.
+    Level adjustment +2.
+
+
+SPRITE
+
+Sprites are reclusive fey. They go out of their way to fight evil and ugliness and to protect their homelands. Combat
+
+Sprites fight their opponents with spell-like abilities and pintsized weaponry. They prefer ambushes and other trickery over direct confrontation.
+
+Skills: All sprites have a +2 racial bonus on Search, Spot, and Listen checks. 
+
+
+GRIG
+Size/Type: 	Tiny Fey
+Hit Dice: 	1/2 d6+1 (2 hp)
+Initiative: 	+4
+Speed: 	20 ft. (4 squares), fly 40 ft. (poor)
+Armor Class: 	18 (+2 size, +4 Dex, +2 natural), touch 16, flat-footed 16
+Base Attack/Grapple: 	+0/–11
+Attack: 	Short Sword +6 melee (1d3–3/19–20) or longbow +6 ranged (1d4–3/x3)
+Full Attack: 	Short Sword +6 melee (1d3–3/19–20) or longbow +6 ranged (1d4–3/x3)
+Space/Reach: 	2-1/2 ft./0 ft.
+Special Attacks: 	Spell-like abilities, fiddle
+Special Qualities: 	Damage reduction 5/cold iron, low-light vision, spell resistance 17
+Saves: 	Fort +1, Ref +6, Will +3
+Abilities: 	Str 5, Dex 18, Con 13, Int 10, Wis 13, Cha 14
+Skills: 	Craft (any one) +4, Escape Artist +8, Hide +16 +18, Jump +3, Listen +3, Move Silently +8 +10*, Perform (string instruments) +6, Search +2, Spot +3
+Feats: 	DodgeB, Stealthy, Weapon FinesseB
+Environment: 	Temperate forests
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	1
+Treasure: 	No coins; 50% goods; 50% items
+Alignment: 	Always neutral good
+Advancement: 	1–3 HD (Tiny)
+Level Adjustment: 	+3
+
+Grigs can leap great distances. They have light blue skin, forest-green hair, and brown hairy legs, and usually wear tunics or brightly colored vests with buttons made from tiny gems. A grig stands 1-1/2 feet tall and weighs about 1 pound.
+
+Grigs speak Sylvan. Some also speak Common.
+COMBAT
+
+Grigs are fierce by sprite standards, attacking opponents fearlessly with bow and dagger.
+
+Spell-Like Abilities: 3/day—disguise self, entangle (DC 13), invisibility (self only), pyrotechnics (DC 14), ventriloquism (DC 13). Caster level 9th. The save DCs are Charisma-based.
+
+Fiddle (Su): One grig in each band carries a tiny, grig-sized fiddle. When the fiddler plays, any nonsprite within 30 feet of the instrument must succeed on a DC 12 Will save or be affected as though by irresistible dance for as long as the playing continues. The save DC is Charisma-based.
+
+Skills: Grigs have a +8 racial bonus on Jump checks. *They also have a +5 racial bonus on Move Silently checks in a forest setting. 
+
+
+NIXIE
+Size/Type: 	Small Fey (Aquatic)
+Hit Dice: 	1d6 (3 hp)
+Initiative: 	+3
+Speed: 	20 ft. (4 squares), swim 30 ft.
+Armor Class: 	14 (+1 size, +3 Dex), touch 14, flat-footed 11
+Base Attack/Grapple: 	+0/–6
+Attack: 	Short Sword +4 melee (1d4–2/19–20) or light crossbow +4 ranged (1d6/19–20)
+Full Attack: 	Short Sword +4 melee (1d4–2/19–20) or light crossbow +4 ranged (1d6/19–20)
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Charm person
+Special Qualities: 	Amphibious, damage reduction 5/cold iron, low-light vision, spell resistance 16, water breathing, wild empathy
+Saves: 	Fort +0, Ref +5, Will +3
+Abilities: 	Str 7, Dex 16, Con 11, Int 12, Wis 13, Cha 18
+Skills: 	Bluff +8, Craft (any one) +5, Escape Artist +6, Handle Animal +8, Hide +7*, Listen +6 +8, Perform (sing) +7, Search +3, Sense Motive +5, Spot +6 +8, Swim +6
+Feats: 	DodgeB, Alertness, Weapon FinesseB
+Environment: 	Temperate aquatic
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	1
+Treasure: 	No coins; 50% goods (metal or stone only); 50% items (no scrolls)
+Alignment: 	Always neutral
+Advancement: 	2–3 HD (Small)
+Level Adjustment: 	+3
+
+Most nixies are slim and comely, with lightly scaled, pale green skin and dark green hair. Females often twine shells and pearl strings in their hair and dress in wraps woven from colorful seaweed. Males wear loincloths of the same materials. Nixies prefer not to leave their lakes.
+
+A nixie stands about 4 feet tall and weighs about 45 pounds.
+
+Nixies speak Aquan and Sylvan. Some also speak Common.
+COMBAT
+
+Nixies rely on their charm person ability to deter enemies, entering combat only to protect themselves and their territory.
+
+Charm Person (Sp): A nixie can use charm person three times per day as the spell (caster level 4th). Those affected must succeed on a DC 15 Will save or be charmed for 24 hours. Most charmed creatures are used to perform heavy labor, guard duty, and other onerous tasks for the nixie community. Shortly before the effect wears off, the nixie escorts the charmed creature away and orders it to keep walking. The save DC is Charisma-based.
+
+Amphibious (Ex): Although nixies are aquatic, they can survive indefinitely on land.
+
+Water Breathing (Sp): Once per day a nixie can use water breathing as the spell (caster level 12th). Nixies usually bestow this effect on those they have charmed.
+
+Wild Empathy (Ex): This ability works like the druid’s wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
+
+Skills: A nixie has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. *Nixies have a +5 racial bonus on Hide checks when in the water. 
+
+
+PIXIES
+Size/Type: 	Small Fey
+Hit Dice: 	1d6 (3 hp)
+Initiative: 	+4
+Speed: 	20 ft. (4 squares), fly 60 ft. (good)
+Armor Class: 	16 (+1 size, +4 Dex, +1 natural), touch 15, flat-footed 12
+Base Attack/Grapple: 	+0/–6
+Attack: 	Short Sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/x3)
+Full Attack: 	Short Sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2)/x3
+Space/Reach: 	5 ft./5 ft.
+Special Attacks: 	Spell-like abilities, special arrows
+Special Qualities: 	Damage reduction 10/cold iron, greater invisibility, low-light vision, spell resistance 15
+Saves: 	Fort +0, Ref +6, Will +4
+Abilities: 	Str 7, Dex 18, Con 11, Int 16, Wis 15, Cha 16
+Skills: 	Bluff +7, Concentration +4, Escape Artist +8, Hide +8, Listen +8 +10, Move Silently +8, Ride +8, Search +9, Sense Motive +6, Spot +8 +10
+Feats: 	Alertness, DodgeB, Weapon FinesseB
+Environment: 	Temperate forests
+Organization: 	Gang (2–4), band (6–11), or tribe (20–80)
+Challenge Rating: 	4 (5 with irresistible dance)
+Treasure: 	No coins; 50% goods; 50% items
+Alignment: 	Always neutral good
+Advancement: 	2–3 HD (Small)
+Level Adjustment: 	+4 (+6 with irresistible dance)
+
+Pixies wear bright clothing, often including a cap and shoes with curled and pointed toes.
+
+A pixie stands about 2-1/2 feet tall and weighs about 30 pounds.
+
+Pixies speak Sylvan and Common, and may know other languages as well.
+COMBAT
+
+The normally carefree pixies ferociously attack evil creatures and unwanted intruders. They take full advantage of their invisibility and other abilities to harass and drive away opponents.
+
+Greater Invisibility (Su): A pixie remains invisible even when it attacks. This ability is constant, but the pixie can suppress or resume it as a free action.
+
+Spell-Like Abilities: 1/day—lesser confusion (DC 14), dancing lights, detect chaos, detect good, detect evil, detect law, detect thoughts (DC 15), dispel magic, entangle (DC 14), permanent image (DC 19; visual and auditory elements only), polymorph (self only). Caster level 8th. The save DCs are Charisma-based.
+
+One pixie in ten can use irresistible dance (caster level 8th) once per day.
+
+Special Arrows (Ex): Pixies sometimes employ arrows that deal no damage but can erase memory or put a creature to sleep.
+
+Memory Loss: An opponent struck by this arrow must succeed on a DC 15 Will save or lose all memory. The save DC is Charisma-based and includes a +2 racial bonus. The subject retains skills, languages, and class abilities but forgets everything else until he or she receives a heal spell or memory restoration with limited wish, wish, or miracle.
+
+Sleep: Any opponent struck by this arrow, regardless of Hit Dice, must succeed on a DC 15 Fortitude save or be affected as though by a sleep spell. The save DC is Charisma-based and includes a +2 racial bonus.
+Pixies as Characters
+
+A pixie character exchanges its 1 HD of fey for its first class level.
+
+Pixie characters possess the following racial traits.
+
+    –4 Strength, +8 Dexterity, +6 Intelligence, +4 Wisdom, +6 Charisma.
+    Small size. +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
+    A pixie’s base land speed is 20 feet. It also has a fly speed of 60 feet (good).
+    Low-light vision.
+    Skills: Pixies have a +2 racial bonus on Listen, Search, and Spot checks.
+    Racial Feats: A pixie receives Dodge as a bonus feat.
+    +1 natural armor bonus.
+    Special Attacks (see above): Spell-like abilities.
+    Special Qualities (see above): Damage reduction 10/cold iron, greater invisibility, spell resistance equal to 15 + class levels.
+    Automatic Languages: Common, Sylvan. Bonus Languages: Elven, Gnome, Halfling.
+    Favored Class: Sorcerer.
+    Level adjustment +4 (+6 if the pixie can use irresistible dance).
+
+
