@@ -367,3 +367,24 @@ verification of the present.
   drow's replacement of the elf list) beside weapon familiarity; drift-guard tests pin the grants
   and the reference-only families (immunities, racial energy resistance and spell resistance,
   ability floors) are recorded as such. 946 tests OK.
+
+## Item timing and discovery audit (2026-12-04)
+
+- Every magic-item activation-timing policy was verified against its prose (wands/staffs
+  spell-trigger, potions/oils consumable, rings and wondrous command-word, use-activated) beside the
+  identification chain (identify's cursed-only 1%/level reveal, analyze dweomer, non-cursed Identify
+  reveal) and `mechanics.timing` against TIMING.txt — the unit table, clocks, campaign advance,
+  casting-injury Concentration DC, and the spell-recovery profiles all match. See the dated
+  subsection in CANON-AUDIT.md.
+- Fail-closed corrections: command-word armor/shield/weapon provocation is now an unconfirmed ruling
+  (`None` + `provokesRequiresRuling`) because the prose states only "(a standard action)";
+  spell-completion items take the activated spell's typed casting time
+  (`actionFrom: 'spell-casting-time'`) instead of a hardcoded standard action, with both surfacing
+  `confirm-provocation-from-the-item-prose` until the caller confirms via the new `caller_provokes`
+  parameter threaded through `single_use_plan`, `scroll_entry_plan`, `use_scroll_inscription`,
+  `begin_delayed_use`, and `campaign_ledger.begin_delayed_activation`. Wands/staffs keep their
+  grounded no-provoke spell-trigger policy unchanged.
+- TIMING.txt:5's "a standard action can be exchanged for a move action" entered `regularTurn` as
+  `standardExchangesForMove` with prose anchors on the turn records. The missing Table: Actions in
+  Combat (spell-casting provocation) is logged as an open question in pending-rules.md. Drift guards
+  pin the fail-closed plans, the confirmed variants, and the turn contract. 949 tests OK.

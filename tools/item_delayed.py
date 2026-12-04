@@ -35,11 +35,13 @@ def _long_delay(spell):
 
 def begin_delayed_use(core, inventory, clock, actor_id, instance_id, *, attempt_id, target_id,
                       target_confirmed=False, can_use_dose=False, unconscious_recipient=False,
-                      scroll_access=None, entry_index=None):
+                      scroll_access=None, entry_index=None, caller_provokes=None):
     """Reserve a long-activation scroll or oil use and queue its deadline.
 
     A scroll registered with inscriptions plans one entry (entry_index); a
-    plain single-use item plans the whole item.
+    plain single-use item plans the whole item. `caller_provokes` is the
+    prose-confirmed provocation a scroll plan needs (downtime activation has
+    no AoO context, but the fact is still confirmed, never defaulted).
     """
     if not isinstance(attempt_id, str) or not attempt_id:
         raise ValueError('An attempt ID is required')
@@ -51,11 +53,13 @@ def begin_delayed_use(core, inventory, clock, actor_id, instance_id, *, attempt_
             raise ValueError('Choose an inscription index on this scroll')
         plan = scroll_entry_plan(core, inventory, actor_id, instance_id, entry_index=entry_index,
                                  target_id=target_id, target_confirmed=target_confirmed,
-                                 scroll_access=scroll_access, game_seconds=clock['gameSeconds'])
+                                 scroll_access=scroll_access, game_seconds=clock['gameSeconds'],
+                                 caller_provokes=caller_provokes)
     else:
         plan = single_use_plan(core, inventory, actor_id, instance_id, target_id=target_id,
                                target_confirmed=target_confirmed, can_use_dose=can_use_dose,
-                               unconscious_recipient=unconscious_recipient, scroll_access=scroll_access)
+                               unconscious_recipient=unconscious_recipient, scroll_access=scroll_access,
+                               caller_provokes=caller_provokes)
     spell = next(s for s in core['magic']['spells'] if s['id'] == plan['spellId'])
     delay = _long_delay(spell)
     if delay is None:

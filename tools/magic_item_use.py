@@ -187,8 +187,14 @@ def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level
 
 
 def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target_confirmed=False,
-                    can_use_dose=False, unconscious_recipient=False, scroll_access=None):
-    """Describe an immediate use; explicit table facts do not waive inventory rules."""
+                    can_use_dose=False, unconscious_recipient=False, scroll_access=None,
+                    caller_provokes=None):
+    """Describe an immediate use; explicit table facts do not waive inventory rules.
+
+    `caller_provokes` is the prose-confirmed provocation for a scroll activation
+    (the corpus never states it); potions need no confirmation, their prose
+    states provocation.
+    """
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     power = definition.get('itemUse', {})
@@ -208,6 +214,7 @@ def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target
         blockers.append('target-confirmation-required')
     caster = actor_id
     cl_check = None
+    provokes = policy['provokes']
     if method == 'consumable':
         if not can_use_dose:
             blockers.append('confirm-swallowing-or-application')
@@ -230,9 +237,19 @@ def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target
         timing = spell['timing']['casting']
         if timing['completion'] != 'current-turn':
             blockers.append('long-or-manual-activation-not-implemented')
-        action = 'full-round' if timing.get('action') == 'full-round' else policy['defaultAction']
+        # The activated spell works exactly like a normally cast spell, so the
+        # spell's own typed casting time governs; the corpus never states a
+        # scroll's action type or provocation directly, so a spell without a
+        # typed action, and provocation itself, stay caller-confirmed.
+        action = timing.get('action') or policy.get('defaultAction')
+        if isinstance(caller_provokes, bool):
+            provokes = caller_provokes
+        if action is None:
+            blockers.append('activation-action-unknown-confirm-from-the-item-prose')
+        if provokes is None:
+            blockers.append('confirm-provocation-from-the-item-prose')
     return dict(**profile, spellId=spell['id'], method=method, itemInstanceId=instance_id,
-                effectiveCasterId=caster, targetId=target_id, action=action, provokes=policy['provokes'],
+                effectiveCasterId=caster, targetId=target_id, action=action, provokes=provokes,
                 arcaneSpellFailureApplies=power.get('tradition') in policy.get('arcaneSpellFailureTraditionIds', ()), casterLevelCheckDc=cl_check,
                 qualifierText=power.get('qualifierText'),
                 sharedEffect=(spell['id'] in core['effects']['spellEffectsBySpellId']

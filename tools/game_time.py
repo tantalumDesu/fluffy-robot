@@ -335,8 +335,11 @@ def remove_deadline(state, deadline_id, *, cancelled=False):
 def timing_catalog(source):
     """Publish the clock contract and the existing unit conversion table."""
     return dict(secondsByUnit=SECONDS, source=source('TIMING.txt', line=3),
-                regularTurn={'standard': 1, 'move': 1, 'fullRoundReplacesBoth': True},
-                surpriseTurn={'standardOrMove': 1}, freeActions='dm-limited',
+                regularTurn={'standard': 1, 'move': 1, 'fullRoundReplacesBoth': True,
+                             'standardExchangesForMove': True,
+                             'source': source('TIMING.txt', line=5)},
+                surpriseTurn={'standardOrMove': 1, 'source': source('TIMING.txt', line=5)},
+                freeActions='dm-limited',
                 clocksById={
                     'elapsed': dict(timestampField='gameSeconds', epochDayId=0, dayUnitId='day',
                                     dayBoundaryGrantsRest=False, dayBoundaryGrantsSpellRecovery=False,

@@ -68,7 +68,8 @@ class CampaignLedgerTest(unittest.TestCase):
                      abilityScore=14, casterLevel=5)
         ledger = begin_delayed_activation(CORE, ledger, 'hero', key, attempt_id='d1',
                                           target_id='hero', target_confirmed=True,
-                                          scroll_access=facts, entry_index=0)
+                                          scroll_access=facts, entry_index=0,
+                                          caller_provokes=True)
         ledger, _ = grant_time(ledger, 'round', 5, reason='Thirty seconds pass')
         with self.assertRaisesRegex(ValueError, 'not yet due'):
             complete_delayed_activation(CORE, ledger, 'd1', roll_die=lambda s: 3,
@@ -360,7 +361,8 @@ class CampaignLedgerTest(unittest.TestCase):
                                      scroll_access=facts, entry_index=0)
         ledger = begin_delayed_activation(CORE, ledger, 'hero', key, attempt_id='d1',
                                           target_id='hero', target_confirmed=True,
-                                          scroll_access=facts, entry_index=0)
+                                          scroll_access=facts, entry_index=0,
+                                          caller_provokes=True)
         self.assertEqual(list(ledger['clock']['deadlinesById']), ['item-activation:d1'])
         self.assertEqual(ledger['activations'][0]['status'], 'reserved')
         self.assertEqual(ledger['activations'][0]['completesAtGameSeconds'], 60)
@@ -394,7 +396,8 @@ class CampaignLedgerTest(unittest.TestCase):
                                          hand='offhand', held=True)
         ledger = begin_delayed_activation(CORE, ledger, 'hero', key2, attempt_id='d2',
                                           target_id='hero', target_confirmed=True,
-                                          scroll_access=facts, entry_index=0)
+                                          scroll_access=facts, entry_index=0,
+                                          caller_provokes=True)
         with self.assertRaisesRegex(ValueError, 'Resolve the queued activations'):
             set_campaign_day(ledger, 9, reason='skipping ahead')
         ledger = interrupt_delayed_activation(CORE, ledger, 'd2', consume_on_failure=True)

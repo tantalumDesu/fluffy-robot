@@ -130,15 +130,22 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
     blockers = []
     action, provokes = policy['defaultAction'], policy['provokes']
     if caller_action is not None or caller_provokes is not None:
-        if caller_action not in _TOGGLE_ACTIONS or not isinstance(caller_provokes, bool):
+        if caller_action is not None and caller_action not in _TOGGLE_ACTIONS:
             raise ValueError('Prose-confirmed activation facts need a listed action '
-                             '(free, swift, move, standard or full-round) and provocation')
-        action, provokes = caller_action, caller_provokes
-    elif family == 'wondrous':
+                             '(free, swift, move, standard or full-round)')
+        if caller_provokes is not None and not isinstance(caller_provokes, bool):
+            raise ValueError('A prose-confirmed provocation is a boolean')
+        if caller_action is not None:
+            action = caller_action
+        if isinstance(caller_provokes, bool):
+            provokes = caller_provokes
+    if family == 'wondrous' and (action is None or not isinstance(provokes, bool)):
         blockers.append('confirm-action-and-provocation-from-the-item-prose')
     if daily_limit is not None and (type(daily_limit) is not int or daily_limit < 1):
         raise ValueError('A daily use limit must be a positive whole number from the item prose')
+    in_position = True
     if not _in_use_position(inventory, actor_id, instance_id, family):
+        in_position = False
         if family == 'wondrous' and proximity_exception_confirmed:
             root = _root(inventory['itemsByInstanceId'], instance_id)
             if not (root.get('kind') == 'carrier'
@@ -148,6 +155,12 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
             blockers.append('item-not-in-use-position')
     if _rage_blocks_activation(core, rage_state):
         blockers.append('activation-blocked-while-raging')
+    if in_position and provokes is None and family != 'wondrous':
+        # The family prose states the action but never provocation (armor,
+        # shield, weapon); wondrous already carries its combined blocker and
+        # the corpus's AoO rules point at an Actions-in-Combat table it never
+        # transcribed, so the fact stays caller-confirmed.
+        blockers.append('confirm-provocation-from-the-item-prose')
     state = _power_state(item, power_id)
     if daily_limit is not None and type(day_id) is int and day_id >= 0 \
             and state['usage'].get('dayId') == day_id \

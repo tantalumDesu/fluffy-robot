@@ -106,7 +106,7 @@ class MagicItemUseTest(unittest.TestCase):
                                                            caster_level=1, **profile)
                 held = equip_item(self.core, ledger, 'hero', instance, hand='primary')
                 battle, _ = start_next_turn(new_encounter(['hero']))
-                facts.update(target_id='recipient', target_confirmed=True)
+                facts.update(target_id='recipient', target_confirmed=True, caller_provokes=True)
                 plan = single_use_plan(self.core, held, 'hero', instance, **facts)
                 self.assertTrue(plan['provokes'])
                 with self.assertRaisesRegex(ValueError, 'consumes'):

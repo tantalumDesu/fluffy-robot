@@ -337,12 +337,15 @@ def adjust_purses(core, ledger, adjustments_cp, *, reason):
 
 def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id, target_id,
                              target_confirmed=False, can_use_dose=False,
-                             unconscious_recipient=False, scroll_access=None, entry_index=None):
+                             unconscious_recipient=False, scroll_access=None, entry_index=None,
+                             caller_provokes=None):
     """Reserve a long scroll/oil/wand/staff activation on the campaign clock.
 
     Composes item_delayed's reserve with the ledger's clock and custody; the
     deadline is queued and the reservation recorded. The party member must
-    hold the item, per the ordinary plan checks.
+    hold the item, per the ordinary plan checks. `caller_provokes` is the
+    DM's confirmed provocation ruling for spell-completion items whose prose
+    never states one (passed to the ordinary plan).
     """
     _require_ledger(ledger)
     if actor_id not in ledger['party']:
@@ -352,7 +355,8 @@ def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id,
         core, updated['inventory'], updated['clock'], actor_id, instance_id,
         attempt_id=attempt_id, target_id=target_id, target_confirmed=target_confirmed,
         can_use_dose=can_use_dose, unconscious_recipient=unconscious_recipient,
-        scroll_access=scroll_access, entry_index=entry_index)
+        scroll_access=scroll_access, entry_index=entry_index,
+        caller_provokes=caller_provokes)
     updated['activations'].append(_entry(updated, dict(
         attemptId=attempt_id, actorId=actor_id, instanceId=instance_id,
         spellId=receipt['spellId'], completesAtGameSeconds=receipt['completesAtGameSeconds'],

@@ -38,8 +38,11 @@ class FamilyPolicyTest(unittest.TestCase):
         self.assertEqual((policies['ring']['defaultAction'], policies['ring']['provokes']),
                          ('standard', False))
         for family in ('armor', 'shield', 'weapon'):
-            self.assertEqual((policies[family]['defaultAction'], policies[family]['provokes']),
-                             ('standard', True), family)
+            # The prose states the standard action but never provocation; the
+            # flag stays a fail-closed None the caller confirms.
+            self.assertEqual((policies[family]['defaultAction'], policies[family]['provokes'],
+                              policies[family]['provokesRequiresRuling']),
+                             ('standard', None, True), family)
         self.assertEqual(policies['wondrous']['requiresItemProse'], True)
         sources = {row['source']['file'] for row in policies.values()}
         self.assertEqual(sources, {'POTIONS RINGS AND RODS.txt', 'MAGICAL ARMOR.txt', 'MAGICAL WEAPONS.txt',
@@ -108,7 +111,12 @@ class WeaponAndArmorTest(unittest.TestCase):
         self.assertEqual(plan['blockerIds'], ['item-not-in-use-position'])
         held = held_weapon()
         plan = command_word_plan(CORE, held, 'hero', 'sword-1', power_id='keen-edge-call')
-        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']), ('standard', True, []))
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         ('standard', None, ['confirm-provocation-from-the-item-prose']))
+        confirmed = command_word_plan(CORE, held, 'hero', 'sword-1', power_id='keen-edge-call',
+                                      caller_provokes=True)
+        self.assertEqual((confirmed['action'], confirmed['provokes'], confirmed['blockerIds']),
+                         ('standard', True, []))
 
     def test_armor_and_shield_must_be_worn(self):
         state = carried('armor:chainmail', 'mail-1')
@@ -116,18 +124,20 @@ class WeaponAndArmorTest(unittest.TestCase):
         self.assertEqual(plan['blockerIds'], ['item-not-in-use-position'])
         worn = equip_item(CORE, state, 'hero', 'mail-1')
         plan = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour')
-        self.assertEqual((plan['action'], plan['provokes']), ('standard', True))
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         ('standard', None, ['confirm-provocation-from-the-item-prose']))
         shield_state = carried('armor:shield-heavy-steel', 'shield-1')
         plan = command_word_plan(CORE, shield_state, 'hero', 'shield-1', power_id='arrow-catching')
         self.assertEqual(plan['blockerIds'], ['item-not-in-use-position'])
         equipped_shield = equip_item(CORE, shield_state, 'hero', 'shield-1', hand='offhand')
-        plan = command_word_plan(CORE, equipped_shield, 'hero', 'shield-1', power_id='arrow-catching')
+        plan = command_word_plan(CORE, equipped_shield, 'hero', 'shield-1', power_id='arrow-catching',
+                                 caller_provokes=False)
         self.assertEqual(plan['blockerIds'], [])
 
     def test_toggle_and_count_are_caller_confirmed_facts(self):
         worn = equip_item(CORE, carried('armor:chainmail', 'mail-1'), 'hero', 'mail-1')
         encounter = battle()
-        updated, _, receipt = speak_command_word(CORE, worn, encounter, 'hero', 'mail-1',
+        updated, _, receipt = speak_command_word(CORE, worn, encounter, 'hero', 'mail-1', caller_provokes=True,
                                                  attempt_id='m1', power_id='glamour', toggle=True)
         self.assertTrue(updated['itemsByInstanceId']['mail-1']['state']['commandWordPowersById']['glamour']['active'])
         self.assertEqual(receipt['active'], True)
@@ -246,3 +256,28 @@ class UseActivatedGuardTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ProvocationRulingGuardTest(unittest.TestCase):
+    """2026-12-04 item-timing audit: unstated provocation is fail-closed None.
+
+    The armor, shield, and weapon prose states only '(a standard action)'; the
+    corpus's AoO rules point at an Actions-in-Combat table it never
+    transcribed. The flags stay None the caller confirms, never a default.
+    """
+
+    def test_command_word_provocation_stays_unconfirmed_until_the_caller_confirms(self):
+        state = carried('armor:chainmail', 'mail-1')
+        worn = equip_item(CORE, state, 'hero', 'mail-1')
+        plan = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour')
+        self.assertEqual((plan['action'], plan['provokes']),
+                         ('standard', None))
+        self.assertEqual(plan['blockerIds'], ['confirm-provocation-from-the-item-prose'])
+        confirmed = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour',
+                                      caller_provokes=True)
+        self.assertEqual((confirmed['action'], confirmed['provokes'], confirmed['blockerIds']),
+                         ('standard', True, []))
+        # A ring needs no confirmation: its prose states no provocation.
+        plan = command_word_plan(CORE, worn_ring(), 'hero', 'ring-1', power_id='ram')
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         ('standard', False, []))

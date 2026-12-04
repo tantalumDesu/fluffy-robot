@@ -181290,10 +181290,19 @@
       "regularTurn": {
         "standard": 1,
         "move": 1,
-        "fullRoundReplacesBoth": true
+        "fullRoundReplacesBoth": true,
+        "standardExchangesForMove": true,
+        "source": {
+          "file": "TIMING.txt",
+          "line": 5
+        }
       },
       "surpriseTurn": {
-        "standardOrMove": 1
+        "standardOrMove": 1,
+        "source": {
+          "file": "TIMING.txt",
+          "line": 5
+        }
       },
       "freeActions": "dm-limited",
       "clocksById": {
@@ -258586,15 +258595,19 @@
           }
         },
         "spell-completion": {
-          "defaultAction": "standard",
-          "longerTiming": "requires-source-review",
-          "provokes": true,
+          "actionFrom": "spell-casting-time",
+          "provokes": null,
+          "provokesRequiresRuling": true,
           "arcaneSpellFailureTraditionIds": [
             "arcane"
           ],
           "source": {
             "file": "SCROLLS STAVES AND WANDS.txt",
             "line": 19
+          },
+          "spellRuleSource": {
+            "file": "SCROLLS STAVES AND WANDS.txt",
+            "line": 31
           }
         },
         "consumable": {
@@ -258623,7 +258636,8 @@
             },
             "armor": {
               "defaultAction": "standard",
-              "provokes": true,
+              "provokes": null,
+              "provokesRequiresRuling": true,
               "source": {
                 "file": "MAGICAL ARMOR.txt",
                 "line": 21
@@ -258631,7 +258645,8 @@
             },
             "shield": {
               "defaultAction": "standard",
-              "provokes": true,
+              "provokes": null,
+              "provokesRequiresRuling": true,
               "source": {
                 "file": "MAGICAL ARMOR.txt",
                 "line": 21
@@ -258639,7 +258654,8 @@
             },
             "weapon": {
               "defaultAction": "standard",
-              "provokes": true,
+              "provokes": null,
+              "provokesRequiresRuling": true,
               "source": {
                 "file": "MAGICAL WEAPONS.txt",
                 "line": 25
@@ -341690,12 +341706,14 @@
       "mechanics.timing/regularTurn": {
         "title": "Regular turn",
         "kind": "reference",
-        "corePath": "/mechanics/timing/regularTurn"
+        "corePath": "/mechanics/timing/regularTurn",
+        "sourcePath": "/mechanics/timing/regularTurn/source"
       },
       "mechanics.timing/surpriseTurn": {
         "title": "Surprise turn",
         "kind": "reference",
-        "corePath": "/mechanics/timing/surpriseTurn"
+        "corePath": "/mechanics/timing/surpriseTurn",
+        "sourcePath": "/mechanics/timing/surpriseTurn/source"
       },
       "mechanics.timing/clocksById": {
         "title": "Clocks by id",
@@ -372812,6 +372830,12 @@
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/spell-completion/spellRuleSource": {
+        "title": "Spell rule source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/spellRuleSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/spellRuleSource/file"
       },
       "inventory.magicAccessoryTables/activationTimingByMethodId/consumable": {
         "title": "Consumable",

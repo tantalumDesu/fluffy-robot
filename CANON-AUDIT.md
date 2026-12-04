@@ -264,13 +264,13 @@ the typed-family recipe; the reference-only remainder is tracked in
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
 
-| Candidate                        | Why now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ~~Racial trait sweep~~           | **Done 2026-12-04** — all 163 traits across 15 races verified against their prose; see the [dated subsection](#racial-trait-sweep-2026-12-04).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ~~Spell and feat families~~      | **Done 2026-12-04** — all 101 typed spell effects and 36 typed feat effects verified against their prose; see the [dated subsection](#spell-and-feat-families-audit-2026-12-04).                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Item timing and discovery**    | Command-word activation landed 2026-12-03 as a generic method (`tools/item_command_word.py`, 18 pinning tests): per-family transcribed timing (rings standard/no-provoke, armor/shield/weapon standard/provoke, wondrous caller-confirmed prose facts), position checks, rage blocking consuming the typed `blockedActivationMethodIds`, toggle/daily-use instance counters, and idempotent attempt receipts; use-activated keeps no transaction (passives ride projection, `use_activated_guard` refuses pack storage). Remaining item-timing work: delayed activation, scroll mishaps/multi-inscriptions, staff UMD tracks, checkout. |
+| Candidate                        | Why now                                                                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                    |
+| ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                        |
+| ~~Racial trait sweep~~           | **Done 2026-12-04** — all 163 traits across 15 races verified against their prose; see the [dated subsection](#racial-trait-sweep-2026-12-04).                                                                |
+| ~~Spell and feat families~~      | **Done 2026-12-04** — all 101 typed spell effects and 36 typed feat effects verified against their prose; see the [dated subsection](#spell-and-feat-families-audit-2026-12-04).                              |
+| ~~Item timing and discovery~~    | **Done 2026-12-04** — every activation-timing policy, the identification chain, and `mechanics.timing` verified against their prose; see the [dated subsection](#item-timing-and-discovery-audit-2026-12-04). |
 
 ## Core data consolidation before expanding creature sheets
 
@@ -1263,6 +1263,60 @@ goblinoids, gnome vs kobolds and goblinoids, halfling with thrown weapons and sl
 adjudication rows with their conditions, never silent modifiers. The elf prose's "all elves are
 familiar with these weapons" has no mechanical consequence (all four are already martial), matching
 the corpus's dwarf/gnome-only `weaponFamiliarity` records.
+
+#### Item timing and discovery audit (2026-12-04)
+
+Every magic-item activation-timing record was re-checked against its prose anchors (SCROLLS STAVES
+AND WANDS.txt, POTIONS RINGS AND RODS.txt, MAGICAL ARMOR.txt, MAGICAL WEAPONS.txt, WONDROUS
+ITEMS.txt), and the consumers were walked end to end: `item_command_word`, `magic_item_use`,
+`scroll_inscriptions`, `item_delayed`, `item_checkout`, `loot_visibility`, and the ledger's
+activation and identification wrappers. The identification chain was verified with no finding:
+SPECIFIC CURSED ITEMS.txt grounds identify's 1%-per-caster-level reveal (cursed items only) beside
+analyze dweomer, non-cursed items reveal to the Identify spell's "determines all magic properties"
+without a roll, and `campaign_ledger.identify_item` implements both correctly. Already faithful: the
+spell-trigger policy (wand/staff prose states the standard action "doesn't provoke" and defers
+longer casting times to the spell), the consumable policy (standard action, provokes, unconscious
+recipient full-round), ring command-word (no provoke), wondrous caller-prose facts, the UMD numbers
+with the 24-hour retry lock, the scroll activation check (DC = CL + 1, a natural 1 always fails, DC
+5 Wisdom on failure) and its seven mishaps including the delayed 1d12-hour one, the staff's wielder
+CL/ability-score save DCs with the minimum caster level of 8th, and the rage activation blockers
+consuming `blockedActivationMethodIds`.
+
+Two policies had asserted facts the corpus never states, each now fail-closed:
+
+- **Command-word armor, shield, and weapon provocation** was typed `provokes: true`, but the prose
+  (MAGICAL ARMOR.txt:21, MAGICAL WEAPONS.txt:25) states only "(a standard action)" and never
+  mentions attacks of opportunity — the corpus's AoO rules defer to a Table: Actions in Combat it
+  never transcribed. The flag is now `None` with `provokesRequiresRuling: true`; the plan surfaces
+  `confirm-provocation-from-the-item-prose` and the caller confirms with `caller_provokes`. The
+  standard action itself stays grounded. Rings keep their prose-grounded no-provoke.
+- **Spell-completion items (scrolls, oils) defaulted to a standard action**, but the scroll prose
+  contains no activation-action statement at all; it grounds only that activation "is subject to
+  disruption just as casting a normally prepared spell would be" and that the effect "works exactly
+  like a spell prepared and cast the normal way" (SCROLLS STAVES AND WANDS.txt:19, :31). The action
+  now follows the activated spell's own typed casting time (`actionFrom: 'spell-casting-time'`),
+  with the spell-completion `provokes` also left for a ruling; a scroll spell with an untyped
+  casting action additionally raises `activation-action-unknown-confirm-from-the-item-prose`.
+
+The confirmation surfaces through the whole stack, not just the plans: `single_use_plan`,
+`scroll_entry_plan`, `use_scroll_inscription`, `begin_delayed_use`, and
+`campaign_ledger.begin_delayed_activation` all accept the `caller_provokes` ruling, and
+`command_word_plan`/`speak_command_word` take action and provocation as independent confirmations (a
+caller may confirm the standard action while the provocation still needs a ruling). Drift-guard
+tests pin the fail-closed plans, the confirmed variants, and the spell-typed scroll action.
+
+`mechanics.timing` was verified against TIMING.txt in the same pass: the unit table, both clocks,
+campaign advance and encounter handoff, the casting-completion clock mapping, `castingInjury`'s
+Concentration DC (base 10, continuous damage halved, an ended continuous source ignored), and
+`spellRecoveryByClassId` all match the prose exactly, including the assassin→bard inheritance and
+the NPC-class profiles from their own sources. One correction: TIMING.txt:5's "a standard action can
+be exchanged for a move action" was missing from `regularTurn` — typed as `standardExchangesForMove`
+with prose anchors added to the turn records.
+
+Recorded, not changed: the corpus has no Table: Actions in Combat, so spell-casting provocation
+itself is untyped (open question in [pending rules](pending-rules.md)); combatActionsById stays
+sourced to the transcribed combat files; the cadence candidates and manual casting/duration spell
+indices remain extraction tooling, not canon claims.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
