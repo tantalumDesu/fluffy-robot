@@ -43,7 +43,9 @@ adjudication records in campaign ledgers. The DM layer exists as a library
 ([`campaign_ledger.py`](tools/campaign_ledger.py)): an authoritative ledger the player layer never
 holds — party, custody, concealed grants, identification with per-observer reveals, recorded
 economy, a DM-granted campaign clock on which combat resolves, and the rulings log. The player
-boundary is an exact allowlist and fail-closed guards, not authentication.
+boundary is an exact allowlist and fail-closed guards, not authentication. One recorded session
+composes all of it end to end (`tools/test_session_scenario.py`), and `audit_docs.py` keeps the
+documentation naming only what the repository has.
 
 Potential direction, roughly in impact order:
 

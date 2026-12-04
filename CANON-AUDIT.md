@@ -254,11 +254,12 @@ fully~~** — done 2026-12-03, scope widened by the user to the whole item syste
 magical-item creation→inventory flow receiving extra attention. See
 [ITEM-SYSTEM-AUDIT.md](ITEM-SYSTEM-AUDIT.md). Verdict: thorough and extensible; the
 compose→register→equip→project loop was verified live end to end (including the silver −1 damage
-cancelling the +1 enhancement damage, keen's threat doubling, and the magic/silver bypass tags); the
-one unfinished leg is the deliberately unbuilt crafting-job engine, with every parameter it must
-honor already typed and source-anchored; named follow-ups are the craft-job engine and composed-loot
-sale pricing. The gate on extending the magical items list is satisfied — proceed by the
-typed-family recipe.
+cancelling the +1 enhancement damage, keen's threat doubling, and the magic/silver bypass tags), and
+the named follow-ups landed: the crafting-job engine honors every typed and source-anchored
+parameter, and composed-loot sale pricing rides the recorded market value
+([HISTORY.md](HISTORY.md)). The gate on extending the magical items list is satisfied — proceed by
+the typed-family recipe; the reference-only remainder is tracked in
+[`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md).
 
 Focused-audit candidates, ordered by how much the recent work has already paid their setup cost —
 each would reuse the sweep pattern of correction tables, drift guards and pinned tests:
@@ -439,9 +440,9 @@ exception or policy change requires a new decision.
   ITEMS.txt's convention (identify 1%/caster level on cursed items with the roll recorded failed or
   not; analyze dweomer with the confirmed save outcome; no failure chance invented for non-cursed
   identifies), record-only XP awards (advancement application stays caller-side), a day counter that
-  never moves backwards, and an append-only rulings log with one monotonic entry counter. Reveals
-  are tracked per observer: the corpus reveals a spell's properties to its caster, so
-  `identify_item` takes `observer_id` and `share_identification` widens the observer set
+  never moves backwards, and an append-only rulings log with one monotonic entry counter, DM-side
+  with the clock. Reveals are tracked per observer: the corpus reveals a spell's properties to its
+  caster, so `identify_item` takes `observer_id` and `share_identification` widens the observer set
   cumulatively (a public reveal supersedes); the sharing decision is the DM's and the `reveals` log
   stays DM-side. The economy composes the ordinary flows and records every transaction:
   `purchase_for` funds from the shared purse and grants each unit to the buyer's custody, `sell_to`
@@ -459,7 +460,9 @@ exception or policy change requires a new decision.
   concealed true identities never appear in it — and that the clock itself is outside any player:
   the view is an exact allowlist whose only time fact is the derived day, and every clock-moving
   operation runs on the ledger, refusing a player view fail-closed for a future multi-user
-  deployment.
+  deployment. The whole composition — grants, identification and sharing, the delayed augury, an
+  encounter on the clock, the economy, crafting on granted days, a timed power, and the boundary —
+  is pinned end to end by `tools/test_session_scenario.py`.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.
@@ -637,6 +640,7 @@ python tools/organize_core.py --check
 python tools/audit_core.py
 python tools/source_audit.py
 python tools/timing_audit.py
+python tools/audit_docs.py
 python tools/normalize_templates.py --check
 python -m unittest discover -s tools
 ```
@@ -1407,7 +1411,7 @@ machine-checked by CreationPolicyFidelityTest:
   under-construction item's materials.
 - Per-recipe `prerequisiteSpellPolicy`: armor requires providing components and paying
   prerequisite-spell XP; weapons subsume both; both expend the prerequisite spell slots daily during
-  creation. A future crafting-job engine must honor this asymmetry.
+  creation. The crafting-job engine honors this asymmetry.
 - `recipes['magic-weapon'].creationDecisions` — the binding glow decision, weapon-only, no price or
   time effect.
 - `limits.actualBonusCapByKind: 5` alongside the existing `effectiveBonusCapByKind: 10` — a weapon

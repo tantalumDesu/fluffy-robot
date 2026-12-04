@@ -287,3 +287,9 @@ verification of the present.
   document link must resolve — 32 call references, 77 file references, 35 links, zero findings. The
   test also proves drift is actually detected on a synthetic repository, so the clean bill is never
   vacuous; the README's verify list includes the audit.
+- **Documentation refresh, same slice**: the stale verdicts went declarative — the item-system
+  verdict (up front and in §6) and the canon-audit's item-system summary now state that the
+  crafting-job engine landed honoring its parameters (the "deliberately unbuilt" framing is gone
+  everywhere), the prerequisite-asymmetry note reads in the present tense, the ledger coverage
+  bullet and the README's current state carry the session-scenario composition pin, and both
+  verification lists include `audit_docs.py`.
