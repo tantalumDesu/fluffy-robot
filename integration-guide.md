@@ -1340,19 +1340,23 @@ player helpers receive explicit views and never the ledger. The ledger composes 
   with the reason. The split is the DM's decision, recorded as made; negative deltas refuse when the
   purse cannot cover them.
 - The ledger owns the campaign clock (game_time's elapsed-seconds state) as the single time
-  authority: `campaign_day(ledger)` derives the day from it, and every record stamps the day it
-  happened.
-- `advance_campaign_days(core, ledger, days)` advances the clock by whole days as a downtime chunk,
-  stopping at due item-activation deadlines: `elapsedSeconds` can be less than requested — resolve
-  the due activations, then advance the remainder. Day boundaries are not rests or recoveries.
+  authority, and the passage of time is the DM's grant, never automatic: `campaign_day(ledger)`
+  derives the day from it, and every record stamps the day it happened.
+- `grant_time(ledger, unit, amount, reason=..., activity=None)` grants a window in rounds, minutes,
+  hours, days, or weeks. An explicit activity quotes its own length from the rules (a crafting
+  quote, an activation deadline), but the DM grants the window — granting less than quoted is an
+  interruption — and pure DM-fiat passage passes no activity. A queued item activation stops the
+  grant where the clock reaches it (`elapsedSeconds` can be less than granted): resolve the due
+  activation, then grant the remainder. Every grant is recorded with its reason, granted versus
+  actually elapsed, and which deadlines stopped it. Day boundaries are not rests or recoveries.
 - `begin_delayed_activation` reserves a long scroll/oil/wand/staff activation on the ledger's clock
   (party member, ordinary plan checks); `complete_delayed_activation` resolves a due one — debiting
   the resource at the canon phase, applying typed spell effects or recording the confirmed table
   outcome — and `interrupt_delayed_activation` breaks it with the caller-confirmed consumption. Each
   step is recorded in the DM-side `activations` log.
-- `set_campaign_day(ledger, day_id)` moves the campaign to the start of a day, keeping the time of
-  day; the day never moves backwards, and it refuses while activations are queued so nothing
-  silently lapses.
+- `set_campaign_day(ledger, day_id, reason=...)` moves the campaign to a given day by fiat, keeping
+  the time of day; the day never moves backwards, and it refuses while activations are queued so
+  nothing silently lapses. Recorded like any other grant of time.
 - `award_xp` records per-member awards (positive whole numbers, party members only) and
   `campaign_xp_totals` sums them; applying advancement stays with the character-advancement flow —
   the ledger records, it does not advance levels.

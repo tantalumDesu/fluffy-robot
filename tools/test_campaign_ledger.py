@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from tools.campaign_ledger import (add_party_member, adjust_purses, advance_campaign_days,
-                                   award_xp, begin_delayed_activation, campaign_day,
+from tools.campaign_ledger import (add_party_member, adjust_purses, award_xp,
+                                   begin_delayed_activation, campaign_day, grant_time,
                                    campaign_xp_totals, complete_delayed_activation,
                                    grant_item, identify_item, interrupt_delayed_activation,
                                    new_campaign_ledger, player_campaign_view, purchase_for,
@@ -22,12 +22,41 @@ class CampaignLedgerTest(unittest.TestCase):
         return add_party_member(ledger, actor_id)
 
     def test_campaign_day_never_moves_backwards(self):
-        ledger = set_campaign_day(new_campaign_ledger(), 5)
+        ledger = set_campaign_day(new_campaign_ledger(), 5, reason='A week on the road')
         self.assertEqual(campaign_day(ledger), 5)
+        entry = ledger['timePassage'][0]
+        self.assertEqual((entry['kind'], entry['toDayId'], entry['elapsedSeconds']),
+                         ('set-day', 5, 5 * 86400))
         with self.assertRaisesRegex(ValueError, 'cannot move backwards'):
-            set_campaign_day(ledger, 4)
+            set_campaign_day(ledger, 4, reason='no')
         with self.assertRaisesRegex(ValueError, 'campaign day number'):
-            set_campaign_day(ledger, 'monday')
+            set_campaign_day(ledger, 'monday', reason='x')
+        with self.assertRaisesRegex(ValueError, 'Record why time passes'):
+            set_campaign_day(ledger, 6, reason='   ')
+
+    def test_time_passage_is_a_recorded_dm_grant(self):
+        ledger = self.member(new_campaign_ledger())
+        # DM fiat: no activity, just the world moving forward.
+        ledger, view = grant_time(ledger, 'hour', 3, reason='The watch passes uneventfully')
+        self.assertEqual(view['elapsedSeconds'], 3 * 3600)
+        entry = ledger['timePassage'][-1]
+        self.assertEqual((entry['kind'], entry['unit'], entry['amount'], entry['activity']),
+                         ('window', 'hour', 3, None))
+        self.assertEqual(entry['reason'], 'The watch passes uneventfully')
+        self.assertEqual(entry['stoppedAtDeadlineIds'], [])
+        # An explicit activity quotes its own length; the DM grants the window
+        # — here deliberately less than the quoted five days: an interruption.
+        ledger, view = grant_time(ledger, 'day', 2, reason='Raiders arrive mid-project',
+                                  activity='Scribing a scroll quoted at five days')
+        entry = ledger['timePassage'][-1]
+        self.assertEqual((entry['amount'], entry['activity']), (2, 'Scribing a scroll quoted at five days'))
+        self.assertEqual(campaign_day(ledger), 2)
+        with self.assertRaisesRegex(ValueError, 'rounds, minutes, hours, days, or weeks'):
+            grant_time(ledger, 'fortnight', 1, reason='no such unit')
+        with self.assertRaisesRegex(ValueError, 'positive whole amount'):
+            grant_time(ledger, 'hour', 0, reason='x')
+        with self.assertRaisesRegex(ValueError, 'Record why time passes'):
+            grant_time(ledger, 'hour', 1, reason='   ')
 
     def test_party_roster_and_leaving_with_gear(self):
         ledger = self.member(new_campaign_ledger())
@@ -278,12 +307,15 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertEqual(list(ledger['clock']['deadlinesById']), ['item-activation:d1'])
         self.assertEqual(ledger['activations'][0]['status'], 'reserved')
         self.assertEqual(ledger['activations'][0]['completesAtGameSeconds'], 60)
-        # Advancing a day stops at the one-minute deadline, not the full day.
-        ledger, view = advance_campaign_days(CORE, ledger, 1)
+        # The granted day stops at the one-minute deadline, not the full day.
+        ledger, view = grant_time(ledger, 'day', 1, reason='Waiting on the ritual')
         self.assertEqual(view['elapsedSeconds'], 60)
         self.assertEqual(view['remainingSeconds'], 86340)
         self.assertEqual(campaign_day(ledger), 0)
         self.assertEqual([d['deadlineId'] for d in view['dueDeadlines']], ['item-activation:d1'])
+        entry = ledger['timePassage'][-1]
+        self.assertEqual(entry['stoppedAtDeadlineIds'], ['item-activation:d1'])
+        self.assertEqual(entry['elapsedSeconds'], 60)
         # The clock sits exactly at the deadline; completion is legal now.
         ledger, effects, receipt = complete_delayed_activation(
             CORE, ledger, 'd1', roll_die=lambda s: 3, outcome='resolved-by-table')
@@ -291,9 +323,9 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertTrue(ledger['inventory']['itemsByInstanceId'][key]['state']['entries'][0]['consumed'])
         self.assertEqual(ledger['activations'][1]['status'], 'resolved-by-table')
         self.assertEqual(list(ledger['clock']['deadlinesById']), [])
-        # The next day-chunk runs uninterrupted from the current moment
-        # (advance_time's relative chunk, not a day-aligned boundary).
-        ledger, view = advance_campaign_days(CORE, ledger, 1)
+        # The next granted day runs uninterrupted from the current moment
+        # (a relative grant, not a day-aligned boundary).
+        ledger, view = grant_time(ledger, 'day', 1, reason='The road continues')
         self.assertEqual(view['elapsedSeconds'], 86400)
         self.assertEqual(view['remainingSeconds'], 0)
         self.assertEqual(campaign_day(ledger), 1)
@@ -307,14 +339,15 @@ class CampaignLedgerTest(unittest.TestCase):
                                           target_id='hero', target_confirmed=True,
                                           scroll_access=facts, entry_index=0)
         with self.assertRaisesRegex(ValueError, 'Resolve the queued activations'):
-            set_campaign_day(ledger, 9)
+            set_campaign_day(ledger, 9, reason='skipping ahead')
         ledger = interrupt_delayed_activation(CORE, ledger, 'd2', consume_on_failure=True)
         self.assertTrue(ledger['inventory']['itemsByInstanceId'][key2]['state']['entries'][0]['consumed'])
         self.assertEqual(ledger['activations'][3]['status'], 'interrupted')
-        ledger = set_campaign_day(ledger, 9)
+        ledger = set_campaign_day(ledger, 9, reason='The season turns')
         self.assertEqual(campaign_day(ledger), 9)
+        self.assertEqual(ledger['timePassage'][-1]['kind'], 'set-day')
         with self.assertRaisesRegex(ValueError, 'cannot move backwards'):
-            set_campaign_day(ledger, 8)
+            set_campaign_day(ledger, 8, reason='no')
 
     def test_rulings_log_stays_out_of_player_views(self):
         ledger = self.member(new_campaign_ledger())

@@ -448,12 +448,12 @@ exception or policy change requires a new decision.
   credits the standard merchant offer and transfers to the merchant, and `adjust_purses` records
   confirmed awards and expenses with a required reason — refusals match the standalone flows (no
   listed sale basis, insufficient funds). The ledger owns the campaign clock as the single time
-  authority: the day derives from it, `advance_campaign_days` advances whole-day downtime chunks
-  that stop at due item-activation deadlines, and the delayed-activation lifecycle (reserve,
-  complete at the canon debit phase, interrupt with confirmed consumption) is wrapped with each step
-  recorded; `set_campaign_day` refuses while activations are queued. `player_campaign_view` is the
-  boundary; the tests pin that rulings, identification attempts, other members' awards, and
-  concealed true identities never appear in it.
+  authority and the passage of time is a recorded DM grant, never automatic: explicit activities
+  quote their own length while `grant_time` grants the window (granting less than quoted is an
+  interruption; pure fiat needs no activity), queued item-activation deadlines stop the grant, and
+  `set_campaign_day` moves by fiat with a required reason, refusing while activations are queued.
+  `player_campaign_view` is the boundary; the tests pin that rulings, identification attempts, other
+  members' awards, and concealed true identities never appear in it.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.

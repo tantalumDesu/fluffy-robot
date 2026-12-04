@@ -42,7 +42,7 @@ def new_campaign_ledger(*, day_id=0, clock=None):
         clock = new_campaign_clock(game_seconds=day_id * 86400)
     return dict(clock=clock, party=[], inventory=new_inventory(), identifications=[],
                 reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
-                activations=[], rulings=[], nextEntryId=1)
+                activations=[], timePassage=[], rulings=[], nextEntryId=1)
 
 
 def campaign_day(ledger):
@@ -95,14 +95,18 @@ def remove_party_member(core, ledger, actor_id, *, drop_location=None):
     return updated
 
 
-def set_campaign_day(ledger, day_id):
-    """Move the campaign to the start of a day; the day never moves backwards.
+def set_campaign_day(ledger, day_id, *, reason):
+    """Move the campaign to a given day by DM fiat; the day never moves backwards.
 
-    The time of day is kept. Refuses while item-activation deadlines are
-    queued: resolve them (complete or interrupt) so nothing silently lapses.
+    The time of day is kept. Every passage of time is a DM decision, so the
+    move carries a reason and is recorded like any other grant. Refuses while
+    item-activation deadlines are queued: resolve them (complete or interrupt)
+    so nothing silently lapses.
     """
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('Record why time passes')
     if ledger['clock']['deadlinesById']:
         raise ValueError('Resolve the queued activations before moving the campaign day')
     view = campaign_clock_view(ledger['clock'])
@@ -111,6 +115,9 @@ def set_campaign_day(ledger, day_id):
         raise ValueError('The campaign day cannot move backwards')
     updated = deepcopy(ledger)
     updated['clock']['gameSeconds'] = target
+    updated['timePassage'].append(_entry(updated, dict(
+        kind='set-day', toDayId=day_id, reason=reason.strip(),
+        elapsedSeconds=target - view['gameSeconds'])))
     return updated
 
 
@@ -334,18 +341,34 @@ def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id,
     return updated
 
 
-def advance_campaign_days(core, ledger, days):
-    """Advance the clock by whole days, stopping at due item activations.
+TIME_UNITS = ('round', 'minute', 'hour', 'day', 'week')
 
-    Returns the updated ledger and the advance view: `elapsedSeconds` can be
-    less than requested when the clock stopped at a queued deadline — resolve
-    the due activations (complete or interrupt), then advance the remainder.
+
+def grant_time(ledger, unit, amount, *, reason, activity=None):
+    """Grant a window of time; the passage of time is the DM's decision.
+
+    An explicit activity (crafting, study, travel) quotes its own length from
+    the rules, but the DM grants the window — possibly less than quoted,
+    which is an interruption — and pure DM-fiat passage needs no activity at
+    all. A queued item activation stops the grant where the clock reaches it:
+    resolve the due activation (complete or interrupt), then grant the
+    remainder. Every grant is recorded with its reason, how much was granted
+    versus how far the clock actually moved, and which deadlines stopped it.
     Day boundaries are not rests or recoveries (game_time's contract).
     """
-    if type(days) is not int or days < 1:
-        raise ValueError('Advance by a positive whole number of days')
+    if unit not in TIME_UNITS:
+        raise ValueError('Grant time in rounds, minutes, hours, days, or weeks')
+    if type(amount) is not int or amount < 1:
+        raise ValueError('Grant a positive whole amount')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('Record why time passes')
     updated = deepcopy(ledger)
-    updated['clock'], view = advance_time(updated['clock'], 'day', days)
+    updated['clock'], view = advance_time(updated['clock'], unit, amount)
+    updated['timePassage'].append(_entry(updated, dict(
+        kind='window', unit=unit, amount=amount, reason=reason.strip(),
+        activity=activity, elapsedSeconds=view['elapsedSeconds'],
+        remainingSeconds=view['remainingSeconds'],
+        stoppedAtDeadlineIds=[entry['deadlineId'] for entry in view['dueDeadlines']])))
     return updated, view
 
 
