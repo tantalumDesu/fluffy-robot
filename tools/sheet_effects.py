@@ -633,6 +633,85 @@ def catalogs(spells, feats, skills):
         operation='adaptation', coldComfortDegreesF=-50, hotComfortDegreesF=140,
         equipmentProtectedToo=True, noFortitudeSavesForEnvironment=True)])
 
+    # Caller-adjudicated spell records: their numbers are outcome facts the
+    # DM resolves, not recipient sheet numbers, so applicationMode is
+    # 'adjudicate' and typed_effects never treats them as modifiers.
+    # Nondetection wards against divination and scrying; a diviner needs a
+    # caster level check against 11 + the ward's caster level, or 15 + own
+    # caster level when the ward is cast on oneself or a possessed item.
+    spell('nondetection', [dict(
+        operation='divination-defense', applicationMode='adjudicate',
+        casterLevelCheckDcFormula='11 + ward caster level',
+        selfOrPossessedItemDcFormula='15 + own caster level',
+        blocksDetectionBy=['clairaudience/clairvoyance', 'locate-object', 'detect-spells',
+                           'crystal-balls'])])
+    # Dimensional anchor bars extradimensional travel: a ranged touch ray, no
+    # save, SR applies, and gate/teleportation circle use fails for the
+    # duration.
+    spell('dimensional-anchor', [dict(
+        operation='blocks-extradimensional-travel', applicationMode='adjudicate',
+        appliedBy='ranged-touch', savingThrow='none', spellResistance=True,
+        barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
+                     'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
+                     'similar-spell-like-or-psionic-abilities'],
+        preventsUseOf=['gate', 'teleportation-circle'])])
+    # Scrying is the full scrying procedure: knowledge and connection adjust
+    # the subject's Will save, an other-plane subject saves at +5, a failed
+    # save plants the sensor (10-ft. surroundings, follows at up to 150 ft.,
+    # full visual acuity, detect-X family at 5% per caster level through it),
+    # success locks the scryer out for 24 hours, and the subject's
+    # counter-tasks (learn 30, return 50, break opposed with 21st-level CL)
+    # stay with the caller.
+    spell('scrying', [dict(
+        operation='scrying-sensor', applicationMode='adjudicate',
+        knowledgeSaveModifiers=dict(none=10, secondhand=5, firsthand=0, familiar=-5),
+        knowledgeNoneRequiresConnection=True,
+        connectionSaveModifiers=dict(likenessOrPicture=-2, possessionOrGarment=-4,
+                                     bodyPartEtc=-10),
+        otherPlaneSaveBonus=5, sensorSurroundingsFt=10, sensorFollowSpeedFt=150,
+        sensorHasFullVisualAcuity=True, spellsThroughSensorPercentPerCasterLevel=5,
+        spellsThroughSensor=['detect-chaos', 'detect-evil', 'detect-good', 'detect-law',
+                             'detect-magic', 'message'],
+        successfulSaveLockoutHours=24,
+        counterTasks=dict(learnScryerDc=30, returnScryingDc=50,
+                          breakScrying='opposed-caster-level', breakScryingMinimumLevel=21))])
+    # Grease covers a surface or coats an item; every slip, Balance check,
+    # drop and Escape Artist/grapple-resist bonus is caller-rolled.
+    spell('grease', [dict(
+        operation='slippery-surface', applicationMode='adjudicate',
+        surface=dict(reflexSaveOrFallOnCast=True, saveRepeatedEachRoundInArea=True,
+                     halfSpeedBalanceDc=10, failedBalanceMeansNoMoveThenReflexOrFall=True,
+                     balanceFailByFiveOrMoreFalls=True),
+        item=dict(unattendedAlwaysAffected=True, wieldedGetsReflexSave=True,
+                  droppedOnInitialFailure=True, reflexEachRoundToPickUpOrUse=True,
+                  wearingGreasedArmorEscapeArtistBonus=10,
+                  wearingGreasedArmorGrappleResistBonus=10))])
+    # Teleport carries its own d% arrival table: distance is 100 miles per
+    # caster level, no interplanar travel, the party size rules (one willing
+    # Medium per three caster levels with the size equivalence, contact
+    # required, attended objects get saves and SR) are facts, and the table
+    # below is transcribed from SPELLBOOK.txt; the caller rolls d% (or
+    # 1d20+80 for a false destination) and reads the outcome.
+    spell('teleport', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        distanceMilesPerCasterLevel=100, interplanarTravel=False,
+        carriedObjectsLimit='caster-maximum-load',
+        willingCreaturesPerThreeCasterLevels=1, largeCountsAsTwoMedium=True,
+        hugeCountsAsTwoLarge=True, contactRequired=True,
+        attendedObjectsGetSavesAndSpellResistance=True,
+        familiarityTable=dict(
+            veryFamiliar=dict(onTarget='01-97', offTarget='98-99', similarArea='100', mishap='—'),
+            studiedCarefully=dict(onTarget='01-94', offTarget='95-97', similarArea='98-99',
+                                  mishap='100'),
+            seenCasually=dict(onTarget='01-88', offTarget='89-94', similarArea='95-98',
+                              mishap='99-100'),
+            viewedOnce=dict(onTarget='01-76', offTarget='77-88', similarArea='89-96',
+                            mishap='97-100'),
+            falseDestination=dict(onTarget='—', offTarget='—', similarArea='81-92',
+                                  mishap='93-100')),
+        falseDestinationRoll='1d20+80', mishapDamageDice='1d10',
+        mishapReroll='1d20+80')])
+
     spell('haste', [modifier('attack', 1), modifier('ac', 1, 'dodge'),
           modifier('save:ref', 1, 'dodge', suppressedWhen='denied-dex-to-ac'),
           {'operation': 'extra-full-attack-attack', 'amount': 1, 'atFullBab': True, 'stacking': 'noncumulative'},

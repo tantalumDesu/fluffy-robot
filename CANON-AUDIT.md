@@ -417,14 +417,22 @@ exception or policy change requires a new decision.
   existing +8 racial Climb bonus — while true seeing (`senses`, trueSeeingFt 120 with the
   through-darkness/illusions/ethereal facts) and see invisibility (seeInvisible) join the senses
   record, and water breathing and endure elements ride the `adaptation` fold the pearl of the
-  sirines established (comfort band −50 to 140 °F, equipment protected, no Fortitude saves). Morale
-  swings: good hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and
-  dispel each other. The magic circle family mirrors its protection spell's deflection/resistance
-  numbers gated on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated
-  on `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type,
-  targeted item instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail
-  closed to zero. All 127 feats have selection metadata. Those counts do not measure every
-  implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.
+  sirines established (comfort band −50 to 140 °F, equipment protected, no Fortitude saves). The
+  caller-adjudicated spell records land beside them with `applicationMode: adjudicate` — never sheet
+  numbers: nondetection (`divination-defense`, caster-level DC 11 + ward level, or 15 + own for
+  self/possessed items), dimensional anchor (`blocks-extradimensional-travel`, ranged touch, no
+  save, the transcribed barred list, gate/teleportation-circle prevention), scrying
+  (`scrying-sensor` with the knowledge/connection save-modifier tables, +5 other plane, sensor
+  facts, the 24-hour lockout, and the learn/return/break counter-tasks), grease (`slippery-surface`,
+  both surface and item modes), and teleport (`teleport-travel` carrying the transcribed d% arrival
+  table with the false-destination 1d20+80 roll and mishap rules). Morale swings: good hope (+2
+  morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each other. The
+  magic circle family mirrors its protection spell's deflection/resistance numbers gated on
+  `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on `saveAgainst`
+  of spell or spell-like ability. Selections a caller must confirm (energy type, targeted item
+  instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail closed to
+  zero. All 127 feats have selection metadata. Those counts do not measure every implementation:
+  some mechanics live in casting plans, item profiles, or actor-state helpers.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.

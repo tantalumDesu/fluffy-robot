@@ -9,6 +9,79 @@ CORE = json.loads(PATH.read_bytes())
 SPELLS = CORE['effects']['spellEffectsBySpellId']
 
 
+class CallerAdjudicatedSpellRecordTest(unittest.TestCase):
+    """Nondetection, dimensional anchor, scrying, grease, and teleport carry
+    outcome facts for the caller; they are never sheet numbers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = SPELLS
+
+    def row(self, key):
+        row = self.spells[key][0]
+        self.assertEqual(row['applicationMode'], 'adjudicate')
+        return row
+
+    def test_nondetection_defends_against_divination(self):
+        row = self.row('nondetection')
+        self.assertEqual(row['casterLevelCheckDcFormula'], '11 + ward caster level')
+        self.assertEqual(row['selfOrPossessedItemDcFormula'], '15 + own caster level')
+        self.assertIn('crystal-balls', row['blocksDetectionBy'])
+        self.assertEqual(row['duration'], {'unit': 'hour', 'perCasterLevel': 1})
+
+    def test_dimensional_anchor_bars_extradimensional_travel(self):
+        row = self.row('dimensional-anchor')
+        self.assertEqual(row['appliedBy'], 'ranged-touch')
+        self.assertEqual(row['savingThrow'], 'none')
+        self.assertTrue(row['spellResistance'])
+        for form in ('astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt', 'gate',
+                     'maze', 'plane-shift', 'shadow-walk', 'teleport'):
+            self.assertIn(form, row['barredForms'])
+        self.assertEqual(row['preventsUseOf'], ['gate', 'teleportation-circle'])
+
+    def test_scrying_carries_the_save_tables_and_counter_tasks(self):
+        row = self.row('scrying')
+        self.assertEqual(row['knowledgeSaveModifiers'],
+                         dict(none=10, secondhand=5, firsthand=0, familiar=-5))
+        self.assertEqual(row['connectionSaveModifiers'],
+                         dict(likenessOrPicture=-2, possessionOrGarment=-4, bodyPartEtc=-10))
+        self.assertEqual(row['otherPlaneSaveBonus'], 5)
+        self.assertEqual((row['sensorSurroundingsFt'], row['sensorFollowSpeedFt']), (10, 150))
+        self.assertEqual(row['successfulSaveLockoutHours'], 24)
+        self.assertEqual(row['counterTasks'], dict(learnScryerDc=30, returnScryingDc=50,
+                                                   breakScrying='opposed-caster-level',
+                                                   breakScryingMinimumLevel=21))
+
+    def test_grease_records_surface_and_item_modes(self):
+        row = self.row('grease')
+        self.assertEqual(row['surface']['halfSpeedBalanceDc'], 10)
+        self.assertTrue(row['surface']['saveRepeatedEachRoundInArea'])
+        self.assertTrue(row['surface']['balanceFailByFiveOrMoreFalls'])
+        self.assertTrue(row['item']['unattendedAlwaysAffected'])
+        self.assertEqual(row['item']['wearingGreasedArmorEscapeArtistBonus'], 10)
+
+    def test_teleport_carries_its_arrival_table(self):
+        row = self.row('teleport')
+        self.assertEqual(row['distanceMilesPerCasterLevel'], 100)
+        self.assertFalse(row['interplanarTravel'])
+        self.assertEqual(row['willingCreaturesPerThreeCasterLevels'], 1)
+        table = row['familiarityTable']
+        self.assertEqual(table['veryFamiliar'], dict(onTarget='01-97', offTarget='98-99',
+                                                     similarArea='100', mishap='—'))
+        self.assertEqual(table['viewedOnce']['mishap'], '97-100')
+        self.assertEqual(table['falseDestination'], dict(onTarget='—', offTarget='—',
+                                                         similarArea='81-92', mishap='93-100'))
+        self.assertEqual((row['falseDestinationRoll'], row['mishapDamageDice'],
+                          row['mishapReroll']), ('1d20+80', '1d10', '1d20+80'))
+
+    def test_adjudicated_rows_are_never_sheet_numbers(self):
+        from tools.sheet_effects import typed_effects
+        for key in ('nondetection', 'dimensional-anchor', 'scrying', 'grease', 'teleport'):
+            pairs = [(effect, {}) for effect in self.spells[key]]
+            self.assertEqual(list(typed_effects(pairs, self.spells[key][0]['operation'])), [],
+                             key)
+
+
 class MovementSensesAdaptationSpellTest(unittest.TestCase):
     """Spider climb, levitate, true seeing, see invisibility, water breathing,
     and endure elements are typed from SPELLBOOK.txt and reach the sheet."""
