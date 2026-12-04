@@ -590,6 +590,49 @@ def catalogs(spells, feats, skills):
               slowDescent={'feetPerRound': 60, 'durationDice': '1d6', 'on': ['expiration', 'dispel'],
                            'antimagic': False, 'fallDamageDice': '1d6', 'fallDamagePerFeet': 10})])
 
+    # Movement and environmental effects (canon: SPELLBOOK.txt). Spider
+    # climb grants a climb speed of 20 (no Climb checks on vertical or
+    # horizontal surfaces, even upside down, hands free required); the sheet
+    # folds it into the speed block like a natural climb speed, earning the
+    # same +8 racial Climb bonus. Levitate moves its willing subject up or
+    # down 20 feet per round (a move action per change) with no horizontal
+    # movement; the instability penalty grows one per additional attack to a
+    # maximum of 5 until a full round spent stabilizing resets it.
+    spell('spider-climb', [dict(
+        operation='climb-movement', climbSpeedFt=20, noClimbChecksOnTraversedSurfaces=True,
+        upsideDownOk=True, handsFreeRequired=True, retainsDexBonusToAcWhileClimbing=True,
+        noOpponentAttackBonusWhileClimbing=True, cannotRunWhileClimbing=True)])
+    spell('levitate', [dict(
+        operation='levitation', feetPerRound=20, moveActionPerChange=True, verticalOnly=True,
+        horizontalPushAtHalfBaseLandSpeed=True, willingTargetOnly=True,
+        objectWeightPerCasterLevel=100, attackPenaltyFirstAttack=1,
+        attackPenaltyPerAdditionalAttack=1, attackPenaltyMax=5,
+        fullRoundStabilizingResets=True)])
+    # True seeing and see invisibility join the senses fold like darkvision
+    # and low-light vision: the sheet's senses record carries the range and
+    # the facts a caller needs to resolve concealment questions.
+    spell('true-seeing', [dict(
+        operation='senses', trueSeeingFt=120, seesThroughNormalAndMagicalDarkness=True,
+        noticesMagicallyHiddenSecretDoors=True, seesExactLocationsUnderBlurOrDisplacement=True,
+        seesInvisibleCreaturesOrObjects=True, seesThroughIllusions=True,
+        seesTrueFormOfPolymorphedOrTransmuted=True, seesIntoEtherealPlane=True,
+        seesIntoExtradimensionalSpaces=False)])
+    spell('see-invisibility', [dict(
+        operation='senses', seeInvisible=True, etherealAsTranslucent=True)])
+    # Environmental adaptations mirror the item-side adaptation vocabulary
+    # (the pearl of the sirines): water breathing joins the senses fold, and
+    # endure elements records its comfort band with the equipment protection
+    # and the dropped Fortitude saves.
+    # The row's "2 hours/level; see text" duration is divided among the
+    # touched creatures, so the cast instance carries the per-caster-level
+    # hours and the caller records the division.
+    spell('water-breathing', [dict(
+        operation='adaptation', waterBreathing=True, durationSharedAmongTouched=True)],
+        duration={'unit': 'hour', 'perCasterLevel': 2})
+    spell('endure-elements', [dict(
+        operation='adaptation', coldComfortDegreesF=-50, hotComfortDegreesF=140,
+        equipmentProtectedToo=True, noFortitudeSavesForEnvironment=True)])
+
     spell('haste', [modifier('attack', 1), modifier('ac', 1, 'dodge'),
           modifier('save:ref', 1, 'dodge', suppressedWhen='denied-dex-to-ac'),
           {'operation': 'extra-full-attack-attack', 'amount': 1, 'atFullBab': True, 'stacking': 'noncumulative'},

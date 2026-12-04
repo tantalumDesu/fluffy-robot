@@ -516,6 +516,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             senses['darkvisionFt'] = max(senses.get('darkvisionFt', 0), effect['darkvisionFt'])
         if effect.get('lowLightVision'):
             senses['lowLightVision'] = True
+        if effect.get('trueSeeingFt'):
+            senses['trueSeeingFt'] = max(senses.get('trueSeeingFt', 0), effect['trueSeeingFt'])
+        if effect.get('seeInvisible'):
+            senses['seeInvisible'] = True
     # Environmental adaptations (e.g. the pearl of the sirines): water
     # breathing and the underwater check exception surface as senses facts,
     # and a granted swim speed joins the speed block like a natural one —
@@ -529,6 +533,13 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             senses['waterBreathing'] = True
         if effect.get('underwaterChecksExempt'):
             senses['underwaterChecksExempt'] = True
+    # Spider climb and levitate grant movement rates the same way the pearl
+    # grants its swim speed: they join the speed block like natural modes,
+    # and a granted climb speed earns the existing +8 racial Climb bonus.
+    climb_speed = max(((effect.get('climbSpeedFt') or 0)
+                       for effect, _, _ in typed_effects(effects, 'climb-movement')), default=0)
+    levitate_speed = max(((effect.get('feetPerRound') or 0)
+                          for effect, _, _ in typed_effects(effects, 'levitation')), default=0)
     class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
@@ -760,6 +771,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             speeds[mode] = total_speed
     if adaptation_swim:
         speeds['swim'] = max(speeds.get('swim', 0), adaptation_swim)
+    if climb_speed:
+        speeds['climb'] = max(speeds.get('climb', 0), climb_speed)
+    if levitate_speed:
+        speeds['levitate'] = max(speeds.get('levitate', 0), levitate_speed)
     if 'immobile' in flags:
         speed = 0
     elif speed is not None and 'half-speed' in flags:

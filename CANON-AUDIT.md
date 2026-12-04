@@ -409,11 +409,19 @@ exception or policy change requires a new decision.
   ranged respectively; each row carries its `bypassAnyOf` clauses and the arrows ward carries
   `attackKinds`); the 10-points-per-caster-level discharge pools are caller-tracked, like protection
   from energy's absorb pool. Keen edge (`equipment-threat-range`) doubles one weapon instance's
-  threat range, piercing or slashing only, never stacking with other doublings. Morale swings: good
-  hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each
-  other. The magic circle family mirrors its protection spell's deflection/resistance numbers gated
-  on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on
-  `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type,
+  threat range, piercing or slashing only, never stacking with other doublings. Movement, senses,
+  and environmental spells are typed with the same folds the item vocabulary uses: spider climb
+  (`climb-movement`, climb speed 20 with the hands-free rule and the no-Climb-checks/no-run facts)
+  and levitate (`levitation`, 20 ft. per round vertical-only with the growing attack-instability
+  penalty) join the sheet's speed block like natural modes — a granted climb speed earns the
+  existing +8 racial Climb bonus — while true seeing (`senses`, trueSeeingFt 120 with the
+  through-darkness/illusions/ethereal facts) and see invisibility (seeInvisible) join the senses
+  record, and water breathing and endure elements ride the `adaptation` fold the pearl of the
+  sirines established (comfort band −50 to 140 °F, equipment protected, no Fortitude saves). Morale
+  swings: good hope (+2 morale attack/damage/saves/checks) and crushing despair (−2) counter and
+  dispel each other. The magic circle family mirrors its protection spell's deflection/resistance
+  numbers gated on `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated
+  on `saveAgainst` of spell or spell-like ability. Selections a caller must confirm (energy type,
   targeted item instance) are persisted on the spell instance (`choices`, `itemInstanceId`) and fail
   closed to zero. All 127 feats have selection metadata. Those counts do not measure every
   implementation: some mechanics live in casting plans, item profiles, or actor-state helpers.

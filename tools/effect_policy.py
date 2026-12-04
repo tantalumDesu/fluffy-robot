@@ -14,7 +14,8 @@ def application_mode(effect):
         return 'recipient-sheet'
     if operation in ('size-change', 'movement-enhancement', 'temporary-hp', 'equipment-enhancement',
                      'equipment-threat-range', 'energy-resistance', 'spell-resistance', 'damage-reduction',
-                     'aerial-movement-mode', 'natural-weapon-enhancement'):
+                     'aerial-movement-mode', 'natural-weapon-enhancement', 'senses', 'adaptation',
+                     'climb-movement', 'levitation'):
         return 'recipient-sheet'
     return 'adjudicate'
 
