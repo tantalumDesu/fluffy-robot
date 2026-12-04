@@ -80,11 +80,16 @@ def resolve_sheet_damage(core, state, defender_sheet, *, attack=None, physical_p
 def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypass_tags=(),
                    damage_reduction=(), energy_resistance=None, energy_resistance_per_attack=None, ignores_dr=False, single_attack=True,
                    massive_save_total=None, round_id=None, dm_damage_override=None, now=None,
-                   physical_profile=None, physical_choice=None, physical_immunities=()):
+                   physical_profile=None, physical_choice=None, physical_immunities=(),
+                   diehard=False):
     """Consume already-rolled amounts. Pass full resistance ratings and a unique encounter round ID.
 
     DR bypass is an OR of AND clauses; no clauses means no ordinary bypass.
     Temporary HP is an already-adjudicated available pool, not a grant stack.
+    `diehard` records the confirmed feat: between -1 and -9 hit points the
+    character automatically becomes stable instead of dying (the act-as-disabled
+    choice remains the caller's `consciousBelowZero` flag, made as soon as the
+    character is reduced to negative hit points, per DIEHARD.txt prose — FEATS.txt).
     """
     energy = energy or {}
     resistance = energy_resistance or {}
@@ -154,6 +159,9 @@ def resolve_damage(core, state, *, weapon=0, energy=None, nonlethal=False, bypas
         result['hp'] -= applied
         if applied and result['hp'] < 0:
             result.update(stable=False, consciousBelowZero=False)
+            if diehard and 'dead' not in condition_ids(core, result):
+                # Diehard: automatically stable between -1 and -9 hit points.
+                result['stable'] = True
     rules = core['mechanics']['injury']['massiveDamage']
     threshold = rules['threshold']
     if single_attack and not nonlethal and total >= threshold and 'dead' not in condition_ids(core, result):

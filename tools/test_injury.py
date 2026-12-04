@@ -89,3 +89,23 @@ class InjuryTest(unittest.TestCase):
         self.assertEqual(spiked['typeIds'], ['piercing'])
         armor = equipment_attack_damage(CORE, 'armor:leather', 'weapon:spiked-armor', addition_ids=['armor:armor-spikes'])
         self.assertEqual(armor['typeIds'], ['piercing'])
+
+
+class DiehardTest(unittest.TestCase):
+    """Diehard (FEATS.txt): between -1 and -9 the character automatically
+    becomes stable; the act-as-disabled choice stays the caller's flag."""
+
+    def test_diehard_stabilizes_automatically_at_negative_hit_points(self):
+        state = dict(hp=6, maxHp=20)
+        plain = resolve_damage(CORE, state, weapon=10, round_id=1)
+        self.assertEqual(plain['conditionIds'], ['dying'])
+        self.assertFalse(plain['state'].get('stable'))
+        hit = resolve_damage(CORE, state, weapon=10, round_id=1, diehard=True)
+        self.assertEqual(hit['conditionIds'], ['stable'])
+        self.assertTrue(hit['state']['stable'])
+
+    def test_diehard_does_not_rescue_massive_damage_death(self):
+        state = dict(hp=60, maxHp=60)
+        hit = resolve_damage(CORE, state, weapon=65, round_id=1, massive_save_total=5,
+                             diehard=True)
+        self.assertEqual(hit['conditionIds'], ['dead'])

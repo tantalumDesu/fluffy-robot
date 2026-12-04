@@ -164,3 +164,76 @@ class MovementSensesAdaptationSpellTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class UntypedFeatBatchTest(unittest.TestCase):
+    """The 2026-12-04 context-gated feat batch: exact values, exact triggers,
+    and every row fails closed to adjudication — never a standing sheet number."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.feats = CORE['effects']['featEffectsByFeatId']
+
+    def test_combat_casting_gates_concentration_to_its_contexts(self):
+        rows = self.feats['combat-casting']
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]['operation'], rows[0]['statId'], rows[0]['amount'],
+                          rows[0]['contexts']),
+                         ('conditional-bonus', 'skill:concentration', 4,
+                          ['on-the-defensive', 'grappling', 'pinned']))
+        self.assertIsNone(rows[0]['bonusType'])  # the prose states no bonus type
+        self.assertEqual(rows[0]['applicationMode'], 'adjudicate')
+
+    def test_endurance_records_its_exact_check_list_and_armor_sleep(self):
+        rows = self.feats['endurance']
+        self.assertEqual([(r['statId'], r['amount']) for r in rows[:3]],
+                         [('skill:swim', 4), ('ability-check', 4), ('save:fort', 4)])
+        self.assertEqual(rows[1]['contexts'],
+                         ['continue-running', 'avoid-nonlethal-from-forced-march',
+                          'hold-breath', 'avoid-nonlethal-from-starvation-or-thirst'])
+        self.assertEqual(rows[2]['contexts'],
+                         ['avoid-nonlethal-from-hot-or-cold-environments',
+                          'resist-damage-from-suffocation'])
+        self.assertEqual(rows[3], dict(operation='armor-sleep', armorClasses=['light', 'medium'],
+                                       fatigueGrant=False, applicationMode='adjudicate',
+                                       id='endurance:4',
+                                       source=self.feats['endurance'][3]['source']))
+
+    def test_run_records_the_multiplier_rule_and_running_start_jump(self):
+        rows = self.feats['run']
+        self.assertEqual(rows[0]['operation'], 'conditional-bonus')
+        self.assertEqual((rows[0]['statId'], rows[0]['amount'], rows[0]['afterRunningStart']),
+                         ('skill:jump', 4, True))
+        self.assertEqual(rows[1], dict(
+            operation='run-speed',
+            multipliersByLoad=dict(lightOrNo=5, heavyOrHeavyLoad=4),
+            retainDexterityToAcWhileRunning=True, applicationMode='adjudicate',
+            id='run:2', source=rows[1]['source']))
+
+    def test_diehard_pins_the_stabilization_window_and_prerequisite(self):
+        rows = self.feats['diehard']
+        self.assertEqual((rows[0]['operation'], rows[0]['hitPointRange'],
+                          rows[0]['automaticStable'], rows[0]['actAsDisabledChoice']),
+                         ('auto-stabilize', [-9, -1], True, True))
+        self.assertEqual(rows[1]['operation'], 'prerequisite')
+        self.assertEqual(rows[1]['featId'], 'endurance')
+
+    def test_augment_summoning_targets_the_summoned_creature(self):
+        rows = self.feats['augment-summoning']
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType'], r['target']) for r in rows],
+                         [('ability:str', 4, 'enhancement', 'summoned-creature'),
+                          ('ability:con', 4, 'enhancement', 'summoned-creature')])
+        self.assertEqual({r['applicationMode'] for r in rows}, {'adjudicate'})
+
+    def test_blind_fight_records_reroll_melee_neutralization_and_speed(self):
+        row = self.feats['blind-fight'][0]
+        self.assertEqual((row['operation'], row['rerolls'], row['poorVisibilitySpeedFactor'],
+                          row['noUseAgainstBlink']),
+                         ('melee-concealment-reroll', 1, 0.75, True))
+        self.assertIn('Dexterity bonus to AC', row['meleeInvisibleAttackerNote'])
+
+    def test_diehard_stabilizes_automatically_through_resolve_damage(self):
+        from tools.injury import resolve_damage
+        state = dict(hp=6, maxHp=20)
+        hit = resolve_damage(CORE, state, weapon=10, round_id=1, diehard=True)
+        self.assertEqual(hit['conditionIds'], ['stable'])

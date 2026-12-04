@@ -147,3 +147,177 @@ class RemoveFearInteractionTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ConditionBatchTest(unittest.TestCase):
+    """The 2026-12-04 condition-delivery batch: gates fail closed, outcomes
+    carry the prose durations, and multi-row spells apply every row."""
+
+    def row(self, spell_id, index=0):
+        return CATALOG[spell_id][index]
+
+    def test_daze_gates_type_and_hit_dice_fail_closed(self):
+        row = self.row('daze')
+        self.assertEqual((row['saveType'], row['saveMode'], row['hitDiceMaximum'],
+                          row['affectsCreatureTypes']), ('will', 'negates', 4, ['humanoid']))
+        actor = dict(conditionOverrides=[])
+        with self.assertRaisesRegex(ValueError, 'creature types'):
+            condition_spell_actor(CORE, actor, 'daze', now=0, save_total=5, save_dc=15)
+        with self.assertRaisesRegex(ValueError, 'Hit Dice are immune'):
+            condition_spell_actor(CORE, actor, 'daze', now=0, save_total=5, save_dc=15,
+                                  target_creature_types=['humanoid'], target_hit_dice=5)
+        with self.assertRaisesRegex(ValueError, 'only affects'):
+            condition_spell_actor(CORE, actor, 'daze', now=0, save_total=5, save_dc=15,
+                                  target_creature_types=['undead'], target_hit_dice=3)
+        result = condition_spell_actor(CORE, actor, 'daze', now=0, save_total=5, save_dc=15,
+                                       target_creature_types=['humanoid'], target_hit_dice=3)
+        self.assertEqual(result['conditionOverrides'][0]['conditionId'], 'dazed')
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 6)
+        self.assertEqual(condition_spell_actor(CORE, actor, 'daze', now=0, save_total=15, save_dc=15,
+                                               target_creature_types=['humanoid'], target_hit_dice=3)
+                         ['conditionOverrides'], [])
+
+    def test_daze_monster_caps_at_six_and_refuses_undead(self):
+        row = self.row('daze-monster')
+        self.assertEqual((row['hitDiceMaximum'], row['excludesCreatureTypes']), (6, ['undead', 'construct']))
+        actor = dict(conditionOverrides=[])
+        with self.assertRaisesRegex(ValueError, 'unaffected'):
+            condition_spell_actor(CORE, actor, 'daze-monster', now=0, save_total=5, save_dc=15,
+                                  target_creature_types=['undead'], target_hit_dice=3)
+        result = condition_spell_actor(CORE, actor, 'daze-monster', now=0, save_total=5, save_dc=15,
+                                       target_creature_types=['magical-beast'], target_hit_dice=6)
+        self.assertEqual(result['conditionOverrides'][0]['conditionId'], 'dazed')
+
+    def test_stinking_cloud_rolls_the_post_leaving_duration(self):
+        row = self.row('stinking-cloud')
+        self.assertEqual(row['outcomes']['failed'],
+                         dict(conditionId='nauseated', durationRoundsDice='1d4+1'))
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'stinking-cloud',
+                                       now=0, save_total=5, save_dc=15, rolled=4)
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 24)
+        with self.assertRaisesRegex(ValueError, 'duration die roll'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'stinking-cloud',
+                                  now=0, save_total=5, save_dc=15)
+
+    def test_confusion_runs_one_round_per_level_and_lesser_one_round(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'confusion',
+                                       now=0, save_total=5, save_dc=15, caster_level=6)
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 36)
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'confusion-lesser',
+                                       now=0, save_total=5, save_dc=15)
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 6)
+
+    def test_fatigue_spells_refuse_targets_that_already_carry_the_condition(self):
+        touched = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'touch-of-fatigue',
+                                        now=0, save_total=5, save_dc=15, caster_level=2)
+        self.assertEqual(touched['conditionOverrides'][0]['conditionId'], 'fatigued')
+        with self.assertRaisesRegex(ValueError, 'already fatigued'):
+            condition_spell_actor(CORE, touched, 'touch-of-fatigue', now=60, save_total=5,
+                                  save_dc=15, caster_level=2)
+        with self.assertRaisesRegex(ValueError, 'already fatigued'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[], conditionIds=['fatigued']),
+                                  'waves-of-fatigue', now=0, save_total=10, save_dc=15)
+        waves = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'waves-of-fatigue',
+                                      now=0, save_total=10, save_dc=15,
+                                      target_creature_types=['humanoid'])
+        self.assertEqual(waves['conditionOverrides'][0]['conditionId'], 'fatigued')
+        self.assertNotIn('expiresAtSeconds', waves['conditionOverrides'][0])
+
+    def test_flare_dazzles_for_one_minute_and_gates_sight(self):
+        row = self.row('flare')
+        self.assertEqual(row['requiresAnySense'], ['sight'])
+        with self.assertRaisesRegex(ValueError, 'senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'flare', now=0,
+                                  save_total=5, save_dc=15)
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'flare', now=0,
+                                       save_total=5, save_dc=15, target_senses=['sight'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 60)
+
+    def test_sound_burst_requires_hearing_and_stuns_one_round(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'sound-burst',
+                                       now=0, save_total=5, save_dc=15, target_senses=['hearing'])
+        self.assertEqual(result['conditionOverrides'][0]['conditionId'], 'stunned')
+        with self.assertRaisesRegex(ValueError, 'required senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'sound-burst',
+                                  now=0, save_total=15, save_dc=15, target_senses=[])
+
+    def test_greater_shout_applies_both_rows_and_halves_the_saved_deafness(self):
+        actor = dict(conditionOverrides=[])
+        failed = condition_spell_actor(CORE, actor, 'shout-greater', now=0, save_total=5,
+                                       save_dc=15, rolled={1: 6})
+        self.assertEqual([i['conditionId'] for i in failed['conditionOverrides']],
+                         ['stunned', 'deafened'])
+        self.assertEqual([i['expiresAtSeconds'] for i in failed['conditionOverrides']], [6, 36])
+        saved = condition_spell_actor(CORE, actor, 'shout-greater', now=0, save_total=15,
+                                      save_dc=15, rolled={1: 6})
+        self.assertEqual([i['conditionId'] for i in saved['conditionOverrides']], ['deafened'])
+        # The save halves the rolled 4d6 duration (36 seconds -> 18).
+        self.assertEqual(saved['conditionOverrides'][0]['expiresAtSeconds'], 18)
+        plain = condition_spell_actor(CORE, actor, 'shout', now=0, save_total=5, save_dc=15, rolled=3)
+        self.assertEqual(plain['conditionOverrides'][0]['expiresAtSeconds'], 18)
+
+    def test_sleep_attaches_permanent_helplessness_with_wake_rules(self):
+        row = self.row('sleep')
+        self.assertEqual((row['hitDicePool'], row['poolAllocation'], row['excludesCreatureTypes']),
+                         (4, 'fewest-first-closest-first-wasted-remainder', ['construct', 'undead']))
+        self.assertEqual(row['outcomes']['failed'],
+                         dict(conditionId='helpless', permanent=True))
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'sleep', now=100,
+                                       save_total=5, save_dc=15, target_creature_types=['humanoid'])
+        instance = result['conditionOverrides'][0]
+        self.assertEqual((instance['conditionId'], instance['dismissible'],
+                          'expiresAtSeconds' in instance), ('helpless', False, False))
+        with self.assertRaisesRegex(ValueError, 'already unconscious'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[], conditionIds=['unconscious']),
+                                  'sleep', now=100, save_total=5, save_dc=15,
+                                  target_creature_types=['humanoid'])
+
+    def test_fascinate_rows_record_their_pools_senses_and_save_contexts(self):
+        hyp = self.row('hypnotism')
+        self.assertEqual((hyp['hitDicePoolDice'], hyp['poolAllocation'], hyp['requiresAnySense'],
+                          hyp['dismissible']), ('2d4', 'fewest-first', ['sight', 'hearing'], True))
+        self.assertEqual(hyp['saveModifierContexts'], dict(inCombat=2, singleTargetOutOfCombat=-2))
+        pattern = self.row('hypnotic-pattern')
+        self.assertEqual(pattern['hitDicePoolDice'], '2d4+caster level (maximum 10)')
+        self.assertEqual(self.row('animal-trance')['hitDicePoolDice'], '2d6')
+        self.assertEqual(self.row('rainbow-pattern')['hitDicePool'], 24)
+        for spell_id, sense in (('hypnotic-pattern', ['sight']), ('rainbow-pattern', ['sight'])):
+            with self.assertRaisesRegex(ValueError, 'senses'):
+                condition_spell_actor(CORE, dict(conditionOverrides=[]), spell_id, now=0,
+                                      save_total=5, save_dc=15)
+            result = condition_spell_actor(CORE, dict(conditionOverrides=[]), spell_id, now=0,
+                                           save_total=5, save_dc=15, target_senses=sense)
+            self.assertEqual(result['conditionOverrides'][0]['conditionId'], 'fascinated')
+
+    def test_scare_is_the_six_hd_fear_partial(self):
+        row = self.row('scare')
+        self.assertEqual((row['saveType'], row['saveMode'], row['hitDiceMaximum'],
+                          row['effectFamily']), ('will', 'partial', 5, 'fear'))
+        failed = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scare', now=0,
+                                       save_total=5, save_dc=15, caster_level=4,
+                                       target_hit_dice=5)
+        self.assertEqual((failed['conditionOverrides'][0]['conditionId'],
+                          failed['conditionOverrides'][0]['expiresAtSeconds']),
+                         ('frightened', 24))
+        saved = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scare', now=0,
+                                      save_total=15, save_dc=15, caster_level=4, target_hit_dice=5)
+        self.assertEqual((saved['conditionOverrides'][0]['conditionId'],
+                          saved['conditionOverrides'][0]['expiresAtSeconds']), ('shaken', 6))
+
+    def test_tashas_laughter_prone_and_dazed_share_the_save(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'tashas-hideous-laughter',
+                                       now=0, save_total=5, save_dc=15, caster_level=3,
+                                       target_intelligence=8)
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['prone', 'dazed'])
+        self.assertEqual([i['expiresAtSeconds'] for i in result['conditionOverrides']], [18, 18])
+        with self.assertRaisesRegex(ValueError, 'Intelligence'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'tashas-hideous-laughter',
+                                  now=0, save_total=5, save_dc=15, target_intelligence=2)
+        with self.assertRaisesRegex(ValueError, 'Intelligence'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'tashas-hideous-laughter',
+                                  now=0, save_total=5, save_dc=15)
+
+
+if __name__ == '__main__':
+    unittest.main()

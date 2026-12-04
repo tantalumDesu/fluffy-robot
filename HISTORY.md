@@ -414,3 +414,19 @@ verification of the present.
   23-row bonus-spell table). See the dated subsection in CANON-AUDIT.md.
 - The re-derivation checks now live on as drift guards in `tools/test_source_rederivation.py` —
   parser regressions, canon edits, and carried-over data drift surface on every run. 956 tests OK.
+
+## Untyped spell and feat typing batch (2026-12-04)
+
+- Twenty save-or-condition spells typed through the condition-delivery pattern (101 → 121 typed
+  spells), every row fail-closed to adjudication with prose-exact gates: creature types, senses,
+  Intelligence bands, Hit-Die ceilings and pools, already-affected refusals, and canon-unit
+  durations including greater shout's multi-row stun + halved deafness. Resolver extensions:
+  multi-row application, the fail-closed target gates, per-row duration rolls, flat-minute and
+  no-expiry outcome durations. See the dated subsection in CANON-AUDIT.md.
+- Six context-gated feats typed (36 → 42): combat-casting, endurance, run, augment-summoning,
+  blind-fight, and diehard — the last wired into `resolve_damage(diehard=True)` for automatic
+  stabilization between −1 and −9 (massive-damage death still wins; the act-as-disabled choice stays
+  the caller's flag). The remaining 85 untyped feats are triaged and recorded: 30 already wired
+  through other records, ~50 combat-option feats reference-only by design, eschew-materials and
+  spell-mastery noted as the next wiring candidates.
+- 977 tests OK.

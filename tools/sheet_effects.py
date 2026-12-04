@@ -327,7 +327,7 @@ def catalogs(spells, feats, skills):
                     raise ValueError(f'Missing effect duration: {key}')
         else:
             duration = derived
-        if record['duration'].get('dismissible'):
+        if record['duration'].get('dismissible') and duration is not None:
             duration['dismissible'] = True
         spell_effects[key] = [dict(effect, id=f'{key}:{i}', target='recipient',
                                    application='confirmed-by-player', duration=duration,
@@ -535,6 +535,158 @@ def catalogs(spells, feats, skills):
         saveType='will', saveMode='partial', effectFamily='fear',
         outcomes=dict(failed=dict(conditionId='panicked', durationRoundsPerCasterLevel=1),
                       saved=dict(conditionId='shaken', durationRounds=1)))], duration=False)
+    # The 2026-12-04 condition-delivery batch: one save, one known condition per
+    # outcome, every restriction the prose states kept as a fail-closed gate the
+    # caller answers for the target. Hit-dice pools (sleep, the fascinate family)
+    # are caller allocations; the rows record the pool and its selection order.
+    # Canon: SPELLBOOK.txt.
+    spell('daze', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=4,
+        affectsCreatureTypes=['humanoid'],
+        outcomes=dict(failed=dict(conditionId='dazed', durationRounds=1)),
+        targetNote='A dazed subject is not stunned, so attackers get no special advantage against it.')],
+        duration=False)
+    spell('daze-monster', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=6,
+        excludesCreatureTypes=['undead', 'construct'],
+        targetNote='Daze monster can affect any one living creature of any type; '
+                   'a dazed subject is not stunned, so attackers get no special advantage against it.',
+        outcomes=dict(failed=dict(conditionId='dazed', durationRounds=1)))],
+        duration=False)
+    spell('sleep', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePool=4,
+        poolAllocation='fewest-first-closest-first-wasted-remainder',
+        excludesCreatureTypes=['construct', 'undead'],
+        refusesWhenActive=['unconscious'],
+        wakeOnDamage=True, wakeByStandardAction=True,
+        wakeNote='Slapping or wounding awakens an affected creature, but normal noise does not; '
+                 'awakening a creature is a standard action (an application of the aid another action).',
+        targetNote='Sleeping creatures are helpless.',
+        outcomes=dict(failed=dict(conditionId='helpless', permanent=True)))], duration=False)
+    spell('stinking-cloud', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='nauseated', durationRoundsDice='1d4+1')),
+        durationBegins='when-the-target-leaves-the-area', nauseatingWhileInsideArea=True,
+        reSaveEachRoundInArea=True)], duration=False)
+    spell('confusion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='confused', durationRoundsPerCasterLevel=1)),
+        behaviorRidesCondition=True)], duration=False)
+    spell('confusion-lesser', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='confused', durationRounds=1)),
+        behaviorRidesCondition=True)], duration=False)
+    spell('touch-of-fatigue', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='fatigued', durationRoundsPerCasterLevel=1)),
+        refusesWhenActive=['fatigued'],
+        targetNote='This spell has no effect on a creature that is already fatigued; unlike with '
+                   'normal fatigue, the effect ends as soon as the spell\u2019s duration expires.')],
+        duration=False)
+    spell('waves-of-fatigue', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, excludesCreatureTypes=['undead', 'construct'],
+        refusesWhenActive=['fatigued'],
+        targetNote='This spell has no effect on a creature that is already fatigued.',
+        outcomes=dict(failed=dict(conditionId='fatigued', recoversPerConditionRules=True)))],
+        duration=False)
+    spell('waves-of-exhaustion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, excludesCreatureTypes=['undead', 'construct'],
+        refusesWhenActive=['exhausted'],
+        targetNote='This spell has no effect on a creature that is already exhausted.',
+        outcomes=dict(failed=dict(conditionId='exhausted', recoversPerConditionRules=True)))],
+        duration=False)
+    spell('flare', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', requiresAnySense=['sight'],
+        refusesWhenActive=['dazzled'],
+        targetNote='Sightless creatures, as well as creatures already dazzled, are not affected by flare.',
+        outcomes=dict(failed=dict(conditionId='dazzled', durationMinutes=1)))], duration=False)
+    spell('sound-burst', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial', requiresAnySense=['hearing'],
+        targetNote='Creatures that cannot hear are not stunned but are still damaged.',
+        outcomes=dict(failed=dict(conditionId='stunned', durationRounds=1)))], duration=False)
+    spell('shout', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial',
+        outcomes=dict(failed=dict(conditionId='deafened', durationRoundsDice='2d6')),
+        targetNote='A successful save negates the deafness and halves the damage (caller side).')],
+        duration=False)
+    spell('shout-greater', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial',
+        outcomes=dict(failed=dict(conditionId='stunned', durationRounds=1)),
+        targetNote='The stun is negated by a successful save.'),
+        dict(operation='condition-delivery', applicationMode='adjudicate',
+             saveType='fortitude', saveMode='partial',
+             outcomes=dict(failed=dict(conditionId='deafened', durationRoundsDice='4d6'),
+                           saved=dict(conditionId='deafened', durationRoundsDice='4d6',
+                                      durationMultiplier=0.5)),
+             targetNote='A successful save negates the stunning and halves the deafness duration.')], duration=False)
+    spell('glitterdust', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates',
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='1d4')))],
+        duration=False)
+    spell('scare', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='partial', hitDiceMaximum=5, effectFamily='fear',
+        outcomes=dict(failed=dict(conditionId='frightened', durationRoundsPerCasterLevel=1),
+                      saved=dict(conditionId='shaken', durationRounds=1)),
+        countersAndDispels=['cause-fear'])], duration=False)
+    spell('hypnotism', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d4',
+        poolAllocation='fewest-first', requiresAnySense=['sight', 'hearing'],
+        saveModifierContexts=dict(inCombat=2, singleTargetOutOfCombat=-2), dismissible=True,
+        attitudeShiftSteps=2,
+        targetNote='While the subject is fascinated it reacts as though two steps more friendly; '
+                   'a creature that fails its save does not remember being enspelled.',
+        outcomes=dict(failed=dict(conditionId='fascinated', durationRoundsDice='2d4')))],
+        duration=False)
+    spell('hypnotic-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d4+caster level (maximum 10)',
+        poolAllocation='fewest-first-closest-first-wasted-remainder', requiresAnySense=['sight'],
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('animal-trance', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePoolDice='2d6',
+        poolAllocation='closest-first', requiresIntelligenceMaximum=2,
+        saveExceptions='A magical beast, a dire animal, or an animal trained to attack or guard '
+                       'is allowed a saving throw; an animal not trained to attack or guard is not.',
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('rainbow-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDicePool=24,
+        poolAllocation='fewest-first-closest-first', requiresAnySense=['sight'],
+        patternMayMoveFt=30, secondSaveWhenLedIntoDanger=True, dismissible=True,
+        outcomes=dict(failed=dict(conditionId='fascinated', followsConcentration=True)))],
+        duration=False)
+    spell('tashas-hideous-laughter', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', requiresIntelligenceMinimum=3,
+        saveModifierCrossType=4,
+        targetNote='It collapses into gales of manic laughter, falling prone; it can take no actions '
+                   'while laughing but is not considered helpless, and acts normally after the spell ends.',
+        outcomes=dict(failed=dict(conditionId='prone', durationRoundsPerCasterLevel=1))),
+        dict(operation='condition-delivery', applicationMode='adjudicate',
+             saveType='will', saveMode='negates', requiresIntelligenceMinimum=3,
+             saveModifierCrossType=4,
+             outcomes=dict(failed=dict(conditionId='dazed', durationRoundsPerCasterLevel=1)))],
+        duration=False)
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
@@ -999,6 +1151,48 @@ def catalogs(spells, feats, skills):
          modifier('ac', 2, 'shield', requires={'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}))
     feat('combat-reflexes', {'operation': 'opportunity-attacks', 'extraFrom': 'positive-dexterity-modifier',
                              'allowedWhileFlatFooted': True})
+    # 2026-12-04 untyped-feat batch: context-gated numbers the caller confirms
+    # at the moment the context holds. `conditional-bonus` rows never auto-apply
+    # (application_mode fails closed to adjudicate); the values and their exact
+    # triggers are typed so the caller never guesses. Canon: FEATS.txt.
+    feat('combat-casting', dict(
+        operation='conditional-bonus', statId='skill:concentration', amount=4,
+        bonusType=None,
+        whenCastingSpellOrSpellLike=True,
+        contexts=['on-the-defensive', 'grappling', 'pinned']))
+    feat('endurance',
+         dict(operation='conditional-bonus', statId='skill:swim', amount=4, bonusType=None,
+              whenResistingNonlethalDamage=True),
+         dict(operation='conditional-bonus', statId='ability-check', amount=4, bonusType=None,
+              contexts=['continue-running', 'avoid-nonlethal-from-forced-march',
+                        'hold-breath', 'avoid-nonlethal-from-starvation-or-thirst']),
+         dict(operation='conditional-bonus', statId='save:fort', amount=4, bonusType=None,
+              contexts=['avoid-nonlethal-from-hot-or-cold-environments',
+                        'resist-damage-from-suffocation']),
+         dict(operation='armor-sleep', armorClasses=['light', 'medium'], fatigueGrant=False))
+    feat('run',
+         dict(operation='conditional-bonus', statId='skill:jump', amount=4, bonusType=None,
+              afterRunningStart=True),
+         dict(operation='run-speed', multipliersByLoad=dict(lightOrNo=5, heavyOrHeavyLoad=4),
+              retainDexterityToAcWhileRunning=True))
+    feat('diehard', dict(
+        operation='auto-stabilize', applicationMode='adjudicate',
+        hitPointRange=[-9, -1], automaticStable=True,
+        actAsDisabledChoice=True,
+        choiceNote='When reduced to negative hit points you may choose to act as if disabled '
+                   'rather than dying; a single move or standard action per turn, and a strenuous '
+                   'standard action costs 1 point of damage. Requires Endurance.'),
+        dict(operation='prerequisite', featId='endurance'))
+    feat('augment-summoning',
+         modifier('ability:str', 4, 'enhancement', target='summoned-creature'),
+         modifier('ability:con', 4, 'enhancement', target='summoned-creature'))
+    feat('blind-fight', dict(
+        operation='melee-concealment-reroll', applicationMode='adjudicate', rerolls=1,
+        meleeInvisibleAttackerNote='An invisible attacker gets no advantages related to hitting '
+                                   'you in melee: you keep your Dexterity bonus to AC and the '
+                                   'attacker does not get the usual +2 for being invisible.',
+        poorVisibilitySpeedFactor=0.75,
+        noUseAgainstBlink=True))
     return spell_effects, feat_effects
 
 

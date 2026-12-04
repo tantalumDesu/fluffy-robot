@@ -1381,6 +1381,65 @@ Recorded, not changed: `mechanics.rules` `name` fields are engine labels ("Chara
 prose quotes — only the anchors and typed tables are checked; creature raw stat blocks stay
 confirm-gated by design and are not re-derived.
 
+### Untyped spell and feat typing batch (2026-12-04)
+
+The implementation backlog began systematically with the family whose delivery engine already
+exists: save-or-condition spells whose outcomes are the fully typed conditions. Twenty spells joined
+`spellEffectsBySpellId` (101 → 121) through the `condition-delivery` pattern
+(`condition_spells.condition_spell_actor`), every row fail-closed to adjudication — the save and its
+outcomes are typed, the caller rolls and answers the gates:
+
+**daze, daze-monster, sleep, stinking-cloud, confusion, confusion-lesser, touch-of-fatigue,
+waves-of-fatigue, waves-of-exhaustion, flare, sound-burst, shout, shout-greater, glitterdust, scare,
+hypnotism, hypnotic-pattern, animal-trance, rainbow-pattern, tashas-hideous-laughter.**
+
+Each row carries exactly the restrictions its prose states as fail-closed gates the caller answers
+for the target (the row refuses rather than guess): creature-type allow/exclude lists (daze's
+humanoids, the living-creature waves, sleep's construct/undead exclusion), required senses
+(sightless targets for flare and the patterns, hearing for sound burst), Intelligence bands
+(animal-trance's 1–2 cap, tasha's 3+ floor), Hit-Die ceilings (daze 4, daze-monster 6, scare 5),
+already-affected refusals (the fatigue and exhaustion spells, flare, sleep vs unconscious), and
+Hit-Dice pools with their selection order for the area spells (sleep 4, the fascinate family's
+2d4/2d6/24 pools — allocations stay caller-side). Durations keep their canon units: flat minutes
+(flare's 1 minute), dice rolls (stinking cloud's 1d4+1 after leaving the area, the deafness rolls),
+per-caster-level rounds, and no-expiry instances for conditions that recover per their own rules
+(the waves). Greater shout demonstrates multi-row spells: its stun and deafness are two rows
+applying the same save, the saved deafness carrying the prose's halved duration as
+`durationMultiplier: 0.5` on the rolled 4d6. Tasha's hideous laughter delivers the bespoke "prone,
+can take no actions, not helpless" outcome as prone plus dazed, both ending with the spell. The
+sleep row records its awakening rules (slapping or wounding, the standard-action awakening).
+
+Resolver-side: `condition_spell_actor` now applies every condition-delivery row of a spell (same
+save result per row, per-row duration rolls when several rows roll), and takes the gates
+(`target_creature_types`, `target_senses`, `target_intelligence`) with fail-closed refusals when the
+row declares a restriction the caller hasn't answered.
+
+The feat side typed six (36 → 42), all new `conditional-bonus`-family rows that never auto-apply and
+record the exact numbers with their exact triggers: **combat-casting** (+4 Concentration on the
+defensive/grappling/pinned), **endurance** (+4 on the prose's exact check and save list, plus the
+light/medium armor-sleep flag), **run** (the ×5/×4 running multipliers by load with retained
+Dexterity to AC, and +4 Jump after a running start), **augment-summoning** (+4 enhancement Str and
+Con targeted at the summoned creature, so it can never land on the caster's sheet), **blind-fight**
+(the concealment reroll, the melee-invisible-attacker neutralization, three-quarters speed in poor
+visibility, no use against blink), and **diehard** — the one feat wired into a resolver:
+`resolve_damage(diehard=True)` automatically stabilizes between −1 and −9 hit points, refuses to
+rescue a massive-damage death, and leaves the act-as-disabled choice as the caller's
+`consciousBelowZero` flag exactly as the prose requires (decided immediately at negative hit
+points).
+
+Recorded feat triage for the remaining untyped records: thirty of the 91 are already wired through
+other records (the nine metamagic feats and Improved Metamagic in `magic.metamagicByFeatId`,
+Improved Spell Capacity and Spell Knowledge in `magic.epicSpellFeatRules`, the eight item-creation
+feats in the creation policies, the eight proficiency feats in the proficiency resolvers, Improved
+Familiar in the companion options, Multiattack in the creature overlays); roughly fifty
+combat-option feats (Power Attack, Combat Expertise, Weapon Finesse, the Improved maneuver feats,
+the two-weapon-fighting family, mounted feats, the shot-and-run mobility set) stay reference-only
+because their tradeoffs live in attack and movement declarations the caller makes — typed rows would
+either duplicate caller decisions or assert sheet numbers the prose scopes to declared actions; and
+eschew-materials (a corpus table rule about unpriced components) and spell-mastery (preparation
+without a spellbook) await the component and preparation resolvers, noted here as the next wiring
+candidates.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

@@ -173585,6 +173585,598 @@
           }
         }
       ],
+      "daze": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDiceMaximum": 4,
+          "affectsCreatureTypes": [
+            "humanoid"
+          ],
+          "outcomes": {
+            "failed": {
+              "conditionId": "dazed",
+              "durationRounds": 1
+            }
+          },
+          "targetNote": "A dazed subject is not stunned, so attackers get no special advantage against it.",
+          "id": "daze:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Daze"
+          }
+        }
+      ],
+      "daze-monster": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDiceMaximum": 6,
+          "excludesCreatureTypes": [
+            "undead",
+            "construct"
+          ],
+          "targetNote": "Daze monster can affect any one living creature of any type; a dazed subject is not stunned, so attackers get no special advantage against it.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "dazed",
+              "durationRounds": 1
+            }
+          },
+          "id": "daze-monster:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Daze Monster"
+          }
+        }
+      ],
+      "sleep": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDicePool": 4,
+          "poolAllocation": "fewest-first-closest-first-wasted-remainder",
+          "excludesCreatureTypes": [
+            "construct",
+            "undead"
+          ],
+          "refusesWhenActive": [
+            "unconscious"
+          ],
+          "wakeOnDamage": true,
+          "wakeByStandardAction": true,
+          "wakeNote": "Slapping or wounding awakens an affected creature, but normal noise does not; awakening a creature is a standard action (an application of the aid another action).",
+          "targetNote": "Sleeping creatures are helpless.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "helpless",
+              "permanent": true
+            }
+          },
+          "id": "sleep:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sleep"
+          }
+        }
+      ],
+      "stinking-cloud": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "outcomes": {
+            "failed": {
+              "conditionId": "nauseated",
+              "durationRoundsDice": "1d4+1"
+            }
+          },
+          "durationBegins": "when-the-target-leaves-the-area",
+          "nauseatingWhileInsideArea": true,
+          "reSaveEachRoundInArea": true,
+          "id": "stinking-cloud:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Stinking Cloud"
+          }
+        }
+      ],
+      "confusion": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "outcomes": {
+            "failed": {
+              "conditionId": "confused",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "behaviorRidesCondition": true,
+          "id": "confusion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Confusion"
+          }
+        }
+      ],
+      "confusion-lesser": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "outcomes": {
+            "failed": {
+              "conditionId": "confused",
+              "durationRounds": 1
+            }
+          },
+          "behaviorRidesCondition": true,
+          "id": "confusion-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Confusion, Lesser"
+          }
+        }
+      ],
+      "touch-of-fatigue": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "outcomes": {
+            "failed": {
+              "conditionId": "fatigued",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "refusesWhenActive": [
+            "fatigued"
+          ],
+          "targetNote": "This spell has no effect on a creature that is already fatigued; unlike with normal fatigue, the effect ends as soon as the spell’s duration expires.",
+          "id": "touch-of-fatigue:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Touch of Fatigue"
+          }
+        }
+      ],
+      "waves-of-fatigue": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesCreatureTypes": [
+            "undead",
+            "construct"
+          ],
+          "refusesWhenActive": [
+            "fatigued"
+          ],
+          "targetNote": "This spell has no effect on a creature that is already fatigued.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "fatigued",
+              "recoversPerConditionRules": true
+            }
+          },
+          "id": "waves-of-fatigue:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Waves of Fatigue"
+          }
+        }
+      ],
+      "waves-of-exhaustion": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesCreatureTypes": [
+            "undead",
+            "construct"
+          ],
+          "refusesWhenActive": [
+            "exhausted"
+          ],
+          "targetNote": "This spell has no effect on a creature that is already exhausted.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "exhausted",
+              "recoversPerConditionRules": true
+            }
+          },
+          "id": "waves-of-exhaustion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Waves of Exhaustion"
+          }
+        }
+      ],
+      "flare": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "requiresAnySense": [
+            "sight"
+          ],
+          "refusesWhenActive": [
+            "dazzled"
+          ],
+          "targetNote": "Sightless creatures, as well as creatures already dazzled, are not affected by flare.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "dazzled",
+              "durationMinutes": 1
+            }
+          },
+          "id": "flare:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flare"
+          }
+        }
+      ],
+      "sound-burst": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "requiresAnySense": [
+            "hearing"
+          ],
+          "targetNote": "Creatures that cannot hear are not stunned but are still damaged.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "stunned",
+              "durationRounds": 1
+            }
+          },
+          "id": "sound-burst:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sound Burst"
+          }
+        }
+      ],
+      "shout": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "outcomes": {
+            "failed": {
+              "conditionId": "deafened",
+              "durationRoundsDice": "2d6"
+            }
+          },
+          "targetNote": "A successful save negates the deafness and halves the damage (caller side).",
+          "id": "shout:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shout"
+          }
+        }
+      ],
+      "shout-greater": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "outcomes": {
+            "failed": {
+              "conditionId": "stunned",
+              "durationRounds": 1
+            }
+          },
+          "targetNote": "The stun is negated by a successful save.",
+          "id": "shout-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shout, Greater"
+          }
+        },
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "outcomes": {
+            "failed": {
+              "conditionId": "deafened",
+              "durationRoundsDice": "4d6"
+            },
+            "saved": {
+              "conditionId": "deafened",
+              "durationRoundsDice": "4d6",
+              "durationMultiplier": 0.5
+            }
+          },
+          "targetNote": "A successful save negates the stunning and halves the deafness duration.",
+          "id": "shout-greater:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shout, Greater"
+          }
+        }
+      ],
+      "glitterdust": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "outcomes": {
+            "failed": {
+              "conditionId": "blinded",
+              "durationRoundsDice": "1d4"
+            }
+          },
+          "id": "glitterdust:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Glitterdust"
+          }
+        }
+      ],
+      "scare": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "hitDiceMaximum": 5,
+          "effectFamily": "fear",
+          "outcomes": {
+            "failed": {
+              "conditionId": "frightened",
+              "durationRoundsPerCasterLevel": 1
+            },
+            "saved": {
+              "conditionId": "shaken",
+              "durationRounds": 1
+            }
+          },
+          "countersAndDispels": [
+            "cause-fear"
+          ],
+          "id": "scare:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Scare"
+          }
+        }
+      ],
+      "hypnotism": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDicePoolDice": "2d4",
+          "poolAllocation": "fewest-first",
+          "requiresAnySense": [
+            "sight",
+            "hearing"
+          ],
+          "saveModifierContexts": {
+            "inCombat": 2,
+            "singleTargetOutOfCombat": -2
+          },
+          "dismissible": true,
+          "attitudeShiftSteps": 2,
+          "targetNote": "While the subject is fascinated it reacts as though two steps more friendly; a creature that fails its save does not remember being enspelled.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "fascinated",
+              "durationRoundsDice": "2d4"
+            }
+          },
+          "id": "hypnotism:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hypnotism"
+          }
+        }
+      ],
+      "hypnotic-pattern": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDicePoolDice": "2d4+caster level (maximum 10)",
+          "poolAllocation": "fewest-first-closest-first-wasted-remainder",
+          "requiresAnySense": [
+            "sight"
+          ],
+          "outcomes": {
+            "failed": {
+              "conditionId": "fascinated",
+              "followsConcentration": true
+            }
+          },
+          "id": "hypnotic-pattern:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hypnotic Pattern"
+          }
+        }
+      ],
+      "animal-trance": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDicePoolDice": "2d6",
+          "poolAllocation": "closest-first",
+          "requiresIntelligenceMaximum": 2,
+          "saveExceptions": "A magical beast, a dire animal, or an animal trained to attack or guard is allowed a saving throw; an animal not trained to attack or guard is not.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "fascinated",
+              "followsConcentration": true
+            }
+          },
+          "id": "animal-trance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Trance"
+          }
+        }
+      ],
+      "rainbow-pattern": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDicePool": 24,
+          "poolAllocation": "fewest-first-closest-first",
+          "requiresAnySense": [
+            "sight"
+          ],
+          "patternMayMoveFt": 30,
+          "secondSaveWhenLedIntoDanger": true,
+          "dismissible": true,
+          "outcomes": {
+            "failed": {
+              "conditionId": "fascinated",
+              "followsConcentration": true
+            }
+          },
+          "id": "rainbow-pattern:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rainbow Pattern"
+          }
+        }
+      ],
+      "tashas-hideous-laughter": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "requiresIntelligenceMinimum": 3,
+          "saveModifierCrossType": 4,
+          "targetNote": "It collapses into gales of manic laughter, falling prone; it can take no actions while laughing but is not considered helpless, and acts normally after the spell ends.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "prone",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "tashas-hideous-laughter:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tasha’s Hideous Laughter"
+          }
+        },
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "requiresIntelligenceMinimum": 3,
+          "saveModifierCrossType": 4,
+          "outcomes": {
+            "failed": {
+              "conditionId": "dazed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "tashas-hideous-laughter:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tasha’s Hideous Laughter"
+          }
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -178704,6 +179296,191 @@
             "line": 90
           },
           "applicationMode": "adjudicate"
+        }
+      ],
+      "combat-casting": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill:concentration",
+          "amount": 4,
+          "bonusType": null,
+          "whenCastingSpellOrSpellLike": true,
+          "contexts": [
+            "on-the-defensive",
+            "grappling",
+            "pinned"
+          ],
+          "id": "combat-casting:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 78
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "endurance": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill:swim",
+          "amount": 4,
+          "bonusType": null,
+          "whenResistingNonlethalDamage": true,
+          "id": "endurance:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 183
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": 4,
+          "bonusType": null,
+          "contexts": [
+            "continue-running",
+            "avoid-nonlethal-from-forced-march",
+            "hold-breath",
+            "avoid-nonlethal-from-starvation-or-thirst"
+          ],
+          "id": "endurance:2",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 183
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "save:fort",
+          "amount": 4,
+          "bonusType": null,
+          "contexts": [
+            "avoid-nonlethal-from-hot-or-cold-environments",
+            "resist-damage-from-suffocation"
+          ],
+          "id": "endurance:3",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 183
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "armor-sleep",
+          "armorClasses": [
+            "light",
+            "medium"
+          ],
+          "fatigueGrant": false,
+          "id": "endurance:4",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 183
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "run": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill:jump",
+          "amount": 4,
+          "bonusType": null,
+          "afterRunningStart": true,
+          "id": "run:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 708
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "run-speed",
+          "multipliersByLoad": {
+            "lightOrNo": 5,
+            "heavyOrHeavyLoad": 4
+          },
+          "retainDexterityToAcWhileRunning": true,
+          "id": "run:2",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 708
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "diehard": [
+        {
+          "operation": "auto-stabilize",
+          "applicationMode": "adjudicate",
+          "hitPointRange": [
+            -9,
+            -1
+          ],
+          "automaticStable": true,
+          "actAsDisabledChoice": true,
+          "choiceNote": "When reduced to negative hit points you may choose to act as if disabled rather than dying; a single move or standard action per turn, and a strenuous standard action costs 1 point of damage. Requires Endurance.",
+          "id": "diehard:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 157
+          }
+        },
+        {
+          "operation": "prerequisite",
+          "featId": "endurance",
+          "id": "diehard:2",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 157
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "augment-summoning": [
+        {
+          "operation": "modifier",
+          "statId": "ability:str",
+          "amount": 4,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "target": "summoned-creature",
+          "id": "augment-summoning:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 44
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ability:con",
+          "amount": 4,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "target": "summoned-creature",
+          "id": "augment-summoning:2",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 44
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "blind-fight": [
+        {
+          "operation": "melee-concealment-reroll",
+          "applicationMode": "adjudicate",
+          "rerolls": 1,
+          "meleeInvisibleAttackerNote": "An invisible attacker gets no advantages related to hitting you in melee: you keep your Dexterity bonus to AC and the attacker does not get the usual +2 for being invisible.",
+          "poorVisibilitySpeedFactor": 0.75,
+          "noUseAgainstBlink": true,
+          "id": "blind-fight:1",
+          "source": {
+            "file": "FEATS.txt",
+            "line": 49
+          }
         }
       ]
     },
@@ -199430,7 +200207,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Spell Focus (conjuration).\n\nBenefit: Each creature you conjure with any summon spell gains a +4 enhancement bonus to Strength and Constitution for the duration of the spell that summoned it.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 44
@@ -199467,7 +200244,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: In melee, every time you miss because of concealment, you can reroll your miss chance percentile roll one time to see if you actually hit.\n\nAn invisible attacker gets no advantages related to hitting you in melee. That is, you don’t lose your Dexterity bonus to Armor Class, and the attacker doesn’t get the usual +2 bonus for being invisible. The invisible attacker’s bonuses do still apply for ranged attacks, however.\n\nYou take only half the usual penalty to speed for being unable to see. Darkness and poor visibility in general reduces your speed to three-quarters normal, instead of one-half.\n\nNormal: Regular attack roll modifiers for invisible attackers trying to hit you apply, and you lose your Dexterity bonus to AC. The speed reduction for darkness and poor visibility also applies.\n\nSpecial: The Blind-Fight feat is of no use against a character who is the subject of a blink spell.\n\nA fighter may select Blind-Fight as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 49
@@ -199588,7 +200365,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: You get a +4 bonus on Concentration checks made to cast a spell or use a spell-like ability while on the defensive or while you are grappling or pinned.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 78
@@ -199982,7 +200759,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Endurance.\n\nBenefit: When reduced to between –1 and –9 hit points, you automatically become stable. You don’t have to roll d% to see if you lose 1 hit point each round.\n\nWhen reduced to negative hit points, you may choose to act as if you were disabled, rather than dying. You must make this decision as soon as you are reduced to negative hit points (even if it isn’t your turn). If you do not choose to act as if you were disabled, you immediately fall unconscious.\n\nWhen using this feat, you can take either a single move or standard action each turn, but not both, and you cannot take a full round action. You can take a move action without further injuring yourself, but if you perform any standard action (or any other action deemed as strenuous, including some free actions, such as casting a quickened spell) you take 1 point of damage after completing the act. If you reach –10 hit points, you immediately die.\n\nNormal: A character without this feat who is reduced to between –1 and –9 hit points is unconscious and dying.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 157
@@ -200120,7 +200897,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: You gain a +4 bonus on the following checks and saves: Swim checks made to resist nonlethal damage, Constitution checks made to continue running, Constitution checks made to avoid nonlethal damage from a forced march, Constitution checks made to hold your breath, Constitution checks made to avoid nonlethal damage from starvation or thirst, Fortitude saves made to avoid nonlethal damage from hot or cold environments, and Fortitude saves made to resist damage from suffocation. Also, you may sleep in light or medium armor without becoming fatigued.\n\nNormal: A character without this feat who sleeps in medium or heavier armor is automatically fatigued the next day.\n\nSpecial: A ranger automatically gains Endurance as a bonus feat at 3rd level. He need not select it.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 183
@@ -202419,7 +203196,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: When running, you move five times your normal speed (if wearing medium, light, or no armor and carrying no more than a medium load) or four times your speed (if wearing heavy armor or carrying a heavy load). If you make a jump after a running start (see the Jump skill description), you gain a +4 bonus on your Jump check. While running, you retain your Dexterity bonus to AC.\n\nNormal: You move four times your speed while running (if wearing medium, light, or no armor and carrying no more than a medium load) or three times your speed (if wearing heavy armor or carrying a heavy load), and you lose your Dexterity bonus to AC.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 708
@@ -225223,7 +226000,7 @@
                 "line": 99
               },
               "spellId": "stinking-cloud",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "minor-creation": {
               "name": "Minor creation",
@@ -225467,7 +226244,7 @@
                 "line": 135
               },
               "spellId": "sleep",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "hideous-laughter": {
               "name": "Hideous laughter",
@@ -225477,7 +226254,7 @@
                 "line": 136
               },
               "spellId": "tashas-hideous-laughter",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "suggestion": {
               "name": "Suggestion",
@@ -225822,7 +226599,7 @@
                 "line": 185
               },
               "spellId": "rainbow-pattern",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "persistent-image": {
               "name": "Persistent image",
@@ -225883,7 +226660,7 @@
                 "line": 194
               },
               "spellId": "flare",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "daylight": {
               "name": "Daylight",
@@ -226015,7 +226792,7 @@
                 "line": 213
               },
               "spellId": "waves-of-fatigue",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "circle-of-death": {
               "name": "Circle of death",
@@ -338127,6 +338904,373 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/fear/0/outcomes/saved"
       },
+      "effects.spellEffectsBySpellId/daze/daze:1": {
+        "title": "Daze:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/daze/0/source"
+      },
+      "effects.spellEffectsBySpellId/daze/daze:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/daze/daze:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/daze-monster/daze-monster:1": {
+        "title": "Daze monster:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze-monster/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/daze-monster/0/source"
+      },
+      "effects.spellEffectsBySpellId/daze-monster/daze-monster:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze-monster/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/daze-monster/daze-monster:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daze-monster/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/sleep/sleep:1": {
+        "title": "Sleep:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleep/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sleep/0/source"
+      },
+      "effects.spellEffectsBySpellId/sleep/sleep:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleep/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/sleep/sleep:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleep/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/stinking-cloud/stinking-cloud:1": {
+        "title": "Stinking cloud:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stinking-cloud/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/stinking-cloud/0/source"
+      },
+      "effects.spellEffectsBySpellId/stinking-cloud/stinking-cloud:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stinking-cloud/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/stinking-cloud/stinking-cloud:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stinking-cloud/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/confusion/confusion:1": {
+        "title": "Confusion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/confusion/0/source"
+      },
+      "effects.spellEffectsBySpellId/confusion/confusion:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/confusion/confusion:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/confusion-lesser/confusion-lesser:1": {
+        "title": "Confusion lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/confusion-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/confusion-lesser/confusion-lesser:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion-lesser/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/confusion-lesser/confusion-lesser:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/confusion-lesser/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/touch-of-fatigue/touch-of-fatigue:1": {
+        "title": "Touch of fatigue:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-fatigue/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/touch-of-fatigue/0/source"
+      },
+      "effects.spellEffectsBySpellId/touch-of-fatigue/touch-of-fatigue:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-fatigue/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/touch-of-fatigue/touch-of-fatigue:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/touch-of-fatigue/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/waves-of-fatigue/waves-of-fatigue:1": {
+        "title": "Waves of fatigue:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-fatigue/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/waves-of-fatigue/0/source"
+      },
+      "effects.spellEffectsBySpellId/waves-of-fatigue/waves-of-fatigue:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-fatigue/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/waves-of-fatigue/waves-of-fatigue:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-fatigue/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/waves-of-exhaustion/waves-of-exhaustion:1": {
+        "title": "Waves of exhaustion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-exhaustion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/waves-of-exhaustion/0/source"
+      },
+      "effects.spellEffectsBySpellId/waves-of-exhaustion/waves-of-exhaustion:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-exhaustion/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/waves-of-exhaustion/waves-of-exhaustion:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/waves-of-exhaustion/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/flare/flare:1": {
+        "title": "Flare:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flare/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flare/0/source"
+      },
+      "effects.spellEffectsBySpellId/flare/flare:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flare/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/flare/flare:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flare/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/sound-burst/sound-burst:1": {
+        "title": "Sound burst:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sound-burst/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sound-burst/0/source"
+      },
+      "effects.spellEffectsBySpellId/sound-burst/sound-burst:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sound-burst/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/sound-burst/sound-burst:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sound-burst/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/shout/shout:1": {
+        "title": "Shout:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shout/0/source"
+      },
+      "effects.spellEffectsBySpellId/shout/shout:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/shout/shout:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:1": {
+        "title": "Shout greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shout-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:2": {
+        "title": "Shout greater:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/shout-greater/1/source"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:2/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/1/outcomes"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:2/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/1/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/shout-greater/shout-greater:2/outcomes/saved": {
+        "title": "Saved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shout-greater/1/outcomes/saved"
+      },
+      "effects.spellEffectsBySpellId/glitterdust/glitterdust:1": {
+        "title": "Glitterdust:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glitterdust/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/glitterdust/0/source"
+      },
+      "effects.spellEffectsBySpellId/glitterdust/glitterdust:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glitterdust/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/glitterdust/glitterdust:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glitterdust/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/scare/scare:1": {
+        "title": "Scare:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scare/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/scare/0/source"
+      },
+      "effects.spellEffectsBySpellId/scare/scare:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scare/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/scare/scare:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scare/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/scare/scare:1/outcomes/saved": {
+        "title": "Saved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scare/0/outcomes/saved"
+      },
+      "effects.spellEffectsBySpellId/hypnotism/hypnotism:1": {
+        "title": "Hypnotism:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotism/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hypnotism/0/source"
+      },
+      "effects.spellEffectsBySpellId/hypnotism/hypnotism:1/saveModifierContexts": {
+        "title": "Save modifier contexts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotism/0/saveModifierContexts"
+      },
+      "effects.spellEffectsBySpellId/hypnotism/hypnotism:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotism/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hypnotism/hypnotism:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotism/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/hypnotic-pattern/hypnotic-pattern:1": {
+        "title": "Hypnotic pattern:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotic-pattern/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hypnotic-pattern/0/source"
+      },
+      "effects.spellEffectsBySpellId/hypnotic-pattern/hypnotic-pattern:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotic-pattern/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hypnotic-pattern/hypnotic-pattern:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hypnotic-pattern/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/animal-trance/animal-trance:1": {
+        "title": "Animal trance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-trance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-trance/0/source"
+      },
+      "effects.spellEffectsBySpellId/animal-trance/animal-trance:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-trance/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/animal-trance/animal-trance:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-trance/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/rainbow-pattern/rainbow-pattern:1": {
+        "title": "Rainbow pattern:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rainbow-pattern/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rainbow-pattern/0/source"
+      },
+      "effects.spellEffectsBySpellId/rainbow-pattern/rainbow-pattern:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rainbow-pattern/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/rainbow-pattern/rainbow-pattern:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rainbow-pattern/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:1": {
+        "title": "Tashas hideous laughter:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/0/source"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:2": {
+        "title": "Tashas hideous laughter:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/1/source"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:2/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/1/outcomes"
+      },
+      "effects.spellEffectsBySpellId/tashas-hideous-laughter/tashas-hideous-laughter:2/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/1/outcomes/failed"
+      },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",
         "kind": "reference",
@@ -340775,6 +341919,83 @@
         "kind": "reference",
         "corePath": "/effects/featEffectsByFeatId/combat-reflexes/0",
         "sourcePath": "/effects/featEffectsByFeatId/combat-reflexes/0/source"
+      },
+      "effects.featEffectsByFeatId/combat-casting/combat-casting:1": {
+        "title": "Combat casting:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/combat-casting/0",
+        "sourcePath": "/effects/featEffectsByFeatId/combat-casting/0/source"
+      },
+      "effects.featEffectsByFeatId/endurance/endurance:1": {
+        "title": "Endurance:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/endurance/0",
+        "sourcePath": "/effects/featEffectsByFeatId/endurance/0/source"
+      },
+      "effects.featEffectsByFeatId/endurance/endurance:2": {
+        "title": "Endurance:2",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/endurance/1",
+        "sourcePath": "/effects/featEffectsByFeatId/endurance/1/source"
+      },
+      "effects.featEffectsByFeatId/endurance/endurance:3": {
+        "title": "Endurance:3",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/endurance/2",
+        "sourcePath": "/effects/featEffectsByFeatId/endurance/2/source"
+      },
+      "effects.featEffectsByFeatId/endurance/endurance:4": {
+        "title": "Endurance:4",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/endurance/3",
+        "sourcePath": "/effects/featEffectsByFeatId/endurance/3/source"
+      },
+      "effects.featEffectsByFeatId/run/run:1": {
+        "title": "Run:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/run/0",
+        "sourcePath": "/effects/featEffectsByFeatId/run/0/source"
+      },
+      "effects.featEffectsByFeatId/run/run:2": {
+        "title": "Run:2",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/run/1",
+        "sourcePath": "/effects/featEffectsByFeatId/run/1/source"
+      },
+      "effects.featEffectsByFeatId/run/run:2/multipliersByLoad": {
+        "title": "Multipliers by load",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/run/1/multipliersByLoad"
+      },
+      "effects.featEffectsByFeatId/diehard/diehard:1": {
+        "title": "Diehard:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/diehard/0",
+        "sourcePath": "/effects/featEffectsByFeatId/diehard/0/source"
+      },
+      "effects.featEffectsByFeatId/diehard/diehard:2": {
+        "title": "Diehard:2",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/diehard/1",
+        "sourcePath": "/effects/featEffectsByFeatId/diehard/1/source"
+      },
+      "effects.featEffectsByFeatId/augment-summoning/augment-summoning:1": {
+        "title": "Augment summoning:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/augment-summoning/0",
+        "sourcePath": "/effects/featEffectsByFeatId/augment-summoning/0/source"
+      },
+      "effects.featEffectsByFeatId/augment-summoning/augment-summoning:2": {
+        "title": "Augment summoning:2",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/augment-summoning/1",
+        "sourcePath": "/effects/featEffectsByFeatId/augment-summoning/1/source"
+      },
+      "effects.featEffectsByFeatId/blind-fight/blind-fight:1": {
+        "title": "Blind fight:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/blind-fight/0",
+        "sourcePath": "/effects/featEffectsByFeatId/blind-fight/0/source"
       },
       "effects.applicationPolicy": {
         "title": "Effects.application policy",
