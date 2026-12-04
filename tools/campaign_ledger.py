@@ -20,24 +20,39 @@ from copy import deepcopy
 
 from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, move_item,
                            new_inventory, purse_for, sell_items)
+from .game_time import advance_time, campaign_clock_view, new_campaign_clock
+from .item_delayed import begin_delayed_use, complete_delayed_use, interrupt_delayed_use
 from .item_purchase import purchase_items
 from .loot_visibility import player_inventory, reveal_loot, set_loot_appearance
 
 IDENTIFY_SPELLS = ('identify', 'analyze-dweomer')
 
 
-def new_campaign_ledger(*, day_id=0):
-    """A fresh campaign: roster, custody ledger, and the record counters."""
+def new_campaign_ledger(*, day_id=0, clock=None):
+    """A fresh campaign: roster, custody ledger, campaign clock, and records.
+
+    The campaign clock (game_time's elapsed-seconds state) is the single time
+    authority: the campaign day is the clock's day count, and long item
+    activations queue their deadlines on it. `day_id` seeds the clock at the
+    start of that day.
+    """
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
-    return dict(dayId=day_id, party=[], inventory=new_inventory(), identifications=[],
-                reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[], rulings=[],
-                nextEntryId=1)
+    if clock is None:
+        clock = new_campaign_clock(game_seconds=day_id * 86400)
+    return dict(clock=clock, party=[], inventory=new_inventory(), identifications=[],
+                reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
+                activations=[], rulings=[], nextEntryId=1)
+
+
+def campaign_day(ledger):
+    """The campaign day, derived from the clock's elapsed seconds."""
+    return campaign_clock_view(ledger['clock'])['dayId']
 
 
 def _entry(updated, payload):
     """Consume the next record ID from the updated copy, never the caller's ledger."""
-    entry = dict(entryId=updated['nextEntryId'], dayId=updated['dayId'], **payload)
+    entry = dict(entryId=updated['nextEntryId'], dayId=campaign_day(updated), **payload)
     updated['nextEntryId'] += 1
     return entry
 
@@ -81,13 +96,21 @@ def remove_party_member(core, ledger, actor_id, *, drop_location=None):
 
 
 def set_campaign_day(ledger, day_id):
-    """Advance the campaign clock; the day never moves backwards."""
+    """Move the campaign to the start of a day; the day never moves backwards.
+
+    The time of day is kept. Refuses while item-activation deadlines are
+    queued: resolve them (complete or interrupt) so nothing silently lapses.
+    """
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
-    if day_id < ledger['dayId']:
+    if ledger['clock']['deadlinesById']:
+        raise ValueError('Resolve the queued activations before moving the campaign day')
+    view = campaign_clock_view(ledger['clock'])
+    target = day_id * 86400 + view['secondsIntoDay']
+    if target < view['gameSeconds']:
         raise ValueError('The campaign day cannot move backwards')
     updated = deepcopy(ledger)
-    updated['dayId'] = day_id
+    updated['clock']['gameSeconds'] = target
     return updated
 
 
@@ -287,6 +310,76 @@ def adjust_purses(core, ledger, adjustments_cp, *, reason):
     return updated
 
 
+def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id, target_id,
+                             target_confirmed=False, can_use_dose=False,
+                             unconscious_recipient=False, scroll_access=None, entry_index=None):
+    """Reserve a long scroll/oil/wand/staff activation on the campaign clock.
+
+    Composes item_delayed's reserve with the ledger's clock and custody; the
+    deadline is queued and the reservation recorded. The party member must
+    hold the item, per the ordinary plan checks.
+    """
+    if actor_id not in ledger['party']:
+        raise ValueError(f'{actor_id} is not in the party')
+    updated = deepcopy(ledger)
+    updated['inventory'], updated['clock'], receipt = begin_delayed_use(
+        core, updated['inventory'], updated['clock'], actor_id, instance_id,
+        attempt_id=attempt_id, target_id=target_id, target_confirmed=target_confirmed,
+        can_use_dose=can_use_dose, unconscious_recipient=unconscious_recipient,
+        scroll_access=scroll_access, entry_index=entry_index)
+    updated['activations'].append(_entry(updated, dict(
+        attemptId=attempt_id, actorId=actor_id, instanceId=instance_id,
+        spellId=receipt['spellId'], completesAtGameSeconds=receipt['completesAtGameSeconds'],
+        status='reserved')))
+    return updated
+
+
+def advance_campaign_days(core, ledger, days):
+    """Advance the clock by whole days, stopping at due item activations.
+
+    Returns the updated ledger and the advance view: `elapsedSeconds` can be
+    less than requested when the clock stopped at a queued deadline — resolve
+    the due activations (complete or interrupt), then advance the remainder.
+    Day boundaries are not rests or recoveries (game_time's contract).
+    """
+    if type(days) is not int or days < 1:
+        raise ValueError('Advance by a positive whole number of days')
+    updated = deepcopy(ledger)
+    updated['clock'], view = advance_time(updated['clock'], 'day', days)
+    return updated, view
+
+
+def complete_delayed_activation(core, ledger, attempt_id, *, roll_die, outcome='applied',
+                                target_effects=()):
+    """Resolve a due activation: debit the resource, apply the effect, record it.
+
+    `outcome` follows item_delayed's contract ('applied' applies the typed
+    spell effects; 'resolved-by-table' or 'negated-by-table' records the
+    caller's confirmed table outcome). The clock must already sit at or past
+    the deadline.
+    """
+    updated = deepcopy(ledger)
+    updated['inventory'], updated['clock'], effects, receipt = complete_delayed_use(
+        core, updated['inventory'], updated['clock'], attempt_id=attempt_id,
+        roll_die=roll_die, outcome=outcome, target_effects=target_effects)
+    updated['activations'].append(_entry(updated, dict(
+        attemptId=attempt_id, actorId=receipt['actorId'], instanceId=receipt['itemInstanceId'],
+        spellId=receipt['spellId'], status=outcome)))
+    return updated, effects, receipt
+
+
+def interrupt_delayed_activation(core, ledger, attempt_id, *, consume_on_failure):
+    """Break a reserved activation; failure consumption is a confirmed ruling."""
+    updated = deepcopy(ledger)
+    updated['inventory'], updated['clock'], receipt = interrupt_delayed_use(
+        core, updated['inventory'], updated['clock'], attempt_id=attempt_id,
+        consume_on_failure=consume_on_failure)
+    updated['activations'].append(_entry(updated, dict(
+        attemptId=attempt_id, actorId=receipt['actorId'], instanceId=receipt['itemInstanceId'],
+        spellId=receipt['spellId'], status='interrupted', consumed=consume_on_failure)))
+    return updated
+
+
 def campaign_xp_totals(ledger):
     """Awarded XP per actor across the whole campaign so far."""
     totals = {}
@@ -315,6 +408,6 @@ def player_campaign_view(core, ledger, actor_id):
     if actor_id not in ledger['party']:
         raise ValueError(f'{actor_id} is not in the party')
     totals = campaign_xp_totals(ledger)
-    return dict(dayId=ledger['dayId'], party=list(ledger['party']),
+    return dict(dayId=campaign_day(ledger), party=list(ledger['party']),
                 inventory=player_inventory(core, ledger['inventory'], actor_id),
                 xp=totals.get(actor_id, 0))

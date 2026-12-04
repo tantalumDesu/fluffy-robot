@@ -1,11 +1,14 @@
 import json
 import unittest
 
-from tools.campaign_ledger import (add_party_member, adjust_purses, award_xp,
-                                   campaign_xp_totals, grant_item, identify_item,
+from tools.campaign_ledger import (add_party_member, adjust_purses, advance_campaign_days,
+                                   award_xp, begin_delayed_activation, campaign_day,
+                                   campaign_xp_totals, complete_delayed_activation,
+                                   grant_item, identify_item, interrupt_delayed_activation,
                                    new_campaign_ledger, player_campaign_view, purchase_for,
                                    record_ruling, remove_party_member, sell_to,
                                    set_campaign_day, share_identification)
+from tools.item_custody import equip_item
 from tools.organize_core import PATH
 
 CORE = json.loads(PATH.read_bytes())
@@ -20,7 +23,7 @@ class CampaignLedgerTest(unittest.TestCase):
 
     def test_campaign_day_never_moves_backwards(self):
         ledger = set_campaign_day(new_campaign_ledger(), 5)
-        self.assertEqual(ledger['dayId'], 5)
+        self.assertEqual(campaign_day(ledger), 5)
         with self.assertRaisesRegex(ValueError, 'cannot move backwards'):
             set_campaign_day(ledger, 4)
         with self.assertRaisesRegex(ValueError, 'campaign day number'):
@@ -254,6 +257,64 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertEqual((entry['adjustments'], entry['reason'], entry['dayId']),
                          ({'hero': 300, 'ally': 200}, 'Goblin hoard', 0))
         self.assertNotIn(json.dumps(entry), json.dumps(player_campaign_view(CORE, ledger, 'hero')))
+
+    def test_long_activations_run_on_the_campaign_clock(self):
+        ledger = self.member(new_campaign_ledger())
+        from tools.scroll_inscriptions import register_scroll
+        ledger['inventory'], key = register_scroll(
+            CORE, ledger['inventory'], 'hero', 'magic:divine-scrolls:1:bless',
+            [dict(scrollItemId='magic:divine-scrolls:2:augury', casterLevel=5)])
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', key,
+                                         hand='primary', held=True)
+        facts = dict(deciphered=True, canRead=True, tradition='divine', spellListId='cleric',
+                     abilityScore=14, casterLevel=5)
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            begin_delayed_activation(CORE, ledger, 'stranger', key, attempt_id='d1',
+                                     target_id='hero', target_confirmed=True,
+                                     scroll_access=facts, entry_index=0)
+        ledger = begin_delayed_activation(CORE, ledger, 'hero', key, attempt_id='d1',
+                                          target_id='hero', target_confirmed=True,
+                                          scroll_access=facts, entry_index=0)
+        self.assertEqual(list(ledger['clock']['deadlinesById']), ['item-activation:d1'])
+        self.assertEqual(ledger['activations'][0]['status'], 'reserved')
+        self.assertEqual(ledger['activations'][0]['completesAtGameSeconds'], 60)
+        # Advancing a day stops at the one-minute deadline, not the full day.
+        ledger, view = advance_campaign_days(CORE, ledger, 1)
+        self.assertEqual(view['elapsedSeconds'], 60)
+        self.assertEqual(view['remainingSeconds'], 86340)
+        self.assertEqual(campaign_day(ledger), 0)
+        self.assertEqual([d['deadlineId'] for d in view['dueDeadlines']], ['item-activation:d1'])
+        # The clock sits exactly at the deadline; completion is legal now.
+        ledger, effects, receipt = complete_delayed_activation(
+            CORE, ledger, 'd1', roll_die=lambda s: 3, outcome='resolved-by-table')
+        self.assertEqual(receipt['status'], 'resolved-by-table')
+        self.assertTrue(ledger['inventory']['itemsByInstanceId'][key]['state']['entries'][0]['consumed'])
+        self.assertEqual(ledger['activations'][1]['status'], 'resolved-by-table')
+        self.assertEqual(list(ledger['clock']['deadlinesById']), [])
+        # The next day-chunk runs uninterrupted from the current moment
+        # (advance_time's relative chunk, not a day-aligned boundary).
+        ledger, view = advance_campaign_days(CORE, ledger, 1)
+        self.assertEqual(view['elapsedSeconds'], 86400)
+        self.assertEqual(view['remainingSeconds'], 0)
+        self.assertEqual(campaign_day(ledger), 1)
+        # set_campaign_day refuses while activations are queued, then works.
+        ledger['inventory'], key2 = register_scroll(
+            CORE, ledger['inventory'], 'hero', 'magic:divine-scrolls:1:bless',
+            [dict(scrollItemId='magic:divine-scrolls:2:augury', casterLevel=5)])
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', key2,
+                                         hand='offhand', held=True)
+        ledger = begin_delayed_activation(CORE, ledger, 'hero', key2, attempt_id='d2',
+                                          target_id='hero', target_confirmed=True,
+                                          scroll_access=facts, entry_index=0)
+        with self.assertRaisesRegex(ValueError, 'Resolve the queued activations'):
+            set_campaign_day(ledger, 9)
+        ledger = interrupt_delayed_activation(CORE, ledger, 'd2', consume_on_failure=True)
+        self.assertTrue(ledger['inventory']['itemsByInstanceId'][key2]['state']['entries'][0]['consumed'])
+        self.assertEqual(ledger['activations'][3]['status'], 'interrupted')
+        ledger = set_campaign_day(ledger, 9)
+        self.assertEqual(campaign_day(ledger), 9)
+        with self.assertRaisesRegex(ValueError, 'cannot move backwards'):
+            set_campaign_day(ledger, 8)
 
     def test_rulings_log_stays_out_of_player_views(self):
         ledger = self.member(new_campaign_ledger())
