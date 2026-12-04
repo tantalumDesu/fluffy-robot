@@ -625,7 +625,8 @@ def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_lev
                    saveDcFormula=row['saveDcFormula'],
                    cannotStun=list(row['cannotStun']),
                    declaration=row['declaration'],
-                   requiresUnarmedDamage=bool(row['requiresUnarmedDamage']))
+                   requiresUnarmedDamage=bool(row['requiresUnarmedDamage']),
+                   oncePerRound=bool(row.get('oncePerRound')))
     if ability_mod is not None:
         profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0)
     return profile

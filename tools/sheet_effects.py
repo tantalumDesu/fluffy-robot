@@ -342,7 +342,10 @@ def catalogs(spells, feats, skills):
         operation='absorb-energy-damage', energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
         pointsPerCasterLevel=12, maximumPoints=120, sharedPool=True,
         expiresWhenDepleted=True, precedesEnergyResistance=True)])
-    spell('light', [dict(operation='illumination', applicationMode='adjudicate')])
+    spell('light', [dict(operation='illumination', applicationMode='adjudicate',
+        brightRadiusFt=20, dimBeyondFt=20,
+        countersDarknessOfEqualOrLowerLevel=True,
+        inertInsideMagicalDarkness=True)])
     # Expenditure-driven one-shots: the bonus is consumed by the single roll it
     # applies to and is never a standing sheet modifier. True Strike's local
     # prose scopes it to "Your next single attack roll (if it is made before
@@ -363,11 +366,13 @@ def catalogs(spells, feats, skills):
     # (maximum +5) on one natural weapon, or all natural weapons at a flat +1
     # — the caller's mode and attack choice persist on the cast instance.
     spell('magic-fang', [dict(operation='natural-weapon-enhancement', amount=1,
-                              appliesTo='single-attack', choiceFields=['naturalAttackId'])])
+                              appliesTo='single-attack', choiceFields=['naturalAttackId'],
+                              doesNotMakeUnarmedStrikeLethal=True)])
     spell('magic-fang-greater', [dict(
         operation='natural-weapon-enhancement',
         amount={'kind': 'caster-level-steps', 'base': 1, 'start': 0, 'every': 4, 'step': 1, 'max': 5},
         appliesTo='single-attack', choiceFields=['mode', 'naturalAttackId'], allAttacksBonus=1,
+        doesNotMakeUnarmedStrikeLethal=True,
         choiceValues={'mode': ['single', 'all']})])
     # Dice-based ability-score attacks. Ray of Enfeeblement and Touch of
     # Idiocy are temporary penalties (the die is rolled at application and
@@ -542,7 +547,12 @@ def catalogs(spells, feats, skills):
     for alignment in ('chaos', 'evil', 'good', 'law'):
         spell('protection-from-' + alignment,
               [modifier(stat, 2, bonus, requires={'sourceAlignmentTag': alignment})
-               for stat, bonus in (('ac', 'deflection'), ('save', 'resistance'))])
+               for stat, bonus in (('ac', 'deflection'), ('save', 'resistance'))] +
+              [dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                    blocksPossession=True, blocksMentalControl=True,
+                    suppressesControlForDuration=True, controlBlockIgnoresAlignment=True,
+                    summonedContactBlocked=True, summonedContactIgnoresAlignment=False,
+                    contactBlockEndsOnAttackByWarded=True, contactBlockOvercomeBySpellResistance=True)])
     spell('death-ward', [{'operation': 'immunity', 'effectTag': tag}
           for tag in ('death-spell', 'magical-death', 'energy-drain', 'negative-energy')])
     spell('resistance', [modifier('save', 1, 'resistance')])
@@ -900,15 +910,18 @@ def catalogs(spells, feats, skills):
                                    excludesWeaponCriticalEffects=True))])
 
     # Morale swings per SPELLBOOK.txt; each counters and dispels the other.
+    # Good hope's prose names its +2 a morale bonus; crushing despair's prose
+    # states only "a –2 penalty" with no bonus type, so the penalty is untyped
+    # like the bane, prayer, and rage AC penalties.
     spell('good-hope', [
         modifier('attack', 2, 'morale'), modifier('weapon-damage', 2, 'morale'),
         modifier('save', 2, 'morale'), modifier('skill', 2, 'morale'),
         modifier('ability-check', 2, 'morale'),
     ], countersAndDispels=['crushing-despair'])
     spell('crushing-despair', [
-        modifier('attack', -2, 'morale'), modifier('weapon-damage', -2, 'morale'),
-        modifier('save', -2, 'morale'), modifier('skill', -2, 'morale'),
-        modifier('ability-check', -2, 'morale'),
+        modifier('attack', -2), modifier('weapon-damage', -2),
+        modifier('save', -2), modifier('skill', -2),
+        modifier('ability-check', -2),
     ], countersAndDispels=['good-hope'])
 
     # Magic circle mirrors its protection spell's sheet numbers; the summon-binding
@@ -916,13 +929,22 @@ def catalogs(spells, feats, skills):
     for key, tag in (('magic-circle-against-evil', 'evil'), ('magic-circle-against-good', 'good'),
                      ('magic-circle-against-law', 'law'), ('magic-circle-against-chaos', 'chaos')):
         spell(key, [modifier('ac', 2, 'deflection', requires={'sourceAlignmentTag': tag}),
-                    modifier('save', 2, 'resistance', requires={'sourceAlignmentTag': tag})])
+                    modifier('save', 2, 'resistance', requires={'sourceAlignmentTag': tag})] +
+              [dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                    blocksPossession=True, blocksMentalControl=True,
+                    suppressesControlForDuration=True, controlBlockIgnoresAlignment=True,
+                    controlBlockRegardlessOfSpellResistance=True,
+                    summonedContactBlocked=True, summonedContactIgnoresAlignment=False,
+                    atBayRequiresOvercomingSpellResistance=True,
+                    contactBlockEndsOnAttackByWarded=True)])
     spell('protection-from-spells', [
         modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell'}),
         modifier('save', 8, 'resistance', requires={'saveAgainst': 'spell-like-ability'}),
     ])
 
     # Defensive ratings fold into the sheet's item defenses and damage reduction.
+    # Resist energy's ladder resolves to its prose: resistance 10 at 1st,
+    # 20 at 7th level, and 30 (the maximum) at 11th.
     spell('resist-energy', [dict(operation='energy-resistance',
           energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
           amount={'kind': 'caster-level-steps', 'base': 10, 'step': 10, 'start': 3, 'every': 4, 'max': 30})])
@@ -957,6 +979,7 @@ def catalogs(spells, feats, skills):
         saveDcFormula='DC 10 + 1/2 your character level + your Wis modifier',
         saveDcBase=10, saveDcHalfCharacterLevel=True, saveDcAbility='wis',
         declaration='before the attack roll', requiresUnarmedDamage=True,
+        oncePerRound=True,
         cannotStun=['construct', 'ooze', 'plant', 'undead', 'incorporeal',
                     'immune-to-critical-hits']))
     feat('extra-turning', modifier('turning-uses-per-day', 4, stacking='sum'))

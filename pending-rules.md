@@ -42,6 +42,12 @@ vehicles as world-location custody containers whose contents feed the pull evalu
 in `item_custody.py` and `equipment_slots.py`; see [the custody design](item-custody-design.md).
 Still open from the same conversation: none — reach stays caller-confirmed by design.
 
+**Open question, 2026-12-04 (Combat Reflexes while flat-footed):** the corpus's Combat Reflexes rule
+(ATTACKS OF OPPORTUNITY.txt) never mentions flat-footedness, and CONDITIONS.txt's flat-footed
+condition carries a no-opportunity-attacks flag. The typed feat row asserts
+`allowedWhileFlatFooted: true` — the standard play reading — but no source line anchors it. Confirm:
+may a flat-footed character with Combat Reflexes make attacks of opportunity?
+
 **Resolved (2026-12-04): class weapon list readings.** The class prose parentheticals now drive
 weapon proficiency ('crossbow (hand, light, or heavy)' includes the hand crossbow; 'dagger (any
 type)' includes the punching dagger). The DM confirmed the two readings the prose leaves implicit:

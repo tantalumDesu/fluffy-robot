@@ -338,3 +338,18 @@ verification of the present.
   racial familiarity) like armor proficiency; caller IDs merge for special cases.
 - Logged for the DM in pending-rules.md: the two readings the prose leaves implicit (bare 'mace' =
   both maces; bare 'dagger' = not the punching dagger), confirmed by the DM the same day.
+
+## Spell and feat families audit (2026-12-04)
+
+- All 101 typed spell effects and 36 typed feat effects were verified against their own prose in the
+  local sources (see the dated subsection in CANON-AUDIT.md). Corrections: crushing despair's
+  penalty is now untyped (the prose names no bonus type; good hope alone states morale); the eight
+  protection and magic-circle spells gained a typed adjudicate row for the barrier's second and
+  third effects (possession/mental-control block, opposed-alignment summoned-creature contact
+  block); light states its radius and darkness-countering facts; the magic fang family records the
+  unarmed-strike nonlethal note; Stunning Fist records its once-per-round cap, surfaced through
+  `stunning_fist_profile`.
+- A drift-guard test pins the corrected rows, the resist-energy ladder resolution (10 at 1st, 20 at
+  7th, 30 at 11th — a suspected defect proved to be an audit-pass arithmetic slip, caught by the
+  pin), and the Combat Reflexes flat-footed reading is logged in pending-rules.md for DM
+  confirmation. 945 tests OK.

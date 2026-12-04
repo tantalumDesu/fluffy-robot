@@ -172236,6 +172236,10 @@
         {
           "operation": "illumination",
           "applicationMode": "adjudicate",
+          "brightRadiusFt": 20,
+          "dimBeyondFt": 20,
+          "countersDarknessOfEqualOrLowerLevel": true,
+          "inertInsideMagicalDarkness": true,
           "id": "light:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -172305,6 +172309,7 @@
           "choiceFields": [
             "naturalAttackId"
           ],
+          "doesNotMakeUnarmedStrikeLethal": true,
           "id": "magic-fang:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -172336,6 +172341,7 @@
             "naturalAttackId"
           ],
           "allAttacksBonus": 1,
+          "doesNotMakeUnarmedStrikeLethal": true,
           "choiceValues": {
             "mode": [
               "single",
@@ -173551,6 +173557,30 @@
             "heading": "Protection from Chaos"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "contactBlockEndsOnAttackByWarded": true,
+          "contactBlockOvercomeBySpellResistance": true,
+          "id": "protection-from-chaos:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Chaos"
+          }
         }
       ],
       "protection-from-evil": [
@@ -173599,6 +173629,30 @@
             "heading": "Protection from Evil"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "contactBlockEndsOnAttackByWarded": true,
+          "contactBlockOvercomeBySpellResistance": true,
+          "id": "protection-from-evil:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Evil"
+          }
         }
       ],
       "protection-from-good": [
@@ -173647,6 +173701,30 @@
             "heading": "Protection from Good"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "contactBlockEndsOnAttackByWarded": true,
+          "contactBlockOvercomeBySpellResistance": true,
+          "id": "protection-from-good:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Good"
+          }
         }
       ],
       "protection-from-law": [
@@ -173695,6 +173773,30 @@
             "heading": "Protection from Law"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "contactBlockEndsOnAttackByWarded": true,
+          "contactBlockOvercomeBySpellResistance": true,
+          "id": "protection-from-law:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Law"
+          }
         }
       ],
       "death-ward": [
@@ -176517,8 +176619,8 @@
           "operation": "modifier",
           "statId": "attack",
           "amount": -2,
-          "bonusType": "morale",
-          "stacking": "highest-same-type",
+          "bonusType": null,
+          "stacking": "once-per-effect",
           "id": "crushing-despair:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -176539,8 +176641,8 @@
           "operation": "modifier",
           "statId": "weapon-damage",
           "amount": -2,
-          "bonusType": "morale",
-          "stacking": "highest-same-type",
+          "bonusType": null,
+          "stacking": "once-per-effect",
           "id": "crushing-despair:2",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -176561,8 +176663,8 @@
           "operation": "modifier",
           "statId": "save",
           "amount": -2,
-          "bonusType": "morale",
-          "stacking": "highest-same-type",
+          "bonusType": null,
+          "stacking": "once-per-effect",
           "id": "crushing-despair:3",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -176583,8 +176685,8 @@
           "operation": "modifier",
           "statId": "skill",
           "amount": -2,
-          "bonusType": "morale",
-          "stacking": "highest-same-type",
+          "bonusType": null,
+          "stacking": "once-per-effect",
           "id": "crushing-despair:4",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -176605,8 +176707,8 @@
           "operation": "modifier",
           "statId": "ability-check",
           "amount": -2,
-          "bonusType": "morale",
-          "stacking": "highest-same-type",
+          "bonusType": null,
+          "stacking": "once-per-effect",
           "id": "crushing-despair:5",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -176668,6 +176770,30 @@
             "heading": "Magic Circle against Evil"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "controlBlockRegardlessOfSpellResistance": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "atBayRequiresOvercomingSpellResistance": true,
+          "contactBlockEndsOnAttackByWarded": true,
+          "id": "magic-circle-against-evil:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Evil"
+          }
         }
       ],
       "magic-circle-against-good": [
@@ -176714,6 +176840,30 @@
             "heading": "Magic Circle against Good"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "controlBlockRegardlessOfSpellResistance": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "atBayRequiresOvercomingSpellResistance": true,
+          "contactBlockEndsOnAttackByWarded": true,
+          "id": "magic-circle-against-good:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Good"
+          }
         }
       ],
       "magic-circle-against-law": [
@@ -176760,6 +176910,30 @@
             "heading": "Magic Circle against Law"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "controlBlockRegardlessOfSpellResistance": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "atBayRequiresOvercomingSpellResistance": true,
+          "contactBlockEndsOnAttackByWarded": true,
+          "id": "magic-circle-against-law:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Law"
+          }
         }
       ],
       "magic-circle-against-chaos": [
@@ -176806,6 +176980,30 @@
             "heading": "Magic Circle against Chaos"
           },
           "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "controlBlockRegardlessOfSpellResistance": true,
+          "summonedContactBlocked": true,
+          "summonedContactIgnoresAlignment": false,
+          "atBayRequiresOvercomingSpellResistance": true,
+          "contactBlockEndsOnAttackByWarded": true,
+          "id": "magic-circle-against-chaos:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Circle against Chaos"
+          }
         }
       ],
       "protection-from-spells": [
@@ -178077,6 +178275,7 @@
           "saveDcAbility": "wis",
           "declaration": "before the attack roll",
           "requiresUnarmedDamage": true,
+          "oncePerRound": true,
           "cannotStun": [
             "construct",
             "ooze",
@@ -337761,6 +337960,17 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/protection-from-chaos/1/duration"
       },
+      "effects.spellEffectsBySpellId/protection-from-chaos/protection-from-chaos:3": {
+        "title": "Protection from chaos:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-chaos/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-chaos/2/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-chaos/protection-from-chaos:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-chaos/2/duration"
+      },
       "effects.spellEffectsBySpellId/protection-from-evil/protection-from-evil:1": {
         "title": "Protection from evil:1",
         "kind": "reference",
@@ -337792,6 +338002,17 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/protection-from-evil/1/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-evil/protection-from-evil:3": {
+        "title": "Protection from evil:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-evil/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-evil/2/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-evil/protection-from-evil:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-evil/2/duration"
       },
       "effects.spellEffectsBySpellId/protection-from-good/protection-from-good:1": {
         "title": "Protection from good:1",
@@ -337825,6 +338046,17 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/protection-from-good/1/duration"
       },
+      "effects.spellEffectsBySpellId/protection-from-good/protection-from-good:3": {
+        "title": "Protection from good:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-good/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-good/2/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-good/protection-from-good:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-good/2/duration"
+      },
       "effects.spellEffectsBySpellId/protection-from-law/protection-from-law:1": {
         "title": "Protection from law:1",
         "kind": "reference",
@@ -337856,6 +338088,17 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/protection-from-law/1/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-law/protection-from-law:3": {
+        "title": "Protection from law:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-law/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-law/2/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-law/protection-from-law:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-law/2/duration"
       },
       "effects.spellEffectsBySpellId/death-ward/death-ward:1": {
         "title": "Death ward:1",
@@ -339478,6 +339721,17 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/1/duration"
       },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:3": {
+        "title": "Magic circle against evil:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/2/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-evil/magic-circle-against-evil:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-evil/2/duration"
+      },
       "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:1": {
         "title": "Magic circle against good:1",
         "kind": "reference",
@@ -339509,6 +339763,17 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/1/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:3": {
+        "title": "Magic circle against good:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/2/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-good/magic-circle-against-good:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-good/2/duration"
       },
       "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:1": {
         "title": "Magic circle against law:1",
@@ -339542,6 +339807,17 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/1/duration"
       },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:3": {
+        "title": "Magic circle against law:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/2/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-law/magic-circle-against-law:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-law/2/duration"
+      },
       "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:1": {
         "title": "Magic circle against chaos:1",
         "kind": "reference",
@@ -339573,6 +339849,17 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/1/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:3": {
+        "title": "Magic circle against chaos:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/2/source"
+      },
+      "effects.spellEffectsBySpellId/magic-circle-against-chaos/magic-circle-against-chaos:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-circle-against-chaos/2/duration"
       },
       "effects.spellEffectsBySpellId/protection-from-spells/protection-from-spells:1": {
         "title": "Protection from spells:1",
