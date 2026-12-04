@@ -1269,11 +1269,20 @@ the reader, not as a worn or carried effect. The returned inventory and permanen
 persisted together. This does not by itself recalculate historical skill points or apply campaign
 rules for character advancement.
 
-Bag of Holding capacity and weight, and Boots of Speed's round budget, are structured reference
-profiles, not executable yet. Don't put items into a bag of holding via ordinary container custody
-or tick Boots of Speed as though it were an ordinary Haste cast. Striding and Springing projects its
-speed bonus before any applicable armor or load speed reduction, using the specific table or
-campaign fallback.
+Bag of Holding capacity and weight are a structured reference profile, not executable yet: don't put
+items into a bag of holding via ordinary container custody. Boots of Speed and winged boots are
+timed spell-equivalent powers: `use_wondrous_timed_power` (in `tools/magic_item_use.py`) validates
+that the boots are worn, spends the transcribed activation action (Boots of Speed: free; winged
+boots: caller-confirmed, the prose states none), tracks the daily budget on the instance — a pooled
+10 rounds per day, not necessarily consecutive, for Boots of Speed; three flights of up to 5 minutes
+each for winged boots — and returns the active effect. Feed it to `active_wondrous_effects` so the
+compared spell's full typed effect set (haste, fly without concentration) reaches the sheet until
+expiry. Don't tick Boots of Speed as though it were an ordinary Haste cast. Striding and Springing
+projects its speed bonus before any applicable armor or load speed reduction, using the specific
+table or campaign fallback. The other spell-equivalent gear types as worn grants and recorded
+profiles (manta ray cloak's polymorph exception with water adaptation, mantle/scarab spell
+resistance, winterlands and necklace adaptations); circlet blasts and the scarab's absorption stay
+caller-adjudicated via `blastProfile` and `scarabProfile`.
 
 ### DM loot and concealed item identities
 
