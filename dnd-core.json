@@ -174595,6 +174595,347 @@
           "applicationMode": "recipient-sheet"
         }
       ],
+      "spider-climb": [
+        {
+          "operation": "climb-movement",
+          "climbSpeedFt": 20,
+          "noClimbChecksOnTraversedSurfaces": true,
+          "upsideDownOk": true,
+          "handsFreeRequired": true,
+          "retainsDexBonusToAcWhileClimbing": true,
+          "noOpponentAttackBonusWhileClimbing": true,
+          "cannotRunWhileClimbing": true,
+          "id": "spider-climb:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spider Climb"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "levitate": [
+        {
+          "operation": "levitation",
+          "feetPerRound": 20,
+          "moveActionPerChange": true,
+          "verticalOnly": true,
+          "horizontalPushAtHalfBaseLandSpeed": true,
+          "willingTargetOnly": true,
+          "objectWeightPerCasterLevel": 100,
+          "attackPenaltyFirstAttack": 1,
+          "attackPenaltyPerAdditionalAttack": 1,
+          "attackPenaltyMax": 5,
+          "fullRoundStabilizingResets": true,
+          "id": "levitate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Levitate"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "true-seeing": [
+        {
+          "operation": "senses",
+          "trueSeeingFt": 120,
+          "seesThroughNormalAndMagicalDarkness": true,
+          "noticesMagicallyHiddenSecretDoors": true,
+          "seesExactLocationsUnderBlurOrDisplacement": true,
+          "seesInvisibleCreaturesOrObjects": true,
+          "seesThroughIllusions": true,
+          "seesTrueFormOfPolymorphedOrTransmuted": true,
+          "seesIntoEtherealPlane": true,
+          "seesIntoExtradimensionalSpaces": false,
+          "id": "true-seeing:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "True Seeing"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "see-invisibility": [
+        {
+          "operation": "senses",
+          "seeInvisible": true,
+          "etherealAsTranslucent": true,
+          "id": "see-invisibility:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "See Invisibility"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "water-breathing": [
+        {
+          "operation": "adaptation",
+          "waterBreathing": true,
+          "durationSharedAmongTouched": true,
+          "id": "water-breathing:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Water Breathing"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "endure-elements": [
+        {
+          "operation": "adaptation",
+          "coldComfortDegreesF": -50,
+          "hotComfortDegreesF": 140,
+          "equipmentProtectedToo": true,
+          "noFortitudeSavesForEnvironment": true,
+          "id": "endure-elements:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Endure Elements"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "nondetection": [
+        {
+          "operation": "divination-defense",
+          "applicationMode": "adjudicate",
+          "casterLevelCheckDcFormula": "11 + ward caster level",
+          "selfOrPossessedItemDcFormula": "15 + own caster level",
+          "blocksDetectionBy": [
+            "clairaudience/clairvoyance",
+            "locate-object",
+            "detect-spells",
+            "crystal-balls"
+          ],
+          "id": "nondetection:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Nondetection"
+          }
+        }
+      ],
+      "dimensional-anchor": [
+        {
+          "operation": "blocks-extradimensional-travel",
+          "applicationMode": "adjudicate",
+          "appliedBy": "ranged-touch",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "barredForms": [
+            "astral-projection",
+            "blink",
+            "dimension-door",
+            "ethereal-jaunt",
+            "etherealness",
+            "gate",
+            "maze",
+            "plane-shift",
+            "shadow-walk",
+            "teleport",
+            "similar-spell-like-or-psionic-abilities"
+          ],
+          "preventsUseOf": [
+            "gate",
+            "teleportation-circle"
+          ],
+          "id": "dimensional-anchor:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dimensional Anchor"
+          }
+        }
+      ],
+      "scrying": [
+        {
+          "operation": "scrying-sensor",
+          "applicationMode": "adjudicate",
+          "knowledgeSaveModifiers": {
+            "none": 10,
+            "secondhand": 5,
+            "firsthand": 0,
+            "familiar": -5
+          },
+          "knowledgeNoneRequiresConnection": true,
+          "connectionSaveModifiers": {
+            "likenessOrPicture": -2,
+            "possessionOrGarment": -4,
+            "bodyPartEtc": -10
+          },
+          "otherPlaneSaveBonus": 5,
+          "sensorSurroundingsFt": 10,
+          "sensorFollowSpeedFt": 150,
+          "sensorHasFullVisualAcuity": true,
+          "spellsThroughSensorPercentPerCasterLevel": 5,
+          "spellsThroughSensor": [
+            "detect-chaos",
+            "detect-evil",
+            "detect-good",
+            "detect-law",
+            "detect-magic",
+            "message"
+          ],
+          "successfulSaveLockoutHours": 24,
+          "counterTasks": {
+            "learnScryerDc": 30,
+            "returnScryingDc": 50,
+            "breakScrying": "opposed-caster-level",
+            "breakScryingMinimumLevel": 21
+          },
+          "id": "scrying:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Scrying"
+          }
+        }
+      ],
+      "grease": [
+        {
+          "operation": "slippery-surface",
+          "applicationMode": "adjudicate",
+          "surface": {
+            "reflexSaveOrFallOnCast": true,
+            "saveRepeatedEachRoundInArea": true,
+            "halfSpeedBalanceDc": 10,
+            "failedBalanceMeansNoMoveThenReflexOrFall": true,
+            "balanceFailByFiveOrMoreFalls": true
+          },
+          "item": {
+            "unattendedAlwaysAffected": true,
+            "wieldedGetsReflexSave": true,
+            "droppedOnInitialFailure": true,
+            "reflexEachRoundToPickUpOrUse": true,
+            "wearingGreasedArmorEscapeArtistBonus": 10,
+            "wearingGreasedArmorGrappleResistBonus": 10
+          },
+          "id": "grease:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Grease"
+          }
+        }
+      ],
+      "teleport": [
+        {
+          "operation": "teleport-travel",
+          "applicationMode": "adjudicate",
+          "distanceMilesPerCasterLevel": 100,
+          "interplanarTravel": false,
+          "carriedObjectsLimit": "caster-maximum-load",
+          "willingCreaturesPerThreeCasterLevels": 1,
+          "largeCountsAsTwoMedium": true,
+          "hugeCountsAsTwoLarge": true,
+          "contactRequired": true,
+          "attendedObjectsGetSavesAndSpellResistance": true,
+          "familiarityTable": {
+            "veryFamiliar": {
+              "onTarget": "01-97",
+              "offTarget": "98-99",
+              "similarArea": "100",
+              "mishap": "—"
+            },
+            "studiedCarefully": {
+              "onTarget": "01-94",
+              "offTarget": "95-97",
+              "similarArea": "98-99",
+              "mishap": "100"
+            },
+            "seenCasually": {
+              "onTarget": "01-88",
+              "offTarget": "89-94",
+              "similarArea": "95-98",
+              "mishap": "99-100"
+            },
+            "viewedOnce": {
+              "onTarget": "01-76",
+              "offTarget": "77-88",
+              "similarArea": "89-96",
+              "mishap": "97-100"
+            },
+            "falseDestination": {
+              "onTarget": "—",
+              "offTarget": "—",
+              "similarArea": "81-92",
+              "mishap": "93-100"
+            }
+          },
+          "falseDestinationRoll": "1d20+80",
+          "mishapDamageDice": "1d10",
+          "mishapReroll": "1d20+80",
+          "id": "teleport:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Teleport"
+          }
+        }
+      ],
       "haste": [
         {
           "operation": "modifier",
@@ -224653,7 +224994,7 @@
                 "line": 122
               },
               "spellId": "true-seeing",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -225417,7 +225758,7 @@
                 "line": 233
               },
               "spellId": "levitate",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "lightning-bolt": {
               "name": "Lightning bolt (heightened to 5th level)",
@@ -337809,6 +338150,182 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/air-walk/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spider-climb/spider-climb:1": {
+        "title": "Spider climb:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spider-climb/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spider-climb/0/source"
+      },
+      "effects.spellEffectsBySpellId/spider-climb/spider-climb:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spider-climb/0/duration"
+      },
+      "effects.spellEffectsBySpellId/levitate/levitate:1": {
+        "title": "Levitate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/levitate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/levitate/0/source"
+      },
+      "effects.spellEffectsBySpellId/levitate/levitate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/levitate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/true-seeing/true-seeing:1": {
+        "title": "True seeing:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-seeing/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/true-seeing/0/source"
+      },
+      "effects.spellEffectsBySpellId/true-seeing/true-seeing:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-seeing/0/duration"
+      },
+      "effects.spellEffectsBySpellId/see-invisibility/see-invisibility:1": {
+        "title": "See invisibility:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/see-invisibility/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/see-invisibility/0/source"
+      },
+      "effects.spellEffectsBySpellId/see-invisibility/see-invisibility:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/see-invisibility/0/duration"
+      },
+      "effects.spellEffectsBySpellId/water-breathing/water-breathing:1": {
+        "title": "Water breathing:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/water-breathing/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/water-breathing/0/source"
+      },
+      "effects.spellEffectsBySpellId/water-breathing/water-breathing:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/water-breathing/0/duration"
+      },
+      "effects.spellEffectsBySpellId/endure-elements/endure-elements:1": {
+        "title": "Endure elements:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/endure-elements/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/endure-elements/0/source"
+      },
+      "effects.spellEffectsBySpellId/endure-elements/endure-elements:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/endure-elements/0/duration"
+      },
+      "effects.spellEffectsBySpellId/nondetection/nondetection:1": {
+        "title": "Nondetection:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nondetection/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/nondetection/0/source"
+      },
+      "effects.spellEffectsBySpellId/nondetection/nondetection:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nondetection/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dimensional-anchor/dimensional-anchor:1": {
+        "title": "Dimensional anchor:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimensional-anchor/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dimensional-anchor/0/source"
+      },
+      "effects.spellEffectsBySpellId/dimensional-anchor/dimensional-anchor:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimensional-anchor/0/duration"
+      },
+      "effects.spellEffectsBySpellId/scrying/scrying:1": {
+        "title": "Scrying:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/scrying/0/source"
+      },
+      "effects.spellEffectsBySpellId/scrying/scrying:1/knowledgeSaveModifiers": {
+        "title": "Knowledge save modifiers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying/0/knowledgeSaveModifiers"
+      },
+      "effects.spellEffectsBySpellId/scrying/scrying:1/connectionSaveModifiers": {
+        "title": "Connection save modifiers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying/0/connectionSaveModifiers"
+      },
+      "effects.spellEffectsBySpellId/scrying/scrying:1/counterTasks": {
+        "title": "Counter tasks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying/0/counterTasks"
+      },
+      "effects.spellEffectsBySpellId/scrying/scrying:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying/0/duration"
+      },
+      "effects.spellEffectsBySpellId/grease/grease:1": {
+        "title": "Grease:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/grease/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/grease/0/source"
+      },
+      "effects.spellEffectsBySpellId/grease/grease:1/surface": {
+        "title": "Surface",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/grease/0/surface"
+      },
+      "effects.spellEffectsBySpellId/grease/grease:1/item": {
+        "title": "Item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/grease/0/item"
+      },
+      "effects.spellEffectsBySpellId/grease/grease:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/grease/0/duration"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1": {
+        "title": "Teleport:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/teleport/0/source"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable": {
+        "title": "Familiarity table",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable/veryFamiliar": {
+        "title": "Very familiar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable/veryFamiliar"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable/studiedCarefully": {
+        "title": "Studied carefully",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable/studiedCarefully"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable/seenCasually": {
+        "title": "Seen casually",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable/seenCasually"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable/viewedOnce": {
+        "title": "Viewed once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable/viewedOnce"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/familiarityTable/falseDestination": {
+        "title": "False destination",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/familiarityTable/falseDestination"
+      },
+      "effects.spellEffectsBySpellId/teleport/teleport:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport/0/duration"
       },
       "effects.spellEffectsBySpellId/haste/haste:1": {
         "title": "Haste:1",
