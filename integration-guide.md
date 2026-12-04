@@ -1356,6 +1356,15 @@ player helpers receive explicit views and never the ledger. The ledger composes 
   the resource at the canon phase, applying typed spell effects or recording the confirmed table
   outcome — and `interrupt_delayed_activation` breaks it with the caller-confirmed consumption. Each
   step is recorded in the DM-side `activations` log.
+- The clock is outside any player, ready for a multi-user deployment: `player_campaign_view` is an
+  exact allowlist (day, party, own inventory rows, own XP) — the clock's state, the time-passage and
+  encounter and activation logs, and every other DM-side record never cross, and the only time fact
+  a player sees is the derived day (fictional calendar knowledge, not the mechanism). Every
+  clock-moving operation runs on the ledger and refuses a player view fail-closed
+  (`The campaign clock is DM-side`). Progression happens only in the guarded safe circumstances: an
+  encounter on the clock blocks grants and day moves (combat resolves in sync with the players),
+  queued activation deadlines stop a grant rather than being skipped, and every grant carries its
+  recorded reason.
 - `set_campaign_day(ledger, day_id, reason=...)` moves the campaign to a given day by fiat, keeping
   the time of day; the day never moves backwards, it refuses while activations are queued so nothing
   silently lapses, and it refuses while an encounter is active. Recorded like any other grant of

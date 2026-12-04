@@ -51,6 +51,18 @@ def campaign_day(ledger):
     return campaign_clock_view(ledger['clock'])['dayId']
 
 
+def _require_ledger(ledger):
+    """Clock operations run on DM-side state only, never on a player view.
+
+    For a future multi-user deployment: the campaign clock lives outside any
+    player. A player-shaped object (the allowlisted view) passed where the
+    ledger belongs fails closed here instead of leaking or moving the clock.
+    """
+    if not isinstance(ledger, dict) or 'clock' not in ledger or 'party' not in ledger:
+        raise ValueError('The campaign clock is DM-side: these operations run on the '
+                         'ledger, which a player never holds')
+
+
 def _entry(updated, payload):
     """Consume the next record ID from the updated copy, never the caller's ledger."""
     entry = dict(entryId=updated['nextEntryId'], dayId=campaign_day(updated), **payload)
@@ -105,6 +117,7 @@ def set_campaign_day(ledger, day_id, *, reason):
     lapses) and while an encounter is active on the clock — combat is
     resolved, not skipped.
     """
+    _require_ledger(ledger)
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
     if not isinstance(reason, str) or not reason.strip():
@@ -330,6 +343,7 @@ def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id,
     deadline is queued and the reservation recorded. The party member must
     hold the item, per the ordinary plan checks.
     """
+    _require_ledger(ledger)
     if actor_id not in ledger['party']:
         raise ValueError(f'{actor_id} is not in the party')
     updated = deepcopy(ledger)
@@ -365,6 +379,7 @@ def grant_time(ledger, unit, amount, *, reason):
     the clock actually moved, and which deadlines stopped it. Day boundaries
     are not rests or recoveries (game_time's contract).
     """
+    _require_ledger(ledger)
     if unit not in TIME_UNITS:
         raise ValueError('Grant time in rounds, minutes, hours, days, or weeks')
     if type(amount) is not int or amount < 1:
@@ -423,6 +438,7 @@ def open_encounter(ledger, actor_order, **options):
     refuse while the encounter is open. Settles due events first (the engine
     refuses to open initiative over unresolved deadlines).
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['clock'], encounter = open_campaign_encounter(updated['clock'], actor_order, **options)
     updated['encounters'].append(_entry(updated, dict(
@@ -483,9 +499,13 @@ def record_ruling(ledger, text, *, context=None):
 def player_campaign_view(core, ledger, actor_id):
     """The player layer's whole view of the campaign — nothing DM-private.
 
-    Roster, campaign day, the actor's own allowlisted inventory rows, and the
-    actor's own XP total. Rulings, identification attempts, other members'
-    awards, and concealed true identities never leave this function's caller.
+    Roster, the derived campaign day, the actor's own allowlisted inventory
+    rows, and the actor's own XP total. The clock itself is outside any
+    player: its state (elapsed seconds, queued deadlines), the time-passage
+    and encounter and activation logs, rulings, identification attempts,
+    other members' awards, and concealed true identities never cross. The
+    only time fact a player sees is the derived day — fictional calendar
+    knowledge, not the mechanism.
     """
     if actor_id not in ledger['party']:
         raise ValueError(f'{actor_id} is not in the party')

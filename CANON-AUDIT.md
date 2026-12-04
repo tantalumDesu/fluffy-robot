@@ -456,7 +456,10 @@ exception or policy change requires a new decision.
   refuse while an encounter is active). `set_campaign_day` moves by fiat with a required reason,
   refusing while activations are queued or an encounter is open. `player_campaign_view` is the
   boundary; the tests pin that rulings, identification attempts, other members' awards, and
-  concealed true identities never appear in it.
+  concealed true identities never appear in it — and that the clock itself is outside any player:
+  the view is an exact allowlist whose only time fact is the derived day, and every clock-moving
+  operation runs on the ledger, refusing a player view fail-closed for a future multi-user
+  deployment.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.

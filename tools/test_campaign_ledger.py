@@ -416,6 +416,34 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertNotIn(secret, json.dumps(view))
         self.assertEqual(ledger['rulings'][0]['text'], secret)
 
+    def test_the_clock_is_outside_any_player(self):
+        ledger = self.member(new_campaign_ledger())
+        ledger, _ = grant_time(ledger, 'hour', 2, reason='A quiet morning')
+        view = player_campaign_view(CORE, ledger, 'hero')
+        # The view is an exact allowlist: future fields fail this test.
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+        blob = json.dumps(view)
+        for dm_private in ('gameSeconds', 'deadlinesById', 'clock', 'timePassage',
+                           'encounters', 'activations', 'identifications', 'rulings',
+                           'purchases', 'sales', 'treasure', 'reveals'):
+            self.assertNotIn(dm_private, blob)
+        # Viewing never mutates DM state.
+        self.assertEqual(player_campaign_view(CORE, ledger, 'hero'), view)
+        self.assertNotIn('timePassage', json.dumps(player_campaign_view(CORE, ledger, 'hero')))
+        # A player view cannot drive the clock: every time operation refuses
+        # it fail-closed instead of treating it as the ledger.
+        for operation in (lambda state: grant_time(state, 'hour', 1, reason='no'),
+                          lambda state: set_campaign_day(state, 3, reason='no'),
+                          lambda state: open_encounter(state, ['hero']),
+                          lambda state: begin_delayed_activation(
+                              CORE, state, 'hero', 'x', attempt_id='d', target_id='hero',
+                              target_confirmed=True)):
+            with self.assertRaisesRegex(ValueError, 'clock is DM-side'):
+                operation(view)
+        # And the real ledger still works afterwards.
+        ledger, view2 = grant_time(ledger, 'hour', 1, reason='Still DM-side')
+        self.assertEqual(view2['elapsedSeconds'], 3600)
+
     def test_player_view_refuses_non_members_and_lists_the_party(self):
         ledger = new_campaign_ledger()
         ledger = self.member(ledger)
