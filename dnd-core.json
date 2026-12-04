@@ -176997,6 +176997,478 @@
           }
         }
       ],
+      "dispel-chaos": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
+          "id": "dispel-chaos:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Chaos"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistanceApplies": true,
+          "requiresSuccessfulMeleeTouchAttack": true,
+          "dischargesSpellWhenUsed": true,
+          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "id": "dispel-chaos:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Chaos"
+          }
+        },
+        {
+          "operation": "dispel-by-alignment",
+          "applicationMode": "adjudicate",
+          "dischargesSpellWhenUsed": true,
+          "dispelsOneEnchantmentCastByTag": "evil",
+          "dispelsOneSpellWithTag": "evil",
+          "savingThrowsAndSpellResistanceDoNotApply": true,
+          "spellsImmuneToDispelMagicAlsoImmune": true,
+          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "id": "dispel-chaos:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Chaos"
+          }
+        }
+      ],
+      "dispel-evil": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
+          "id": "dispel-evil:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Evil"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistanceApplies": true,
+          "requiresSuccessfulMeleeTouchAttack": true,
+          "dischargesSpellWhenUsed": true,
+          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "id": "dispel-evil:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Evil"
+          }
+        },
+        {
+          "operation": "dispel-by-alignment",
+          "applicationMode": "adjudicate",
+          "dischargesSpellWhenUsed": true,
+          "dispelsOneEnchantmentCastByTag": "evil",
+          "dispelsOneSpellWithTag": "evil",
+          "savingThrowsAndSpellResistanceDoNotApply": true,
+          "spellsImmuneToDispelMagicAlsoImmune": true,
+          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "id": "dispel-evil:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Evil"
+          }
+        }
+      ],
+      "dispel-good": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
+          "id": "dispel-good:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Good"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistanceApplies": true,
+          "requiresSuccessfulMeleeTouchAttack": true,
+          "dischargesSpellWhenUsed": true,
+          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "id": "dispel-good:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Good"
+          }
+        },
+        {
+          "operation": "dispel-by-alignment",
+          "applicationMode": "adjudicate",
+          "dischargesSpellWhenUsed": true,
+          "dispelsOneEnchantmentCastByTag": "evil",
+          "dispelsOneSpellWithTag": "evil",
+          "savingThrowsAndSpellResistanceDoNotApply": true,
+          "spellsImmuneToDispelMagicAlsoImmune": true,
+          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "id": "dispel-good:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Good"
+          }
+        }
+      ],
+      "dispel-law": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "requires": {
+            "sourceAlignmentTag": "evil"
+          },
+          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
+          "id": "dispel-law:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Law"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistanceApplies": true,
+          "requiresSuccessfulMeleeTouchAttack": true,
+          "dischargesSpellWhenUsed": true,
+          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "id": "dispel-law:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Law"
+          }
+        },
+        {
+          "operation": "dispel-by-alignment",
+          "applicationMode": "adjudicate",
+          "dischargesSpellWhenUsed": true,
+          "dispelsOneEnchantmentCastByTag": "evil",
+          "dispelsOneSpellWithTag": "evil",
+          "savingThrowsAndSpellResistanceDoNotApply": true,
+          "spellsImmuneToDispelMagicAlsoImmune": true,
+          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "id": "dispel-law:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Law"
+          }
+        }
+      ],
+      "foresight": [
+        {
+          "operation": "never-flat-footed",
+          "applicationMode": "adjudicate",
+          "neverSurprised": true,
+          "neverFlatFooted": true,
+          "id": "foresight:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Foresight"
+          },
+          "targetNote": "When another creature is the subject, the caster must communicate each warning before it is useful; the subject gains no insight bonuses."
+        },
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 2,
+          "bonusType": "insight",
+          "stacking": "highest-same-type",
+          "lostWhenDexterityBonusToAcLost": true,
+          "appliesWhenSubjectIsCaster": true,
+          "id": "foresight:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Foresight"
+          },
+          "targetNote": "When another creature is the subject, the caster must communicate each warning before it is useful; the subject gains no insight bonuses.",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:ref",
+          "amount": 2,
+          "bonusType": "insight",
+          "stacking": "highest-same-type",
+          "lostWhenDexterityBonusToAcLost": true,
+          "appliesWhenSubjectIsCaster": true,
+          "id": "foresight:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Foresight"
+          },
+          "targetNote": "When another creature is the subject, the caster must communicate each warning before it is useful; the subject gains no insight bonuses.",
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "moment-of-prescience": [
+        {
+          "operation": "one-shot",
+          "scope": "any-single-roll-or-ac",
+          "bonus": {
+            "kind": "caster-level-steps",
+            "base": 1,
+            "start": 1,
+            "every": 1,
+            "max": 25
+          },
+          "bonusType": "insight",
+          "scopeChoices": [
+            "attack-roll",
+            "opposed-ability-check",
+            "opposed-skill-check",
+            "save",
+            "ac-vs-one-attack"
+          ],
+          "endsSpellWhenUsed": true,
+          "evenIfFlatFooted": true,
+          "noActionToActivate": true,
+          "chosenBeforeTheRoll": true,
+          "onlyOneActiveAtATime": true,
+          "id": "moment-of-prescience:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Moment of Prescience"
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "animal-growth": [
+        {
+          "operation": "size-change",
+          "applicationMode": "recipient-sheet",
+          "steps": 1,
+          "requiresCreatureType": "animal",
+          "sizeAbilityAdjustments": {
+            "str": 8,
+            "dex": -2,
+            "con": 4
+          },
+          "conHitPointsPerHitDice": 2,
+          "bodyWeightMultiplier": "8",
+          "resizesWornAndCarriedGear": true,
+          "speedChanges": false,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
+          "targetNote": "Animals of Gargantuan size or smaller; with insufficient room the creature reaches the largest possible size and may attempt a Strength check to burst free, else it is constrained without harm. The spell gives no command or influence over the enlarged animals.",
+          "id": "animal-growth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Growth"
+          }
+        },
+        {
+          "operation": "modifier",
+          "statId": "natural-armor",
+          "amount": 2,
+          "bonusType": "enhancement",
+          "stacking": "highest-same-type",
+          "id": "animal-growth:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Growth"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "damage-reduction",
+          "amount": 10,
+          "bypassAnyOf": [
+            [
+              "magic"
+            ]
+          ],
+          "id": "animal-growth:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Growth"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 4,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "animal-growth:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Growth"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -343171,6 +343643,256 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/geas-lesser/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:1": {
+        "title": "Dispel chaos:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-chaos/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/0/requires"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:2": {
+        "title": "Dispel chaos:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-chaos/1/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/1/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:3": {
+        "title": "Dispel chaos:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-chaos/2/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-chaos/dispel-chaos:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-chaos/2/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:1": {
+        "title": "Dispel evil:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-evil/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/0/requires"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:2": {
+        "title": "Dispel evil:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-evil/1/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/1/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:3": {
+        "title": "Dispel evil:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-evil/2/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-evil/dispel-evil:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-evil/2/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:1": {
+        "title": "Dispel good:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-good/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/0/requires"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:2": {
+        "title": "Dispel good:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-good/1/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/1/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:3": {
+        "title": "Dispel good:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-good/2/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-good/dispel-good:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-good/2/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:1": {
+        "title": "Dispel law:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-law/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/0/requires"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:2": {
+        "title": "Dispel law:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-law/1/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/1/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:3": {
+        "title": "Dispel law:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-law/2/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-law/dispel-law:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-law/2/duration"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:1": {
+        "title": "Foresight:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/foresight/0/source"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/0/duration"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:2": {
+        "title": "Foresight:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/foresight/1/source"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/1/duration"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:3": {
+        "title": "Foresight:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/foresight/2/source"
+      },
+      "effects.spellEffectsBySpellId/foresight/foresight:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/foresight/2/duration"
+      },
+      "effects.spellEffectsBySpellId/moment-of-prescience/moment-of-prescience:1": {
+        "title": "Moment of prescience:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/moment-of-prescience/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/moment-of-prescience/0/source"
+      },
+      "effects.spellEffectsBySpellId/moment-of-prescience/moment-of-prescience:1/bonus": {
+        "title": "Bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/moment-of-prescience/0/bonus"
+      },
+      "effects.spellEffectsBySpellId/moment-of-prescience/moment-of-prescience:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/moment-of-prescience/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:1": {
+        "title": "Animal growth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-growth/0/source"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:1/sizeAbilityAdjustments": {
+        "title": "Size ability adjustments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/0/sizeAbilityAdjustments"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:2": {
+        "title": "Animal growth:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-growth/1/source"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/1/duration"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:3": {
+        "title": "Animal growth:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-growth/2/source"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/2/duration"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:4": {
+        "title": "Animal growth:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-growth/3/source"
+      },
+      "effects.spellEffectsBySpellId/animal-growth/animal-growth:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-growth/3/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

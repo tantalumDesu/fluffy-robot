@@ -470,3 +470,12 @@ verification of the present.
   flat add, stench left caller-side), otto's irresistible dance (exact numeric penalties, no
   invented condition), status (monitoring row, honest instance duration), and lesser geas (the full
   command-rule set on one row). Resolver: durationRoundsFlatAdd. 1037 tests OK.
+
+## Sixth typing batch: prescience, the alignment dispels, and animal growth (2026-12-04)
+
+- Seven more spells typed (157 → 164): foresight (never-flat-footed row + loss-conditioned insight
+  bonuses + the other-subject rules), moment of prescience (CL-scaled one-shot grant, +25 cap, ends
+  on use), the four alignment dispels (deflection rows faithfully gating on evil attackers per the
+  source's repeated long description, plus the banishment and auto-dispel touch rows), and animal
+  growth (size-change row with the exact adjustments, natural-armor enhancement, DR 10/magic,
+  resistance). The prose-verified scoping list is now exhausted. 1043 tests OK.

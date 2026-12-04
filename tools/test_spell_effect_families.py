@@ -470,3 +470,107 @@ class PrismaticTableTest(unittest.TestCase):
         projection = self.spells['prismatic-sphere'][2]
         self.assertEqual((projection['operation'], projection['blocksProjectionThroughBarrier'],
                           projection['whenSubjectInside']), ('blocks-projection', True, True))
+
+
+class ForesightTest(unittest.TestCase):
+    def test_rows(self):
+        rows = CORE['effects']['spellEffectsBySpellId']['foresight']
+        self.assertEqual((rows[0]['operation'], rows[0]['neverSurprised'],
+                          rows[0]['neverFlatFooted'], rows[0]['applicationMode']),
+                         ('never-flat-footed', True, True, 'adjudicate'))
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType'],
+                           r['lostWhenDexterityBonusToAcLost'], r['appliesWhenSubjectIsCaster'])
+                          for r in rows[1:]],
+                         [('ac', 2, 'insight', True, True),
+                          ('save:ref', 2, 'insight', True, True)])
+        self.assertEqual(rows[0]['duration'], {'unit': 'minute', 'perCasterLevel': 10})
+        self.assertIn('gains no insight bonuses', rows[0]['targetNote'])
+
+
+class MomentOfPrescienceTest(unittest.TestCase):
+    def test_one_shot_grant(self):
+        from tools.effect_state import apply_spell, consume_one_shot, one_shot_available
+        spells = CORE['effects']['spellEffectsBySpellId']
+        instance, = apply_spell([], spells, 'moment-of-prescience', 12, 0, lambda sides: 1)
+        grants = one_shot_available([instance], 0)
+        grant, = grants
+        self.assertEqual((grant['spellId'], grant['scope'], grant['bonusType']),
+                         ('moment-of-prescience', 'any-single-roll-or-ac', 'insight'))
+        self.assertEqual(grant['bonus'], {'kind': 'caster-level-steps', 'base': 1,
+                                          'start': 1, 'every': 1, 'max': 25})
+        self.assertEqual(grant['scopeChoices'], ['attack-roll', 'opposed-ability-check',
+                                                 'opposed-skill-check', 'save',
+                                                 'ac-vs-one-attack'])
+        instances, consumed = consume_one_shot([instance], 0, 'moment-of-prescience',
+                                               choice='save')
+        self.assertEqual((consumed['choice'], consumed['bonusType']),
+                         ('save', 'insight'))
+        self.assertEqual(instances, [])  # using it ends the spell
+        with self.assertRaisesRegex(ValueError, 'does not apply'):
+            instance, = apply_spell([], spells, 'moment-of-prescience', 12, 0, lambda sides: 1)
+            consume_one_shot([instance], 0, 'moment-of-prescience', choice='initiative')
+
+    def test_bonus_resolves_to_caster_level_capped_at_25(self):
+        from tools.sheet_effects import resolve_amount
+        bonus = {'kind': 'caster-level-steps', 'base': 1, 'start': 1, 'every': 1, 'max': 25}
+        self.assertEqual(resolve_amount(bonus, {'casterLevel': 1}), 1)
+        self.assertEqual(resolve_amount(bonus, {'casterLevel': 12}), 12)
+        self.assertEqual(resolve_amount(bonus, {'casterLevel': 25}), 25)
+        self.assertEqual(resolve_amount(bonus, {'casterLevel': 30}), 25)
+
+    def test_row_flags(self):
+        row = CORE['effects']['spellEffectsBySpellId']['moment-of-prescience'][0]
+        self.assertEqual((row['evenIfFlatFooted'], row['noActionToActivate'],
+                          row['chosenBeforeTheRoll'], row['onlyOneActiveAtATime']),
+                         (True, True, True, True))
+
+
+class DispelAlignmentTest(unittest.TestCase):
+    """The source repeats the dispel-evil first effect verbatim in all four
+    siblings; the rows type what the prose says and note the divergence."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = CORE['effects']['spellEffectsBySpellId']
+
+    def test_all_four_gate_on_evil_attackers(self):
+        for spell_id in ('dispel-chaos', 'dispel-evil', 'dispel-good', 'dispel-law'):
+            rows = self.spells[spell_id]
+            ac = rows[0]
+            self.assertEqual((ac['statId'], ac['amount'], ac['bonusType'],
+                              ac['requires'], ac['duration']),
+                             ('ac', 4, 'deflection', {'sourceAlignmentTag': 'evil'},
+                              {'unit': 'round', 'perCasterLevel': 1}), spell_id)
+            self.assertIn('short description names the opposed', ac['sourceNote'], spell_id)
+            banish, dispel = rows[1], rows[2]
+            self.assertEqual((banish['operation'], banish['saveType'], banish['saveMode'],
+                              banish['spellResistanceApplies'], banish['dischargesSpellWhenUsed'],
+                              banish['requiresSuccessfulMeleeTouchAttack']),
+                             ('banish-extraplanar', 'will', 'negates', True, True, True), spell_id)
+            self.assertEqual((dispel['operation'], dispel['dispelsOneEnchantmentCastByTag'],
+                              dispel['savingThrowsAndSpellResistanceDoNotApply'],
+                              dispel['spellsImmuneToDispelMagicAlsoImmune'],
+                              dispel['dischargesSpellWhenUsed']),
+                             ('dispel-by-alignment', 'evil', True, True, True), spell_id)
+
+
+class AnimalGrowthTest(unittest.TestCase):
+    def test_size_change_row(self):
+        rows = CORE['effects']['spellEffectsBySpellId']['animal-growth']
+        change = rows[0]
+        self.assertEqual((change['operation'], change['steps'], change['requiresCreatureType'],
+                          change['sizeAbilityAdjustments'], change['conHitPointsPerHitDice'],
+                          change['bodyWeightMultiplier'], change['resizesWornAndCarriedGear'],
+                          change['speedChanges'], change['exclusiveGroup'],
+                          change['multipleSizeEffectsStack']),
+                         ('size-change', 1, 'animal', {'str': 8, 'dex': -2, 'con': 4}, 2, '8',
+                          True, False, 'magical-size-change', False))
+        self.assertEqual(change['applicationMode'], 'recipient-sheet')
+        self.assertIn('burst', change['targetNote'])
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType']) for r in rows[1:2]],
+                         [('natural-armor', 2, 'enhancement')])
+        self.assertEqual((rows[2]['operation'], rows[2]['amount'], rows[2]['bypassAnyOf']),
+                         ('damage-reduction', 10, [['magic']]))
+        self.assertEqual((rows[3]['statId'], rows[3]['amount'], rows[3]['bonusType']),
+                         ('save', 4, 'resistance'))
+        self.assertEqual(rows[0]['duration'], {'unit': 'minute', 'perCasterLevel': 1})

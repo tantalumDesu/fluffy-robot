@@ -1187,6 +1187,76 @@ def catalogs(spells, feats, skills):
         targetNote='A clever recipient can subvert some instructions.')],
         duration={'unit': 'day', 'perCasterLevel': 1})
 
+    # The alignment dispels: the source's long description repeats the
+    # dispel-evil first effect verbatim in all four siblings ("evil
+    # creatures"), so all four rows gate on evil attackers; the short
+    # descriptions diverge (chaotic/good/lawful) and are recorded, not
+    # substituted. Canon: SPELLBOOK.txt.
+    for key in ('dispel-chaos', 'dispel-evil', 'dispel-good', 'dispel-law'):
+        spell(key, duration={'unit': 'round', 'perCasterLevel': 1}, effects=[modifier('ac', 4, 'deflection',
+                             requires={'sourceAlignmentTag': 'evil'},
+                             sourceNote='The long description repeats the dispel-evil first '
+                                        'effect; the short description names the opposed '
+                                        'alignment.'),
+                    dict(operation='banish-extraplanar', applicationMode='adjudicate',
+                         excludesAlignmentTags=['evil'], saveType='will', saveMode='negates',
+                         spellResistanceApplies=True, requiresSuccessfulMeleeTouchAttack=True,
+                         dischargesSpellWhenUsed=True,
+                         targetNote='Drive a touched evil creature from another plane back to its '
+                                    'home plane.'),
+                    dict(operation='dispel-by-alignment', applicationMode='adjudicate',
+                         dischargesSpellWhenUsed=True,
+                         dispelsOneEnchantmentCastByTag='evil', dispelsOneSpellWithTag='evil',
+                         savingThrowsAndSpellResistanceDoNotApply=True,
+                         spellsImmuneToDispelMagicAlsoImmune=True,
+                         targetNote='A touch automatically dispels one enchantment spell cast by '
+                                    'an evil creature or one evil spell.')])
+    # Foresight: the sixth sense never leaves the caster surprised or
+    # flat-footed, and the +2 insight bonuses to AC and Reflex saves are lost
+    # whenever a Dexterity bonus to AC would be lost. Cast on another creature
+    # the subject receives warnings only — never the insight bonuses.
+    # Canon: SPELLBOOK.txt.
+    spell('foresight', [dict(operation='never-flat-footed', applicationMode='adjudicate',
+                             neverSurprised=True, neverFlatFooted=True),
+                        modifier('ac', 2, 'insight', lostWhenDexterityBonusToAcLost=True,
+                                 appliesWhenSubjectIsCaster=True),
+                        modifier('save:ref', 2, 'insight', lostWhenDexterityBonusToAcLost=True,
+                                 appliesWhenSubjectIsCaster=True)],
+          targetNote='When another creature is the subject, the caster must communicate each '
+                     'warning before it is useful; the subject gains no insight bonuses.')
+    # Moment of prescience: a one-shot insight bonus equal to the caster level
+    # (maximum +25) on one roll the caller names — attack, opposed check,
+    # saving throw, or AC against one attack even flat-footed — chosen before
+    # the roll, with no action to activate; using it ends the spell.
+    # Canon: SPELLBOOK.txt.
+    spell('moment-of-prescience', [one_shot('any-single-roll-or-ac',
+                                            {'kind': 'caster-level-steps', 'base': 1,
+                                             'start': 1, 'every': 1, 'max': 25},
+                                            'insight',
+                                            scopeChoices=['attack-roll', 'opposed-ability-check',
+                                                          'opposed-skill-check', 'save',
+                                                          'ac-vs-one-attack'],
+                                            endsSpellWhenUsed=True, evenIfFlatFooted=True,
+                                            noActionToActivate=True,
+                                            chosenBeforeTheRoll=True,
+                                            onlyOneActiveAtATime=True)])
+    # Animal growth: a one-step size change with the prose's exact ability
+    # adjustments (the +4 Constitution delivers its two extra hit points per
+    # Hit Die through the normal Constitution math), natural-armor
+    # enhancement, DR 10/magic, and the resistance bonus. Canon: SPELLBOOK.txt.
+    spell('animal-growth', [dict(
+        operation='size-change', applicationMode='recipient-sheet', steps=1,
+        requiresCreatureType='animal', sizeAbilityAdjustments={'str': 8, 'dex': -2, 'con': 4},
+        conHitPointsPerHitDice=2, bodyWeightMultiplier='8', resizesWornAndCarriedGear=True,
+        speedChanges=False, exclusiveGroup='magical-size-change', multipleSizeEffectsStack=False,
+        targetNote='Animals of Gargantuan size or smaller; with insufficient room the creature '
+                   'reaches the largest possible size and may attempt a Strength check to burst '
+                   'free, else it is constrained without harm. The spell gives no command or '
+                   'influence over the enlarged animals.'),
+        modifier('natural-armor', 2, 'enhancement'),
+        dict(operation='damage-reduction', amount=10, bypassAnyOf=[['magic']]),
+        modifier('save', 4, 'resistance')])
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'
