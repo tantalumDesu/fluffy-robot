@@ -94,6 +94,9 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
 
     Scores already include racial adjustments; equipped item instances supply
     instanceId, itemId, sizeId and, where relevant, proficiency, fit and held state.
+    Weapon proficiency takes catalogue weapon item IDs: class categories
+    ('simple', 'martial') are not auto-expanded here, unlike armor proficiency,
+    which derives from the recorded classes.
     The caller supplies recursively aggregated listed item weights, not vehicle cargo.
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """
