@@ -14,19 +14,23 @@ permanent transfer updates current ownership; a loan or drop only changes physic
 | `world` with `locationId`              | Dropped sword, abandoned wagon, stored cache                                      | Record how it got there separately (`dropped` versus deliberately stored); never assume the previous owner has access.     |
 
 Use equipment assignments as a separate index of instance IDs, not another place to store a copy of
-the item. Worn equipment still counts once in the carrier's load. A wagon can be a carrier in the
-same location model or an item container, but must not be both for the same inventory. Assign rider
-and draft jobs separately from custody.
+the item. Worn equipment still counts once in the carrier's load. A wagon is an item container held
+at a world location — it is never carried by a character or nested inside another item, and its
+contents are the cargo the pull evaluation counts. Assign rider and draft jobs separately from
+custody.
 
 ## Moves and access
 
 Validate moves atomically: the old location must match, the destination must exist, containers
 cannot contain themselves or ancestors, and any now-invalid equipment assignments must be cleared.
-Capacity and reach depend on the proposed destination; report unknown access rather than assuming
-it. Count a container's own weight and all descendants exactly once at its root. Derive vehicle
-payload from the vehicle's descendants, not the loads on the animals pulling it. Preserve nested
-contents on a transfer, but require an explicit ownership decision for those contents rather than
-assuming that selling a bag also sells what somebody else put in it.
+Reach is caller-confirmed rather than modeled. Content limits are stated (STARTING EQUIPMENT.txt):
+fixed pound limits per container, the mount's light load for saddlebags carried by a recorded mount,
+and no vehicle payload of its own — a vehicle's pull evaluation governs. A placement is refused when
+the stated limit would be exceeded and when a weight is unknown. Count a container's own weight and
+all descendants exactly once at its root. Derive vehicle payload from the vehicle's descendants, not
+the loads on the animals pulling it. Preserve nested contents on a transfer, but require an explicit
+ownership decision for those contents rather than assuming that selling a bag also sells what
+somebody else put in it.
 
 For a dismissed Paladin mount, leave the custody links intact and mark its carrier root unavailable:
 no descendant can be accessed, equipped by someone else, or retrieved remotely. On mount death,
@@ -47,7 +51,8 @@ nothing is silently lost.
 and then a Paladin mount. They check that dismissal hides the mount’s gear, recall restores access,
 and death leaves the container and its contents at a confirmed world location. The ledger also
 handles mundane purchases and sales, a copper-valued purse, tracked storage, and explicit
-leave-behind. It does not guess reach or detailed container and cargo limits.
+leave-behind. Stated container content limits, the saddlebags' mount-only light load, container wear
+slots, and vehicle cargo are enforced; reach stays caller-confirmed.
 
 Magic arms and armor use the ledger for composed loot. Immediate magic item uses share inventory,
 encounter actions and effect state, and timed wondrous items and tomes keep their own item or

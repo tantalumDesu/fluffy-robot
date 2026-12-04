@@ -11,7 +11,7 @@ from .composed_items import effective_item_core
 
 def new_inventory(*, balances_cp=None):
     return dict(itemsByInstanceId={}, equipmentByActorId={}, balancesCp=dict(balances_cp or {}),
-                unavailableCarrierIds=[])
+                unavailableCarrierIds=[], mountCreatureIdByInstanceId={})
 
 
 def _root(items, instance_id):
@@ -34,6 +34,60 @@ def _subtree(items, instance_id):
         if not added:
             return found
         found.update(added)
+
+
+def _definition_id(core, item):
+    return core['inventory']['itemsById'][item['itemId']].get('baseItemId', item['itemId'])
+
+
+def _is_vehicle(core, item_id):
+    return 'pulledVehicle' in core['inventory']['itemsById'][item_id]
+
+
+def _weight_lb(core, item_id):
+    pounds = core['inventory']['itemsById'][item_id].get('weightLb')
+    if pounds is None:
+        raise ValueError(f'Unknown weight for {item_id}; a content limit cannot be checked')
+    return Decimal(str(pounds))
+
+
+def _content_weight_lb(core, items, container_id, *, exclude=()):
+    """Own-weight sum of the container's descendants, each counted exactly once."""
+    descendants = _subtree(items, container_id) - {container_id} - set(exclude)
+    return sum((_weight_lb(core, items[key]['itemId']) for key in descendants), Decimal(0))
+
+
+def _container_capacity_lb(core, state, items, container_id):
+    """Stated content limit, the mount's light load for saddlebags, or None for a vehicle."""
+    rules = core['inventory']['custodyRules']
+    item_id = _definition_id(core, items[container_id])
+    if item_id in rules.get('containerCapacityLb', {}):
+        return Decimal(str(rules['containerCapacityLb'][item_id]['limitLb']))
+    if item_id in {entry['itemId'] for entry in rules.get('mountLightLoadContainerIds', [])}:
+        root = _root(items, container_id)
+        creature_id = state.get('mountCreatureIdByInstanceId', {}).get(root.get('actorId'))
+        if root['kind'] != 'carrier' or not creature_id:
+            raise ValueError("Saddlebags hold up to the mount's light load; record the mount in the ledger first")
+        light = core['companions']['creaturesById'][creature_id].get('carryingCapacity', {}).get('lightLb')
+        if light is None:
+            raise ValueError('The mount states no light load; the saddlebags stay empty')
+        return Decimal(str(light))
+    if item_id in {entry['itemId'] for entry in rules.get('vehicleContainerIds', [])}:
+        return None
+    raise ValueError('Container has no stated content limit')
+
+
+def _check_container_capacity(core, state, items, target, *, exclude=(), incoming_lb=Decimal(0)):
+    if target['kind'] != 'container':
+        return
+    container_id = target['containerInstanceId']
+    capacity = _container_capacity_lb(core, state, items, container_id)
+    if capacity is None:
+        return
+    content = _content_weight_lb(core, items, container_id, exclude=exclude)
+    if content + incoming_lb > capacity:
+        raise ValueError(f'Container content limit exceeded: {content + incoming_lb} lb of contents '
+                         f'against a stated {capacity} lb limit')
 
 
 def _unavailable(state, extra=()):
@@ -82,6 +136,10 @@ def add_item(core, state, item_id, location, *, owner_id=None, instance_id=None,
     target = _location(core, items, location)
     _available(_root(items, target['containerInstanceId']) if target['kind'] == 'container' else target,
                _unavailable(state))
+    if _is_vehicle(core, item_id) and target['kind'] != 'world':
+        raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
+    if target['kind'] == 'container':
+        _check_container_capacity(core, state, items, target, incoming_lb=_weight_lb(core, item_id))
     items[key] = dict(instanceId=key, itemId=item_id, originalOwnerId=owner_id,
                       currentOwnerId=owner_id, location=target,
                       state=deepcopy(item_state or {}))
@@ -113,6 +171,12 @@ def move_item(core, state, instance_id, destination, *, access_confirmed=False, 
     _available(_root(items, instance_id), unavailable)
     old = items[instance_id]['location']
     target = _location(core, items, destination)
+    if _is_vehicle(core, items[instance_id]['itemId']) and target['kind'] != 'world':
+        raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
+    if target['kind'] == 'container':
+        moved = _subtree(items, instance_id)
+        incoming = sum((_weight_lb(core, items[key]['itemId']) for key in moved), Decimal(0))
+        _check_container_capacity(core, state, items, target, exclude=moved, incoming_lb=incoming)
     items[instance_id]['location'] = target
     _available(_root(items, instance_id), unavailable)
     if old != target:
@@ -184,6 +248,8 @@ def replace_item_definition(core, state, instance_id, new_item_id, *, access_con
     core = effective_item_core(core, state)
     if access_confirmed is not True or new_item_id not in core['inventory']['itemsById']:
         raise ValueError('Confirm the replacement catalogue definition and access')
+    if _is_vehicle(core, new_item_id) and state['itemsByInstanceId'][instance_id]['location']['kind'] != 'world':
+        raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
     out = deepcopy(state)
     items = out['itemsByInstanceId']
     _available(_root(items, instance_id), _unavailable(state, unavailable_actor_ids))
@@ -208,6 +274,10 @@ def equip_item(core, state, actor_id, instance_id, *, unavailable_actor_ids=(), 
     item = state['itemsByInstanceId'][instance_id]
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('Only directly carried items can be equipped')
+    rules = core['inventory']['custodyRules']
+    if _definition_id(core, item) in {entry['itemId'] for entry in rules.get('mountLightLoadContainerIds', [])}:
+        if assignment.get('slotId') != 'saddle' or actor_id not in state.get('mountCreatureIdByInstanceId', {}):
+            raise ValueError('Saddlebags wear on the saddle of a mount recorded in the ledger')
     out = deepcopy(state)
     out['equipmentByActorId'].setdefault(actor_id, {})[instance_id] = deepcopy(assignment)
     allocate_slots(core, equipment_for(out, actor_id))
@@ -275,6 +345,11 @@ def transition_mount_inventory(core, history, mount_state, inventory_state, even
         raise ValueError('Migrate legacy mount gear into the item ledger first')
     updated, encounter, outcome = transition_mount(core, history, mount_state, event, **context)
     inventory = deepcopy(inventory_state)
+    mounts = inventory.setdefault('mountCreatureIdByInstanceId', {})
+    if event == 'call':
+        mounts[updated['mountLink']['instanceId']] = updated['mountLink']['definitionId']
+    elif event == 'death' and outcome['mountInstanceId'] is not None:
+        mounts.pop(outcome['mountInstanceId'], None)
     if event == 'death':
         carrier = outcome['mountInstanceId']
         roots = [key for key, item in inventory['itemsByInstanceId'].items()
@@ -291,6 +366,15 @@ def transition_mount_inventory(core, history, mount_state, inventory_state, even
         unavailable.add(outcome['mountInstanceId'])
     inventory['unavailableCarrierIds'] = sorted(unavailable)
     return updated, inventory, encounter, outcome
+
+
+def vehicle_cargo_weight_lb(core, state, instance_id):
+    """Contents weight of a vehicle instance; pass it to evaluate_vehicle_load as cargo."""
+    core = effective_item_core(core, state)
+    items = state['itemsByInstanceId']
+    if instance_id not in items or not _is_vehicle(core, items[instance_id]['itemId']):
+        raise ValueError('Not a pulled vehicle instance')
+    return float(_content_weight_lb(core, items, instance_id))
 
 
 def purse_for(core, state, actor_id):

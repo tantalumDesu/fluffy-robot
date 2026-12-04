@@ -18,8 +18,8 @@ D&D 3.5 RAW. There is no automatic deletion.
   longer equipped or part of the character's carried load. It remains tracked until picked up or
   explicitly left behind; there is no automatic expiry or proximity timer.
 - **Stored items:** Deliberate storage stays tracked at a world location, outside carried load.
-  Reachable stored and dropped containers can receive or release gear. Purse coinage is not stored
-  in containers.
+  Reachable stored and dropped containers can receive or release gear, within their stated content
+  limits (STARTING EQUIPMENT.txt). Purse coinage is not stored in containers.
 - **Leave behind:** For now, the player can choose **Leave behind** on the character sheet. This
   removes the instance from tracked play, not its shared catalogue definition. The choice can become
   DM-only later.

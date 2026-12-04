@@ -204253,6 +204253,9 @@
           "Adventuring Gear",
           "2",
           "2"
+        ],
+        "allowedSlotIds": [
+          "back"
         ]
       },
       "gear:bedroll": {
@@ -204649,6 +204652,9 @@
           "Adventuring Gear",
           "1",
           "0.5"
+        ],
+        "allowedSlotIds": [
+          "belt"
         ]
       },
       "gear:ram-portable": {
@@ -205708,6 +205714,9 @@
           "Animals & Related Gear",
           "4",
           "8"
+        ],
+        "allowedSlotIds": [
+          "saddle"
         ]
       },
       "gear:snake-non-poisonous-diminutive": {
@@ -246027,7 +246036,178 @@
         "gear:saddlebags",
         "gear:barrel-empty",
         "gear:basket-empty",
-        "gear:chest-empty"
+        "gear:chest-empty",
+        "gear:cage-wagon-common",
+        "gear:cage-wagon-grand",
+        "gear:caravan-wagon-common",
+        "gear:caravan-wagon-fancy",
+        "gear:carriage",
+        "gear:cart",
+        "gear:covered-cart",
+        "gear:performer-s-cart-common",
+        "gear:performer-s-cart-fancy",
+        "gear:sideshow-cart",
+        "gear:sled",
+        "gear:sled-covered",
+        "gear:tent-wagon",
+        "gear:wagon"
+      ],
+      "containerCapacityLb": {
+        "gear:backpack-empty": {
+          "limitLb": 60,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 40
+          }
+        },
+        "gear:pouch-belt-empty": {
+          "limitLb": 10,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 41
+          }
+        },
+        "gear:sack-empty": {
+          "limitLb": 30,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 42
+          }
+        },
+        "gear:barrel-empty": {
+          "limitLb": 400,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 44
+          }
+        },
+        "gear:basket-empty": {
+          "limitLb": 50,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 45
+          }
+        },
+        "gear:chest-empty": {
+          "limitLb": 100,
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 46
+          }
+        }
+      },
+      "mountLightLoadContainerIds": [
+        {
+          "itemId": "gear:saddlebags",
+          "source": {
+            "file": "ARMOR.txt",
+            "line": 199
+          },
+          "campaignSource": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 43
+          }
+        }
+      ],
+      "vehicleContainerIds": [
+        {
+          "itemId": "gear:cage-wagon-common",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:cage-wagon-grand",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:caravan-wagon-common",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:caravan-wagon-fancy",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:carriage",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:cart",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:covered-cart",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:performer-s-cart-common",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:performer-s-cart-fancy",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:sideshow-cart",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:sled",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:sled-covered",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:tent-wagon",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        },
+        {
+          "itemId": "gear:wagon",
+          "source": {
+            "file": "STARTING EQUIPMENT.txt",
+            "line": 54
+          }
+        }
       ],
       "worldStorage": {
         "source": {
@@ -270113,6 +270293,11 @@
       ],
       "armorSlotId": "armor",
       "shieldSlotId": "shield",
+      "containerWearSlotIds": [
+        "back",
+        "belt",
+        "saddle"
+      ],
       "rangerTwoWeaponStyle": {
         "classId": "ranger",
         "allowedWornArmorBands": [
@@ -366017,6 +366202,47 @@
         "kind": "reference",
         "corePath": "/inventory/custodyRules",
         "sourcePath": "/inventory/custodyRules/source"
+      },
+      "inventory.custodyRules/containerCapacityLb": {
+        "title": "Container capacity lb",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:backpack-empty": {
+        "title": "Gear:backpack empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:backpack-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:backpack-empty/source"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:pouch-belt-empty": {
+        "title": "Gear:pouch belt empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:pouch-belt-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:pouch-belt-empty/source"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:sack-empty": {
+        "title": "Gear:sack empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:sack-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:sack-empty/source"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:barrel-empty": {
+        "title": "Gear:barrel empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:barrel-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:barrel-empty/source"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:basket-empty": {
+        "title": "Gear:basket empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:basket-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:basket-empty/source"
+      },
+      "inventory.custodyRules/containerCapacityLb/gear:chest-empty": {
+        "title": "Gear:chest empty",
+        "kind": "reference",
+        "corePath": "/inventory/custodyRules/containerCapacityLb/gear:chest-empty",
+        "sourcePath": "/inventory/custodyRules/containerCapacityLb/gear:chest-empty/source"
       },
       "inventory.custodyRules/worldStorage": {
         "title": "World storage",

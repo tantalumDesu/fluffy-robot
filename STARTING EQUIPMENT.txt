@@ -36,13 +36,19 @@ weapon:sling	weapons
 weapon:bullets-sling-10	ammunition
 
 Table: Inventory Containers
-Item ID
-gear:backpack-empty
-gear:pouch-belt-empty
-gear:sack-empty
-gear:saddlebags
-gear:barrel-empty
-gear:basket-empty
-gear:chest-empty
+Item ID	Content Limit (lb)	Wear Slot
+gear:backpack-empty	60	back
+gear:pouch-belt-empty	10	belt
+gear:sack-empty	30	
+gear:saddlebags	mount-light-load	saddle
+gear:barrel-empty	400	
+gear:basket-empty	50	
+gear:chest-empty	100	
 
 World Storage (Campaign Rule): Dropped and deliberately stored items remain tracked at their world location, outside carried load. A reachable tracked container may receive or release items. Leave behind removes the selected world instance and its nested contents from tracking after confirming the contents; it does not remove catalogue definitions. Neither choice moves purse coinage.
+
+Container Content Limits (Campaign Rule, 2026-12-04): Content limits are stated per container in the table above, by weight of contents, each container's own weight excluded. Nested containers count as content together with their own weight. The ledger refuses a placement that would exceed the stated limit and refuses to guess an unknown weight. Saddlebags follow ARMOR.txt: they hold up to the mount's light load, and only while they are on a mount recorded in the ledger; away from a mount they receive nothing.
+
+Container Wear Slots (Campaign Rule, 2026-12-04): Backpack, belt pouch, and saddlebags are distinct as both worn items and containers: a backpack wears on the container slot "back", a belt pouch on "belt", and saddlebags on a mount's "saddle". Barrel, basket, and chest have no wear slot; they are held by hand grip only. A container stays usable while worn, held, or carried loose. Container wear slots are separate from the body slots.
+
+Vehicles as Containers (Campaign Rule, 2026-12-04): A pulled vehicle is a custody container held at a world location; it is never carried by a character or placed inside another item. Gear inside the vehicle instance is cargo for the pull evaluation (PULLED VEHICLES.txt). A vehicle states no payload limit of its own and none is invented; the pulling team's capacity governs.
