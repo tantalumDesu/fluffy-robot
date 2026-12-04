@@ -20731,7 +20731,7 @@
                 "level": 1,
                 "target": {
                   "type": "spell",
-                  "spellId": "detect-chaos-evil-good-law"
+                  "spellId": "detect-evil"
                 },
                 "derivedBy": "pattern"
               },
@@ -26637,7 +26637,7 @@
                 "level": 1,
                 "target": {
                   "type": "spell",
-                  "spellId": "detect-chaos-evil-good-law"
+                  "spellId": "detect-good"
                 },
                 "derivedBy": "pattern"
               },
@@ -158606,7 +158606,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 3
+        }
       },
       {
         "id": "animal",
@@ -158716,6 +158720,10 @@
             "line": 21
           },
           "excerpt": "Add Knowledge (nature) to your list of cleric class skills."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 19
         }
       },
       {
@@ -158824,7 +158832,11 @@
             "line": 41
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 37
+        }
       },
       {
         "id": "charm",
@@ -158921,7 +158933,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 54
+        }
       },
       {
         "id": "community",
@@ -159076,6 +159092,10 @@
             "line": 72
           },
           "excerpt": "Granted Power: Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 70
         }
       },
       {
@@ -159176,7 +159196,11 @@
             "line": 91
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 87
+        }
       },
       {
         "id": "destruction",
@@ -159295,7 +159319,11 @@
             "line": 108
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 104
+        }
       },
       {
         "id": "earth",
@@ -159412,7 +159440,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 121
+        }
       },
       {
         "id": "evil",
@@ -159520,7 +159552,11 @@
             "line": 141
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 137
+        }
       },
       {
         "id": "fate",
@@ -159624,7 +159660,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 154
+        }
       },
       {
         "id": "fire",
@@ -159741,7 +159781,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 170
+        }
       },
       {
         "id": "good",
@@ -159849,7 +159893,11 @@
             "line": 190
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 186
+        }
       },
       {
         "id": "hatred",
@@ -159968,7 +160016,11 @@
             "line": 207
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 203
+        }
       },
       {
         "id": "healing",
@@ -160087,7 +160139,11 @@
             "line": 224
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 220
+        }
       },
       {
         "id": "inquisition",
@@ -160207,7 +160263,11 @@
             "line": 241
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 237
+        }
       },
       {
         "id": "knowledge",
@@ -160336,6 +160396,10 @@
             "line": 258
           },
           "excerpt": "Granted Power: Add all Knowledge skills to your list of cleric class skills."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 254
         }
       },
       {
@@ -160444,7 +160508,11 @@
             "line": 276
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 272
+        }
       },
       {
         "id": "liberation",
@@ -160544,7 +160612,11 @@
             "line": 293
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 289
+        }
       },
       {
         "id": "luck",
@@ -160641,7 +160713,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 306
+        }
       },
       {
         "id": "magic",
@@ -160738,7 +160814,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 322
+        }
       },
       {
         "id": "nobility",
@@ -160865,7 +160945,11 @@
             "line": 342
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 338
+        }
       },
       {
         "id": "oracle",
@@ -160981,7 +161065,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 355
+        }
       },
       {
         "id": "planning",
@@ -161091,6 +161179,10 @@
             "line": 373
           },
           "excerpt": "Granted Power: You gain Extend Spell as a bonus feat."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 371
         }
       },
       {
@@ -161221,6 +161313,10 @@
             "line": 389
           },
           "excerpt": "Add Knowledge (nature) to your list of cleric class skills."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 387
         }
       },
       {
@@ -161321,7 +161417,11 @@
             "line": 409
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 405
+        }
       },
       {
         "id": "rune",
@@ -161418,7 +161518,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 422
+        }
       },
       {
         "id": "skalykind",
@@ -161538,7 +161642,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 438
+        }
       },
       {
         "id": "storm",
@@ -161655,7 +161763,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 458
+        }
       },
       {
         "id": "strength",
@@ -161752,7 +161864,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 474
+        }
       },
       {
         "id": "summoner",
@@ -161851,7 +161967,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 490
+        }
       },
       {
         "id": "sun",
@@ -161951,7 +162071,11 @@
             "line": 512
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 508
+        }
       },
       {
         "id": "travel",
@@ -162062,6 +162186,10 @@
             "line": 529
           },
           "excerpt": "Add Survival to your list of cleric class skills."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 525
         }
       },
       {
@@ -162175,6 +162303,10 @@
             "line": 547
           },
           "excerpt": "Granted Power: Add Bluff, Disguise, and Hide to your list of cleric class skills."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 545
         }
       },
       {
@@ -162275,7 +162407,11 @@
             "line": 566
           }
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 562
+        }
       },
       {
         "id": "undeath",
@@ -162388,6 +162524,10 @@
             "line": 581
           },
           "excerpt": "Granted Power: You gain Extra Turning as a bonus feat."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 579
         }
       },
       {
@@ -162485,7 +162625,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 596
+        }
       },
       {
         "id": "water",
@@ -162602,7 +162746,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 612
+        }
       },
       {
         "id": "wealth",
@@ -162717,6 +162865,10 @@
             "line": 630
           },
           "excerpt": "Granted Power: Add Appraise to your list of cleric class skills. You gain Skill Focus (Appraise) as a bonus feat."
+        },
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 628
         }
       },
       {
@@ -162814,7 +162966,11 @@
           "moralAxis": "neutral",
           "source": null
         },
-        "skillRules": {}
+        "skillRules": {},
+        "source": {
+          "file": "DOMAINS.txt",
+          "line": 644
+        }
       }
     ],
     "schoolsById": {
@@ -198830,7 +198986,7 @@
           "why": "Detect Evil (gained at Paladin level 1): At will, a paladin can use detect evil, as the spell.",
           "target": {
             "type": "spell",
-            "spellId": "detect-chaos-evil-good-law"
+            "spellId": "detect-evil"
           }
         },
         {
@@ -198872,7 +199028,7 @@
           "why": "Detect Good (gained at Blackguard level 1): At will, a blackguard can use detect good as a spell-like ability, duplicating the effect of the detect good spell.",
           "target": {
             "type": "spell",
-            "spellId": "detect-chaos-evil-good-law"
+            "spellId": "detect-good"
           }
         },
         {
@@ -333327,7 +333483,8 @@
       "magic.domains/air": {
         "title": "Air",
         "kind": "reference",
-        "corePath": "/magic/domains/0"
+        "corePath": "/magic/domains/0",
+        "sourcePath": "/magic/domains/0/source"
       },
       "magic.domains/air/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333342,7 +333499,8 @@
       "magic.domains/animal": {
         "title": "Animal",
         "kind": "reference",
-        "corePath": "/magic/domains/1"
+        "corePath": "/magic/domains/1",
+        "sourcePath": "/magic/domains/1/source"
       },
       "magic.domains/animal/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333358,7 +333516,8 @@
       "magic.domains/chaos": {
         "title": "Chaos",
         "kind": "reference",
-        "corePath": "/magic/domains/2"
+        "corePath": "/magic/domains/2",
+        "sourcePath": "/magic/domains/2/source"
       },
       "magic.domains/chaos/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333374,7 +333533,8 @@
       "magic.domains/charm": {
         "title": "Charm",
         "kind": "reference",
-        "corePath": "/magic/domains/3"
+        "corePath": "/magic/domains/3",
+        "sourcePath": "/magic/domains/3/source"
       },
       "magic.domains/charm/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333389,7 +333549,8 @@
       "magic.domains/community": {
         "title": "Community",
         "kind": "reference",
-        "corePath": "/magic/domains/4"
+        "corePath": "/magic/domains/4",
+        "sourcePath": "/magic/domains/4/source"
       },
       "magic.domains/community/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333406,7 +333567,8 @@
       "magic.domains/death": {
         "title": "Death",
         "kind": "reference",
-        "corePath": "/magic/domains/5"
+        "corePath": "/magic/domains/5",
+        "sourcePath": "/magic/domains/5/source"
       },
       "magic.domains/death/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333422,7 +333584,8 @@
       "magic.domains/destruction": {
         "title": "Destruction",
         "kind": "reference",
-        "corePath": "/magic/domains/6"
+        "corePath": "/magic/domains/6",
+        "sourcePath": "/magic/domains/6/source"
       },
       "magic.domains/destruction/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333438,7 +333601,8 @@
       "magic.domains/earth": {
         "title": "Earth",
         "kind": "reference",
-        "corePath": "/magic/domains/7"
+        "corePath": "/magic/domains/7",
+        "sourcePath": "/magic/domains/7/source"
       },
       "magic.domains/earth/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333453,7 +333617,8 @@
       "magic.domains/evil": {
         "title": "Evil",
         "kind": "reference",
-        "corePath": "/magic/domains/8"
+        "corePath": "/magic/domains/8",
+        "sourcePath": "/magic/domains/8/source"
       },
       "magic.domains/evil/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333469,7 +333634,8 @@
       "magic.domains/fate": {
         "title": "Fate",
         "kind": "reference",
-        "corePath": "/magic/domains/9"
+        "corePath": "/magic/domains/9",
+        "sourcePath": "/magic/domains/9/source"
       },
       "magic.domains/fate/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333484,7 +333650,8 @@
       "magic.domains/fire": {
         "title": "Fire",
         "kind": "reference",
-        "corePath": "/magic/domains/10"
+        "corePath": "/magic/domains/10",
+        "sourcePath": "/magic/domains/10/source"
       },
       "magic.domains/fire/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333499,7 +333666,8 @@
       "magic.domains/good": {
         "title": "Good",
         "kind": "reference",
-        "corePath": "/magic/domains/11"
+        "corePath": "/magic/domains/11",
+        "sourcePath": "/magic/domains/11/source"
       },
       "magic.domains/good/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333515,7 +333683,8 @@
       "magic.domains/hatred": {
         "title": "Hatred",
         "kind": "reference",
-        "corePath": "/magic/domains/12"
+        "corePath": "/magic/domains/12",
+        "sourcePath": "/magic/domains/12/source"
       },
       "magic.domains/hatred/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333531,7 +333700,8 @@
       "magic.domains/healing": {
         "title": "Healing",
         "kind": "reference",
-        "corePath": "/magic/domains/13"
+        "corePath": "/magic/domains/13",
+        "sourcePath": "/magic/domains/13/source"
       },
       "magic.domains/healing/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333547,7 +333717,8 @@
       "magic.domains/inquisition": {
         "title": "Inquisition",
         "kind": "reference",
-        "corePath": "/magic/domains/14"
+        "corePath": "/magic/domains/14",
+        "sourcePath": "/magic/domains/14/source"
       },
       "magic.domains/inquisition/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333563,7 +333734,8 @@
       "magic.domains/knowledge": {
         "title": "Knowledge",
         "kind": "reference",
-        "corePath": "/magic/domains/15"
+        "corePath": "/magic/domains/15",
+        "sourcePath": "/magic/domains/15/source"
       },
       "magic.domains/knowledge/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333579,7 +333751,8 @@
       "magic.domains/law": {
         "title": "Law",
         "kind": "reference",
-        "corePath": "/magic/domains/16"
+        "corePath": "/magic/domains/16",
+        "sourcePath": "/magic/domains/16/source"
       },
       "magic.domains/law/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333595,7 +333768,8 @@
       "magic.domains/liberation": {
         "title": "Liberation",
         "kind": "reference",
-        "corePath": "/magic/domains/17"
+        "corePath": "/magic/domains/17",
+        "sourcePath": "/magic/domains/17/source"
       },
       "magic.domains/liberation/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333611,7 +333785,8 @@
       "magic.domains/luck": {
         "title": "Luck",
         "kind": "reference",
-        "corePath": "/magic/domains/18"
+        "corePath": "/magic/domains/18",
+        "sourcePath": "/magic/domains/18/source"
       },
       "magic.domains/luck/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333626,7 +333801,8 @@
       "magic.domains/magic": {
         "title": "Magic",
         "kind": "reference",
-        "corePath": "/magic/domains/19"
+        "corePath": "/magic/domains/19",
+        "sourcePath": "/magic/domains/19/source"
       },
       "magic.domains/magic/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333641,7 +333817,8 @@
       "magic.domains/nobility": {
         "title": "Nobility",
         "kind": "reference",
-        "corePath": "/magic/domains/20"
+        "corePath": "/magic/domains/20",
+        "sourcePath": "/magic/domains/20/source"
       },
       "magic.domains/nobility/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333657,7 +333834,8 @@
       "magic.domains/oracle": {
         "title": "Oracle",
         "kind": "reference",
-        "corePath": "/magic/domains/21"
+        "corePath": "/magic/domains/21",
+        "sourcePath": "/magic/domains/21/source"
       },
       "magic.domains/oracle/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333672,7 +333850,8 @@
       "magic.domains/planning": {
         "title": "Planning",
         "kind": "reference",
-        "corePath": "/magic/domains/22"
+        "corePath": "/magic/domains/22",
+        "sourcePath": "/magic/domains/22/source"
       },
       "magic.domains/planning/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333688,7 +333867,8 @@
       "magic.domains/plant": {
         "title": "Plant",
         "kind": "reference",
-        "corePath": "/magic/domains/23"
+        "corePath": "/magic/domains/23",
+        "sourcePath": "/magic/domains/23/source"
       },
       "magic.domains/plant/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333704,7 +333884,8 @@
       "magic.domains/protection": {
         "title": "Protection",
         "kind": "reference",
-        "corePath": "/magic/domains/24"
+        "corePath": "/magic/domains/24",
+        "sourcePath": "/magic/domains/24/source"
       },
       "magic.domains/protection/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333720,7 +333901,8 @@
       "magic.domains/rune": {
         "title": "Rune",
         "kind": "reference",
-        "corePath": "/magic/domains/25"
+        "corePath": "/magic/domains/25",
+        "sourcePath": "/magic/domains/25/source"
       },
       "magic.domains/rune/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333735,7 +333917,8 @@
       "magic.domains/skalykind": {
         "title": "Skalykind",
         "kind": "reference",
-        "corePath": "/magic/domains/26"
+        "corePath": "/magic/domains/26",
+        "sourcePath": "/magic/domains/26/source"
       },
       "magic.domains/skalykind/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333750,7 +333933,8 @@
       "magic.domains/storm": {
         "title": "Storm",
         "kind": "reference",
-        "corePath": "/magic/domains/27"
+        "corePath": "/magic/domains/27",
+        "sourcePath": "/magic/domains/27/source"
       },
       "magic.domains/storm/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333765,7 +333949,8 @@
       "magic.domains/strength": {
         "title": "Strength",
         "kind": "reference",
-        "corePath": "/magic/domains/28"
+        "corePath": "/magic/domains/28",
+        "sourcePath": "/magic/domains/28/source"
       },
       "magic.domains/strength/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333780,7 +333965,8 @@
       "magic.domains/summoner": {
         "title": "Summoner",
         "kind": "reference",
-        "corePath": "/magic/domains/29"
+        "corePath": "/magic/domains/29",
+        "sourcePath": "/magic/domains/29/source"
       },
       "magic.domains/summoner/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333795,7 +333981,8 @@
       "magic.domains/sun": {
         "title": "Sun",
         "kind": "reference",
-        "corePath": "/magic/domains/30"
+        "corePath": "/magic/domains/30",
+        "sourcePath": "/magic/domains/30/source"
       },
       "magic.domains/sun/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333811,7 +333998,8 @@
       "magic.domains/travel": {
         "title": "Travel",
         "kind": "reference",
-        "corePath": "/magic/domains/31"
+        "corePath": "/magic/domains/31",
+        "sourcePath": "/magic/domains/31/source"
       },
       "magic.domains/travel/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333827,7 +334015,8 @@
       "magic.domains/trickery": {
         "title": "Trickery",
         "kind": "reference",
-        "corePath": "/magic/domains/32"
+        "corePath": "/magic/domains/32",
+        "sourcePath": "/magic/domains/32/source"
       },
       "magic.domains/trickery/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333844,7 +334033,8 @@
       "magic.domains/tyranny": {
         "title": "Tyranny",
         "kind": "reference",
-        "corePath": "/magic/domains/33"
+        "corePath": "/magic/domains/33",
+        "sourcePath": "/magic/domains/33/source"
       },
       "magic.domains/tyranny/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333860,7 +334050,8 @@
       "magic.domains/undeath": {
         "title": "Undeath",
         "kind": "reference",
-        "corePath": "/magic/domains/34"
+        "corePath": "/magic/domains/34",
+        "sourcePath": "/magic/domains/34/source"
       },
       "magic.domains/undeath/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333877,7 +334068,8 @@
       "magic.domains/war": {
         "title": "War",
         "kind": "reference",
-        "corePath": "/magic/domains/35"
+        "corePath": "/magic/domains/35",
+        "sourcePath": "/magic/domains/35/source"
       },
       "magic.domains/war/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333892,7 +334084,8 @@
       "magic.domains/water": {
         "title": "Water",
         "kind": "reference",
-        "corePath": "/magic/domains/36"
+        "corePath": "/magic/domains/36",
+        "sourcePath": "/magic/domains/36/source"
       },
       "magic.domains/water/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333907,7 +334100,8 @@
       "magic.domains/wealth": {
         "title": "Wealth",
         "kind": "reference",
-        "corePath": "/magic/domains/37"
+        "corePath": "/magic/domains/37",
+        "sourcePath": "/magic/domains/37/source"
       },
       "magic.domains/wealth/alignmentRequirement": {
         "title": "Alignment requirement",
@@ -333923,7 +334117,8 @@
       "magic.domains/weather": {
         "title": "Weather",
         "kind": "reference",
-        "corePath": "/magic/domains/38"
+        "corePath": "/magic/domains/38",
+        "sourcePath": "/magic/domains/38/source"
       },
       "magic.domains/weather/alignmentRequirement": {
         "title": "Alignment requirement",

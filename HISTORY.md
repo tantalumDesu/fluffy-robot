@@ -388,3 +388,17 @@ verification of the present.
   `standardExchangesForMove` with prose anchors on the turn records. The missing Table: Actions in
   Combat (spell-casting provocation) is logged as an open question in pending-rules.md. Drift guards
   pin the fail-closed plans, the confirmed variants, and the turn contract. 949 tests OK.
+
+## Whole-core structural audit (2026-12-04)
+
+- A full artifact-level audit of dnd-core.json: all 13,771 typed id references swept (one dangling
+  family found), all 19,799 rule-tooltip pointers resolve, all 93 canon TXT files cited (no orphans,
+  no dangling names), every top-level section consumed, and a provenance census of every ≥5-record
+  registry (5,008 of 5,570 records self-anchored, the rest parent/table-covered). See the dated
+  subsection in CANON-AUDIT.md.
+- Fixed: the paladin/blackguard detect-evil/detect-good SLA targets (and their referenceIndexes
+  mirrors) pointed at a composite spell id that exists in no record — a carried-over leftover from
+  the pre-generator JSON; corrected to the prose-named spells with a `danglingAbilitySpellTargets`
+  audit_core guard so class-ability spell targets can never dangle silently again.
+- Closed the last provenance gap: every domain now stamps its DOMAINS.txt heading line and
+  source_audit re-derives each granted power from its own block (39 compared). 950 tests OK.

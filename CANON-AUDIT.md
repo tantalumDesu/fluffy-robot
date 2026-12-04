@@ -1318,6 +1318,38 @@ itself is untyped (open question in [pending rules](pending-rules.md)); combatAc
 sourced to the transcribed combat files; the cadence candidates and manual casting/duration spell
 indices remain extraction tooling, not canon claims.
 
+### Whole-core structural audit (2026-12-04)
+
+A full audit of `dnd-core.json` as an artifact — referential integrity, provenance, corpus coverage,
+tooltip resolution, and consumer health — complementing the per-family prose sweeps that cover the
+records' _content_. Swept: every typed id reference in the file (13,771 across 5,230 distinct ids in
+404 record registries), every `ruleTooltips` pointer (all 19,799 `corePath` / `sourcePath` entries
+resolve), corpus coverage (all 93 canon TXT files are cited somewhere in the core; no citation names
+a missing file), and a provenance census of every record registry with five or more records (5,570
+records: 5,008 carry their own source anchor, the rest are covered by a parent- or table-level
+anchor — synergy rows deliberately carry none because the build itself refuses any drift from
+SKILLS.txt's Synergy sentences).
+
+One dangling family found and fixed: the paladin's "use detect evil, as the spell" and the
+blackguard's "use detect good as a spell-like ability" SLA effects (plus their two
+`referenceIndexes` mirror rows) targeted the composite spell id `detect-chaos-evil-good-law`, which
+exists in no spell record — a leftover from the pre-generator hand-built JSON that survived every
+regeneration because the field is carried over and no audit checked that reference class. The
+targets now name the spells the prose names (`detect-evil`, `detect-good`), and `audit_core` gained
+a `danglingAbilitySpellTargets` check asserting that every class-ability and reference-index spell
+target resolves, so this reference class can never dangle silently again.
+
+Provenance gap closed: domain records were the last large registry without record-level anchoring
+(16 of 39 carried no anchor at all — exactly those without typed powers or a prerequisite line).
+Each domain now stamps its DOMAINS.txt heading line, and `source_audit` re-derives every domain's
+granted power from its own block (39 compared, contained), the same per-run enforcement the spells,
+conditions, feats, class abilities, race traits, and special abilities already had.
+
+Recorded, not changed: the wildcard pointer conventions in `mechanics.rules`
+(`/progression/classes/*/alignments`) are resolver expansions, not broken paths; the `$skillId` and
+`*` placeholders (skill focus choices, masterwork tool coverage) are typed caller-choice
+conventions; `ownerId` fields on class-derived index rows hold class ids by established naming.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

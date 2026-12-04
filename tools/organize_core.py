@@ -1509,7 +1509,8 @@ def build(old):
             raise ValueError(f'Domain missing from DOMAINS.txt: {record["id"]}')
         line = requirement['line']
         axes = {axis: requirement[axis] for axis in ('orderAxis', 'moralAxis')}
-        stamped_domains.append(dict(record, alignmentRequirement=dict(
+        stamped_domains.append(dict(record, source=source('DOMAINS.txt', line=requirement['headingLine']),
+                                    alignmentRequirement=dict(
             axes, source=source('DOMAINS.txt', line=line) if line else None),
             skillRules=domain_skills.get(record['id'], {})))
     groups['magic']['domains'] = stamped_domains

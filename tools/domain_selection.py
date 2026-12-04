@@ -30,7 +30,8 @@ def prerequisites(lines):
 
     Every domain heading in the text yields a record, neutral on both axes when
     no prerequisite line is present, so the build stamps all domains uniformly.
-    `line` anchors the requirement to its source line (0 when defaulted).
+    `line` anchors the requirement to its source line (0 when defaulted), and
+    `headingLine` anchors the domain's own heading for record-level provenance.
     """
     result = {}
     current = None
@@ -40,7 +41,7 @@ def prerequisites(lines):
             current = (heading[1].strip().casefold(), index)
             if current[0] in result:
                 raise ValueError(f'Duplicate domain heading in DOMAINS.txt: {current[0]}')
-            result[current[0]] = dict(NEUTRAL, line=0)
+            result[current[0]] = dict(NEUTRAL, line=0, headingLine=index)
             continue
         if current is None:
             continue
@@ -59,7 +60,7 @@ def prerequisites(lines):
         requirement = dict(NEUTRAL)
         for axis, value in listed:
             requirement[axis] = value
-        result[current[0]] = dict(requirement, line=index)
+        result[current[0]] = dict(requirement, line=index, headingLine=current[1])
         current = None
     if not result:
         raise ValueError('No domain headings parsed from DOMAINS.txt')
