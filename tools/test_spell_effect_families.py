@@ -330,3 +330,143 @@ class ShieldOtherAndFeastTest(unittest.TestCase):
         rule = CORE['effects']['conditionCuresBySpellId']['heroes-feast']
         self.assertEqual((rule['operation'], rule['conditionIds'], rule['clearsDiseases']),
                          ('remove', ['nauseated'], True))
+
+
+class AreaSanctificationTest(unittest.TestCase):
+    """consecrate/desecrate: turning modifiers, undead disruption, creation
+    blocks, and the fixture doubling — desecrate names its profane type, the
+    consecrate penalty does not."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = CORE['effects']['spellEffectsBySpellId']
+
+    def test_consecrate_rows(self):
+        rows = self.spells['consecrate']
+        self.assertEqual((rows[0]['statId'], rows[0]['amount'], rows[0]['bonusType'],
+                          rows[0]['doublesWithAlignedFixture']),
+                         ('turning-check', 3, 'sacred', True))
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType'], r['requires'])
+                          for r in rows[1:4]],
+                         [('attack', -1, None, {'creatureType': 'undead'}),
+                          ('weapon-damage', -1, None, {'creatureType': 'undead'}),
+                          ('save', -1, None, {'creatureType': 'undead'})])
+        self.assertEqual(rows[4]['operation'], 'blocks-undead-creation')
+        self.assertEqual((rows[4]['blocksCreationInArea'], rows[4]['blocksSummoningIntoArea']),
+                         (True, True))
+        self.assertEqual((rows[5]['operation'], rows[5]['cutsOffDeityConnection'],
+                          rows[5]['grantsNoUndeadModifiers']), ('curse-area', True, True))
+        self.assertEqual([r['countersAndDispels'] for r in rows], [['desecrate']] * len(rows))
+
+    def test_desecrate_rows(self):
+        rows = self.spells['desecrate']
+        self.assertEqual((rows[0]['statId'], rows[0]['amount'], rows[0]['bonusType']),
+                         ('turning-check', -3, 'profane'))
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType']) for r in rows[1:4]],
+                         [('attack', 1, 'profane'), ('weapon-damage', 1, 'profane'),
+                          ('save', 1, 'profane')])
+        self.assertEqual(rows[4], dict(rows[4], operation='undead-hit-point-bonus',
+                                       hitPointsPerHitDice=1, doublesWithAlignedFixture=True))
+        self.assertEqual(rows[4]['appliesTo'], ['created', 'summoned'])
+        self.assertEqual((rows[5]['operation'], rows[5]['hitDicePerCasterLevel'],
+                          rows[5]['baseHitDicePerCasterLevel']),
+                         ('animate-dead-capacity', 4, 2))
+        self.assertEqual([r['countersAndDispels'] for r in rows], [['consecrate']] * len(rows))
+
+
+class SiteHallowingTest(unittest.TestCase):
+    """hallow/unhallow: magic-circle ward, SR-proof turning modifiers (druid
+    castings excluded), and the one-year fixable spell effect."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = CORE['effects']['spellEffectsBySpellId']
+
+    def test_hallow_rows(self):
+        rows = self.spells['hallow']
+        self.assertEqual((rows[0]['operation'], rows[0]['alignmentTag']),
+                         ('magic-circle-ward', 'evil'))
+        self.assertEqual((rows[1]['statId'], rows[1]['amount'], rows[1]['bonusType']),
+                         ('turning-check', 4, 'sacred'))
+        self.assertEqual((rows[2]['statId'], rows[2]['amount'], rows[2]['bonusType']),
+                         ('command-undead-check', -4, None))
+        for row in rows[1:3]:
+            self.assertEqual((row['spellResistanceDoesNotApply'], row['notForDruidVersion']),
+                             (True, True))
+        self.assertEqual(rows[3]['operation'], 'interment-protection')
+        fixed = rows[4]
+        self.assertEqual((fixed['operation'], fixed['durationYears'], fixed['onePerArea'],
+                          fixed['savingThrowsAndSpellResistanceMayApply']),
+                         ('fixed-site-effect', 1, True, True))
+        self.assertIn('detect-evil', fixed['choiceFromSpellIds'])
+        self.assertNotIn('detect-good', fixed['choiceFromSpellIds'])
+        self.assertEqual(len(fixed['choiceFromSpellIds']), 26)
+        self.assertEqual({r['countersSpellId'] for r in rows}, {'unhallow'})
+        self.assertEqual({r['doesNotDispel'] for r in rows}, {True})
+
+    def test_unhallow_rows(self):
+        rows = self.spells['unhallow']
+        self.assertEqual((rows[0]['alignmentTag'], rows[1]['amount'], rows[2]['bonusType']),
+                         ('good', -4, 'profane'))
+        self.assertEqual((rows[1]['statId'], rows[2]['statId']),
+                         ('turning-check', 'rebuke-undead-check'))
+        self.assertNotIn('interment-protection', [r['operation'] for r in rows])
+        fixed = rows[3]
+        self.assertIn('detect-good', fixed['choiceFromSpellIds'])
+        self.assertNotIn('detect-evil', fixed['choiceFromSpellIds'])
+        self.assertEqual({r['countersSpellId'] for r in rows}, {'hallow'})
+
+    def test_site_spells_keep_their_instantaneous_cast(self):
+        for spell_id in ('hallow', 'unhallow'):
+            for row in self.spells[spell_id]:
+                self.assertEqual(row['duration'], {'kind': 'instantaneous'}, spell_id)
+
+
+class ImplosionTest(unittest.TestCase):
+    def test_death_effect_row(self):
+        row = CORE['effects']['spellEffectsBySpellId']['implosion'][0]
+        self.assertEqual((row['operation'], row['saveType'], row['saveMode'],
+                          row['concentrationMaximumRounds'], row['oncePerTargetPerCasting']),
+                         ('death-effect', 'fortitude', 'negates', 4, True))
+        self.assertEqual(row['noEffectOn'], ['gaseous-form', 'incorporeal'])
+        self.assertEqual(row['duration'], {'unit': 'round', 'amount': 4})
+        self.assertIn('cannot be dispelled', row['targetNote'])
+
+
+class PrismaticTableTest(unittest.TestCase):
+    """The shared seven-color table and the spray's beam table."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = CORE['effects']['spellEffectsBySpellId']
+
+    def test_beam_table_matches_the_prose(self):
+        entries = self.spells['prismatic-spray'][1]['entries']
+        self.assertEqual(self.spells['prismatic-spray'][1]['rollDie'], '1d8')
+        self.assertEqual([(e['color'], e.get('energy'), e.get('damage')) for e in entries[:3]],
+                         [('red', 'fire', 20), ('orange', 'acid', 40),
+                          ('yellow', 'electricity', 80)])
+        self.assertEqual((entries[3]['saveType'], entries[3]['saveMode'],
+                          entries[3]['partialEffect']),
+                         ('fortitude', 'partial', dict(abilityDamage='con', dice='1d6')))
+        self.assertEqual([(e['color'], e['saveType'], e['saveMode']) for e in entries[4:7]],
+                         [('blue', 'fortitude', 'negates'), ('indigo', 'will', 'negates'),
+                          ('violet', 'will', 'negates')])
+        self.assertEqual((entries[7]['color'], entries[7]['rerollTwiceIgnoringResult']),
+                         ('two-beams', 8))
+
+    def test_color_table_is_shared_and_ordered(self):
+        wall, sphere = self.spells['prismatic-wall'][1], self.spells['prismatic-sphere'][1]
+        self.assertEqual(wall['entries'], sphere['entries'])
+        self.assertEqual([e['order'] for e in wall['entries']], [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual([(e['color'], e['negatedBy']) for e in wall['entries']],
+                         [('red', ['cone-of-cold']), ('orange', ['gust-of-wind']),
+                          ('yellow', ['disintegrate']), ('green', ['passwall']),
+                          ('blue', ['magic-missile']), ('indigo', ['daylight']),
+                          ('violet', ['dispel-magic'])])
+        self.assertTrue(wall['rodOfCancellationOrMagesDisjunctionDestroys'])
+        self.assertTrue(wall['antimagicFieldFailsToPenetrate'])
+        self.assertTrue(wall['srCasterLevelCheckPerColorPresent'])
+        projection = self.spells['prismatic-sphere'][2]
+        self.assertEqual((projection['operation'], projection['blocksProjectionThroughBarrier'],
+                          projection['whenSubjectInside']), ('blocks-projection', True, True))

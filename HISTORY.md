@@ -442,3 +442,13 @@ verification of the present.
   immunities, cures entry). See the dated subsection in CANON-AUDIT.md.
 - Resolver extensions: Hit-Dice and hit-point band selection, staged cumulative windows, minutes
   dice, living-only stage conditions, and the escape-save resolver. 996 tests OK.
+
+## Third typing batch: sanctified ground and the prismatic family (2026-12-04)
+
+- Eight more spells typed (135 → 143): consecrate/desecrate's full area arithmetic (turning, undead
+  modifiers with named-vs-unnamed bonus types, creation blocks, animate-dead doubling, fixture
+  doubling, the curse secondary function), hallow/unhallow's site wards and one-year fixable spell
+  effects, implosion's death effect, and the prismatic family (spray beam table, the shared
+  seven-color wall/sphere table, sight-gated blindness with a ×10 minutes multiplier around the
+  sphere). Resolver: skip-not-refuse Hit-Die bands, automatic no-save rows, minutes dice
+  multipliers. See the dated subsection in CANON-AUDIT.md. 1007 tests OK.

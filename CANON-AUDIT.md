@@ -1483,6 +1483,42 @@ nauseated state and the disease ledger are typed; the row notes the prose's full
 mass holds' 30-foot target-point pools remain caller allocations the rows describe but never
 compute.
 
+### Third typing batch: sanctified ground and the prismatic family (2026-12-04)
+
+Eight more spells joined the typed catalogue (135 → 143) — area enchantments and death delivery this
+time:
+
+- **consecrate and desecrate** type their full area arithmetic: the turning-check bonus/penalty (+3
+  sacred / −3 profane), the undead-in-area modifiers on attack, damage, and saves (desecrate names
+  the profane type; consecrate's penalty carries none because the prose names none), the creation
+  and summoning blocks (consecrate) or the +1 hit point per Hit Die for created and summoned undead
+  plus the doubled animate-dead capacity (desecrate: 4 HD per caster level against the base 2).
+  Every modifier row carries the fixture-doubling flag; the curse-the-area secondary function is its
+  own row on each spell, and the counters-and-dispels pair is recorded spell-against-spell.
+- **hallow and unhallow** type the site ward as a magic-circle row, the turning/command/rebuke
+  modifiers with their sacred or profane types and the prose's two riders (spell resistance does not
+  apply to these effects; the druid version is excluded), hallow's interment protection, and the
+  one-year fixed site effect chosen from the prose's 26-spell list — the two lists differ exactly
+  where the prose differs (detect evil versus detect good). Both counters record that they counter
+  but do not dispel the opposite site spell.
+- **implosion** types as a death-effect row: fortitude negates per concentrated round (up to 4), one
+  corporeal creature per round, once per target per casting, with no effect on gaseous or
+  incorporeal creatures and the instantaneous-kill-cannot-be-dispelled note.
+- **prismatic spray** types its automatic blindness (8 HD or less, no save — a new skip-not-refuse
+  band, `appliesUpToHitDice`) and the 1d8 beam table with every color's damage, save, and the
+  green/blue/indigo/violet rider effects.
+- **prismatic wall and prismatic sphere** share the ordered seven-color table (stopping effects,
+  damage and saves, negated-by spells, the violet field) and the under-8-HD sight-gated blindness —
+  2d4 rounds at the wall, 2d4×10 minutes around the sphere — plus the sphere's projection block and
+  both spells' color-by-color destruction, per-color SR checks, and antimagic/dispel riders.
+
+Resolver extensions: skip-not-refuse Hit-Die bands (`appliesUpToHitDice` / `appliesBelowHitDice`),
+automatic no-save rows, and a duration multiplier on minutes dice for the sphere's ten-minute steps.
+
+Recorded, not changed: the prismatic tables are caller-rolled adjudication data (the beam roll and
+color walk stay in the caller's hands), and consecrate's "curses the area" function records the
+deity-connection cut without modeling what the severed connection then allows.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

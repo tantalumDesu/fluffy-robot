@@ -797,6 +797,162 @@ def catalogs(spells, feats, skills):
           targetNote='The feast takes 1 hour to consume and the benefits then last 12 hours; '
                      'if the feast is interrupted the spell is ruined and all effects are negated.')
 
+    # Area sanctification: turning modifiers, undead disruption, and creation
+    # blocks, each doubling at a fixture of the caster's own faith. The undead
+    # penalty rows carry no bonus type — the prose names none for consecrate.
+    # Canon: SPELLBOOK.txt.
+    spell('consecrate', [modifier('turning-check', 3, 'sacred', doublesWithAlignedFixture=True),
+                         modifier('attack', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         modifier('weapon-damage', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         modifier('save', -1, None, requires={'creatureType': 'undead'},
+                                  doublesWithAlignedFixture=True),
+                         dict(operation='blocks-undead-creation', applicationMode='adjudicate',
+                              blocksCreationInArea=True, blocksSummoningIntoArea=True),
+                         dict(operation='curse-area', applicationMode='adjudicate',
+                              cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
+                              requiresFixtureOfAnotherDeity=True)],
+          countersAndDispels=['desecrate'],
+          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+                     'the spell instead curses the area (the secondary function grants none of the '
+                     'undead modifiers).')
+    spell('desecrate', [modifier('turning-check', -3, 'profane', doublesWithAlignedFixture=True),
+                        modifier('attack', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        modifier('weapon-damage', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        modifier('save', 1, 'profane', requires={'creatureType': 'undead'},
+                                 doublesWithAlignedFixture=True),
+                        dict(operation='undead-hit-point-bonus', applicationMode='adjudicate',
+                             hitPointsPerHitDice=1, appliesTo=['created', 'summoned'],
+                             doublesWithAlignedFixture=True),
+                        dict(operation='animate-dead-capacity', applicationMode='adjudicate',
+                             hitDicePerCasterLevel=4, baseHitDicePerCasterLevel=2,
+                             appliesWhenCastingAnimateDeadInArea=True),
+                        dict(operation='curse-area', applicationMode='adjudicate',
+                             cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
+                             requiresFixtureOfAnotherDeity=True)],
+          countersAndDispels=['consecrate'],
+          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+                     'the spell instead curses the area (the secondary function grants none of the '
+                     'undead modifiers).')
+    # Site hallowing: a magic-circle ward, turning modifiers that spell
+    # resistance cannot touch (druid castings excluded), and the one-year
+    # fixable spell effect chosen from the prose's list. Canon: SPELLBOOK.txt.
+    hallow_fixables = ['aid', 'bane', 'bless', 'cause-fear', 'darkness', 'daylight', 'death-ward',
+                       'deeper-darkness', 'detect-evil', 'detect-magic', 'dimensional-anchor',
+                       'discern-lies', 'dispel-magic', 'endure-elements', 'freedom-of-movement',
+                       'invisibility-purge', 'protection-from-acid', 'protection-from-frost',
+                       'protection-from-lightning', 'protection-from-fire', 'protection-from-thunder',
+                       'remove-fear', 'resist-energy', 'silence', 'tongues', 'zone-of-truth']
+    unhallow_fixables = ['aid', 'bane', 'bless', 'cause-fear', 'darkness', 'daylight', 'death-ward',
+                         'deeper-darkness', 'detect-good', 'detect-magic', 'dimensional-anchor',
+                         'discern-lies', 'dispel-magic', 'endure-elements', 'freedom-of-movement',
+                         'invisibility-purge', 'protection-from-acid', 'protection-from-frost',
+                         'protection-from-lightning', 'protection-from-fire',
+                         'protection-from-thunder', 'remove-fear', 'resist-energy', 'silence',
+                         'tongues', 'zone-of-truth']
+    spell('hallow', [dict(operation='magic-circle-ward', applicationMode='adjudicate',
+                          alignmentTag='evil'),
+                     modifier('turning-check', 4, 'sacred', spellResistanceDoesNotApply=True,
+                              notForDruidVersion=True),
+                     modifier('command-undead-check', -4, None, spellResistanceDoesNotApply=True,
+                              notForDruidVersion=True),
+                     dict(operation='interment-protection', applicationMode='adjudicate',
+                          blocksUndeadCreationFromInterredBodies=True),
+                     dict(operation='fixed-site-effect', applicationMode='adjudicate',
+                          durationYears=1, choiceFromSpellIds=hallow_fixables,
+                          savingThrowsAndSpellResistanceMayApply=True,
+                          onePerArea=True)],
+          countersSpellId='unhallow', doesNotDispel=True)
+    spell('unhallow', [dict(operation='magic-circle-ward', applicationMode='adjudicate',
+                            alignmentTag='good'),
+                       modifier('turning-check', -4, None, spellResistanceDoesNotApply=True,
+                                notForDruidVersion=True),
+                       modifier('rebuke-undead-check', 4, 'profane', spellResistanceDoesNotApply=True,
+                                notForDruidVersion=True),
+                       dict(operation='fixed-site-effect', applicationMode='adjudicate',
+                            durationYears=1, choiceFromSpellIds=unhallow_fixables,
+                            savingThrowsAndSpellResistanceMayApply=True,
+                            onePerArea=True)],
+          countersSpellId='hallow', doesNotDispel=True)
+    # Implosion: one corporeal creature per round of concentration dies; the
+    # kill is instantaneous and cannot be dispelled. Canon: SPELLBOOK.txt.
+    spell('implosion', [dict(
+        operation='death-effect', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', oneCreaturePerConcentratedRound=True,
+        concentrationMaximumRounds=4, oncePerTargetPerCasting=True,
+        noEffectOn=['gaseous-form', 'incorporeal'],
+        targetNote='The target collapses in on itself and dies; the caller marks death through the '
+                   'injury state. The kill is instantaneous and cannot be dispelled.')])
+    # Prismatic spray: creatures of 8 HD or less are automatically blinded, and
+    # every creature in the area is struck by a rolled beam. Canon: SPELLBOOK.txt.
+    spell('prismatic-spray', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesUpToHitDice=8,
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='2d4'))),
+        dict(operation='prismatic-beam-table', applicationMode='adjudicate', rollDie='1d8',
+             entries=[
+                 dict(color='red', energy='fire', damage=20, saveType='reflex', saveMode='half'),
+                 dict(color='orange', energy='acid', damage=40, saveType='reflex', saveMode='half'),
+                 dict(color='yellow', energy='electricity', damage=80, saveType='reflex',
+                      saveMode='half'),
+                 dict(color='green', effect='poison-kill', saveType='fortitude', saveMode='partial',
+                      partialEffect=dict(abilityDamage='con', dice='1d6')),
+                 dict(color='blue', effect='petrified', saveType='fortitude', saveMode='negates'),
+                 dict(color='indigo', effect='insane', asSpellId='insanity', saveType='will',
+                      saveMode='negates'),
+                 dict(color='violet', effect='sent-to-another-plane', saveType='will',
+                      saveMode='negates'),
+                 dict(color='two-beams', rerollTwiceIgnoringResult=8)])])
+    # Prismatic wall and sphere share the seven-color table; only creatures
+    # under 8 HD that look at the wall are blinded (2d4 rounds at the wall,
+    # 2d4x10 minutes around the sphere). Canon: SPELLBOOK.txt.
+    prismatic_colors = [
+        dict(order=1, color='red', stops=['nonmagical-ranged-weapons'], energy='fire', damage=20,
+             saveType='reflex', saveMode='half', negatedBy=['cone-of-cold']),
+        dict(order=2, color='orange', stops=['magical-ranged-weapons'], energy='acid', damage=40,
+             saveType='reflex', saveMode='half', negatedBy=['gust-of-wind']),
+        dict(order=3, color='yellow', stops=['poisons', 'gases', 'petrification'],
+             energy='electricity', damage=80, saveType='reflex', saveMode='half',
+             negatedBy=['disintegrate']),
+        dict(order=4, color='green', stops=['breath-weapons'], effect='poison-kill',
+             saveType='fortitude', saveMode='partial',
+             partialEffect=dict(abilityDamage='con', dice='1d6'), negatedBy=['passwall']),
+        dict(order=5, color='blue', stops=['divination', 'mental-attacks'], effect='petrified',
+             saveType='fortitude', saveMode='negates', negatedBy=['magic-missile']),
+        dict(order=6, color='indigo', stops=['all-spells'], effect='insane', asSpellId='insanity',
+             saveType='will', saveMode='negates', negatedBy=['daylight']),
+        dict(order=7, color='violet', destroysObjectsAndEffects=True,
+             effect='sent-to-another-plane', saveType='will', saveMode='negates',
+             negatedBy=['dispel-magic'])]
+    spell('prismatic-wall', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesBelowHitDice=8, requiresAnySense=['sight'], rangeFt=20,
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='2d4'))),
+        dict(operation='prismatic-color-table', applicationMode='adjudicate', entries=prismatic_colors,
+             destroyedColorByColorInOrder=True,
+             rodOfCancellationOrMagesDisjunctionDestroys=True, antimagicFieldFailsToPenetrate=True,
+             dispelMagicCannotDispelWallOrBeyond=True, srCasterLevelCheckPerColorPresent=True,
+             canBeMadePermanent=True)],
+        targetNote='A wall cast to materialize in a creature\u2019s space is disrupted and the '
+                   'spell is wasted.')
+    spell('prismatic-sphere', [dict(
+        operation='condition-delivery', applicationMode='adjudicate', saveType=None,
+        appliesBelowHitDice=8, requiresAnySense=['sight'], rangeFt=20,
+        outcomes=dict(failed=dict(conditionId='blinded', durationMinutesDice='2d4',
+                                  durationMultiplier=10))),
+        dict(operation='prismatic-color-table', applicationMode='adjudicate', entries=prismatic_colors,
+             destroyedColorByColorInOrder=True,
+             rodOfCancellationOrMagesDisjunctionDestroys=True, antimagicFieldFailsToPenetrate=True,
+             dispelMagicCannotDispelWallOrBeyond=True, srCasterLevelCheckPerColorPresent=True,
+             canBeMadePermanent=True),
+        dict(operation='blocks-projection', applicationMode='adjudicate',
+             blocksProjectionThroughBarrier=True, whenSubjectInside=True)],
+        targetNote='The caster may pass into and out of the sphere without harm; typically only '
+                   'the upper hemisphere exists.')
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

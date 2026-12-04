@@ -463,3 +463,47 @@ class PowerWordTest(unittest.TestCase):
         self.assertEqual((row['operation'], row['hitPointMaximum'], row['unaffectedAtHitPoints']),
                          ('death-effect', 100, 101))
         self.assertEqual(row['applicationMode'], 'adjudicate')
+
+
+class PrismaticBlindnessTest(unittest.TestCase):
+    """Prismatic blindness: 8 HD or less from the spray, under 8 HD and looking
+    at the wall or sphere; larger creatures skip the row rather than refuse it."""
+
+    def test_spray_blinds_8_hd_or_less_with_no_save(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-spray', now=0,
+                                       rolled=[3], target_hit_dice=2,
+                                       target_creature_types=['humanoid'])
+        instance = result['conditionOverrides'][0]
+        self.assertEqual((instance['conditionId'], instance['saveDc']), ('blinded', None))
+        self.assertEqual(instance['expiresAtSeconds'], 18)
+        untouched = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-spray',
+                                          now=0, rolled=[3], target_hit_dice=9)
+        self.assertEqual(untouched['conditionOverrides'], [])
+        with self.assertRaisesRegex(ValueError, 'Supply the target Hit Dice'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-spray', now=0,
+                                  rolled=[3])
+
+    def test_wall_blinds_only_under_8_hd_looking_at_it(self):
+        row = CATALOG['prismatic-wall'][0]
+        self.assertEqual((row['appliesBelowHitDice'], row['requiresAnySense'], row['rangeFt']),
+                         (8, ['sight'], 20))
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-wall', now=0,
+                                       rolled=[2], target_hit_dice=7, target_senses=['sight'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 12)
+        untouched = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-wall',
+                                          now=0, rolled=[2], target_hit_dice=8,
+                                          target_senses=['sight'])
+        self.assertEqual(untouched['conditionOverrides'], [])
+        with self.assertRaisesRegex(ValueError, 'senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-wall', now=0,
+                                  rolled=[2], target_hit_dice=7)
+
+    def test_sphere_blindness_runs_in_ten_minute_steps(self):
+        row = CATALOG['prismatic-sphere'][0]
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'prismatic-sphere', now=0,
+                                       rolled=[3], target_hit_dice=7, target_senses=['sight'])
+        instance = result['conditionOverrides'][0]
+        self.assertEqual(instance['expiresAtSeconds'], 1800)  # 2d4 x 10 minutes
+        self.assertEqual(row['outcomes']['failed']['durationMultiplier'], 10)
+        self.assertEqual(CATALOG['prismatic-sphere'][1]['entries'],
+                         CATALOG['prismatic-wall'][1]['entries'])

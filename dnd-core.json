@@ -175087,6 +175087,1023 @@
           "applicationMode": "adjudicate"
         }
       ],
+      "consecrate": [
+        {
+          "operation": "modifier",
+          "statId": "turning-check",
+          "amount": 3,
+          "bonusType": "sacred",
+          "stacking": "highest-same-type",
+          "doublesWithAlignedFixture": true,
+          "id": "consecrate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "consecrate:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "consecrate:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "consecrate:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "blocks-undead-creation",
+          "applicationMode": "adjudicate",
+          "blocksCreationInArea": true,
+          "blocksSummoningIntoArea": true,
+          "id": "consecrate:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers)."
+        },
+        {
+          "operation": "curse-area",
+          "applicationMode": "adjudicate",
+          "cutsOffDeityConnection": true,
+          "grantsNoUndeadModifiers": true,
+          "requiresFixtureOfAnotherDeity": true,
+          "id": "consecrate:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Consecrate"
+          },
+          "countersAndDispels": [
+            "desecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers)."
+        }
+      ],
+      "desecrate": [
+        {
+          "operation": "modifier",
+          "statId": "turning-check",
+          "amount": -3,
+          "bonusType": "profane",
+          "stacking": "highest-same-type",
+          "doublesWithAlignedFixture": true,
+          "id": "desecrate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": 1,
+          "bonusType": "profane",
+          "stacking": "highest-same-type",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "desecrate:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": 1,
+          "bonusType": "profane",
+          "stacking": "highest-same-type",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "desecrate:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 1,
+          "bonusType": "profane",
+          "stacking": "highest-same-type",
+          "requires": {
+            "creatureType": "undead"
+          },
+          "doublesWithAlignedFixture": true,
+          "id": "desecrate:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers).",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "undead-hit-point-bonus",
+          "applicationMode": "adjudicate",
+          "hitPointsPerHitDice": 1,
+          "appliesTo": [
+            "created",
+            "summoned"
+          ],
+          "doublesWithAlignedFixture": true,
+          "id": "desecrate:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers)."
+        },
+        {
+          "operation": "animate-dead-capacity",
+          "applicationMode": "adjudicate",
+          "hitDicePerCasterLevel": 4,
+          "baseHitDicePerCasterLevel": 2,
+          "appliesWhenCastingAnimateDeadInArea": true,
+          "id": "desecrate:6",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers)."
+        },
+        {
+          "operation": "curse-area",
+          "applicationMode": "adjudicate",
+          "cutsOffDeityConnection": true,
+          "grantsNoUndeadModifiers": true,
+          "requiresFixtureOfAnotherDeity": true,
+          "id": "desecrate:7",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Desecrate"
+          },
+          "countersAndDispels": [
+            "consecrate"
+          ],
+          "targetNote": "If the area holds a fixture of a deity other than the caster’s patron, the spell instead curses the area (the secondary function grants none of the undead modifiers)."
+        }
+      ],
+      "hallow": [
+        {
+          "operation": "magic-circle-ward",
+          "applicationMode": "adjudicate",
+          "alignmentTag": "evil",
+          "id": "hallow:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallow"
+          },
+          "countersSpellId": "unhallow",
+          "doesNotDispel": true
+        },
+        {
+          "operation": "modifier",
+          "statId": "turning-check",
+          "amount": 4,
+          "bonusType": "sacred",
+          "stacking": "highest-same-type",
+          "spellResistanceDoesNotApply": true,
+          "notForDruidVersion": true,
+          "id": "hallow:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallow"
+          },
+          "countersSpellId": "unhallow",
+          "doesNotDispel": true,
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "command-undead-check",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "spellResistanceDoesNotApply": true,
+          "notForDruidVersion": true,
+          "id": "hallow:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallow"
+          },
+          "countersSpellId": "unhallow",
+          "doesNotDispel": true,
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "interment-protection",
+          "applicationMode": "adjudicate",
+          "blocksUndeadCreationFromInterredBodies": true,
+          "id": "hallow:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallow"
+          },
+          "countersSpellId": "unhallow",
+          "doesNotDispel": true
+        },
+        {
+          "operation": "fixed-site-effect",
+          "applicationMode": "adjudicate",
+          "durationYears": 1,
+          "choiceFromSpellIds": [
+            "aid",
+            "bane",
+            "bless",
+            "cause-fear",
+            "darkness",
+            "daylight",
+            "death-ward",
+            "deeper-darkness",
+            "detect-evil",
+            "detect-magic",
+            "dimensional-anchor",
+            "discern-lies",
+            "dispel-magic",
+            "endure-elements",
+            "freedom-of-movement",
+            "invisibility-purge",
+            "protection-from-acid",
+            "protection-from-frost",
+            "protection-from-lightning",
+            "protection-from-fire",
+            "protection-from-thunder",
+            "remove-fear",
+            "resist-energy",
+            "silence",
+            "tongues",
+            "zone-of-truth"
+          ],
+          "savingThrowsAndSpellResistanceMayApply": true,
+          "onePerArea": true,
+          "id": "hallow:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallow"
+          },
+          "countersSpellId": "unhallow",
+          "doesNotDispel": true
+        }
+      ],
+      "unhallow": [
+        {
+          "operation": "magic-circle-ward",
+          "applicationMode": "adjudicate",
+          "alignmentTag": "good",
+          "id": "unhallow:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unhallow"
+          },
+          "countersSpellId": "hallow",
+          "doesNotDispel": true
+        },
+        {
+          "operation": "modifier",
+          "statId": "turning-check",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "spellResistanceDoesNotApply": true,
+          "notForDruidVersion": true,
+          "id": "unhallow:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unhallow"
+          },
+          "countersSpellId": "hallow",
+          "doesNotDispel": true,
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "rebuke-undead-check",
+          "amount": 4,
+          "bonusType": "profane",
+          "stacking": "highest-same-type",
+          "spellResistanceDoesNotApply": true,
+          "notForDruidVersion": true,
+          "id": "unhallow:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unhallow"
+          },
+          "countersSpellId": "hallow",
+          "doesNotDispel": true,
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "fixed-site-effect",
+          "applicationMode": "adjudicate",
+          "durationYears": 1,
+          "choiceFromSpellIds": [
+            "aid",
+            "bane",
+            "bless",
+            "cause-fear",
+            "darkness",
+            "daylight",
+            "death-ward",
+            "deeper-darkness",
+            "detect-good",
+            "detect-magic",
+            "dimensional-anchor",
+            "discern-lies",
+            "dispel-magic",
+            "endure-elements",
+            "freedom-of-movement",
+            "invisibility-purge",
+            "protection-from-acid",
+            "protection-from-frost",
+            "protection-from-lightning",
+            "protection-from-fire",
+            "protection-from-thunder",
+            "remove-fear",
+            "resist-energy",
+            "silence",
+            "tongues",
+            "zone-of-truth"
+          ],
+          "savingThrowsAndSpellResistanceMayApply": true,
+          "onePerArea": true,
+          "id": "unhallow:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unhallow"
+          },
+          "countersSpellId": "hallow",
+          "doesNotDispel": true
+        }
+      ],
+      "implosion": [
+        {
+          "operation": "death-effect",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "oneCreaturePerConcentratedRound": true,
+          "concentrationMaximumRounds": 4,
+          "oncePerTargetPerCasting": true,
+          "noEffectOn": [
+            "gaseous-form",
+            "incorporeal"
+          ],
+          "targetNote": "The target collapses in on itself and dies; the caller marks death through the injury state. The kill is instantaneous and cannot be dispelled.",
+          "id": "implosion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 4
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Implosion"
+          }
+        }
+      ],
+      "prismatic-spray": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "appliesUpToHitDice": 8,
+          "outcomes": {
+            "failed": {
+              "conditionId": "blinded",
+              "durationRoundsDice": "2d4"
+            }
+          },
+          "id": "prismatic-spray:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Spray"
+          }
+        },
+        {
+          "operation": "prismatic-beam-table",
+          "applicationMode": "adjudicate",
+          "rollDie": "1d8",
+          "entries": [
+            {
+              "color": "red",
+              "energy": "fire",
+              "damage": 20,
+              "saveType": "reflex",
+              "saveMode": "half"
+            },
+            {
+              "color": "orange",
+              "energy": "acid",
+              "damage": 40,
+              "saveType": "reflex",
+              "saveMode": "half"
+            },
+            {
+              "color": "yellow",
+              "energy": "electricity",
+              "damage": 80,
+              "saveType": "reflex",
+              "saveMode": "half"
+            },
+            {
+              "color": "green",
+              "effect": "poison-kill",
+              "saveType": "fortitude",
+              "saveMode": "partial",
+              "partialEffect": {
+                "abilityDamage": "con",
+                "dice": "1d6"
+              }
+            },
+            {
+              "color": "blue",
+              "effect": "petrified",
+              "saveType": "fortitude",
+              "saveMode": "negates"
+            },
+            {
+              "color": "indigo",
+              "effect": "insane",
+              "asSpellId": "insanity",
+              "saveType": "will",
+              "saveMode": "negates"
+            },
+            {
+              "color": "violet",
+              "effect": "sent-to-another-plane",
+              "saveType": "will",
+              "saveMode": "negates"
+            },
+            {
+              "color": "two-beams",
+              "rerollTwiceIgnoringResult": 8
+            }
+          ],
+          "id": "prismatic-spray:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Spray"
+          }
+        }
+      ],
+      "prismatic-wall": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "appliesBelowHitDice": 8,
+          "requiresAnySense": [
+            "sight"
+          ],
+          "rangeFt": 20,
+          "outcomes": {
+            "failed": {
+              "conditionId": "blinded",
+              "durationRoundsDice": "2d4"
+            }
+          },
+          "id": "prismatic-wall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Wall"
+          },
+          "targetNote": "A wall cast to materialize in a creature’s space is disrupted and the spell is wasted."
+        },
+        {
+          "operation": "prismatic-color-table",
+          "applicationMode": "adjudicate",
+          "entries": [
+            {
+              "order": 1,
+              "color": "red",
+              "stops": [
+                "nonmagical-ranged-weapons"
+              ],
+              "energy": "fire",
+              "damage": 20,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "cone-of-cold"
+              ]
+            },
+            {
+              "order": 2,
+              "color": "orange",
+              "stops": [
+                "magical-ranged-weapons"
+              ],
+              "energy": "acid",
+              "damage": 40,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "gust-of-wind"
+              ]
+            },
+            {
+              "order": 3,
+              "color": "yellow",
+              "stops": [
+                "poisons",
+                "gases",
+                "petrification"
+              ],
+              "energy": "electricity",
+              "damage": 80,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "disintegrate"
+              ]
+            },
+            {
+              "order": 4,
+              "color": "green",
+              "stops": [
+                "breath-weapons"
+              ],
+              "effect": "poison-kill",
+              "saveType": "fortitude",
+              "saveMode": "partial",
+              "partialEffect": {
+                "abilityDamage": "con",
+                "dice": "1d6"
+              },
+              "negatedBy": [
+                "passwall"
+              ]
+            },
+            {
+              "order": 5,
+              "color": "blue",
+              "stops": [
+                "divination",
+                "mental-attacks"
+              ],
+              "effect": "petrified",
+              "saveType": "fortitude",
+              "saveMode": "negates",
+              "negatedBy": [
+                "magic-missile"
+              ]
+            },
+            {
+              "order": 6,
+              "color": "indigo",
+              "stops": [
+                "all-spells"
+              ],
+              "effect": "insane",
+              "asSpellId": "insanity",
+              "saveType": "will",
+              "saveMode": "negates",
+              "negatedBy": [
+                "daylight"
+              ]
+            },
+            {
+              "order": 7,
+              "color": "violet",
+              "destroysObjectsAndEffects": true,
+              "effect": "sent-to-another-plane",
+              "saveType": "will",
+              "saveMode": "negates",
+              "negatedBy": [
+                "dispel-magic"
+              ]
+            }
+          ],
+          "destroyedColorByColorInOrder": true,
+          "rodOfCancellationOrMagesDisjunctionDestroys": true,
+          "antimagicFieldFailsToPenetrate": true,
+          "dispelMagicCannotDispelWallOrBeyond": true,
+          "srCasterLevelCheckPerColorPresent": true,
+          "canBeMadePermanent": true,
+          "id": "prismatic-wall:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Wall"
+          },
+          "targetNote": "A wall cast to materialize in a creature’s space is disrupted and the spell is wasted."
+        }
+      ],
+      "prismatic-sphere": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "appliesBelowHitDice": 8,
+          "requiresAnySense": [
+            "sight"
+          ],
+          "rangeFt": 20,
+          "outcomes": {
+            "failed": {
+              "conditionId": "blinded",
+              "durationMinutesDice": "2d4",
+              "durationMultiplier": 10
+            }
+          },
+          "id": "prismatic-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Sphere"
+          },
+          "targetNote": "The caster may pass into and out of the sphere without harm; typically only the upper hemisphere exists."
+        },
+        {
+          "operation": "prismatic-color-table",
+          "applicationMode": "adjudicate",
+          "entries": [
+            {
+              "order": 1,
+              "color": "red",
+              "stops": [
+                "nonmagical-ranged-weapons"
+              ],
+              "energy": "fire",
+              "damage": 20,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "cone-of-cold"
+              ]
+            },
+            {
+              "order": 2,
+              "color": "orange",
+              "stops": [
+                "magical-ranged-weapons"
+              ],
+              "energy": "acid",
+              "damage": 40,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "gust-of-wind"
+              ]
+            },
+            {
+              "order": 3,
+              "color": "yellow",
+              "stops": [
+                "poisons",
+                "gases",
+                "petrification"
+              ],
+              "energy": "electricity",
+              "damage": 80,
+              "saveType": "reflex",
+              "saveMode": "half",
+              "negatedBy": [
+                "disintegrate"
+              ]
+            },
+            {
+              "order": 4,
+              "color": "green",
+              "stops": [
+                "breath-weapons"
+              ],
+              "effect": "poison-kill",
+              "saveType": "fortitude",
+              "saveMode": "partial",
+              "partialEffect": {
+                "abilityDamage": "con",
+                "dice": "1d6"
+              },
+              "negatedBy": [
+                "passwall"
+              ]
+            },
+            {
+              "order": 5,
+              "color": "blue",
+              "stops": [
+                "divination",
+                "mental-attacks"
+              ],
+              "effect": "petrified",
+              "saveType": "fortitude",
+              "saveMode": "negates",
+              "negatedBy": [
+                "magic-missile"
+              ]
+            },
+            {
+              "order": 6,
+              "color": "indigo",
+              "stops": [
+                "all-spells"
+              ],
+              "effect": "insane",
+              "asSpellId": "insanity",
+              "saveType": "will",
+              "saveMode": "negates",
+              "negatedBy": [
+                "daylight"
+              ]
+            },
+            {
+              "order": 7,
+              "color": "violet",
+              "destroysObjectsAndEffects": true,
+              "effect": "sent-to-another-plane",
+              "saveType": "will",
+              "saveMode": "negates",
+              "negatedBy": [
+                "dispel-magic"
+              ]
+            }
+          ],
+          "destroyedColorByColorInOrder": true,
+          "rodOfCancellationOrMagesDisjunctionDestroys": true,
+          "antimagicFieldFailsToPenetrate": true,
+          "dispelMagicCannotDispelWallOrBeyond": true,
+          "srCasterLevelCheckPerColorPresent": true,
+          "canBeMadePermanent": true,
+          "id": "prismatic-sphere:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Sphere"
+          },
+          "targetNote": "The caster may pass into and out of the sphere without harm; typically only the upper hemisphere exists."
+        },
+        {
+          "operation": "blocks-projection",
+          "applicationMode": "adjudicate",
+          "blocksProjectionThroughBarrier": true,
+          "whenSubjectInside": true,
+          "id": "prismatic-sphere:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prismatic Sphere"
+          },
+          "targetNote": "The caster may pass into and out of the sphere without harm; typically only the upper hemisphere exists."
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -340628,6 +341645,396 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/heroes-feast/4/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:1": {
+        "title": "Consecrate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/0/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:2": {
+        "title": "Consecrate:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/1/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/1/requires"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/1/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:3": {
+        "title": "Consecrate:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/2/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:3/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/2/requires"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/2/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:4": {
+        "title": "Consecrate:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/3/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:4/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/3/requires"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/3/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:5": {
+        "title": "Consecrate:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/4/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/4/duration"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:6": {
+        "title": "Consecrate:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/consecrate/5/source"
+      },
+      "effects.spellEffectsBySpellId/consecrate/consecrate:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/consecrate/5/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:1": {
+        "title": "Desecrate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/0/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:2": {
+        "title": "Desecrate:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/1/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/1/requires"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/1/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:3": {
+        "title": "Desecrate:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/2/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:3/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/2/requires"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/2/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:4": {
+        "title": "Desecrate:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/3/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:4/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/3/requires"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/3/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:5": {
+        "title": "Desecrate:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/4/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/4/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:6": {
+        "title": "Desecrate:6",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/5",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/5/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:6/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/5/duration"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:7": {
+        "title": "Desecrate:7",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/6",
+        "sourcePath": "/effects/spellEffectsBySpellId/desecrate/6/source"
+      },
+      "effects.spellEffectsBySpellId/desecrate/desecrate:7/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/desecrate/6/duration"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:1": {
+        "title": "Hallow:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallow/0/source"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:2": {
+        "title": "Hallow:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallow/1/source"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/1/duration"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:3": {
+        "title": "Hallow:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallow/2/source"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/2/duration"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:4": {
+        "title": "Hallow:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallow/3/source"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/3/duration"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:5": {
+        "title": "Hallow:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallow/4/source"
+      },
+      "effects.spellEffectsBySpellId/hallow/hallow:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallow/4/duration"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:1": {
+        "title": "Unhallow:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/unhallow/0/source"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/0/duration"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:2": {
+        "title": "Unhallow:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/unhallow/1/source"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/1/duration"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:3": {
+        "title": "Unhallow:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/unhallow/2/source"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/2/duration"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:4": {
+        "title": "Unhallow:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/unhallow/3/source"
+      },
+      "effects.spellEffectsBySpellId/unhallow/unhallow:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unhallow/3/duration"
+      },
+      "effects.spellEffectsBySpellId/implosion/implosion:1": {
+        "title": "Implosion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/implosion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/implosion/0/source"
+      },
+      "effects.spellEffectsBySpellId/implosion/implosion:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/implosion/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:1": {
+        "title": "Prismatic spray:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-spray/0/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:2": {
+        "title": "Prismatic spray:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-spray/1/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-spray/prismatic-spray:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-spray/1/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:1": {
+        "title": "Prismatic wall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-wall/0/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:2": {
+        "title": "Prismatic wall:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-wall/1/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-wall/prismatic-wall:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-wall/1/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:1": {
+        "title": "Prismatic sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:2": {
+        "title": "Prismatic sphere:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-sphere/1/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/1/duration"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:3": {
+        "title": "Prismatic sphere:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/prismatic-sphere/2/source"
+      },
+      "effects.spellEffectsBySpellId/prismatic-sphere/prismatic-sphere:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/2/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

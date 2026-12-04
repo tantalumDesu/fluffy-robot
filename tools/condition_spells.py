@@ -129,7 +129,7 @@ def _outcome_seconds(outcome, *, rolled, row_index, caster_level):
         value = rolled[row_index] if isinstance(rolled, (dict, list)) else rolled
         if not isinstance(value, int) or isinstance(value, bool) or value < 1:
             raise ValueError('The duration roll is a positive integer')
-        seconds = value * SECONDS['minute']
+        seconds = value * outcome.get('durationMultiplier', 1) * SECONDS['minute']
     for key, unit in (('durationRoundsPerCasterLevel', 'round'),
                       ('durationMinutesPerCasterLevel', 'minute')):
         if key in outcome:
@@ -168,8 +168,10 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
     Banded rows: `hitDiceBands` (color spray) pick their band by
     `target_hit_dice` and attach each stage's conditions over cumulative
     windows from the per-stage `rolled` values; `hitPointBands` (the power
-    words) pick by `target_current_hp` and need no save. `rolled` is the total
-    duration roll, a list, or a per-row mapping when several rolls happen.
+    words) pick by `target_current_hp` and need no save; `appliesUpToHitDice` /
+    `appliesBelowHitDice` rows are skipped rather than refused for larger creatures (the rest of
+    the spell still applies), while rows with no `saveType` apply automatically. `rolled` is the
+    total duration roll, a list, or a per-row mapping when several rolls happen.
     """
     rows = _rows(core, spell_id)
     needs_save = any(row.get('saveType') for row in rows)
@@ -192,6 +194,18 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
         _refusal_check(result, row)
         _gate_check(row, target_creature_types=target_creature_types, target_senses=target_senses,
                     target_intelligence=target_intelligence)
+        # Inapplicable rather than immune bands (prismatic spray's blindness
+        # touches only 8 HD or less; the wall and sphere only under 8 HD): the
+        # row is skipped for larger creatures — the rest of the spell still
+        # applies — but the Hit Dice must be answered either way.
+        ceiling, below = row.get('appliesUpToHitDice'), row.get('appliesBelowHitDice')
+        if ceiling is not None or below is not None:
+            if not isinstance(target_hit_dice, int) or isinstance(target_hit_dice, bool) or target_hit_dice < 1:
+                raise ValueError('Supply the target Hit Dice; the row bands on them')
+            if ceiling is not None and target_hit_dice > ceiling:
+                continue
+            if below is not None and target_hit_dice >= below:
+                continue
         if row.get('hitDiceBands'):
             if not isinstance(target_hit_dice, int) or isinstance(target_hit_dice, bool) or target_hit_dice < 1:
                 raise ValueError('Supply the target Hit Dice; the spell bands on them')
@@ -229,7 +243,10 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
             if target_hit_dice > row['hitDiceMaximum']:
                 raise ValueError(f'Creatures above {row["hitDiceMaximum"]} Hit Dice are immune')
         outcomes = row['outcomes']
-        key = 'saved' if save_total >= save_dc else 'failed'
+        if not row.get('saveType'):
+            key = 'failed'  # automatic: no save governs the outcome
+        else:
+            key = 'saved' if save_total >= save_dc else 'failed'
         if key not in outcomes:
             # Negates: a successful save leaves the target untouched.
             continue
