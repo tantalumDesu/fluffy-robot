@@ -237,3 +237,96 @@ class UntypedFeatBatchTest(unittest.TestCase):
         state = dict(hp=6, maxHp=20)
         hit = resolve_damage(CORE, state, weapon=10, round_id=1, diehard=True)
         self.assertEqual(hit['conditionIds'], ['stable'])
+
+
+class AuraFamilyTest(unittest.TestCase):
+    """The four great auras: blanket bonuses, qualified SR 25, the
+    mental-control block, and a strike retaliation against one alignment."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = CORE['effects']['spellEffectsBySpellId']
+
+    def rows(self, spell_id):
+        return self.spells[spell_id]
+
+    def test_blanket_bonuses_apply_against_all_attacks(self):
+        for spell_id in ('holy-aura', 'unholy-aura', 'shield-of-law', 'cloak-of-chaos'):
+            ac, save = self.rows(spell_id)[0], self.rows(spell_id)[1]
+            self.assertEqual((ac['statId'], ac['amount'], ac['bonusType'],
+                              ac.get('requires')), ('ac', 4, 'deflection', None), spell_id)
+            self.assertEqual((save['statId'], save['amount'], save['bonusType'],
+                              save.get('requires')), ('save', 4, 'resistance', None), spell_id)
+
+    def test_spell_resistance_is_qualified_to_one_alignment(self):
+        for spell_id, tag in (('holy-aura', 'evil'), ('unholy-aura', 'good'),
+                              ('shield-of-law', 'chaos'), ('cloak-of-chaos', 'law')):
+            row = self.rows(spell_id)[2]
+            self.assertEqual((row['operation'], row['amount'], row['applicationMode'],
+                              row['appliesToSpellsCastByTag'], row['appliesToSpellsWithTag']),
+                             ('qualified-spell-resistance', 25, 'adjudicate', tag, tag), spell_id)
+
+    def test_mental_control_block_matches_the_protection_family(self):
+        for spell_id in ('holy-aura', 'unholy-aura', 'shield-of-law', 'cloak-of-chaos'):
+            row = self.rows(spell_id)[3]
+            self.assertEqual((row['operation'], row['blocksPossession'], row['blocksMentalControl'],
+                              row['suppressesControlForDuration'], row['controlBlockIgnoresAlignment']),
+                             ('blocks-mental-control', True, True, True, True), spell_id)
+            self.assertNotIn('summonedContactBlocked', row, spell_id)
+
+    def test_strike_retaliations_match_their_prose(self):
+        expectations = {
+            'holy-aura': ('evil', 'fortitude', dict(conditionId='blinded', permanent=True)),
+            'unholy-aura': ('good', 'fortitude', dict(abilityDamage='str', dice='1d6')),
+            'shield-of-law': ('chaos', 'will', dict(appliesSpellId='slow')),
+            'cloak-of-chaos': ('law', 'will', dict(conditionId='confused', durationRounds=1)),
+        }
+        for spell_id, (tag, save_type, outcome) in expectations.items():
+            row = self.rows(spell_id)[4]
+            self.assertEqual((row['operation'], row['onSuccessfulMeleeAttackByTag'],
+                              row['saveType'], row['saveMode'], row['outcome']),
+                             ('strike-retaliation', tag, save_type, 'negates', outcome), spell_id)
+
+
+class ShieldOtherAndFeastTest(unittest.TestCase):
+    def test_shield_other_halves_hit_point_damage_to_the_warder(self):
+        rows = CORE['effects']['spellEffectsBySpellId']['shield-other']
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType']) for r in rows[:2]],
+                         [('ac', 1, 'deflection'), ('save', 1, 'resistance')])
+        split = rows[2]
+        self.assertEqual((split['operation'], split['splitFraction'], split['splitTo'],
+                          split['hitPointDamageOnly'], split['endsWhenOutOfRange']),
+                         ('damage-split', 0.5, 'warder', True, True))
+        self.assertIn('death-effects', split['notSplit'])
+        self.assertIn('lowered-constitution-hit-points', split['notSplit'])
+
+    def test_heroes_feast_rows_and_duration(self):
+        rows = CORE['effects']['spellEffectsBySpellId']['heroes-feast']
+        self.assertEqual([(r['statId'], r['amount'], r['bonusType']) for r in rows[:2]],
+                         [('attack', 1, 'morale'), ('save:will', 1, 'morale')])
+        temp = rows[2]
+        self.assertEqual((temp['operation'], temp['dice'], temp['casterLevelSteps'],
+                          temp['casterLevelBonusMax']),
+                         ('temporary-hp', '1d8', 2, 10))
+        self.assertEqual([(r['operation'], r['effectTag']) for r in rows[3:]],
+                         [('immunity', 'poison'), ('immunity', 'fear')])
+        for row in rows:
+            self.assertEqual(row['duration'], {'unit': 'hour', 'amount': 12})
+        self.assertIn('interrupted', rows[0]['targetNote'])
+
+    def test_heroes_feast_pool_uses_one_step_per_two_caster_levels(self):
+        from tools.effect_state import apply_spell
+        spells = CORE['effects']['spellEffectsBySpellId']
+        rolls = iter([3])  # the 1d8 roll
+        instance, = apply_spell([], spells, 'heroes-feast', 9, 0, lambda sides: next(rolls))
+        pool_id = next(key for key in instance['temporaryHp'] if key.startswith('heroes-feast:3'))
+        self.assertEqual(instance['temporaryHp'][pool_id], 3 + 9 // 2)  # dice + 4 from 9th level
+        rolls = iter([3])
+        instance, = apply_spell([], spells, 'heroes-feast', 40, 0, lambda sides: next(rolls))
+        pool_id = next(key for key in instance['temporaryHp'] if key.startswith('heroes-feast:3'))
+        self.assertEqual(instance['temporaryHp'][pool_id], 3 + 10)  # the +10 cap
+
+    def test_heroes_feast_cures_nausea_and_diseases(self):
+        rule = CORE['effects']['conditionCuresBySpellId']['heroes-feast']
+        self.assertEqual((rule['operation'], rule['conditionIds'], rule['clearsDiseases']),
+                         ('remove', ['nauseated'], True))

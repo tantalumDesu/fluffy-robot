@@ -2,7 +2,7 @@ import json
 import unittest
 
 from tools.condition_cures import apply_condition_cure, cure_actor
-from tools.condition_spells import condition_spell_actor
+from tools.condition_spells import attempt_condition_escape, condition_spell_actor
 from tools.organize_core import PATH
 
 CORE = json.loads(PATH.read_bytes())
@@ -321,3 +321,145 @@ class ConditionBatchTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HoldFamilyTest(unittest.TestCase):
+    """The hold family: paralysis with the prose's escape save, and every
+    target restriction the prose states."""
+
+    def row(self, spell_id):
+        return CATALOG[spell_id][0]
+
+    def test_rows_record_the_escape_save_and_their_target_scopes(self):
+        self.assertEqual(self.row('hold-person')['affectsCreatureTypes'], ['humanoid'])
+        self.assertEqual(self.row('hold-monster')['excludesCreatureTypes'], ['undead', 'construct'])
+        self.assertIsNone(self.row('hold-monster-mass').get('affectsCreatureTypes'))
+        for spell_id in ('hold-person', 'hold-person-mass', 'hold-monster', 'hold-monster-mass'):
+            row = self.row(spell_id)
+            self.assertEqual(row['escapeSave'], dict(onOwnTurn='each-round', actionCost='full-round',
+                                                     doesNotProvoke=True))
+            self.assertEqual(row['outcomes']['failed'],
+                             dict(conditionId='paralyzed', durationRoundsPerCasterLevel=1))
+            self.assertTrue(row['dismissible'])
+
+    def test_hold_person_attaches_paralysis_and_the_gates_fail_closed(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'hold-person', now=0, save_total=5,
+                                       save_dc=15, caster_level=4,
+                                       target_creature_types=['humanoid'])
+        instance = result['conditionOverrides'][0]
+        self.assertEqual((instance['conditionId'], instance['sourceSpellId'], instance['saveDc']),
+                         ('paralyzed', 'hold-person', 15))
+        self.assertEqual(instance['expiresAtSeconds'], 24)
+        with self.assertRaisesRegex(ValueError, 'only affects'):
+            condition_spell_actor(CORE, actor, 'hold-person', now=0, save_total=5, save_dc=15,
+                                  target_creature_types=['monstrous-humanoid'])
+        with self.assertRaisesRegex(ValueError, 'unaffected'):
+            condition_spell_actor(CORE, actor, 'hold-monster', now=0, save_total=5, save_dc=15,
+                                  target_creature_types=['undead'])
+        result = condition_spell_actor(CORE, actor, 'hold-monster-mass', now=0, save_total=5,
+                                       save_dc=15, caster_level=4, target_creature_types=['aberration'])
+        self.assertEqual(result['conditionOverrides'][0]['conditionId'], 'paralyzed')
+
+    def test_the_escape_save_uses_the_stored_dc_and_ends_every_instance(self):
+        held = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'hold-person', now=0,
+                                     save_total=5, save_dc=15, caster_level=6,
+                                     target_creature_types=['humanoid'])
+        with self.assertRaisesRegex(ValueError, 'escape save'):
+            attempt_condition_escape(CORE, held, 'blindness-deafness', now=6, save_total=18)
+        still = attempt_condition_escape(CORE, held, 'hold-person', now=6, save_total=14)
+        self.assertEqual(len(still['conditionOverrides']), 1)
+        freed = attempt_condition_escape(CORE, held, 'hold-person', now=6, save_total=15)
+        self.assertEqual(freed['conditionOverrides'], [])
+
+
+class ColorSprayTest(unittest.TestCase):
+    """Color spray's Hit-Dice bands attach ordered stages over cumulative windows."""
+
+    def row(self):
+        return CATALOG['color-spray'][0]
+
+    def test_bands_match_the_prose(self):
+        bands = self.row()['hitDiceBands']
+        self.assertEqual([(b.get('maxHitDice'), b.get('minHitDice'), len(b['stages'])) for b in bands],
+                         [(2, None, 3), (4, 3, 2), (None, 5, 1)])
+        self.assertEqual(bands[0]['stages'][0]['livingConditionIds'], ['unconscious'])
+        self.assertEqual(self.row()['requiresAnySense'], ['sight'])
+
+    def test_low_hd_living_target_rides_the_full_sequence(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'color-spray', now=0,
+                                       save_total=5, save_dc=15, rolled=[4, 2],
+                                       target_hit_dice=2, target_creature_types=['humanoid'],
+                                       target_senses=['sight'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['blinded', 'stunned', 'unconscious', 'blinded', 'stunned', 'stunned'])
+        windows = {(i['conditionId'], i['expiresAtSeconds']) for i in result['conditionOverrides']}
+        self.assertEqual(windows, {('blinded', 24), ('stunned', 24), ('unconscious', 24),
+                                   ('blinded', 36), ('stunned', 36), ('stunned', 42)})
+
+    def test_undead_low_hd_targets_skip_the_unconscious_stage(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'color-spray', now=0,
+                                       save_total=5, save_dc=15, rolled=[4, 2],
+                                       target_hit_dice=2, target_creature_types=['undead'],
+                                       target_senses=['sight'])
+        self.assertNotIn('unconscious', [i['conditionId'] for i in result['conditionOverrides']])
+
+    def test_mid_band_and_high_band_collapse(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'color-spray', now=0,
+                                       save_total=5, save_dc=15, rolled=[3],
+                                       target_hit_dice=3, target_creature_types=['humanoid'],
+                                       target_senses=['sight'])
+        self.assertEqual(sorted({i['expiresAtSeconds'] for i in result['conditionOverrides']}),
+                         [18, 24])
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'color-spray', now=0,
+                                       save_total=5, save_dc=15, target_hit_dice=6,
+                                       target_creature_types=['humanoid'], target_senses=['sight'])
+        self.assertEqual([(i['conditionId'], i['expiresAtSeconds']) for i in result['conditionOverrides']],
+                         [('stunned', 6)])
+
+    def test_sightless_creatures_are_refused(self):
+        with self.assertRaisesRegex(ValueError, 'senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'color-spray', now=0,
+                                  save_total=5, save_dc=15, target_hit_dice=2)
+
+
+class PowerWordTest(unittest.TestCase):
+    """The power words band on current hit points with no save."""
+
+    def test_power_word_blind_bands(self):
+        row = CATALOG['power-word-blind'][0]
+        self.assertIsNone(row['saveType'])
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'power-word-blind', now=0,
+                                       target_current_hp=40)
+        instance = result['conditionOverrides'][0]
+        self.assertEqual((instance['conditionId'], instance['dismissible'],
+                          'expiresAtSeconds' in instance), ('blinded', False, False))
+        result = condition_spell_actor(CORE, actor, 'power-word-blind', now=0,
+                                       target_current_hp=80, rolled=[4])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 240)
+        result = condition_spell_actor(CORE, actor, 'power-word-blind', now=0,
+                                       target_current_hp=150, rolled=[3])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 18)
+        with self.assertRaisesRegex(ValueError, 'hit points'):
+            condition_spell_actor(CORE, actor, 'power-word-blind', now=0)
+        untouched = condition_spell_actor(CORE, actor, 'power-word-blind', now=0,
+                                          target_current_hp=201)
+        self.assertEqual(untouched['conditionOverrides'], [])
+
+    def test_power_word_stun_bands(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'power-word-stun', now=0,
+                                       target_current_hp=30, rolled=[16])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 96)
+        result = condition_spell_actor(CORE, actor, 'power-word-stun', now=0,
+                                       target_current_hp=120, rolled=[2])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 12)
+        self.assertEqual(condition_spell_actor(CORE, actor, 'power-word-stun', now=0,
+                                               target_current_hp=151)['conditionOverrides'], [])
+
+    def test_power_word_kill_records_the_death_boundary(self):
+        row = CATALOG['power-word-kill'][0]
+        self.assertEqual((row['operation'], row['hitPointMaximum'], row['unaffectedAtHitPoints']),
+                         ('death-effect', 100, 101))
+        self.assertEqual(row['applicationMode'], 'adjudicate')

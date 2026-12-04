@@ -686,6 +686,116 @@ def catalogs(spells, feats, skills):
              saveModifierCrossType=4,
              outcomes=dict(failed=dict(conditionId='dazed', durationRoundsPerCasterLevel=1)))],
         duration=False)
+    # The hold family: paralysis with the prose's retry clause — the subject
+    # attempts a new saving throw each round on its turn (a full-round action
+    # that does not provoke) and a success ends the effect, so the rows record
+    # the escape save the resolver answers from the instance's stored DC.
+    # Canon: SPELLBOOK.txt.
+    hold_targets = {
+        'hold-person': 'One humanoid creature',
+        'hold-person-mass': 'All humanoids within 30 feet of the target point '
+                            '(no two of which can be more than 30 feet apart)',
+        'hold-monster': 'One living creature (unlike hold person, any monster instead of a humanoid)',
+        'hold-monster-mass': 'All creatures within 30 feet (no two of which can be more than 30 feet apart)'}
+    for key in hold_targets:
+        spell(key, [dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType='will', saveMode='negates', dismissible=True,
+            affectsCreatureTypes=['humanoid'] if 'person' in key else None,
+            excludesCreatureTypes=['undead', 'construct'] if key == 'hold-monster' else None,
+            escapeSave=dict(onOwnTurn='each-round', actionCost='full-round', doesNotProvoke=True),
+            targetRange=hold_targets[key],
+            targetNote='A winged creature who is paralyzed cannot flap its wings and falls; '
+                       'a swimmer can\u2019t swim and may drown.',
+            outcomes=dict(failed=dict(conditionId='paralyzed', durationRoundsPerCasterLevel=1)))],
+            duration=False)
+    # Color spray's Hit-Dice bands carry ordered condition stages over cumulative
+    # windows; only living creatures are knocked unconscious, and sightless
+    # creatures are unaffected. Canon: SPELLBOOK.txt.
+    spell('color-spray', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', requiresAnySense=['sight'],
+        hitDiceBands=[
+            dict(maxHitDice=2, stages=[
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='2d4',
+                     livingConditionIds=['unconscious']),
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['stunned'], durationRounds=1)]),
+            dict(minHitDice=3, maxHitDice=4, stages=[
+                dict(conditionIds=['blinded', 'stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['stunned'], durationRounds=1)]),
+            dict(minHitDice=5, stages=[
+                dict(conditionIds=['stunned'], durationRounds=1)])])],
+        duration=False)
+    # The power words band on the target's current hit points, with no save and
+    # no effect above the stated ceiling. Canon: SPELLBOOK.txt.
+    spell('power-word-blind', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None,
+        hitPointBands=[
+            dict(maximumHitPoints=50, outcomes=[dict(conditionId='blinded', permanent=True)]),
+            dict(minimumHitPoints=51, maximumHitPoints=100,
+                 outcomes=[dict(conditionId='blinded', durationMinutesDice='1d4+1')]),
+            dict(minimumHitPoints=101, maximumHitPoints=200,
+                 outcomes=[dict(conditionId='blinded', durationRoundsDice='1d4+1')])],
+        unaffectedAtHitPoints=201)], duration=False)
+    spell('power-word-stun', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None,
+        hitPointBands=[
+            dict(maximumHitPoints=50, outcomes=[dict(conditionId='stunned', durationRoundsDice='4d4')]),
+            dict(minimumHitPoints=51, maximumHitPoints=100,
+                 outcomes=[dict(conditionId='stunned', durationRoundsDice='2d4')]),
+            dict(minimumHitPoints=101, maximumHitPoints=150,
+                 outcomes=[dict(conditionId='stunned', durationRoundsDice='1d4')])],
+        unaffectedAtHitPoints=151)], duration=False)
+    spell('power-word-kill', [dict(
+        operation='death-effect', applicationMode='adjudicate',
+        hitPointMaximum=100, unaffectedAtHitPoints=101,
+        targetNote='The target dies instantly; the caller marks the actor dead through the '
+                   'injury state.')], duration=False)
+    # The four great auras: a blanket deflection and resistance bonus, SR 25
+    # against spells of one alignment cast by creatures of that alignment, the
+    # protection-family mental-control block, and a strike retaliation against
+    # an attacker of that alignment. Canon: SPELLBOOK.txt.
+    retaliation = {
+        'holy-aura': ('evil', 'fortitude', dict(conditionId='blinded', permanent=True),
+                      'as blindness/deafness, but against holy aura\u2019s save DC'),
+        'unholy-aura': ('good', 'fortitude', dict(abilityDamage='str', dice='1d6'),
+                        '1d6 temporary Strength damage (Fortitude negates)'),
+        'shield-of-law': ('chaos', 'will', dict(appliesSpellId='slow'),
+                          'as the slow spell, but against shield of law\u2019s save DC'),
+        'cloak-of-chaos': ('law', 'will', dict(conditionId='confused', durationRounds=1),
+                           'as with the confusion spell, but against the save DC of cloak of chaos'),
+    }
+    for key, (tag, save_type, effect, note) in retaliation.items():
+        effect_rows = [modifier('ac', 4, 'deflection'), modifier('save', 4, 'resistance'),
+                       dict(operation='qualified-spell-resistance', applicationMode='adjudicate',
+                            amount=25, appliesToSpellsCastByTag=tag,
+                            appliesToSpellsWithTag=tag),
+                       dict(operation='blocks-mental-control', applicationMode='adjudicate',
+                            blocksPossession=True, blocksMentalControl=True,
+                            suppressesControlForDuration=True, controlBlockIgnoresAlignment=True),
+                       dict(operation='strike-retaliation', applicationMode='adjudicate',
+                            onSuccessfulMeleeAttackByTag=tag, saveType=save_type, saveMode='negates',
+                            outcome=effect, saveNote=note)]
+        spell(key, effect_rows)
+    spell('shield-other', [modifier('ac', 1, 'deflection'), modifier('save', 1, 'resistance'),
+                           dict(operation='damage-split', applicationMode='adjudicate',
+                                splitFraction=0.5, splitTo='warder',
+                                hitPointDamageOnly=True,
+                                notSplit=['charm-effects', 'temporary-ability-damage',
+                                          'level-draining', 'death-effects',
+                                          'lowered-constitution-hit-points'],
+                                endsWhenOutOfRange=True)])
+    spell('heroes-feast', [modifier('attack', 1, 'morale'), modifier('save:will', 1, 'morale'),
+                           dict(operation='temporary-hp', dice='1d8', casterLevelSteps=2,
+                                casterLevelBonusMax=10),
+                           dict(operation='immunity', effectTag='poison'),
+                           dict(operation='immunity', effectTag='fear')],
+          duration={'unit': 'hour', 'amount': 12},
+          targetNote='The feast takes 1 hour to consume and the benefits then last 12 hours; '
+                     'if the feast is interrupted the spell is ruined and all effects are negated.')
 
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.

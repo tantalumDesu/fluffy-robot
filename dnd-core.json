@@ -174177,6 +174177,916 @@
           }
         }
       ],
+      "hold-person": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "dismissible": true,
+          "affectsCreatureTypes": [
+            "humanoid"
+          ],
+          "excludesCreatureTypes": null,
+          "escapeSave": {
+            "onOwnTurn": "each-round",
+            "actionCost": "full-round",
+            "doesNotProvoke": true
+          },
+          "targetRange": "One humanoid creature",
+          "targetNote": "A winged creature who is paralyzed cannot flap its wings and falls; a swimmer can’t swim and may drown.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "hold-person:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Person"
+          }
+        }
+      ],
+      "hold-person-mass": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "dismissible": true,
+          "affectsCreatureTypes": [
+            "humanoid"
+          ],
+          "excludesCreatureTypes": null,
+          "escapeSave": {
+            "onOwnTurn": "each-round",
+            "actionCost": "full-round",
+            "doesNotProvoke": true
+          },
+          "targetRange": "All humanoids within 30 feet of the target point (no two of which can be more than 30 feet apart)",
+          "targetNote": "A winged creature who is paralyzed cannot flap its wings and falls; a swimmer can’t swim and may drown.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "hold-person-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Person, Mass"
+          }
+        }
+      ],
+      "hold-monster": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "dismissible": true,
+          "affectsCreatureTypes": null,
+          "excludesCreatureTypes": [
+            "undead",
+            "construct"
+          ],
+          "escapeSave": {
+            "onOwnTurn": "each-round",
+            "actionCost": "full-round",
+            "doesNotProvoke": true
+          },
+          "targetRange": "One living creature (unlike hold person, any monster instead of a humanoid)",
+          "targetNote": "A winged creature who is paralyzed cannot flap its wings and falls; a swimmer can’t swim and may drown.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "hold-monster:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Monster"
+          }
+        }
+      ],
+      "hold-monster-mass": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "dismissible": true,
+          "affectsCreatureTypes": null,
+          "excludesCreatureTypes": null,
+          "escapeSave": {
+            "onOwnTurn": "each-round",
+            "actionCost": "full-round",
+            "doesNotProvoke": true
+          },
+          "targetRange": "All creatures within 30 feet (no two of which can be more than 30 feet apart)",
+          "targetNote": "A winged creature who is paralyzed cannot flap its wings and falls; a swimmer can’t swim and may drown.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "id": "hold-monster-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Monster, Mass"
+          }
+        }
+      ],
+      "color-spray": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "requiresAnySense": [
+            "sight"
+          ],
+          "hitDiceBands": [
+            {
+              "maxHitDice": 2,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "blinded",
+                    "stunned"
+                  ],
+                  "durationRoundsDice": "2d4",
+                  "livingConditionIds": [
+                    "unconscious"
+                  ]
+                },
+                {
+                  "conditionIds": [
+                    "blinded",
+                    "stunned"
+                  ],
+                  "durationRoundsDice": "1d4"
+                },
+                {
+                  "conditionIds": [
+                    "stunned"
+                  ],
+                  "durationRounds": 1
+                }
+              ]
+            },
+            {
+              "minHitDice": 3,
+              "maxHitDice": 4,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "blinded",
+                    "stunned"
+                  ],
+                  "durationRoundsDice": "1d4"
+                },
+                {
+                  "conditionIds": [
+                    "stunned"
+                  ],
+                  "durationRounds": 1
+                }
+              ]
+            },
+            {
+              "minHitDice": 5,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "stunned"
+                  ],
+                  "durationRounds": 1
+                }
+              ]
+            }
+          ],
+          "id": "color-spray:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Color Spray"
+          }
+        }
+      ],
+      "power-word-blind": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "hitPointBands": [
+            {
+              "maximumHitPoints": 50,
+              "outcomes": [
+                {
+                  "conditionId": "blinded",
+                  "permanent": true
+                }
+              ]
+            },
+            {
+              "minimumHitPoints": 51,
+              "maximumHitPoints": 100,
+              "outcomes": [
+                {
+                  "conditionId": "blinded",
+                  "durationMinutesDice": "1d4+1"
+                }
+              ]
+            },
+            {
+              "minimumHitPoints": 101,
+              "maximumHitPoints": 200,
+              "outcomes": [
+                {
+                  "conditionId": "blinded",
+                  "durationRoundsDice": "1d4+1"
+                }
+              ]
+            }
+          ],
+          "unaffectedAtHitPoints": 201,
+          "id": "power-word-blind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Power Word Blind"
+          }
+        }
+      ],
+      "power-word-stun": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "hitPointBands": [
+            {
+              "maximumHitPoints": 50,
+              "outcomes": [
+                {
+                  "conditionId": "stunned",
+                  "durationRoundsDice": "4d4"
+                }
+              ]
+            },
+            {
+              "minimumHitPoints": 51,
+              "maximumHitPoints": 100,
+              "outcomes": [
+                {
+                  "conditionId": "stunned",
+                  "durationRoundsDice": "2d4"
+                }
+              ]
+            },
+            {
+              "minimumHitPoints": 101,
+              "maximumHitPoints": 150,
+              "outcomes": [
+                {
+                  "conditionId": "stunned",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            }
+          ],
+          "unaffectedAtHitPoints": 151,
+          "id": "power-word-stun:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Power Word Stun"
+          }
+        }
+      ],
+      "power-word-kill": [
+        {
+          "operation": "death-effect",
+          "applicationMode": "adjudicate",
+          "hitPointMaximum": 100,
+          "unaffectedAtHitPoints": 101,
+          "targetNote": "The target dies instantly; the caller marks the actor dead through the injury state.",
+          "id": "power-word-kill:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Power Word Kill"
+          }
+        }
+      ],
+      "holy-aura": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "id": "holy-aura:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Aura"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 4,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "holy-aura:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Aura"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "qualified-spell-resistance",
+          "applicationMode": "adjudicate",
+          "amount": 25,
+          "appliesToSpellsCastByTag": "evil",
+          "appliesToSpellsWithTag": "evil",
+          "id": "holy-aura:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Aura"
+          }
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "id": "holy-aura:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Aura"
+          }
+        },
+        {
+          "operation": "strike-retaliation",
+          "applicationMode": "adjudicate",
+          "onSuccessfulMeleeAttackByTag": "evil",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "outcome": {
+            "conditionId": "blinded",
+            "permanent": true
+          },
+          "saveNote": "as blindness/deafness, but against holy aura’s save DC",
+          "id": "holy-aura:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Aura"
+          }
+        }
+      ],
+      "unholy-aura": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "id": "unholy-aura:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Aura"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 4,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "unholy-aura:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Aura"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "qualified-spell-resistance",
+          "applicationMode": "adjudicate",
+          "amount": 25,
+          "appliesToSpellsCastByTag": "good",
+          "appliesToSpellsWithTag": "good",
+          "id": "unholy-aura:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Aura"
+          }
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "id": "unholy-aura:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Aura"
+          }
+        },
+        {
+          "operation": "strike-retaliation",
+          "applicationMode": "adjudicate",
+          "onSuccessfulMeleeAttackByTag": "good",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "outcome": {
+            "abilityDamage": "str",
+            "dice": "1d6"
+          },
+          "saveNote": "1d6 temporary Strength damage (Fortitude negates)",
+          "id": "unholy-aura:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Aura"
+          }
+        }
+      ],
+      "shield-of-law": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "id": "shield-of-law:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield of Law"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 4,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "shield-of-law:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield of Law"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "qualified-spell-resistance",
+          "applicationMode": "adjudicate",
+          "amount": 25,
+          "appliesToSpellsCastByTag": "chaos",
+          "appliesToSpellsWithTag": "chaos",
+          "id": "shield-of-law:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield of Law"
+          }
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "id": "shield-of-law:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield of Law"
+          }
+        },
+        {
+          "operation": "strike-retaliation",
+          "applicationMode": "adjudicate",
+          "onSuccessfulMeleeAttackByTag": "chaos",
+          "saveType": "will",
+          "saveMode": "negates",
+          "outcome": {
+            "appliesSpellId": "slow"
+          },
+          "saveNote": "as the slow spell, but against shield of law’s save DC",
+          "id": "shield-of-law:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield of Law"
+          }
+        }
+      ],
+      "cloak-of-chaos": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 4,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "id": "cloak-of-chaos:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloak of Chaos"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 4,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "cloak-of-chaos:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloak of Chaos"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "qualified-spell-resistance",
+          "applicationMode": "adjudicate",
+          "amount": 25,
+          "appliesToSpellsCastByTag": "law",
+          "appliesToSpellsWithTag": "law",
+          "id": "cloak-of-chaos:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloak of Chaos"
+          }
+        },
+        {
+          "operation": "blocks-mental-control",
+          "applicationMode": "adjudicate",
+          "blocksPossession": true,
+          "blocksMentalControl": true,
+          "suppressesControlForDuration": true,
+          "controlBlockIgnoresAlignment": true,
+          "id": "cloak-of-chaos:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloak of Chaos"
+          }
+        },
+        {
+          "operation": "strike-retaliation",
+          "applicationMode": "adjudicate",
+          "onSuccessfulMeleeAttackByTag": "law",
+          "saveType": "will",
+          "saveMode": "negates",
+          "outcome": {
+            "conditionId": "confused",
+            "durationRounds": 1
+          },
+          "saveNote": "as with the confusion spell, but against the save DC of cloak of chaos",
+          "id": "cloak-of-chaos:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloak of Chaos"
+          }
+        }
+      ],
+      "shield-other": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": 1,
+          "bonusType": "deflection",
+          "stacking": "highest-same-type",
+          "id": "shield-other:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield Other"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": 1,
+          "bonusType": "resistance",
+          "stacking": "highest-same-type",
+          "id": "shield-other:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield Other"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "damage-split",
+          "applicationMode": "adjudicate",
+          "splitFraction": 0.5,
+          "splitTo": "warder",
+          "hitPointDamageOnly": true,
+          "notSplit": [
+            "charm-effects",
+            "temporary-ability-damage",
+            "level-draining",
+            "death-effects",
+            "lowered-constitution-hit-points"
+          ],
+          "endsWhenOutOfRange": true,
+          "id": "shield-other:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shield Other"
+          }
+        }
+      ],
+      "heroes-feast": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": 1,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "heroes-feast:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heroes’ Feast"
+          },
+          "targetNote": "The feast takes 1 hour to consume and the benefits then last 12 hours; if the feast is interrupted the spell is ruined and all effects are negated.",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": 1,
+          "bonusType": "morale",
+          "stacking": "highest-same-type",
+          "id": "heroes-feast:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heroes’ Feast"
+          },
+          "targetNote": "The feast takes 1 hour to consume and the benefits then last 12 hours; if the feast is interrupted the spell is ruined and all effects are negated.",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "temporary-hp",
+          "dice": "1d8",
+          "casterLevelSteps": 2,
+          "casterLevelBonusMax": 10,
+          "id": "heroes-feast:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heroes’ Feast"
+          },
+          "targetNote": "The feast takes 1 hour to consume and the benefits then last 12 hours; if the feast is interrupted the spell is ruined and all effects are negated.",
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "poison",
+          "id": "heroes-feast:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heroes’ Feast"
+          },
+          "targetNote": "The feast takes 1 hour to consume and the benefits then last 12 hours; if the feast is interrupted the spell is ruined and all effects are negated.",
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "immunity",
+          "effectTag": "fear",
+          "id": "heroes-feast:5",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heroes’ Feast"
+          },
+          "targetNote": "The feast takes 1 hour to consume and the benefits then last 12 hours; if the feast is interrupted the spell is ruined and all effects are negated.",
+          "applicationMode": "adjudicate"
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -178233,6 +179143,18 @@
         "source": {
           "file": "SPELLBOOK.txt",
           "heading": "Remove Disease"
+        }
+      },
+      "heroes-feast": {
+        "operation": "remove",
+        "conditionIds": [
+          "nauseated"
+        ],
+        "clearsDiseases": true,
+        "sicknessNote": "The prose cures \"all diseases, sickness, and nausea\"; the typed conditions are the nauseated state and the disease ledger.",
+        "source": {
+          "file": "SPELLBOOK.txt",
+          "heading": "Heroes’ Feast"
         }
       }
     },
@@ -226081,7 +227003,7 @@
                 "line": 110
               },
               "spellId": "shield-other",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "shield-of-law": {
               "name": "Shield of law",
@@ -226091,7 +227013,7 @@
                 "line": 111
               },
               "spellId": "shield-of-law",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 15,
@@ -226980,7 +227902,7 @@
                 "line": 237
               },
               "spellId": "hold-monster",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "wall-of-force": {
               "name": "Wall of force (in a 10-ft.-diameter hemisphere around the caster only)",
@@ -339271,6 +340193,442 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/tashas-hideous-laughter/1/outcomes/failed"
       },
+      "effects.spellEffectsBySpellId/hold-person/hold-person:1": {
+        "title": "Hold person:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-person/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-person/hold-person:1/escapeSave": {
+        "title": "Escape save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person/0/escapeSave"
+      },
+      "effects.spellEffectsBySpellId/hold-person/hold-person:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hold-person/hold-person:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/hold-person-mass/hold-person-mass:1": {
+        "title": "Hold person mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-person-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-person-mass/hold-person-mass:1/escapeSave": {
+        "title": "Escape save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person-mass/0/escapeSave"
+      },
+      "effects.spellEffectsBySpellId/hold-person-mass/hold-person-mass:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person-mass/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hold-person-mass/hold-person-mass:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-person-mass/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/hold-monster/hold-monster:1": {
+        "title": "Hold monster:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-monster/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-monster/hold-monster:1/escapeSave": {
+        "title": "Escape save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster/0/escapeSave"
+      },
+      "effects.spellEffectsBySpellId/hold-monster/hold-monster:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hold-monster/hold-monster:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/hold-monster-mass/hold-monster-mass:1": {
+        "title": "Hold monster mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-monster-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-monster-mass/hold-monster-mass:1/escapeSave": {
+        "title": "Escape save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster-mass/0/escapeSave"
+      },
+      "effects.spellEffectsBySpellId/hold-monster-mass/hold-monster-mass:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster-mass/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hold-monster-mass/hold-monster-mass:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-monster-mass/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/color-spray/color-spray:1": {
+        "title": "Color spray:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/color-spray/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/color-spray/0/source"
+      },
+      "effects.spellEffectsBySpellId/power-word-blind/power-word-blind:1": {
+        "title": "Power word blind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/power-word-blind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/power-word-blind/0/source"
+      },
+      "effects.spellEffectsBySpellId/power-word-stun/power-word-stun:1": {
+        "title": "Power word stun:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/power-word-stun/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/power-word-stun/0/source"
+      },
+      "effects.spellEffectsBySpellId/power-word-kill/power-word-kill:1": {
+        "title": "Power word kill:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/power-word-kill/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/power-word-kill/0/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:1": {
+        "title": "Holy aura:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-aura/0/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/0/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:2": {
+        "title": "Holy aura:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-aura/1/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/1/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:3": {
+        "title": "Holy aura:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-aura/2/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/2/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:4": {
+        "title": "Holy aura:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-aura/3/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/3/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:5": {
+        "title": "Holy aura:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-aura/4/source"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:5/outcome": {
+        "title": "Outcome",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/4/outcome"
+      },
+      "effects.spellEffectsBySpellId/holy-aura/holy-aura:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-aura/4/duration"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:1": {
+        "title": "Unholy aura:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-aura/0/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/0/duration"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:2": {
+        "title": "Unholy aura:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-aura/1/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/1/duration"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:3": {
+        "title": "Unholy aura:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-aura/2/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/2/duration"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:4": {
+        "title": "Unholy aura:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-aura/3/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/3/duration"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:5": {
+        "title": "Unholy aura:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-aura/4/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:5/outcome": {
+        "title": "Outcome",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/4/outcome"
+      },
+      "effects.spellEffectsBySpellId/unholy-aura/unholy-aura:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-aura/4/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:1": {
+        "title": "Shield of law:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-of-law/0/source"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:2": {
+        "title": "Shield of law:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-of-law/1/source"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/1/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:3": {
+        "title": "Shield of law:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-of-law/2/source"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/2/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:4": {
+        "title": "Shield of law:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-of-law/3/source"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/3/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:5": {
+        "title": "Shield of law:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-of-law/4/source"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:5/outcome": {
+        "title": "Outcome",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/4/outcome"
+      },
+      "effects.spellEffectsBySpellId/shield-of-law/shield-of-law:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-of-law/4/duration"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:1": {
+        "title": "Cloak of chaos:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/0/source"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:2": {
+        "title": "Cloak of chaos:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/1/source"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/1/duration"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:3": {
+        "title": "Cloak of chaos:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/2/source"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/2/duration"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:4": {
+        "title": "Cloak of chaos:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/3/source"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/3/duration"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:5": {
+        "title": "Cloak of chaos:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/4/source"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:5/outcome": {
+        "title": "Outcome",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/4/outcome"
+      },
+      "effects.spellEffectsBySpellId/cloak-of-chaos/cloak-of-chaos:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloak-of-chaos/4/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:1": {
+        "title": "Shield other:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-other/0/source"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:2": {
+        "title": "Shield other:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-other/1/source"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/1/duration"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:3": {
+        "title": "Shield other:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/shield-other/2/source"
+      },
+      "effects.spellEffectsBySpellId/shield-other/shield-other:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shield-other/2/duration"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:1": {
+        "title": "Heroes feast:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/heroes-feast/0/source"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/0/duration"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:2": {
+        "title": "Heroes feast:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/heroes-feast/1/source"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/1/duration"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:3": {
+        "title": "Heroes feast:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/heroes-feast/2/source"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/2/duration"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:4": {
+        "title": "Heroes feast:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/heroes-feast/3/source"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/3/duration"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:5": {
+        "title": "Heroes feast:5",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/4",
+        "sourcePath": "/effects/spellEffectsBySpellId/heroes-feast/4/source"
+      },
+      "effects.spellEffectsBySpellId/heroes-feast/heroes-feast:5/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heroes-feast/4/duration"
+      },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",
         "kind": "reference",
@@ -341487,6 +342845,12 @@
         "kind": "reference",
         "corePath": "/effects/conditionCuresBySpellId/remove-disease",
         "sourcePath": "/effects/conditionCuresBySpellId/remove-disease/source"
+      },
+      "effects.conditionCuresBySpellId/heroes-feast": {
+        "title": "Heroes feast",
+        "kind": "reference",
+        "corePath": "/effects/conditionCuresBySpellId/heroes-feast",
+        "sourcePath": "/effects/conditionCuresBySpellId/heroes-feast/source"
       },
       "effects.stateChangesById": {
         "title": "Effects.state changes by id",

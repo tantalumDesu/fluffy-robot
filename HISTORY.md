@@ -430,3 +430,15 @@ verification of the present.
   through other records, ~50 combat-option feats reference-only by design, eschew-materials and
   spell-mastery noted as the next wiring candidates.
 - 977 tests OK.
+
+## Second typing batch: holds, bands, and the great auras (2026-12-04)
+
+- Fourteen more spells typed (121 → 135): the hold family with the prose's per-round escape save
+  (`attempt_condition_escape` answers it from the instance's stored DC), color-spray's Hit-Dice
+  bands as ordered stages over cumulative windows (living-only unconscious), the power words banding
+  on current hit points (kill as a death-effect row), the four great auras (blanket bonuses,
+  qualified SR 25, mental-control block, alignment strike retaliation), shield-other's half-damage
+  split, and heroes' feast (morale, temp HP with a new `casterLevelSteps` pool qualifier,
+  immunities, cures entry). See the dated subsection in CANON-AUDIT.md.
+- Resolver extensions: Hit-Dice and hit-point band selection, staged cumulative windows, minutes
+  dice, living-only stage conditions, and the escape-save resolver. 996 tests OK.

@@ -118,7 +118,8 @@ def apply_spell(instances, catalog, spell_id, caster_level, now, roll_die, *, op
                     raise ValueError('Die roll out of range')
                 pool_amount += result
         if 'casterLevelBonusMax' in effect:
-            pool_amount += min(caster_level, effect['casterLevelBonusMax'])
+            steps = effect.get('casterLevelSteps', 1)
+            pool_amount += min(caster_level // steps, effect['casterLevelBonusMax'])
         # Uncapped per-caster-level pool (e.g. divine power: 1 temp HP/CL, no stated cap).
         if 'perCasterLevel' in effect:
             pool_amount += effect['perCasterLevel'] * caster_level

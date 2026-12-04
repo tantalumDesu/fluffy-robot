@@ -1440,6 +1440,49 @@ eschew-materials (a corpus table rule about unpriced components) and spell-maste
 without a spellbook) await the component and preparation resolvers, noted here as the next wiring
 candidates.
 
+### Second typing batch: holds, bands, and the great auras (2026-12-04)
+
+Fourteen more spells joined the typed catalogue (121 → 135), extending the delivery engines rather
+than only feeding them:
+
+- **The hold family (4 spells).** `hold-person`, `hold-person-mass`, `hold-monster`, and
+  `hold-monster-mass` deliver paralysis for 1 round/level through `condition-delivery` with the
+  prose's retry clause typed as an escape save: the subject attempts a new saving throw each round
+  on its turn (a full-round action that does not provoke) and a success ends the effect.
+  `condition_spells.attempt_condition_escape` answers it against the DC the instance already
+  carries, ending every instance the spell attached. Target scopes stay fail-closed gates (humanoids
+  for the person pair; the monster pair refuses undead and constructs where stated; the mass forms'
+  target-point pools are caller allocations).
+- **Banded delivery.** `color-spray` types its Hit-Dice bands as ordered condition stages over
+  cumulative windows (2 HD or less: blinded/stunned/unconscious 2d4 rounds — unconscious only for
+  living creatures — then blinded/stunned 1d4 rounds, then stunned 1 round; 3–4 HD and 5+ HD bands
+  collapse accordingly; sightless creatures are refused). `power-word-blind` and `power-word-stun`
+  band on the target's current hit points with no save, exactly the prose's durations per band and
+  no effect above the stated ceilings; `power-word-kill` types as a `death-effect` row with the
+  100-hit-point boundary — the caller marks death through the injury state, so no condition instance
+  pretends to carry it.
+- **The four great auras (holy/unholy aura, shield of law, cloak of chaos).** Five rows each: the
+  blanket +4 deflection and +4 resistance bonuses (recipient-sheet — the prose states they apply
+  against all attacks), SR 25 typed as `qualified-spell-resistance` so it never reads as blanket
+  spell resistance (it applies only to spells of one alignment and casters of that alignment), the
+  protection-family mental-control block, and a `strike-retaliation` row against a successful melee
+  attack by that alignment — blinded as blindness/deafness (holy), 1d6 Strength damage (unholy),
+  slowed as the slow spell (shield of law), confused 1 round (cloak), each with its stated save.
+- **shield-other** types its +1 deflection/+1 resistance beside the half-damage split: an adjudicate
+  row limited to hit-point damage, excluding charm, temporary ability damage, level draining, death
+  effects, and lowered-Constitution reductions exactly as the prose lists, ending when warder and
+  warded move out of range.
+- **heroes' feast** types the +1 morale attack and Will bonuses, 1d8+1-per-two-caster-levels
+  (maximum +10) temporary hit points — the pool resolver gained a `casterLevelSteps` qualifier
+  (aid's +1-per-level rows unchanged) — poison and fear immunity, a `conditionCuresBySpellId` entry
+  for the nausea cure and disease clearing, and the 12-hour benefit window with the one-hour
+  consumption and interruption-ruins rules recorded on the row.
+
+Recorded, not changed: heroes' feast's "sickness" clause has no typed condition behind it (the
+nauseated state and the disease ledger are typed; the row notes the prose's full wording), and the
+mass holds' 30-foot target-point pools remain caller allocations the rows describe but never
+compute.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the
