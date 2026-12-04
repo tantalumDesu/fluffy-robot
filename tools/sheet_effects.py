@@ -1116,6 +1116,77 @@ def catalogs(spells, feats, skills):
                 dict(conditionIds=['confused'], durationRoundsDice='1d4')])])],
         duration=False)
 
+    # The aligned smites: damage is caller-side (the half/quarter split for
+    # neutrals rides the save note), the condition rider is typed with the
+    # partial save negating it on success. Canon: SPELLBOOK.txt.
+    smites = {'unholy-blight': ('evil', 'sickened', '1d4',
+                                '1d8 points of damage per two caster levels (maximum 5d8; or '
+                                '1d6 per caster level, maximum 10d6, to a good outsider); '
+                                'creatures neither evil nor good take half damage, quarter on a '
+                                'successful save, and are never sickened'),
+              'holy-smite': ('good', 'blinded', None,
+                             '1d8 points of damage per two caster levels (maximum 5d8; or '
+                             '1d6 per caster level, maximum 10d6, to an evil outsider); '
+                             'creatures neither good nor evil take half damage, quarter on a '
+                             'successful save, and are never blinded'),
+              'orders-wrath': ('lawful', 'dazed', None,
+                               '1d8 points of damage per two caster levels (maximum 5d8; or '
+                               '1d6 per caster level, maximum 10d6, to a chaotic outsider); '
+                               'creatures neither chaotic nor lawful take half damage, quarter '
+                               'on a successful save, and are never dazed')}
+    for key, (tag, condition_id, dice, damage_note) in smites.items():
+        outcome = dict(conditionId=condition_id, durationRounds=1,
+                       cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])
+        if dice:
+            del outcome['durationRounds']
+            outcome['durationRoundsDice'] = dice
+        spell(key, [dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType='will', saveMode='partial', excludesAlignmentTags=[tag],
+            targetNote=damage_note, outcomes=dict(failed=outcome))])
+    # Ghoul touch: paralysis for the rolled spell duration, with the carrion
+    # stench left to the caller (it sickens bystanders, not the subject).
+    # Canon: SPELLBOOK.txt.
+    spell('ghoul-touch', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', requiresMeleeTouchAttack=True,
+        affectsCreatureTypes=['humanoid'],
+        targetNote='The paralyzed subject exudes a carrion stench: living creatures other than the '
+                   'caster in a 10-foot-radius spread are sickened (Fortitude negates); '
+                   'neutralize poison removes the sickened effect and poison-immune creatures are '
+                   'unaffected.',
+        outcomes=dict(failed=dict(conditionId='paralyzed', durationRoundsDice='1d6',
+                                  durationRoundsFlatAdd=2)))], duration=False)
+    # Otto's irresistible dance carries no save in the corpus; the numeric
+    # penalties are typed and the compulsion stays adjudication data.
+    # Canon: SPELLBOOK.txt.
+    spell('ottos-irresistible-dance', [dict(
+        operation='compelled-dance', applicationMode='adjudicate',
+        saveType=None, saveMode=None, durationRoundsDice='1d4', durationRoundsFlatAdd=1,
+        acPenalty=-4, reflexSavePenalty=-10, negatesHeldShieldAcBonus=True,
+        provokesAttacksOfOpportunityEachRound=True,
+        targetNote='The subject can do nothing but caper and prance in place for the spell\u2019s '
+                   'duration.')], duration=False)
+    spell('status', [dict(
+        operation='status-monitor', applicationMode='adjudicate',
+        monitoredConditionIds=['disabled', 'staggered', 'unconscious', 'dying', 'nauseated',
+                               'panicked', 'stunned', 'confused'],
+        monitoredStates=['poisoned', 'diseased'],
+        unharmedWoundedSummarized=True, distanceUnaffected=True, samePlaneOnly=True,
+        endsWhenSubjectDiesOrLeavesPlane=True)])
+    spell('geas-lesser', [dict(
+        operation='geas-command', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', hitDiceMaximum=7,
+        requiresUnderstandingTheCaster=True,
+        cannotCompelSuicideOrCertainDeath=True,
+        openEndedTaskMaximumDaysPerCasterLevel=1,
+        disobediencePenalty=dict(abilityPenaltyPerDayBlocked=-2, maximumPenalty=-8,
+                                 minimumAbilityScore=1, removedAfterResuming24Hours=True),
+        notDispelledBy=['dispel-magic'],
+        endedBy=['break-enchantment', 'limited-wish', 'remove-curse', 'miracle', 'wish'],
+        targetNote='A clever recipient can subvert some instructions.')],
+        duration={'unit': 'day', 'perCasterLevel': 1})
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

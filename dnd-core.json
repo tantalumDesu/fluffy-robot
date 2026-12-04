@@ -176765,6 +176765,238 @@
           }
         }
       ],
+      "unholy-blight": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "targetNote": "1d8 points of damage per two caster levels (maximum 5d8; or 1d6 per caster level, maximum 10d6, to a good outsider); creatures neither evil nor good take half damage, quarter on a successful save, and are never sickened",
+          "outcomes": {
+            "failed": {
+              "conditionId": "sickened",
+              "cureExclusions": [
+                "remove-disease",
+                "heal"
+              ],
+              "curedBySpellIds": [
+                "remove-curse"
+              ],
+              "durationRoundsDice": "1d4"
+            }
+          },
+          "id": "unholy-blight:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unholy Blight"
+          }
+        }
+      ],
+      "holy-smite": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "excludesAlignmentTags": [
+            "good"
+          ],
+          "targetNote": "1d8 points of damage per two caster levels (maximum 5d8; or 1d6 per caster level, maximum 10d6, to an evil outsider); creatures neither good nor evil take half damage, quarter on a successful save, and are never blinded",
+          "outcomes": {
+            "failed": {
+              "conditionId": "blinded",
+              "durationRounds": 1,
+              "cureExclusions": [
+                "remove-disease",
+                "heal"
+              ],
+              "curedBySpellIds": [
+                "remove-curse"
+              ]
+            }
+          },
+          "id": "holy-smite:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Smite"
+          }
+        }
+      ],
+      "orders-wrath": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "excludesAlignmentTags": [
+            "lawful"
+          ],
+          "targetNote": "1d8 points of damage per two caster levels (maximum 5d8; or 1d6 per caster level, maximum 10d6, to a chaotic outsider); creatures neither chaotic nor lawful take half damage, quarter on a successful save, and are never dazed",
+          "outcomes": {
+            "failed": {
+              "conditionId": "dazed",
+              "durationRounds": 1,
+              "cureExclusions": [
+                "remove-disease",
+                "heal"
+              ],
+              "curedBySpellIds": [
+                "remove-curse"
+              ]
+            }
+          },
+          "id": "orders-wrath:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Order’s Wrath"
+          }
+        }
+      ],
+      "ghoul-touch": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "requiresMeleeTouchAttack": true,
+          "affectsCreatureTypes": [
+            "humanoid"
+          ],
+          "targetNote": "The paralyzed subject exudes a carrion stench: living creatures other than the caster in a 10-foot-radius spread are sickened (Fortitude negates); neutralize poison removes the sickened effect and poison-immune creatures are unaffected.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsDice": "1d6",
+              "durationRoundsFlatAdd": 2
+            }
+          },
+          "id": "ghoul-touch:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ghoul Touch"
+          }
+        }
+      ],
+      "ottos-irresistible-dance": [
+        {
+          "operation": "compelled-dance",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "durationRoundsDice": "1d4",
+          "durationRoundsFlatAdd": 1,
+          "acPenalty": -4,
+          "reflexSavePenalty": -10,
+          "negatesHeldShieldAcBonus": true,
+          "provokesAttacksOfOpportunityEachRound": true,
+          "targetNote": "The subject can do nothing but caper and prance in place for the spell’s duration.",
+          "id": "ottos-irresistible-dance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Otto’s Irresistible Dance"
+          }
+        }
+      ],
+      "status": [
+        {
+          "operation": "status-monitor",
+          "applicationMode": "adjudicate",
+          "monitoredConditionIds": [
+            "disabled",
+            "staggered",
+            "unconscious",
+            "dying",
+            "nauseated",
+            "panicked",
+            "stunned",
+            "confused"
+          ],
+          "monitoredStates": [
+            "poisoned",
+            "diseased"
+          ],
+          "unharmedWoundedSummarized": true,
+          "distanceUnaffected": true,
+          "samePlaneOnly": true,
+          "endsWhenSubjectDiesOrLeavesPlane": true,
+          "id": "status:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Status"
+          }
+        }
+      ],
+      "geas-lesser": [
+        {
+          "operation": "geas-command",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "hitDiceMaximum": 7,
+          "requiresUnderstandingTheCaster": true,
+          "cannotCompelSuicideOrCertainDeath": true,
+          "openEndedTaskMaximumDaysPerCasterLevel": 1,
+          "disobediencePenalty": {
+            "abilityPenaltyPerDayBlocked": -2,
+            "maximumPenalty": -8,
+            "minimumAbilityScore": 1,
+            "removedAfterResuming24Hours": true
+          },
+          "notDispelledBy": [
+            "dispel-magic"
+          ],
+          "endedBy": [
+            "break-enchantment",
+            "limited-wish",
+            "remove-curse",
+            "miracle",
+            "wish"
+          ],
+          "targetNote": "A clever recipient can subvert some instructions.",
+          "id": "geas-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Geas, Lesser"
+          }
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -229362,7 +229594,7 @@
                 "line": 210
               },
               "spellId": "ghoul-touch",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "halt-undead": {
               "name": "Halt undead",
@@ -342827,6 +343059,118 @@
         "title": "Hit dice pool",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/scintillating-pattern/0/hitDicePool"
+      },
+      "effects.spellEffectsBySpellId/unholy-blight/unholy-blight:1": {
+        "title": "Unholy blight:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-blight/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/unholy-blight/0/source"
+      },
+      "effects.spellEffectsBySpellId/unholy-blight/unholy-blight:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-blight/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/unholy-blight/unholy-blight:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-blight/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/unholy-blight/unholy-blight:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unholy-blight/0/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-smite/holy-smite:1": {
+        "title": "Holy smite:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-smite/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-smite/0/source"
+      },
+      "effects.spellEffectsBySpellId/holy-smite/holy-smite:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-smite/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/holy-smite/holy-smite:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-smite/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/holy-smite/holy-smite:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-smite/0/duration"
+      },
+      "effects.spellEffectsBySpellId/orders-wrath/orders-wrath:1": {
+        "title": "Orders wrath:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/orders-wrath/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/orders-wrath/0/source"
+      },
+      "effects.spellEffectsBySpellId/orders-wrath/orders-wrath:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/orders-wrath/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/orders-wrath/orders-wrath:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/orders-wrath/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/orders-wrath/orders-wrath:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/orders-wrath/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ghoul-touch/ghoul-touch:1": {
+        "title": "Ghoul touch:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghoul-touch/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ghoul-touch/0/source"
+      },
+      "effects.spellEffectsBySpellId/ghoul-touch/ghoul-touch:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghoul-touch/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/ghoul-touch/ghoul-touch:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghoul-touch/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/ottos-irresistible-dance/ottos-irresistible-dance:1": {
+        "title": "Ottos irresistible dance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ottos-irresistible-dance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ottos-irresistible-dance/0/source"
+      },
+      "effects.spellEffectsBySpellId/status/status:1": {
+        "title": "Status:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/status/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/status/0/source"
+      },
+      "effects.spellEffectsBySpellId/status/status:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/status/0/duration"
+      },
+      "effects.spellEffectsBySpellId/geas-lesser/geas-lesser:1": {
+        "title": "Geas lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/geas-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/geas-lesser/geas-lesser:1/disobediencePenalty": {
+        "title": "Disobedience penalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-lesser/0/disobediencePenalty"
+      },
+      "effects.spellEffectsBySpellId/geas-lesser/geas-lesser:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-lesser/0/duration"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

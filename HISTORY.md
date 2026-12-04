@@ -462,3 +462,11 @@ verification of the present.
 - Resolver: relative Hit-Dice bands, concurrent effect lists with per-effect roll indexing and
   starts-after windows, nonliving substitutes, already-carried upgrades, alignment gates, outcome
   extras on instances, and negating saves honored on band paths. 1026 tests OK.
+
+## Fifth typing batch: aligned smites, ghoul touch, and the command spells (2026-12-04)
+
+- Seven more spells typed (150 → 157): unholy-blight / holy-smite / orders-wrath (partial-save
+  riders with alignment gates and the prose cure rules), ghoul-touch (paralysis with the rolled +2
+  flat add, stench left caller-side), otto's irresistible dance (exact numeric penalties, no
+  invented condition), status (monitoring row, honest instance duration), and lesser geas (the full
+  command-rule set on one row). Resolver: durationRoundsFlatAdd. 1037 tests OK.

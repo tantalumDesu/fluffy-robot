@@ -733,3 +733,127 @@ class ScintillatingPatternTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'senses'):
             condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scintillating-pattern', now=0,
                                   rolled={0: 1}, target_hit_dice=6)
+
+
+class AlignedSmiteTest(unittest.TestCase):
+    """The aligned smites: alignment gates, partial saves negating the rider,
+    and the prose cure rules."""
+
+    def rows(self, spell_id):
+        return [r for r in CATALOG[spell_id] if r['operation'] == 'condition-delivery'][0]
+
+    def test_gates_and_riders_match_the_prose(self):
+        expectations = {
+            'unholy-blight': ('evil', 'sickened'),
+            'holy-smite': ('good', 'blinded'),
+            'orders-wrath': ('lawful', 'dazed'),
+        }
+        for spell_id, (tag, condition_id) in expectations.items():
+            row = self.rows(spell_id)
+            self.assertEqual((row['saveType'], row['saveMode'], row['excludesAlignmentTags']),
+                             ('will', 'partial', [tag]), spell_id)
+            outcome = row['outcomes']['failed']
+            self.assertEqual(outcome['conditionId'], condition_id, spell_id)
+            self.assertEqual(outcome['cureExclusions'], ['remove-disease', 'heal'], spell_id)
+            self.assertEqual(outcome['curedBySpellIds'], ['remove-curse'], spell_id)
+
+    def test_unholy_blight_sickens_1d4_rounds_only_on_a_failed_save(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'unholy-blight', now=0,
+                                       save_total=5, save_dc=15, rolled=3,
+                                       target_alignment_tags=['neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['sickened'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 18)
+        clean = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'unholy-blight', now=0,
+                                      save_total=17, save_dc=15, rolled=3,
+                                      target_alignment_tags=['good'])
+        self.assertEqual(clean['conditionOverrides'], [])
+
+    def test_smite_riders_run_one_round(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'holy-smite', now=0,
+                                       save_total=5, save_dc=15,
+                                       target_alignment_tags=['neutral'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 6)
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'orders-wrath', now=0,
+                                       save_total=5, save_dc=15,
+                                       target_alignment_tags=['chaotic', 'neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['dazed'])
+
+    def test_excluded_alignments_are_skipped(self):
+        for spell_id, tag in (('unholy-blight', 'evil'), ('holy-smite', 'good'),
+                              ('orders-wrath', 'lawful')):
+            with self.assertRaisesRegex(ValueError, 'alignment tags'):
+                condition_spell_actor(CORE, dict(conditionOverrides=[]), spell_id, now=0,
+                                      save_total=5, save_dc=15)
+            result = condition_spell_actor(CORE, dict(conditionOverrides=[]), spell_id, now=0,
+                                           save_total=5, save_dc=15, target_alignment_tags=[tag])
+            self.assertEqual(result['conditionOverrides'], [], spell_id)
+
+
+class GhoulTouchTest(unittest.TestCase):
+    def test_paralysis_runs_one_d6_plus_two_rounds(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'ghoul-touch', now=0,
+                                       save_total=5, save_dc=15, rolled=4,
+                                       target_creature_types=['humanoid'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['paralyzed'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 36)  # 1d6+2 rounds
+
+    def test_gates(self):
+        with self.assertRaisesRegex(ValueError, "affects \['humanoid'\]"):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'ghoul-touch', now=0,
+                                  save_total=5, save_dc=15, rolled=4,
+                                  target_creature_types=['monstrous-humanoid'])
+        clean = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'ghoul-touch', now=0,
+                                      save_total=18, save_dc=15, rolled=4,
+                                      target_creature_types=['humanoid'])
+        self.assertEqual(clean['conditionOverrides'], [])
+        row = CATALOG['ghoul-touch'][0]
+        self.assertEqual((row['requiresMeleeTouchAttack'], row['saveType'], row['saveMode']),
+                         (True, 'fortitude', 'negates'))
+        self.assertIn('carrion stench', row['targetNote'])
+        self.assertIn('neutralize poison', row['targetNote'])
+
+
+class OttoAndMonitorTest(unittest.TestCase):
+    def test_ottos_rows_carry_the_exact_penalties(self):
+        row = CATALOG['ottos-irresistible-dance'][0]
+        self.assertEqual((row['operation'], row['saveType'], row['acPenalty'],
+                          row['reflexSavePenalty'], row['negatesHeldShieldAcBonus'],
+                          row['provokesAttacksOfOpportunityEachRound']),
+                         ('compelled-dance', None, -4, -10, True, True))
+        self.assertEqual((row['durationRoundsDice'], row['durationRoundsFlatAdd']), ('1d4', 1))
+        self.assertEqual(row['applicationMode'], 'adjudicate')
+
+    def test_status_records_the_monitored_conditions(self):
+        row = CATALOG['status'][0]
+        self.assertEqual(row['operation'], 'status-monitor')
+        self.assertEqual(row['monitoredConditionIds'],
+                         ['disabled', 'staggered', 'unconscious', 'dying', 'nauseated',
+                          'panicked', 'stunned', 'confused'])
+        self.assertEqual(row['monitoredStates'], ['poisoned', 'diseased'])
+        self.assertEqual((row['distanceUnaffected'], row['samePlaneOnly'],
+                          row['endsWhenSubjectDiesOrLeavesPlane']), (True, True, True))
+
+    def test_status_keeps_its_hour_per_level_instance_duration(self):
+        for row in CATALOG['status']:
+            self.assertEqual(row['duration'], {'unit': 'hour', 'perCasterLevel': 1})
+
+
+class GeasLesserTest(unittest.TestCase):
+    def test_row_carries_the_command_rules(self):
+        row = CATALOG['geas-lesser'][0]
+        self.assertEqual((row['operation'], row['saveType'], row['saveMode'],
+                          row['hitDiceMaximum'], row['requiresUnderstandingTheCaster'],
+                          row['cannotCompelSuicideOrCertainDeath'],
+                          row['openEndedTaskMaximumDaysPerCasterLevel']),
+                         ('geas-command', 'will', 'negates', 7, True, True, 1))
+        self.assertEqual(row['disobediencePenalty'],
+                         dict(abilityPenaltyPerDayBlocked=-2, maximumPenalty=-8,
+                              minimumAbilityScore=1, removedAfterResuming24Hours=True))
+        self.assertEqual(row['notDispelledBy'], ['dispel-magic'])
+        self.assertEqual(row['endedBy'],
+                         ['break-enchantment', 'limited-wish', 'remove-curse', 'miracle', 'wish'])
+
+    def test_instance_duration_is_dismissible_days_per_level(self):
+        for row in CATALOG['geas-lesser']:
+            self.assertEqual(row['duration'], {'unit': 'day', 'perCasterLevel': 1,
+                                               'dismissible': True})

@@ -1562,6 +1562,41 @@ Recorded, not changed: blasphemy's Strength decrease is recorded as a bounded ri
 "score decreases by 2d6 points for 2d4 rounds" is neither ability damage nor drain in the strict
 recovery tables), and the word spells' killed effect never becomes a condition instance.
 
+### Fifth typing batch: aligned smites, ghoul touch, and the command spells (2026-12-04)
+
+Seven more spells joined the typed catalogue (150 → 157) — the small condition-delivery stragglers:
+
+- **The aligned smites (unholy blight, holy smite, order's wrath)** type their condition riders with
+  the partial-save semantics exactly as the prose splits them: the rider (sickened 1d4 rounds /
+  blinded 1 round / dazed 1 round) appears only on a failed save, the damage is caller-side with the
+  neutral half-damage and saved quarter-damage recorded in the note, each spell gates on its
+  excluded alignment (fail-closed like the word spells), and unholy blight carries the prose cure
+  rules (remove disease and heal don't work; remove curse does).
+- **ghoul touch** types the melee-touch paralysis (Fortitude negates, living humanoids only, 1d6+2
+  rounds through a new flat-add on the rolled duration) with the carrion stench left to the caller —
+  it sickens bystanders in a 10-foot radius, not the subject — and the neutralize-poison and
+  poison-immunity rules recorded on the row.
+- **otto's irresistible dance** (no save in the corpus) types the exact numeric penalties — −4 AC,
+  −10 Reflex, the held shield's AC bonus negated, provoking attacks of opportunity each round — as
+  an adjudicate row bounded by the rolled 1d4+1 rounds, with the caper-in-place compulsion as
+  adjudication data rather than an invented condition.
+- **status** types the monitoring row: the prose's typed condition list (disabled, staggered,
+  unconscious, dying, nauseated, panicked, stunned, confused), the poisoned/diseased state ledgers,
+  and the plane, distance, and death rules — while the spell instance keeps its honest one-hour-per-
+  level duration.
+- **lesser geas** types the command row: Will negates, the 7-Hit-Die ceiling, the must-understand
+  requirement, the cannot-compel-certain-death limit, the one-day-per-level cap for open-ended
+  tasks, the −2-per-day disobedience penalty progression (−8 cap, floor 1, cleared 24 hours after
+  resuming), dispel-magic's failure, and the exact ending-spell list. The instance rides the
+  dismissible day-per-level duration.
+
+Resolver extension: `durationRoundsFlatAdd` for the prose's "XdY+Z rounds" durations (ghoul touch,
+Otto's dance).
+
+Recorded, not changed: the smites' damage arithmetic (1d8 per two levels, the outsider variant, the
+neutral split) stays caller-side as it is everywhere damage is dealt by an area spell, and Otto's
+dance compulsion never claims the staggered condition the prose doesn't name.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

@@ -154,6 +154,8 @@ def _outcome_seconds(outcome, *, rolled, row_index, caster_level):
             if not isinstance(caster_level, int) or isinstance(caster_level, bool) or caster_level < 1:
                 raise ValueError('Supply the caster level for the duration')
             seconds = outcome[key] * caster_level * SECONDS[unit]
+    # A flat add on top of the rolled duration ("1d6+2 rounds", "1d4+1 rounds").
+    seconds += outcome.get('durationRoundsFlatAdd', 0) * SECONDS['round']
     return seconds
 
 
