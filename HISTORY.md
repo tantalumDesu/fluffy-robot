@@ -337,4 +337,4 @@ verification of the present.
   ('mace') adopts the SRD variant reading (both maces). `derive_sheet` auto-derives the grant (plus
   racial familiarity) like armor proficiency; caller IDs merge for special cases.
 - Logged for the DM in pending-rules.md: the two readings the prose leaves implicit (bare 'mace' =
-  both maces; 'dagger (any type)' including the punching dagger).
+  both maces; bare 'dagger' = not the punching dagger), confirmed by the DM the same day.

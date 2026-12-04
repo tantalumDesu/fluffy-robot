@@ -42,9 +42,8 @@ vehicles as world-location custody containers whose contents feed the pull evalu
 in `item_custody.py` and `equipment_slots.py`; see [the custody design](item-custody-design.md).
 Still open from the same conversation: none — reach stays caller-confirmed by design.
 
-**Adopted reading, 2026-12-04 (class weapon lists):** the class prose parentheticals now drive
+**Resolved (2026-12-04): class weapon list readings.** The class prose parentheticals now drive
 weapon proficiency ('crossbow (hand, light, or heavy)' includes the hand crossbow; 'dagger (any
-type)' includes the punching dagger). Two readings the prose leaves implicit were adopted and are
-worth confirming: bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard,
-rogue, bard, druid) means the dagger only, not the punching dagger. See
-`class_weapon_proficiencies`.
+type)' includes the punching dagger). The DM confirmed the two readings the prose leaves implicit:
+bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, rogue, bard, druid)
+means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
