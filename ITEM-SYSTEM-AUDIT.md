@@ -268,25 +268,25 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    shackles, salve of slipperiness, and the boots/helm of teleportation can compare against.
    Deliberately kept reference for now, with the reason: bracers of archery (bow-conditional attack
    bonuses need weapon-context requires in the modifier matcher), cloak of arachnida (web immunity
-   and spider climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional
-   bonuses), golem manual (crafting-context bonus), salve of slipperiness (per-flask consumption is
-   unstated — not invented), unguent of timelessness (object-targeted, not a personal grant). The
-   rest are unique-mechanic items (figurines, crystal balls, carpets, bags, feather tokens,
-   necklaces of fireballs and so on) needing their own per-family designs. Also kept reference here:
-   bracers of archery lesser/greater (the competence bonus is gated on _pre-existing_ bow
-   proficiency and the bracers themselves grant proficiency — neither conditional nor
-   proficiency-granting has typed vocabulary), robe of the archmagi (wearer-class gate and
-   alignment-mismatch negative levels), orange ioun prism (+1 caster level has no grant vocabulary),
-   dark blue rhomboid (Alertness is a feat grant), the sustaining and absorbing ioun stones, and the
-   pearly white spindle (no sustenance, absorption, or regeneration vocabulary). Survey notes for
-   the next continuation: the figurines (and the stone horses, bag of tricks, and bead of summons)
-   need a summoned-creature state machine — creaturesById has griffon, lion, elephant, dog, and owl
-   but not nightmare, the goats, or the fly — and "twice per week for up to 6 hours per use" needs a
-   week-window convention that the source does not define, so nothing is invented; the strands of
-   prayer beads are a bead inventory like the fireball necklaces (bless and remove
-   blindness/deafness are typed; karma's +4 caster level, summons, and wind walk are not), scabbard
-   of keen edges needs a cross-item blade relation, and flight items (boots of levitation, wings of
-   flying, broom, horseshoes) need fly/levitation grant vocabulary.
+   has no typed vocabulary; the at-will spider climb can now ride the typed spell), belt of
+   dwarvenkind (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of
+   slipperiness (per-flask consumption is unstated — not invented), unguent of timelessness
+   (object-targeted, not a personal grant). The rest are unique-mechanic items (figurines, crystal
+   balls, carpets, bags, feather tokens, necklaces of fireballs and so on) needing their own
+   per-family designs. Also kept reference here: bracers of archery lesser/greater (the competence
+   bonus is gated on _pre-existing_ bow proficiency and the bracers themselves grant proficiency —
+   neither conditional nor proficiency-granting has typed vocabulary), robe of the archmagi
+   (wearer-class gate and alignment-mismatch negative levels), orange ioun prism (+1 caster level
+   has no grant vocabulary), dark blue rhomboid (Alertness is a feat grant), the sustaining and
+   absorbing ioun stones, and the pearly white spindle (no sustenance, absorption, or regeneration
+   vocabulary). Survey notes for the next continuation: the figurines (and the stone horses, bag of
+   tricks, and bead of summons) need a summoned-creature state machine — creaturesById has griffon,
+   lion, elephant, dog, and owl but not nightmare, the goats, or the fly — and "twice per week for
+   up to 6 hours per use" needs a week-window convention that the source does not define, so nothing
+   is invented; the strands of prayer beads are a bead inventory like the fireball necklaces (bless
+   and remove blindness/deafness are typed; karma's +4 caster level, summons, and wind walk are
+   not), scabbard of keen edges needs a cross-item blade relation, and flight items (boots of
+   levitation, wings of flying, broom, horseshoes) need fly/levitation grant vocabulary.
 6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
    as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
    `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):

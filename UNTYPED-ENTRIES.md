@@ -154,7 +154,7 @@ _Note: needs the same summoned-creature state machine as the figurines (audit)._
 
 ### carpet of flying (4)
 
-_Note: needs flight vocabulary (audit)._
+_Note: compared spell (overland flight) is typed; awaiting its item slice (audit)._
 
 #### Carpet of flying, 10 ft. by 10 ft.
 
@@ -702,7 +702,7 @@ _Note: wearer-race-conditional bonuses (audit)._
 > second command word causes it to unfold to a ship 24 feet long, 8 feet wide, and 6 feet deep. Any
 > objects formerly stored in the box now rest inside the boat or ship.
 
-_Note: needs flight/levitation vocabulary (audit)._
+_Note: compared spell (levitate) is typed; awaiting its item slice (audit)._
 
 #### Boots of levitation
 
@@ -795,7 +795,7 @@ _Note: competence bonus gated on pre-existing bow proficiency (audit)._
 > spell or spell-like ability. A brooch can absorb up to 101 points of damage from magic missiles
 > before it melts and becomes useless.
 
-_Note: needs flight/levitation vocabulary (audit)._
+_Note: compared spell (overland flight) is typed; awaiting its item slice (audit)._
 
 #### Broom of flying
 
@@ -865,7 +865,8 @@ _Note: needs flight/levitation vocabulary (audit)._
 > be cast within a 30-foot radius of it unless the caster can make a Concentration check (DC 15 +
 > the spell’s level).
 
-_Note: web immunity and spider climb have no typed vocabulary (audit)._
+_Note: web immunity has no typed vocabulary; the at-will spider climb can now ride the typed spell
+(audit)._
 
 #### Cloak of arachnida
 
@@ -1423,7 +1424,7 @@ _Note: web immunity and spider climb have no typed vocabulary (audit)._
 
 > 91–100 — Iron — 1d4+1, 5th level — Proficiency with all martial weapons or bardic music ability
 
-_Note: needs flight/levitation vocabulary (audit)._
+_Note: compared spell (air walk) is typed; awaiting its item slice (audit)._
 
 #### Horseshoes of a zephyr
 
@@ -1796,6 +1797,8 @@ _Note: per-flask consumption is unstated in prose — not invented (audit)._
 > special material it might have. One vial will coat a single melee weapon or 20 units of
 > ammunition.
 
+_Note: compared spell (spider climb) is typed; awaiting its item slice (audit)._
+
 #### Slippers of spider climbing
 
 `magic:wondrous:slippers-of-spider-climbing` — WONDROUS ITEMS.txt line 1119.
@@ -1919,7 +1922,7 @@ _Note: consumption count unstated in prose — not invented (audit)._
 > risk. If it is used more frequently, there is a 20% cumulative chance per usage during that day
 > that the device tears into useless, nonmagical tatters.
 
-_Note: needs flight/levitation vocabulary (audit)._
+_Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 
 #### Wings of flying
 
