@@ -294,27 +294,9 @@ verification of the present.
   bullet and the README's current state carry the session-scenario composition pin, and both
   verification lists include `audit_docs.py`.
 
-## Canon intake from the DM-screen and environment source pages (2026-12-04)
+## Canon intake reverted (2026-12-04)
 
-- **Four new canon files, transcribed verbatim from the supplied source pages.**
-  [`DM SCREEN.txt`](<DM SCREEN.txt>) (the on-screen DM screen: overland movement, wilderness-threat
-  summaries, the walls/doors/floors and misc-feature tables with their full prose, urban crowds and
-  rooftops, hazards and weather tables, underwater combat, airborne maneuverability — conditions and
-  skills deduplicated to their owning files), [`TRAPS.txt`](TRAPS.txt) (trap mechanics,
-  trigger/search/Disable Device rules, sample traps CR 1–10, and the design tables),
-  [`TREASURE.txt`](TREASURE.txt) (the treasure chapter, including the mundane-goods nested d% tables
-  the item purchase layer can draw on), and
-  [`WILDERNESS AND ENVIRONMENT.txt`](<WILDERNESS AND ENVIRONMENT.txt>) (dungeon terrain prose,
-  slimes and molds pointing at the screen's verified table, wilderness terrains, weather and wind
-  tables, urban features, siege engines, buildings, and the environmental hazards).
-- **Deduplication rule applied:** where a source page repeats canon that already lives in an owning
-  file, the new file points at the owner instead of duplicating (screen conditions → CONDITIONS.txt,
-  screen skills → SKILLS.txt, slimes/molds and getting-lost tables → DM SCREEN.txt). Forward
-  pointers the screen file made into the wilderness chapter were verified after that chapter was
-  transcribed.
-- **Ten transcription irregularities are logged for human adjudication** in
-  [`pending-rules.md`](pending-rules.md) — divergences (Brown Mold CR 2 vs the screen page's CR 6
-  heading, Avalanche CR 7 vs the screen's CR 6) are recorded as-is, never force-matched; layout
-  reconstructions (the treasure nesting, the poison-CR table) are flagged in their files.
-- **npcClasses.html was not transcribed:** the corpus already covers the NPC classes, so the page
-  offered nothing new to canon.
+- The same-day canon intake of the five supplied source pages (the DM screen, traps, treasure, and
+  wilderness/environment files, with their adjudication log and pointers) was rolled back at the
+  DM's direction; only the section above remains of that day's work. The removed transcription stays
+  recoverable from the merge history of pull request #20.
