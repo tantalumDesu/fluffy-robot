@@ -507,3 +507,229 @@ class PrismaticBlindnessTest(unittest.TestCase):
         self.assertEqual(row['outcomes']['failed']['durationMultiplier'], 10)
         self.assertEqual(CATALOG['prismatic-sphere'][1]['entries'],
                          CATALOG['prismatic-wall'][1]['entries'])
+
+
+class WordSpellTest(unittest.TestCase):
+    """The four word spells: caster-level-relative Hit-Dice bands with
+    cumulative concurrent effect sets, alignment gates, and the home-plane
+    banishment rider."""
+
+    def band_rows(self, spell_id):
+        return [r for r in CATALOG[spell_id] if 'relativeHitDiceBands' in r][0]
+
+    def test_rows_carry_the_four_bands_and_their_gates(self):
+        expectations = {
+            'blasphemy': (['evil'], False),
+            'dictum': (['lawful'], False),
+            'holy-word': (['good'], True),
+            'word-of-chaos': (['chaotic'], True),
+        }
+        for spell_id, (tag, hearing) in expectations.items():
+            row = self.band_rows(spell_id)
+            self.assertEqual(row['excludesAlignmentTags'], tag, spell_id)
+            self.assertEqual(row.get('requiresAnySense'), ['hearing'] if hearing else None, spell_id)
+            self.assertEqual(row['saveType'], None, spell_id)
+            offsets = [b['hdAtCasterLevelOffset'] for b in row['relativeHitDiceBands']]
+            self.assertEqual(offsets, [-10, -5, -1, 0], spell_id)
+            # Cumulative bands: the strongest band lists four effects.
+            self.assertEqual(len(row['relativeHitDiceBands'][0]['effects']), 4, spell_id)
+            self.assertEqual(len(row['relativeHitDiceBands'][3]['effects']), 1, spell_id)
+            banish = [r for r in CATALOG[spell_id] if r['operation'] == 'banish-extraplanar'][0]
+            self.assertEqual((banish['whenCasterOnHomePlane'], banish['saveType'],
+                              banish['saveModifier'], banish['cannotReturnHours'],
+                              banish['regardlessOfHearing']),
+                             (True, 'will', -4, 24, True), spell_id)
+
+    def test_band_selection_is_relative_to_caster_level(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                       target_hit_dice=10, target_alignment_tags=['neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['dazed'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 6)
+        result = condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                       target_hit_dice=9, target_alignment_tags=['neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['dazed'])
+
+    def test_strong_bands_stack_the_conditions(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                       rolled={0: 5}, target_hit_dice=5,
+                                       target_alignment_tags=['neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['paralyzed', 'dazed'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 300)  # 1d10 minutes
+        # hd 2 against caster level 10 lands in the caster-level-minus-5 band.
+        result = condition_spell_actor(CORE, actor, 'holy-word', now=0, caster_level=10,
+                                       rolled={0: 5, 1: 2, 2: 1}, target_hit_dice=2,
+                                       target_alignment_tags=['neutral'], target_senses=['hearing'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['paralyzed', 'blinded', 'deafened'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 300)  # 1d10 minutes
+        self.assertEqual(result['conditionOverrides'][1]['expiresAtSeconds'], 12)  # 2d4 rounds
+        self.assertEqual(result['conditionOverrides'][2]['expiresAtSeconds'], 6)   # 1d4 rounds
+        # hd 1 against a 12th-level caster reaches the strongest band: the
+        # kill and the other bands' effects all apply; the kill stays
+        # caller-side.
+        result = condition_spell_actor(CORE, actor, 'holy-word', now=0, caster_level=12,
+                                       rolled={1: 3, 2: 2, 3: 1}, target_hit_dice=1,
+                                       target_alignment_tags=['neutral'], target_senses=['hearing'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['paralyzed', 'blinded', 'deafened'])
+
+    def test_caller_side_effects_never_become_instances(self):
+        # hd 3 against caster level 10: the caster-level-minus-5 band.
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'dictum', now=0,
+                                       caster_level=10, rolled={0: 9, 2: 2}, target_hit_dice=3,
+                                       target_alignment_tags=['neutral'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['paralyzed', 'deafened'])  # slow stays caller-side
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 540)  # 1d10 minutes
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'word-of-chaos', now=0,
+                                       caster_level=10, rolled={0: 4, 2: 2}, target_hit_dice=1,
+                                       target_alignment_tags=['neutral'], target_senses=['hearing'])
+        confused = next(i for i in result['conditionOverrides'] if i['conditionId'] == 'confused')
+        self.assertEqual((confused['expiresAtSeconds'], confused['mindAffectingEnchantment']),
+                         (240, True))
+
+    def test_above_caster_level_and_excluded_alignments_are_skipped(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                       target_hit_dice=11, target_alignment_tags=['neutral'])
+        self.assertEqual(result['conditionOverrides'], [])
+        with self.assertRaisesRegex(ValueError, 'alignment tags'):
+            condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                  target_hit_dice=5)
+        result = condition_spell_actor(CORE, actor, 'blasphemy', now=0, caster_level=10,
+                                       target_hit_dice=5, target_alignment_tags=['evil'])
+        self.assertEqual(result['conditionOverrides'], [])
+        result = condition_spell_actor(CORE, actor, 'word-of-chaos', now=0, caster_level=10,
+                                       rolled={0: 4, 2: 1}, target_hit_dice=5,
+                                       target_alignment_tags=['lawful', 'neutral'],
+                                       target_senses=['hearing'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']],
+                         ['confused', 'stunned', 'deafened'])
+        # Equal to the caster's level: only the weakest effect.
+        result = condition_spell_actor(CORE, actor, 'word-of-chaos', now=0, caster_level=10,
+                                       rolled={0: 1}, target_hit_dice=10,
+                                       target_alignment_tags=['neutral'], target_senses=['hearing'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['deafened'])
+
+    def test_holy_word_requires_hearing(self):
+        with self.assertRaisesRegex(ValueError, 'senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'holy-word', now=0,
+                                  caster_level=10, target_hit_dice=5,
+                                  target_alignment_tags=['neutral'])
+
+
+class EyebiteTest(unittest.TestCase):
+    def test_bands_and_their_riders(self):
+        row = CATALOG['eyebite'][0]
+        self.assertEqual((row['saveType'], row['saveMode'], row['excludesCreatureTypes']),
+                         ('fortitude', 'negates', ['undead', 'construct']))
+        self.assertEqual([b.get('minHitDice') for b in row['hitDiceBands']], [10, 5, None])
+        self.assertEqual([b.get('maxHitDice') for b in row['hitDiceBands']], [None, 9, 4])
+
+    def test_sickened_runs_ten_minutes_per_caster_level(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'eyebite', now=0,
+                                       save_total=5, save_dc=15, caster_level=8,
+                                       target_hit_dice=12, target_creature_types=['humanoid'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['sickened'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 4800)
+        self.assertEqual(result['conditionOverrides'][0]['cureExclusions'],
+                         ['remove-disease', 'heal'])
+        self.assertEqual(result['conditionOverrides'][0]['curedBySpellIds'], ['remove-curse'])
+
+    def test_mid_band_panic_then_shaken_then_sickened(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'eyebite', now=0,
+                                       save_total=5, save_dc=15, caster_level=8,
+                                       rolled={0: 3}, target_hit_dice=7,
+                                       target_creature_types=['humanoid'])
+        by_id = {i['conditionId']: i for i in result['conditionOverrides']}
+        self.assertEqual(by_id['panicked']['expiresAtSeconds'], 18)
+        self.assertEqual(by_id['shaken']['expiresAtSeconds'], 18 + 4800)
+        self.assertEqual(by_id['sickened']['expiresAtSeconds'], 4800)
+        self.assertEqual((by_id['shaken']['rePanicsOnSightOfCaster'], by_id['panicked']['fearEffect']),
+                         (True, True))
+
+    def test_low_band_coma_is_flagged_unconscious(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'eyebite', now=0,
+                                       save_total=5, save_dc=15, caster_level=8,
+                                       rolled={1: 2}, target_hit_dice=4,
+                                       target_creature_types=['humanoid'])
+        comatose = result['conditionOverrides'][0]
+        self.assertEqual(comatose['conditionId'], 'unconscious')
+        self.assertEqual((comatose['awakeningBlockedShortOfDispelling'], comatose['notASleepEffect'],
+                          comatose['elvesNotImmune']), (True, True, True))
+
+    def test_saved_target_is_untouched_and_undead_is_refused(self):
+        actor = dict(conditionOverrides=[])
+        result = condition_spell_actor(CORE, actor, 'eyebite', now=0, save_total=18, save_dc=15,
+                                       caster_level=8, target_hit_dice=12,
+                                       target_creature_types=['humanoid'])
+        self.assertEqual(result['conditionOverrides'], [])
+        with self.assertRaisesRegex(ValueError, 'creature types'):
+            condition_spell_actor(CORE, actor, 'eyebite', now=0, save_total=5, save_dc=15,
+                                  caster_level=8, target_hit_dice=12)
+
+
+class RayOfExhaustionTest(unittest.TestCase):
+    def test_failed_save_exhausts_for_the_spell_duration(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'ray-of-exhaustion', now=0,
+                                       save_total=5, save_dc=15, caster_level=5,
+                                       target_creature_types=['humanoid'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['exhausted'])
+        self.assertEqual(result['conditionOverrides'][0]['expiresAtSeconds'], 300)
+
+    def test_partial_save_leaves_fatigued(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'ray-of-exhaustion', now=0,
+                                       save_total=17, save_dc=15, caster_level=5,
+                                       target_creature_types=['humanoid'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['fatigued'])
+
+    def test_an_already_fatigued_target_is_exhausted_regardless_of_save(self):
+        result = condition_spell_actor(CORE, dict(conditionIds=['fatigued'], conditionOverrides=[]),
+                                       'ray-of-exhaustion', now=0, save_total=19, save_dc=15,
+                                       caster_level=5, target_creature_types=['humanoid'])
+        self.assertEqual([i['conditionId'] for i in result['conditionOverrides']], ['exhausted'])
+
+    def test_an_already_exhausted_target_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'already exhausted'):
+            condition_spell_actor(CORE, dict(conditionIds=['exhausted'], conditionOverrides=[]),
+                                  'ray-of-exhaustion', now=0, save_total=5, save_dc=15,
+                                  caster_level=5, target_creature_types=['humanoid'])
+
+
+class ScintillatingPatternTest(unittest.TestCase):
+    def test_pool_and_bands(self):
+        row = CATALOG['scintillating-pattern'][0]
+        self.assertEqual((row['hitDicePool'], row['poolAllocation'], row['requiresAnySense']),
+                         (dict(perCasterLevel=1, maximum=20),
+                          'fewest-first-closest-first-wasted-remainder', ['sight']))
+        self.assertEqual([(b.get('maxHitDice'), b.get('minHitDice'), len(b['stages']))
+                          for b in row['hitDiceBands']], [(6, None, 3), (12, 7, 2), (None, 13, 1)])
+        self.assertEqual(row['hitDiceBands'][0]['stages'][0]['nonlivingSubstituteConditionId'],
+                         'stunned')
+
+    def test_living_low_hd_target_rides_the_staged_windows(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scintillating-pattern',
+                                       now=0, rolled={0: 2, 1: 1, 2: 3}, target_hit_dice=6,
+                                       target_creature_types=['humanoid'], target_senses=['sight'])
+        self.assertEqual([(i['conditionId'], i['expiresAtSeconds']) for i in result['conditionOverrides']],
+                         [('unconscious', 12), ('stunned', 18), ('confused', 36)])
+
+    def test_nonliving_targets_substitute_stunned_for_the_coma(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scintillating-pattern',
+                                       now=0, rolled={0: 2, 1: 1, 2: 3}, target_hit_dice=6,
+                                       target_creature_types=['construct'], target_senses=['sight'])
+        self.assertEqual([(i['conditionId'], i['expiresAtSeconds']) for i in result['conditionOverrides']],
+                         [('stunned', 12), ('stunned', 18), ('confused', 36)])
+
+    def test_high_hd_targets_only_confused_and_sightless_are_refused(self):
+        result = condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scintillating-pattern',
+                                       now=0, rolled={0: 1}, target_hit_dice=13,
+                                       target_creature_types=['humanoid'], target_senses=['sight'])
+        self.assertEqual([(i['conditionId'], i['expiresAtSeconds']) for i in result['conditionOverrides']],
+                         [('confused', 6)])
+        with self.assertRaisesRegex(ValueError, 'senses'):
+            condition_spell_actor(CORE, dict(conditionOverrides=[]), 'scintillating-pattern', now=0,
+                                  rolled={0: 1}, target_hit_dice=6)

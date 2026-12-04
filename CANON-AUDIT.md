@@ -1519,6 +1519,49 @@ Recorded, not changed: the prismatic tables are caller-rolled adjudication data 
 color walk stay in the caller's hands), and consecrate's "curses the area" function records the
 deity-connection cut without modeling what the severed connection then allows.
 
+### Fourth typing batch: the word spells and the sight-and-mind family (2026-12-04)
+
+Seven more spells joined the typed catalogue (143 → 150) — the strongest banding extension yet:
+
+- **The four word spells (blasphemy, dictum, holy word, word of chaos)** type as
+  caster-level-relative Hit-Dice bands: the band keys on target Hit Dice against the caster's level
+  ("equal to caster level", "up to caster level −1", "−5", "−10"), effects are cumulative and
+  concurrent so each band lists its full effect set, and no save governs the effects. Each word
+  carries its own effect vocabulary from its prose (blasphemy's daze and the 2d6-Strength decrease
+  for 2d4 rounds; dictum's slow and deafened; holy word's blinded and deafened; word of chaos's
+  confused 1d10 minutes tagged mind-affecting, stunned, deafened) plus the killed effect as
+  caller-side data (living creatures die, undead are destroyed — the caller marks death through the
+  injury state). Slowed stays caller-side as an applies-spell rider, exactly as in the aura
+  retaliation rows. Each spell also types its home-plane banishment rider: extraplanar creatures of
+  the excluded alignment banished regardless of hearing, Will save at a −4 penalty, 24-hour no
+  return. The alignment gate (`excludesAlignmentTags`) and holy word's and word of chaos's hearing
+  requirement are fail-closed gates the caller answers; creatures above the caster's level are
+  unaffected (band-skip, not refusal).
+- **eyebite** types its per-round strikes as Hit-Dice bands with concurrent effects: sickened 10
+  minutes per caster level at every band (with the prose's cure rules — remove disease and heal do
+  not work, remove curse does), panicked 1d4 rounds plus the after-panic shaken window that starts
+  when the panic ends and during which the subject re-panics on sight, and the ≤4-HD comatose state
+  typed as flagged unconscious (cannot be awakened short of dispelling, not a sleep effect, elves
+  not immune). Fortitude negates per strike; the target must be living.
+- **ray-of-exhaustion** types the fort-partial pair (saved fatigued, failed exhausted) with the
+  prose's interactions: an already-fatigued target is exhausted regardless of the save
+  (`ifAlreadyConditionId`), an already-exhausted target is refused, and the effect ends exactly with
+  the spell's one-minute-per-level duration.
+- **scintillating-pattern** types the Hit-Dice pool (one per caster level, maximum 20) with the
+  fewest-first, closest-first, wasted-remainder allocation and the color-spray-shaped bands — the
+  ≤6-HD unconscious stage carries the nonliving substitution (treat unconscious as stunned) — and
+  the sight gate.
+
+Resolver extensions: `relativeHitDiceBands` (caster-level-relative selection, strongest band wins),
+concurrent band effect lists with per-effect roll indexing and `startsAfterConditionId` windows,
+`nonlivingSubstituteConditionId`, `ifAlreadyConditionId` upgrades, alignment-tag gates, and outcome
+extras (fear tags, cure exclusions, awakening flags) flowing onto the instances. The band paths also
+now honor negating saves, which color spray's saved save always should have skipped.
+
+Recorded, not changed: blasphemy's Strength decrease is recorded as a bounded rider (the prose's
+"score decreases by 2d6 points for 2d4 rounds" is neither ability damage nor drain in the strict
+recovery tables), and the word spells' killed effect never becomes a condition instance.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

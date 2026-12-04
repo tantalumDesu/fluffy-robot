@@ -176104,6 +176104,667 @@
           "targetNote": "The caster may pass into and out of the sphere without harm; typically only the upper hemisphere exists."
         }
       ],
+      "blasphemy": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "relativeHitDiceBands": [
+            {
+              "hdAtCasterLevelOffset": -10,
+              "effects": [
+                {
+                  "killed": true,
+                  "livingCreaturesDie": true,
+                  "undeadDestroyed": true
+                },
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "abilityPenalty": {
+                    "ability": "str",
+                    "dice": "2d6",
+                    "durationRoundsDice": "2d4"
+                  }
+                },
+                {
+                  "conditionId": "dazed",
+                  "durationRounds": 1
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -5,
+              "effects": [
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "abilityPenalty": {
+                    "ability": "str",
+                    "dice": "2d6",
+                    "durationRoundsDice": "2d4"
+                  }
+                },
+                {
+                  "conditionId": "dazed",
+                  "durationRounds": 1
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -1,
+              "effects": [
+                {
+                  "abilityPenalty": {
+                    "ability": "str",
+                    "dice": "2d6",
+                    "durationRoundsDice": "2d4"
+                  }
+                },
+                {
+                  "conditionId": "dazed",
+                  "durationRounds": 1
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": 0,
+              "effects": [
+                {
+                  "conditionId": "dazed",
+                  "durationRounds": 1
+                }
+              ]
+            }
+          ],
+          "id": "blasphemy:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blasphemy"
+          }
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "whenCasterOnHomePlane": true,
+          "excludesAlignmentTags": [
+            "evil"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveModifier": -4,
+          "cannotReturnHours": 24,
+          "regardlessOfHearing": true,
+          "id": "blasphemy:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blasphemy"
+          }
+        }
+      ],
+      "dictum": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesAlignmentTags": [
+            "lawful"
+          ],
+          "relativeHitDiceBands": [
+            {
+              "hdAtCasterLevelOffset": -10,
+              "effects": [
+                {
+                  "killed": true,
+                  "livingCreaturesDie": true,
+                  "undeadDestroyed": true
+                },
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "appliesSpellId": "slow",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -5,
+              "effects": [
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "appliesSpellId": "slow",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -1,
+              "effects": [
+                {
+                  "appliesSpellId": "slow",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": 0,
+              "effects": [
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            }
+          ],
+          "id": "dictum:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dictum"
+          }
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "whenCasterOnHomePlane": true,
+          "excludesAlignmentTags": [
+            "lawful"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveModifier": -4,
+          "cannotReturnHours": 24,
+          "regardlessOfHearing": true,
+          "id": "dictum:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dictum"
+          }
+        }
+      ],
+      "holy-word": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesAlignmentTags": [
+            "good"
+          ],
+          "relativeHitDiceBands": [
+            {
+              "hdAtCasterLevelOffset": -10,
+              "effects": [
+                {
+                  "killed": true,
+                  "livingCreaturesDie": true,
+                  "undeadDestroyed": true
+                },
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "conditionId": "blinded",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -5,
+              "effects": [
+                {
+                  "conditionId": "paralyzed",
+                  "durationMinutesDice": "1d10"
+                },
+                {
+                  "conditionId": "blinded",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -1,
+              "effects": [
+                {
+                  "conditionId": "blinded",
+                  "durationRoundsDice": "2d4"
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": 0,
+              "effects": [
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            }
+          ],
+          "requiresAnySense": [
+            "hearing"
+          ],
+          "id": "holy-word:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Word"
+          }
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "whenCasterOnHomePlane": true,
+          "excludesAlignmentTags": [
+            "good"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveModifier": -4,
+          "cannotReturnHours": 24,
+          "regardlessOfHearing": true,
+          "id": "holy-word:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Word"
+          }
+        }
+      ],
+      "word-of-chaos": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "excludesAlignmentTags": [
+            "chaotic"
+          ],
+          "relativeHitDiceBands": [
+            {
+              "hdAtCasterLevelOffset": -10,
+              "effects": [
+                {
+                  "killed": true,
+                  "livingCreaturesDie": true,
+                  "undeadDestroyed": true
+                },
+                {
+                  "conditionId": "confused",
+                  "durationMinutesDice": "1d10",
+                  "mindAffectingEnchantment": true
+                },
+                {
+                  "conditionId": "stunned",
+                  "durationRounds": 1
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -5,
+              "effects": [
+                {
+                  "conditionId": "confused",
+                  "durationMinutesDice": "1d10",
+                  "mindAffectingEnchantment": true
+                },
+                {
+                  "conditionId": "stunned",
+                  "durationRounds": 1
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": -1,
+              "effects": [
+                {
+                  "conditionId": "stunned",
+                  "durationRounds": 1
+                },
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "hdAtCasterLevelOffset": 0,
+              "effects": [
+                {
+                  "conditionId": "deafened",
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            }
+          ],
+          "requiresAnySense": [
+            "hearing"
+          ],
+          "id": "word-of-chaos:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Word of Chaos"
+          }
+        },
+        {
+          "operation": "banish-extraplanar",
+          "applicationMode": "adjudicate",
+          "whenCasterOnHomePlane": true,
+          "excludesAlignmentTags": [
+            "chaotic"
+          ],
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveModifier": -4,
+          "cannotReturnHours": 24,
+          "regardlessOfHearing": true,
+          "id": "word-of-chaos:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Word of Chaos"
+          }
+        }
+      ],
+      "eyebite": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "excludesCreatureTypes": [
+            "undead",
+            "construct"
+          ],
+          "targetNote": "One living creature per round; spend a move action each round after the first to retarget.",
+          "hitDiceBands": [
+            {
+              "minHitDice": 10,
+              "effects": [
+                {
+                  "conditionId": "sickened",
+                  "durationMinutesPerCasterLevel": 10,
+                  "cureExclusions": [
+                    "remove-disease",
+                    "heal"
+                  ],
+                  "curedBySpellIds": [
+                    "remove-curse"
+                  ]
+                }
+              ]
+            },
+            {
+              "minHitDice": 5,
+              "maxHitDice": 9,
+              "effects": [
+                {
+                  "conditionId": "panicked",
+                  "durationRoundsDice": "1d4",
+                  "fearEffect": true
+                },
+                {
+                  "conditionId": "shaken",
+                  "durationMinutesPerCasterLevel": 10,
+                  "startsAfterConditionId": "panicked",
+                  "rePanicsOnSightOfCaster": true,
+                  "fearEffect": true
+                },
+                {
+                  "conditionId": "sickened",
+                  "durationMinutesPerCasterLevel": 10,
+                  "cureExclusions": [
+                    "remove-disease",
+                    "heal"
+                  ],
+                  "curedBySpellIds": [
+                    "remove-curse"
+                  ]
+                }
+              ]
+            },
+            {
+              "maxHitDice": 4,
+              "effects": [
+                {
+                  "conditionId": "unconscious",
+                  "durationMinutesPerCasterLevel": 10,
+                  "awakeningBlockedShortOfDispelling": true,
+                  "notASleepEffect": true,
+                  "elvesNotImmune": true
+                },
+                {
+                  "conditionId": "panicked",
+                  "durationRoundsDice": "1d4",
+                  "fearEffect": true
+                },
+                {
+                  "conditionId": "shaken",
+                  "durationMinutesPerCasterLevel": 10,
+                  "startsAfterConditionId": "panicked",
+                  "rePanicsOnSightOfCaster": true,
+                  "fearEffect": true
+                },
+                {
+                  "conditionId": "sickened",
+                  "durationMinutesPerCasterLevel": 10,
+                  "cureExclusions": [
+                    "remove-disease",
+                    "heal"
+                  ],
+                  "curedBySpellIds": [
+                    "remove-curse"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "eyebite:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Eyebite"
+          }
+        }
+      ],
+      "ray-of-exhaustion": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "requiresRangedTouchAttack": true,
+          "refusesWhenActive": [
+            "exhausted"
+          ],
+          "ifAlreadyConditionId": {
+            "fatigued": "exhausted"
+          },
+          "targetNote": "Unlike normal exhaustion or fatigue, the effect ends as soon as the spell’s duration expires.",
+          "outcomes": {
+            "saved": {
+              "conditionId": "fatigued",
+              "durationRoundsPerCasterLevel": 10
+            },
+            "failed": {
+              "conditionId": "exhausted",
+              "durationRoundsPerCasterLevel": 10
+            }
+          },
+          "id": "ray-of-exhaustion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ray of Exhaustion"
+          }
+        }
+      ],
+      "scintillating-pattern": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": null,
+          "saveMode": null,
+          "requiresAnySense": [
+            "sight"
+          ],
+          "hitDicePool": {
+            "perCasterLevel": 1,
+            "maximum": 20
+          },
+          "poolAllocation": "fewest-first-closest-first-wasted-remainder",
+          "hitDiceBands": [
+            {
+              "maxHitDice": 6,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "unconscious"
+                  ],
+                  "durationRoundsDice": "1d4",
+                  "nonlivingSubstituteConditionId": "stunned"
+                },
+                {
+                  "conditionIds": [
+                    "stunned"
+                  ],
+                  "durationRoundsDice": "1d4"
+                },
+                {
+                  "conditionIds": [
+                    "confused"
+                  ],
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "minHitDice": 7,
+              "maxHitDice": 12,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "stunned"
+                  ],
+                  "durationRoundsDice": "1d4"
+                },
+                {
+                  "conditionIds": [
+                    "confused"
+                  ],
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            },
+            {
+              "minHitDice": 13,
+              "stages": [
+                {
+                  "conditionIds": [
+                    "confused"
+                  ],
+                  "durationRoundsDice": "1d4"
+                }
+              ]
+            }
+          ],
+          "id": "scintillating-pattern:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Scintillating Pattern"
+          }
+        }
+      ],
       "mage-armor": [
         {
           "operation": "modifier",
@@ -342035,6 +342696,137 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/prismatic-sphere/2/duration"
+      },
+      "effects.spellEffectsBySpellId/blasphemy/blasphemy:1": {
+        "title": "Blasphemy:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blasphemy/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blasphemy/0/source"
+      },
+      "effects.spellEffectsBySpellId/blasphemy/blasphemy:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blasphemy/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blasphemy/blasphemy:2": {
+        "title": "Blasphemy:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blasphemy/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/blasphemy/1/source"
+      },
+      "effects.spellEffectsBySpellId/blasphemy/blasphemy:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blasphemy/1/duration"
+      },
+      "effects.spellEffectsBySpellId/dictum/dictum:1": {
+        "title": "Dictum:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dictum/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dictum/0/source"
+      },
+      "effects.spellEffectsBySpellId/dictum/dictum:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dictum/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dictum/dictum:2": {
+        "title": "Dictum:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dictum/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/dictum/1/source"
+      },
+      "effects.spellEffectsBySpellId/dictum/dictum:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dictum/1/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-word/holy-word:1": {
+        "title": "Holy word:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-word/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-word/0/source"
+      },
+      "effects.spellEffectsBySpellId/holy-word/holy-word:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-word/0/duration"
+      },
+      "effects.spellEffectsBySpellId/holy-word/holy-word:2": {
+        "title": "Holy word:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-word/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-word/1/source"
+      },
+      "effects.spellEffectsBySpellId/holy-word/holy-word:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-word/1/duration"
+      },
+      "effects.spellEffectsBySpellId/word-of-chaos/word-of-chaos:1": {
+        "title": "Word of chaos:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-chaos/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/word-of-chaos/0/source"
+      },
+      "effects.spellEffectsBySpellId/word-of-chaos/word-of-chaos:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-chaos/0/duration"
+      },
+      "effects.spellEffectsBySpellId/word-of-chaos/word-of-chaos:2": {
+        "title": "Word of chaos:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-chaos/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/word-of-chaos/1/source"
+      },
+      "effects.spellEffectsBySpellId/word-of-chaos/word-of-chaos:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-chaos/1/duration"
+      },
+      "effects.spellEffectsBySpellId/eyebite/eyebite:1": {
+        "title": "Eyebite:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/eyebite/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/eyebite/0/source"
+      },
+      "effects.spellEffectsBySpellId/ray-of-exhaustion/ray-of-exhaustion:1": {
+        "title": "Ray of exhaustion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0/source"
+      },
+      "effects.spellEffectsBySpellId/ray-of-exhaustion/ray-of-exhaustion:1/ifAlreadyConditionId": {
+        "title": "If already condition id",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0/ifAlreadyConditionId"
+      },
+      "effects.spellEffectsBySpellId/ray-of-exhaustion/ray-of-exhaustion:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/ray-of-exhaustion/ray-of-exhaustion:1/outcomes/saved": {
+        "title": "Saved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0/outcomes/saved"
+      },
+      "effects.spellEffectsBySpellId/ray-of-exhaustion/ray-of-exhaustion:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-exhaustion/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/scintillating-pattern/scintillating-pattern:1": {
+        "title": "Scintillating pattern:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scintillating-pattern/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/scintillating-pattern/0/source"
+      },
+      "effects.spellEffectsBySpellId/scintillating-pattern/scintillating-pattern:1/hitDicePool": {
+        "title": "Hit dice pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scintillating-pattern/0/hitDicePool"
       },
       "effects.spellEffectsBySpellId/mage-armor/mage-armor:armor-bonus": {
         "title": "Mage armor:armor bonus",

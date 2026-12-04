@@ -953,6 +953,169 @@ def catalogs(spells, feats, skills):
         targetNote='The caster may pass into and out of the sphere without harm; typically only '
                    'the upper hemisphere exists.')
 
+    # The four word spells: caster-level-relative Hit-Dice bands with
+    # cumulative, concurrent effect sets (each band lists its full effect
+    # list), no save against the effects, and a home-plane banishment rider
+    # with its own Will save at a -4 penalty. Killed and the non-condition
+    # riders (blasphemy's Strength decrease, dictum's slow) are caller-side
+    # effect data the resolver never turns into instances. Canon: SPELLBOOK.txt.
+    word_spells = {
+        'blasphemy': dict(
+            excludes=['evil'], requiresHearing=False,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(abilityPenalty=dict(ability='str', dice='2d6',
+                                             durationRoundsDice='2d4')),
+                    dict(conditionId='dazed', durationRounds=1)]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='dazed', durationRounds=1)])]),
+        'dictum': dict(
+            excludes=['lawful'], requiresHearing=False,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(appliesSpellId='slow', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+        'holy-word': dict(
+            excludes=['good'], requiresHearing=True,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='paralyzed', durationMinutesDice='1d10'),
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(conditionId='blinded', durationRoundsDice='2d4'),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+        'word-of-chaos': dict(
+            excludes=['chaotic'], requiresHearing=True,
+            bands=[
+                dict(hdAtCasterLevelOffset=-10, effects=[
+                    dict(killed=True, livingCreaturesDie=True, undeadDestroyed=True),
+                    dict(conditionId='confused', durationMinutesDice='1d10',
+                         mindAffectingEnchantment=True),
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-5, effects=[
+                    dict(conditionId='confused', durationMinutesDice='1d10',
+                         mindAffectingEnchantment=True),
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=-1, effects=[
+                    dict(conditionId='stunned', durationRounds=1),
+                    dict(conditionId='deafened', durationRoundsDice='1d4')]),
+                dict(hdAtCasterLevelOffset=0, effects=[
+                    dict(conditionId='deafened', durationRoundsDice='1d4')])]),
+    }
+    for key, spec in word_spells.items():
+        row = dict(
+            operation='condition-delivery', applicationMode='adjudicate',
+            saveType=None, saveMode=None,
+            excludesAlignmentTags=[tag for tag in ('evil', 'lawful', 'good', 'chaotic')
+                                   if tag in spec['excludes']],
+            relativeHitDiceBands=spec['bands'])
+        if spec['requiresHearing']:
+            row['requiresAnySense'] = ['hearing']
+        spell(key, [row, dict(
+            operation='banish-extraplanar', applicationMode='adjudicate',
+            whenCasterOnHomePlane=True, excludesAlignmentTags=spec['excludes'],
+            saveType='will', saveMode='negates', saveModifier=-4,
+            cannotReturnHours=24, regardlessOfHearing=True)])
+    # Eyebite: per-round strikes on one living creature, banded by Hit Dice
+    # with cumulative concurrent effects; the shaken window starts when the
+    # panic ends and the subject re-panics on sight during it. Canon:
+    # SPELLBOOK.txt.
+    spell('eyebite', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates',
+        excludesCreatureTypes=['undead', 'construct'],
+        targetNote='One living creature per round; spend a move action each round after the first '
+                   'to retarget.',
+        hitDiceBands=[
+            dict(minHitDice=10, effects=[
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])]),
+            dict(minHitDice=5, maxHitDice=9, effects=[
+                dict(conditionId='panicked', durationRoundsDice='1d4', fearEffect=True),
+                dict(conditionId='shaken', durationMinutesPerCasterLevel=10,
+                     startsAfterConditionId='panicked', rePanicsOnSightOfCaster=True,
+                     fearEffect=True),
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])]),
+            dict(maxHitDice=4, effects=[
+                dict(conditionId='unconscious', durationMinutesPerCasterLevel=10,
+                     awakeningBlockedShortOfDispelling=True, notASleepEffect=True,
+                     elvesNotImmune=True),
+                dict(conditionId='panicked', durationRoundsDice='1d4', fearEffect=True),
+                dict(conditionId='shaken', durationMinutesPerCasterLevel=10,
+                     startsAfterConditionId='panicked', rePanicsOnSightOfCaster=True,
+                     fearEffect=True),
+                dict(conditionId='sickened', durationMinutesPerCasterLevel=10,
+                     cureExclusions=['remove-disease', 'heal'], curedBySpellIds=['remove-curse'])])])],
+        duration=False)
+    # Ray of exhaustion: ranged touch, fort partial; a fatigued target is
+    # exhausted regardless of the save, an exhausted target is refused, and
+    # the effect ends exactly with the spell's 1-minute-per-level duration.
+    # Canon: SPELLBOOK.txt.
+    spell('ray-of-exhaustion', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='partial', requiresRangedTouchAttack=True,
+        refusesWhenActive=['exhausted'], ifAlreadyConditionId={'fatigued': 'exhausted'},
+        targetNote='Unlike normal exhaustion or fatigue, the effect ends as soon as the spell\u2019s '
+                   'duration expires.',
+        outcomes=dict(saved=dict(conditionId='fatigued', durationRoundsPerCasterLevel=10),
+                      failed=dict(conditionId='exhausted', durationRoundsPerCasterLevel=10)))],
+        duration=False)
+    # Scintillating pattern: a Hit-Dice pool of one HD per caster level
+    # (maximum 20) allocated fewest-first, closest-first, with insufficient HD
+    # wasted; each affected creature rides its Hit-Dice band's staged windows,
+    # and nonliving creatures substitute stunned for the unconscious stage.
+    # Canon: SPELLBOOK.txt.
+    spell('scintillating-pattern', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType=None, saveMode=None, requiresAnySense=['sight'],
+        hitDicePool=dict(perCasterLevel=1, maximum=20),
+        poolAllocation='fewest-first-closest-first-wasted-remainder',
+        hitDiceBands=[
+            dict(maxHitDice=6, stages=[
+                dict(conditionIds=['unconscious'], durationRoundsDice='1d4',
+                     nonlivingSubstituteConditionId='stunned'),
+                dict(conditionIds=['stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')]),
+            dict(minHitDice=7, maxHitDice=12, stages=[
+                dict(conditionIds=['stunned'], durationRoundsDice='1d4'),
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')]),
+            dict(minHitDice=13, stages=[
+                dict(conditionIds=['confused'], durationRoundsDice='1d4')])])],
+        duration=False)
+
     spell('mage-armor', [dict(modifier('ac', 4, 'armor'), appliesAgainstIncorporeal=True)])
     # Retain the published ID for saved effect references.
     spell_effects['mage-armor'][0]['id'] = 'mage-armor:armor-bonus'

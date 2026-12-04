@@ -80,6 +80,12 @@ def _stage_seconds(stage, *, rolled, stage_index):
     return seconds
 
 
+_OUTCOME_RUNTIME_KEYS = {'conditionId', 'permanent', 'recoversPerConditionRules', 'durationRounds',
+                         'durationRoundsDice', 'durationMinutes', 'durationMinutesDice',
+                         'durationMinutesPerCasterLevel', 'durationRoundsPerCasterLevel',
+                         'durationMultiplier', 'startsAfterConditionId'}
+
+
 def _attach_outcome(core, result, spell_id, now, row, outcome, save_dc, *, rolled=None, row_index=0,
                     caster_level=None, occurrence=0, elapsed_seconds=0, choice=None):
     condition_id = outcome['conditionId']
@@ -98,9 +104,12 @@ def _attach_outcome(core, result, spell_id, now, row, outcome, save_dc, *, rolle
         seconds = _outcome_seconds(outcome, rolled=rolled, row_index=row_index,
                                    caster_level=caster_level) + elapsed_seconds
         instance_extra.update(expiresAtSeconds=now + seconds, temporary=True)
-    result['conditionOverrides'].append(_instance(core, spell_id, now, condition_id, save_dc,
-                                                  row.get('effectFamily'), occurrence=occurrence,
-                                                  **instance_extra))
+    instance_extra.update({key: value for key, value in outcome.items()
+                           if key not in _OUTCOME_RUNTIME_KEYS})
+    instance = _instance(core, spell_id, now, condition_id, save_dc,
+                         row.get('effectFamily'), occurrence=occurrence, **instance_extra)
+    result['conditionOverrides'].append(instance)
+    return instance
 
 
 def _outcome_seconds(outcome, *, rolled, row_index, caster_level):
@@ -126,7 +135,16 @@ def _outcome_seconds(outcome, *, rolled, row_index, caster_level):
     if 'durationMinutesDice' in outcome:
         if rolled is None:
             raise ValueError('Supply the duration die roll')
-        value = rolled[row_index] if isinstance(rolled, (dict, list)) else rolled
+        if isinstance(rolled, dict):
+            if row_index not in rolled:
+                raise ValueError(f'Supply the duration roll for row {row_index}')
+            value = rolled[row_index]
+        elif isinstance(rolled, list):
+            if row_index >= len(rolled):
+                raise ValueError(f'Supply the duration roll for row {row_index}')
+            value = rolled[row_index]
+        else:
+            value = rolled
         if not isinstance(value, int) or isinstance(value, bool) or value < 1:
             raise ValueError('The duration roll is a positive integer')
         seconds = value * outcome.get('durationMultiplier', 1) * SECONDS['minute']
@@ -150,10 +168,24 @@ def _instance(core, spell_id, now, condition_id, save_dc, effect_family, *, occu
     return record
 
 
+def _attach_concurrent(effects, attach, row, row_index, now, *, ends):
+    """Attach a band's concurrent effects; one may start when another ends."""
+    for effect_index, effect in enumerate(effects):
+        if 'conditionId' not in effect:
+            continue  # caller-side effect data
+        outcome = dict(effect)
+        start_after = outcome.pop('startsAfterConditionId', None)
+        elapsed = ends.get(start_after, 0) if start_after else 0
+        instance = attach(row, outcome, elapsed_seconds=elapsed, row_index=effect_index)
+        if instance is not None and 'expiresAtSeconds' in instance:
+            ends[outcome['conditionId']] = instance['expiresAtSeconds'] - now
+    return ends
+
+
 def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_dc=None, rolled=None,
                           caster_level=None, choice=None, target_hit_dice=None,
                           target_creature_types=None, target_senses=None, target_intelligence=None,
-                          target_current_hp=None):
+                          target_current_hp=None, target_alignment_tags=None):
     """Apply one confirmed condition spell's outcome to an actor.
 
     A failed save attaches the failed-outcome condition for its duration; a
@@ -182,18 +214,39 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
     occurrences = {}
 
     def attach(row, outcome, *, elapsed_seconds=0, row_index=0):
+        if 'conditionId' not in outcome:
+            return None  # caller-side effect data (a kill, an ability rider)
+        upgrade = row.get('ifAlreadyConditionId')
+        if upgrade:
+            carried = {instance['conditionId'] for instance in result['conditionOverrides']
+                       if now < instance.get('expiresAtSeconds', float('inf'))}
+            carried |= set(result.get('conditionIds') or ())
+            for existing, replacement in upgrade.items():
+                if existing in carried:
+                    outcome = dict(outcome, conditionId=replacement)
+                    break
         key = outcome['conditionId']
         occurrences[key] = occurrences.get(key, 0)
-        _attach_outcome(core, result, spell_id, now, row, outcome, save_dc,
-                        rolled=rolled, row_index=row_index, caster_level=caster_level,
-                        occurrence=occurrences[key], elapsed_seconds=elapsed_seconds,
-                        choice=choice)
+        instance = _attach_outcome(core, result, spell_id, now, row, outcome, save_dc,
+                                   rolled=rolled, row_index=row_index, caster_level=caster_level,
+                                   occurrence=occurrences[key], elapsed_seconds=elapsed_seconds,
+                                   choice=choice)
         occurrences[key] += 1
+        return instance
 
     for row_index, row in enumerate(rows):
         _refusal_check(result, row)
         _gate_check(row, target_creature_types=target_creature_types, target_senses=target_senses,
                     target_intelligence=target_intelligence)
+        # The word spells gate on alignment: creatures of the excluded
+        # alignment are untouched rather than refused, but the caller must
+        # answer the target's alignment either way.
+        excluded_tags = row.get('excludesAlignmentTags')
+        if excluded_tags:
+            if target_alignment_tags is None:
+                raise ValueError('Supply the target alignment tags; the spell excludes one')
+            if set(target_alignment_tags or ()) & set(excluded_tags):
+                continue
         # Inapplicable rather than immune bands (prismatic spray's blindness
         # touches only 8 HD or less; the wall and sphere only under 8 HD): the
         # row is skipped for larger creatures — the rest of the spell still
@@ -206,11 +259,38 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
                 continue
             if below is not None and target_hit_dice >= below:
                 continue
+        # Caster-level-relative bands (the word spells): the band keys on
+        # target Hit Dice against the caster's level; effects are cumulative
+        # and concurrent, so each band lists its full effect set.
+        if row.get('relativeHitDiceBands'):
+            if not isinstance(target_hit_dice, int) or isinstance(target_hit_dice, bool) or target_hit_dice < 1:
+                raise ValueError('Supply the target Hit Dice; the spell bands on them')
+            if not isinstance(caster_level, int) or isinstance(caster_level, bool) or caster_level < 1:
+                raise ValueError('Supply the caster level; the bands key on it')
+            band = None
+            for candidate in sorted(row['relativeHitDiceBands'],
+                                    key=lambda b: b['hdAtCasterLevelOffset']):
+                if target_hit_dice <= caster_level + candidate['hdAtCasterLevelOffset']:
+                    band = candidate
+                    break
+            if band is None:
+                continue  # above the caster's level: unaffected
+            if row.get('saveType') and save_total >= save_dc:
+                continue  # negates
+            _attach_concurrent(band['effects'], attach, row, row_index, now, ends={})
+            continue
         if row.get('hitDiceBands'):
             if not isinstance(target_hit_dice, int) or isinstance(target_hit_dice, bool) or target_hit_dice < 1:
                 raise ValueError('Supply the target Hit Dice; the spell bands on them')
             band = _pick_band(row['hitDiceBands'], target_hit_dice, 'minHitDice', 'maxHitDice')
             if band is None:
+                continue
+            if row.get('saveType') and save_total >= save_dc:
+                continue  # negates
+            if 'effects' in band:
+                # Concurrent effect lists (eyebite): each effect carries its
+                # own duration, and one may start when another ends.
+                _attach_concurrent(band['effects'], attach, row, row_index, now, ends={})
                 continue
             living = _is_living(target_creature_types)
             elapsed = 0
@@ -218,7 +298,10 @@ def condition_spell_actor(core, actor, spell_id, *, now, save_total=None, save_d
                 seconds = _stage_seconds(stage, rolled=rolled, stage_index=stage_index)
                 stage_outcome = {key: value for key, value in stage.items()
                                  if key.startswith('duration')}
-                for condition_id in stage['conditionIds']:
+                condition_ids = stage['conditionIds']
+                if not living and stage.get('nonlivingSubstituteConditionId'):
+                    condition_ids = [stage['nonlivingSubstituteConditionId']]
+                for condition_id in condition_ids:
                     attach(row, dict(conditionId=condition_id, **stage_outcome),
                            elapsed_seconds=elapsed, row_index=stage_index)
                 if living:

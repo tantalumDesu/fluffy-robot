@@ -452,3 +452,13 @@ verification of the present.
   seven-color wall/sphere table, sight-gated blindness with a ×10 minutes multiplier around the
   sphere). Resolver: skip-not-refuse Hit-Die bands, automatic no-save rows, minutes dice
   multipliers. See the dated subsection in CANON-AUDIT.md. 1007 tests OK.
+
+## Fourth typing batch: the word spells and the sight-and-mind family (2026-12-04)
+
+- Seven more spells typed (143 → 150): the four word spells (caster-level-relative bands with
+  cumulative concurrent effect sets, alignment and hearing gates, home-plane banishment riders),
+  eyebite (banded concurrent effects with the after-panic shaken window), ray-of-exhaustion (the
+  already-fatigued upgrade), and scintillating-pattern (Hit-Dice pool + nonliving substitution).
+- Resolver: relative Hit-Dice bands, concurrent effect lists with per-effect roll indexing and
+  starts-after windows, nonliving substitutes, already-carried upgrades, alignment gates, outcome
+  extras on instances, and negating saves honored on band paths. 1026 tests OK.
