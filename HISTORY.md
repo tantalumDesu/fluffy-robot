@@ -479,3 +479,27 @@ verification of the present.
   source's repeated long description, plus the banishment and auto-dispel touch rows), and animal
   growth (size-change row with the exact adjustments, natural-armor enhancement, DR 10/magic,
   resistance). The prose-verified scoping list is now exhausted. 1043 tests OK.
+
+## Dispel transcription correction and the summoning wiring (2026-12-04)
+
+- Canon fix: the three sibling dispels' repeated dispel-evil wording corrected per alignment in
+  SPELLBOOK.txt (descriptions, targets, short descriptions, the self-referential exception), the
+  override scaffolding removed, and the carried spell records' targets corrected in the generator.
+  The typed rows gate each spell on its own opposed alignment; drift guards pin the fix.
+- Summoning wired: celestial-creature and fiendish-creature template records typed from
+  dnd35_templates.json (MM p31/p107) with a fail-closed overlay resolver (`apply_summon_template`),
+  and all 18 summon spells typed (164 → 182) with verbatim level lists (208 entries), template
+  references, alignment tags, aquatic flags, pixie footnotes, and the shared prose rules. 1057 tests
+  OK.
+
+## Dispel transcription correction and the summoning wiring (2026-12-04)
+
+- Canon fix: the three sibling dispels' repeated dispel-evil wording corrected per alignment in
+  SPELLBOOK.txt (descriptions, targets, short descriptions, the self-referential exception), the
+  override scaffolding removed, and the carried spell records' targets corrected in the generator.
+  The typed rows gate each spell on its own opposed alignment; drift guards pin the fix.
+- Summoning wired: celestial-creature and fiendish-creature template records typed from
+  dnd35_templates.json (MM p31/p107) with a fail-closed overlay resolver (`apply_summon_template`),
+  and all 18 summon spells typed (164 → 182) with verbatim level lists (208 entries), template
+  references, alignment tags, aquatic flags, pixie footnotes, and the shared prose rules. 1057 tests
+  OK.

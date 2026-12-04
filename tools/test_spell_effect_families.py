@@ -526,32 +526,50 @@ class MomentOfPrescienceTest(unittest.TestCase):
 
 
 class DispelAlignmentTest(unittest.TestCase):
-    """The source repeats the dispel-evil first effect verbatim in all four
-    siblings; the rows type what the prose says and note the divergence."""
+    """Each alignment dispel gates on its own opposed alignment; the canon
+    transcription that repeated the dispel-evil wording in the three sibling
+    texts was corrected on 2026-12-04."""
 
     @classmethod
     def setUpClass(cls):
         cls.spells = CORE['effects']['spellEffectsBySpellId']
 
-    def test_all_four_gate_on_evil_attackers(self):
-        for spell_id in ('dispel-chaos', 'dispel-evil', 'dispel-good', 'dispel-law'):
+    def test_each_spell_gates_on_its_own_opposed_alignment(self):
+        opposed = {'dispel-chaos': 'chaotic', 'dispel-evil': 'evil',
+                   'dispel-good': 'good', 'dispel-law': 'lawful'}
+        for spell_id, tag in opposed.items():
             rows = self.spells[spell_id]
             ac = rows[0]
             self.assertEqual((ac['statId'], ac['amount'], ac['bonusType'],
                               ac['requires'], ac['duration']),
-                             ('ac', 4, 'deflection', {'sourceAlignmentTag': 'evil'},
+                             ('ac', 4, 'deflection', {'sourceAlignmentTag': tag},
                               {'unit': 'round', 'perCasterLevel': 1}), spell_id)
-            self.assertIn('short description names the opposed', ac['sourceNote'], spell_id)
+            self.assertNotIn('sourceNote', ac, spell_id)
             banish, dispel = rows[1], rows[2]
             self.assertEqual((banish['operation'], banish['saveType'], banish['saveMode'],
                               banish['spellResistanceApplies'], banish['dischargesSpellWhenUsed'],
-                              banish['requiresSuccessfulMeleeTouchAttack']),
-                             ('banish-extraplanar', 'will', 'negates', True, True, True), spell_id)
+                              banish['requiresSuccessfulMeleeTouchAttack'],
+                              banish['excludesAlignmentTags']),
+                             ('banish-extraplanar', 'will', 'negates', True, True, True,
+                              [tag]), spell_id)
+            self.assertIn(tag, banish['targetNote'], spell_id)
             self.assertEqual((dispel['operation'], dispel['dispelsOneEnchantmentCastByTag'],
+                              dispel['dispelsOneSpellWithTag'],
                               dispel['savingThrowsAndSpellResistanceDoNotApply'],
                               dispel['spellsImmuneToDispelMagicAlsoImmune'],
                               dispel['dischargesSpellWhenUsed']),
-                             ('dispel-by-alignment', 'evil', True, True, True), spell_id)
+                             ('dispel-by-alignment', tag, tag, True, True, True), spell_id)
+            self.assertIn(tag, dispel['targetNote'], spell_id)
+
+    def test_spell_records_name_their_own_alignment(self):
+        spells = {s['id']: s for s in CORE['magic']['spells']}
+        opposed = {'dispel-chaos': 'chaotic', 'dispel-evil': 'evil',
+                   'dispel-good': 'good', 'dispel-law': 'lawful'}
+        for spell_id, tag in opposed.items():
+            record = spells[spell_id]
+            self.assertIn(f'attacks by {tag} creatures', record['longDescription'], spell_id)
+            self.assertIn(f'a touched {tag} creature', record['target']['raw'], spell_id)
+            self.assertIn(tag, record['shortDescription'], spell_id)
 
 
 class AnimalGrowthTest(unittest.TestCase):

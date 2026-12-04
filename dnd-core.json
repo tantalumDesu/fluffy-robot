@@ -83737,7 +83737,7 @@
         ],
         "file": "SPELLBOOK.txt",
         "shortDescription": "+4 bonus against attacks by chaotic creatures.",
-        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by evil creatures.\n\nSecond, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.\n\nExcept that you are surrounded by constant, blue, lawful energy, and the spell affects chaotic creatures and spells rather than evil ones.",
+        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by chaotic creatures.\n\nSecond, on making a successful melee touch attack against a chaotic creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by a chaotic creature or any one chaotic spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel chaos. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.",
         "subschool": null,
         "descriptors": [
           "Lawful"
@@ -83779,7 +83779,7 @@
           "category": "Touch"
         },
         "target": {
-          "raw": "You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object",
+          "raw": "You and a touched chaotic creature from another plane; or you and an enchantment or chaotic spell on a touched creature or object",
           "area": null,
           "effect": null
         },
@@ -84037,8 +84037,8 @@
           }
         ],
         "file": "SPELLBOOK.txt",
-        "shortDescription": "+4 bonus against attacks.",
-        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by evil creatures.\n\nSecond, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.\n\nExcept that you are surrounded by dark, wavering, unholy energy, and the spell affects good creatures and spells rather than evil ones.",
+        "shortDescription": "+4 bonus against attacks by good creatures.",
+        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by good creatures.\n\nSecond, on making a successful melee touch attack against a good creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by a good creature or any one good spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel good. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.",
         "school": "Abjuration",
         "subschool": null,
         "descriptors": [
@@ -84075,7 +84075,7 @@
           "category": "Touch"
         },
         "target": {
-          "raw": "You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object",
+          "raw": "You and a touched good creature from another plane; or you and an enchantment or good spell on a touched creature or object",
           "area": null,
           "effect": null
         },
@@ -84178,8 +84178,8 @@
           }
         ],
         "file": "SPELLBOOK.txt",
-        "shortDescription": "+4 bonus against attacks.",
-        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by evil creatures.\n\nSecond, on making a successful melee touch attack against an evil creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by an evil creature or any one evil spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel evil. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.\n\nExcept that you are surrounded by flickering, yellow, chaotic energy, and the spell affects lawful creatures and spells rather than evil ones.",
+        "shortDescription": "+4 bonus against attacks by lawful creatures.",
+        "longDescription": "Shimmering, white, holy energy surrounds you. This power has three effects.\n\nFirst, you gain a +4 deflection bonus to AC against attacks by lawful creatures.\n\nSecond, on making a successful melee touch attack against a lawful creature from another plane, you can choose to drive that creature back to its home plane. The creature can negate the effects with a successful Will save (spell resistance applies). This use discharges and ends the spell.\n\nThird, with a touch you can automatically dispel any one enchantment spell cast by a lawful creature or any one lawful spell. Exception: Spells that can’t be dispelled by dispel magic also can’t be dispelled by dispel law. Saving throws and spell resistance do not apply to this effect. This use discharges and ends the spell.",
         "school": "Abjuration",
         "subschool": null,
         "descriptors": [
@@ -84216,7 +84216,7 @@
           "category": "Touch"
         },
         "target": {
-          "raw": "You and a touched evil creature from another plane; or you and an enchantment or evil spell on a touched creature or object",
+          "raw": "You and a touched lawful creature from another plane; or you and an enchantment or lawful spell on a touched creature or object",
           "area": null,
           "effect": null
         },
@@ -177005,9 +177005,8 @@
           "bonusType": "deflection",
           "stacking": "highest-same-type",
           "requires": {
-            "sourceAlignmentTag": "evil"
+            "sourceAlignmentTag": "chaotic"
           },
-          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
           "id": "dispel-chaos:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177025,14 +177024,14 @@
           "operation": "banish-extraplanar",
           "applicationMode": "adjudicate",
           "excludesAlignmentTags": [
-            "evil"
+            "chaotic"
           ],
           "saveType": "will",
           "saveMode": "negates",
           "spellResistanceApplies": true,
           "requiresSuccessfulMeleeTouchAttack": true,
           "dischargesSpellWhenUsed": true,
-          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "targetNote": "Drive a touched chaotic creature from another plane back to its home plane.",
           "id": "dispel-chaos:2",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177049,11 +177048,11 @@
           "operation": "dispel-by-alignment",
           "applicationMode": "adjudicate",
           "dischargesSpellWhenUsed": true,
-          "dispelsOneEnchantmentCastByTag": "evil",
-          "dispelsOneSpellWithTag": "evil",
+          "dispelsOneEnchantmentCastByTag": "chaotic",
+          "dispelsOneSpellWithTag": "chaotic",
           "savingThrowsAndSpellResistanceDoNotApply": true,
           "spellsImmuneToDispelMagicAlsoImmune": true,
-          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "targetNote": "A touch automatically dispels one enchantment spell cast by a chaotic creature or one chaotic spell.",
           "id": "dispel-chaos:3",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177077,7 +177076,6 @@
           "requires": {
             "sourceAlignmentTag": "evil"
           },
-          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
           "id": "dispel-evil:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177145,9 +177143,8 @@
           "bonusType": "deflection",
           "stacking": "highest-same-type",
           "requires": {
-            "sourceAlignmentTag": "evil"
+            "sourceAlignmentTag": "good"
           },
-          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
           "id": "dispel-good:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177165,14 +177162,14 @@
           "operation": "banish-extraplanar",
           "applicationMode": "adjudicate",
           "excludesAlignmentTags": [
-            "evil"
+            "good"
           ],
           "saveType": "will",
           "saveMode": "negates",
           "spellResistanceApplies": true,
           "requiresSuccessfulMeleeTouchAttack": true,
           "dischargesSpellWhenUsed": true,
-          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "targetNote": "Drive a touched good creature from another plane back to its home plane.",
           "id": "dispel-good:2",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177189,11 +177186,11 @@
           "operation": "dispel-by-alignment",
           "applicationMode": "adjudicate",
           "dischargesSpellWhenUsed": true,
-          "dispelsOneEnchantmentCastByTag": "evil",
-          "dispelsOneSpellWithTag": "evil",
+          "dispelsOneEnchantmentCastByTag": "good",
+          "dispelsOneSpellWithTag": "good",
           "savingThrowsAndSpellResistanceDoNotApply": true,
           "spellsImmuneToDispelMagicAlsoImmune": true,
-          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "targetNote": "A touch automatically dispels one enchantment spell cast by a good creature or one good spell.",
           "id": "dispel-good:3",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177215,9 +177212,8 @@
           "bonusType": "deflection",
           "stacking": "highest-same-type",
           "requires": {
-            "sourceAlignmentTag": "evil"
+            "sourceAlignmentTag": "lawful"
           },
-          "sourceNote": "The long description repeats the dispel-evil first effect; the short description names the opposed alignment.",
           "id": "dispel-law:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177235,14 +177231,14 @@
           "operation": "banish-extraplanar",
           "applicationMode": "adjudicate",
           "excludesAlignmentTags": [
-            "evil"
+            "lawful"
           ],
           "saveType": "will",
           "saveMode": "negates",
           "spellResistanceApplies": true,
           "requiresSuccessfulMeleeTouchAttack": true,
           "dischargesSpellWhenUsed": true,
-          "targetNote": "Drive a touched evil creature from another plane back to its home plane.",
+          "targetNote": "Drive a touched lawful creature from another plane back to its home plane.",
           "id": "dispel-law:2",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177259,11 +177255,11 @@
           "operation": "dispel-by-alignment",
           "applicationMode": "adjudicate",
           "dischargesSpellWhenUsed": true,
-          "dispelsOneEnchantmentCastByTag": "evil",
-          "dispelsOneSpellWithTag": "evil",
+          "dispelsOneEnchantmentCastByTag": "lawful",
+          "dispelsOneSpellWithTag": "lawful",
           "savingThrowsAndSpellResistanceDoNotApply": true,
           "spellsImmuneToDispelMagicAlsoImmune": true,
-          "targetNote": "A touch automatically dispels one enchantment spell cast by an evil creature or one evil spell.",
+          "targetNote": "A touch automatically dispels one enchantment spell cast by a lawful creature or one lawful spell.",
           "id": "dispel-law:3",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -177377,6 +177373,1809 @@
             "heading": "Moment of Prescience"
           },
           "applicationMode": "adjudicate"
+        }
+      ],
+      "summon-monster-i": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "1": [
+              {
+                "name": "Celestial dog",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial owl",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial giant fire beetle",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial porpoise1",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Celestial badger",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial monkey",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire rat",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish raven",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous centipede, Medium",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous scorpion, Small",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish hawk",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous spider, Small",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish octopus1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish snake, Small viper",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster I",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-i:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster I"
+          }
+        }
+      ],
+      "summon-monster-ii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "2": [
+              {
+                "name": "Celestial giant bee",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial giant bombardier beetle",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial riding dog",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial eagle",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Lemure (devil)",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish squid1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish wolf",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous centipede, Large",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous scorpion, Medium",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish shark, Medium1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish monstrous spider, Medium",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish snake, Medium viper",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster II",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-ii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster II"
+          }
+        }
+      ],
+      "summon-monster-iii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "3": [
+              {
+                "name": "Celestial black bear",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial bison",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial dire badger",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial Hippogriff",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Small (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish ape",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire weasel",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Hell hound",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish snake, constrictor",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish boar",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire bat",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous centipede, Huge",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish crocodile",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dretch (demon)",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish snake, Large viper",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish wolverine",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster III",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-iii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster III"
+          }
+        }
+      ],
+      "summon-monster-iv": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "4": [
+              {
+                "name": "Archon, lantern",
+                "templateId": null,
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial giant owl",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial giant eagle",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial lion",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Mephit (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire wolf",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish giant wasp",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish giant praying mantis",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish shark, Large1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Yeth hound",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous spider, Large",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish snake, Huge viper",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Howler",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster IV",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-iv:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster IV"
+          }
+        }
+      ],
+      "summon-monster-v": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "5": [
+              {
+                "name": "Archon, hound",
+                "templateId": null,
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial brown bear",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial giant stag beetle",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial sea cat1",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Celestial griffon",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Medium (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Achaierai",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Devil, bearded",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish deinonychus",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire ape",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire boar",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish shark, Huge",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous scorpion, Large",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Shadow mastiff",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire wolverine",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish giant crocodile",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish Tiger",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster V",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-v:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster V"
+          }
+        }
+      ],
+      "summon-monster-vi": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "6": [
+              {
+                "name": "Celestial polar bear",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial orca whale1",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Bralani (eladrin)",
+                "templateId": null,
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial dire lion",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Large (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Janni (genie)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Chaos beast",
+                "templateId": null,
+                "alignmentTag": "CN",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Devil, chain",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Xill",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous centipede, Gargantuan",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish rhinoceros",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish elasmosaurus1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish monstrous spider, Huge",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish snake, giant constrictor",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster VI",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-vi:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster VI"
+          }
+        }
+      ],
+      "summon-monster-vii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "7": [
+              {
+                "name": "Celestial elephant",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Avoral (guardinal)",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial baleen whale1",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Djinni (genie)",
+                "templateId": null,
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Huge (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Invisible stalker",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Devil, bone",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish megaraptor",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous scorpion, Huge",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Babau (demon)",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish giant octopus1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish girallon",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster VII",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-vii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster VII"
+          }
+        }
+      ],
+      "summon-monster-viii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "8": [
+              {
+                "name": "Celestial dire bear",
+                "templateId": "celestial-creature",
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial cachalot whale1",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Celestial triceratops",
+                "templateId": "celestial-creature",
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Lillend",
+                "templateId": null,
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, greater (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish giant squid1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "LE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Hellcat",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous centipede, Colossal",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire tiger",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous spider, Gargantuan",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish tyrannosaurus",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Vrock (demon)",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster VIII",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-viii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster VIII"
+          }
+        }
+      ],
+      "summon-monster-ix": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "9": [
+              {
+                "name": "Couatl",
+                "templateId": null,
+                "alignmentTag": "LG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Leonal (guardinal)",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Celestial roc",
+                "templateId": "celestial-creature",
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, elder (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Devil, barbed",
+                "templateId": null,
+                "alignmentTag": "LE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish dire shark1",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Fiendish monstrous scorpion, Gargantuan",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Night hag",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Bebilith (demon)",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Fiendish monstrous spider, Colossal",
+                "templateId": "fiendish-creature",
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Hezrou (demon)",
+                "templateId": null,
+                "alignmentTag": "CE",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Monster IX",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "id": "summon-monster-ix:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Monster IX"
+          }
+        }
+      ],
+      "summon-natures-ally-i": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "1": [
+              {
+                "name": "Dire Rat",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Eagle (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Monkey (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Octopus1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Owl (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Porpoise1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, Small viper (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Wolf (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally I",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-i:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally I"
+          }
+        }
+      ],
+      "summon-natures-ally-ii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "2": [
+              {
+                "name": "Bear, black (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Crocodile (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire badger",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire bat",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Small (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Hippogriff",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Shark, Medium1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, Medium viper (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Squid1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Wolverine (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally II",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-ii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally II"
+          }
+        }
+      ],
+      "summon-natures-ally-iii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "3": [
+              {
+                "name": "Ape (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire weasel",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire wolf",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Eagle, giant [NG]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Lion",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Owl, giant [NG]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Satyr [CN; without pipes]",
+                "templateId": null,
+                "alignmentTag": "CN",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Shark, Large1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, constrictor (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, Large viper (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Thoqqua",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally III",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-iii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally III"
+          }
+        }
+      ],
+      "summon-natures-ally-iv": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "4": [
+              {
+                "name": "Arrowhawk, juvenile",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Bear, brown (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Crocodile, giant (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Deinonychus (dinosaur)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire ape",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire boar",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire wolverine",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Medium (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Salamander, flamebrother [NE]",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Sea cat1",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Shark, Huge1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, Huge viper (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Tiger (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Tojanida, juvenile1",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Unicorn [CG]",
+                "templateId": null,
+                "alignmentTag": "CG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Xorn, minor",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally IV",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-iv:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally IV"
+          }
+        }
+      ],
+      "summon-natures-ally-v": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "5": [
+              {
+                "name": "Arrowhawk, adult",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Bear, polar (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire lion",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elasmosaurus1 (dinosaur)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Large (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Griffon",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Janni (genie)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Rhinoceros (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Satyr [CN; with pipes]",
+                "templateId": null,
+                "alignmentTag": "CN",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Snake, giant constrictor (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Nixie (sprite)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Tojanida, adult1",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Whale, orca1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally V",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-v:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally V"
+          }
+        }
+      ],
+      "summon-natures-ally-vi": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "6": [
+              {
+                "name": "Dire bear",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, Huge (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elephant (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Girallon",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Megaraptor (dinosaur)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Octopus, giant1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Pixie* (sprite) [NG; no special arrows]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Salamander, average [NE]",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Whale, baleen1",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Xorn, average",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [
+            "* Can’t cast Otto’s Irresistible Dance"
+          ],
+          "sourceHeading": "Summon Nature’s Ally VI",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-vi:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally VI"
+          }
+        }
+      ],
+      "summon-natures-ally-vii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "7": [
+              {
+                "name": "Arrowhawk, elder",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Dire tiger",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Elemental, greater (any)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Djinni (genie) [NG]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Invisible stalker",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Pixie* (sprite) [NG; with sleep arrows]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Squid, giant1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Triceratops (dinosaur)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Tyrannosaurus (dinosaur)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Whale, cachalot1 (animal)",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Xorn, elder",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [
+            "* Can’t cast Otto’s Irresistible Dance"
+          ],
+          "sourceHeading": "Summon Nature’s Ally VII",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-vii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally VII"
+          }
+        }
+      ],
+      "summon-natures-ally-viii": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "8": [
+              {
+                "name": "Dire shark1",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": true
+              },
+              {
+                "name": "Roc",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Salamander, noble [NE]",
+                "templateId": null,
+                "alignmentTag": "NE",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Tojanida, elder",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [],
+          "sourceHeading": "Summon Nature’s Ally VIII",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-viii:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally VIII"
+          }
+        }
+      ],
+      "summon-natures-ally-ix": [
+        {
+          "operation": "summon-list",
+          "applicationMode": "adjudicate",
+          "levels": {
+            "9": [
+              {
+                "name": "Elemental, elder",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Grig [NG; with fiddle] (sprite)",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Pixie* (sprite) [NG; with sleep and memory loss arrows]",
+                "templateId": null,
+                "alignmentTag": "NG",
+                "aquaticOnly": false
+              },
+              {
+                "name": "Unicorn, celestial charger",
+                "templateId": null,
+                "alignmentTag": "N",
+                "aquaticOnly": false
+              }
+            ]
+          },
+          "footnotes": [
+            "* Can cast Otto’s Irresistible Dance"
+          ],
+          "sourceHeading": "Summon Nature’s Ally IX",
+          "appearsWhereDesignatedActsOnCastersTurn": true,
+          "attacksOpponentsToTheBestOfItsAbility": true,
+          "cannotSummonOrConjureAnotherCreature": true,
+          "cannotUseTeleportationOrPlanarTravel": true,
+          "requiresEnvironmentThatCanSupportThem": true,
+          "spellTakesSummonedCreatureAlignmentType": true,
+          "allCreaturesNeutralUnlessOtherwiseNoted": true,
+          "id": "summon-natures-ally-ix:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Nature’s Ally IX"
+          }
         }
       ],
       "animal-growth": [
@@ -186497,7 +188296,7 @@
         "resolution": "placement-and-turn-insertion-table-confirmed",
         "source": {
           "file": "SPELLBOOK.txt",
-          "line": 15467
+          "line": 15464
         }
       },
       "usageIndex": {
@@ -229334,7 +231133,7 @@
                 "line": 102
               },
               "spellId": "summon-monster-vi",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -230569,7 +232368,7 @@
                 "line": 285
               },
               "spellId": "summon-natures-ally-vi",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "animate-plants": {
               "name": "Animate plants",
@@ -283296,6 +285095,257 @@
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
         "paladinMountAdvancementNeedsReview": true
+      }
+    },
+    "summonTemplatesById": {
+      "celestial-creature": {
+        "name": "Celestial Creature",
+        "mmPage": "MM p31",
+        "description": "Version of corporeal living creatures associated with the Good planes; applied to any non-evil corporeal aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, plant, or vermin.",
+        "alwaysAlignment": "good",
+        "requiresCorporeal": true,
+        "requiresNotAlignment": "evil",
+        "eligibleCreatureTypes": [
+          "aberration",
+          "animal",
+          "dragon",
+          "fey",
+          "giant",
+          "humanoid",
+          "magical-beast",
+          "monstrous-humanoid",
+          "plant",
+          "vermin"
+        ],
+        "typeChange": {
+          "animal": "magical-beast",
+          "vermin": "magical-beast"
+        },
+        "otherTypesKeepOriginalType": true,
+        "extraplanarTraitOnTheMaterialPlane": true,
+        "darkvisionFeet": 60,
+        "intelligenceMinimum": 3,
+        "levelAdjustment": 2,
+        "challengeRatingByHitDice": [
+          {
+            "maxHitDice": 3,
+            "adjustment": 0
+          },
+          {
+            "minHitDice": 4,
+            "maxHitDice": 7,
+            "adjustment": 1
+          },
+          {
+            "minHitDice": 8,
+            "adjustment": 2
+          }
+        ],
+        "smite": {
+          "target": "evil",
+          "damagePerHitDice": 1,
+          "maximumDamage": 20,
+          "usesPerDay": 1,
+          "requiresDesignatedNormalMeleeAttack": true
+        },
+        "spellResistance": {
+          "perHitDice": 5,
+          "maximum": 25
+        },
+        "resistanceBands": [
+          {
+            "maxHitDice": 3,
+            "resistance": 5,
+            "energyTypes": [
+              "acid",
+              "cold",
+              "electricity"
+            ],
+            "damageReduction": null
+          },
+          {
+            "minHitDice": 4,
+            "maxHitDice": 7,
+            "resistance": 5,
+            "energyTypes": [
+              "acid",
+              "cold",
+              "electricity"
+            ],
+            "damageReduction": {
+              "amount": 5,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          },
+          {
+            "minHitDice": 8,
+            "maxHitDice": 11,
+            "resistance": 10,
+            "energyTypes": [
+              "acid",
+              "cold",
+              "electricity"
+            ],
+            "damageReduction": {
+              "amount": 5,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          },
+          {
+            "minHitDice": 12,
+            "resistance": 10,
+            "energyTypes": [
+              "acid",
+              "cold",
+              "electricity"
+            ],
+            "damageReduction": {
+              "amount": 10,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          }
+        ],
+        "naturalWeaponsCountAsMagicWhenDamageReductionPresent": true,
+        "source": {
+          "file": "dnd35_templates.json",
+          "heading": "Celestial Creature",
+          "page": "MM p31"
+        }
+      },
+      "fiendish-creature": {
+        "name": "Fiendish Creature",
+        "mmPage": "MM p107",
+        "description": "Version of corporeal living creatures associated with the Evil planes; applied to any non-good corporeal aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, ooze, plant, or vermin.",
+        "alwaysAlignment": "evil",
+        "requiresCorporeal": true,
+        "requiresNotAlignment": "good",
+        "eligibleCreatureTypes": [
+          "aberration",
+          "animal",
+          "dragon",
+          "fey",
+          "giant",
+          "humanoid",
+          "magical-beast",
+          "monstrous-humanoid",
+          "ooze",
+          "plant",
+          "vermin"
+        ],
+        "typeChange": {
+          "animal": "magical-beast",
+          "vermin": "magical-beast"
+        },
+        "otherTypesKeepOriginalType": true,
+        "extraplanarTraitOnTheMaterialPlane": true,
+        "darkvisionFeet": 60,
+        "intelligenceMinimum": 3,
+        "levelAdjustment": 2,
+        "challengeRatingByHitDice": [
+          {
+            "maxHitDice": 3,
+            "adjustment": 0
+          },
+          {
+            "minHitDice": 4,
+            "maxHitDice": 7,
+            "adjustment": 1
+          },
+          {
+            "minHitDice": 8,
+            "adjustment": 2
+          }
+        ],
+        "smite": {
+          "target": "good",
+          "damagePerHitDice": 1,
+          "maximumDamage": 20,
+          "usesPerDay": 1,
+          "requiresDesignatedNormalMeleeAttack": true
+        },
+        "spellResistance": {
+          "perHitDice": 5,
+          "maximum": 25
+        },
+        "resistanceBands": [
+          {
+            "maxHitDice": 3,
+            "resistance": 5,
+            "energyTypes": [
+              "cold",
+              "fire"
+            ],
+            "damageReduction": null
+          },
+          {
+            "minHitDice": 4,
+            "maxHitDice": 7,
+            "resistance": 10,
+            "energyTypes": [
+              "cold",
+              "fire"
+            ],
+            "damageReduction": {
+              "amount": 5,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          },
+          {
+            "minHitDice": 8,
+            "maxHitDice": 11,
+            "resistance": 15,
+            "energyTypes": [
+              "cold",
+              "fire"
+            ],
+            "damageReduction": {
+              "amount": 5,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          },
+          {
+            "minHitDice": 12,
+            "resistance": 20,
+            "energyTypes": [
+              "cold",
+              "fire"
+            ],
+            "damageReduction": {
+              "amount": 10,
+              "bypassAnyOf": [
+                [
+                  "magic"
+                ]
+              ]
+            }
+          }
+        ],
+        "naturalWeaponsCountAsMagicWhenDamageReductionPresent": true,
+        "source": {
+          "file": "dnd35_templates.json",
+          "heading": "Fiendish Creature",
+          "page": "MM p107"
+        }
       }
     },
     "familiarLossByClassId": {
@@ -343845,6 +345895,294 @@
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/moment-of-prescience/0/duration"
       },
+      "effects.spellEffectsBySpellId/summon-monster-i/summon-monster-i:1": {
+        "title": "Summon monster i:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-i/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-i/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-i/summon-monster-i:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-i/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-i/summon-monster-i:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-i/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ii/summon-monster-ii:1": {
+        "title": "Summon monster ii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-ii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ii/summon-monster-ii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ii/summon-monster-ii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iii/summon-monster-iii:1": {
+        "title": "Summon monster iii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-iii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iii/summon-monster-iii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iii/summon-monster-iii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iv/summon-monster-iv:1": {
+        "title": "Summon monster iv:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iv/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-iv/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iv/summon-monster-iv:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iv/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-iv/summon-monster-iv:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-iv/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-v/summon-monster-v:1": {
+        "title": "Summon monster v:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-v/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-v/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-v/summon-monster-v:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-v/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-v/summon-monster-v:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-v/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vi/summon-monster-vi:1": {
+        "title": "Summon monster vi:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vi/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-vi/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vi/summon-monster-vi:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vi/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vi/summon-monster-vi:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vi/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vii/summon-monster-vii:1": {
+        "title": "Summon monster vii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-vii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vii/summon-monster-vii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-vii/summon-monster-vii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-vii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-viii/summon-monster-viii:1": {
+        "title": "Summon monster viii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-viii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-viii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-viii/summon-monster-viii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-viii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-viii/summon-monster-viii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-viii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ix/summon-monster-ix:1": {
+        "title": "Summon monster ix:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ix/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-monster-ix/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ix/summon-monster-ix:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ix/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-monster-ix/summon-monster-ix:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-monster-ix/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-i/summon-natures-ally-i:1": {
+        "title": "Summon natures ally i:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-i/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-i/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-i/summon-natures-ally-i:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-i/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-i/summon-natures-ally-i:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-i/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ii/summon-natures-ally-ii:1": {
+        "title": "Summon natures ally ii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ii/summon-natures-ally-ii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ii/summon-natures-ally-ii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iii/summon-natures-ally-iii:1": {
+        "title": "Summon natures ally iii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iii/summon-natures-ally-iii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iii/summon-natures-ally-iii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iv/summon-natures-ally-iv:1": {
+        "title": "Summon natures ally iv:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iv/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iv/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iv/summon-natures-ally-iv:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iv/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-iv/summon-natures-ally-iv:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-iv/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-v/summon-natures-ally-v:1": {
+        "title": "Summon natures ally v:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-v/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-v/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-v/summon-natures-ally-v:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-v/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-v/summon-natures-ally-v:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-v/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vi/summon-natures-ally-vi:1": {
+        "title": "Summon natures ally vi:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vi/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vi/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vi/summon-natures-ally-vi:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vi/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vi/summon-natures-ally-vi:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vi/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vii/summon-natures-ally-vii:1": {
+        "title": "Summon natures ally vii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vii/summon-natures-ally-vii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-vii/summon-natures-ally-vii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-vii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-viii/summon-natures-ally-viii:1": {
+        "title": "Summon natures ally viii:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-viii/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-viii/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-viii/summon-natures-ally-viii:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-viii/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-viii/summon-natures-ally-viii:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-viii/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ix/summon-natures-ally-ix:1": {
+        "title": "Summon natures ally ix:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ix/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ix/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ix/summon-natures-ally-ix:1/levels": {
+        "title": "Levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ix/0/levels"
+      },
+      "effects.spellEffectsBySpellId/summon-natures-ally-ix/summon-natures-ally-ix:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-natures-ally-ix/0/duration"
+      },
       "effects.spellEffectsBySpellId/animal-growth/animal-growth:1": {
         "title": "Animal growth:1",
         "kind": "reference",
@@ -392951,6 +395289,55 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/worg/roleFlagsSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/worg/roleFlagsSource/file"
+      },
+      "companions.summonTemplatesById": {
+        "title": "Companions.summon templates by id",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById"
+      },
+      "companions.summonTemplatesById/celestial-creature": {
+        "title": "Celestial Creature",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/celestial-creature",
+        "textPath": "/companions/summonTemplatesById/celestial-creature/description",
+        "sourcePath": "/companions/summonTemplatesById/celestial-creature/source"
+      },
+      "companions.summonTemplatesById/celestial-creature/typeChange": {
+        "title": "Type change",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/celestial-creature/typeChange"
+      },
+      "companions.summonTemplatesById/celestial-creature/smite": {
+        "title": "Smite",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/celestial-creature/smite"
+      },
+      "companions.summonTemplatesById/celestial-creature/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/celestial-creature/spellResistance"
+      },
+      "companions.summonTemplatesById/fiendish-creature": {
+        "title": "Fiendish Creature",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/fiendish-creature",
+        "textPath": "/companions/summonTemplatesById/fiendish-creature/description",
+        "sourcePath": "/companions/summonTemplatesById/fiendish-creature/source"
+      },
+      "companions.summonTemplatesById/fiendish-creature/typeChange": {
+        "title": "Type change",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/fiendish-creature/typeChange"
+      },
+      "companions.summonTemplatesById/fiendish-creature/smite": {
+        "title": "Smite",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/fiendish-creature/smite"
+      },
+      "companions.summonTemplatesById/fiendish-creature/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/companions/summonTemplatesById/fiendish-creature/spellResistance"
       },
       "companions.familiarLossByClassId": {
         "title": "Companions.familiar loss by class id",

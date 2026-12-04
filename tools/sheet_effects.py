@@ -1,6 +1,11 @@
 """Source-backed effects and a resolver for numeric sheet modifiers."""
 import re
 
+try:
+    from . import summon_lists
+except ImportError:  # pragma: no cover - direct execution
+    import summon_lists
+
 # The bonus-type vocabulary with its stacking and touch-AC semantics. organize_core
 # publishes this catalog into core mechanics (bonusTypesById); the resolver reads
 # core's copy when threaded through, falling back to this definition for direct calls.
@@ -1187,30 +1192,29 @@ def catalogs(spells, feats, skills):
         targetNote='A clever recipient can subvert some instructions.')],
         duration={'unit': 'day', 'perCasterLevel': 1})
 
-    # The alignment dispels: the source's long description repeats the
-    # dispel-evil first effect verbatim in all four siblings ("evil
-    # creatures"), so all four rows gate on evil attackers; the short
-    # descriptions diverge (chaotic/good/lawful) and are recorded, not
-    # substituted. Canon: SPELLBOOK.txt.
-    for key in ('dispel-chaos', 'dispel-evil', 'dispel-good', 'dispel-law'):
+    # The alignment dispels: each spell gates on its own opposed alignment
+    # (the transcription error that repeated the dispel-evil wording in the
+    # three sibling texts was corrected in the canon on 2026-12-04).
+    # Canon: SPELLBOOK.txt.
+    dispel_opposed = {'dispel-chaos': 'chaotic', 'dispel-evil': 'evil',
+                      'dispel-good': 'good', 'dispel-law': 'lawful'}
+    ARTICLE = {'chaotic': 'a', 'evil': 'an', 'good': 'a', 'lawful': 'a'}
+    for key, tag in dispel_opposed.items():
         spell(key, duration={'unit': 'round', 'perCasterLevel': 1}, effects=[modifier('ac', 4, 'deflection',
-                             requires={'sourceAlignmentTag': 'evil'},
-                             sourceNote='The long description repeats the dispel-evil first '
-                                        'effect; the short description names the opposed '
-                                        'alignment.'),
+                             requires={'sourceAlignmentTag': tag}),
                     dict(operation='banish-extraplanar', applicationMode='adjudicate',
-                         excludesAlignmentTags=['evil'], saveType='will', saveMode='negates',
+                         excludesAlignmentTags=[tag], saveType='will', saveMode='negates',
                          spellResistanceApplies=True, requiresSuccessfulMeleeTouchAttack=True,
                          dischargesSpellWhenUsed=True,
-                         targetNote='Drive a touched evil creature from another plane back to its '
-                                    'home plane.'),
+                         targetNote=f'Drive a touched {tag} creature from another plane back to '
+                                    'its home plane.'),
                     dict(operation='dispel-by-alignment', applicationMode='adjudicate',
                          dischargesSpellWhenUsed=True,
-                         dispelsOneEnchantmentCastByTag='evil', dispelsOneSpellWithTag='evil',
+                         dispelsOneEnchantmentCastByTag=tag, dispelsOneSpellWithTag=tag,
                          savingThrowsAndSpellResistanceDoNotApply=True,
                          spellsImmuneToDispelMagicAlsoImmune=True,
-                         targetNote='A touch automatically dispels one enchantment spell cast by '
-                                    'an evil creature or one evil spell.')])
+                         targetNote=f'A touch automatically dispels one enchantment spell cast by '
+                                    f'{ARTICLE[tag]} {tag} creature or one {tag} spell.')])
     # Foresight: the sixth sense never leaves the caster surprised or
     # flat-footed, and the +2 insight bonuses to AC and Reflex saves are lost
     # whenever a Dexterity bonus to AC would be lost. Cast on another creature
@@ -1240,6 +1244,19 @@ def catalogs(spells, feats, skills):
                                             noActionToActivate=True,
                                             chosenBeforeTheRoll=True,
                                             onlyOneActiveAtATime=True)])
+    # The summon lists: each spell's level list verbatim from the corpus
+    # (names, template references, alignment tags, aquatic-only flags), with
+    # the shared prose rules and the nature's-ally pixie footnotes on the
+    # rows. Canon: SPELLBOOK.txt; creature blocks resolve through
+    # companions.creaturesById as they are transcribed.
+    summon_lists_data = summon_lists.catalog()
+    for key, data in summon_lists_data.items():
+        row = dict(operation='summon-list', applicationMode='adjudicate',
+                   levels=data['levels'], footnotes=data['footnotes'],
+                   sourceHeading=data['source']['heading'], **data['rules'])
+        if 'allCreaturesNeutralUnlessOtherwiseNoted' in data:
+            row['allCreaturesNeutralUnlessOtherwiseNoted'] = True
+        spell(key, [row])
     # Animal growth: a one-step size change with the prose's exact ability
     # adjustments (the +4 Constitution delivers its two extra hit points per
     # Hit Die through the normal Constitution math), natural-armor

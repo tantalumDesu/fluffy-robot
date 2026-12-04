@@ -1629,6 +1629,49 @@ Recorded, not changed: the dispels' banishment and auto-dispel rows carry the to
 touch-attack arithmetic (the caller rolls melee touch attacks as it does for every touch spell), and
 foresight's warning communication is never modeled — only recorded.
 
+### Dispel transcription correction and the summoning wiring (2026-12-04)
+
+**Transcription correction.** The transcription error that repeated the dispel-evil wording in the
+long descriptions, targets, and (for dispel good and dispel law) short descriptions of the three
+sibling dispels is fixed in the canon: each spell's text now names its own opposed alignment
+(chaotic, good, lawful), the self-referential dispel-magic exception names the spell itself, the
+override paragraphs and the target/override field notes are gone, and the carried spell records'
+target fields are corrected per spell in the generator (the metadata fields are carried-forward base
+data, so the correction lives beside the spell loop with a dated comment). The typed rows now gate
+each spell on its own opposed alignment, and drift guards pin every fixed field against the source
+text.
+
+**Summoning wiring.** The summon machinery is in place for the transcribed stat blocks to plug into:
+
+- `companions.summonTemplatesById` types the **celestial-creature** and **fiendish-creature**
+  templates from the normalized standalone catalogue (MM p31 / p107): the forced alignment axis and
+  the good/evil eligibility mirror, animals and vermin becoming magical beasts while other types
+  keep theirs, the extraplanar-on-the-Material-Plane trait, darkvision 60, the Intelligence minimum
+  of 3, the +2 level adjustment, the CR bands (+1 at 4–7 Hit Dice, +2 at 8+), the once-per-day smite
+  (+Hit Dice damage, maximum +20), spell resistance HD + 5 (maximum 25), the Hit-Dice-banded energy
+  resistance and damage reduction tables (celestial 5/5/10/10 against acid, cold, and electricity;
+  fiendish 5/10/15/20 against cold and fire; DR 5/magic from 4 Hit Dice and 10/magic from 12), and
+  the natural-weapons-count-as-magic rider.
+- `tools.summon_templates.apply_summon_template` layers a template over a base creature block: it
+  reads the creature type and Hit Dice from the block, refuses non-eligible types and unreadable
+  blocks outright, selects the band, and returns an overlay that keeps the base creature untouched —
+  type change, forced alignment (the law/chaos half supplied by the caller, defaulting to neutral),
+  darkvision, the Intelligence floor (a mindless base reaches 3), band resistance and damage
+  reduction, spell resistance, the smite record with its per-Hit-Dice damage, and the level
+  adjustment and CR band as recorded data.
+- All **18 summon spells** are now typed (164 → 182) with `summon-list` rows carrying their level
+  lists verbatim from the corpus — every entry with its name string, template reference, alignment
+  tag (the tab column on the summon monster lists; the bracketed tags elsewhere, defaulting to
+  neutral per the nature's-ally prose), and aquatic-only flag — plus the three pixie dance footnotes
+  as row-level footnotes and the shared prose rules (appears where designated and acts on the
+  caster's turn, attacks to the best of its ability, cannot summon or conjure, no teleportation or
+  planar travel, needs a supporting environment, the spell takes the summoned creature's alignment
+  type).
+
+Recorded, not changed: the lists reference creatures by their corpus names — name-to-block
+resolution lands as the remaining stat blocks are transcribed, and the list rows carry no count or
+level-swap arithmetic the corpus text does not state.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

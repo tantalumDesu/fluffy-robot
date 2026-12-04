@@ -29,6 +29,7 @@ if __package__:
     from .source_text import normalized, spell_sources
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
+    from . import summon_templates
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -70,6 +71,7 @@ else:
     from source_text import normalized, spell_sources
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
+    import summon_templates
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -1581,6 +1583,17 @@ def build(old):
                 del spell[alias]
         if spell['file'] == 'SPELLBOOK.txt':
             spell['shortDescription'], spell['longDescription'] = source_spells[normalized(spell['name'])]
+        # Transcription fix (2026-12-04): the pre-generator spell records for
+        # dispel chaos, dispel good, and dispel law carried the dispel-evil
+        # target verbatim ("a touched evil creature", "an evil spell"). The
+        # prose and each spell's descriptor name its own opposed alignment, so
+        # the carried target is corrected per spell here.
+        dispel_opposed = {'dispel-chaos': 'chaotic', 'dispel-good': 'good', 'dispel-law': 'lawful'}
+        if spell['id'] in dispel_opposed:
+            word = dispel_opposed[spell['id']]
+            spell['target'] = dict(spell['target'], raw=(
+                f'You and a touched {word} creature from another plane; or you and an '
+                f'enchantment or {word} spell on a touched creature or object'))
         if attack := spell_attack_profile(spell):
             spell['attackProfile'] = attack
         else:
@@ -2038,6 +2051,7 @@ def build(old):
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
+                            'summonTemplatesById': summon_templates.catalog(),
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

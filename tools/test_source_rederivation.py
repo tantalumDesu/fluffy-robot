@@ -299,3 +299,38 @@ class SharedRulesAnchorTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DispelAlignmentTranscriptionFixTest(unittest.TestCase):
+    """2026-12-04 transcription fix: the three sibling dispels repeated the
+    dispel-evil wording in their long descriptions and targets; the canon now
+    names each spell's own opposed alignment, and the override scaffolding is
+    gone."""
+
+    def setUp(self):
+        self.spells = {s['name']: s for s in json.load(open(PATH))['magic']['spells']}
+
+    def test_long_descriptions_name_their_own_opposed_alignment(self):
+        article = {'chaotic': 'a', 'evil': 'an', 'good': 'a', 'lawful': 'a'}
+        opposed = {'Dispel Chaos': 'chaotic', 'Dispel Evil': 'evil',
+                   'Dispel Good': 'good', 'Dispel Law': 'lawful'}
+        for name, tag in opposed.items():
+            desc = self.spells[name]['longDescription'].replace('\u2019', "'")
+            self.assertIn(f'attacks by {tag} creatures', desc, name)
+            self.assertIn(f'attack against {article[tag]} {tag} creature from another plane',
+                          desc, name)
+            self.assertIn(f'cast by {article[tag]} {tag} creature or any one {tag} spell',
+                          desc, name)
+            self.assertIn(f"can't be dispelled by dispel {name.split()[-1].lower()}", desc, name)
+            if name != 'Dispel Evil':
+                self.assertNotIn('evil creatures', desc, name)
+            self.assertNotIn('Except that you are surrounded by', desc, name)
+
+    def test_targets_and_short_descriptions_carry_the_alignment(self):
+        opposed = {'Dispel Chaos': 'chaotic', 'Dispel Evil': 'evil',
+                   'Dispel Good': 'good', 'Dispel Law': 'lawful'}
+        for name, tag in opposed.items():
+            record = self.spells[name]
+            self.assertIn(f'a touched {tag} creature', record['target']['raw'], name)
+            self.assertIn(f'or {tag} spell on a touched creature', record['target']['raw'], name)
+            self.assertIn(f'attacks by {tag} creatures', record['shortDescription'], name)
