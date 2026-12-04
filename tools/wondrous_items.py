@@ -156,6 +156,138 @@ def link_wondrous(catalogue, items, lines, source, slug):
                                           'eyes when confronted by a creature with a gaze attack; a light '
                                           'or continual flame spell cast directly on it blinds it for '
                                           '1d3 minutes and a daylight spell for 2d4 minutes.')
+        elif section == 'cloak-of-the-manta-ray':
+            # Canon: in salt water the cloak adheres and the wearer becomes
+            # nearly identical to a manta ray (as the polymorph spell, except
+            # that it allows only manta ray form), gaining a +3 natural armor
+            # bonus, the ability to breathe underwater, and a swim speed of 60
+            # feet. The salt-water activation and the missing manta-ray bite
+            # are recorded, not simulated.
+            if ('as the polymorph spell, except that it allows only manta ray form' not in description
+                    or '+3 natural armor bonus' not in description
+                    or 'the ability to breathe underwater' not in description
+                    or 'a swim speed of 60 feet' not in description):
+                raise ValueError('Cloak of the manta ray source changed')
+            item['allowedSlotIds'] = ['shoulders']
+            item['useCondition'] = ('The cloak activates when the wearer enters salt water; the '
+                                    'powers apply while it adheres.')
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=modifier('natural-armor', 3, 'natural-armor',
+                                                id=f'{item_id}:natural-armor')))
+            item['itemGrants'].append(dict(
+                scope='worn', modifier=dict(operation='adaptation', waterBreathing=True,
+                                            swimSpeedFt=60, spellLikeComparableTo='polymorph',
+                                            spellLikeException='allows only manta ray form',
+                                            activatesInSaltWater=True, id=f'{item_id}:water')))
+            item['unwiredAbilityText'] = ('The cloak does not enable the manta ray’s bite; its tail '
+                                          'spine strikes at opponents behind the wearer for 1d6 '
+                                          'points of damage in addition to any other attacks, using '
+                                          'the highest melee attack bonus — an extra-attack rule no '
+                                          'sheet vocabulary covers. The wearer can release his arms '
+                                          'from the cloak without sacrificing underwater movement.')
+            item['resolution'] = 'supported-workflow'
+        elif section == 'boots-of-the-winterlands':
+            # Canon: travel across snow at normal speed leaving no tracks,
+            # across slippery ice at normal speed without falling (horizontal
+            # surfaces only), and warmth as if affected by an endure elements
+            # spell — travel conditions and a spell comparison, not speed
+            # grants, so they surface as adaptation facts.
+            if ('travel across snow at his normal speed, leaving no tracks' not in description
+                    or 'travel at normal speed across the most slippery ice' not in description
+                    or 'horizontal surfaces only, not vertical or sharply slanted ones' not in description
+                    or 'as if he were affected by an endure elements spell' not in description):
+                raise ValueError('Boots of the winterlands source changed')
+            item['allowedSlotIds'] = ['feet']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='adaptation',
+                                            snowTravelNormalSpeed=True, leavesNoTracks=True,
+                                            iceTravelNormalSpeed=True,
+                                            iceHorizontalSurfacesOnly=True,
+                                            warmthSpellLikeComparableTo='endure-elements',
+                                            id=f'{item_id}:winterlands')))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'necklace-of-adaptation':
+            # Canon: a shell of fresh air — immune to all harmful vapors and
+            # gases (cloudkill and stinking cloud effects, inhaled poisons) and
+            # able to breathe even underwater or in a vacuum.
+            if ('shell of fresh air' not in description
+                    or 'immune to all harmful vapors and gases' not in description
+                    or 'inhaled poisons' not in description
+                    or 'allowing him to breathe, even underwater or in a vacuum' not in description):
+                raise ValueError('Necklace of adaptation source changed')
+            item['allowedSlotIds'] = ['throat']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='adaptation', freshAirShell=True,
+                                            vaporGasImmunity=True,
+                                            vaporGasExamples=['cloudkill', 'stinking-cloud',
+                                                              'inhaled-poisons'],
+                                            waterBreathing=True, vacuumBreathing=True,
+                                            id=f'{item_id}:fresh-air')))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'mantle-of-spell-resistance':
+            if 'grants the wearer spell resistance 21' not in description:
+                raise ValueError('Mantle of spell resistance source changed')
+            item['allowedSlotIds'] = ['body']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='spell-resistance', amount=21,
+                                            id=f'{item_id}:sr')))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'scarab-of-protection':
+            # SR 20 rides the same vocabulary; the absorption pool is a fact,
+            # not an interception mechanic. The powers sit in the paragraph
+            # after the heading.
+            after = headings[section][0]
+            powers = next((text[j] for j in range(after, len(text))
+                           if 'gains spell resistance 20' in text[j]), '')
+            if ('gains spell resistance 20' not in powers
+                    or 'absorb energy-draining attacks, death effects, and negative energy effects' not in powers
+                    or 'Upon absorbing twelve such attacks' not in powers):
+                raise ValueError('Scarab of protection source changed')
+            item['allowedSlotIds'] = ['throat']
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', modifier=dict(operation='spell-resistance', amount=20,
+                                            id=f'{item_id}:sr')))
+            item['scarabProfile'] = dict(
+                absorptionPool=12,
+                absorbs=['energy-draining-attacks', 'death-effects', 'negative-energy-effects'],
+                destroyedWhenPoolExhausted=True,
+                inscriptionAfterHeldOneRound=True,
+                absorptionResolution='caller-adjudicated',
+                source=source(PROSE, line=headings[section][0]))
+            item['resolution'] = 'supported-workflow'
+        elif section in ('circlet-of-blasting-minor', 'circlet-of-blasting-major'):
+            # On command, a searing-light blast once per day; damage resolves
+            # caller-side like every untyped damage spell, and the daily
+            # counter rides the command-word engine's daily_limit.
+            minor = section == 'circlet-of-blasting-minor'
+            if minor:
+                if 'projects a blast of searing light (3d8 points of damage) once per day' not in description:
+                    raise ValueError('Circlet of blasting minor source changed')
+            elif 'projects a blast of searing light (5d8 maximized for 40 points of damage) once per day' not in description:
+                raise ValueError('Circlet of blasting major source changed')
+            item['allowedSlotIds'] = ['head']
+            item['blastProfile'] = dict(
+                damageDice='5d8' if not minor else '3d8',
+                **({'maximized': True, 'totalDamage': 40} if not minor else {}),
+                comparableTo='searing-light', oncePerDay=True,
+                damageResolution='caller-adjudicated',
+                source=source(PROSE, line=headings[section][0]))
+            item['resolution'] = 'supported-workflow'
+        elif section == 'boots-winged':
+            # Canon: on command the boots sprout wings and the wearer flies
+            # without maintaining concentration, as if affected by a fly
+            # spell — three flights per day, up to 5 minutes per flight. The
+            # fly effect is typed, so the timed power applies the catalog
+            # spell facts; the activation action is not transcribed and stays
+            # caller-confirmed.
+            if ('let the wearer fly, without having to maintain concentration, as if affected by a fly spell' not in description
+                    or 'He can fly three times day for up to 5 minutes per flight' not in description):
+                raise ValueError('Winged boots source changed')
+            item['allowedSlotIds'] = ['feet']
+            item['timedPower'] = dict(spellId='fly', unit='minute', usesPerDay=3,
+                                      maxDurationPerUse=5, noConcentrationRequired=True,
+                                      spellLikeComparableTo='fly', activation='caller-confirmed')
+            item['resolution'] = 'supported-workflow'
         elif section == 'pearl-of-the-sirines':
             # Canon: the possessor can breathe in water as if in clean fresh
             # air (a continuous spell-like power comparable to water
@@ -475,8 +607,14 @@ def link_wondrous(catalogue, items, lines, source, slug):
             item['pearlProfile'] = profile
             item['resolution'] = 'supported-workflow'
         elif section == 'boots-of-speed':
-            item['timedPower'] = dict(spellId='haste', action='free', budget=dict(unit='round', amount=10, per='day'),
-                                      consecutiveRequired=False, resolution='reference-only')
+            # Canon: as a free action the wearer clicks her heels and is
+            # affected by haste for up to 10 rounds per day, not necessarily
+            # consecutive. The haste effect is typed; the timed-power
+            # transaction applies the catalog spell facts against the pool.
+            item['timedPower'] = dict(spellId='haste', action='free',
+                                      budget=dict(unit='round', amount=10, per='day'),
+                                      consecutiveRequired=False)
+            item['resolution'] = 'supported-workflow'
         elif section == 'talisman-of-the-sphere':
             line = headings[section][0]
             continuation = text[line + 1]

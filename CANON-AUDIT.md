@@ -1431,8 +1431,19 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    robe of useful items (`patchProfile`: twelve standard patches, ten mapping to exact catalog
    items; `detach_patch` spawns the real item into the wearer's inventory; the special mirror and
    rolled extras stay caller-adjudicated). The efficient quiver records its three count-limited
-   compartments in a `containerProfile` but stays reference-only with the other containers. 181
-   reference-only wondrous items remain, each with a recorded reason or a per-family design need.
+   compartments in a `containerProfile` but stays reference-only with the other containers. **A
+   correction and a seventh slice landed 2026-12-04:** the pearl of the sirines is typed per its
+   prose reading — the no-hindrance sentence is a typed check exemption (`underwaterChecksExempt`),
+   the swim speed is a typed fact, and the entry is comparable to water breathing rather than left
+   reference-only for lack of vocabulary. The same reading types the spell-equivalence family that
+   followed (pinned by `tools/test_wondrous_timed_powers.py`): boots of speed and boots, winged
+   through a generic timed-power transaction applying the typed haste and fly effect sets against
+   their stated budgets (pooled 10 rounds/day; three flights of up to 5 minutes), cloak of the manta
+   ray (polymorph-exception plus natural armor and water adaptation), mantle of spell resistance (SR
+   21), scarab of protection (SR 20 plus a twelve-absorption profile), circlets of blasting
+   (searing-light blast profiles), boots of the winterlands and the necklace of adaptation
+   (adaptation facts). 171 reference-only wondrous items remain, each with a recorded reason or a
+   per-family design need.
 6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
    caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
    spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers

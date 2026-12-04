@@ -609,13 +609,108 @@ def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, atte
     return updated, slots_out, spent, receipt
 
 
+def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                             duration, day_id, confirmed_action, rage_state=None):
+    """Activate a timed spell-equivalent power against its daily budget.
+
+    Canon: boots of speed — as a free action the wearer clicks her heels and
+    is affected by haste for up to 10 rounds per day, not necessarily
+    consecutive (a pooled round budget). Boots, winged — on command the
+    wearer flies without maintaining concentration as if affected by a fly
+    spell, three times per day for up to 5 minutes per flight (per-use
+    capped). The spell effects are typed (haste, fly), so activation applies
+    the catalog spell facts until expiry; the caller tracks the active effect
+    and passes it to the sheet via active_wondrous_effects. The activation
+    action follows the prose where the item states one (boots of speed: free)
+    and is caller-confirmed otherwise; command-word-activated items are
+    blocked while raging.
+    """
+    from .game_time import expiry_at
+    from .item_command_word import _rage_blocks_activation
+
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the wearer’s turn')
+    if type(day_id) is not int or day_id < 0:
+        raise ValueError('Use an explicit campaign day number')
+    if type(duration) is not int or duration < 1:
+        raise ValueError('Confirm a positive activation duration in the item’s own unit')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('timedPower')
+    if not profile:
+        raise ValueError('A supported timed power is required')
+    if profile['spellId'] not in core['effects']['spellEffectsBySpellId']:
+        raise ValueError('The compared spell has no typed effects')
+    allowed = definition.get('allowedSlotIds')
+    worn = any(e['instanceId'] == instance_id
+               and (allowed is None or e.get('slotId') in allowed) for e in equipment_for(inventory, actor_id))
+    if not worn:
+        raise ValueError('The item must be worn to activate its power')
+    if _rage_blocks_activation(core, rage_state):
+        raise ValueError('Activation is blocked while raging')
+    if profile.get('action'):
+        if confirmed_action != profile['action']:
+            raise ValueError(f'The prose activation is a {profile["action"]} action')
+    elif confirmed_action not in ('free', 'swift', 'move', 'standard', 'full-round'):
+        raise ValueError('Confirm the action spent activating the power')
+    usage = dict(item['state'].get('timedPowerUsage') or {})
+    if usage and day_id < usage.get('dayId', day_id):
+        raise ValueError('The timed power usage day cannot move backwards')
+    if usage.get('dayId') != day_id:
+        usage = dict(dayId=day_id, consumed=0, uses=0)
+    if profile.get('budget'):
+        budget = profile['budget']
+        remaining = budget['amount'] - usage.get('consumed', 0)
+        if duration > remaining:
+            raise ValueError(f'Only {remaining} {budget["unit"]} remain in the daily budget')
+    else:
+        if duration > profile['maxDurationPerUse']:
+            raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
+                             f'{profile["unit"]}')
+        if usage.get('uses', 0) >= profile['usesPerDay']:
+            raise ValueError('The timed power has no daily uses remaining')
+    clock = encounter_clock(encounter)
+    expiry = expiry_at(clock, profile.get('unit', profile.get('budget', {}).get('unit')), duration)
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'] = dict(
+        dayId=day_id, consumed=usage.get('consumed', 0) + duration,
+        uses=usage.get('uses', 0) + 1)
+    effect = dict(itemId=item['itemId'], itemInstanceId=instance_id, activationId=attempt_id,
+                  recipientId=actor_id, expiry=expiry, spellId=profile['spellId'])
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   spellId=profile['spellId'], unit=profile.get('unit', profile.get('budget', {}).get('unit')),
+                   duration=duration, expiry=expiry,
+                   usage=updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'],
+                   noConcentrationRequired=profile.get('noConcentrationRequired', False),
+                   status='activated')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, effect, receipt
+
+
 def active_wondrous_effects(core, effects, actor_id, clock):
-    """Resolve active item-owned modifiers for the existing sheet effect input."""
+    """Resolve active item-owned effects for the existing sheet effect input.
+
+    Timed doses carry a single modifier; timed powers apply the compared
+    spell's full typed effect set (haste's bonuses, the fly spell's aerial
+    movement mode) until the recorded expiry.
+    """
     from .game_time import expired
 
     items = core['inventory']['itemsById']
-    return [(items[e['itemId']]['timedDose']['modifier'], {'itemInstanceId': e['itemInstanceId']})
-            for e in effects if e['recipientId'] == actor_id and not expired(e['expiry'], clock)]
+    result = []
+    for e in effects:
+        if e['recipientId'] != actor_id or expired(e['expiry'], clock):
+            continue
+        definition = items[e['itemId']]
+        if 'timedDose' in definition:
+            result.append((definition['timedDose']['modifier'], {'itemInstanceId': e['itemInstanceId']}))
+        elif 'timedPower' in definition:
+            for effect in core['effects']['spellEffectsBySpellId'][e['spellId']]:
+                result.append((effect, {'itemInstanceId': e['itemInstanceId']}))
+    return result
 
 
 def study_wondrous_book(core, inventory, actor_id, instance_id, *, start_seconds, end_seconds):

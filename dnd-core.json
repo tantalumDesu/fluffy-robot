@@ -218137,12 +218137,29 @@
         "name": "Boots of the winterlands",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 141
         },
-        "descriptionFamilyId": "boots-of-the-winterlands"
+        "descriptionFamilyId": "boots-of-the-winterlands",
+        "allowedSlotIds": [
+          "feet"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "adaptation",
+              "snowTravelNormalSpeed": true,
+              "leavesNoTracks": true,
+              "iceTravelNormalSpeed": true,
+              "iceHorizontalSurfacesOnly": true,
+              "warmthSpellLikeComparableTo": "endure-elements",
+              "id": "magic:wondrous:boots-of-the-winterlands:winterlands"
+            }
+          }
+        ]
       },
       "magic:wondrous:candle-of-truth": {
         "id": "magic:wondrous:candle-of-truth",
@@ -219293,12 +219310,25 @@
         "name": "Circlet of blasting, minor",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 240
         },
-        "descriptionFamilyId": "circlet-of-blasting-minor"
+        "descriptionFamilyId": "circlet-of-blasting-minor",
+        "allowedSlotIds": [
+          "head"
+        ],
+        "blastProfile": {
+          "damageDice": "3d8",
+          "comparableTo": "searing-light",
+          "oncePerDay": true,
+          "damageResolution": "caller-adjudicated",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 240
+          }
+        }
       },
       "magic:wondrous:horn-of-goodness-evil": {
         "id": "magic:wondrous:horn-of-goodness-evil",
@@ -219393,12 +219423,42 @@
         "name": "Cloak of the manta ray",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 282
         },
-        "descriptionFamilyId": "cloak-of-the-manta-ray"
+        "descriptionFamilyId": "cloak-of-the-manta-ray",
+        "allowedSlotIds": [
+          "shoulders"
+        ],
+        "useCondition": "The cloak activates when the wearer enters salt water; the powers apply while it adheres.",
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "natural-armor",
+              "amount": 3,
+              "bonusType": "natural-armor",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:cloak-of-the-manta-ray:natural-armor"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "adaptation",
+              "waterBreathing": true,
+              "swimSpeedFt": 60,
+              "spellLikeComparableTo": "polymorph",
+              "spellLikeException": "allows only manta ray form",
+              "activatesInSaltWater": true,
+              "id": "magic:wondrous:cloak-of-the-manta-ray:water"
+            }
+          }
+        ],
+        "unwiredAbilityText": "The cloak does not enable the manta ray’s bite; its tail spine strikes at opponents behind the wearer for 1d6 points of damage in addition to any other attacks, using the highest melee attack bonus — an extra-attack rule no sheet vocabulary covers. The wearer can release his arms from the cloak without sacrificing underwater movement."
       },
       "magic:wondrous:bottle-of-air": {
         "id": "magic:wondrous:bottle-of-air",
@@ -219911,12 +219971,33 @@
         "name": "Necklace of adaptation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 902
         },
-        "descriptionFamilyId": "necklace-of-adaptation"
+        "descriptionFamilyId": "necklace-of-adaptation",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "adaptation",
+              "freshAirShell": true,
+              "vaporGasImmunity": true,
+              "vaporGasExamples": [
+                "cloudkill",
+                "stinking-cloud",
+                "inhaled-poisons"
+              ],
+              "waterBreathing": true,
+              "vacuumBreathing": true,
+              "id": "magic:wondrous:necklace-of-adaptation:fresh-air"
+            }
+          }
+        ]
       },
       "magic:wondrous:pearl-of-power-3rd-level-spell": {
         "id": "magic:wondrous:pearl-of-power-3rd-level-spell",
@@ -220127,7 +220208,7 @@
         "name": "Boots of speed",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 129
@@ -220141,8 +220222,7 @@
             "amount": 10,
             "per": "day"
           },
-          "consecutiveRequired": false,
-          "resolution": "reference-only"
+          "consecutiveRequired": false
         }
       },
       "magic:wondrous:goggles-of-night": {
@@ -220419,12 +220499,24 @@
         "name": "Boots, winged",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 145
         },
-        "descriptionFamilyId": "boots-winged"
+        "descriptionFamilyId": "boots-winged",
+        "allowedSlotIds": [
+          "feet"
+        ],
+        "timedPower": {
+          "spellId": "fly",
+          "unit": "minute",
+          "usesPerDay": 3,
+          "maxDurationPerUse": 5,
+          "noConcentrationRequired": true,
+          "spellLikeComparableTo": "fly",
+          "activation": "caller-confirmed"
+        }
       },
       "magic:wondrous:bracers-of-armor-4": {
         "id": "magic:wondrous:bracers-of-armor-4",
@@ -220895,12 +220987,27 @@
         "name": "Circlet of blasting, major",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 244
         },
-        "descriptionFamilyId": "circlet-of-blasting-major"
+        "descriptionFamilyId": "circlet-of-blasting-major",
+        "allowedSlotIds": [
+          "head"
+        ],
+        "blastProfile": {
+          "damageDice": "5d8",
+          "maximized": true,
+          "totalDamage": 40,
+          "comparableTo": "searing-light",
+          "oncePerDay": true,
+          "damageResolution": "caller-adjudicated",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 244
+          }
+        }
       },
       "magic:wondrous:amulet-of-mighty-fists-2": {
         "id": "magic:wondrous:amulet-of-mighty-fists-2",
@@ -221834,12 +221941,40 @@
         "name": "Scarab of protection",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1101
         },
-        "descriptionFamilyId": "scarab-of-protection"
+        "descriptionFamilyId": "scarab-of-protection",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-resistance",
+              "amount": 20,
+              "id": "magic:wondrous:scarab-of-protection:sr"
+            }
+          }
+        ],
+        "scarabProfile": {
+          "absorptionPool": 12,
+          "absorbs": [
+            "energy-draining-attacks",
+            "death-effects",
+            "negative-energy-effects"
+          ],
+          "destroyedWhenPoolExhausted": true,
+          "inscriptionAfterHeldOneRound": true,
+          "absorptionResolution": "caller-adjudicated",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1101
+          }
+        }
       },
       "magic:wondrous:ioun-stone-lavender-and-green-ellipsoid": {
         "id": "magic:wondrous:ioun-stone-lavender-and-green-ellipsoid",
@@ -222785,12 +222920,25 @@
         "name": "Mantle of spell resistance",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 838
         },
-        "descriptionFamilyId": "mantle-of-spell-resistance"
+        "descriptionFamilyId": "mantle-of-spell-resistance",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-resistance",
+              "amount": 21,
+              "id": "magic:wondrous:mantle-of-spell-resistance:sr"
+            }
+          }
+        ]
       },
       "magic:wondrous:mirror-of-opposition": {
         "id": "magic:wondrous:mirror-of-opposition",
@@ -350259,6 +350407,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-minor",
         "sourcePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-minor/source"
       },
+      "inventory.itemsById/magic:wondrous:circlet-of-blasting-minor/blastProfile": {
+        "title": "Blast profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-minor/blastProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-minor/blastProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:horn-of-goodness-evil": {
         "title": "Horn of goodness/evil",
         "kind": "reference",
@@ -350729,6 +350883,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:boots-winged",
         "sourcePath": "/inventory/itemsById/magic:wondrous:boots-winged/source"
       },
+      "inventory.itemsById/magic:wondrous:boots-winged/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:boots-winged/timedPower"
+      },
       "inventory.itemsById/magic:wondrous:bracers-of-armor-4": {
         "title": "Bracers of armor +4",
         "kind": "reference",
@@ -350895,6 +351054,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-major",
         "sourcePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-major/source"
+      },
+      "inventory.itemsById/magic:wondrous:circlet-of-blasting-major/blastProfile": {
+        "title": "Blast profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-major/blastProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:circlet-of-blasting-major/blastProfile/source"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-mighty-fists-2": {
         "title": "Amulet of mighty fists +2",
@@ -351288,6 +351453,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:scarab-of-protection",
         "sourcePath": "/inventory/itemsById/magic:wondrous:scarab-of-protection/source"
+      },
+      "inventory.itemsById/magic:wondrous:scarab-of-protection/scarabProfile": {
+        "title": "Scarab profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:scarab-of-protection/scarabProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:scarab-of-protection/scarabProfile/source"
       },
       "inventory.itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid": {
         "title": "Ioun stone, lavender and green ellipsoid",

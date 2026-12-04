@@ -232,30 +232,48 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    checks related to swimming or being submerged for any spell or other action (the "without
    hindrance" clause, surfaced as `underwaterChecksExempt` alongside `waterBreathing` on the senses
    record). The clasp-in-hand or held-to-breast employment condition is recorded on the item; the
-   grant applies while the pearl is carried on the person. The necklace of adaptation could ride the
-   same `adaptation` vocabulary for its breathing half, but its harmful-vapor immunity stays
-   untyped, so it remains reference. 180 reference-only wondrous items remain. Deliberately kept
-   reference for now, with the reason: bracers of archery (bow-conditional attack bonuses need
-   weapon-context requires in the modifier matcher), cloak of arachnida (web immunity and spider
-   climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional bonuses), golem
-   manual (crafting-context bonus), salve of slipperiness (per-flask consumption is unstated — not
-   invented), unguent of timelessness (object-targeted, not a personal grant). The rest are
-   unique-mechanic items (figurines, crystal balls, carpets, bags, feather tokens, necklaces of
-   fireballs and so on) needing their own per-family designs. Also kept reference here: bracers of
-   archery lesser/greater (the competence bonus is gated on _pre-existing_ bow proficiency and the
-   bracers themselves grant proficiency — neither conditional nor proficiency-granting has typed
-   vocabulary), robe of the archmagi (wearer-class gate and alignment-mismatch negative levels),
-   orange ioun prism (+1 caster level has no grant vocabulary), dark blue rhomboid (Alertness is a
-   feat grant), the sustaining and absorbing ioun stones, and the pearly white spindle (no
-   sustenance, absorption, or regeneration vocabulary). Survey notes for the next continuation: the
-   figurines (and the stone horses, bag of tricks, and bead of summons) need a summoned-creature
-   state machine — creaturesById has griffon, lion, elephant, dog, and owl but not nightmare, the
-   goats, or the fly — and "twice per week for up to 6 hours per use" needs a week-window convention
-   that the source does not define, so nothing is invented; the strands of prayer beads are a bead
-   inventory like the fireball necklaces (bless and remove blindness/deafness are typed; karma's +4
-   caster level, summons, and wind walk are not), scabbard of keen edges needs a cross-item blade
-   relation, and flight items (boots of levitation, wings of flying, broom, horseshoes) need
-   fly/levitation grant vocabulary.
+   grant applies while the pearl is carried on the person. The necklace of adaptation has since
+   landed as well (seventh slice below). **Seventh slice, same day** (pinned by
+   `tools/test_wondrous_timed_powers.py`): the remaining spell-equivalence entries follow the
+   pearl's reading — an item whose prose compares itself to a spell is typed from the compared
+   spell's catalog effects, with the prose additions and exceptions transcribed as facts. Boots of
+   speed ("affected as if a haste spell had been cast on it, for up to 10 rounds per day, not
+   necessarily consecutive") and boots, winged ("as if affected by a fly spell... three times per
+   day for up to 5 minutes per flight", concentration-free) are `supported-workflow` through a
+   generic timed-power transaction (`use_wondrous_timed_power`, pinned applying the full typed haste
+   and fly effect sets): it validates wear, the transcribed or caller-confirmed activation action,
+   rage blocking, and the daily budget — a pooled round budget for boots of speed, per-use-capped
+   daily flights for winged boots — and `active_wondrous_effects` feeds the compared spell's typed
+   effects into the sheet until expiry. Cloak of the manta ray ("as the polymorph spell, except that
+   it allows only manta ray form") gains the polymorph-exception grant plus +3 natural armor and the
+   water adaptation facts (tail-spine attack recorded as `unwiredAbilityText`; salt-water immersion
+   activates). Mantle of spell resistance (SR 21) and scarab of protection (SR 20 plus a
+   twelve-absorption `scarabProfile`, interception caller-adjudicated) ride the spell-resistance
+   grant vocabulary. Circlets of blasting minor/major record their searing-light `blastProfile`
+   (3d8, and 5d8 maximized to 40) with caller-adjudicated damage. Boots of the winterlands type its
+   snow/ice/warmth adaptations (ice crossing horizontal-only) and the necklace of adaptation its
+   fresh-air shell (vapor/gas immunity, water and vacuum breathing). 171 reference-only wondrous
+   items remain. Deliberately kept reference for now, with the reason: bracers of archery
+   (bow-conditional attack bonuses need weapon-context requires in the modifier matcher), cloak of
+   arachnida (web immunity and spider climb have no typed vocabulary), belt of dwarvenkind
+   (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of slipperiness
+   (per-flask consumption is unstated — not invented), unguent of timelessness (object-targeted, not
+   a personal grant). The rest are unique-mechanic items (figurines, crystal balls, carpets, bags,
+   feather tokens, necklaces of fireballs and so on) needing their own per-family designs. Also kept
+   reference here: bracers of archery lesser/greater (the competence bonus is gated on
+   _pre-existing_ bow proficiency and the bracers themselves grant proficiency — neither conditional
+   nor proficiency-granting has typed vocabulary), robe of the archmagi (wearer-class gate and
+   alignment-mismatch negative levels), orange ioun prism (+1 caster level has no grant vocabulary),
+   dark blue rhomboid (Alertness is a feat grant), the sustaining and absorbing ioun stones, and the
+   pearly white spindle (no sustenance, absorption, or regeneration vocabulary). Survey notes for
+   the next continuation: the figurines (and the stone horses, bag of tricks, and bead of summons)
+   need a summoned-creature state machine — creaturesById has griffon, lion, elephant, dog, and owl
+   but not nightmare, the goats, or the fly — and "twice per week for up to 6 hours per use" needs a
+   week-window convention that the source does not define, so nothing is invented; the strands of
+   prayer beads are a bead inventory like the fireball necklaces (bless and remove
+   blindness/deafness are typed; karma's +4 caster level, summons, and wind walk are not), scabbard
+   of keen edges needs a cross-item blade relation, and flight items (boots of levitation, wings of
+   flying, broom, horseshoes) need fly/levitation grant vocabulary.
 6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
    as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
    `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):
