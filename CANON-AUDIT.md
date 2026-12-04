@@ -1597,6 +1597,38 @@ Recorded, not changed: the smites' damage arithmetic (1d8 per two levels, the ou
 neutral split) stays caller-side as it is everywhere damage is dealt by an area spell, and Otto's
 dance compulsion never claims the staggered condition the prose doesn't name.
 
+### Sixth typing batch: prescience, the alignment dispels, and animal growth (2026-12-04)
+
+Seven more spells joined the typed catalogue (157 → 164), exhausting the prose-verified scoping
+list:
+
+- **foresight** types the sixth sense as a `never-flat-footed` row (never surprised, never
+  flat-footed) beside the +2 insight bonuses to AC and Reflex saves, each carried with the prose's
+  loss condition (lost whenever a Dexterity bonus to AC would be lost) and the caster-subject scope
+  (cast on another creature the subject receives warnings only — the communication requirement and
+  the no-bonus rule are recorded on the row).
+- **moment of prescience** types as a one-shot grant whose bonus is the caster level, maximum +25
+  (`caster-level-steps` amount resolved at the roll), on any single attack roll, opposed ability or
+  skill check, saving throw, or AC against one attack even flat-footed — scope choices recorded, no
+  action to activate, chosen before the roll, and using it ends the spell through the established
+  `endsSpellWhenUsed` discharge.
+- **The alignment dispels (dispel chaos/evil/good/law)** type three rows each. Recorded source
+  quirk, typed faithfully: the long description repeats the dispel-evil first effect verbatim in all
+  four siblings ("a +4 deflection bonus to AC against attacks by evil creatures"), so all four
+  deflection rows gate on evil attackers while each row notes that its short description names the
+  opposed alignment. The banishment touch (Will negates, SR applies, discharges) and the one-touch
+  auto-dispel of an evil enchantment or evil spell (no save, no SR, the dispel-magic immunity
+  exception, discharges) complete the trio.
+- **animal growth** types as a one-step `size-change` row (animal targets, +8 Str / −2 Dex / +4 Con
+  with the two extra hit points per Hit Die riding the normal Constitution math, eight-times weight,
+  gear resized, speed unchanged, the size-change exclusive group with no stacking) beside the
+  natural-armor enhancement, DR 10/magic, and the +4 resistance bonus; the Gargantuan cap, the
+  burst-or-constrained rule, and the no-command rule are row notes.
+
+Recorded, not changed: the dispels' banishment and auto-dispel rows carry the touch delivery but no
+touch-attack arithmetic (the caller rolls melee touch attacks as it does for every touch spell), and
+foresight's warning communication is never modeled — only recorded.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the
