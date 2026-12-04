@@ -1672,6 +1672,58 @@ Recorded, not changed: the lists reference creatures by their corpus names — n
 resolution lands as the remaining stat blocks are transcribed, and the list rows carry no count or
 level-swap arithmetic the corpus text does not state.
 
+### ELEMENTALS.txt: the transcribed summoned elemental blocks (2026-12-04)
+
+The DM's ELEMENTALS.txt transcription is wired into the canon: all 24 stat blocks (Small, Medium,
+Large, Huge, Greater, and Elder across air, earth, fire, and water) parse into
+`companions.summonCreaturesById` — every field the sheet needs (Hit Dice with average hit points,
+initiative, speeds, armor class with its component breakdown, BAB/grapple, attacks, space/reach,
+special attacks and qualities, saves, ability scores, skills, feats, environment, organization, CR,
+treasure, alignment, advancement, the `—` level adjustment) with each block's `statBlockText` kept
+verbatim. Each element also carries its COMBAT prose verbatim with the size tables parsed
+(`companions.summonElementSectionsById`: the air whirlwind and water vortex save DC/damage/height
+columns, the fire burn save DCs, the earth heights and weights), and the shared Features/Traits
+bullets ride along as `companions.summonSharedTraits` (8-sided Hit Dice, BAB equal to 3/4 Hit Dice
+as a cleric, good Fort saves for earth and water or Reflex saves for air and fire, the 2 + Int skill
+progression, darkvision 60, immunity to poison/sleep/paralysis/stunning, crit and flanking immunity,
+the no-dual-nature language that fails raise dead/reincarnate/resurrection but allows limited
+wish/wish/miracle/true resurrection, natural-weapon-only proficiency, armor proficiency as worn plus
+lighter, and no eating, sleeping, or breathing).
+
+- `tools.summon_creatures.resolve_summon_entry` resolves a verbatim summon-list entry name to its
+  creature block across three registries in order — the transcribed summon creatures, the companion
+  blocks, and the improved-familiar blocks — with an explicit alias table for the corpus's inverted
+  dire-animal and dinosaur names, the aquatic `1` suffix, and the `(any)` scope markers. A
+  Celestial/Fiendish prefix applies `apply_summon_template` to the resolved block. The fractional
+  ¼d8 Hit Dice of the raven and toad count as one die for template math and are recorded
+  (`fractionalHitDice`). `resolve_summon_list` resolves a whole spell's list and reports the entries
+  whose blocks are not transcribed yet.
+- Coverage: 123 of the 208 summon-list entries resolve on the current corpus. The remaining 83 — the
+  outsider and fey entries (demons, devils, archons, guardinals, eladrins, the djinni, the night
+  hag, the xill), the giant vermin and insects beyond the small familiar blocks, the
+  whales/dolphins/sea cats and other aquatic animals outside the companion registry, the
+  salamanders, thoqqua, tojanidas, xorns, arrowhawks, unicorns, and the rest — fail closed with an
+  "awaiting transcription" error and land in the resolver's missing list; they resolve as the DM's
+  transcription lands.
+- **Transcription correction.** The Large Air Elemental's Full Attack read "+2 slams +12 melee
+  (2d6+2)" — a one-character slip of "2 slams" (the block's own Attack line reads "Slam +12 melee
+  (2d6+2)", and every other Large-and-up elemental carries a two-slam Full Attack). Fixed in
+  ELEMENTALS.txt per the transcription-fix rule; the parse and the drift test pin it.
+- Recorded, not changed: the earth and water armor-class lines carry a doubled comma before "touch"
+  (12 lines) — parsed through, `armorClassText` kept verbatim; the elder water block's title line is
+  "ELDER" (all caps, unlike the other 23 blocks); Greater and Elder elementals stat as Huge on their
+  Size/Type line, so records carry both `sizeId` (from the Size/Type line) and `sizeRank` (from the
+  name) and the summon-list sizes resolve on `sizeRank` — "Elemental, Huge (any)" covers four
+  blocks, not six; the small elementals remain in both `improvedFamiliarOptionsById` (as familiar
+  options with their own blocks) and `summonCreaturesById` (as transcribed summon blocks) without
+  deduping, the summon records linking their improved-familiar option by id.
+- `tools/test_elementals.py` (22 tests) pins prose-verified blocks (small air CR 1 with 2d8 (9 hp)
+  and fly 100; greater air CR 9 with 21d8+84 (178 hp); elder water CR 11 with 24d8+120 (228 hp)),
+  the shared prose, all four size tables (air whirlwind 11/13/16/22/25/28; fire burn
+  11/14/17/22/24/26; earth weights to 60,000 lb.; water vortex 13/15/19/25/28/31), the recorded
+  anomalies, the correction, and the resolver's aliasing, templating, coverage, and fail-closed
+  behavior. 1079 tests OK.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

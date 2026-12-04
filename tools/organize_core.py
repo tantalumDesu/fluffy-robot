@@ -30,6 +30,7 @@ if __package__:
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
     from . import summon_templates
+    from . import elementals
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -72,6 +73,7 @@ else:
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
     import summon_templates
+    import elementals
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2045,6 +2047,7 @@ def build(old):
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
+    summon_shared, summon_sections, summon_creatures = elementals.catalog(lines)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
@@ -2052,6 +2055,8 @@ def build(old):
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
+                            'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
+                            'summonCreaturesById': summon_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

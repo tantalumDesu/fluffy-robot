@@ -492,14 +492,16 @@ verification of the present.
   references, alignment tags, aquatic flags, pixie footnotes, and the shared prose rules. 1057 tests
   OK.
 
-## Dispel transcription correction and the summoning wiring (2026-12-04)
+## ELEMENTALS.txt: the transcribed summoned elemental blocks (2026-12-04)
 
-- Canon fix: the three sibling dispels' repeated dispel-evil wording corrected per alignment in
-  SPELLBOOK.txt (descriptions, targets, short descriptions, the self-referential exception), the
-  override scaffolding removed, and the carried spell records' targets corrected in the generator.
-  The typed rows gate each spell on its own opposed alignment; drift guards pin the fix.
-- Summoning wired: celestial-creature and fiendish-creature template records typed from
-  dnd35_templates.json (MM p31/p107) with a fail-closed overlay resolver (`apply_summon_template`),
-  and all 18 summon spells typed (164 → 182) with verbatim level lists (208 entries), template
-  references, alignment tags, aquatic flags, pixie footnotes, and the shared prose rules. 1057 tests
-  OK.
+- The 24-elemental transcription wired into the canon: per-block records
+  (`companions.summonCreaturesById`), per-element COMBAT prose with parsed size tables
+  (`companions.summonElementSectionsById`), and the shared Features/Traits prose
+  (`companions.summonSharedTraits`).
+- New summon-list resolver: entry names resolve to blocks across the summon creatures, companions,
+  and improved familiars, applying the celestial/fiendish templates; fractional ¼d8 Hit Dice count
+  as one die. 123 of 208 entries resolve; the rest fail closed until the transcription lands.
+- Transcription fix: "+2 slams" → "2 slams" on the Large Air Elemental's Full Attack. Recorded, not
+  changed: 12 doubled-comma armor-class lines, the all-caps ELDER block title, Greater/Elder statted
+  as Huge (sizeRank separates the ranks), and the small elementals kept in both improved-familiar
+  and summon registries without deduping. 1079 tests OK.

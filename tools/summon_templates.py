@@ -105,10 +105,18 @@ def _creature_type(creature):
 
 
 def _hit_dice(creature):
-    match = re.match(r'(\d+)d\d+', creature.get('hitDiceText', ''))
+    """Hit Dice as an integer for band, spell-resistance, and smite math.
+
+    Fractional Hit Dice (the corpus's ¼d8 raven and toad) round up to one
+    die for template purposes; the fraction is reported so callers can
+    record it. Returns (hit_dice, fractional).
+    """
+    match = re.match(r'([¼½¾]?)(\d*)d\d+', creature.get('hitDiceText', ''))
     if not match:
         raise ValueError(f'Cannot read Hit Dice from {creature.get("hitDiceText")!r}')
-    return int(match.group(1))
+    fraction, count = match.groups()
+    # ¼d8 has no integer part — the fraction alone is the die count.
+    return max(int(count) if count else 0, 1), bool(fraction)
 
 
 def _pick_band(bands, hit_dice):
@@ -136,12 +144,13 @@ def apply_summon_template(core, creature, template_id, *, base_alignment_axis=No
     if creature_type not in eligible:
         raise ValueError(f'The {record["name"]} template does not apply to {creature_type} '
                          f'creatures')
-    hit_dice = _hit_dice(creature)
+    hit_dice, fractional_hit_dice = _hit_dice(creature)
     band = _pick_band(record['resistanceBands'], hit_dice)
     axis = base_alignment_axis or 'neutral'
     applied = dict(
         templateId=template_id,
         typeAfterTemplate=record['typeChange'].get(creature_type, creature_type),
+        fractionalHitDice=fractional_hit_dice,
         alignment=f'{axis} {record["alwaysAlignment"]}',
         darkvisionFeet=record['darkvisionFeet'],
         # A base Int of None (mindless vermin and the like) is raised to the

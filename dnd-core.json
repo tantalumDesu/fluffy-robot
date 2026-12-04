@@ -285348,6 +285348,2053 @@
         }
       }
     },
+    "summonSharedTraits": {
+      "featuresText": "Features\n\nAn elemental has the following features.\n\n    8-sided Hit Dice.\n    Base attack bonus equal to 3/4 total Hit Dice (as cleric).\n    Good saves depend on the element: Fortitude (earth, water) or Reflex (air, fire).\n    Skill points equal to (2 + Int modifier, minimum 1) per Hit Die, with quadruple skill points for the first Hit Die.",
+      "traitsText": "Traits\n\nAn elemental possesses the following traits (unless otherwise noted in a creature’s entry):\n\n    Darkvision out to 60 feet.\n    Immunity to poison, sleep effects, paralysis, and stunning.\n    Not subject to critical hits or flanking.\n    Unlike most other living creatures, an elemental does not have a dual nature—its soul and body form one unit. When an elemental is slain, no soul is set loose. Spells that restore souls to their bodies, such as raise dead, reincarnate, and resurrection, don’t work on an elemental. It takes a different magical effect, such as limited wish, wish, miracle, or true resurrection, to restore it to life.\n    Proficient with natural weapons only, unless generally humanoid in form, in which case proficient with all simple weapons and any weapons mentioned in its entry.\n    Proficient with whatever type of armor (light, medium, or heavy) that it is described as wearing, as well as all lighter types. Elementals not indicated as wearing armor are not proficient with armor. Elementals are proficient with shields if they are proficient with any form of armor.\n    Elementals do not eat, sleep, or breathe.",
+      "source": {
+        "file": "ELEMENTALS.txt",
+        "line": 4
+      }
+    },
+    "summonElementSectionsById": {
+      "air": {
+        "id": "air",
+        "name": "Air Elemental",
+        "sizeTableBySize": {
+          "Small": {
+            "heightText": "4 ft.",
+            "weightText": "1 lb.",
+            "saveDc": 11,
+            "damage": "1d4",
+            "formHeightText": "10–20 ft."
+          },
+          "Medium": {
+            "heightText": "8 ft.",
+            "weightText": "2 lb.",
+            "saveDc": 13,
+            "damage": "1d6",
+            "formHeightText": "10–30 ft."
+          },
+          "Large": {
+            "heightText": "16 ft.",
+            "weightText": "4 lb.",
+            "saveDc": 16,
+            "damage": "2d6",
+            "formHeightText": "10–40 ft."
+          },
+          "Huge": {
+            "heightText": "32 ft.",
+            "weightText": "8 lb.",
+            "saveDc": 22,
+            "damage": "2d8",
+            "formHeightText": "10–50 ft."
+          },
+          "Greater": {
+            "heightText": "36 ft.",
+            "weightText": "10 lb.",
+            "saveDc": 25,
+            "damage": "2d8",
+            "formHeightText": "10–60 ft."
+          },
+          "Elder": {
+            "heightText": "40 ft.",
+            "weightText": "12 lb.",
+            "saveDc": 28,
+            "damage": "2d8",
+            "formHeightText": "10–60 ft."
+          }
+        },
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 25
+        },
+        "language": "Auran",
+        "combatText": "Their rapid speed makes air elementals useful on vast battlefields or in extended aerial combat.\n\nAir Mastery (Ex): Airborne creatures take a –1 penalty on attack and damage rolls against an air elemental.\n\nWhirlwind (Su): The elemental can transform itself into a whirlwind once every 10 minutes and remain in that form for up to 1 round for every 2 HD it has. In this form, the elemental can move through the air or along a surface at its fly speed.\n\nThe whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.\n\nThe elemental’s movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature’s space.\n\nCreatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see the table below for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind’s effects varies with the elemental’s size (see the table). The save DC is Strength based.\n\nCreatures trapped in the whirlwind cannot move except to go where the elemental carries them or to escape the whirlwind.\n\nCreatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind’s volume.\n\nThe elemental can eject any carried creatures whenever it wishes, depositing them wherever the whirlwind happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.\n\nIf the whirlwind’s base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.\n\nThose caught in the cloud must succeed on a Concentration check (DC 15 + spell level) to cast a spell.\n\nAn elemental in whirlwind form cannot make slam attacks and does not threaten the area around it.\n\nAir Elemental Sizes\t\t\t—––—— Whirlwind ——––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nSmall\t4 ft.\t1 lb.\t11\t1d4\t10–20 ft.\nMedium\t8 ft.\t2 lb.\t13\t1d6\t10–30 ft.\nLarge\t16 ft.\t4 lb.\t16\t2d6\t10–40 ft.\nHuge\t32 ft.\t8 lb.\t22\t2d8\t10–50 ft.\nGreater\t36 ft.\t10 lb.\t25\t2d8\t10–60 ft.\nElder\t40 ft.\t12 lb.\t28\t2d8\t10–60 ft."
+      },
+      "earth": {
+        "id": "earth",
+        "name": "Earth Elemental",
+        "sizeTableBySize": {
+          "Small": {
+            "heightText": "4 ft.",
+            "weightText": "80 lb."
+          },
+          "Medium": {
+            "heightText": "8 ft.",
+            "weightText": "750 lb."
+          },
+          "Large": {
+            "heightText": "16 ft.",
+            "weightText": "6,000 lb."
+          },
+          "Huge": {
+            "heightText": "32 ft.",
+            "weightText": "48,000 lb."
+          },
+          "Greater": {
+            "heightText": "36 ft.",
+            "weightText": "54,000 lb."
+          },
+          "Elder": {
+            "heightText": "40 ft.",
+            "weightText": "60,000 lb."
+          }
+        },
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 244
+        },
+        "language": "Terran",
+        "combatText": "Though an earth elemental moves slowly, it is a relentless opponent. It can travel though solid ground or stone as easily as humans walk on the earth’s surface. It cannot swim, however, and must either walk around a body of water or go through the ground under it. An earth elemental can move along the bottom of a body of water but prefers not to.\n\nEarth Mastery (Ex): An earth elemental gains a +1 bonus on attack and damage rolls if both it and its foe are touching the ground. If an opponent is airborne or waterborne, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)\n\nPush (Ex): An earth elemental can start a bull rush maneuver without provoking an attack of opportunity. The combat modifiers given in Earth Mastery, above, also apply to the elemental’s opposed Strength checks.\n\nEarth Glide (Ex): An earth elemental can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing earth elemental flings the elemental back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\tElemental\tHeight\tWeight\nSmall\t4 ft.\t80 lb.\tHuge\t32 ft.\t48,000 lb.\nMedium\t8 ft.\t750 lb.\tGreater\t36 ft.\t54,000 lb.\nLarge\t16 ft.\t6,000 lb.\tElder\t40 ft.\t60,000 lb."
+      },
+      "fire": {
+        "id": "fire",
+        "name": "Fire Elemental",
+        "sizeTableBySize": {
+          "Small": {
+            "heightText": "4 ft.",
+            "weightText": "1 lb.",
+            "saveDc": 11
+          },
+          "Medium": {
+            "heightText": "8 ft.",
+            "weightText": "2 lb.",
+            "saveDc": 14
+          },
+          "Large": {
+            "heightText": "16 ft.",
+            "weightText": "4 lb.",
+            "saveDc": 17
+          },
+          "Huge": {
+            "heightText": "32 ft.",
+            "weightText": "8 lb.",
+            "saveDc": 22
+          },
+          "Greater": {
+            "heightText": "36 ft.",
+            "weightText": "10 lb.",
+            "saveDc": 24
+          },
+          "Elder": {
+            "heightText": "40 ft.",
+            "weightText": "12 lb.",
+            "saveDc": 26
+          }
+        },
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 439
+        },
+        "language": "Ignan",
+        "combatText": "A fire elemental is a fierce opponent that attacks its enemies directly and savagely. It takes joy in burning the creatures and objects of the Material Plane to ashes.\n\nBurn (Ex): A fire elemental’s slam attack deals bludgeoning damage plus fire damage from the elemental’s flaming body. Those hit by a fire elemental‘s slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental’s size (see the table below). A burning creature can take a move action to put out the flame. The save DC is Constitution- based.\n\nCreatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental’s attack, and also catch on fire unless they succeed on a Reflex save.\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nSmall\t4 ft.\t1 lb.\t11\nMedium\t8 ft.\t2 lb.\t14\nLarge\t16 ft.\t4 lb.\t17\nHuge\t32 ft.\t8 lb.\t22\nGreater\t36 ft.\t10 lb.\t24\nElder\t40 ft.\t12 lb.\t26"
+      },
+      "water": {
+        "id": "water",
+        "name": "Water Elemental",
+        "sizeTableBySize": {
+          "Small": {
+            "heightText": "4 ft.",
+            "weightText": "34 lb.",
+            "saveDc": 13,
+            "damage": "1d4",
+            "formHeightText": "10–20 ft."
+          },
+          "Medium": {
+            "heightText": "8 ft.",
+            "weightText": "280 lb.",
+            "saveDc": 15,
+            "damage": "1d6",
+            "formHeightText": "10–30 ft."
+          },
+          "Large": {
+            "heightText": "16 ft.",
+            "weightText": "2,250 lb.",
+            "saveDc": 19,
+            "damage": "2d6",
+            "formHeightText": "10–40 ft."
+          },
+          "Huge": {
+            "heightText": "32 ft.",
+            "weightText": "18,000 lb.",
+            "saveDc": 25,
+            "damage": "2d8",
+            "formHeightText": "10–50 ft."
+          },
+          "Greater": {
+            "heightText": "36 ft.",
+            "weightText": "21,000 lb.",
+            "saveDc": 28,
+            "damage": "2d8",
+            "formHeightText": "10–60 ft."
+          },
+          "Elder": {
+            "heightText": "40 ft.",
+            "weightText": "24,000 lb.",
+            "saveDc": 31,
+            "damage": "2d8",
+            "formHeightText": "10–60 ft."
+          }
+        },
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 644
+        },
+        "language": "Aquan",
+        "combatText": "A water elemental prefers to fight in a large body of water where it can disappear beneath the waves and suddenly swell up behind its opponents.\n\nWater Mastery (Ex): A water elemental gains a +1 bonus on attack and damage rolls if both it and its opponent are touching water. If the opponent or the elemental is touching the ground, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)\n\nA water elemental can be a serious threat to a ship that crosses its path. An elemental can easily overturn small craft (5 feet of length per Hit Die of the elemental) and stop larger vessels (10 feet long per HD). Even large ships (20 feet long per HD) can be slowed to half speed.\n\nDrench (Ex): The elemental’s touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental’s HD).\n\nVortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.\n\nThe elemental’s movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature’s space.\n\nCreatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see the table below for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex’s effects varies with the elemental’s size. The save DC is Strength-based.\n\nCreatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex’s volume.\n\nThe elemental can eject any carried creatures whenever it wishes, depositing them wherever the vortex happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.\n\nIf the vortex’s base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.\n\nThose caught in the cloud must make a Concentration check (DC 15 + spell level) to cast a spell.\n\nAn elemental in vortex form cannot make slam attacks and does not threaten the area around it.\n\nSkills: A water elemental has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nSmall\t4 ft.\t34 lb.\t13\t1d4\t10–20 ft.\nMedium\t8 ft.\t280 lb.\t15\t1d6\t10–30 ft.\nLarge\t16 ft.\t2,250 lb.\t19\t2d6\t10–40 ft.\nHuge\t32 ft.\t18,000 lb.\t25\t2d8\t10–50 ft.\nGreater\t36 ft.\t21,000 lb.\t28\t2d8\t10–60 ft.\nElder\t40 ft.\t24,000 lb.\t31\t2d8\t10–60 ft."
+      }
+    },
+    "summonCreaturesById": {
+      "air-elemental-small": {
+        "id": "air-elemental-small",
+        "name": "Air Elemental, Small",
+        "element": "air",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "2d8 (9 hp)",
+        "hitDice": 2,
+        "hitDieSize": 8,
+        "hitDiceBonus": null,
+        "averageHitPoints": 9,
+        "initiative": 7,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 17,
+        "armorClassComponents": "+1 size, +3 Dex, +3 natural",
+        "touchAc": 14,
+        "flatFootedAc": 14,
+        "armorClassText": "17 (+1 size, +3 Dex, +3 natural), touch 14, flat-footed 14",
+        "baseAttackBonus": 1,
+        "grappleBonus": -3,
+        "attackText": "Slam +5 melee (1d4)",
+        "fullAttackText": "Slam +5 melee (1d4)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 5,
+          "damageText": "1d4"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 5,
+          "damageText": "1d4"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 0,
+        "ref": 6,
+        "will": 0,
+        "abilityScores": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +2, Spot +3",
+        "featsText": "Flyby Attack, Improved InitiativeB, Weapon Finesse B",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 1,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "3 HD (Small)",
+        "levelAdjustment": null,
+        "statBlockText": "Small Air Elemental\n\tAir Elemental, Small\nSize/Type:\tSmall Elemental (Air, Extraplanar)\nHit Dice:\t2d8 (9 hp)\nInitiative:\t+7\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t17 (+1 size, +3 Dex, +3 natural), touch 14, flat-footed 14\nBase Attack/Grapple:\t+1/–3\nAttack:\tSlam +5 melee (1d4)\nFull Attack:\tSlam +5 melee (1d4)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDarkvision 60 ft., elemental traits\nSaves:\tFort +0, Ref +6, Will +0\nAbilities:\tStr 10, Dex 17, Con 10, Int 4, Wis 11, Cha 11\nSkills:\tListen +2, Spot +3\nFeats:\tFlyby Attack, Improved InitiativeB, Weapon Finesse B\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t1\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t3 HD (Small)\nLevel Adjustment:\t—\n\n\nSmall Air Elemental Whirlwind\t\t\t—––—— Whirlwind ——––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nSmall\t4 ft.\t1 lb.\t11\t1d4\t10–20 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 64
+        },
+        "improvedFamiliarOptionId": "air-elemental-small"
+      },
+      "air-elemental-medium": {
+        "id": "air-elemental-medium",
+        "name": "Air Elemental, Medium",
+        "element": "air",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "4d8+8 (26 hp)",
+        "hitDice": 4,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+8",
+        "averageHitPoints": 26,
+        "initiative": 9,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 18,
+        "armorClassComponents": "+5 Dex, +3 natural",
+        "touchAc": 15,
+        "flatFootedAc": 13,
+        "armorClassText": "18 (+5 Dex, +3 natural), touch 15, flat-footed 13",
+        "baseAttackBonus": 3,
+        "grappleBonus": 4,
+        "attackText": "Slam +8 melee (1d6+1)",
+        "fullAttackText": "Slam +8 melee (1d6+1)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 8,
+          "damageText": "1d6+1"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 8,
+          "damageText": "1d6+1"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 3,
+        "ref": 9,
+        "will": 1,
+        "abilityScores": {
+          "str": 12,
+          "dex": 21,
+          "con": 14,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +3, Spot +4",
+        "featsText": "Dodge, Flyby Attack, Improved Initiative B, Weapon FinesseB",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 3,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "5–7 HD (Medium)",
+        "levelAdjustment": null,
+        "statBlockText": "Medium Air Elemental\n\tAir Elemental, Medium\nSize/Type:\tMedium Elemental (Air, Extraplanar)\nHit Dice:\t4d8+8 (26 hp)\nInitiative:\t+9\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t18 (+5 Dex, +3 natural), touch 15, flat-footed 13\nBase Attack/Grapple:\t+3/+4\nAttack:\tSlam +8 melee (1d6+1)\nFull Attack:\tSlam +8 melee (1d6+1)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDarkvision 60 ft., elemental traits\nSaves:\tFort +3, Ref +9, Will +1\nAbilities:\tStr 12, Dex 21, Con 14, Int 4, Wis 11, Cha 11\nSkills:\tListen +3, Spot +4\nFeats:\tDodge, Flyby Attack, Improved Initiative B, Weapon FinesseB\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t3\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t5–7 HD (Medium)\nLevel Adjustment:\t—\n\n\nMedium Air Elemental Whirlwind\t\t\t—––—— Whirlwind ——––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nMedium\t8 ft.\t2 lb.\t13\t1d6\t10–30 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 94
+        }
+      },
+      "air-elemental-large": {
+        "id": "air-elemental-large",
+        "name": "Air Elemental, Large",
+        "element": "air",
+        "sizeId": "large",
+        "sizeRank": "large",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "8d8+24 (60 hp)",
+        "hitDice": 8,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+24",
+        "averageHitPoints": 60,
+        "initiative": 11,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 20,
+        "armorClassComponents": "–1 size, +7 Dex, +4 natural",
+        "touchAc": 16,
+        "flatFootedAc": 13,
+        "armorClassText": "20 (–1 size, +7 Dex, +4 natural), touch 16, flat-footed 13",
+        "baseAttackBonus": 6,
+        "grappleBonus": 12,
+        "attackText": "Slam +12 melee (2d6+2)",
+        "fullAttackText": "2 slams +12 melee (2d6+2)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 12,
+          "damageText": "2d6+2"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 12,
+          "damageText": "2d6+2"
+        },
+        "spaceFt": 10,
+        "reachFt": 10,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 5,
+        "ref": 13,
+        "will": 2,
+        "abilityScores": {
+          "str": 14,
+          "dex": 25,
+          "con": 16,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +5, Spot +6",
+        "featsText": "Combat Reflexes, Dodge, Flyby Attack, Improved InitiativeB, Weapon FinesseB",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 5,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "9–15 HD (Large)",
+        "levelAdjustment": null,
+        "statBlockText": "Large Air Elemental\n\tAir Elemental, Large\nSize/Type:\tLarge Elemental (Air, Extraplanar)\nHit Dice:\t8d8+24 (60 hp)\nInitiative:\t+11\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t20 (–1 size, +7 Dex, +4 natural), touch 16, flat-footed 13\nBase Attack/Grapple:\t+6/+12\nAttack:\tSlam +12 melee (2d6+2)\nFull Attack:\t2 slams +12 melee (2d6+2)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits\nSaves:\tFort +5, Ref +13, Will +2\nAbilities:\tStr 14, Dex 25, Con 16, Int 6, Wis 11, Cha 11\nSkills:\tListen +5, Spot +6\nFeats:\tCombat Reflexes, Dodge, Flyby Attack, Improved InitiativeB, Weapon FinesseB\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t5\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t9–15 HD (Large)\nLevel Adjustment:\t—\n\n\nLarge Air Elemental Whirlwind Elemental\tHeight\tWeight\tWhirlwind\nSave DC\tDamage\tHeight\nLarge\t16 ft.\t4 lb.\t16\t2d6\t10–40 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 124
+        }
+      },
+      "air-elemental-huge": {
+        "id": "air-elemental-huge",
+        "name": "Air Elemental, Huge",
+        "element": "air",
+        "sizeId": "huge",
+        "sizeRank": "huge",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "16d8+64 (136 hp)",
+        "hitDice": 16,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+64",
+        "averageHitPoints": 136,
+        "initiative": 13,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 21,
+        "armorClassComponents": "–2 size, +9 Dex, +4 natural",
+        "touchAc": 17,
+        "flatFootedAc": 12,
+        "armorClassText": "21 (–2 size, +9 Dex, +4 natural), touch 17, flat-footed 12",
+        "baseAttackBonus": 12,
+        "grappleBonus": 24,
+        "attackText": "Slam +19 melee (2d8+4)",
+        "fullAttackText": "2 slams +19 melee (2d8+4)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 19,
+          "damageText": "2d8+4"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 19,
+          "damageText": "2d8+4"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 9,
+        "ref": 19,
+        "will": 5,
+        "abilityScores": {
+          "str": 18,
+          "dex": 29,
+          "con": 18,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +11, Spot +12",
+        "featsText": "Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 7,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "17–20 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Huge Air Elemental\n\tAir Elemental, Huge\nSize/Type:\tHuge Elemental (Air, Extraplanar)\nHit Dice:\t16d8+64 (136 hp)\nInitiative:\t+13\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t21 (–2 size, +9 Dex, +4 natural), touch 17, flat-footed 12\nBase Attack/Grapple:\t+12/+24\nAttack:\tSlam +19 melee (2d8+4)\nFull Attack:\t2 slams +19 melee (2d8+4)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits\nSaves:\tFort +9, Ref +19, Will +5\nAbilities:\tStr 18, Dex 29, Con 18, Int 6, Wis 11, Cha 11\nSkills:\tListen +11, Spot +12\nFeats:\tAlertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t7\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t17–20 HD (Huge)\nLevel Adjustment:\t—\n\n\nHuge Air Elemental Whirlwind Elemental\tHeight\tWeight\t—––—— Whirlwind ——––—\nSave DC\tDamage\tHeight\nHuge\t32 ft.\t8 lb.\t22\t2d8\t10–50 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 154
+        }
+      },
+      "air-elemental-greater": {
+        "id": "air-elemental-greater",
+        "name": "Air Elemental, Greater",
+        "element": "air",
+        "sizeId": "huge",
+        "sizeRank": "greater",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "21d8+84 (178 hp)",
+        "hitDice": 21,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+84",
+        "averageHitPoints": 178,
+        "initiative": 14,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 26,
+        "armorClassComponents": "–2 size, +10 Dex, +8 natural",
+        "touchAc": 18,
+        "flatFootedAc": 16,
+        "armorClassText": "26 (–2 size, +10 Dex, +8 natural), touch 18, flat-footed 16",
+        "baseAttackBonus": 15,
+        "grappleBonus": 28,
+        "attackText": "Slam +23 melee (2d8+5)",
+        "fullAttackText": "2 slams +23 melee (2d8+5)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 23,
+          "damageText": "2d8+5"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 23,
+          "damageText": "2d8+5"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 11,
+        "ref": 22,
+        "will": 9,
+        "abilityScores": {
+          "str": 20,
+          "dex": 31,
+          "con": 18,
+          "int": 8,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +14, Spot +14",
+        "featsText": "Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 9,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "22–23 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Greater Air Elemental\n\tAir Elemental, Greater\nSize/Type:\tHuge Elemental (Air, Extraplanar)\nHit Dice:\t21d8+84 (178 hp)\nInitiative:\t+14\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t26 (–2 size, +10 Dex, +8 natural), touch 18, flat-footed 16\nBase Attack/Grapple:\t+15/+28\nAttack:\tSlam +23 melee (2d8+5)\nFull Attack:\t2 slams +23 melee (2d8+5)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits\nSaves:\tFort +11, Ref +22, Will +9\nAbilities:\tStr 20, Dex 31, Con 18, Int 8, Wis 11, Cha 11\nSkills:\tListen +14, Spot +14\nFeats:\tAlertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t22–23 HD (Huge)\nLevel Adjustment:\t—\n\n\nGreater Air Elemental Whirlwind\t\t\t—––—— Whirlwind ——––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nGreater\t36 ft.\t10 lb.\t25\t2d8\t10–60 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 184
+        }
+      },
+      "air-elemental-elder": {
+        "id": "air-elemental-elder",
+        "name": "Air Elemental, Elder",
+        "element": "air",
+        "sizeId": "huge",
+        "sizeRank": "elder",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "air",
+          "extraplanar"
+        ],
+        "hitDiceText": "24d8+96 (204 hp)",
+        "hitDice": 24,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+96",
+        "averageHitPoints": 204,
+        "initiative": 15,
+        "flySpeedFt": 100,
+        "landSpeedFt": 0,
+        "armorClass": 27,
+        "armorClassComponents": "–2 size, +11 Dex, +8 natural",
+        "touchAc": 19,
+        "flatFootedAc": 16,
+        "armorClassText": "27 (–2 size, +11 Dex, +8 natural), touch 19, flat-footed 16",
+        "baseAttackBonus": 18,
+        "grappleBonus": 32,
+        "attackText": "Slam +27 melee (2d8+6)",
+        "fullAttackText": "2 slams +27 melee (2d8+6)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 27,
+          "damageText": "2d8+6"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 27,
+          "damageText": "2d8+6"
+        },
+        "spaceFt": 15,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Air mastery",
+          "whirlwind"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 12,
+        "ref": 25,
+        "will": 10,
+        "abilityScores": {
+          "str": 22,
+          "dex": 33,
+          "con": 18,
+          "int": 10,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +29, Spot +29",
+        "featsText": "Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB",
+        "environment": "Elemental Plane of Air",
+        "organization": "Solitary",
+        "challengeRating": 11,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "25–48 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Elder Air Elemental\n\tAir Elemental, Elder\nSize/Type:\tHuge Elemental (Air, Extraplanar)\nHit Dice:\t24d8+96 (204 hp)\nInitiative:\t+15\nSpeed:\tFly 100 ft. (perfect) (20 squares)\nArmor Class:\t27 (–2 size, +11 Dex, +8 natural), touch 19, flat-footed 16\nBase Attack/Grapple:\t+18/+32\nAttack:\tSlam +27 melee (2d8+6)\nFull Attack:\t2 slams +27 melee (2d8+6)\nSpace/Reach:\t15 ft./5 ft.\nSpecial Attacks:\tAir mastery, whirlwind\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits\nSaves:\tFort +12, Ref +25, Will +10\nAbilities:\tStr 22, Dex 33, Con 18, Int 10, Wis 11, Cha 11\nSkills:\tListen +29, Spot +29\nFeats:\tAlertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB\nEnvironment:\tElemental Plane of Air\nOrganization:\tSolitary\nChallenge Rating:\t11\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t25–48 HD (Huge)\nLevel Adjustment:\t—\n\n\nElder Air Elemental Whirlwind\t\t\t—––—— Whirlwind ——––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nElder\t40 ft.\t12 lb.\t28\t2d8\t10–60 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 214
+        }
+      },
+      "earth-elemental-small": {
+        "id": "earth-elemental-small",
+        "name": "Small Earth Elemental",
+        "element": "earth",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "2d8+2 (11 hp)",
+        "hitDice": 2,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+2",
+        "averageHitPoints": 11,
+        "initiative": -1,
+        "landSpeedFt": 20,
+        "armorClass": 17,
+        "armorClassComponents": "+1 size, –1 Dex, +7 natural",
+        "touchAc": 10,
+        "flatFootedAc": 17,
+        "armorClassText": "17 (+1 size, –1 Dex, +7 natural),, touch 10, flat-footed 17",
+        "baseAttackBonus": 1,
+        "grappleBonus": 0,
+        "attackText": "Slam +5 melee (1d6+4)",
+        "fullAttackText": "Slam +5 melee (1d6+4)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 5,
+          "damageText": "1d6+4"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 5,
+          "damageText": "1d6+4"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "earth glide",
+          "elemental traits"
+        ],
+        "fort": 4,
+        "ref": -1,
+        "will": 0,
+        "abilityScores": {
+          "str": 17,
+          "dex": 8,
+          "con": 13,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +3, Spot +2",
+        "featsText": "Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 1,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "3 HD (Small)",
+        "levelAdjustment": null,
+        "statBlockText": "Small Earth Elemental\n\tSmall Earth Elemental\nSize/Type:\tSmall Elemental (Earth, Extraplanar)\nHit Dice:\t2d8+2 (11 hp)\nInitiative:\t–1\nSpeed:\t20 ft. (4 squares)\nArmor Class:\t17 (+1 size, –1 Dex, +7 natural),, touch 10, flat-footed 17\nBase Attack/Grapple:\t+1/+0\nAttack:\tSlam +5 melee (1d6+4)\nFull Attack:\tSlam +5 melee (1d6+4)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDarkvision 60 ft., earth glide, elemental traits\nSaves:\tFort +4, Ref –1, Will +0\nAbilities:\tStr 17, Dex 8, Con 13, Int 4, Wis 11, Cha 11\nSkills:\tListen +3, Spot +2\nFeats:\tPower Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t1\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t3 HD (Small)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nSmall\t4 ft.\t80 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 265
+        }
+      },
+      "earth-elemental-medium": {
+        "id": "earth-elemental-medium",
+        "name": "Medium Earth Elemental",
+        "element": "earth",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "4d8+12 (30 hp)",
+        "hitDice": 4,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+12",
+        "averageHitPoints": 30,
+        "initiative": -1,
+        "landSpeedFt": 20,
+        "armorClass": 18,
+        "armorClassComponents": "–1 Dex, +9 natural",
+        "touchAc": 9,
+        "flatFootedAc": 18,
+        "armorClassText": "18 (–1 Dex, +9 natural),, touch 9, flat-footed 18",
+        "baseAttackBonus": 3,
+        "grappleBonus": 8,
+        "attackText": "Slam +8 melee (1d8+7)",
+        "fullAttackText": "Slam +8 melee (1d8+7)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 8,
+          "damageText": "1d8+7"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 8,
+          "damageText": "1d8+7"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "earth glide",
+          "elemental traits"
+        ],
+        "fort": 7,
+        "ref": 0,
+        "will": 1,
+        "abilityScores": {
+          "str": 21,
+          "dex": 8,
+          "con": 17,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +4, Spot +3",
+        "featsText": "Cleave, Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 3,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "5–7 HD (Medium)",
+        "levelAdjustment": null,
+        "statBlockText": "Medium Earth Elemental\n\tMedium Earth Elemental\nSize/Type:\tMedium Elemental (Earth, Extraplanar)\nHit Dice:\t4d8+12 (30 hp)\nInitiative:\t–1\nSpeed:\t20 ft. (4 squares)\nArmor Class:\t18 (–1 Dex, +9 natural),, touch 9, flat-footed 18\nBase Attack/Grapple:\t+3/+8\nAttack:\tSlam +8 melee (1d8+7)\nFull Attack:\tSlam +8 melee (1d8+7)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDarkvision 60 ft., earth glide, elemental traits\nSaves:\tFort +7, Ref +0, Will +1\nAbilities:\tStr 21, Dex 8, Con 17, Int 4, Wis 11, Cha 11\nSkills:\tListen +4, Spot +3\nFeats:\tCleave, Power Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t3\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t5–7 HD (Medium)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nMedium\t8 ft.\t750 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 294
+        }
+      },
+      "earth-elemental-large": {
+        "id": "earth-elemental-large",
+        "name": "Earth Elemental, Large",
+        "element": "earth",
+        "sizeId": "large",
+        "sizeRank": "large",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "8d8+32 (68 hp)",
+        "hitDice": 8,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+32",
+        "averageHitPoints": 68,
+        "initiative": -1,
+        "landSpeedFt": 20,
+        "armorClass": 18,
+        "armorClassComponents": "–1 size, –1 Dex, +10 natural",
+        "touchAc": 8,
+        "flatFootedAc": 18,
+        "armorClassText": "18 (–1 size, –1 Dex, +10 natural),, touch 8, flat-footed 18",
+        "baseAttackBonus": 6,
+        "grappleBonus": 17,
+        "attackText": "Slam +12 melee (2d8+7)",
+        "fullAttackText": "2 slams +12 melee (2d8+7)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 12,
+          "damageText": "2d8+7"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 12,
+          "damageText": "2d8+7"
+        },
+        "spaceFt": 10,
+        "reachFt": 10,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "earth glide",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 10,
+        "ref": 1,
+        "will": 2,
+        "abilityScores": {
+          "str": 25,
+          "dex": 8,
+          "con": 19,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +6, Spot +5",
+        "featsText": "Cleave, Great Cleave, Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 5,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "9–15 HD (Large)",
+        "levelAdjustment": null,
+        "statBlockText": "Large Earth Elemental\n\tEarth Elemental, Large\nSize/Type:\tLarge Elemental (Earth, Extraplanar)\nHit Dice:\t8d8+32 (68 hp)\nInitiative:\t–1\nSpeed:\t20 ft. (4 squares)\nArmor Class:\t18 (–1 size, –1 Dex, +10 natural),, touch 8, flat-footed 18\nBase Attack/Grapple:\t+6/+17\nAttack:\tSlam +12 melee (2d8+7)\nFull Attack:\t2 slams +12 melee (2d8+7)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDamage reduction 5/–, earth glide, darkvision 60 ft., elemental traits\nSaves:\tFort +10, Ref +1, Will +2\nAbilities:\tStr 25, Dex 8, Con 19, Int 6, Wis 11, Cha 11\nSkills:\tListen +6, Spot +5\nFeats:\tCleave, Great Cleave, Power Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t5\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t9–15 HD (Large)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nLarge\t16 ft.\t6,000 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 323
+        }
+      },
+      "earth-elemental-huge": {
+        "id": "earth-elemental-huge",
+        "name": "Huge Earth Elemental",
+        "element": "earth",
+        "sizeId": "huge",
+        "sizeRank": "huge",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "16d8+80 (152 hp)",
+        "hitDice": 16,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+80",
+        "averageHitPoints": 152,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "armorClass": 18,
+        "armorClassComponents": "–2 size, –1 Dex, +11 natural",
+        "touchAc": 7,
+        "flatFootedAc": 18,
+        "armorClassText": "18 (–2 size, –1 Dex, +11 natural),, touch 7, flat-footed 18",
+        "baseAttackBonus": 12,
+        "grappleBonus": 29,
+        "attackText": "Slam +19 melee (2d10+9)",
+        "fullAttackText": "2 slams +19 melee (2d10+9)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 19,
+          "damageText": "2d10+9"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 19,
+          "damageText": "2d10+9"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "earth glide",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 15,
+        "ref": 4,
+        "will": 7,
+        "abilityScores": {
+          "str": 29,
+          "dex": 8,
+          "con": 21,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +10, Spot +9",
+        "featsText": "Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Iron Will, Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 7,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "17–20 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Huge Earth Elemental\n\tHuge Earth Elemental\nSize/Type:\tHuge Elemental (Earth, Extraplanar)\nHit Dice:\t16d8+80 (152 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares)\nArmor Class:\t18 (–2 size, –1 Dex, +11 natural),, touch 7, flat-footed 18\nBase Attack/Grapple:\t+12/+29\nAttack:\tSlam +19 melee (2d10+9)\nFull Attack:\t2 slams +19 melee (2d10+9)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDamage reduction 5/–, earth glide, darkvision 60 ft., elemental traits\nSaves:\tFort +15, Ref +4, Will +7\nAbilities:\tStr 29, Dex 8, Con 21, Int 6, Wis 11, Cha 11\nSkills:\tListen +10, Spot +9\nFeats:\tAwesome Blow, Cleave, Great Cleave, Improved Bull Rush, Iron Will, Power Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t7\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t17–20 HD (Huge)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nHuge\t32 ft.\t48,000 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 352
+        }
+      },
+      "earth-elemental-greater": {
+        "id": "earth-elemental-greater",
+        "name": "Greater Earth Elemental",
+        "element": "earth",
+        "sizeId": "huge",
+        "sizeRank": "greater",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "21d8+105 (199 hp)",
+        "hitDice": 21,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+105",
+        "averageHitPoints": 199,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "armorClass": 20,
+        "armorClassComponents": "–2 size, –1 Dex, +13 natural",
+        "touchAc": 7,
+        "flatFootedAc": 20,
+        "armorClassText": "20 (–2 size, –1 Dex, +13 natural),, touch 7, flat-footed 20",
+        "baseAttackBonus": 15,
+        "grappleBonus": 33,
+        "attackText": "Slam +23 melee (2d10+10)",
+        "fullAttackText": "2 slams +23 melee (2d10+10)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 23,
+          "damageText": "2d10+10"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 23,
+          "damageText": "2d10+10"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "earth glide",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 17,
+        "ref": 6,
+        "will": 9,
+        "abilityScores": {
+          "str": 31,
+          "dex": 8,
+          "con": 21,
+          "int": 8,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +14, Spot +14",
+        "featsText": "Alertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 9,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "22–23 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Greater Earth Elemental\n\tGreater Earth Elemental\nSize/Type:\tHuge Elemental (Earth, Extraplanar)\nHit Dice:\t21d8+105 (199 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares)\nArmor Class:\t20 (–2 size, –1 Dex, +13 natural),, touch 7, flat-footed 20\nBase Attack/Grapple:\t+15/+33\nAttack:\tSlam +23 melee (2d10+10)\nFull Attack:\t2 slams +23 melee (2d10+10)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDamage reduction 10/–, earth glide, darkvision 60 ft., elemental traits\nSaves:\tFort +17, Ref +6, Will +9\nAbilities:\tStr 31, Dex 8, Con 21, Int 8, Wis 11, Cha 11\nSkills:\tListen +14, Spot +14\nFeats:\tAlertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Power Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t22–23 HD (Huge)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nGreater\t36 ft.\t54,000 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 381
+        }
+      },
+      "earth-elemental-elder": {
+        "id": "earth-elemental-elder",
+        "name": "Elder Earth Elemental",
+        "element": "earth",
+        "sizeId": "huge",
+        "sizeRank": "elder",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "earth",
+          "extraplanar"
+        ],
+        "hitDiceText": "24d8+120 (228 hp)",
+        "hitDice": 24,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+120",
+        "averageHitPoints": 228,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "armorClass": 22,
+        "armorClassComponents": "–2 size, –1 Dex, +15 natural",
+        "touchAc": 7,
+        "flatFootedAc": 22,
+        "armorClassText": "22 (–2 size, –1 Dex, +15 natural),, touch 7, flat-footed 22",
+        "baseAttackBonus": 18,
+        "grappleBonus": 37,
+        "attackText": "Slam +27 melee (2d10+11/19–20)",
+        "fullAttackText": "2 slams +27 melee (2d10+11/19–20)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 27,
+          "damageText": "2d10+11/19–20"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 27,
+          "damageText": "2d10+11/19–20"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Earth mastery",
+          "push"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "earth glide",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 19,
+        "ref": 7,
+        "will": 10,
+        "abilityScores": {
+          "str": 33,
+          "dex": 8,
+          "con": 21,
+          "int": 10,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +29, Spot +29",
+        "featsText": "Alertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Critical (slam), Improved Sunder, Iron Will, Power Attack",
+        "environment": "Elemental Plane of Earth",
+        "organization": "Solitary",
+        "challengeRating": 11,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "25–48 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Elder Earth Elemental\n\tElder Earth Elemental\nSize/Type:\tHuge Elemental (Earth, Extraplanar)\nHit Dice:\t24d8+120 (228 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares)\nArmor Class:\t22 (–2 size, –1 Dex, +15 natural),, touch 7, flat-footed 22\nBase Attack/Grapple:\t+18/+37\nAttack:\tSlam +27 melee (2d10+11/19–20)\nFull Attack:\t2 slams +27 melee (2d10+11/19–20)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tEarth mastery, push\nSpecial Qualities:\tDamage reduction 10/–, earth glide, darkvision 60 ft., elemental traits\nSaves:\tFort +19, Ref +7, Will +10\nAbilities:\tStr 33, Dex 8, Con 21, Int 10, Wis 11, Cha 11\nSkills:\tListen +29, Spot +29\nFeats:\tAlertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Critical (slam), Improved Sunder, Iron Will, Power Attack\nEnvironment:\tElemental Plane of Earth\nOrganization:\tSolitary\nChallenge Rating:\t11\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t25–48 HD (Huge)\nLevel Adjustment:\t—\n\n\nEarth Elemental Sizes Elemental\tHeight\tWeight\nElder\t40 ft.\t60,000 lb.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 410
+        }
+      },
+      "fire-elemental-small": {
+        "id": "fire-elemental-small",
+        "name": "Small Fire Elemental",
+        "element": "fire",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "2d8 (9 hp)",
+        "hitDice": 2,
+        "hitDieSize": 8,
+        "hitDiceBonus": null,
+        "averageHitPoints": 9,
+        "initiative": 5,
+        "landSpeedFt": 50,
+        "armorClass": 15,
+        "armorClassComponents": "+1 size, +1 Dex, +3 natural",
+        "touchAc": 12,
+        "flatFootedAc": 14,
+        "armorClassText": "15 (+1 size, +1 Dex, +3 natural), touch 12, flat-footed 14",
+        "baseAttackBonus": 1,
+        "grappleBonus": -3,
+        "attackText": "Slam +3 melee (1d4 plus 1d4 fire)",
+        "fullAttackText": "Slam +3 melee (1d4 plus 1d4 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 3,
+          "damageText": "1d4 plus 1d4 fire"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 3,
+          "damageText": "1d4 plus 1d4 fire"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 0,
+        "ref": 4,
+        "will": 0,
+        "abilityScores": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +2, Spot +3",
+        "featsText": "Dodge, Improved InitiativeB, Weapon FinesseB",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 1,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "3 HD (Small)",
+        "levelAdjustment": null,
+        "statBlockText": "Small Fire Elemental\n\tSmall Fire Elemental\nSize/Type:\tSmall Elemental (Fire, Extraplanar)\nHit Dice:\t2d8 (9 hp)\nInitiative:\t+5\nSpeed:\t50 ft. (10 squares)\nArmor Class:\t15 (+1 size, +1 Dex, +3 natural), touch 12, flat-footed 14\nBase Attack/Grapple:\t+1/–3\nAttack:\tSlam +3 melee (1d4 plus 1d4 fire)\nFull Attack:\tSlam +3 melee (1d4 plus 1d4 fire)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDarkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +0, Ref +4, Will +0\nAbilities:\tStr 10, Dex 13, Con 10, Int 4, Wis 11, Cha 11\nSkills:\tListen +2, Spot +3\nFeats:\tDodge, Improved InitiativeB, Weapon FinesseB\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t1\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t3 HD (Small)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nSmall\t4 ft.\t1 lb.\t11",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 462
+        },
+        "improvedFamiliarOptionId": "fire-elemental-small"
+      },
+      "fire-elemental-medium": {
+        "id": "fire-elemental-medium",
+        "name": "Medium Fire Elemental",
+        "element": "fire",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "4d8+8 (26 hp)",
+        "hitDice": 4,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+8",
+        "averageHitPoints": 26,
+        "initiative": 7,
+        "landSpeedFt": 50,
+        "armorClass": 16,
+        "armorClassComponents": "+3 Dex, +3 natural",
+        "touchAc": 13,
+        "flatFootedAc": 13,
+        "armorClassText": "16 (+3 Dex, +3 natural), touch 13, flat-footed 13",
+        "baseAttackBonus": 3,
+        "grappleBonus": 4,
+        "attackText": "Slam +6 melee (1d6+1 plus 1d6 fire)",
+        "fullAttackText": "Slam +6 melee (1d6+1 plus 1d6 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 6,
+          "damageText": "1d6+1 plus 1d6 fire"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 6,
+          "damageText": "1d6+1 plus 1d6 fire"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 3,
+        "ref": 7,
+        "will": 1,
+        "abilityScores": {
+          "str": 12,
+          "dex": 17,
+          "con": 14,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +3, Spot +4",
+        "featsText": "Dodge, Improved InitiativeB, Mobility, Weapon FinesseB",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 3,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "5–7 HD (Medium)",
+        "levelAdjustment": null,
+        "statBlockText": "Medium Fire Elemental\n\tMedium Fire Elemental\nSize/Type:\tMedium Elemental (Fire, Extraplanar)\nHit Dice:\t4d8+8 (26 hp)\nInitiative:\t+7\nSpeed:\t50 ft. (10 squares)\nArmor Class:\t16 (+3 Dex, +3 natural), touch 13, flat-footed 13\nBase Attack/Grapple:\t+3/+4\nAttack:\tSlam +6 melee (1d6+1 plus 1d6 fire)\nFull Attack:\tSlam +6 melee (1d6+1 plus 1d6 fire)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDarkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +3, Ref +7, Will +1\nAbilities:\tStr 12, Dex 17, Con 14, Int 4, Wis 11, Cha 11\nSkills:\tListen +3, Spot +4\nFeats:\tDodge, Improved InitiativeB, Mobility, Weapon FinesseB\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t3\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t5–7 HD (Medium)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nMedium\t8 ft.\t2 lb.\t14",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 493
+        }
+      },
+      "fire-elemental-large": {
+        "id": "fire-elemental-large",
+        "name": "Large Fire Elemental",
+        "element": "fire",
+        "sizeId": "large",
+        "sizeRank": "large",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "8d8+24 (60 hp)",
+        "hitDice": 8,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+24",
+        "averageHitPoints": 60,
+        "initiative": 9,
+        "landSpeedFt": 50,
+        "armorClass": 18,
+        "armorClassComponents": "–1 size, +5 Dex, +4 natural",
+        "touchAc": 14,
+        "flatFootedAc": 13,
+        "armorClassText": "18 (–1 size, +5 Dex, +4 natural), touch 14, flat-footed 13",
+        "baseAttackBonus": 6,
+        "grappleBonus": 12,
+        "attackText": "Slam +10 melee (2d6+2 plus 2d6 fire)",
+        "fullAttackText": "2 slams +10 melee (2d6+2 plus 2d6 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 10,
+          "damageText": "2d6+2 plus 2d6 fire"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 10,
+          "damageText": "2d6+2 plus 2d6 fire"
+        },
+        "spaceFt": 10,
+        "reachFt": 10,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 5,
+        "ref": 11,
+        "will": 2,
+        "abilityScores": {
+          "str": 14,
+          "dex": 21,
+          "con": 16,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +5, Spot +6",
+        "featsText": "Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 5,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "9–15 HD (Large)",
+        "levelAdjustment": null,
+        "statBlockText": "Large Fire Elemental\n\tLarge Fire Elemental\nSize/Type:\tLarge Elemental (Fire, Extraplanar)\nHit Dice:\t8d8+24 (60 hp)\nInitiative:\t+9\nSpeed:\t50 ft. (10 squares)\nArmor Class:\t18 (–1 size, +5 Dex, +4 natural), touch 14, flat-footed 13\nBase Attack/Grapple:\t+6/+12\nAttack:\tSlam +10 melee (2d6+2 plus 2d6 fire)\nFull Attack:\t2 slams +10 melee (2d6+2 plus 2d6 fire)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +5, Ref +11, Will +2\nAbilities:\tStr 14, Dex 21, Con 16, Int 6, Wis 11, Cha 11\nSkills:\tListen +5, Spot +6\nFeats:\tDodge, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t5\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t9–15 HD (Large)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nLarge\t16 ft.\t4 lb.\t17",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 524
+        }
+      },
+      "fire-elemental-huge": {
+        "id": "fire-elemental-huge",
+        "name": "Huge Fire Elemental",
+        "element": "fire",
+        "sizeId": "huge",
+        "sizeRank": "huge",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "16d8+64 (136 hp)",
+        "hitDice": 16,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+64",
+        "averageHitPoints": 136,
+        "initiative": 11,
+        "landSpeedFt": 60,
+        "armorClass": 19,
+        "armorClassComponents": "–2 size, +7 Dex, +4 natural",
+        "touchAc": 15,
+        "flatFootedAc": 12,
+        "armorClassText": "19 (–2 size, +7 Dex, +4 natural), touch 15, flat-footed 12",
+        "baseAttackBonus": 12,
+        "grappleBonus": 24,
+        "attackText": "Slam +17 melee (2d8+4 plus 2d8 fire)",
+        "fullAttackText": "2 slams +17 melee (2d8+4 plus 2d8 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 17,
+          "damageText": "2d8+4 plus 2d8 fire"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 17,
+          "damageText": "2d8+4 plus 2d8 fire"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 9,
+        "ref": 17,
+        "will": 7,
+        "abilityScores": {
+          "str": 18,
+          "dex": 25,
+          "con": 18,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +11, Spot +12",
+        "featsText": "Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 7,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "17–20 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Huge Fire Elemental\n\tHuge Fire Elemental\nSize/Type:\tHuge Elemental (Fire, Extraplanar)\nHit Dice:\t16d8+64 (136 hp)\nInitiative:\t+11\nSpeed:\t60 ft. (12 squares)\nArmor Class:\t19 (–2 size, +7 Dex, +4 natural), touch 15, flat-footed 12\nBase Attack/Grapple:\t+12/+24\nAttack:\tSlam +17 melee (2d8+4 plus 2d8 fire)\nFull Attack:\t2 slams +17 melee (2d8+4 plus 2d8 fire)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +9, Ref +17, Will +7\nAbilities:\tStr 18, Dex 25, Con 18, Int 6, Wis 11, Cha 11\nSkills:\tListen +11, Spot +12\nFeats:\tAlertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t7\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t17–20 HD (Huge)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nHuge\t32 ft.\t8 lb.\t22",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 554
+        }
+      },
+      "fire-elemental-greater": {
+        "id": "fire-elemental-greater",
+        "name": "Greater Fire Elemental",
+        "element": "fire",
+        "sizeId": "huge",
+        "sizeRank": "greater",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "21d8+84 (178 hp)",
+        "hitDice": 21,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+84",
+        "averageHitPoints": 178,
+        "initiative": 12,
+        "landSpeedFt": 60,
+        "armorClass": 24,
+        "armorClassComponents": "–2 size, +8 Dex, +8 natural",
+        "touchAc": 16,
+        "flatFootedAc": 16,
+        "armorClassText": "24 (–2 size, +8 Dex, +8 natural), touch 16, flat-footed 16",
+        "baseAttackBonus": 15,
+        "grappleBonus": 28,
+        "attackText": "Slam +22 melee (2d8+5 plus 2d8 fire)",
+        "fullAttackText": "2 slams +22 melee (2d8+5 plus 2d8 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 22,
+          "damageText": "2d8+5 plus 2d8 fire"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 22,
+          "damageText": "2d8+5 plus 2d8 fire"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 11,
+        "ref": 20,
+        "will": 9,
+        "abilityScores": {
+          "str": 20,
+          "dex": 27,
+          "con": 18,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +14, Spot +14",
+        "featsText": "Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 9,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "22–23 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Greater Fire Elemental\n\tGreater Fire Elemental\nSize/Type:\tHuge Elemental (Fire, Extraplanar)\nHit Dice:\t21d8+84 (178 hp)\nInitiative:\t+12\nSpeed:\t60 ft. (12 squares)\nArmor Class:\t24 (–2 size, +8 Dex, +8 natural), touch 16, flat-footed 16\nBase Attack/Grapple:\t+15/+28\nAttack:\tSlam +22 melee (2d8+5 plus 2d8 fire)\nFull Attack:\t2 slams +22 melee (2d8+5 plus 2d8 fire)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +11, Ref +20, Will +9\nAbilities:\tStr 20, Dex 27, Con 18, Int 6, Wis 11, Cha 11\nSkills:\tListen +14, Spot +14\nFeats:\tAlertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t22–23 HD (Huge)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nGreater\t36 ft.\t10 lb.\t24",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 584
+        }
+      },
+      "fire-elemental-elder": {
+        "id": "fire-elemental-elder",
+        "name": "Elder Fire Elemental",
+        "element": "fire",
+        "sizeId": "huge",
+        "sizeRank": "elder",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "fire",
+          "extraplanar"
+        ],
+        "hitDiceText": "24d8+96 (204 hp)",
+        "hitDice": 24,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+96",
+        "averageHitPoints": 204,
+        "initiative": 13,
+        "landSpeedFt": 60,
+        "armorClass": 25,
+        "armorClassComponents": "–2 size, +9 Dex, +8 natural",
+        "touchAc": 17,
+        "flatFootedAc": 16,
+        "armorClassText": "25 (–2 size, +9 Dex, +8 natural), touch 17, flat-footed 16",
+        "baseAttackBonus": 18,
+        "grappleBonus": 32,
+        "attackText": "Slam +26 melee (2d8+6 plus 2d8 fire)",
+        "fullAttackText": "2 slams +26 melee (2d8+6 plus 2d8 fire)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 26,
+          "damageText": "2d8+6 plus 2d8 fire"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 26,
+          "damageText": "2d8+6 plus 2d8 fire"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Burn"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits",
+          "immunity to fire",
+          "vulnerability to cold"
+        ],
+        "fort": 14,
+        "ref": 23,
+        "will": 10,
+        "abilityScores": {
+          "str": 22,
+          "dex": 29,
+          "con": 18,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +28, Spot +29",
+        "featsText": "Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)",
+        "environment": "Elemental Plane of Fire",
+        "organization": "Solitary",
+        "challengeRating": 11,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "25–48 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "Elder Fire Elemental\n\tElder Fire Elemental\nSize/Type:\tHuge Elemental (Fire, Extraplanar)\nHit Dice:\t24d8+96 (204 hp)\nInitiative:\t+13\nSpeed:\t60 ft. (12 squares)\nArmor Class:\t25 (–2 size, +9 Dex, +8 natural), touch 17, flat-footed 16\nBase Attack/Grapple:\t+18/+32\nAttack:\tSlam +26 melee (2d8+6 plus 2d8 fire)\nFull Attack:\t2 slams +26 melee (2d8+6 plus 2d8 fire)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tBurn\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold\nSaves:\tFort +14, Ref +23, Will +10\nAbilities:\tStr 22, Dex 29, Con 18, Int 6, Wis 11, Cha 11\nSkills:\tListen +28, Spot +29\nFeats:\tAlertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)\nEnvironment:\tElemental Plane of Fire\nOrganization:\tSolitary\nChallenge Rating:\t11\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t25–48 HD (Huge)\nLevel Adjustment:\t—\n\n\nFire Elemental Sizes\nElemental\tHeight\tWeight\tBurn Save DC\nElder\t40 ft.\t12 lb.\t26",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 614
+        }
+      },
+      "water-elemental-small": {
+        "id": "water-elemental-small",
+        "name": "Water Elemental, Small",
+        "element": "water",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "2d8+2 (11 hp)",
+        "hitDice": 2,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+2",
+        "averageHitPoints": 11,
+        "initiative": 0,
+        "swimSpeedFt": 90,
+        "landSpeedFt": 20,
+        "armorClass": 17,
+        "armorClassComponents": "+1 size, +6 natural",
+        "touchAc": 11,
+        "flatFootedAc": 17,
+        "armorClassText": "17 (+1 size, +6 natural),, touch 11, flat-footed 17",
+        "baseAttackBonus": 1,
+        "grappleBonus": -1,
+        "attackText": "Slam +4 melee (1d6+3)",
+        "fullAttackText": "Slam +4 melee (1d6+3)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 4,
+          "damageText": "1d6+3"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 4,
+          "damageText": "1d6+3"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 4,
+        "ref": 0,
+        "will": 0,
+        "abilityScores": {
+          "str": 14,
+          "dex": 10,
+          "con": 13,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +2, Spot +3",
+        "featsText": "Power Attack",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 1,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "3 HD (Small)",
+        "levelAdjustment": null,
+        "statBlockText": "SMALL\n\tWater Elemental, Small\nSize/Type:\tSmall Elemental (Water, Extraplanar)\nHit Dice:\t2d8+2 (11 hp)\nInitiative:\t+0\nSpeed:\t20 ft. (4 squares), swim 90 ft.\nArmor Class:\t17 (+1 size, +6 natural),, touch 11, flat-footed 17\nBase Attack/Grapple:\t+1/–1\nAttack:\tSlam +4 melee (1d6+3)\nFull Attack:\tSlam +4 melee (1d6+3)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDarkvision 60 ft., elemental traits\nSaves:\tFort +4, Ref +0, Will +0\nAbilities:\tStr 14, Dex 10, Con 13, Int 4, Wis 11, Cha 11\nSkills:\tListen +2, Spot +3\nFeats:\tPower Attack\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t1\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t3 HD (Small)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nSmall\t4 ft.\t34 lb.\t13\t1d4\t10–20 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 685
+        },
+        "improvedFamiliarOptionId": "water-elemental-small"
+      },
+      "water-elemental-medium": {
+        "id": "water-elemental-medium",
+        "name": "Water Elemental, Medium",
+        "element": "water",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "4d8+12 (30 hp)",
+        "hitDice": 4,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+12",
+        "averageHitPoints": 30,
+        "initiative": 1,
+        "swimSpeedFt": 90,
+        "landSpeedFt": 20,
+        "armorClass": 19,
+        "armorClassComponents": "+1 Dex, +8 natural",
+        "touchAc": 11,
+        "flatFootedAc": 18,
+        "armorClassText": "19 (+1 Dex, +8 natural),, touch 11, flat-footed 18",
+        "baseAttackBonus": 3,
+        "grappleBonus": 6,
+        "attackText": "Slam +6 melee (1d8+4)",
+        "fullAttackText": "Slam +6 melee (1d8+4)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 6,
+          "damageText": "1d8+4"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 6,
+          "damageText": "1d8+4"
+        },
+        "spaceFt": 5,
+        "reachFt": 5,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 7,
+        "ref": 2,
+        "will": 1,
+        "abilityScores": {
+          "str": 16,
+          "dex": 12,
+          "con": 17,
+          "int": 4,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +3, Spot +4",
+        "featsText": "Cleave, Power Attack",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 3,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "5–7 HD (Medium)",
+        "levelAdjustment": null,
+        "statBlockText": "MEDIUM\n\tWater Elemental, Medium\nSize/Type:\tMedium Elemental (Water, Extraplanar)\nHit Dice:\t4d8+12 (30 hp)\nInitiative:\t+1\nSpeed:\t20 ft. (4 squares), swim 90 ft.\nArmor Class:\t19 (+1 Dex, +8 natural),, touch 11, flat-footed 18\nBase Attack/Grapple:\t+3/+6\nAttack:\tSlam +6 melee (1d8+4)\nFull Attack:\tSlam +6 melee (1d8+4)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDarkvision 60 ft., elemental traits\nSaves:\tFort +7, Ref +2, Will +1\nAbilities:\tStr 16, Dex 12, Con 17, Int 4, Wis 11, Cha 11\nSkills:\tListen +3, Spot +4\nFeats:\tCleave, Power Attack\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t3\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t5–7 HD (Medium)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nMedium\t8 ft.\t280 lb.\t15\t1d6\t10–30 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 716
+        }
+      },
+      "water-elemental-large": {
+        "id": "water-elemental-large",
+        "name": "Water Elemental, Large",
+        "element": "water",
+        "sizeId": "large",
+        "sizeRank": "large",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "8d8+32 (68 hp)",
+        "hitDice": 8,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+32",
+        "averageHitPoints": 68,
+        "initiative": 2,
+        "swimSpeedFt": 90,
+        "landSpeedFt": 20,
+        "armorClass": 20,
+        "armorClassComponents": "–1 size, +2 Dex, +9 natural",
+        "touchAc": 11,
+        "flatFootedAc": 18,
+        "armorClassText": "20 (–1 size, +2 Dex, +9 natural),, touch 11, flat-footed 18",
+        "baseAttackBonus": 6,
+        "grappleBonus": 15,
+        "attackText": "Slam +10 melee (2d8+5)",
+        "fullAttackText": "2 slams +10 melee (2d8+5)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 10,
+          "damageText": "2d8+5"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 10,
+          "damageText": "2d8+5"
+        },
+        "spaceFt": 10,
+        "reachFt": 10,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 10,
+        "ref": 4,
+        "will": 2,
+        "abilityScores": {
+          "str": 20,
+          "dex": 14,
+          "con": 19,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +5, Spot +6",
+        "featsText": "Cleave, Great Cleave, Power Attack",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 5,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "9–15 HD (Large)",
+        "levelAdjustment": null,
+        "statBlockText": "LARGE\n\tWater Elemental, Large\nSize/Type:\tLarge Elemental (Water, Extraplanar)\nHit Dice:\t8d8+32 (68 hp)\nInitiative:\t+2\nSpeed:\t20 ft. (4 squares), swim 90 ft.\nArmor Class:\t20 (–1 size, +2 Dex, +9 natural),, touch 11, flat-footed 18\nBase Attack/Grapple:\t+6/+15\nAttack:\tSlam +10 melee (2d8+5)\nFull Attack:\t2 slams +10 melee (2d8+5)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits\nSaves:\tFort +10, Ref +4, Will +2\nAbilities:\tStr 20, Dex 14, Con 19, Int 6, Wis 11, Cha 11\nSkills:\tListen +5, Spot +6\nFeats:\tCleave, Great Cleave, Power Attack\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t5\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t9–15 HD (Large)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nLarge\t16 ft.\t2,250 lb.\t19\t2d6\t10–40 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 747
+        }
+      },
+      "water-elemental-huge": {
+        "id": "water-elemental-huge",
+        "name": "Water Elemental, Huge",
+        "element": "water",
+        "sizeId": "huge",
+        "sizeRank": "huge",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "16d8+80 (152 hp)",
+        "hitDice": 16,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+80",
+        "averageHitPoints": 152,
+        "initiative": 4,
+        "swimSpeedFt": 120,
+        "landSpeedFt": 30,
+        "armorClass": 21,
+        "armorClassComponents": "–2 size, +4 Dex, +9 natural",
+        "touchAc": 12,
+        "flatFootedAc": 17,
+        "armorClassText": "21 (–2 size, +4 Dex, +9 natural),, touch 12, flat-footed 17",
+        "baseAttackBonus": 12,
+        "grappleBonus": 27,
+        "attackText": "Slam +17 melee (2d10+7)",
+        "fullAttackText": "2 slams +17 melee (2d10+7)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 17,
+          "damageText": "2d10+7"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 17,
+          "damageText": "2d10+7"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 5/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 15,
+        "ref": 9,
+        "will": 7,
+        "abilityScores": {
+          "str": 24,
+          "dex": 18,
+          "con": 21,
+          "int": 6,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +11, Spot +12",
+        "featsText": "Alertness, Cleave, Great Cleave, Power Attack, Improved Bull Rush, Iron Will",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 7,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "17–20 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "HUGE\n\tWater Elemental, Huge\nSize/Type:\tHuge Elemental (Water, Extraplanar)\nHit Dice:\t16d8+80 (152 hp)\nInitiative:\t+4\nSpeed:\t30 ft. (6 squares), swim 120 ft.\nArmor Class:\t21 (–2 size, +4 Dex, +9 natural),, touch 12, flat-footed 17\nBase Attack/Grapple:\t+12/+27\nAttack:\tSlam +17 melee (2d10+7)\nFull Attack:\t2 slams +17 melee (2d10+7)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDamage reduction 5/–, darkvision 60 ft., elemental traits\nSaves:\tFort +15, Ref +9, Will +7\nAbilities:\tStr 24, Dex 18, Con 21, Int 6, Wis 11, Cha 11\nSkills:\tListen +11, Spot +12\nFeats:\tAlertness, Cleave, Great Cleave, Power Attack, Improved Bull Rush, Iron Will\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t7\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t17–20 HD (Huge)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nHuge\t32 ft.\t18,000 lb.\t25\t2d8\t10–50 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 778
+        }
+      },
+      "water-elemental-greater": {
+        "id": "water-elemental-greater",
+        "name": "Water Elemental, Greater",
+        "element": "water",
+        "sizeId": "huge",
+        "sizeRank": "greater",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "21d8+105 (199 hp)",
+        "hitDice": 21,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+105",
+        "averageHitPoints": 199,
+        "initiative": 5,
+        "swimSpeedFt": 120,
+        "landSpeedFt": 30,
+        "armorClass": 22,
+        "armorClassComponents": "–2 size, +5 Dex, +9 natural",
+        "touchAc": 13,
+        "flatFootedAc": 17,
+        "armorClassText": "22 (–2 size, +5 Dex, +9 natural),, touch 13, flat-footed 17",
+        "baseAttackBonus": 15,
+        "grappleBonus": 31,
+        "attackText": "Slam +21 melee (2d10+8)",
+        "fullAttackText": "2 slams +21 melee (2d10+8)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 21,
+          "damageText": "2d10+8"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 21,
+          "damageText": "2d10+8"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 17,
+        "ref": 14,
+        "will": 9,
+        "abilityScores": {
+          "str": 26,
+          "dex": 20,
+          "con": 21,
+          "int": 8,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +14, Spot +14",
+        "featsText": "Alertness, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 9,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "22–23 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "GREATER\n\tWater Elemental, Greater\nSize/Type:\tHuge Elemental (Water, Extraplanar)\nHit Dice:\t21d8+105 (199 hp)\nInitiative:\t+5\nSpeed:\t30 ft. (6 squares), swim 120 ft.\nArmor Class:\t22 (–2 size, +5 Dex, +9 natural),, touch 13, flat-footed 17\nBase Attack/Grapple:\t+15/+31\nAttack:\tSlam +21 melee (2d10+8)\nFull Attack:\t2 slams +21 melee (2d10+8)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits\nSaves:\tFort +17, Ref +14, Will +9\nAbilities:\tStr 26, Dex 20, Con 21, Int 8, Wis 11, Cha 11\nSkills:\tListen +14, Spot +14\nFeats:\tAlertness, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t22–23 HD (Huge)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nGreater\t36 ft.\t21,000 lb.\t28\t2d8\t10–60 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 809
+        }
+      },
+      "water-elemental-elder": {
+        "id": "water-elemental-elder",
+        "name": "Water Elemental, Elder",
+        "element": "water",
+        "sizeId": "huge",
+        "sizeRank": "elder",
+        "typeAfterTemplate": "elemental",
+        "subtypes": [
+          "water",
+          "extraplanar"
+        ],
+        "hitDiceText": "24d8+120 (228 hp)",
+        "hitDice": 24,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+120",
+        "averageHitPoints": 228,
+        "initiative": 6,
+        "swimSpeedFt": 120,
+        "landSpeedFt": 30,
+        "armorClass": 23,
+        "armorClassComponents": "–2 size, +6 Dex, +9 natural",
+        "touchAc": 14,
+        "flatFootedAc": 17,
+        "armorClassText": "23 (–2 size, +6 Dex, +9 natural),, touch 14, flat-footed 17",
+        "baseAttackBonus": 18,
+        "grappleBonus": 35,
+        "attackText": "Slam +25 melee (2d10+9/19–20)",
+        "fullAttackText": "2 slams +25 melee (2d10+9/19–20)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 25,
+          "damageText": "2d10+9/19–20"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 25,
+          "damageText": "2d10+9/19–20"
+        },
+        "spaceFt": 15,
+        "reachFt": 15,
+        "specialAttackNames": [
+          "Water mastery",
+          "drench",
+          "vortex"
+        ],
+        "specialQualityNames": [
+          "Damage reduction 10/–",
+          "darkvision 60 ft.",
+          "elemental traits"
+        ],
+        "fort": 19,
+        "ref": 16,
+        "will": 10,
+        "abilityScores": {
+          "str": 28,
+          "dex": 22,
+          "con": 21,
+          "int": 10,
+          "wis": 11,
+          "cha": 11
+        },
+        "skillsText": "Listen +29, Spot +29",
+        "featsText": "Alertness, Cleave, Great Cleave, Improved Critical (slam), Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack",
+        "environment": "Elemental Plane of Water",
+        "organization": "Solitary",
+        "challengeRating": 11,
+        "treasure": "None",
+        "alignmentText": "Usually neutral",
+        "advancementText": "25–48 HD (Huge)",
+        "levelAdjustment": null,
+        "statBlockText": "ELDER\n\tWater Elemental, Elder\nSize/Type:\tHuge Elemental (Water, Extraplanar)\nHit Dice:\t24d8+120 (228 hp)\nInitiative:\t+6\nSpeed:\t30 ft. (6 squares), swim 120 ft.\nArmor Class:\t23 (–2 size, +6 Dex, +9 natural),, touch 14, flat-footed 17\nBase Attack/Grapple:\t+18/+35\nAttack:\tSlam +25 melee (2d10+9/19–20)\nFull Attack:\t2 slams +25 melee (2d10+9/19–20)\nSpace/Reach:\t15 ft./15 ft.\nSpecial Attacks:\tWater mastery, drench, vortex\nSpecial Qualities:\tDamage reduction 10/–, darkvision 60 ft., elemental traits\nSaves:\tFort +19, Ref +16, Will +10\nAbilities:\tStr 28, Dex 22, Con 21, Int 10, Wis 11, Cha 11\nSkills:\tListen +29, Spot +29\nFeats:\tAlertness, Cleave, Great Cleave, Improved Critical (slam), Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack\nEnvironment:\tElemental Plane of Water\nOrganization:\tSolitary\nChallenge Rating:\t11\nTreasure:\tNone\nAlignment:\tUsually neutral\nAdvancement:\t25–48 HD (Huge)\nLevel Adjustment:\t—\n\n\nWater Elemental Sizes\t\t\t––—––—— Vortex ——––––—\nElemental\tHeight\tWeight\tSave DC\tDamage\tHeight\nElder\t40 ft.\t24,000 lb.\t31\t2d8\t10–60 ft.",
+        "source": {
+          "file": "ELEMENTALS.txt",
+          "line": 840
+        }
+      }
+    },
     "familiarLossByClassId": {
       "wizard": {
         "source": {
@@ -286176,6 +288223,9 @@
     },
     "DRUID.txt": {
       "file": "DRUID.txt"
+    },
+    "ELEMENTALS.txt": {
+      "file": "ELEMENTALS.txt"
     },
     "EPIC BARBARIAN.txt": {
       "file": "EPIC BARBARIAN.txt"
@@ -395339,6 +397389,690 @@
         "kind": "reference",
         "corePath": "/companions/summonTemplatesById/fiendish-creature/spellResistance"
       },
+      "companions.summonSharedTraits": {
+        "title": "Companions.summon shared traits",
+        "kind": "reference",
+        "corePath": "/companions/summonSharedTraits",
+        "sourcePath": "/companions/summonSharedTraits/source"
+      },
+      "companions.summonElementSectionsById": {
+        "title": "Companions.summon element sections by id",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById"
+      },
+      "companions.summonElementSectionsById/air": {
+        "title": "Air Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air",
+        "sourcePath": "/companions/summonElementSectionsById/air/source"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize": {
+        "title": "Size table by size",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Small"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Medium": {
+        "title": "Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Medium"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Large": {
+        "title": "Large",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Large"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Huge": {
+        "title": "Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Huge"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Greater": {
+        "title": "Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Greater"
+      },
+      "companions.summonElementSectionsById/air/sizeTableBySize/Elder": {
+        "title": "Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/air/sizeTableBySize/Elder"
+      },
+      "companions.summonElementSectionsById/earth": {
+        "title": "Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth",
+        "sourcePath": "/companions/summonElementSectionsById/earth/source"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize": {
+        "title": "Size table by size",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Small"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Medium": {
+        "title": "Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Medium"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Large": {
+        "title": "Large",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Large"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Huge": {
+        "title": "Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Huge"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Greater": {
+        "title": "Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Greater"
+      },
+      "companions.summonElementSectionsById/earth/sizeTableBySize/Elder": {
+        "title": "Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/earth/sizeTableBySize/Elder"
+      },
+      "companions.summonElementSectionsById/fire": {
+        "title": "Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire",
+        "sourcePath": "/companions/summonElementSectionsById/fire/source"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize": {
+        "title": "Size table by size",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Small"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Medium": {
+        "title": "Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Medium"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Large": {
+        "title": "Large",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Large"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Huge": {
+        "title": "Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Huge"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Greater": {
+        "title": "Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Greater"
+      },
+      "companions.summonElementSectionsById/fire/sizeTableBySize/Elder": {
+        "title": "Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/fire/sizeTableBySize/Elder"
+      },
+      "companions.summonElementSectionsById/water": {
+        "title": "Water Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water",
+        "sourcePath": "/companions/summonElementSectionsById/water/source"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize": {
+        "title": "Size table by size",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Small"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Medium": {
+        "title": "Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Medium"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Large": {
+        "title": "Large",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Large"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Huge": {
+        "title": "Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Huge"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Greater": {
+        "title": "Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Greater"
+      },
+      "companions.summonElementSectionsById/water/sizeTableBySize/Elder": {
+        "title": "Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonElementSectionsById/water/sizeTableBySize/Elder"
+      },
+      "companions.summonCreaturesById": {
+        "title": "Companions.summon creatures by id",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById"
+      },
+      "companions.summonCreaturesById/air-elemental-small": {
+        "title": "Air Elemental, Small",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-small",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-small/source"
+      },
+      "companions.summonCreaturesById/air-elemental-small/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-small/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-small/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-small/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-small/abilityScores"
+      },
+      "companions.summonCreaturesById/air-elemental-medium": {
+        "title": "Air Elemental, Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-medium",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-medium/source"
+      },
+      "companions.summonCreaturesById/air-elemental-medium/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-medium/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-medium/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-medium/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-medium/abilityScores"
+      },
+      "companions.summonCreaturesById/air-elemental-large": {
+        "title": "Air Elemental, Large",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-large",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-large/source"
+      },
+      "companions.summonCreaturesById/air-elemental-large/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-large/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-large/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-large/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-large/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-large/abilityScores"
+      },
+      "companions.summonCreaturesById/air-elemental-huge": {
+        "title": "Air Elemental, Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-huge",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-huge/source"
+      },
+      "companions.summonCreaturesById/air-elemental-huge/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-huge/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-huge/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-huge/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-huge/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-huge/abilityScores"
+      },
+      "companions.summonCreaturesById/air-elemental-greater": {
+        "title": "Air Elemental, Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-greater",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-greater/source"
+      },
+      "companions.summonCreaturesById/air-elemental-greater/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-greater/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-greater/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-greater/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-greater/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-greater/abilityScores"
+      },
+      "companions.summonCreaturesById/air-elemental-elder": {
+        "title": "Air Elemental, Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-elder",
+        "sourcePath": "/companions/summonCreaturesById/air-elemental-elder/source"
+      },
+      "companions.summonCreaturesById/air-elemental-elder/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-elder/meleeAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-elder/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-elder/fullAttack"
+      },
+      "companions.summonCreaturesById/air-elemental-elder/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/air-elemental-elder/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-small": {
+        "title": "Small Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-small",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-small/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-small/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-small/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-small/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-small/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-small/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-medium": {
+        "title": "Medium Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-medium",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-medium/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-medium/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-medium/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-medium/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-medium/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-medium/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-large": {
+        "title": "Earth Elemental, Large",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-large",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-large/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-large/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-large/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-large/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-large/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-large/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-large/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-huge": {
+        "title": "Huge Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-huge",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-huge/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-huge/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-huge/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-huge/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-huge/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-huge/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-huge/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-greater": {
+        "title": "Greater Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-greater",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-greater/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-greater/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-greater/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-greater/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-greater/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-greater/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-greater/abilityScores"
+      },
+      "companions.summonCreaturesById/earth-elemental-elder": {
+        "title": "Elder Earth Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-elder",
+        "sourcePath": "/companions/summonCreaturesById/earth-elemental-elder/source"
+      },
+      "companions.summonCreaturesById/earth-elemental-elder/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-elder/meleeAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-elder/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-elder/fullAttack"
+      },
+      "companions.summonCreaturesById/earth-elemental-elder/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/earth-elemental-elder/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-small": {
+        "title": "Small Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-small",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-small/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-small/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-small/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-small/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-small/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-small/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-medium": {
+        "title": "Medium Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-medium",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-medium/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-medium/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-medium/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-medium/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-medium/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-medium/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-large": {
+        "title": "Large Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-large",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-large/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-large/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-large/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-large/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-large/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-large/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-large/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-huge": {
+        "title": "Huge Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-huge",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-huge/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-huge/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-huge/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-huge/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-huge/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-huge/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-huge/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-greater": {
+        "title": "Greater Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-greater",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-greater/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-greater/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-greater/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-greater/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-greater/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-greater/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-greater/abilityScores"
+      },
+      "companions.summonCreaturesById/fire-elemental-elder": {
+        "title": "Elder Fire Elemental",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-elder",
+        "sourcePath": "/companions/summonCreaturesById/fire-elemental-elder/source"
+      },
+      "companions.summonCreaturesById/fire-elemental-elder/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-elder/meleeAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-elder/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-elder/fullAttack"
+      },
+      "companions.summonCreaturesById/fire-elemental-elder/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/fire-elemental-elder/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-small": {
+        "title": "Water Elemental, Small",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-small",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-small/source"
+      },
+      "companions.summonCreaturesById/water-elemental-small/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-small/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-small/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-small/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-small/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-medium": {
+        "title": "Water Elemental, Medium",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-medium",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-medium/source"
+      },
+      "companions.summonCreaturesById/water-elemental-medium/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-medium/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-medium/fullAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-medium/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-medium/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-large": {
+        "title": "Water Elemental, Large",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-large",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-large/source"
+      },
+      "companions.summonCreaturesById/water-elemental-large/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-large/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-large/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-large/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-large/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-large/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-huge": {
+        "title": "Water Elemental, Huge",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-huge",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-huge/source"
+      },
+      "companions.summonCreaturesById/water-elemental-huge/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-huge/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-huge/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-huge/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-huge/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-huge/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-greater": {
+        "title": "Water Elemental, Greater",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-greater",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-greater/source"
+      },
+      "companions.summonCreaturesById/water-elemental-greater/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-greater/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-greater/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-greater/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-greater/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-greater/abilityScores"
+      },
+      "companions.summonCreaturesById/water-elemental-elder": {
+        "title": "Water Elemental, Elder",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-elder",
+        "sourcePath": "/companions/summonCreaturesById/water-elemental-elder/source"
+      },
+      "companions.summonCreaturesById/water-elemental-elder/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-elder/meleeAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-elder/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-elder/fullAttack"
+      },
+      "companions.summonCreaturesById/water-elemental-elder/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/summonCreaturesById/water-elemental-elder/abilityScores"
+      },
       "companions.familiarLossByClassId": {
         "title": "Companions.familiar loss by class id",
         "kind": "reference",
@@ -395788,6 +398522,12 @@
         "kind": "reference",
         "corePath": "/sources/DRUID.txt",
         "sourcePath": "/sources/DRUID.txt/file"
+      },
+      "canon/ELEMENTALS.txt": {
+        "title": "ELEMENTALS.txt",
+        "kind": "reference",
+        "corePath": "/sources/ELEMENTALS.txt",
+        "sourcePath": "/sources/ELEMENTALS.txt/file"
       },
       "canon/EPIC BARBARIAN.txt": {
         "title": "EPIC BARBARIAN.txt",
