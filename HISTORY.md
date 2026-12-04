@@ -353,3 +353,17 @@ verification of the present.
   7th, 30 at 11th — a suspected defect proved to be an audit-pass arithmetic slip, caught by the
   pin), and the Combat Reflexes flat-footed reading is logged in pending-rules.md for DM
   confirmation. 945 tests OK.
+
+## Racial trait sweep (2026-12-04)
+
+- All 163 traits across the 15 race records were verified against their RACES.txt prose: trait
+  mechanics versus their own text, plus a full re-derivation of the `own`/`effective` aggregates
+  with the drow/elf inheritance split checked separately (see the dated subsection in
+  CANON-AUDIT.md). Corrections: the elf's composite-bow variants entered the typed proficiency list;
+  the drow and gnome spell-like casting rules materialized into the aggregates; the goblin
+  Small-size attack bonus regained its size-modifier flag.
+- Racial weapon proficiency is now wired: `class_weapon_proficiencies` resolves the race records'
+  typed lists (elf bonus feats with composite variants, minotaur's greataxe and all simple weapons,
+  drow's replacement of the elf list) beside weapon familiarity; drift-guard tests pin the grants
+  and the reference-only families (immunities, racial energy resistance and spell resistance,
+  ability floors) are recorded as such. 946 tests OK.

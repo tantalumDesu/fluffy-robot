@@ -268,7 +268,7 @@ each would reuse the sweep pattern of correction tables, drift guards and pinned
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ~~Prestige-class ability sweep~~ | **Done 2026-12-03** — all 14 prestige classes verified against their prose; see the [dated subsection](#prestige-and-epic-class-ability-sweep-2026-12-03).                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ~~Epic class ability sweep~~     | **Done 2026-12-03** — all 11 epic classes verified; epic ladders reach level 30 and caps are recorded.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Racial trait sweep**           | 163 traits; senses, save bonuses, conditional traits and weapon familiarity were wired individually. A systematic versus-prose pass would finish for races what the class sweep finished for classes.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ~~Racial trait sweep~~           | **Done 2026-12-04** — all 163 traits across 15 races verified against their prose; see the [dated subsection](#racial-trait-sweep-2026-12-04).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ~~Spell and feat families~~      | **Done 2026-12-04** — all 101 typed spell effects and 36 typed feat effects verified against their prose; see the [dated subsection](#spell-and-feat-families-audit-2026-12-04).                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Item timing and discovery**    | Command-word activation landed 2026-12-03 as a generic method (`tools/item_command_word.py`, 18 pinning tests): per-family transcribed timing (rings standard/no-provoke, armor/shield/weapon standard/provoke, wondrous caller-confirmed prose facts), position checks, rage blocking consuming the typed `blockedActivationMethodIds`, toggle/daily-use instance counters, and idempotent attempt receipts; use-activated keeps no transaction (passives ride projection, `use_activated_guard` refuses pack storage). Remaining item-timing work: delayed activation, scroll mishaps/multi-inscriptions, staff UMD tracks, checkout. |
 
@@ -1216,6 +1216,53 @@ reference-only beside its typed Strength and temporary-HP rows; the condition sp
 durations follow their stat lines ("1d4 rounds or 1 round; see text", "1 round/level or 1 round");
 and two-weapon defense's +2 fighting-defensively/total-defense tier is verified as sourced. The
 twenty-one skill and save feats resolve from their own Benefit lines by construction.
+
+#### Racial trait sweep (2026-12-04)
+
+All 163 traits across the 15 race records were re-checked against their RACES.txt prose: every
+trait's typed mechanics were compared with its own text, and every `own`/`effective` aggregate was
+re-derived from the trait mechanics and diffed against the stored values (bonus families compared
+semantically — type, size flag, skills, amount, and condition presence — with the drow/elf
+inheritance split verified separately: `own` holds the race's own traits, `effective` the merged
+record, and the drow's weapon-proficiency trait replaces the elf's exactly as its prose states).
+Roughly 155 of the 163 traits were already faithful, including every ability-adjustment block (the
+minotaur's "(minimum 3)" Intelligence floor and the half-orc's prose-stated floor both typed), the
+save bonuses with their against-contexts, the small-size bonus bundles, speed exceptions, natural
+armor and hit-dice blocks, and the languages and favored-class records.
+
+Corrections, each anchored to its source sentence:
+
+- **Elf weapon proficiency** listed only the bare weapon names; the prose grants "longbow (including
+  composite longbow), and shortbow (including composite shortbow)", so the composite variants are
+  now in the typed list (trait mechanic plus `own`/`effective`).
+- **Spell-like casting rules were never materialized**: the drow's darkness trait ("caster level
+  equal to class levels") and the gnome's SLA cluster ("caster level 1st", save DC "10 + gnome's Cha
+  modifier + spell level") carried `spellLikeCasting` mechanics that the aggregates lacked. Both now
+  materialize into `own`/`effective`.
+- **Goblin's Small-size attack bonus** lost its `sizeModifier` flag in the stored aggregate (its AC
+  and Hide siblings kept theirs); restored.
+
+Wired in the same pass: the race records' typed weapon-proficiency lists had **no consumer at all**
+— the elf's bonus feats and the minotaur's "greataxe and all simple weapons" never reached a sheet.
+`class_weapon_proficiencies` now resolves them through `race_id` beside weapon familiarity: names
+match catalogue items exactly or as one-qualifier variants ('longbow' to the longbow and its
+composite), and 'simple weapons' expands to the simple category. The drow's replacement rule
+inherits correctly through `effective`. An elf wizard's sheet now gains the six elf weapons beside
+the wizard's club, crossbows, dagger, and quarterstaff; drift-guard tests pin the elf, minotaur, and
+drow grants.
+
+Recorded, not changed — the reference-only racial families (typed in the records, consumed by no
+resolver; callers and the DM read them from the core): immunities (elf/drow magic sleep, minotaur
+maze spells), racial energy resistance (tiefling and aasimar resistance 5), racial spell resistance
+(drow 11 + class levels), the ability-score floors, and the racial SLA casting rule just
+materialized; the once-per-day SLA frequencies are audited against spell timing (`timing_audit.py`).
+Conditional racial skill bonuses (dwarf stonecunning, gnome Craft (alchemy)) fail closed to
+`conditional-racial-skill-bonus` review flags — the corpus has no 'Craft (alchemy)' skill, so the
+gnome bonus never silently applies — and conditional racial attack bonuses (dwarf vs orcs and
+goblinoids, gnome vs kobolds and goblinoids, halfling with thrown weapons and slings) surface as
+adjudication rows with their conditions, never silent modifiers. The elf prose's "all elves are
+familiar with these weapons" has no mechanical consequence (all four are already martial), matching
+the corpus's dwarf/gnome-only `weaponFamiliarity` records.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 

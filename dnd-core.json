@@ -42559,7 +42559,12 @@
             "anyBonus": false,
             "exclusions": []
           },
-          "dodgeBonusLoss": false
+          "dodgeBonusLoss": false,
+          "spellLikeCasting": {
+            "type": "spellLikeCasting",
+            "casterLevel": "equals",
+            "saveDC": null
+          }
         },
         "replacedParentTraits": [
           "elf-trait-05",
@@ -42723,7 +42728,12 @@
             "anyBonus": false,
             "exclusions": []
           },
-          "dodgeBonusLoss": false
+          "dodgeBonusLoss": false,
+          "spellLikeCasting": {
+            "type": "spellLikeCasting",
+            "casterLevel": "equals",
+            "saveDC": null
+          }
         },
         "reviewFlags": [
           "campaign-or-interpretive-text: description contains setting or interpretive wording; keep and review later"
@@ -43552,7 +43562,9 @@
                   "longsword",
                   "rapier",
                   "longbow",
-                  "shortbow"
+                  "longbow composite",
+                  "shortbow",
+                  "shortbow composite"
                 ],
                 "grantedAs": "bonus feats"
               },
@@ -43734,7 +43746,9 @@
             "longsword",
             "rapier",
             "longbow",
-            "shortbow"
+            "longbow composite",
+            "shortbow",
+            "shortbow composite"
           ],
           "weaponFamiliarity": [],
           "favoredClass": {
@@ -43842,7 +43856,9 @@
             "longsword",
             "rapier",
             "longbow",
-            "shortbow"
+            "longbow composite",
+            "shortbow",
+            "shortbow composite"
           ],
           "weaponFamiliarity": [],
           "favoredClass": {
@@ -44492,7 +44508,12 @@
             "anyBonus": false,
             "exclusions": []
           },
-          "dodgeBonusLoss": true
+          "dodgeBonusLoss": true,
+          "spellLikeCasting": {
+            "type": "spellLikeCasting",
+            "casterLevel": "1st",
+            "saveDC": "10 + gnome's Cha modifier + spell level"
+          }
         },
         "effective": {
           "creatureType": {
@@ -44703,7 +44724,12 @@
             "anyBonus": false,
             "exclusions": []
           },
-          "dodgeBonusLoss": true
+          "dodgeBonusLoss": true,
+          "spellLikeCasting": {
+            "type": "spellLikeCasting",
+            "casterLevel": "1st",
+            "saveDC": "10 + gnome's Cha modifier + spell level"
+          }
         },
         "reviewFlags": [
           "campaign-or-interpretive-text: description contains setting or interpretive wording; keep and review later"
@@ -48746,7 +48772,8 @@
               "against": null,
               "amount": 1,
               "bonusType": "size",
-              "target": "attack rolls"
+              "target": "attack rolls",
+              "sizeModifier": true
             }
           ],
           "acBonuses": [
@@ -48877,7 +48904,8 @@
               "against": null,
               "amount": 1,
               "bonusType": "size",
-              "target": "attack rolls"
+              "target": "attack rolls",
+              "sizeModifier": true
             }
           ],
           "acBonuses": [
@@ -284943,6 +284971,11 @@
         "kind": "reference",
         "corePath": "/progression/races/1/own/languages"
       },
+      "progression.races/drow/own/spellLikeCasting": {
+        "title": "Spell like casting",
+        "kind": "reference",
+        "corePath": "/progression/races/1/own/spellLikeCasting"
+      },
       "progression.races/drow/effective": {
         "title": "Effective",
         "kind": "reference",
@@ -284967,6 +285000,11 @@
         "title": "Languages",
         "kind": "reference",
         "corePath": "/progression/races/1/effective/languages"
+      },
+      "progression.races/drow/effective/spellLikeCasting": {
+        "title": "Spell like casting",
+        "kind": "reference",
+        "corePath": "/progression/races/1/effective/spellLikeCasting"
       },
       "progression.races/dwarf": {
         "title": "Dwarf",
@@ -285339,6 +285377,11 @@
         "kind": "reference",
         "corePath": "/progression/races/4/own/languages"
       },
+      "progression.races/gnome/own/spellLikeCasting": {
+        "title": "Spell like casting",
+        "kind": "reference",
+        "corePath": "/progression/races/4/own/spellLikeCasting"
+      },
       "progression.races/gnome/effective": {
         "title": "Effective",
         "kind": "reference",
@@ -285363,6 +285406,11 @@
         "title": "Languages",
         "kind": "reference",
         "corePath": "/progression/races/4/effective/languages"
+      },
+      "progression.races/gnome/effective/spellLikeCasting": {
+        "title": "Spell like casting",
+        "kind": "reference",
+        "corePath": "/progression/races/4/effective/spellLikeCasting"
       },
       "progression.races/half-orc": {
         "title": "Half-Orc",

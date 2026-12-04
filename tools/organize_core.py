@@ -1780,6 +1780,41 @@ def build(old):
                                 if race_text[i].strip().startswith('Medium size:'))
     for record in groups['progression']['races']:
         race = record.copy()
+        if race['id'] == 'elf':
+            # RACES.txt grants the composite variants with the bows ("longbow
+            # (including composite longbow), and shortbow (including composite
+            # shortbow)"); the typed proficiency list carried only the bare names.
+            def _with_composite(names):
+                names = list(names)
+                for base in ('longbow', 'shortbow'):
+                    if base in names and base + ' composite' not in names:
+                        names.insert(names.index(base) + 1, base + ' composite')
+                return names
+            traits = []
+            for trait in race['traits']:
+                trait = dict(trait)
+                trait['mechanics'] = [dict(m, weapons=_with_composite(m['weapons']))
+                                      if m.get('type') == 'weaponProficiency' else m
+                                      for m in trait['mechanics']]
+                traits.append(trait)
+            race['traits'] = traits
+            for block in ('own', 'effective'):
+                race[block] = dict(race[block], weaponProficiency=_with_composite(race[block].get('weaponProficiency') or ()))
+        # The spell-like casting rule rides the race's own SLA trait (drow
+        # darkness, gnome's SLA cluster with its save-DC formula); the drow and
+        # gnome aggregates never carried it.
+        rule = next((dict(m) for t in race['traits'] if not t.get('inheritedFrom')
+                     for m in t['mechanics'] if m.get('type') == 'spellLikeCasting'), None)
+        if rule and 'spellLikeCasting' not in race['own']:
+            for block in ('own', 'effective'):
+                race[block] = dict(race[block], spellLikeCasting=rule)
+        if race['id'] == 'goblin':
+            # The Small-size attack bonus is a size modifier like its AC and
+            # Hide siblings; the stored row dropped the flag.
+            for block in ('own', 'effective'):
+                rows = [dict(r, sizeModifier=True) if r.get('bonusType') == 'size' and 'sizeModifier' not in r
+                        else r for r in race[block].get('attackBonuses') or ()]
+                race[block] = dict(race[block], attackBonuses=rows)
         if race['id'] == 'hobgoblin':
             traits = [trait for trait in race['traits'] if trait['id'] != 'hobgoblin-trait-size']
             traits.append(dict(id='hobgoblin-trait-size', index=len(traits) + 1, label='Medium size', text=size_text,

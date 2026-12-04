@@ -142,6 +142,25 @@ class ClassAbilitiesTest(unittest.TestCase):
         gnome = familiarity_proficiencies(self.core, 'gnome', categories)
         self.assertIn('weapon:hammer-gnome-hooked', gnome)
 
+    def test_racial_weapon_proficiencies_derive_from_the_race_record(self):
+        # The 2026-12-04 racial sweep wired the race records' typed
+        # weapon-proficiency lists into the same derivation as class grants:
+        # the elf's bonus feats include the composite variants the prose names,
+        # the minotaur's trait covers all simple weapons plus the greataxe, and
+        # the drow's trait replaces the elf's proficiency per its prose.
+        elf = class_weapon_proficiencies(self.core, {}, race_id='elf')
+        self.assertEqual({i.split(':')[1] for i in elf},
+                         {'longsword', 'rapier', 'longbow', 'longbow-composite',
+                          'shortbow', 'shortbow-composite'})
+        minotaur = class_weapon_proficiencies(self.core, {}, race_id='minotaur')
+        names = {i.split(':')[1] for i in minotaur}
+        simple = {i.split(':')[1] for i, item in self.core['inventory']['itemsById'].items()
+                  if item.get('kind') == 'weapon' and item.get('proficiency') == 'simple'}
+        self.assertEqual(names, simple | {'greataxe'})
+        drow = class_weapon_proficiencies(self.core, {}, race_id='drow')
+        self.assertEqual({i.split(':')[1] for i in drow},
+                         {'crossbow-hand', 'rapier', 'sword-short'})
+
     def test_drain_history_audit_uses_class_feature_snapshot(self):
         from tools.drain_history import apply_permanent_level_loss, derive_level_loss_sheet
         core = self.core
