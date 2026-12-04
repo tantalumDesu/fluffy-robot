@@ -52,11 +52,12 @@ def campaign_day(ledger):
 
 
 def _require_ledger(ledger):
-    """Clock operations run on DM-side state only, never on a player view.
+    """DM-side operations run on the ledger, never on a player view.
 
-    For a future multi-user deployment: the campaign clock lives outside any
-    player. A player-shaped object (the allowlisted view) passed where the
-    ledger belongs fails closed here instead of leaking or moving the clock.
+    For a future multi-user deployment: the campaign clock and the DM-private
+    records live outside any player. A player-shaped object (the allowlisted
+    view) passed where the ledger belongs fails closed here instead of leaking
+    or moving the clock.
     """
     if not isinstance(ledger, dict) or 'clock' not in ledger or 'party' not in ledger:
         raise ValueError('The campaign clock is DM-side: these operations run on the '
@@ -488,7 +489,12 @@ def campaign_xp_totals(ledger):
 
 
 def record_ruling(ledger, text, *, context=None):
-    """Append to the adjudication log: the campaign's memory of DM rulings."""
+    """Append to the adjudication log: the campaign's memory of DM rulings.
+
+    The rulings log lives DM-side with the clock: it refuses a player view
+    fail-closed like every other operation that runs on the ledger.
+    """
+    _require_ledger(ledger)
     if not isinstance(text, str) or not text.strip():
         raise ValueError('Record what the ruling decided')
     updated = deepcopy(ledger)

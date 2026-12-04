@@ -430,14 +430,16 @@ class CampaignLedgerTest(unittest.TestCase):
         # Viewing never mutates DM state.
         self.assertEqual(player_campaign_view(CORE, ledger, 'hero'), view)
         self.assertNotIn('timePassage', json.dumps(player_campaign_view(CORE, ledger, 'hero')))
-        # A player view cannot drive the clock: every time operation refuses
-        # it fail-closed instead of treating it as the ledger.
+        # A player view cannot drive the clock or the DM records: every
+        # ledger operation refuses it fail-closed instead of treating the
+        # view as the ledger.
         for operation in (lambda state: grant_time(state, 'hour', 1, reason='no'),
                           lambda state: set_campaign_day(state, 3, reason='no'),
                           lambda state: open_encounter(state, ['hero']),
                           lambda state: begin_delayed_activation(
                               CORE, state, 'hero', 'x', attempt_id='d', target_id='hero',
-                              target_confirmed=True)):
+                              target_confirmed=True),
+                          lambda state: record_ruling(state, 'no')):
             with self.assertRaisesRegex(ValueError, 'clock is DM-side'):
                 operation(view)
         # And the real ledger still works afterwards.
