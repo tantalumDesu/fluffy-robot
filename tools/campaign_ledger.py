@@ -20,7 +20,8 @@ from copy import deepcopy
 
 from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, move_item,
                            new_inventory, purse_for, sell_items)
-from .game_time import advance_time, campaign_clock_view, new_campaign_clock
+from .game_time import (advance_time, campaign_clock_view, close_campaign_encounter,
+                        new_campaign_clock, open_campaign_encounter, campaign_next_turn)
 from .item_delayed import begin_delayed_use, complete_delayed_use, interrupt_delayed_use
 from .item_purchase import purchase_items
 from .loot_visibility import player_inventory, reveal_loot, set_loot_appearance
@@ -42,7 +43,7 @@ def new_campaign_ledger(*, day_id=0, clock=None):
         clock = new_campaign_clock(game_seconds=day_id * 86400)
     return dict(clock=clock, party=[], inventory=new_inventory(), identifications=[],
                 reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
-                activations=[], timePassage=[], rulings=[], nextEntryId=1)
+                activations=[], timePassage=[], encounters=[], rulings=[], nextEntryId=1)
 
 
 def campaign_day(ledger):
@@ -100,8 +101,9 @@ def set_campaign_day(ledger, day_id, *, reason):
 
     The time of day is kept. Every passage of time is a DM decision, so the
     move carries a reason and is recorded like any other grant. Refuses while
-    item-activation deadlines are queued: resolve them (complete or interrupt)
-    so nothing silently lapses.
+    item-activation deadlines are queued (resolve them so nothing silently
+    lapses) and while an encounter is active on the clock — combat is
+    resolved, not skipped.
     """
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
@@ -109,6 +111,8 @@ def set_campaign_day(ledger, day_id, *, reason):
         raise ValueError('Record why time passes')
     if ledger['clock']['deadlinesById']:
         raise ValueError('Resolve the queued activations before moving the campaign day')
+    if ledger['clock'].get('activeEncounterId') is not None:
+        raise ValueError('An active encounter owns the clock; resolve it before moving the day')
     view = campaign_clock_view(ledger['clock'])
     target = day_id * 86400 + view['secondsIntoDay']
     if target < view['gameSeconds']:
@@ -344,17 +348,22 @@ def begin_delayed_activation(core, ledger, actor_id, instance_id, *, attempt_id,
 TIME_UNITS = ('round', 'minute', 'hour', 'day', 'week')
 
 
-def grant_time(ledger, unit, amount, *, reason, activity=None):
-    """Grant a window of time; the passage of time is the DM's decision.
+def grant_time(ledger, unit, amount, *, reason):
+    """Grant a window of downtime; the DM decides how much time has passed.
 
-    An explicit activity (crafting, study, travel) quotes its own length from
-    the rules, but the DM grants the window — possibly less than quoted,
-    which is an interruption — and pure DM-fiat passage needs no activity at
-    all. A queued item activation stops the grant where the clock reaches it:
-    resolve the due activation (complete or interrupt), then grant the
-    remainder. Every grant is recorded with its reason, how much was granted
-    versus how far the clock actually moved, and which deadlines stopped it.
-    Day boundaries are not rests or recoveries (game_time's contract).
+    DM fiat never changes how long anything takes. A rule-owned duration — a
+    crafting job's quoted work days, a scroll activation's completion time —
+    is inviolable: granted time lets those engines accrue or fall due, and a
+    grant that covers less than an activity needs leaves it unfinished, not
+    accelerated. An activity interrupted by events resolves through its own
+    rules (the crafting engine's abandonment, the activation engine's
+    interrupt), never through a shorter grant. A queued item activation
+    stops the grant where the clock reaches it: resolve the due activation
+    (complete or interrupt), then grant the remainder. Refuses while an
+    encounter is active on the clock — combat is resolved, not skipped. Every
+    grant is recorded with its reason, how much was granted versus how far
+    the clock actually moved, and which deadlines stopped it. Day boundaries
+    are not rests or recoveries (game_time's contract).
     """
     if unit not in TIME_UNITS:
         raise ValueError('Grant time in rounds, minutes, hours, days, or weeks')
@@ -362,11 +371,13 @@ def grant_time(ledger, unit, amount, *, reason, activity=None):
         raise ValueError('Grant a positive whole amount')
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError('Record why time passes')
+    if ledger['clock'].get('activeEncounterId') is not None:
+        raise ValueError('An active encounter owns the clock; resolve it before granting time')
     updated = deepcopy(ledger)
     updated['clock'], view = advance_time(updated['clock'], unit, amount)
     updated['timePassage'].append(_entry(updated, dict(
         kind='window', unit=unit, amount=amount, reason=reason.strip(),
-        activity=activity, elapsedSeconds=view['elapsedSeconds'],
+        elapsedSeconds=view['elapsedSeconds'],
         remainingSeconds=view['remainingSeconds'],
         stoppedAtDeadlineIds=[entry['deadlineId'] for entry in view['dueDeadlines']])))
     return updated, view
@@ -401,6 +412,54 @@ def interrupt_delayed_activation(core, ledger, attempt_id, *, consume_on_failure
         attemptId=attempt_id, actorId=receipt['actorId'], instanceId=receipt['itemInstanceId'],
         spellId=receipt['spellId'], status='interrupted', consumed=consume_on_failure)))
     return updated
+
+
+def open_encounter(ledger, actor_order, **options):
+    """Open initiative on the campaign clock: combat runs on the same time.
+
+    The encounter's rounds are the players' experience of time — each turn
+    advances the same clock the campaign grants move, so combat can never be
+    skipped, fast-forwarded, or taken out of sync. Time-granting wrappers
+    refuse while the encounter is open. Settles due events first (the engine
+    refuses to open initiative over unresolved deadlines).
+    """
+    updated = deepcopy(ledger)
+    updated['clock'], encounter = open_campaign_encounter(updated['clock'], actor_order, **options)
+    updated['encounters'].append(_entry(updated, dict(
+        kind='opened', encounterId=encounter['encounterId'], roster=list(actor_order))))
+    return updated, encounter
+
+
+def advance_encounter_turn(ledger, encounter, **turn_context):
+    """Take the next initiative turn; the clock moves with the combat rounds.
+
+    Returns the updated ledger, the updated encounter (caller-held between
+    turns, like the engine's own flows), the actors whose turns completed,
+    and the engine's report. The turn only starts after any deadline falling
+    at or before it resolves.
+    """
+    updated = deepcopy(ledger)
+    updated['clock'], encounter, completed, report = campaign_next_turn(
+        updated['clock'], encounter, **turn_context)
+    return updated, encounter, completed, report
+
+
+def close_encounter(ledger, encounter, *, end_seconds):
+    """Close a resolved encounter and return to downtime at a confirmed time.
+
+    The end time is the DM's confirmation of when the fight actually ended —
+    the seconds the encounter consumed are already on the clock, round by
+    round; nothing is skipped. Refuses while pending casts remain or a
+    deadline falls before the end time.
+    """
+    updated = deepcopy(ledger)
+    updated['clock'], report = close_campaign_encounter(updated['clock'], encounter,
+                                                        end_seconds=end_seconds)
+    if report.get('encounterClosed'):
+        updated['encounters'].append(_entry(updated, dict(
+            kind='closed', encounterId=encounter['encounterId'], endSeconds=end_seconds,
+            elapsedSeconds=report['elapsedSeconds'])))
+    return updated, report
 
 
 def campaign_xp_totals(ledger):

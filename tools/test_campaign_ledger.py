@@ -1,8 +1,9 @@
 import json
 import unittest
 
-from tools.campaign_ledger import (add_party_member, adjust_purses, award_xp,
-                                   begin_delayed_activation, campaign_day, grant_time,
+from tools.campaign_ledger import (add_party_member, adjust_purses, advance_encounter_turn,
+                                   award_xp, begin_delayed_activation, campaign_day,
+                                   close_encounter, grant_time, open_encounter,
                                    campaign_xp_totals, complete_delayed_activation,
                                    grant_item, identify_item, interrupt_delayed_activation,
                                    new_campaign_ledger, player_campaign_view, purchase_for,
@@ -36,27 +37,83 @@ class CampaignLedgerTest(unittest.TestCase):
 
     def test_time_passage_is_a_recorded_dm_grant(self):
         ledger = self.member(new_campaign_ledger())
-        # DM fiat: no activity, just the world moving forward.
+        # DM fiat: the world moving forward, recorded with its reason.
         ledger, view = grant_time(ledger, 'hour', 3, reason='The watch passes uneventfully')
         self.assertEqual(view['elapsedSeconds'], 3 * 3600)
         entry = ledger['timePassage'][-1]
-        self.assertEqual((entry['kind'], entry['unit'], entry['amount'], entry['activity']),
-                         ('window', 'hour', 3, None))
+        self.assertEqual((entry['kind'], entry['unit'], entry['amount']),
+                         ('window', 'hour', 3))
         self.assertEqual(entry['reason'], 'The watch passes uneventfully')
         self.assertEqual(entry['stoppedAtDeadlineIds'], [])
-        # An explicit activity quotes its own length; the DM grants the window
-        # — here deliberately less than the quoted five days: an interruption.
-        ledger, view = grant_time(ledger, 'day', 2, reason='Raiders arrive mid-project',
-                                  activity='Scribing a scroll quoted at five days')
-        entry = ledger['timePassage'][-1]
-        self.assertEqual((entry['amount'], entry['activity']), (2, 'Scribing a scroll quoted at five days'))
-        self.assertEqual(campaign_day(ledger), 2)
         with self.assertRaisesRegex(ValueError, 'rounds, minutes, hours, days, or weeks'):
             grant_time(ledger, 'fortnight', 1, reason='no such unit')
         with self.assertRaisesRegex(ValueError, 'positive whole amount'):
             grant_time(ledger, 'hour', 0, reason='x')
         with self.assertRaisesRegex(ValueError, 'Record why time passes'):
             grant_time(ledger, 'hour', 1, reason='   ')
+
+    def test_fiat_never_overrules_a_rule_owned_duration(self):
+        # An augury scroll quoted at one minute (SPELLBOOK.txt) completes only
+        # when a full minute has actually passed: a granted half-minute leaves
+        # it unfinished — never accelerated — and the second grant lets it
+        # fall due.
+        ledger = self.member(new_campaign_ledger())
+        from tools.scroll_inscriptions import register_scroll
+        ledger['inventory'], key = register_scroll(
+            CORE, ledger['inventory'], 'hero', 'magic:divine-scrolls:1:bless',
+            [dict(scrollItemId='magic:divine-scrolls:2:augury', casterLevel=5)])
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', key,
+                                         hand='primary', held=True)
+        facts = dict(deciphered=True, canRead=True, tradition='divine', spellListId='cleric',
+                     abilityScore=14, casterLevel=5)
+        ledger = begin_delayed_activation(CORE, ledger, 'hero', key, attempt_id='d1',
+                                          target_id='hero', target_confirmed=True,
+                                          scroll_access=facts, entry_index=0)
+        ledger, _ = grant_time(ledger, 'round', 5, reason='Thirty seconds pass')
+        with self.assertRaisesRegex(ValueError, 'not yet due'):
+            complete_delayed_activation(CORE, ledger, 'd1', roll_die=lambda s: 3,
+                                        outcome='resolved-by-table')
+        ledger, view = grant_time(ledger, 'round', 5, reason='The full minute passes')
+        entry = ledger['timePassage'][-1]
+        self.assertEqual(entry['stoppedAtDeadlineIds'], ['item-activation:d1'])
+        self.assertEqual(entry['elapsedSeconds'], 30)
+        self.assertEqual([d['deadlineId'] for d in view['dueDeadlines']], ['item-activation:d1'])
+        ledger, _, receipt = complete_delayed_activation(CORE, ledger, 'd1', roll_die=lambda s: 3,
+                                                         outcome='resolved-by-table')
+        self.assertEqual(receipt['status'], 'resolved-by-table')
+
+    def test_combat_resolves_on_the_campaign_clock(self):
+        # Combat runs on the same timeline the players experience: opening an
+        # encounter locks the clock against fiat, rounds move the clock turn
+        # by turn, and closing returns downtime time-grants.
+        ledger = self.member(new_campaign_ledger())
+        ledger, encounter = open_encounter(ledger, ['hero', 'orc'])
+        self.assertEqual(ledger['encounters'][0]['kind'], 'opened')
+        with self.assertRaisesRegex(ValueError, 'encounter owns the clock'):
+            grant_time(ledger, 'hour', 1, reason='no fighting the clock')
+        with self.assertRaisesRegex(ValueError, 'encounter owns the clock'):
+            set_campaign_day(ledger, 3, reason='no skipping the fight')
+        # Turns cycle the roster; a new round begins only after every actor
+        # has acted, and the round boundary is six seconds of clock.
+        from tools.game_time import end_turn
+        for _ in range(4):
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            if not report['turnStarted']:
+                break
+            self.assertEqual(ledger['clock']['gameSeconds'],
+                             (encounter['round'] - 1) * 6)
+            encounter, _ = end_turn(encounter)
+            if encounter['round'] == 2:
+                break
+        self.assertEqual(encounter['round'], 2)
+        self.assertEqual(ledger['clock']['gameSeconds'], 6)
+        # Closing at a confirmed end time; then fiat is available again.
+        ledger, report = close_encounter(ledger, encounter,
+                                         end_seconds=ledger['clock']['gameSeconds'] + 30)
+        self.assertTrue(report['encounterClosed'])
+        self.assertEqual(ledger['encounters'][1]['kind'], 'closed')
+        ledger, view = grant_time(ledger, 'hour', 1, reason='After the fight')
+        self.assertEqual(view['elapsedSeconds'], 3600)
 
     def test_party_roster_and_leaving_with_gear(self):
         ledger = self.member(new_campaign_ledger())

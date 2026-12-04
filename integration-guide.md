@@ -1342,11 +1342,13 @@ player helpers receive explicit views and never the ledger. The ledger composes 
 - The ledger owns the campaign clock (game_time's elapsed-seconds state) as the single time
   authority, and the passage of time is the DM's grant, never automatic: `campaign_day(ledger)`
   derives the day from it, and every record stamps the day it happened.
-- `grant_time(ledger, unit, amount, reason=..., activity=None)` grants a window in rounds, minutes,
-  hours, days, or weeks. An explicit activity quotes its own length from the rules (a crafting
-  quote, an activation deadline), but the DM grants the window — granting less than quoted is an
-  interruption — and pure DM-fiat passage passes no activity. A queued item activation stops the
-  grant where the clock reaches it (`elapsedSeconds` can be less than granted): resolve the due
+- `grant_time(ledger, unit, amount, reason=...)` grants a window of downtime in rounds, minutes,
+  hours, days, or weeks. DM fiat decides how much time has passed — never how long anything takes:
+  rule-owned durations (a crafting job's quoted work days, an activation's completion time) are
+  inviolable, and a grant covering less than an activity needs leaves it unfinished, not
+  accelerated; an activity interrupted by events resolves through its own rules (abandonment, the
+  activation interrupt), never through a shorter grant. A queued item activation stops the grant
+  where the clock reaches it (`elapsedSeconds` can be less than granted): resolve the due
   activation, then grant the remainder. Every grant is recorded with its reason, granted versus
   actually elapsed, and which deadlines stopped it. Day boundaries are not rests or recoveries.
 - `begin_delayed_activation` reserves a long scroll/oil/wand/staff activation on the ledger's clock
@@ -1355,8 +1357,16 @@ player helpers receive explicit views and never the ledger. The ledger composes 
   outcome — and `interrupt_delayed_activation` breaks it with the caller-confirmed consumption. Each
   step is recorded in the DM-side `activations` log.
 - `set_campaign_day(ledger, day_id, reason=...)` moves the campaign to a given day by fiat, keeping
-  the time of day; the day never moves backwards, and it refuses while activations are queued so
-  nothing silently lapses. Recorded like any other grant of time.
+  the time of day; the day never moves backwards, it refuses while activations are queued so nothing
+  silently lapses, and it refuses while an encounter is active. Recorded like any other grant of
+  time.
+- Combat resolves on the same timeline the players experience: `open_encounter` opens initiative on
+  the campaign clock (settling due events first), `advance_encounter_turn` moves it turn by turn —
+  each round boundary is six seconds of the same clock — and `close_encounter` returns to downtime
+  at a DM-confirmed end time. The time-granting wrappers refuse while an encounter is open, so a
+  fight can never be skipped, fast-forwarded, or taken out of sync. The encounter object is
+  caller-held between turns (the engine's own convention); opened/closed encounters are logged
+  DM-side.
 - `award_xp` records per-member awards (positive whole numbers, party members only) and
   `campaign_xp_totals` sums them; applying advancement stays with the character-advancement flow —
   the ledger records, it does not advance levels.
