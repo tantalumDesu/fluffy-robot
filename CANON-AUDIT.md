@@ -1451,42 +1451,17 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    tiers. Ki focus requires a monk creator and spell storing a 12th-level creator (new composition
    checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
    critical-hit and sneak-attack extra damage.
-5. ~~219 wondrous items beyond the 81 typed families.~~ **In progress — 2026-12-03:** three slices
-   landed (`tools/test_wondrous_worn.py`, `tools/test_pearl_of_power.py`,
-   `tools/test_amulet_of_mighty_fists.py`, `tools/test_wondrous_families.py`): the six fully typed
-   worn/possessed items, all ten pearls of power (`recall_with_pearl` restores the prepared-and-cast
-   slot as if not cast, with per-pearl daily counters and the two-spell pearl's
-   different-levels-6th-or-lower rule), all five amulets of mighty fists (natural-weapon all-attacks
-   grant plus unarmed-strike-scoped attack/damage modifiers with the magic bypass tag), gauntlets of
-   ogre power (paired hands slot, +2 Str enhancement), circlet of persuasion (one family grant with
-   a `keyAbility` requires — the resolver supplies each skill's key ability to the matcher), lens of
-   detection (+5 Search possessed; tracking Survival unwired), robe of eyes (+10 Search and Spot;
-   senses and gaze powers unwired), mantle of faith (worn damage-reduction grant, DR 5/evil), and
-   the pale green ioun stone (four competence family grants on the confirmed orbit), goggles of
-   night (a senses grant: darkvision 60 ft folded into the wearer's highest rating, paired lenses),
-   and restorative ointment (`use_salve`: five stated applications, three prose modes, apply or
-   swallow delivery, per-application receipts with the spell equivalent and cure amount for
-   caller-side resolution), and all seven necklaces of fireballs (`beadProfile` from the
-   traditional-combinations table; `hurl_bead` spends one bead per confirmed throw at Reflex DC 14
-   up to 70 feet with caller-side damage; `detonate_remaining_beads` records the +7 failed-save
-   simultaneous-detonation hazard), the chime of opening (`strike_chime`: ten stated uses, one
-   locking form per sounding, transcribed facts in the receipt, opening caller-adjudicated), and the
-   robe of useful items (`patchProfile`: twelve standard patches, ten mapping to exact catalog
-   items; `detach_patch` spawns the real item into the wearer's inventory; the special mirror and
-   rolled extras stay caller-adjudicated). The efficient quiver records its three count-limited
-   compartments in a `containerProfile` but stays reference-only with the other containers. **A
-   correction and a seventh slice landed 2026-12-04:** the pearl of the sirines is typed per its
-   prose reading — the no-hindrance sentence is a typed check exemption (`underwaterChecksExempt`),
-   the swim speed is a typed fact, and the entry is comparable to water breathing rather than left
-   reference-only for lack of vocabulary. The same reading types the spell-equivalence family that
-   followed (pinned by `tools/test_wondrous_timed_powers.py`): boots of speed and boots, winged
-   through a generic timed-power transaction applying the typed haste and fly effect sets against
-   their stated budgets (pooled 10 rounds/day; three flights of up to 5 minutes), cloak of the manta
-   ray (polymorph-exception plus natural armor and water adaptation), mantle of spell resistance (SR
-   21), scarab of protection (SR 20 plus a twelve-absorption profile), circlets of blasting
-   (searing-light blast profiles), boots of the winterlands and the necklace of adaptation
-   (adaptation facts). 171 reference-only wondrous items remain, each with a recorded reason or a
-   per-family design need.
+5. ~~219 wondrous items beyond the 81 typed families.~~ **Landed across seven slices and a
+   correction, 2026-12-03/04 — the dated slice record is [HISTORY.md](HISTORY.md):** the worn/
+   possessed grants, all ten pearls of power, all five amulets of mighty fists, the named single
+   items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes, mantle of
+   faith, pale green ioun stone), goggles of night, restorative ointment, all seven necklaces of
+   fireballs, the chime of opening, the robe of useful items, the pearl of the sirines (typed per
+   its prose reading rather than left reference-only), and the spell-equivalence family through the
+   generic timed-power transaction. The efficient quiver records its `containerProfile` but stays
+   reference-only with the other containers. 171 reference-only wondrous items remain, each with a
+   recorded reason or a per-family design need; the full adjudication list with canon text is
+   generated to [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md).
 6. ~~Scrolls: single inscription per entry only; decipher/CL checks and mishaps are
    caller-confirmed, not automated; multi-spell scrolls are modeled in the count table but not as
    spendable entries.~~ **Landed 2026-12-03:** `tools/scroll_inscriptions.py` registers

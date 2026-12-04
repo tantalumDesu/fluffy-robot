@@ -147,8 +147,10 @@ distinction between reference, display, and resolution.
   and open template rulings.
 - [Canon audit](CANON-AUDIT.md) — source coverage, extraction notes, magic-item fidelity audit, and
   the registry of deliberately unimplemented rules.
-- [Item-system audit](ITEM-SYSTEM-AUDIT.md) — the whole-system verdict, the ordered gap list, and
-  the per-slice record of what landed.
+- [Item-system audit](ITEM-SYSTEM-AUDIT.md) — the whole-system verdict and the current gap
+  dispositions.
+- [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
+  slice record that keeps the audits declarative.
 - [Untyped entries](UNTYPED-ENTRIES.md) — the generated caller adjudication list of every
   reference-only definition with its canon text.
 - [Item lifecycle rules](item-lifecycle.md) — identity, ownership transfer, and recovery of dropped

@@ -111,202 +111,62 @@ inferred from bases or names. Adding item _kinds_ (a fourth kind beyond weapon/a
 magic-accessory) is the one extension that does require touching `allocate_slots`, `inventory_for`,
 and `effective_item_core` together — acceptable, but worth knowing before designing any new kind.
 
-## 5. Ordered gap list (post-audit, updated 2026-12-03 as work lands)
+## 5. Gap dispositions (current state; the dated slice record lives in [HISTORY.md](HISTORY.md))
 
-1. ~~**Crafting-job engine**~~ — **landed 2026-12-03** (`tools/crafting_jobs.py`, pinned by
-   `tools/test_crafting_jobs.py`): the single allowed job per creator, supplies debited at start, XP
-   paid at start by the caller and recorded for audit, one work day per 1,000 gp with the daily
-   prerequisite-slot confirmation, abandonment wasting materials and XP, and completion enchanting
-   the base instance in place (itemId swap preserving instanceId, ownership, custody and state — no
-   duplicate item). The design doc's end-to-end regression is pinned: craft, reject incompatible,
-   equip, transfer, sell on the recorded market value. Fractional quotes refuse rather than round;
-   the glow decision is captured at start, binding and weapon-only; upgrades remain out (no local
-   source text for pricing the difference); double-weapon and ammunition selections stay blocked by
-   the existing preview rules.
-2. ~~**Composed-loot sale**~~ — **landed 2026-12-03**: `quote_sale` now honors a recorded
-   `marketPriceCp` as the sale basis for composed definitions (still refusing when neither a listed
-   price nor a market value exists).
-3. ~~**Command-word / use-activated activation as generic methods**~~ — **landed 2026-12-03**
-   (`tools/item_command_word.py`, pinned by `tools/test_item_command_word.py`): generic command-word
-   activation with per-family transcribed timing (rings standard/no-provoke; armor, shield, weapon
-   standard/provoke; wondrous caller-confirmed from item prose — details vary), position checks per
-   family, rage blocking per BARBARIAN.txt's typed `blockedActivationMethodIds`, idempotent attempt
-   receipts, encounter action spend, and toggle/daily-use instance counters (mirroring rod usage).
-   Use-activated items keep no activation transaction (the power rides equipment projection) with
-   `use_activated_guard` refusing pack storage. `activationTimingByMethodId` gained anchored
-   `command-word` and `use-activated` rows. Per-power world effects stay with typed consumers or the
-   DM.
-4. **Named arms/armor effects and the 18 reference-only abilities** — **abilities landed
-   2026-12-03** (pinned by `tools/test_named_effect_powers.py`): all 16 named arms/armor special
-   abilities transcribed to typed `combatProfile` payloads with prose guards and construction-line
-   prerequisite spells (armor: animated, arrow catching, arrow deflection, bashing, blinding,
-   etherealness, glamered, reflecting, undead controlling, wild; weapons: brilliant energy, dancing,
-   defending, ki focus, returning, spell storing). The two generic prose rows (fortification, spell
-   resistance) stay reference-only tier selectors pointing at their already typed tiers via
-   `tierVariantsById`. Creator requirements from prose are enforced (`requiredCreatorClassId` for ki
-   focus's monk, `requiredCreatorCasterLevel` 12 for spell storing). Wired consumers: the defending
-   weapon's turn-start enhancement transfer (instance state `defendingAcAllocation` moves
-   attack/damage enhancement to an untyped AC bonus), and arrow catching's `deflectionVsRangedAc` in
-   item defenses (silenced by the command-word toggle). The activation-based powers (blinding
-   flashes, etherealness, glamered, reflecting, undead controlling, dancing, animated) run through
-   the gap-3 command-word engine with their transcribed per-day limits as caller-confirmed facts;
-   the remaining world effects (brilliant-energy AC interaction, autonomous dancing weapon, ki
-   channeling, spell storing ledger, wild-shape armor preservation) stay visible payload shapes for
-   typed consumers to pick up, per the vorpal precedent. **Named specific items also landed
-   2026-12-03** (pinned by `tools/test_specific_items.py`): all 54 `specificItemsById` market rows
-   now carry prose-anchored `composition` records — base item, material, typed effects — with the
-   row's listed market price kept as the canon value; where the composed quote disagrees the
-   divergence is recorded (`named-item-price-divergence`), never reconciled.
-   `register_specific_item` / `register_magic_item(specific_id=...)` validates the composition
-   through the ordinary loot preview and registers a composed definition carrying `specificItemId`,
-   the row price, and the unwired ability text. The nonmagical material pieces (adamantine, cold
-   iron, silver, darkwood, mithral, dragonhide) compose with caller-attested base facts, and
-   composed definitions now honor an attested masterwork fact. Four single-ammunition rows (sleep
-   arrow, slaying arrows, screaming bolt) stay unregistrable until a single-instance ammunition base
-   is wired; the javelin of lightning registers manual-only with nothing auto-applied. Gap 4 is
-   complete.
-5. **Remaining wondrous items** — **in progress, first slice landed 2026-12-03** (pinned by
-   `tools/test_wondrous_worn.py`): six items whose powers fit the existing typed vocabulary are now
-   `supported-workflow` with prose guards — stone of good luck (+1 luck on saves, all skill checks,
-   and ability checks, possessed not worn), cloak of the bat (Hide +5), robe of blending (Hide +10),
-   goggles of minute seeing (Search +5, paired lenses), vest of escape (Open Lock +4, Escape Artist
-   +6), and the helm of comprehend languages and read magic (Decipher Script +5). Each typed item
-   carries `unwiredAbilityText` for its remaining powers (bat-hanging, disguise self at will,
-   ceiling comprehension), which never auto-apply. **Second slice, same day** (pinned by
-   `tools/test_pearl_of_power.py` and `tools/test_amulet_of_mighty_fists.py`): all ten pearls of
-   power are `supported-workflow` — `recall_with_pearl` restores an expended slot whose preparation
-   signature is intact exactly as the prose demands (an aid to spellcasters who prepare spells, the
-   spell prepared again as if not cast), with per-pearl daily counters, the two-spell pearl's
-   different-levels-6th-or-lower rule, and fail-closed slot checks (unexpended, outside-budget,
-   negative-level-loss, and spontaneous slots all refuse). The five amulets of mighty fists ride the
-   existing natural-weapon enhancement path: an all-attacks grant feeds `attach_sheet_numbers`
-   (highest wins, never stacks with magic fang), and the unarmed-strike part of the prose rides
-   fallback-weapon-scoped attack/damage modifiers with the magic bypass tag. **Third slice, same
-   day** (pinned by `tools/test_wondrous_families.py`): gauntlets of ogre power (+2 Strength
-   enhancement, one pair in the hands slot with paired-wear presentation — the +2 lives in the
-   description, not a row-name tier), circlet of persuasion (+3 competence on every Charisma-based
-   skill through one family grant with a `keyAbility` requires — the sheet resolver now supplies
-   each skill's key ability to the modifier matcher), lens of detection (+5 Search, possessed; the
-   tracking-conditional Survival bonus is unwired text because no tracking context is typed), robe
-   of eyes (+10 competence on Search and Spot from the follow-on paragraph; darkvision,
-   see-invisible, flat-footed-Dex, no-flanking, gaze-averting and light-blinded powers are unwired
-   text), mantle of faith (damage reduction 5/evil as a worn damage-reduction grant riding the same
-   row projection as spell-granted DR), and the pale green ioun stone (+1 competence on attack
-   rolls, saves, skill checks, and ability checks — four family grants gated on the confirmed orbit;
-   the attack-roll grant rides manufactured attack lines, and natural-weapon attack totals consuming
-   attack-roll modifiers remains a documented engine boundary). The handy haversack records its
-   three compartment capacities and its contents-don't-count rule in a `containerProfile` but stays
-   reference-only like the bags of holding (container weight aggregation is separate work). **Fourth
-   slice, same day**: goggles of night introduce a senses grant — darkvision 60 ft as a worn
-   face-slot grant the sheet resolver folds into the highest darkvision rating (a dwarf's natural 60
-   ft is never lowered, and removing the goggles removes the sense), with the paired-lens
-   presentation — and restorative ointment is typed as a multi-application salve (`use_salve` in
-   `tools/magic_item_use.py`): five stated applications, the three prose modes (neutralize poison
-   placed-or-swallowed, remove disease applied, cure 1d8+5 as cure light wounds), apply-or-swallow
-   delivery, per-application receipts carrying the spell equivalent and cure amount for caller-side
-   resolution exactly like potion healing. **Fifth slice, same day** (pinned by
-   `tools/test_necklace_of_fireballs.py`): all seven necklaces of fireballs are `supported-workflow`
-   — bead strengths and counts parsed from the traditional-combinations table into a `beadProfile`
-   (each bead detonates as a fireball at Reflex DC 14, half on a successful save, up to 70 feet,
-   damage caller-side like every untyped damage spell), with `hurl_bead` spending one bead per
-   confirmed throw and `detonate_remaining_beads` recording the failed-save hazard (the necklace
-   saves at +7; on failure every remaining sphere detonates simultaneously — the caller rolls both
-   saves and confirms the failure). **Sixth slice, same day** (pinned by
-   `tools/test_wondrous_uses.py`): the chime of opening is `supported-workflow` — ten stated uses
-   per brand-new chime, `strike_chime` spending one sounding per confirmed use with the transcribed
-   per-sounding facts in the receipt (one locking form per sounding, effect lands in 1 round, target
-   must be visible, silence negates, dispels hold portal and arcane-lock-below-15th, opening
-   caller-adjudicated). The robe of useful items carries a `patchProfile`: the twelve standard
-   patches (two each of dagger, bullseye lantern, pole, hempen rope, and sack — exact catalog items
-   — plus the robe's special 2-by-4-foot steel mirror, which has no catalog match and stays
-   caller-adjudicated); `detach_patch` removes one patch per use and spawns the real item into the
-   wearer's inventory, refusing caller-adjudicated patches and out-of-range indexes. The efficient
-   quiver records its three count-limited compartments (sixty arrow-shaped, eighteen javelin-shaped,
-   six bow-shaped objects) and its contents-don't-count rule in a `containerProfile` while staying
-   reference-only with the other containers. **A correction applied the same day**: the pearl of the
-   sirines is now `supported-workflow` — the pearl enables its possessor to breathe in water as if
-   she were in clean, fresh air (a continuous spell-like power comparable to water breathing,
-   recorded as `spellLikeComparableTo`), gives an explicit swim speed of 60 feet (a new `adaptation`
-   grant the sheet folds into the speed block like a natural swim speed, earning the same +8 racial
-   Swim bonus and staying exempt from land-only armor reductions), and grants an exception to all
-   checks related to swimming or being submerged for any spell or other action (the "without
-   hindrance" clause, surfaced as `underwaterChecksExempt` alongside `waterBreathing` on the senses
-   record). The clasp-in-hand or held-to-breast employment condition is recorded on the item; the
-   grant applies while the pearl is carried on the person. The necklace of adaptation has since
-   landed as well (seventh slice below). **Seventh slice, same day** (pinned by
-   `tools/test_wondrous_timed_powers.py`): the remaining spell-equivalence entries follow the
-   pearl's reading — an item whose prose compares itself to a spell is typed from the compared
-   spell's catalog effects, with the prose additions and exceptions transcribed as facts. Boots of
-   speed ("affected as if a haste spell had been cast on it, for up to 10 rounds per day, not
-   necessarily consecutive") and boots, winged ("as if affected by a fly spell... three times per
-   day for up to 5 minutes per flight", concentration-free) are `supported-workflow` through a
-   generic timed-power transaction (`use_wondrous_timed_power`, pinned applying the full typed haste
-   and fly effect sets): it validates wear, the transcribed or caller-confirmed activation action,
-   rage blocking, and the daily budget — a pooled round budget for boots of speed, per-use-capped
-   daily flights for winged boots — and `active_wondrous_effects` feeds the compared spell's typed
-   effects into the sheet until expiry. Cloak of the manta ray ("as the polymorph spell, except that
-   it allows only manta ray form") gains the polymorph-exception grant plus +3 natural armor and the
-   water adaptation facts (tail-spine attack recorded as `unwiredAbilityText`; salt-water immersion
-   activates). Mantle of spell resistance (SR 21) and scarab of protection (SR 20 plus a
-   twelve-absorption `scarabProfile`, interception caller-adjudicated) ride the spell-resistance
-   grant vocabulary. Circlets of blasting minor/major record their searing-light `blastProfile`
-   (3d8, and 5d8 maximized to 40) with caller-adjudicated damage. Boots of the winterlands type its
-   snow/ice/warmth adaptations (ice crossing horizontal-only) and the necklace of adaptation its
-   fresh-air shell (vapor/gas immunity, water and vacuum breathing). 171 reference-only wondrous
-   items remain. The complete untyped list — all 254 reference-only definitions across wondrous
-   items, rings, rods, and specific cursed items, each with its canon text for caller adjudication —
-   is generated to `UNTYPED-ENTRIES.md` by `tools/untyped_entries.py` (pinned by
-   `tools/test_untyped_entries.py`; re-run the generator after typing slices). The compared-spell
-   backlog that unlocks the remaining reference-only items has started landing in the spell catalog
-   itself: spider climb, levitate, true seeing, see invisibility, water breathing, and endure
-   elements are typed with real sheet folds (speed, senses, adaptation), so the boots of levitation,
-   slippers of spider climbing, and the winterlands/pearl comparisons can ride typed vocabulary
-   instead of recorded-only text. The caller-adjudicated spell records follow in the same slice
-   family: nondetection, dimensional anchor, scrying, grease, and teleport carry their outcome facts
-   (DCs, save tables, barred lists, and teleport's d% arrival table) as `adjudicate`-mode records —
-   never sheet numbers — which the amulet of proof against detection and location, dimensional
-   shackles, salve of slipperiness, and the boots/helm of teleportation can compare against.
-   Deliberately kept reference for now, with the reason: bracers of archery (bow-conditional attack
-   bonuses need weapon-context requires in the modifier matcher), cloak of arachnida (web immunity
-   has no typed vocabulary; the at-will spider climb can now ride the typed spell), belt of
-   dwarvenkind (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of
-   slipperiness (per-flask consumption is unstated — not invented), unguent of timelessness
-   (object-targeted, not a personal grant). The rest are unique-mechanic items (figurines, crystal
-   balls, carpets, bags, feather tokens, necklaces of fireballs and so on) needing their own
-   per-family designs. Also kept reference here: bracers of archery lesser/greater (the competence
-   bonus is gated on _pre-existing_ bow proficiency and the bracers themselves grant proficiency —
-   neither conditional nor proficiency-granting has typed vocabulary), robe of the archmagi
-   (wearer-class gate and alignment-mismatch negative levels), orange ioun prism (+1 caster level
-   has no grant vocabulary), dark blue rhomboid (Alertness is a feat grant), the sustaining and
-   absorbing ioun stones, and the pearly white spindle (no sustenance, absorption, or regeneration
-   vocabulary). Survey notes for the next continuation: the figurines (and the stone horses, bag of
-   tricks, and bead of summons) need a summoned-creature state machine — creaturesById has griffon,
-   lion, elephant, dog, and owl but not nightmare, the goats, or the fly — and "twice per week for
-   up to 6 hours per use" needs a week-window convention that the source does not define, so nothing
-   is invented; the strands of prayer beads are a bead inventory like the fireball necklaces (bless
-   and remove blindness/deafness are typed; karma's +4 caster level, summons, and wind walk are
-   not), scabbard of keen edges needs a cross-item blade relation, and flight items (boots of
-   levitation, wings of flying, broom, horseshoes) need fly/levitation grant vocabulary.
-6. ~~Scrolls (mishaps, multi-spell entries), staff UMD tracks, delayed activation, item checkout —
-   as previously documented.~~ **Landed 2026-12-03** (pinned by `tools/test_scroll_inscriptions.py`,
-   `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, `tools/test_item_checkout.py`):
-   `tools/scroll_inscriptions.py` registers one physical scroll with independently spendable
-   inscriptions (any scroll definition serves as the shell; each entry carries its scroll definition
-   and scribe's caster level, and only the activated inscription's writing disappears). The
-   activation checks are automated with supplied dice: a caster level check (DC = scroll CL + 1)
-   only when the user's CL is lower, a natural 1 always failing it, a DC 5 Wisdom check on failure,
-   and the seven transcribed mishap outcomes (caller-confirmed, the delayed-effect entry taking
-   rolled hours); failure consumption stays a confirmed ruling. Use Magic Device activation uses the
-   SKILLS.txt numbers — list emulation DC 20 + scroll caster level, effective ability score = result
-   − 15 — and a natural 1 with failure locks that actor out of that item for 24 hours. Staffs now
-   work without a confirmed casting track: the UMD path (DC 20) uses the staff's own caster level
-   floor, welcomes the wielder's own CL as a fact, and records an uncomputed save DC rather than
-   conjuring inputs; a claimed-but-invalid list still fails closed. Long-activation uses
-   (`tools/item_delayed.py`) reserve at begin and debit at completion on the campaign-clock deadline
-   queue for downtime chunks (in-encounter long activation stays with the encounter's own
-   adjudication). Item checkout (`tools/item_checkout.py`) is a separate transfer-plus-loan-record
-   transaction with optional due deadlines, early-return deadline resolution, and an informational
-   overdue listing that never enforces itself.
+1. ~~**Crafting-job engine**~~ — **implemented** (`tools/crafting_jobs.py`, pinned by
+   `tools/test_crafting_jobs.py`): one job per creator, supplies debited at start, XP paid at start
+   by the caller and recorded for audit, one work day per 1,000 gp with the daily prerequisite-slot
+   confirmation, abandonment wasting materials and XP, and completion enchanting the base instance
+   in place. Fractional quotes refuse rather than round; the glow decision is captured at start,
+   binding and weapon-only; upgrades stay out (no local source text for pricing the difference).
+2. ~~**Composed-loot sale**~~ — **implemented**: `quote_sale` honors a recorded `marketPriceCp` as
+   the sale basis for composed definitions and still refuses when neither a listed price nor a
+   market value exists.
+3. ~~**Command-word / use-activated activation as generic methods**~~ — **implemented**
+   (`tools/item_command_word.py`, pinned by `tools/test_item_command_word.py`): per-family
+   transcribed timing (rings standard/no-provoke; armor, shield, weapon standard/provoke; wondrous
+   caller-confirmed from item prose), position checks, rage blocking from BARBARIAN.txt's typed
+   `blockedActivationMethodIds`, idempotent attempt receipts, encounter action spend, and
+   toggle/daily-use instance counters. Use-activated items keep no activation transaction with
+   `use_activated_guard` refusing pack storage. Anchored `activationTimingByMethodId` rows exist for
+   both methods; per-power world effects stay with typed consumers or the DM.
+4. ~~**Named arms/armor effects and specific items**~~ — **complete** (pinned by
+   `tools/test_named_effect_powers.py` and `tools/test_specific_items.py`): the 16 named abilities
+   are typed `combatProfile` payloads with prose guards and creator requirements (defending and
+   arrow catching wired; the activation powers run through the gap-3 engine; the remaining world
+   effects are visible payload shapes for typed consumers, per the vorpal precedent), and all 54
+   `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
+   single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
+   javelin of lightning registers manual-only.
+5. **Remaining wondrous items** — **mostly typed; 171 stay reference-only.** The typed set: the
+   worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
+   single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
+   mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
+   ointment, all seven necklaces of fireballs (`beadProfile` with `hurl_bead` and
+   `detonate_remaining_beads`), the chime of opening, the robe of useful items (`patchProfile`), the
+   pearl of the sirines (typed per its prose reading), and the spell-equivalence family — boots of
+   speed, winged boots (through the generic timed-power transaction `use_wondrous_timed_power`),
+   cloak of the manta ray, boots of the winterlands, necklace of adaptation, mantle of spell
+   resistance, scarab of protection, and the circlets of blasting. The compared spells that unlock
+   the rest (spider climb, levitate, overland flight, air walk, fly) are typed in the spell catalog.
+   The complete adjudication list with canon text and per-family notes is generated to
+   `UNTYPED-ENTRIES.md`. Deliberately kept reference, with reasons: bracers of archery (competence
+   gated on pre-existing bow proficiency the bracers themselves grant), cloak of arachnida (web
+   immunity untyped), belt of dwarvenkind (wearer-race-conditional), golem manual (crafting-context
+   bonus), salve of slipperiness (per-flask consumption unstated — not invented), unguent of
+   timelessness (object-targeted), robe of the archmagi (wearer-class gate), orange ioun prism (+1
+   caster level has no grant vocabulary), dark blue rhomboid (feat grant), the sustaining/absorbing/
+   pearly-white ioun stones (no sustenance/regeneration vocabulary), and the containers (efficient
+   quiver, handy haversack, bags of holding — container weight aggregation is separate work). The
+   next per-family designs: figurines, stone horses, and the bag of tricks (a summoned-creature
+   state machine plus the recorded week-window decision), the prayer beads (a bead inventory; two of
+   four powers typed), and the scabbard of keen edges (a cross-item blade relation).
+6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by
+   `tools/test_scroll_inscriptions.py`, `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, and
+   `tools/test_item_checkout.py`): multi-inscription scrolls with the transcribed mishap rules, the
+   DC 20 staff UMD track without a confirmed casting state, reserve-at-begin/debit-at-completion
+   long activations on the campaign-clock deadline queue, and the transfer-plus-loan-record checkout
+   transaction.
 
 ## 6. Verdict
 
