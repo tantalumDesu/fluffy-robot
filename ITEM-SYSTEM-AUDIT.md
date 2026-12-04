@@ -261,16 +261,21 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    itself: spider climb, levitate, true seeing, see invisibility, water breathing, and endure
    elements are typed with real sheet folds (speed, senses, adaptation), so the boots of levitation,
    slippers of spider climbing, and the winterlands/pearl comparisons can ride typed vocabulary
-   instead of recorded-only text. Deliberately kept reference for now, with the reason: bracers of
-   archery (bow-conditional attack bonuses need weapon-context requires in the modifier matcher),
-   cloak of arachnida (web immunity and spider climb have no typed vocabulary), belt of dwarvenkind
-   (wearer-race-conditional bonuses), golem manual (crafting-context bonus), salve of slipperiness
-   (per-flask consumption is unstated — not invented), unguent of timelessness (object-targeted, not
-   a personal grant). The rest are unique-mechanic items (figurines, crystal balls, carpets, bags,
-   feather tokens, necklaces of fireballs and so on) needing their own per-family designs. Also kept
-   reference here: bracers of archery lesser/greater (the competence bonus is gated on
-   _pre-existing_ bow proficiency and the bracers themselves grant proficiency — neither conditional
-   nor proficiency-granting has typed vocabulary), robe of the archmagi (wearer-class gate and
+   instead of recorded-only text. The caller-adjudicated spell records follow in the same slice
+   family: nondetection, dimensional anchor, scrying, grease, and teleport carry their outcome facts
+   (DCs, save tables, barred lists, and teleport's d% arrival table) as `adjudicate`-mode records —
+   never sheet numbers — which the amulet of proof against detection and location, dimensional
+   shackles, salve of slipperiness, and the boots/helm of teleportation can compare against.
+   Deliberately kept reference for now, with the reason: bracers of archery (bow-conditional attack
+   bonuses need weapon-context requires in the modifier matcher), cloak of arachnida (web immunity
+   and spider climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional
+   bonuses), golem manual (crafting-context bonus), salve of slipperiness (per-flask consumption is
+   unstated — not invented), unguent of timelessness (object-targeted, not a personal grant). The
+   rest are unique-mechanic items (figurines, crystal balls, carpets, bags, feather tokens,
+   necklaces of fireballs and so on) needing their own per-family designs. Also kept reference here:
+   bracers of archery lesser/greater (the competence bonus is gated on _pre-existing_ bow
+   proficiency and the bracers themselves grant proficiency — neither conditional nor
+   proficiency-granting has typed vocabulary), robe of the archmagi (wearer-class gate and
    alignment-mismatch negative levels), orange ioun prism (+1 caster level has no grant vocabulary),
    dark blue rhomboid (Alertness is a feat grant), the sustaining and absorbing ioun stones, and the
    pearly white spindle (no sustenance, absorption, or regeneration vocabulary). Survey notes for
