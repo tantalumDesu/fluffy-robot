@@ -1303,6 +1303,41 @@ introduction gives Identify a 1% chance per caster level and Analyze Dweomer rev
 nature. This helper does not roll discovery or execute the curse; use the source until item-specific
 triggers and identification are wired.
 
+## Campaign ledger and the DM layer
+
+`tools/campaign_ledger.py` owns the authoritative campaign state, separate from the player layer:
+player helpers receive explicit views and never the ledger. The ledger composes the ordinary helpers
+— item custody, concealment, the game clock — rather than duplicating them.
+
+- `new_campaign_ledger(day_id=0)` starts a campaign: party roster, the item-custody ledger,
+  identification records, XP awards, the rulings log, and one monotonic entry counter shared by
+  every record kind.
+- `add_party_member` / `remove_party_member` manage the roster. Leaving while still holding or
+  wearing gear refuses; pass `drop_location` (a world location) to drop everything carried or worn,
+  contents included. Owned items in tracked storage stay owned — transfer them deliberately.
+- `grant_item` grants any catalogue item through ordinary custody. Specific cursed items conceal by
+  default (`Unidentified item` unless an `apparent_name` is supplied); non-cursed items conceal only
+  when the DM names them. Canon: SPECIFIC CURSED ITEMS.txt's introduction — detect magic yields a
+  misleading aura.
+- `identify_item` adjudicates discovery per the corpus convention. Identify reveals a non-cursed
+  item outright (no failure chance is stated for non-cursed items, so it is a DM confirmation, not a
+  roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level
+  chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
+  with `save_failed=True` (failed, or unattended — unattended objects never save) or
+  `save_failed=False` (the save succeeded, nothing learned).
+- `set_campaign_day` advances the clock; the day never moves backwards.
+- `award_xp` records per-member awards (positive whole numbers, party members only) and
+  `campaign_xp_totals` sums them; applying advancement stays with the character-advancement flow —
+  the ledger records, it does not advance levels.
+- `record_ruling` appends to the adjudication log with the campaign day: the campaign's memory of DM
+  rulings.
+- `player_campaign_view(core, ledger, actor_id)` is the whole player-side boundary: campaign day,
+  the party list, the actor's own allowlisted inventory rows (via `player_inventory`, concealed
+  identities hidden until revealed), and the actor's own XP total. Rulings, identification attempts,
+  other members' awards, and concealed true identities never cross it. This is a presentation
+  boundary, not authentication: a real deployment must keep the ledger server-side and authorize
+  reads.
+
 ## Cleric domains
 
 `DOMAINS.txt` states an alignment prerequisite line for the seventeen gated domains; every other
