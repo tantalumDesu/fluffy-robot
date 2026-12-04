@@ -1,9 +1,10 @@
 import json
 import unittest
 
-from tools.campaign_ledger import (add_party_member, award_xp, campaign_xp_totals,
-                                   grant_item, identify_item, new_campaign_ledger,
-                                   player_campaign_view, record_ruling, remove_party_member,
+from tools.campaign_ledger import (add_party_member, adjust_purses, award_xp,
+                                   campaign_xp_totals, grant_item, identify_item,
+                                   new_campaign_ledger, player_campaign_view, purchase_for,
+                                   record_ruling, remove_party_member, sell_to,
                                    set_campaign_day, share_identification)
 from tools.organize_core import PATH
 
@@ -189,6 +190,70 @@ class CampaignLedgerTest(unittest.TestCase):
         # Entry ids share one monotonic counter across every record kind.
         self.assertEqual(ledger['xpLedger'][0]['entryId'], 1)
         self.assertEqual(ledger['xpLedger'][1]['entryId'], 2)
+
+    def test_purchase_debits_the_purse_and_grants_each_unit(self):
+        ledger = self.member(new_campaign_ledger())
+        ledger['inventory']['balancesCp']['hero'] = 50000
+        arrows, mace = 'weapon:arrows-20', 'weapon:mace-heavy'
+        prices = {k: CORE['inventory']['itemsById'][k]['priceCp'] for k in (arrows, mace)}
+        ledger = purchase_for(CORE, ledger, 'hero', {arrows: 2, mace: 1})
+        entry = ledger['purchases'][0]
+        self.assertEqual(entry['totalCp'], prices[arrows] * 2 + prices[mace])
+        self.assertEqual(entry['resultingBalanceCp'], 50000 - entry['totalCp'])
+        self.assertEqual(ledger['inventory']['balancesCp']['hero'], entry['resultingBalanceCp'])
+        for line in entry['lines']:
+            self.assertEqual(len(line['instanceIds']), line['quantity'])
+        rows = player_campaign_view(CORE, ledger, 'hero')['inventory']
+        self.assertEqual([row['itemId'] for row in rows],
+                         [arrows, arrows, mace])
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            purchase_for(CORE, ledger, 'stranger', {arrows: 1})
+        broke = self.member(new_campaign_ledger())
+        broke['inventory']['balancesCp']['hero'] = 1
+        with self.assertRaisesRegex(ValueError, 'Insufficient funds'):
+            purchase_for(CORE, broke, 'hero', {mace: 1})
+
+    def test_sale_credits_the_purse_and_transfers_to_the_merchant(self):
+        ledger = self.member(new_campaign_ledger())
+        mace = 'weapon:mace-heavy'
+        listed = CORE['inventory']['itemsById'][mace]['priceCp']
+        ledger['inventory']['balancesCp']['hero'] = listed
+        ledger = purchase_for(CORE, ledger, 'hero', {mace: 1})
+        self.assertEqual(ledger['inventory']['balancesCp']['hero'], 0)
+        key = ledger['purchases'][0]['lines'][0]['instanceIds'][0]
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            sell_to(CORE, ledger, 'stranger', 'blacksmith', [key])
+        ledger = sell_to(CORE, ledger, 'hero', 'blacksmith', [key])
+        entry = ledger['sales'][0]
+        self.assertEqual(entry['totalCp'], listed // 2)
+        self.assertEqual(entry['resultingBalanceCp'], listed // 2)
+        self.assertEqual(ledger['inventory']['balancesCp']['hero'], listed // 2)
+        moved = ledger['inventory']['itemsByInstanceId'][key]['location']
+        self.assertEqual(moved, dict(kind='carrier', actorId='blacksmith'))
+        # Cursed loot has no listed sale basis and refuses in the quote.
+        ledger, cursed = grant_item(CORE, ledger, 'magic:cursed:net-of-snaring',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'no listed sale basis'):
+            sell_to(CORE, ledger, 'hero', 'blacksmith', [cursed])
+
+    def test_treasure_adjustments_are_recorded_rulings(self):
+        ledger = self.member(new_campaign_ledger())
+        ledger = self.member(ledger, 'ally')
+        with self.assertRaisesRegex(ValueError, 'nonzero whole copper'):
+            adjust_purses(CORE, ledger, {'hero': 0}, reason='nothing')
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            adjust_purses(CORE, ledger, {'stranger': 500}, reason='no')
+        with self.assertRaisesRegex(ValueError, 'Record why'):
+            adjust_purses(CORE, ledger, {'hero': 500}, reason='  ')
+        ledger['inventory']['balancesCp']['hero'] = 100
+        with self.assertRaisesRegex(ValueError, 'Insufficient funds'):
+            adjust_purses(CORE, ledger, {'hero': -200}, reason='party expense')
+        ledger = adjust_purses(CORE, ledger, {'hero': 300, 'ally': 200}, reason='Goblin hoard')
+        self.assertEqual(ledger['inventory']['balancesCp']['hero'], 400)
+        entry = ledger['treasure'][0]
+        self.assertEqual((entry['adjustments'], entry['reason'], entry['dayId']),
+                         ({'hero': 300, 'ally': 200}, 'Goblin hoard', 0))
+        self.assertNotIn(json.dumps(entry), json.dumps(player_campaign_view(CORE, ledger, 'hero')))
 
     def test_rulings_log_stays_out_of_player_views(self):
         ledger = self.member(new_campaign_ledger())

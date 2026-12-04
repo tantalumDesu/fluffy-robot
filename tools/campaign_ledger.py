@@ -18,7 +18,9 @@ outcome; unattended objects never save).
 """
 from copy import deepcopy
 
-from .item_custody import add_item, equipment_for, inventory_for, move_item, new_inventory
+from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, move_item,
+                           new_inventory, purse_for, sell_items)
+from .item_purchase import purchase_items
 from .loot_visibility import player_inventory, reveal_loot, set_loot_appearance
 
 IDENTIFY_SPELLS = ('identify', 'analyze-dweomer')
@@ -29,7 +31,8 @@ def new_campaign_ledger(*, day_id=0):
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
     return dict(dayId=day_id, party=[], inventory=new_inventory(), identifications=[],
-                reveals=[], xpLedger=[], rulings=[], nextEntryId=1)
+                reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[], rulings=[],
+                nextEntryId=1)
 
 
 def _entry(updated, payload):
@@ -201,6 +204,86 @@ def award_xp(ledger, awards):
             raise ValueError('XP awards are positive whole numbers')
     updated = deepcopy(ledger)
     updated['xpLedger'].append(_entry(updated, dict(awards=dict(awards))))
+    return updated
+
+
+def purchase_for(core, ledger, actor_id, quantities_by_item_id, *, character_level=None,
+                 initial_generation=False):
+    """A party member buys catalogue units through the ordinary purchase flow.
+
+    The shared purse in the custody ledger funds the purchase; each purchased
+    unit lands in the buyer's carried custody as its own instance (quantities
+    count catalogue units — two of Arrows (20) are two bundles). The
+    transaction is recorded with the granted instance IDs; refusing when the
+    purse cannot cover it, exactly like the standalone flow.
+    """
+    if actor_id not in ledger['party']:
+        raise ValueError(f'{actor_id} is not in the party')
+    funds = purse_for(core, ledger['inventory'], actor_id)['balanceCp']
+    receipt = purchase_items(core, quantities_by_item_id, funds_cp=funds,
+                             character_level=character_level,
+                             initial_generation=initial_generation)
+    updated = deepcopy(ledger)
+    state = updated['inventory']
+    state['balancesCp'][actor_id] = receipt['remainingCp']
+    lines = []
+    for line in receipt['lines']:
+        instance_ids = []
+        for _ in range(line['quantity']):
+            state, key = add_item(core, state, line['itemId'],
+                                  dict(kind='carrier', actorId=actor_id), owner_id=actor_id)
+            instance_ids.append(key)
+        lines.append(dict(line, instanceIds=instance_ids))
+    updated['inventory'] = state
+    updated['purchases'].append(_entry(updated, dict(
+        actorId=actor_id, lines=lines, totalCp=receipt['totalCp'],
+        resultingBalanceCp=receipt['remainingCp'])))
+    return updated
+
+
+def sell_to(core, ledger, seller_id, merchant_id, instance_ids):
+    """A party member sells to a separate merchant through the ordinary flow.
+
+    The standard merchant offer credits the seller's purse and transfers the
+    instances to the merchant in one state; the transaction is recorded with
+    each line's offer. Items with no sale basis (cursed loot included) refuse
+    in the quote, per the custody rules.
+    """
+    if seller_id not in ledger['party']:
+        raise ValueError(f'{seller_id} is not in the party')
+    updated = deepcopy(ledger)
+    updated['inventory'], receipt = sell_items(
+        core, updated['inventory'], seller_id, merchant_id, tuple(instance_ids),
+        sale_confirmed=True)
+    updated['sales'].append(_entry(updated, dict(
+        sellerId=seller_id, merchantId=merchant_id, lines=receipt['lines'],
+        totalCp=receipt['totalCp'], resultingBalanceCp=receipt['resultingBalanceCp'])))
+    return updated
+
+
+def adjust_purses(core, ledger, adjustments_cp, *, reason):
+    """Confirmed treasure awards or expenses outside a purchase or sale.
+
+    The split is the DM's decision and is recorded as made: a mapping of
+    party member to a nonzero whole-copper delta, with the reason. Negative
+    deltas refuse when the purse cannot cover them, per adjust_purse.
+    """
+    if not isinstance(adjustments_cp, dict) or not adjustments_cp:
+        raise ValueError('Adjust purses as a mapping of actor ID to copper delta')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('Record why the purses change')
+    for actor_id, delta in adjustments_cp.items():
+        if actor_id not in ledger['party']:
+            raise ValueError(f'{actor_id} is not in the party')
+        if type(delta) is not int or delta == 0:
+            raise ValueError('Purse adjustments are nonzero whole copper')
+    updated = deepcopy(ledger)
+    state = updated['inventory']
+    for actor_id, delta in adjustments_cp.items():
+        state = adjust_purse(core, state, actor_id, delta)
+    updated['inventory'] = state
+    updated['treasure'].append(_entry(updated, dict(
+        adjustments=dict(adjustments_cp), reason=reason.strip())))
     return updated
 
 

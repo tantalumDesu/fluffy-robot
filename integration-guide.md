@@ -1325,6 +1325,20 @@ player helpers receive explicit views and never the ledger. The ledger composes 
   chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
   with `save_failed=True` (failed, or unattended — unattended objects never save) or
   `save_failed=False` (the save succeeded, nothing learned).
+- `purchase_for(core, ledger, actor_id, quantities_by_item_id)` buys catalogue units through the
+  ordinary purchase flow, funded from the buyer's purse in the shared custody ledger; each unit
+  lands in the buyer's carried custody as its own instance (quantities count catalogue units), and
+  the transaction is recorded with the granted instance IDs. Insufficient funds refuse exactly like
+  the standalone flow. `initial_generation` with `character_level` restricts to the
+  starting-equipment shortlist.
+- `sell_to(core, ledger, seller_id, merchant_id, instance_ids)` runs the standard merchant offer:
+  the sale credits the seller's purse and moves the instances to the merchant in one state, recorded
+  with each line's offer. Items with no sale basis (cursed loot included) refuse in the quote, per
+  the custody rules.
+- `adjust_purses(core, ledger, adjustments_cp, reason=...)` records confirmed treasure awards or
+  expenses outside a purchase or sale: a mapping of party member to a nonzero whole-copper delta
+  with the reason. The split is the DM's decision, recorded as made; negative deltas refuse when the
+  purse cannot cover them.
 - `set_campaign_day` advances the clock; the day never moves backwards.
 - `award_xp` records per-member awards (positive whole numbers, party members only) and
   `campaign_xp_totals` sums them; applying advancement stays with the character-advancement flow —
