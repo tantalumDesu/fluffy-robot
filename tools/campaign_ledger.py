@@ -29,7 +29,7 @@ def new_campaign_ledger(*, day_id=0):
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
     return dict(dayId=day_id, party=[], inventory=new_inventory(), identifications=[],
-                xpLedger=[], rulings=[], nextEntryId=1)
+                reveals=[], xpLedger=[], rulings=[], nextEntryId=1)
 
 
 def _entry(updated, payload):
@@ -110,7 +110,7 @@ def grant_item(core, ledger, item_id, location, *, owner_id=None, apparent_name=
 
 
 def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
-                  roll_percent=None, save_failed=None):
+                  roll_percent=None, save_failed=None, observer_id=None):
     """Adjudicate an identification attempt against the corpus convention.
 
     Identify reveals a non-cursed item outright; for a cursed item it needs a
@@ -121,6 +121,8 @@ def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
     """
     if spell_id not in IDENTIFY_SPELLS:
         raise ValueError(f'Spell must be one of {", ".join(IDENTIFY_SPELLS)}')
+    if observer_id is not None and observer_id not in ledger['party']:
+        raise ValueError(f'{observer_id} is not in the party')
     updated = deepcopy(ledger)
     state = updated['inventory']
     item = state['itemsByInstanceId'].get(instance_id)
@@ -154,11 +156,37 @@ def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
     if revealed:
         if not presentation:
             state = set_loot_appearance(state, instance_id, 'Unidentified item')
-        state = reveal_loot(state, instance_id, confirmed=True)
+        state = reveal_loot(state, instance_id, confirmed=True, observers=None if observer_id is None else [observer_id])
     updated['inventory'] = state
     updated['identifications'].append(_entry(updated, dict(
         instanceId=instance_id, spellId=spell_id, casterLevel=caster_level,
-        rollPercent=roll_percent, saveFailed=save_failed, revealed=revealed)))
+        rollPercent=roll_percent, saveFailed=save_failed, observerId=observer_id,
+        revealed=revealed)))
+    return updated
+
+
+def share_identification(ledger, instance_id, *, observers=None):
+    """Widen who knows an identified item's true identity.
+
+    The caster learned it; the party sharing the knowledge is the DM's call.
+    Pass `observers` (party members) to widen the observer set cumulatively,
+    or omit it to make the knowledge public. Every share is recorded.
+    """
+    updated = deepcopy(ledger)
+    item = updated['inventory']['itemsByInstanceId'].get(instance_id)
+    if item is None or not item.get('lootPresentation'):
+        raise ValueError('Share an item the campaign ledger has concealed')
+    if observers is not None:
+        if not isinstance(observers, (list, tuple)) or not observers:
+            raise ValueError('Share with a non-empty list of party members, or omit it to share publicly')
+        for actor_id in observers:
+            if actor_id not in ledger['party']:
+                raise ValueError(f'{actor_id} is not in the party')
+    updated['inventory'] = reveal_loot(updated['inventory'], instance_id, confirmed=True,
+                                       observers=observers)
+    updated['reveals'].append(_entry(updated, dict(
+        instanceId=instance_id,
+        observers=None if observers is None else sorted(observers))))
     return updated
 
 

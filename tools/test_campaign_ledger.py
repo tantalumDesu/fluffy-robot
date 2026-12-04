@@ -4,7 +4,7 @@ import unittest
 from tools.campaign_ledger import (add_party_member, award_xp, campaign_xp_totals,
                                    grant_item, identify_item, new_campaign_ledger,
                                    player_campaign_view, record_ruling, remove_party_member,
-                                   set_campaign_day)
+                                   set_campaign_day, share_identification)
 from tools.organize_core import PATH
 
 CORE = json.loads(PATH.read_bytes())
@@ -101,6 +101,66 @@ class CampaignLedgerTest(unittest.TestCase):
         revealed = identify_item(CORE, resisted, key, spell_id='analyze-dweomer', save_failed=True)
         rows = {r['instanceId']: r for r in player_campaign_view(CORE, revealed, 'hero')['inventory']}
         self.assertEqual(rows[key]['name'], 'Stone of Weight (Loadstone)')
+
+    def test_identify_reveals_only_to_the_casting_observer(self):
+        ledger = self.member(new_campaign_ledger())
+        ledger = self.member(ledger, 'ally')
+        ledger, key = grant_item(CORE, ledger, 'magic:cursed:net-of-snaring',
+                                 dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                 apparent_name='Old net')
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            identify_item(CORE, ledger, key, spell_id='identify', caster_level=10,
+                          roll_percent=5, observer_id='stranger')
+        revealed = identify_item(CORE, ledger, key, spell_id='identify', caster_level=10,
+                                 roll_percent=5, observer_id='hero')
+        # The caster learned it; the carrier still sees the apparent name.
+        presentation = revealed['inventory']['itemsByInstanceId'][key]['lootPresentation']
+        self.assertEqual(presentation['revealedTo'], ['hero'])
+        self.assertFalse(presentation['revealed'])
+        ally_rows = {r['instanceId']: r for r in player_campaign_view(CORE, revealed, 'ally')['inventory']}
+        self.assertEqual(ally_rows[key]['name'], 'Old net')
+        self.assertNotIn('itemId', ally_rows[key])
+        self.assertEqual(revealed['identifications'][0]['observerId'], 'hero')
+        # A failed attempt records the observer but conceals from everyone.
+        ledger, other = grant_item(CORE, revealed, 'magic:cursed:stone-of-weight-loadstone',
+                                   dict(kind='carrier', actorId='ally'), owner_id='ally')
+        missed = identify_item(CORE, ledger, other, spell_id='identify', caster_level=5,
+                               roll_percent=80, observer_id='hero')
+        self.assertEqual(missed['identifications'][-1]['observerId'], 'hero')
+        self.assertEqual(missed['identifications'][-1]['revealed'], False)
+        self.assertEqual(missed['inventory']['itemsByInstanceId'][other]
+                         ['lootPresentation'].get('revealedTo', ()), [])
+
+    def test_share_identification_widens_and_records(self):
+        ledger = self.member(new_campaign_ledger())
+        ledger = self.member(ledger, 'ally')
+        ledger, key = grant_item(CORE, ledger, 'magic:cursed:net-of-snaring',
+                                 dict(kind='carrier', actorId='ally'), owner_id='ally')
+        ledger = identify_item(CORE, ledger, key, spell_id='identify', caster_level=10,
+                               roll_percent=5, observer_id='hero')
+        with self.assertRaisesRegex(ValueError, 'not in the party'):
+            share_identification(ledger, key, observers=['stranger'])
+        with self.assertRaisesRegex(ValueError, 'non-empty list'):
+            share_identification(ledger, key, observers=[])
+        shared = share_identification(ledger, key, observers=['ally'])
+        rows = {r['instanceId']: r for r in player_campaign_view(CORE, shared, 'ally')['inventory']}
+        self.assertEqual(rows[key]['itemId'], 'magic:cursed:net-of-snaring')
+        self.assertEqual(shared['reveals'][0]['observers'], ['ally'])
+        # Sharing is cumulative and the presentation stays concealed until public.
+        self.assertFalse(shared['inventory']['itemsByInstanceId'][key]
+                         ['lootPresentation']['revealed'])
+        wider = share_identification(shared, key, observers=['ally', 'hero'])
+        self.assertEqual(wider['reveals'][1]['observers'], ['ally', 'hero'])
+        # A public share supersedes the observer list.
+        public = share_identification(wider, key)
+        self.assertTrue(public['inventory']['itemsByInstanceId'][key]
+                        ['lootPresentation']['revealed'])
+        self.assertIsNone(public['reveals'][2]['observers'])
+        # Non-cursed, never-concealed items have nothing to share.
+        ledger, broom = grant_item(CORE, public, 'magic:wondrous:broom-of-flying',
+                                   dict(kind='carrier', actorId='ally'), owner_id='ally')
+        with self.assertRaisesRegex(ValueError, 'concealed'):
+            share_identification(public, broom)
 
     def test_identification_records_carry_the_audit_facts(self):
         ledger = self.member(new_campaign_ledger())

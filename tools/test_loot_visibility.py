@@ -25,6 +25,32 @@ class LootVisibilityTest(unittest.TestCase):
                 self.assertEqual(player_inventory(core, state, 'hero'), [dict(instanceId=instance,
                                  name='Unidentified item', custody='carried', equipped=False)])
 
+    def test_reveal_to_one_observer_leaves_others_concealed(self):
+        core = self.core
+        state, key = grant_cursed_loot(core, new_inventory(), 'cloak-of-poisonousness',
+                                       {'kind': 'carrier', 'actorId': 'hero'}, owner_id='hero')
+        state = equip_item(core, state, 'hero', key, slotId='shoulders')
+        revealed = reveal_loot(state, key, confirmed=True, observers=['hero'])
+        self.assertEqual(player_inventory(core, revealed, 'hero')[0]['itemId'],
+                         'magic:cursed:cloak-of-poisonousness')
+        # Another observer who receives the item still sees the apparent name.
+        handed = transfer_item(core, revealed, key, 'ally',
+                               {'kind': 'carrier', 'actorId': 'ally'}, access_confirmed=True)
+        row = player_inventory(core, handed, 'ally')[0]
+        self.assertEqual(row['name'], 'Unidentified item')
+        self.assertNotIn('itemId', row)
+        # Observers accumulate: knowledge is not unlearned.
+        wider = reveal_loot(revealed, key, confirmed=True, observers=['ally'])
+        presentation = wider['itemsByInstanceId'][key]['lootPresentation']
+        self.assertEqual(presentation['revealedTo'], ['ally', 'hero'])
+        self.assertFalse(presentation['revealed'])
+        # A public reveal supersedes the observer list.
+        public = reveal_loot(wider, key, confirmed=True)
+        self.assertTrue(public['itemsByInstanceId'][key]['lootPresentation']['revealed'])
+        self.assertEqual(public['itemsByInstanceId'][key]['lootPresentation']['revealedTo'], [])
+        with self.assertRaisesRegex(ValueError, 'non-empty list of observers'):
+            reveal_loot(state, key, confirmed=True, observers=[])
+
     def test_mask_survives_equip_transfer_and_reload_until_confirmed(self):
         core = self.core
         state, key = grant_cursed_loot(core, new_inventory(), 'cloak-of-poisonousness',

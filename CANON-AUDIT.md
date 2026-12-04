@@ -439,9 +439,12 @@ exception or policy change requires a new decision.
   ITEMS.txt's convention (identify 1%/caster level on cursed items with the roll recorded failed or
   not; analyze dweomer with the confirmed save outcome; no failure chance invented for non-cursed
   identifies), record-only XP awards (advancement application stays caller-side), a day counter that
-  never moves backwards, and an append-only rulings log with one monotonic entry counter.
-  `player_campaign_view` is the boundary; the tests pin that rulings, identification attempts, other
-  members' awards, and concealed true identities never appear in it.
+  never moves backwards, and an append-only rulings log with one monotonic entry counter. Reveals
+  are tracked per observer: the corpus reveals a spell's properties to its caster, so
+  `identify_item` takes `observer_id` and `share_identification` widens the observer set
+  cumulatively (a public reveal supersedes); the sharing decision is the DM's and the `reveals` log
+  stays DM-side. `player_campaign_view` is the boundary; the tests pin that rulings, identification
+  attempts, other members' awards, and concealed true identities never appear in it.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.

@@ -11,7 +11,8 @@ def set_loot_appearance(state, instance_id, apparent_name):
         raise ValueError('Supply a player-facing item name')
     updated = deepcopy(state)
     item = updated['itemsByInstanceId'][instance_id]
-    item['lootPresentation'] = dict(apparentName=apparent_name.strip(), revealed=False)
+    item['lootPresentation'] = dict(apparentName=apparent_name.strip(), revealed=False,
+                                    revealedTo=[])
     return updated
 
 
@@ -22,12 +23,30 @@ def grant_cursed_loot(core, state, cursed_id, location, *, owner_id=None, appare
     return set_loot_appearance(updated, key, apparent_name), key
 
 
-def reveal_loot(state, instance_id, *, confirmed=False):
-    """DM confirms source-specific discovery; equipping alone is not a reveal."""
+def reveal_loot(state, instance_id, *, confirmed=False, observers=None):
+    """DM confirms source-specific discovery; equipping alone is not a reveal.
+
+    Without `observers` the discovery is public — every viewer sees the true
+    identity. With `observers` (a list of actor IDs) only those observers
+    know it: identify's caster learns the properties, and whether the party
+    shares the knowledge is the DM's call, made by widening the observer set
+    later. Reveals are cumulative — knowledge is not unlearned — and a public
+    reveal supersedes any observer list.
+    """
     if confirmed is not True:
         raise ValueError('Confirm successful discovery before revealing loot')
     updated = deepcopy(state)
-    updated['itemsByInstanceId'][instance_id]['lootPresentation']['revealed'] = True
+    presentation = updated['itemsByInstanceId'][instance_id]['lootPresentation']
+    if observers is None:
+        presentation['revealed'] = True
+        presentation['revealedTo'] = []
+        return updated
+    if not isinstance(observers, (list, tuple)) or not observers:
+        raise ValueError('Reveal to a non-empty list of observers, or omit it to reveal publicly')
+    if any(not isinstance(actor_id, str) or not actor_id.strip() for actor_id in observers):
+        raise ValueError('Observers are actor IDs')
+    presentation['revealed'] = False
+    presentation['revealedTo'] = sorted(set(presentation.get('revealedTo', ())) | set(observers))
     return updated
 
 
@@ -42,8 +61,11 @@ def player_inventory(core, state, actor_id):
         for key in view[field]:
             item = state['itemsByInstanceId'][key]
             presentation = item.get('lootPresentation')
-            concealed = (not presentation['revealed'] if presentation else
-                         definitions[item['itemId']].get('family') == 'specific-cursed')
+            if presentation:
+                concealed = (not presentation['revealed']
+                             and actor_id not in presentation.get('revealedTo', ()))
+            else:
+                concealed = definitions[item['itemId']].get('family') == 'specific-cursed'
             name = (presentation['apparentName'] if presentation else 'Unidentified item') if concealed else definitions[item['itemId']]['name']
             row = dict(instanceId=key, name=name, custody=custody, equipped=key in equipped)
             if not concealed:
