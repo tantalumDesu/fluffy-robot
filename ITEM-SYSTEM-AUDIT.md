@@ -204,8 +204,38 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `tools/magic_item_use.py`): five stated applications, the three prose modes (neutralize poison
    placed-or-swallowed, remove disease applied, cure 1d8+5 as cure light wounds), apply-or-swallow
    delivery, per-application receipts carrying the spell equivalent and cure amount for caller-side
-   resolution exactly like potion healing. 190 reference-only wondrous items remain. Deliberately
-   kept reference for now, with the reason: bracers of archery (bow-conditional attack bonuses need
+   resolution exactly like potion healing. **Fifth slice, same day** (pinned by
+   `tools/test_necklace_of_fireballs.py`): all seven necklaces of fireballs are `supported-workflow`
+   — bead strengths and counts parsed from the traditional-combinations table into a `beadProfile`
+   (each bead detonates as a fireball at Reflex DC 14, half on a successful save, up to 70 feet,
+   damage caller-side like every untyped damage spell), with `hurl_bead` spending one bead per
+   confirmed throw and `detonate_remaining_beads` recording the failed-save hazard (the necklace
+   saves at +7; on failure every remaining sphere detonates simultaneously — the caller rolls both
+   saves and confirms the failure). **Sixth slice, same day** (pinned by
+   `tools/test_wondrous_uses.py`): the chime of opening is `supported-workflow` — ten stated uses
+   per brand-new chime, `strike_chime` spending one sounding per confirmed use with the transcribed
+   per-sounding facts in the receipt (one locking form per sounding, effect lands in 1 round, target
+   must be visible, silence negates, dispels hold portal and arcane-lock-below-15th, opening
+   caller-adjudicated). The robe of useful items carries a `patchProfile`: the twelve standard
+   patches (two each of dagger, bullseye lantern, pole, hempen rope, and sack — exact catalog items
+   — plus the robe's special 2-by-4-foot steel mirror, which has no catalog match and stays
+   caller-adjudicated); `detach_patch` removes one patch per use and spawns the real item into the
+   wearer's inventory, refusing caller-adjudicated patches and out-of-range indexes. The efficient
+   quiver records its three count-limited compartments (sixty arrow-shaped, eighteen javelin-shaped,
+   six bow-shaped objects) and its contents-don't-count rule in a `containerProfile` while staying
+   reference-only with the other containers. **A correction applied the same day**: the pearl of the
+   sirines is now `supported-workflow` — the pearl enables its possessor to breathe in water as if
+   she were in clean, fresh air (a continuous spell-like power comparable to water breathing,
+   recorded as `spellLikeComparableTo`), gives an explicit swim speed of 60 feet (a new `adaptation`
+   grant the sheet folds into the speed block like a natural swim speed, earning the same +8 racial
+   Swim bonus and staying exempt from land-only armor reductions), and grants an exception to all
+   checks related to swimming or being submerged for any spell or other action (the "without
+   hindrance" clause, surfaced as `underwaterChecksExempt` alongside `waterBreathing` on the senses
+   record). The clasp-in-hand or held-to-breast employment condition is recorded on the item; the
+   grant applies while the pearl is carried on the person. The necklace of adaptation could ride the
+   same `adaptation` vocabulary for its breathing half, but its harmful-vapor immunity stays
+   untyped, so it remains reference. 180 reference-only wondrous items remain. Deliberately kept
+   reference for now, with the reason: bracers of archery (bow-conditional attack bonuses need
    weapon-context requires in the modifier matcher), cloak of arachnida (web immunity and spider
    climb have no typed vocabulary), belt of dwarvenkind (wearer-race-conditional bonuses), golem
    manual (crafting-context bonus), salve of slipperiness (per-flask consumption is unstated — not

@@ -516,6 +516,19 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             senses['darkvisionFt'] = max(senses.get('darkvisionFt', 0), effect['darkvisionFt'])
         if effect.get('lowLightVision'):
             senses['lowLightVision'] = True
+    # Environmental adaptations (e.g. the pearl of the sirines): water
+    # breathing and the underwater check exception surface as senses facts,
+    # and a granted swim speed joins the speed block like a natural one —
+    # earning the same swim-skill bonus and staying exempt from land-only
+    # armor reductions.
+    adaptation_swim = 0
+    for effect, _, _ in typed_effects(effects, 'adaptation'):
+        if effect.get('swimSpeedFt'):
+            adaptation_swim = max(adaptation_swim, effect['swimSpeedFt'])
+        if effect.get('waterBreathing'):
+            senses['waterBreathing'] = True
+        if effect.get('underwaterChecksExempt'):
+            senses['underwaterChecksExempt'] = True
     class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
@@ -745,6 +758,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             speeds['fly'] = dict(speedFt=total_speed, maneuverability=fly_maneuverability)
         else:
             speeds[mode] = total_speed
+    if adaptation_swim:
+        speeds['swim'] = max(speeds.get('swim', 0), adaptation_swim)
     if 'immobile' in flags:
         speed = 0
     elif speed is not None and 'half-speed' in flags:

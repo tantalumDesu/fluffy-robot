@@ -220325,12 +220325,26 @@
         "name": "Pearl of the sirines",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 932
         },
-        "descriptionFamilyId": "pearl-of-the-sirines"
+        "descriptionFamilyId": "pearl-of-the-sirines",
+        "useCondition": "The possessor must clasp the pearl firmly in hand or hold it to the breast while attempting actions related to the pearl’s powers.",
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "adaptation",
+              "waterBreathing": true,
+              "spellLikeComparableTo": "water-breathing",
+              "swimSpeedFt": 60,
+              "underwaterChecksExempt": true,
+              "id": "magic:wondrous:pearl-of-the-sirines:water"
+            }
+          }
+        ]
       },
       "magic:wondrous:figurine-of-wondrous-power-onyx-dog": {
         "id": "magic:wondrous:figurine-of-wondrous-power-onyx-dog",

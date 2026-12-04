@@ -156,6 +156,34 @@ def link_wondrous(catalogue, items, lines, source, slug):
                                           'eyes when confronted by a creature with a gaze attack; a light '
                                           'or continual flame spell cast directly on it blinds it for '
                                           '1d3 minutes and a daylight spell for 2d4 minutes.')
+        elif section == 'pearl-of-the-sirines':
+            # Canon: the possessor can breathe in water as if in clean fresh
+            # air (a continuous spell-like power comparable to water
+            # breathing), her swim speed is 60 feet, and she can cast spells
+            # and act underwater without hindrance — an exception to all
+            # checks related to swimming or being submerged, for any spell or
+            # other action. The possessor must clasp it in hand or hold it to
+            # the breast when employing the powers; the grant applies while
+            # the pearl is carried on the person, with that condition recorded.
+            # The breathing/swim/acting sentence sits in the paragraph after
+            # the heading.
+            after = headings[section][0]
+            powers = next((text[j] for j in range(after, len(text))
+                           if 'breathe in water' in text[j]), '')
+            if ('clasped firmly in hand or held to the breast' not in description
+                    or 'breathe in water as if she were in clean, fresh air' not in powers
+                    or 'Her swim speed is 60 feet' not in powers
+                    or 'she can cast spells and act underwater without hindrance' not in powers):
+                raise ValueError('Pearl of the sirines source changed')
+            item['useCondition'] = ('The possessor must clasp the pearl firmly in hand or hold it '
+                                    'to the breast while attempting actions related to the pearl’s '
+                                    'powers.')
+            item.setdefault('itemGrants', []).append(dict(
+                scope='possessed', modifier=dict(operation='adaptation', waterBreathing=True,
+                                                 spellLikeComparableTo='water-breathing',
+                                                 swimSpeedFt=60, underwaterChecksExempt=True,
+                                                 id=f'{item_id}:water')))
+            item['resolution'] = 'supported-workflow'
         elif section == 'goggles-of-night':
             # Darkvision as a senses grant; the sheet resolver raises the
             # wearer's rating to the highest granted value.
