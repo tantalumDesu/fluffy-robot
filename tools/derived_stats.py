@@ -94,10 +94,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
 
     Scores already include racial adjustments; equipped item instances supply
     instanceId, itemId, sizeId and, where relevant, proficiency, fit and held state.
-    Weapon and armor proficiency derive from the recorded classes (weapon
-    categories expand to item IDs; specific names match by token sets); extra
-    weapon_proficiencies item IDs merge in for special cases.
-    The caller supplies recursively aggregated listed item weights, not vehicle cargo.
+    Weapon and armor proficiency derive from the recorded classes: categories expand
+    to item IDs, and specific prose names resolve through the class's own source
+    text, parenthetical qualifiers included; extra weapon_proficiencies item IDs
+    merge in for special cases.
     The caller supplies recursively aggregated listed item weights, not vehicle cargo.
     The sheet adjusts fitted replacement gauntlets against those listed weights.
     """

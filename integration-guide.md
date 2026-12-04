@@ -658,11 +658,14 @@ remaining.
 
 ### Weapon Focus choices and display
 
-Pass confirmed `weapon_proficiencies` to `derive_sheet` to list choices even when the weapon is not
-equipped. The sheet also recognizes equipped weapons explicitly marked proficient. Grapple and
-Unarmed Strike are always listed; Ray is listed with at least one level in a spellcasting class.
-`check_weapon_focus_selection` validates the choice, BAB +1, and the restriction against taking the
-same choice twice.
+`derive_sheet` derives class weapon proficiencies from the recorded class levels, armor-style:
+categories expand to items and prose qualifiers resolve through the class's own source text, so the
+monk's 'crossbow (light or heavy)' grants the simple crossbows without the exotic variants.
+Confirmed `weapon_proficiencies` item IDs merge in for special cases, such as an exotic-proficiency
+feat, so choices list even when the weapon is not equipped. The sheet also recognizes equipped
+weapons explicitly marked proficient. Grapple and Unarmed Strike are always listed; Ray is listed
+with at least one level in a spellcasting class. `check_weapon_focus_selection` validates the
+choice, BAB +1, and the restriction against taking the same choice twice.
 
 Record each selection in `feat_choices` with `featId='weapon-focus'` and
 `choices={'weaponId': ...}`. `weaponFocusGrants` displays labels such as `Weapon Focus, Ray`; the
