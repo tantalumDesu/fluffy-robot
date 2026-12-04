@@ -321,3 +321,20 @@ verification of the present.
   coverage (including the chest-on-a-wagon / wagon-never-in-a-chest pairing and a pull evaluation
   over ledger cargo). The older nested-load fixture, which loaded a backpack into humanoid-carried
   saddlebags, now carries it in a chest — the saddlebags ruling changed what that fixture may do.
+
+## Class weapon proficiencies read the prose qualifiers (2026-12-04)
+
+- The first-level generation test surfaced the contract edge: the sheet's `weapon_proficiencies`
+  input took catalogue item IDs while callers naturally passed class categories, and the
+  pre-existing `class_weapon_proficiencies` helper discarded the generated `specific` weapon names
+  entirely (they are prose names like 'heavy crossbow', never catalogue keys), so monk, wizard,
+  assassin, and shadowdancer weapon proficiency was silently unapplied.
+- `class_weapon_proficiencies` now resolves the recorded classes faithfully: categories expand to
+  every weapon of the category, and the record's own `raw` text re-supplies the parenthetical
+  qualifiers the generation dropped — 'crossbow (light or heavy)' grants both simple crossbows but
+  no exotic variant, 'dagger (any type)' widens to the punching dagger, 'shortbow (normal and
+  composite)' adds the composite shortbow, and a bare family name matching no single catalogue item
+  ('mace') adopts the SRD variant reading (both maces). `derive_sheet` auto-derives the grant (plus
+  racial familiarity) like armor proficiency; caller IDs merge for special cases.
+- Logged for the DM in pending-rules.md: the two readings the prose leaves implicit (bare 'mace' =
+  both maces; 'dagger (any type)' including the punching dagger).
