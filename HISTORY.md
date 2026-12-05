@@ -1224,3 +1224,9 @@ rows pass duration={'kind': 'concentration'} explicitly). Reverted to HEAD and r
 clean. One closer fix during row authoring (the attackResolution chain caught by the JSON
 parse itself — the strict parser is itself a depth-scan). `tools/test_illusion_figment.py`
 (13 tests, 1 first-run fix: a nesting level in mislead's double). Suite 1749 OK. Gate 0.
+
+## Illusion slice 2: the Glamer opener (2026-12-05)
+
+Eight spells (Illusion 19/42). The four-spell invisibility family deep-copied invisibility's
+base with per-spell deltas — the first Glamer shared-prose family. JSON-splice first try;
+test first run clean. `tools/test_illusion_glamer_1.py` (12 tests). Suite 1760 OK. Gate 0.

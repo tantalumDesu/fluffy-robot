@@ -203244,6 +203244,872 @@
           "duration": null
         }
       ],
+      "invisibility": [
+        {
+          "operation": "invisibility-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveQualifier": "harmless",
+          "spellResistance": true,
+          "spellResistanceQualifier": "harmless",
+          "becomes": {
+            "invisible": {
+              "vanishing": {
+                "fromSight": {
+                  "evenFromDarkvision": true
+                }
+              }
+            }
+          },
+          "gear": {
+            "vanishesToo": {
+              "ifRecipientIsACreatureCarryingGear": true
+            }
+          },
+          "castOnSomeoneElse": {
+            "neitherYouNorYourAllies": {
+              "canSee": {
+                "theSubject": {
+                  "unless": {
+                    "youCanNormallySee": {
+                      "invisibleThings": true
+                    },
+                    "orEmploy": {
+                      "magic": {
+                        "toDoSo": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "itemsDroppedOrPutDown": {
+            "become": {
+              "visible": true
+            }
+          },
+          "itemsPickedUp": {
+            "disappearIf": {
+              "tuckedInto": {
+                "theClothingOrPouches": {
+                  "wornByTheCreature": true
+                }
+              }
+            }
+          },
+          "light": {
+            "neverBecomesInvisible": true,
+            "aSourceOfLightCan": {
+              "becomeSo": true
+            },
+            "note": "the effect is that of a light with no visible source"
+          },
+          "itemsExtendingMoreThanFtBecomeVisible": 10,
+          "notMagicallySilenced": true,
+          "otherConditionsCanRenderDetectable": {
+            "suchAs": {
+              "steppingIn": {
+                "aPuddle": true
+              }
+            }
+          },
+          "spellEndsIfSubjectAttacks": {
+            "anyCreature": true
+          },
+          "attackDefinition": {
+            "includes": {
+              "anySpellTargetingAFoe": true,
+              "anySpellWhoseAreaOrEffectIncludesAFoe": true
+            },
+            "foeDependsOn": {
+              "theInvisibleCharactersPerceptions": true
+            },
+            "doesNotInclude": {
+              "actionsDirectedAtUnattendedObjects": true,
+              "causingHarmIndirectly": true
+            },
+            "indirectExamples": [
+              "open doors",
+              "talk",
+              "eat",
+              "climb stairs",
+              "summon monsters and have them attack",
+              "cut the ropes holding a rope bridge while enemies are on the bridge",
+              "remotely trigger traps",
+              "open a portcullis to release attack dogs"
+            ],
+            "allyOnlySpellsNotAttacks": {
+              "suchAs": {
+                "bless": {
+                  "specificallyAffectAlliesButNotFoes": {
+                    "evenWhenTheyIncludeFoes": {
+                      "inTheirArea": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell (on objects only)",
+          "arcaneMaterial": "an eyelash encased in a bit of gum arabic",
+          "targetRange": "you or a creature or object weighing no more than 100 lb./level",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Invisibility"
+          },
+          "id": "invisibility:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "invisibility-sphere": [
+        {
+          "operation": "invisibility-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveQualifier": "harmless",
+          "spellResistance": true,
+          "spellResistanceQualifier": "harmless",
+          "becomes": {
+            "invisible": {
+              "vanishing": {
+                "fromSight": {
+                  "evenFromDarkvision": true
+                }
+              }
+            }
+          },
+          "gear": {
+            "vanishesToo": {
+              "ifRecipientIsACreatureCarryingGear": true
+            }
+          },
+          "castOnSomeoneElse": {
+            "neitherYouNorYourAllies": {
+              "canSee": {
+                "theSubject": {
+                  "unless": {
+                    "youCanNormallySee": {
+                      "invisibleThings": true
+                    },
+                    "orEmploy": {
+                      "magic": {
+                        "toDoSo": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "itemsDroppedOrPutDown": {
+            "become": {
+              "visible": true
+            }
+          },
+          "itemsPickedUp": {
+            "disappearIf": {
+              "tuckedInto": {
+                "theClothingOrPouches": {
+                  "wornByTheCreature": true
+                }
+              }
+            }
+          },
+          "light": {
+            "neverBecomesInvisible": true,
+            "aSourceOfLightCan": {
+              "becomeSo": true
+            },
+            "note": "the effect is that of a light with no visible source"
+          },
+          "itemsExtendingMoreThanFtBecomeVisible": 10,
+          "notMagicallySilenced": true,
+          "otherConditionsCanRenderDetectable": {
+            "suchAs": {
+              "steppingIn": {
+                "aPuddle": true
+              }
+            }
+          },
+          "spellEndsIfSubjectAttacks": {
+            "anyCreature": true
+          },
+          "attackDefinition": {
+            "includes": {
+              "anySpellTargetingAFoe": true,
+              "anySpellWhoseAreaOrEffectIncludesAFoe": true
+            },
+            "foeDependsOn": {
+              "theInvisibleCharactersPerceptions": true
+            },
+            "doesNotInclude": {
+              "actionsDirectedAtUnattendedObjects": true,
+              "causingHarmIndirectly": true
+            },
+            "indirectExamples": [
+              "open doors",
+              "talk",
+              "eat",
+              "climb stairs",
+              "summon monsters and have them attack",
+              "cut the ropes holding a rope bridge while enemies are on the bridge",
+              "remotely trigger traps",
+              "open a portcullis to release attack dogs"
+            ],
+            "allyOnlySpellsNotAttacks": {
+              "suchAs": {
+                "bless": {
+                  "specificallyAffectAlliesButNotFoes": {
+                    "evenWhenTheyIncludeFoes": {
+                      "inTheirArea": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell (on objects only)",
+          "arcaneMaterial": "an eyelash encased in a bit of gum arabic",
+          "confersInvisibilityOn": {
+            "allCreaturesWithinFtOf": 10,
+            "ofTheRecipient": true
+          },
+          "theCenter": {
+            "isMobile": {
+              "withTheRecipient": true
+            }
+          },
+          "thoseAffected": {
+            "canSeeEachOtherAndThemselves": {
+              "asIf": {
+                "unaffectedByTheSpell": true
+              }
+            },
+            "movingOutOfTheArea": {
+              "becomesVisible": true
+            }
+          },
+          "creaturesMovingIn": {
+            "doNotBecome": {
+              "invisible": true
+            }
+          },
+          "affectedCreaturesOtherThanRecipient": {
+            "attackingNegates": {
+              "theInvisibility": {
+                "onlyForThemselves": true
+              }
+            }
+          },
+          "ifTheRecipientAttacks": {
+            "theInvisibilitySphere": {
+              "ends": true
+            }
+          },
+          "targetRange": "10-ft.-radius emanation around the creature or object touched",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Invisibility Sphere"
+          },
+          "id": "invisibility-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "invisibility-greater": [
+        {
+          "operation": "invisibility-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveQualifier": "harmless",
+          "spellResistance": true,
+          "spellResistanceQualifier": "harmless",
+          "becomes": {
+            "invisible": {
+              "vanishing": {
+                "fromSight": {
+                  "evenFromDarkvision": true
+                }
+              }
+            }
+          },
+          "gear": {
+            "vanishesToo": {
+              "ifRecipientIsACreatureCarryingGear": true
+            }
+          },
+          "castOnSomeoneElse": {
+            "neitherYouNorYourAllies": {
+              "canSee": {
+                "theSubject": {
+                  "unless": {
+                    "youCanNormallySee": {
+                      "invisibleThings": true
+                    },
+                    "orEmploy": {
+                      "magic": {
+                        "toDoSo": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "itemsDroppedOrPutDown": {
+            "become": {
+              "visible": true
+            }
+          },
+          "itemsPickedUp": {
+            "disappearIf": {
+              "tuckedInto": {
+                "theClothingOrPouches": {
+                  "wornByTheCreature": true
+                }
+              }
+            }
+          },
+          "light": {
+            "neverBecomesInvisible": true,
+            "aSourceOfLightCan": {
+              "becomeSo": true
+            },
+            "note": "the effect is that of a light with no visible source"
+          },
+          "itemsExtendingMoreThanFtBecomeVisible": 10,
+          "notMagicallySilenced": true,
+          "otherConditionsCanRenderDetectable": {
+            "suchAs": {
+              "steppingIn": {
+                "aPuddle": true
+              }
+            }
+          },
+          "spellEndsIfSubjectAttacks": {
+            "anyCreature": true
+          },
+          "attackDefinition": {
+            "includes": {
+              "anySpellTargetingAFoe": true,
+              "anySpellWhoseAreaOrEffectIncludesAFoe": true
+            },
+            "foeDependsOn": {
+              "theInvisibleCharactersPerceptions": true
+            },
+            "doesNotInclude": {
+              "actionsDirectedAtUnattendedObjects": true,
+              "causingHarmIndirectly": true
+            },
+            "indirectExamples": [
+              "open doors",
+              "talk",
+              "eat",
+              "climb stairs",
+              "summon monsters and have them attack",
+              "cut the ropes holding a rope bridge while enemies are on the bridge",
+              "remotely trigger traps",
+              "open a portcullis to release attack dogs"
+            ],
+            "allyOnlySpellsNotAttacks": {
+              "suchAs": {
+                "bless": {
+                  "specificallyAffectAlliesButNotFoes": {
+                    "evenWhenTheyIncludeFoes": {
+                      "inTheirArea": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell (on objects only)",
+          "arcaneMaterial": "an eyelash encased in a bit of gum arabic",
+          "unlikeInvisibility": {
+            "theEffect": {
+              "doesNotEndIf": {
+                "theSubject": {
+                  "attacks": true
+                }
+              }
+            }
+          },
+          "targetRange": "you or creature touched",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Invisibility, Greater"
+          },
+          "id": "invisibility-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "invisibility-mass": [
+        {
+          "operation": "invisibility-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveQualifier": "harmless",
+          "spellResistance": true,
+          "spellResistanceQualifier": "harmless",
+          "becomes": {
+            "invisible": {
+              "vanishing": {
+                "fromSight": {
+                  "evenFromDarkvision": true
+                }
+              }
+            }
+          },
+          "gear": {
+            "vanishesToo": {
+              "ifRecipientIsACreatureCarryingGear": true
+            }
+          },
+          "castOnSomeoneElse": {
+            "neitherYouNorYourAllies": {
+              "canSee": {
+                "theSubject": {
+                  "unless": {
+                    "youCanNormallySee": {
+                      "invisibleThings": true
+                    },
+                    "orEmploy": {
+                      "magic": {
+                        "toDoSo": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "itemsDroppedOrPutDown": {
+            "become": {
+              "visible": true
+            }
+          },
+          "itemsPickedUp": {
+            "disappearIf": {
+              "tuckedInto": {
+                "theClothingOrPouches": {
+                  "wornByTheCreature": true
+                }
+              }
+            }
+          },
+          "light": {
+            "neverBecomesInvisible": true,
+            "aSourceOfLightCan": {
+              "becomeSo": true
+            },
+            "note": "the effect is that of a light with no visible source"
+          },
+          "itemsExtendingMoreThanFtBecomeVisible": 10,
+          "notMagicallySilenced": true,
+          "otherConditionsCanRenderDetectable": {
+            "suchAs": {
+              "steppingIn": {
+                "aPuddle": true
+              }
+            }
+          },
+          "spellEndsIfSubjectAttacks": {
+            "anyCreature": true
+          },
+          "attackDefinition": {
+            "includes": {
+              "anySpellTargetingAFoe": true,
+              "anySpellWhoseAreaOrEffectIncludesAFoe": true
+            },
+            "foeDependsOn": {
+              "theInvisibleCharactersPerceptions": true
+            },
+            "doesNotInclude": {
+              "actionsDirectedAtUnattendedObjects": true,
+              "causingHarmIndirectly": true
+            },
+            "indirectExamples": [
+              "open doors",
+              "talk",
+              "eat",
+              "climb stairs",
+              "summon monsters and have them attack",
+              "cut the ropes holding a rope bridge while enemies are on the bridge",
+              "remotely trigger traps",
+              "open a portcullis to release attack dogs"
+            ],
+            "allyOnlySpellsNotAttacks": {
+              "suchAs": {
+                "bless": {
+                  "specificallyAffectAlliesButNotFoes": {
+                    "evenWhenTheyIncludeFoes": {
+                      "inTheirArea": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell (on objects only)",
+          "arcaneMaterial": "an eyelash encased in a bit of gum arabic",
+          "unlikeInvisibility": {
+            "affectsMultipleCreatures": {
+              "upToOnePerCasterLevel": true
+            }
+          },
+          "targetRange": "any number of creatures, no two of which can be more than 180 ft. apart",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Invisibility, Mass"
+          },
+          "id": "invisibility-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "disguise-self": [
+        {
+          "operation": "appearance-glamer",
+          "applicationMode": "adjudicate",
+          "target": "recipient",
+          "makesYourself": {
+            "includingClothingArmorWeaponsAndEquipment": {
+              "lookDifferent": true
+            }
+          },
+          "apparentChange": {
+            "canSeem": {
+              "oneFootShorterOrTaller": true,
+              "thin": true,
+              "fat": true,
+              "orInBetween": true
+            },
+            "cannotChange": {
+              "yourBodyType": true
+            },
+            "extentUpToYou": {
+              "suchAs": [
+                "add or obscure a minor feature",
+                "look like an entirely different person"
+              ]
+            }
+          },
+          "doesNotProvide": {
+            "theAbilitiesOrMannerisms": {
+              "of": {
+                "theChosenForm": true
+              }
+            }
+          },
+          "doesNotAlter": {
+            "thePerceivedTactileOrAudibleProperties": {
+              "ofYouOrYourEquipment": true
+            }
+          },
+          "disguiseBonus": {
+            "disguiseCheckBonus": 10,
+            "when": {
+              "youUseThisSpellToCreateADisguise": true
+            }
+          },
+          "aCreatureThatInteracts": {
+            "getsAWillSave": {
+              "toRecognize": {
+                "itAsAnIllusion": true
+              }
+            }
+          },
+          "fieldNote": "saving throw and spell resistance omitted in source: left unstated (review)",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Disguise Self"
+          },
+          "id": "disguise-self:1",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          }
+        }
+      ],
+      "misdirection": [
+        {
+          "operation": "aura-redirect",
+          "applicationMode": "adjudicate",
+          "spellResistance": false,
+          "misdirects": {
+            "theInformation": {
+              "from": {
+                "divinationSpellsThatRevealAuras": [
+                  "detect evil",
+                  "detect magic",
+                  "discern lies",
+                  "and the like"
+                ]
+              }
+            }
+          },
+          "onCasting": {
+            "youChoose": {
+              "anotherObject": {
+                "withinRange": true
+              }
+            }
+          },
+          "forTheDuration": {
+            "theSubject": {
+              "isDetectedAsIfItWere": {
+                "theOtherObject": true
+              }
+            }
+          },
+          "noSaveForTheSubjects": {
+            "neitherTheSubject": true,
+            "norTheOtherObject": true
+          },
+          "detectionSpells": {
+            "provideInformationBasedOn": {
+              "theSecondObject": {
+                "ratherThan": {
+                  "theActualTarget": true
+                }
+              }
+            },
+            "unless": {
+              "theCasterOfTheDetection": {
+                "succeedsOn": {
+                  "aWillSave": true
+                }
+              }
+            }
+          },
+          "example": {
+            "youCouldMakeYourselfDetectAs": {
+              "aTree": {
+                "ifOneWereWithinRangeAtCasting": true
+              }
+            },
+            "readAs": [
+              "not evil",
+              "not lying",
+              "not magical",
+              "neutral in alignment"
+            ]
+          },
+          "doesNotAffect": {
+            "otherTypesOfDivinationMagic": [
+              "augury",
+              "detect thoughts",
+              "clairaudience/clairvoyance",
+              "and the like"
+            ]
+          },
+          "targetRange": "one creature or object, up to a 10-ft. cube in size",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Misdirection"
+          },
+          "id": "misdirection:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "nystuls-magic-aura": [
+        {
+          "operation": "aura-falsification",
+          "applicationMode": "adjudicate",
+          "spellResistance": false,
+          "alters": {
+            "anItemsAura": {
+              "soItRegistersTo": {
+                "detectSpellsAndSimilarCapabilities": {
+                  "asOneOf": [
+                    "though it were nonmagical",
+                    "a magic item of a kind you specify",
+                    "the subject of a spell you specify"
+                  ]
+                }
+              }
+            }
+          },
+          "identifyExamination": {
+            "theExaminer": {
+              "recognizesTheAuraIsFalse": {
+                "andDetectsTheObjectsActualQualities": {
+                  "ifHeSucceedsOn": {
+                    "aWillSave": true
+                  }
+                }
+              }
+            },
+            "otherwise": {
+              "heBelieves": {
+                "theAura": true
+              },
+              "noAmountOfTesting": {
+                "reveals": {
+                  "theTrueMagic": true
+                }
+              }
+            }
+          },
+          "exceptionalAuras": {
+            "ifTheItemsOwnAuraIsExceptionallyPowerful": {
+              "suchAs": {
+                "anArtifact": true
+              }
+            },
+            "magicAura": {
+              "doesntWork": true
+            }
+          },
+          "masterworkNote": {
+            "aMagicWeaponShieldOrArmor": {
+              "mustBe": {
+                "aMasterworkItem": true
+              }
+            },
+            "aSwordOfAverageMake": {
+              "looksSuspicious": {
+                "ifItHas": {
+                  "aMagicalAura": true
+                }
+              }
+            }
+          },
+          "focus": "a small square of silk that must be passed over the object that receives the aura",
+          "targetRange": "one touched object weighing up to 5 lb./level",
+          "durationNote": "one day per level (D), dismissible",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Nystul’s Magic Aura"
+          },
+          "id": "nystuls-magic-aura:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "silence": [
+        {
+          "operation": "silence-zone",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text or none (object): an unwilling creature saves and may use spell resistance; items in possession and sound-emitting magic items get saves and SR; unattended objects and points in space do not",
+          "spellResistance": true,
+          "uponCasting": {
+            "completeSilence": {
+              "prevailsIn": {
+                "theAffectedArea": true
+              }
+            }
+          },
+          "allSoundIsStopped": {
+            "conversationImpossible": true,
+            "verbalComponentSpellsCannotBeCast": true,
+            "noNoiseWhatsoever": {
+              "issuesFrom": true,
+              "enters": true,
+              "passesThrough": {
+                "theArea": true
+              }
+            }
+          },
+          "placement": {
+            "canBeCastOn": [
+              "a point in space",
+              "a mobile object",
+              "a creature"
+            ],
+            "pointInSpace": {
+              "theEffectIsStationary": true
+            },
+            "onACreatureOrMobileObject": {
+              "radiatesFromIt": {
+                "andMoves": {
+                  "asItMoves": true
+                }
+              }
+            }
+          },
+          "unwillingCreature": {
+            "canAttempt": {
+              "aWillSave": {
+                "toNegateTheSpell": true
+              }
+            },
+            "canUse": {
+              "spellResistance": {
+                "ifAny": true
+              }
+            }
+          },
+          "itemsInPossessionOrSoundEmittingMagicItems": {
+            "receive": {
+              "theBenefitsOfSavesAndSpellResistance": true
+            }
+          },
+          "unattendedObjectsAndPointsInSpace": {
+            "doNot": {
+              "receiveSavesOrSr": true
+            }
+          },
+          "providesADefenseAgainst": [
+            "sonic attacks",
+            "language-based attacks"
+          ],
+          "targetRange": "20-ft.-radius emanation centered on a creature, object, or point in space",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Silence"
+          },
+          "id": "silence:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
       "binding": [
         {
           "operation": "binding",
@@ -256941,7 +257807,7 @@
                 "line": 182
               },
               "spellId": "disguise-self",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "mirror-image": {
               "name": "Mirror image",
@@ -414574,6 +415440,1294 @@
         "title": "Lasts",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/mislead/0/theInvisibility/lasts"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1": {
+        "title": "Invisibility:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/invisibility/0/source"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/becomes"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/becomes/invisible": {
+        "title": "Invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/becomes/invisible"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/becomes/invisible/vanishing": {
+        "title": "Vanishing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/becomes/invisible/vanishing"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/becomes/invisible/vanishing/fromSight": {
+        "title": "From sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/becomes/invisible/vanishing/fromSight"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/gear": {
+        "title": "Gear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/gear"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/gear/vanishesToo": {
+        "title": "Vanishes too",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/gear/vanishesToo"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse": {
+        "title": "Cast on someone else",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies": {
+        "title": "Neither you nor your allies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee": {
+        "title": "Can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee": {
+        "title": "You can normally see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy": {
+        "title": "Or employ",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic": {
+        "title": "Magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsDroppedOrPutDown": {
+        "title": "Items dropped or put down",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsDroppedOrPutDown"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsDroppedOrPutDown/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsDroppedOrPutDown/become"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsPickedUp": {
+        "title": "Items picked up",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsPickedUp"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsPickedUp/disappearIf": {
+        "title": "Disappear if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsPickedUp/disappearIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsPickedUp/disappearIf/tuckedInto": {
+        "title": "Tucked into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsPickedUp/disappearIf/tuckedInto"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches": {
+        "title": "The clothing or pouches",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/light"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/light/aSourceOfLightCan": {
+        "title": "A source of light can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/light/aSourceOfLightCan"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/otherConditionsCanRenderDetectable": {
+        "title": "Other conditions can render detectable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/otherConditionsCanRenderDetectable"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/otherConditionsCanRenderDetectable/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/otherConditionsCanRenderDetectable/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/otherConditionsCanRenderDetectable/suchAs/steppingIn": {
+        "title": "Stepping in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/otherConditionsCanRenderDetectable/suchAs/steppingIn"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/spellEndsIfSubjectAttacks": {
+        "title": "Spell ends if subject attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/spellEndsIfSubjectAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition": {
+        "title": "Attack definition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/includes"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/foeDependsOn": {
+        "title": "Foe depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/foeDependsOn"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/doesNotInclude": {
+        "title": "Does not include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/doesNotInclude"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/allyOnlySpellsNotAttacks": {
+        "title": "Ally only spells not attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/allyOnlySpellsNotAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless": {
+        "title": "Bless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes": {
+        "title": "Specifically affect allies but not foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes": {
+        "title": "Even when they include foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility/invisibility:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility/0/duration"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1": {
+        "title": "Invisibility sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/becomes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/becomes/invisible": {
+        "title": "Invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/becomes/invisible"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/becomes/invisible/vanishing": {
+        "title": "Vanishing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/becomes/invisible/vanishing"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/becomes/invisible/vanishing/fromSight": {
+        "title": "From sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/becomes/invisible/vanishing/fromSight"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/gear": {
+        "title": "Gear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/gear"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/gear/vanishesToo": {
+        "title": "Vanishes too",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/gear/vanishesToo"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse": {
+        "title": "Cast on someone else",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies": {
+        "title": "Neither you nor your allies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee": {
+        "title": "Can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee": {
+        "title": "You can normally see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy": {
+        "title": "Or employ",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic": {
+        "title": "Magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsDroppedOrPutDown": {
+        "title": "Items dropped or put down",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsDroppedOrPutDown"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsDroppedOrPutDown/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsDroppedOrPutDown/become"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsPickedUp": {
+        "title": "Items picked up",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsPickedUp"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsPickedUp/disappearIf": {
+        "title": "Disappear if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsPickedUp/disappearIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsPickedUp/disappearIf/tuckedInto": {
+        "title": "Tucked into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsPickedUp/disappearIf/tuckedInto"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches": {
+        "title": "The clothing or pouches",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/light"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/light/aSourceOfLightCan": {
+        "title": "A source of light can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/light/aSourceOfLightCan"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/otherConditionsCanRenderDetectable": {
+        "title": "Other conditions can render detectable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/otherConditionsCanRenderDetectable"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/otherConditionsCanRenderDetectable/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/otherConditionsCanRenderDetectable/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/otherConditionsCanRenderDetectable/suchAs/steppingIn": {
+        "title": "Stepping in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/otherConditionsCanRenderDetectable/suchAs/steppingIn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/spellEndsIfSubjectAttacks": {
+        "title": "Spell ends if subject attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/spellEndsIfSubjectAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition": {
+        "title": "Attack definition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/includes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/foeDependsOn": {
+        "title": "Foe depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/foeDependsOn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/doesNotInclude": {
+        "title": "Does not include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/doesNotInclude"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/allyOnlySpellsNotAttacks": {
+        "title": "Ally only spells not attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/allyOnlySpellsNotAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless": {
+        "title": "Bless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes": {
+        "title": "Specifically affect allies but not foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes": {
+        "title": "Even when they include foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/confersInvisibilityOn": {
+        "title": "Confers invisibility on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/confersInvisibilityOn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/theCenter": {
+        "title": "The center",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/theCenter"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/theCenter/isMobile": {
+        "title": "Is mobile",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/theCenter/isMobile"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/thoseAffected": {
+        "title": "Those affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/thoseAffected"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/thoseAffected/canSeeEachOtherAndThemselves": {
+        "title": "Can see each other and themselves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/thoseAffected/canSeeEachOtherAndThemselves"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/thoseAffected/canSeeEachOtherAndThemselves/asIf": {
+        "title": "As if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/thoseAffected/canSeeEachOtherAndThemselves/asIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/thoseAffected/movingOutOfTheArea": {
+        "title": "Moving out of the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/thoseAffected/movingOutOfTheArea"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/creaturesMovingIn": {
+        "title": "Creatures moving in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/creaturesMovingIn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/creaturesMovingIn/doNotBecome": {
+        "title": "Do not become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/creaturesMovingIn/doNotBecome"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/affectedCreaturesOtherThanRecipient": {
+        "title": "Affected creatures other than recipient",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/affectedCreaturesOtherThanRecipient"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/affectedCreaturesOtherThanRecipient/attackingNegates": {
+        "title": "Attacking negates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/affectedCreaturesOtherThanRecipient/attackingNegates"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/affectedCreaturesOtherThanRecipient/attackingNegates/theInvisibility": {
+        "title": "The invisibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/affectedCreaturesOtherThanRecipient/attackingNegates/theInvisibility"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/ifTheRecipientAttacks": {
+        "title": "If the recipient attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/ifTheRecipientAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/ifTheRecipientAttacks/theInvisibilitySphere": {
+        "title": "The invisibility sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/ifTheRecipientAttacks/theInvisibilitySphere"
+      },
+      "effects.spellEffectsBySpellId/invisibility-sphere/invisibility-sphere:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-sphere/0/duration"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1": {
+        "title": "Invisibility greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/becomes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/becomes/invisible": {
+        "title": "Invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/becomes/invisible"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/becomes/invisible/vanishing": {
+        "title": "Vanishing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/becomes/invisible/vanishing"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/becomes/invisible/vanishing/fromSight": {
+        "title": "From sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/becomes/invisible/vanishing/fromSight"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/gear": {
+        "title": "Gear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/gear"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/gear/vanishesToo": {
+        "title": "Vanishes too",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/gear/vanishesToo"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse": {
+        "title": "Cast on someone else",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies": {
+        "title": "Neither you nor your allies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee": {
+        "title": "Can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee": {
+        "title": "You can normally see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy": {
+        "title": "Or employ",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic": {
+        "title": "Magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsDroppedOrPutDown": {
+        "title": "Items dropped or put down",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsDroppedOrPutDown"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsDroppedOrPutDown/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsDroppedOrPutDown/become"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsPickedUp": {
+        "title": "Items picked up",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsPickedUp"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsPickedUp/disappearIf": {
+        "title": "Disappear if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsPickedUp/disappearIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsPickedUp/disappearIf/tuckedInto": {
+        "title": "Tucked into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsPickedUp/disappearIf/tuckedInto"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches": {
+        "title": "The clothing or pouches",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/light"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/light/aSourceOfLightCan": {
+        "title": "A source of light can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/light/aSourceOfLightCan"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/otherConditionsCanRenderDetectable": {
+        "title": "Other conditions can render detectable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/otherConditionsCanRenderDetectable"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/otherConditionsCanRenderDetectable/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/otherConditionsCanRenderDetectable/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/otherConditionsCanRenderDetectable/suchAs/steppingIn": {
+        "title": "Stepping in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/otherConditionsCanRenderDetectable/suchAs/steppingIn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/spellEndsIfSubjectAttacks": {
+        "title": "Spell ends if subject attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/spellEndsIfSubjectAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition": {
+        "title": "Attack definition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/includes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/foeDependsOn": {
+        "title": "Foe depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/foeDependsOn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/doesNotInclude": {
+        "title": "Does not include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/doesNotInclude"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/allyOnlySpellsNotAttacks": {
+        "title": "Ally only spells not attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/allyOnlySpellsNotAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless": {
+        "title": "Bless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes": {
+        "title": "Specifically affect allies but not foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes": {
+        "title": "Even when they include foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/unlikeInvisibility": {
+        "title": "Unlike invisibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/unlikeInvisibility"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/unlikeInvisibility/theEffect": {
+        "title": "The effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/unlikeInvisibility/theEffect"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/unlikeInvisibility/theEffect/doesNotEndIf": {
+        "title": "Does not end if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/unlikeInvisibility/theEffect/doesNotEndIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/unlikeInvisibility/theEffect/doesNotEndIf/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/unlikeInvisibility/theEffect/doesNotEndIf/theSubject"
+      },
+      "effects.spellEffectsBySpellId/invisibility-greater/invisibility-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1": {
+        "title": "Invisibility mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/becomes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/becomes/invisible": {
+        "title": "Invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/becomes/invisible"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/becomes/invisible/vanishing": {
+        "title": "Vanishing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/becomes/invisible/vanishing"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/becomes/invisible/vanishing/fromSight": {
+        "title": "From sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/becomes/invisible/vanishing/fromSight"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/gear": {
+        "title": "Gear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/gear"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/gear/vanishesToo": {
+        "title": "Vanishes too",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/gear/vanishesToo"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse": {
+        "title": "Cast on someone else",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies": {
+        "title": "Neither you nor your allies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee": {
+        "title": "Can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee": {
+        "title": "You can normally see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/youCanNormallySee"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy": {
+        "title": "Or employ",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic": {
+        "title": "Magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/castOnSomeoneElse/neitherYouNorYourAllies/canSee/theSubject/unless/orEmploy/magic"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsDroppedOrPutDown": {
+        "title": "Items dropped or put down",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsDroppedOrPutDown"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsDroppedOrPutDown/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsDroppedOrPutDown/become"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsPickedUp": {
+        "title": "Items picked up",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsPickedUp"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsPickedUp/disappearIf": {
+        "title": "Disappear if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsPickedUp/disappearIf"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsPickedUp/disappearIf/tuckedInto": {
+        "title": "Tucked into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsPickedUp/disappearIf/tuckedInto"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches": {
+        "title": "The clothing or pouches",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/itemsPickedUp/disappearIf/tuckedInto/theClothingOrPouches"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/light"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/light/aSourceOfLightCan": {
+        "title": "A source of light can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/light/aSourceOfLightCan"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/otherConditionsCanRenderDetectable": {
+        "title": "Other conditions can render detectable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/otherConditionsCanRenderDetectable"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/otherConditionsCanRenderDetectable/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/otherConditionsCanRenderDetectable/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/otherConditionsCanRenderDetectable/suchAs/steppingIn": {
+        "title": "Stepping in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/otherConditionsCanRenderDetectable/suchAs/steppingIn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/spellEndsIfSubjectAttacks": {
+        "title": "Spell ends if subject attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/spellEndsIfSubjectAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition": {
+        "title": "Attack definition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/includes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/foeDependsOn": {
+        "title": "Foe depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/foeDependsOn"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/doesNotInclude": {
+        "title": "Does not include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/doesNotInclude"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/allyOnlySpellsNotAttacks": {
+        "title": "Ally only spells not attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/allyOnlySpellsNotAttacks"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless": {
+        "title": "Bless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes": {
+        "title": "Specifically affect allies but not foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes": {
+        "title": "Even when they include foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/attackDefinition/allyOnlySpellsNotAttacks/suchAs/bless/specificallyAffectAlliesButNotFoes/evenWhenTheyIncludeFoes"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/unlikeInvisibility": {
+        "title": "Unlike invisibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/unlikeInvisibility"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/unlikeInvisibility/affectsMultipleCreatures": {
+        "title": "Affects multiple creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/unlikeInvisibility/affectsMultipleCreatures"
+      },
+      "effects.spellEffectsBySpellId/invisibility-mass/invisibility-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1": {
+        "title": "Disguise self:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/disguise-self/0/source"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/makesYourself": {
+        "title": "Makes yourself",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/makesYourself"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/makesYourself/includingClothingArmorWeaponsAndEquipment": {
+        "title": "Including clothing armor weapons and equipment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/makesYourself/includingClothingArmorWeaponsAndEquipment"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/apparentChange": {
+        "title": "Apparent change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/apparentChange"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/apparentChange/canSeem": {
+        "title": "Can seem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/apparentChange/canSeem"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/apparentChange/cannotChange": {
+        "title": "Cannot change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/apparentChange/cannotChange"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/apparentChange/extentUpToYou": {
+        "title": "Extent up to you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/apparentChange/extentUpToYou"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/doesNotProvide": {
+        "title": "Does not provide",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/doesNotProvide"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/doesNotProvide/theAbilitiesOrMannerisms": {
+        "title": "The abilities or mannerisms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/doesNotProvide/theAbilitiesOrMannerisms"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/doesNotProvide/theAbilitiesOrMannerisms/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/doesNotProvide/theAbilitiesOrMannerisms/of"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/doesNotAlter": {
+        "title": "Does not alter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/doesNotAlter"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/doesNotAlter/thePerceivedTactileOrAudibleProperties": {
+        "title": "The perceived tactile or audible properties",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/doesNotAlter/thePerceivedTactileOrAudibleProperties"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/disguiseBonus": {
+        "title": "Disguise bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/disguiseBonus"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/disguiseBonus/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/disguiseBonus/when"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/aCreatureThatInteracts": {
+        "title": "A creature that interacts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/aCreatureThatInteracts"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/aCreatureThatInteracts/getsAWillSave": {
+        "title": "Gets awill save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/aCreatureThatInteracts/getsAWillSave"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/aCreatureThatInteracts/getsAWillSave/toRecognize": {
+        "title": "To recognize",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/aCreatureThatInteracts/getsAWillSave/toRecognize"
+      },
+      "effects.spellEffectsBySpellId/disguise-self/disguise-self:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disguise-self/0/duration"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1": {
+        "title": "Misdirection:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/misdirection/0/source"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/misdirects": {
+        "title": "Misdirects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/misdirects"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/misdirects/theInformation": {
+        "title": "The information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/misdirects/theInformation"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/misdirects/theInformation/from": {
+        "title": "From",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/misdirects/theInformation/from"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/onCasting": {
+        "title": "On casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/onCasting"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/onCasting/youChoose": {
+        "title": "You choose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/onCasting/youChoose"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/onCasting/youChoose/anotherObject": {
+        "title": "Another object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/onCasting/youChoose/anotherObject"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/forTheDuration": {
+        "title": "For the duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/forTheDuration"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/forTheDuration/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/forTheDuration/theSubject"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/forTheDuration/theSubject/isDetectedAsIfItWere": {
+        "title": "Is detected as if it were",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/forTheDuration/theSubject/isDetectedAsIfItWere"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/noSaveForTheSubjects": {
+        "title": "No save for the subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/noSaveForTheSubjects"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells": {
+        "title": "Detection spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/provideInformationBasedOn": {
+        "title": "Provide information based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/provideInformationBasedOn"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/provideInformationBasedOn/theSecondObject": {
+        "title": "The second object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/provideInformationBasedOn/theSecondObject"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/provideInformationBasedOn/theSecondObject/ratherThan": {
+        "title": "Rather than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/provideInformationBasedOn/theSecondObject/ratherThan"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/unless"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/unless/theCasterOfTheDetection": {
+        "title": "The caster of the detection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/unless/theCasterOfTheDetection"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/detectionSpells/unless/theCasterOfTheDetection/succeedsOn": {
+        "title": "Succeeds on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/detectionSpells/unless/theCasterOfTheDetection/succeedsOn"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/example": {
+        "title": "Example",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/example"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/example/youCouldMakeYourselfDetectAs": {
+        "title": "You could make yourself detect as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/example/youCouldMakeYourselfDetectAs"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/example/youCouldMakeYourselfDetectAs/aTree": {
+        "title": "A tree",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/example/youCouldMakeYourselfDetectAs/aTree"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/doesNotAffect": {
+        "title": "Does not affect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/doesNotAffect"
+      },
+      "effects.spellEffectsBySpellId/misdirection/misdirection:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/misdirection/0/duration"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1": {
+        "title": "Nystuls magic aura:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/source"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/alters": {
+        "title": "Alters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/alters"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/alters/anItemsAura": {
+        "title": "An items aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/alters/anItemsAura"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/alters/anItemsAura/soItRegistersTo": {
+        "title": "So it registers to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/alters/anItemsAura/soItRegistersTo"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/alters/anItemsAura/soItRegistersTo/detectSpellsAndSimilarCapabilities": {
+        "title": "Detect spells and similar capabilities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/alters/anItemsAura/soItRegistersTo/detectSpellsAndSimilarCapabilities"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination": {
+        "title": "Identify examination",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/theExaminer": {
+        "title": "The examiner",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/theExaminer"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/theExaminer/recognizesTheAuraIsFalse": {
+        "title": "Recognizes the aura is false",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/theExaminer/recognizesTheAuraIsFalse"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/theExaminer/recognizesTheAuraIsFalse/andDetectsTheObjectsActualQualities": {
+        "title": "And detects the objects actual qualities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/theExaminer/recognizesTheAuraIsFalse/andDetectsTheObjectsActualQualities"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/theExaminer/recognizesTheAuraIsFalse/andDetectsTheObjectsActualQualities/ifHeSucceedsOn": {
+        "title": "If he succeeds on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/theExaminer/recognizesTheAuraIsFalse/andDetectsTheObjectsActualQualities/ifHeSucceedsOn"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/otherwise"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/otherwise/heBelieves": {
+        "title": "He believes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/otherwise/heBelieves"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/otherwise/noAmountOfTesting": {
+        "title": "No amount of testing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/otherwise/noAmountOfTesting"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/identifyExamination/otherwise/noAmountOfTesting/reveals": {
+        "title": "Reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/identifyExamination/otherwise/noAmountOfTesting/reveals"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/exceptionalAuras": {
+        "title": "Exceptional auras",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/exceptionalAuras"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/exceptionalAuras/ifTheItemsOwnAuraIsExceptionallyPowerful": {
+        "title": "If the items own aura is exceptionally powerful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/exceptionalAuras/ifTheItemsOwnAuraIsExceptionallyPowerful"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/exceptionalAuras/ifTheItemsOwnAuraIsExceptionallyPowerful/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/exceptionalAuras/ifTheItemsOwnAuraIsExceptionallyPowerful/suchAs"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/exceptionalAuras/magicAura": {
+        "title": "Magic aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/exceptionalAuras/magicAura"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote": {
+        "title": "Masterwork note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote/aMagicWeaponShieldOrArmor": {
+        "title": "A magic weapon shield or armor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote/aMagicWeaponShieldOrArmor"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote/aMagicWeaponShieldOrArmor/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote/aMagicWeaponShieldOrArmor/mustBe"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote/aSwordOfAverageMake": {
+        "title": "A sword of average make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote/aSwordOfAverageMake"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote/aSwordOfAverageMake/looksSuspicious": {
+        "title": "Looks suspicious",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote/aSwordOfAverageMake/looksSuspicious"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/masterworkNote/aSwordOfAverageMake/looksSuspicious/ifItHas": {
+        "title": "If it has",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/masterworkNote/aSwordOfAverageMake/looksSuspicious/ifItHas"
+      },
+      "effects.spellEffectsBySpellId/nystuls-magic-aura/nystuls-magic-aura:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/nystuls-magic-aura/0/duration"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1": {
+        "title": "Silence:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/silence/0/source"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/uponCasting": {
+        "title": "Upon casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/uponCasting"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/uponCasting/completeSilence": {
+        "title": "Complete silence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/uponCasting/completeSilence"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/uponCasting/completeSilence/prevailsIn": {
+        "title": "Prevails in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/uponCasting/completeSilence/prevailsIn"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/allSoundIsStopped": {
+        "title": "All sound is stopped",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/allSoundIsStopped"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/allSoundIsStopped/noNoiseWhatsoever": {
+        "title": "No noise whatsoever",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/allSoundIsStopped/noNoiseWhatsoever"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/allSoundIsStopped/noNoiseWhatsoever/passesThrough": {
+        "title": "Passes through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/allSoundIsStopped/noNoiseWhatsoever/passesThrough"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/placement": {
+        "title": "Placement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/placement"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/placement/pointInSpace": {
+        "title": "Point in space",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/placement/pointInSpace"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/placement/onACreatureOrMobileObject": {
+        "title": "On acreature or mobile object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/placement/onACreatureOrMobileObject"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/placement/onACreatureOrMobileObject/radiatesFromIt": {
+        "title": "Radiates from it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/placement/onACreatureOrMobileObject/radiatesFromIt"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/placement/onACreatureOrMobileObject/radiatesFromIt/andMoves": {
+        "title": "And moves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/placement/onACreatureOrMobileObject/radiatesFromIt/andMoves"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unwillingCreature": {
+        "title": "Unwilling creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unwillingCreature"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unwillingCreature/canAttempt": {
+        "title": "Can attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unwillingCreature/canAttempt"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unwillingCreature/canAttempt/aWillSave": {
+        "title": "A will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unwillingCreature/canAttempt/aWillSave"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unwillingCreature/canUse": {
+        "title": "Can use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unwillingCreature/canUse"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unwillingCreature/canUse/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unwillingCreature/canUse/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/itemsInPossessionOrSoundEmittingMagicItems": {
+        "title": "Items in possession or sound emitting magic items",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/itemsInPossessionOrSoundEmittingMagicItems"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/itemsInPossessionOrSoundEmittingMagicItems/receive": {
+        "title": "Receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/itemsInPossessionOrSoundEmittingMagicItems/receive"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unattendedObjectsAndPointsInSpace": {
+        "title": "Unattended objects and points in space",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unattendedObjectsAndPointsInSpace"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/unattendedObjectsAndPointsInSpace/doNot": {
+        "title": "Do not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/unattendedObjectsAndPointsInSpace/doNot"
+      },
+      "effects.spellEffectsBySpellId/silence/silence:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silence/0/duration"
       },
       "effects.spellEffectsBySpellId/binding/binding:1": {
         "title": "Binding:1",

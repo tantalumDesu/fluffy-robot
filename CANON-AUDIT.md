@@ -3530,3 +3530,28 @@ invisibility-plus-double, kind=manual → duration=False): improved invisibility
 major-image double that talks and gestures, can't attack or cast (can pretend), continues its
 activity after concentration ends plus 3 rounds, while the invisibility runs 1 round/level
 regardless; somatic-only.
+
+#### Illusion slice 2: the Glamer opener — the invisibility family (2026-12-05)
+
+Eight spells. The invisibility family on invisibility's shared base (op invisibility-glamer —
+vanishing from sight even from darkvision, gear too; dropped items visible, picked-up items
+invisible when tucked away; light never invisible though its source can be; anything extending
+more than 10 feet visible; detectable by puddles and the like; the attack-ends rule with its
+full definition — any spell targeting or area-including a foe as the invisible character
+perceives them, unattended-object actions and indirect harm excluded, the bless exception, the
+open-doors-and-release-the-dogs examples; permanency on objects only; the eyelash-in-gum-arabic
+component) with three deltas: invisibility sphere (all creatures within 10 feet, mobile center,
+mutual visibility, out-is-visible in-is-not, others' attacks negate only for themselves,
+recipient's attack ends the sphere), greater invisibility (doesn't end on attack, 1 round/
+level), and mass invisibility (one creature per level within 180 feet). Disguise self: ±1 foot
+of height, no body-type change, no borrowed abilities or mannerisms, tactile and audible
+properties unaltered, +10 Disguise, Will save on interaction; the TXT omits save and SR
+(review note). Misdirection (op aura-redirect): the aura-detection swap (detect evil, detect
+magic, discern lies) with no save for either subject, the detection caster's Will save for the
+truth, and the augury/detect-thoughts exclusion. Nystul's magic aura (op aura-falsification):
+the three registrations (nonmagical, specified kind, subject of a specified spell), the
+identify examination's Will save, artifact auras defeating it, the masterwork note, silk focus.
+Silence (op silence-zone): complete silence — no conversation, no verbal components, no sound
+in or out; point-in-space stationary or creature/object-mobile; unwilling creatures save and
+use SR; possessed and sound-emitting items get saves and SR while unattended objects and
+points don't; defense against sonic and language-based attacks.
