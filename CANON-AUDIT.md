@@ -3842,3 +3842,30 @@ so piercing/overload stays caller-adjudicated, alongside the volume limits (no l
 item carries volume data) and living-creature air (creatures are not ledger items): the
 bag's 10-minute suffocation clock and the hole's 10 minutes of air for one Medium or two
 Small creatures ride the profiles as facts.
+
+## Consumables typed: elixirs, tokens, gem, bead, candles, incense, glue, coatings (2026-12-05)
+
+Seventeen consumables moved to `supported-workflow`. The dose machine gained rolled
+durations (the elixir of love's 1d3 hours — the caller rolls and confirms the amount) and
+its receipt now surfaces the dose's compulsion facts (fire breath's three 4d6 blasts at
+25 feet with DC 13 Reflex half; love's charm-person equivalence with the Medium-or-
+smaller-humanoid drinker limit and Will DC 14; truth's 10-minute compulsion with per-
+question DC 13 secondary saves and one question per round). `use_consumable` fires the
+six feather tokens ("each token is usable once"), the elemental gem (its stated standard
+action is spent directly; the attunement — air/earth/fire/water by coloration — is
+confirmed at the crush, with the summon-nature's-ally-V equivalence and breaker control
+recorded), and the bead of force (60-foot throw, 5d6 force, resilient-sphere payload).
+The candle machine tracks the invocation candle's 4-hour burn pool across sessions
+(blowing it out pauses the burn; the gate consumes the taper immediately and requires a
+still-burning candle) with its alignment aura and clerical-boost facts, and the truth
+candle's snuff-early rule (effect canceled, candle ruined). The incense machine owns the
+8-hour meditation window and the 24-hour maximize-at-normal-level effect. Sovereign glue
+pours by the ounce recorded at the find (1d8–1); silversheen's stated standard action
+coats one weapon or 20 ammunition units; the pigments pot consumes on one 10-minute,
+DC 15 Craft (painting) creation.
+
+**Stays (7) on the salve-of-slipperiness ruling.** The five dusts (appearance,
+disappearance, dryness, illusion, tracelessness), universal solvent, and stone salve all
+state their per-application mechanics but no per-item dose count — a flask or packet's
+handfuls/ounces are unstated in prose, so the count is not invented and the items stay
+`reference-only` with recorded reasons.

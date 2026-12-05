@@ -1111,3 +1111,307 @@ def link_wondrous_containers(items, lines, source):
                               'destroyed in the process')),
         source=source(PROSE, line=line), resolution='supported-workflow')
     item['resolution'] = 'supported-workflow'
+
+
+def link_wondrous_consumables(items, lines, source):
+    """Type the one-use consumables and record the unstated-count stays.
+
+    Typed: three elixirs (timed doses with their compulsion facts), six
+    feather tokens, the elemental gem, the bead of force, both candles (the
+    invocation candle's 4-hour burn pool and gate, the truth candle's
+    snuff-ruin rule), incense of meditation, sovereign glue, silversheen, and
+    marvelous pigments. Stays: the five dusts, universal solvent, and stone
+    salve state no per-item dose count in prose — the salve-of-slipperiness
+    ruling (per-item consumption unstated is not invented) holds, and each
+    stay carries that reason. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def stayed(key, name, reason, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['stayReason'] = reason
+
+    def dose(key, name, duration, facts, *phrases, span=6):
+        item, line = typed(key, name, *phrases, span=span)
+        item['timedDose'] = dict(duration=duration, facts=facts, delivery='drink',
+                                 consumes=True, actionPolicy='table-confirmed',
+                                 source=source(PROSE, line=line))
+        item['resolution'] = 'supported-workflow'
+
+    dose('magic:wondrous:elixir-of-fire-breath', 'Elixir of Fire Breath',
+         dict(unit='hour', amount=1),
+         dict(blasts=3, damage='4d6', rangeFt=25,
+              save=dict(kind='Reflex', dc=13, mode='half'),
+              unusedBlasts='dissipate 1 hour after the liquid is consumed'),
+         'He can breathe fire up to three times',
+         'dealing 4d6 points of fire damage to a single target up to 25 feet away',
+         'DC 13 Reflex save for half damage',
+         'Unused blasts dissipate 1 hour after the liquid is consumed')
+    dose('magic:wondrous:elixir-of-love', 'Elixir of Love',
+         dict(unit='hour', dice='1d3'),
+         dict(spellEquivalent='charm-person',
+              target='the first creature the drinker sees after consuming the draft',
+              drinkerLimit='humanoid of Medium or smaller size',
+              save=dict(kind='Will', dc=14, mode='negates')),
+         'become charmed with the first creature she sees after consuming the draft '
+         '(as charm person—the drinker must be a humanoid of Medium or smaller size, '
+         'Will DC 14 negates)',
+         'The charm effects wear off in 1d3 hours')
+    dose('magic:wondrous:elixir-of-truth', 'Elixir of Truth',
+         dict(unit='minute', amount=10),
+         dict(spellComparable='zone-of-truth',
+              save=dict(kind='Will', dc=13, mode='negates'),
+              secondarySave=dict(kind='Will', dc=13, per='question', keepsCompulsion=True),
+              maxQuestionsPerRound=1, subtype='mind-affecting compulsion enchantment'),
+         'forces the individual drinking it to say nothing but the truth for 10 '
+         'minutes (Will DC 13 negates)',
+         'with each question she is free to make a separate DC 13 Will save',
+         'No more than one question can be asked each round',
+         'This is a mind-affecting compulsion enchantment')
+
+    # --- feather tokens: one family heading, one payload per token ---
+    line, prose = entry('Feather Token', span=16)
+    for phrase in ('Each token is usable once',):
+        if phrase not in prose:
+            raise ValueError(f'feather token source changed: missing {phrase!r}')
+    tokens = {
+        'anchor': 'magic:wondrous:feather-token-anchor',
+        'bird': 'magic:wondrous:feather-token-bird',
+        'fan': 'magic:wondrous:feather-token-fan',
+        'swan-boat': 'magic:wondrous:feather-token-swan-boat',
+        'tree': 'magic:wondrous:feather-token-tree',
+        'whip': 'magic:wondrous:feather-token-whip',
+    }
+    guards = {
+        'anchor': 'moor a craft in water so as to render it immobile for up to one day',
+        'bird': 'deliver a small written message unerringly to a designated target as '
+                'would a carrier pigeon',
+        'fan': 'propel one ship (about 25 mph)',
+        'swan-boat': 'swanlike boat capable of moving on water at a speed of 60 feet',
+        'tree': 'great oak to spring into being',
+        'whip': 'wields itself against any opponent desired just like a dancing weapon',
+    }
+    payloads = {
+        'anchor': dict(effect='renders the moored craft immobile', duration=dict(unit='day', amount=1)),
+        'bird': dict(effect='carries a small written message unerringly to a designated '
+                            'target, as a carrier pigeon', duration='as long as it takes '
+                            'to carry the message'),
+        'fan': dict(effect='a huge flapping fan: a breeze propelling one ship at about '
+                           '25 mph, not cumulative with existing wind; can lessen '
+                           'existing winds into relative calm (wave size unaffected)',
+                    duration=dict(unit='hour', amount=8), doesNotFunctionOnLand=True),
+        'swan-boat': dict(effect='a swanlike boat moving on water at 60 feet; carries '
+                                 'eight horses and gear or thirty-two Medium characters '
+                                 'or any equivalent combination',
+                          duration=dict(unit='day', amount=1)),
+        'tree': dict(effect='a great oak springs into being: 5-foot diameter trunk, '
+                            '60-foot height, 40-foot top diameter',
+                     duration='instantaneous'),
+        'whip': dict(effect='a huge leather whip wielding itself like a dancing weapon: '
+                            '+10 base attack bonus, 1d6+1 damage, +1 enhancement on '
+                            'attack and damage, a free grapple attack (+15 attack bonus) '
+                            'on a hit',
+                     duration=dict(unit='hour', amount=1, maximum=True)),
+    }
+    window = lines(file)[line:line + 16]
+    for slug, key in tokens.items():
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        name = {'swan-boat': 'Swan Boat'}.get(slug, slug.replace('-', ' ').capitalize())
+        offsets = [i for i, row in enumerate(window) if row.startswith(name + ':')]
+        if not offsets or guards[slug] not in ' '.join(window):
+            raise ValueError(f'{key} source changed: missing {guards[slug]!r}')
+        item['consumableProfile'] = dict(kind='token', usableOnce=True,
+                                         payload=payloads[slug],
+                                         source=source(PROSE, line=line + offsets[0] + 1))
+        item['resolution'] = 'supported-workflow'
+
+    # --- elemental gem, bead of force ---
+    item, line = typed('magic:wondrous:elemental-gem', 'Elemental Gem',
+                       'attuned to a specific Elemental Plane (Air, Earth, Fire, or Water)',
+                       'When the gem is crushed, smashed, or broken (a standard action), '
+                       'a Large elemental appears as if summoned by a summon nature’s '
+                       'ally spell',
+                       'The elemental is under the control of the creature that broke '
+                       'the gem', span=8)
+    item['consumableProfile'] = dict(
+        kind='gem', payload=dict(size='Large', appearance='as if summoned by a summon '
+                                 'nature’s ally spell', comparableTo='summon-natures-ally-v',
+                                 control='under the control of the creature that broke the gem'),
+        attunements=[dict(attunementId='air', coloration='transparent'),
+                     dict(attunementId='earth', coloration='light brown'),
+                     dict(attunementId='fire', coloration='reddish orange'),
+                     dict(attunementId='water', coloration='blue-green')],
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:bead-of-force', 'Bead of Force',
+                       'You can throw it up to 60 feet with no range penalties',
+                       'deals 5d6 points of force damage to all creatures within a '
+                       '10-foot radius',
+                       'It functions like a resilient sphere spell (Reflex DC 16 negates) '
+                       'with a radius of 10 feet and a duration of 10 minutes',
+                       'The explosion completely consumes the bead, making this a '
+                       'one-use item', span=6)
+    item['consumableProfile'] = dict(
+        kind='bead', rangeFt=60,
+        payload=dict(forceDamage='5d6', radiusFt=10,
+                     sphere=dict(spellEquivalent='resilient-sphere',
+                                 save=dict(kind='Reflex', dc=16, mode='negates'),
+                                 radiusFt=10, duration=dict(unit='minute', amount=10),
+                                 facts='impervious to all damage except a rod of '
+                                       'cancellation, a rod of negation, disintegrate, or '
+                                       'a targeted dispel magic; nothing passes through, '
+                                       'inside or out; the subject breathes normally; the '
+                                       'globe cannot be physically moved'),
+                     oneUse=True),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- candles ---
+    item, line = typed('magic:wondrous:candle-of-invocation', 'Candle of Invocation',
+                       'dedicated to one of the nine alignments',
+                       'add a +2 morale bonus on attack rolls, saving throws, and skill '
+                       'checks while within 30 feet of the flame',
+                       'operates as if two levels higher for purposes of determining '
+                       'spells per day',
+                       'cast a gate spell, the respondent being of the same alignment as '
+                       'the candle, but the taper is immediately consumed in the process',
+                       'extinguish the candle simply by blowing it out',
+                       'a candle burns for 4 hours', span=10)
+    item['consumableProfile'] = dict(
+        kind='candle', burnPoolSeconds=4 * 3600,
+        alignmentAura=dict(moraleBonus=2, radiusFt=30,
+                           appliesTo=['attack rolls', 'saving throws', 'skill checks'],
+                           requires='same alignment as the burning candle'),
+        clericalBoost=dict(effectiveLevels=2, appliesTo='spells per day during or just '
+                           'prior to spell preparation; normal spells of the higher '
+                           'level become castable while the candle burns'),
+        gate=dict(consumesCandle=True, respondent='of the same alignment as the candle'),
+        extinguishableByBlowing=True,
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:candle-of-truth', 'Candle of Truth',
+                       'calls into place a zone of truth spell (Will DC 13 negates) in a '
+                       '5-foot radius centered on the candle',
+                       'The zone lasts for 1 hour, as the candle burns',
+                       'If the candle is snuffed before that time, the effect is canceled '
+                       'and the candle ruined', span=6)
+    item['consumableProfile'] = dict(
+        kind='candle', burnSeconds=3600,
+        zone=dict(spellEquivalent='zone-of-truth', radiusFt=5,
+                  save=dict(kind='Will', dc=13, mode='negates')),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- incense, glue, silversheen, pigments ---
+    item, line = typed('magic:wondrous:incense-of-meditation', 'Incense of Meditation',
+                       'When a divine spellcaster lights a block of incense of meditation '
+                       'and then spends 8 hours praying and meditating nearby',
+                       'prepare all his spells as though affected by the Maximize Spell '
+                       'feat', 'at their normal level, not at three levels higher',
+                       'Each block of incense burns for 8 hours, and the effects persist '
+                       'for 24 hours', span=8)
+    item['consumableProfile'] = dict(
+        kind='incense', requires='divine spellcaster',
+        meditation=dict(unit='hour', amount=8),
+        effect=dict(maximizeSpellAtNormalLevel=True,
+                    note='spells prepared during the meditation are maximized at their '
+                         'normal level, not three levels higher'),
+        persistsHours=24, burnHours=8,
+        spellcraftCheck=dict(dc=15, reveals='the special fragrance and pearly-hued '
+                             'smoke while it burns'),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:sovereign-glue', 'Sovereign Glue',
+                       'holds anywhere from 1 to 7 ounces of the stuff (1d8–1, minimum 1)',
+                       'One ounce of this adhesive covers 1 square foot of surface, '
+                       'bonding virtually any two substances together in a permanent union',
+                       'The glue takes 1 round to set',
+                       'If the objects are pulled apart (a move action) before that time '
+                       'has elapsed, that application of the glue loses its stickiness '
+                       'and is worthless',
+                       'except when universal solvent is applied to the bond', span=8)
+    item['consumableProfile'] = dict(
+        kind='glue', ouncesRolled='1d8–1, minimum 1',
+        ounce=dict(coversSqFt=1, setsInRounds=1, bond='permanent',
+                   pullApartBeforeSet=dict(action='move', wastesApplication=True),
+                   dissolvedBy='universal solvent'),
+        flaskCoating='contained only in a flask coated with 1 ounce of salve of '
+                     'slipperiness, renewed within 1 round of each pour',
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:silversheen', 'Silversheen',
+                       'applied to a weapon as a standard action',
+                       'give the weapon the properties of alchemical silver for 1 hour, '
+                       'replacing the properties of any other special material it might have',
+                       'One vial will coat a single melee weapon or 20 units of ammunition',
+                       span=6)
+    item['consumableProfile'] = dict(
+        kind='coating',
+        coating=dict(specialMaterial='alchemical silver',
+                     duration=dict(unit='hour', amount=1),
+                     replacesOtherSpecialMaterial=True),
+        covers=dict(meleeWeapon=1, ammunitionUnits=20),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:marvelous-pigments', 'Marvelous Pigments',
+                       'One pot of marvelous pigments is sufficient to create a '
+                       '1,000-cubic-foot object by depicting it two-dimensionally over a '
+                       '100-square-foot surface',
+                       'It takes 10 minutes and a DC 15 Craft (painting) check',
+                       'whose value does not exceed 2,000 gp', span=10)
+    item['consumableProfile'] = dict(
+        kind='pigments',
+        creation=dict(volumeCuFt=1000, depictionSurfaceSqFt=100,
+                      time=dict(unit='minute', amount=10),
+                      check=dict(skill='Craft (painting)', dc=15)),
+        limits=dict(onlyNormalInanimateObjects=True, noCreatures=True,
+                    noMagicItems=True, valueGpLimit=2000,
+                    valuableMaterialsAppearAs='tin, lead, paste, brass, bone, and other '
+                                              'such inexpensive materials',
+                    instantaneous=True),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- stays: no per-item dose count is stated in prose ---
+    unstated = ('per-item dose counts are unstated in prose — the '
+                'salve-of-slipperiness ruling (not invented) holds')
+    stayed('magic:wondrous:dust-of-appearance', 'Dust of Appearance', unstated,
+           'A single handful of this substance flung into the air coats objects '
+           'within a 10-foot radius')
+    stayed('magic:wondrous:dust-of-disappearance', 'Dust of Disappearance', unstated,
+           'A creature or object touched by it becomes invisible (as greater '
+           'invisibility)')
+    stayed('magic:wondrous:dust-of-dryness', 'Dust of Dryness', unstated,
+           'a volume of as much as 100 gallons is instantly transformed to nothingness')
+    stayed('magic:wondrous:dust-of-illusion', 'Dust of Illusion', unstated,
+           'affected as if by a disguise self glamer')
+    stayed('magic:wondrous:dust-of-tracelessness', 'Dust of Tracelessness', unstated,
+           'evidence of the passage of as many as a dozen men and horses to be '
+           'obliterated for 250 feet back into the distance')
+    stayed('magic:wondrous:universal-solvent', 'Universal Solvent', unstated,
+           'able to dissolve sovereign glue and tanglefoot bags')
+    stayed('magic:wondrous:stone-salve', 'Stone Salve', unstated,
+           'it returns the creature to flesh as the stone to flesh spell')

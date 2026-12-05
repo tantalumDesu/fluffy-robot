@@ -252852,12 +252852,27 @@
         "name": "Feather token, anchor",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 546
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "renders the moored craft immobile",
+            "duration": {
+              "unit": "day",
+              "amount": 1
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 546
+          }
+        }
       },
       "magic:wondrous:universal-solvent": {
         "id": "magic:wondrous:universal-solvent",
@@ -252869,19 +252884,43 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 1202
         },
-        "descriptionFamilyId": "universal-solvent"
+        "descriptionFamilyId": "universal-solvent",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:elixir-of-love": {
         "id": "magic:wondrous:elixir-of-love",
         "name": "Elixir of love",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 460
         },
-        "descriptionFamilyId": "elixir-of-love"
+        "descriptionFamilyId": "elixir-of-love",
+        "timedDose": {
+          "duration": {
+            "unit": "hour",
+            "dice": "1d3"
+          },
+          "facts": {
+            "spellEquivalent": "charm-person",
+            "target": "the first creature the drinker sees after consuming the draft",
+            "drinkerLimit": "humanoid of Medium or smaller size",
+            "save": {
+              "kind": "Will",
+              "dc": 14,
+              "mode": "negates"
+            }
+          },
+          "delivery": "drink",
+          "consumes": true,
+          "actionPolicy": "table-confirmed",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 460
+          }
+        }
       },
       "magic:wondrous:unguent-of-timelessness": {
         "id": "magic:wondrous:unguent-of-timelessness",
@@ -252900,12 +252939,28 @@
         "name": "Feather token, fan",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 550
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "a huge flapping fan: a breeze propelling one ship at about 25 mph, not cumulative with existing wind; can lessen existing winds into relative calm (wave size unaffected)",
+            "duration": {
+              "unit": "hour",
+              "amount": 8
+            },
+            "doesNotFunctionOnLand": true
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 550
+          }
+        }
       },
       "magic:wondrous:dust-of-tracelessness": {
         "id": "magic:wondrous:dust-of-tracelessness",
@@ -252917,7 +252972,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 430
         },
-        "descriptionFamilyId": "dust-of-tracelessness"
+        "descriptionFamilyId": "dust-of-tracelessness",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:elixir-of-hiding": {
         "id": "magic:wondrous:elixir-of-hiding",
@@ -253040,72 +253096,176 @@
         "name": "Silversheen",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1115
         },
-        "descriptionFamilyId": "silversheen"
+        "descriptionFamilyId": "silversheen",
+        "consumableProfile": {
+          "kind": "coating",
+          "coating": {
+            "specialMaterial": "alchemical silver",
+            "duration": {
+              "unit": "hour",
+              "amount": 1
+            },
+            "replacesOtherSpecialMaterial": true
+          },
+          "covers": {
+            "meleeWeapon": 1,
+            "ammunitionUnits": 20
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1115
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:feather-token-bird": {
         "id": "magic:wondrous:feather-token-bird",
         "name": "Feather token, bird",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 548
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "carries a small written message unerringly to a designated target, as a carrier pigeon",
+            "duration": "as long as it takes to carry the message"
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 548
+          }
+        }
       },
       "magic:wondrous:feather-token-tree": {
         "id": "magic:wondrous:feather-token-tree",
         "name": "Feather token, tree",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 554
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "a great oak springs into being: 5-foot diameter trunk, 60-foot height, 40-foot top diameter",
+            "duration": "instantaneous"
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 554
+          }
+        }
       },
       "magic:wondrous:feather-token-swan-boat": {
         "id": "magic:wondrous:feather-token-swan-boat",
         "name": "Feather token, swan boat",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 552
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "a swanlike boat moving on water at 60 feet; carries eight horses and gear or thirty-two Medium characters or any equivalent combination",
+            "duration": {
+              "unit": "day",
+              "amount": 1
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 552
+          }
+        }
       },
       "magic:wondrous:elixir-of-truth": {
         "id": "magic:wondrous:elixir-of-truth",
         "name": "Elixir of truth",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 472
         },
-        "descriptionFamilyId": "elixir-of-truth"
+        "descriptionFamilyId": "elixir-of-truth",
+        "timedDose": {
+          "duration": {
+            "unit": "minute",
+            "amount": 10
+          },
+          "facts": {
+            "spellComparable": "zone-of-truth",
+            "save": {
+              "kind": "Will",
+              "dc": 13,
+              "mode": "negates"
+            },
+            "secondarySave": {
+              "kind": "Will",
+              "dc": 13,
+              "per": "question",
+              "keepsCompulsion": true
+            },
+            "maxQuestionsPerRound": 1,
+            "subtype": "mind-affecting compulsion enchantment"
+          },
+          "delivery": "drink",
+          "consumes": true,
+          "actionPolicy": "table-confirmed",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 472
+          }
+        }
       },
       "magic:wondrous:feather-token-whip": {
         "id": "magic:wondrous:feather-token-whip",
         "name": "Feather token, whip",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 556
         },
-        "descriptionFamilyId": "feather-token"
+        "descriptionFamilyId": "feather-token",
+        "consumableProfile": {
+          "kind": "token",
+          "usableOnce": true,
+          "payload": {
+            "effect": "a huge leather whip wielding itself like a dancing weapon: +10 base attack bonus, 1d6+1 damage, +1 enhancement on attack and damage, a free grapple attack (+15 attack bonus) on a hit",
+            "duration": {
+              "unit": "hour",
+              "amount": 1,
+              "maximum": true
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 556
+          }
+        }
       },
       "magic:wondrous:dust-of-dryness": {
         "id": "magic:wondrous:dust-of-dryness",
@@ -253117,7 +253277,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 420
         },
-        "descriptionFamilyId": "dust-of-dryness"
+        "descriptionFamilyId": "dust-of-dryness",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:bag-of-tricks-gray": {
         "id": "magic:wondrous:bag-of-tricks-gray",
@@ -253285,12 +253446,36 @@
         "name": "Elixir of fire breath",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 452
         },
-        "descriptionFamilyId": "elixir-of-fire-breath"
+        "descriptionFamilyId": "elixir-of-fire-breath",
+        "timedDose": {
+          "duration": {
+            "unit": "hour",
+            "amount": 1
+          },
+          "facts": {
+            "blasts": 3,
+            "damage": "4d6",
+            "rangeFt": 25,
+            "save": {
+              "kind": "Reflex",
+              "dc": 13,
+              "mode": "half"
+            },
+            "unusedBlasts": "dissipate 1 hour after the liquid is consumed"
+          },
+          "delivery": "drink",
+          "consumes": true,
+          "actionPolicy": "table-confirmed",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 452
+          }
+        }
       },
       "magic:wondrous:pipes-of-the-sewers": {
         "id": "magic:wondrous:pipes-of-the-sewers",
@@ -253314,7 +253499,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 426
         },
-        "descriptionFamilyId": "dust-of-illusion"
+        "descriptionFamilyId": "dust-of-illusion",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:goggles-of-minute-seeing": {
         "id": "magic:wondrous:goggles-of-minute-seeing",
@@ -253408,7 +253594,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 408
         },
-        "descriptionFamilyId": "dust-of-appearance"
+        "descriptionFamilyId": "dust-of-appearance",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:hat-of-disguise": {
         "id": "magic:wondrous:hat-of-disguise",
@@ -253565,12 +253752,44 @@
         "name": "Elemental gem",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 444
         },
-        "descriptionFamilyId": "elemental-gem"
+        "descriptionFamilyId": "elemental-gem",
+        "consumableProfile": {
+          "kind": "gem",
+          "payload": {
+            "size": "Large",
+            "appearance": "as if summoned by a summon nature’s ally spell",
+            "comparableTo": "summon-natures-ally-v",
+            "control": "under the control of the creature that broke the gem"
+          },
+          "attunements": [
+            {
+              "attunementId": "air",
+              "coloration": "transparent"
+            },
+            {
+              "attunementId": "earth",
+              "coloration": "light brown"
+            },
+            {
+              "attunementId": "fire",
+              "coloration": "reddish orange"
+            },
+            {
+              "attunementId": "water",
+              "coloration": "blue-green"
+            }
+          ],
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 444
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:robe-of-bones": {
         "id": "magic:wondrous:robe-of-bones",
@@ -253589,12 +253808,32 @@
         "name": "Sovereign glue",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1123
         },
-        "descriptionFamilyId": "sovereign-glue"
+        "descriptionFamilyId": "sovereign-glue",
+        "consumableProfile": {
+          "kind": "glue",
+          "ouncesRolled": "1d8–1, minimum 1",
+          "ounce": {
+            "coversSqFt": 1,
+            "setsInRounds": 1,
+            "bond": "permanent",
+            "pullApartBeforeSet": {
+              "action": "move",
+              "wastesApplication": true
+            },
+            "dissolvedBy": "universal solvent"
+          },
+          "flaskCoating": "contained only in a flask coated with 1 ounce of salve of slipperiness, renewed within 1 round of each pour",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1123
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:bag-of-holding-type-i": {
         "id": "magic:wondrous:bag-of-holding-type-i",
@@ -253711,12 +253950,30 @@
         "name": "Candle of truth",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 195
         },
-        "descriptionFamilyId": "candle-of-truth"
+        "descriptionFamilyId": "candle-of-truth",
+        "consumableProfile": {
+          "kind": "candle",
+          "burnSeconds": 3600,
+          "zone": {
+            "spellEquivalent": "zone-of-truth",
+            "radiusFt": 5,
+            "save": {
+              "kind": "Will",
+              "dc": 13,
+              "mode": "negates"
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 195
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:cloak-of-elvenkind": {
         "id": "magic:wondrous:cloak-of-elvenkind",
@@ -253919,12 +254176,40 @@
         "name": "Bead of force",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 87
         },
-        "descriptionFamilyId": "bead-of-force"
+        "descriptionFamilyId": "bead-of-force",
+        "consumableProfile": {
+          "kind": "bead",
+          "rangeFt": 60,
+          "payload": {
+            "forceDamage": "5d6",
+            "radiusFt": 10,
+            "sphere": {
+              "spellEquivalent": "resilient-sphere",
+              "save": {
+                "kind": "Reflex",
+                "dc": 16,
+                "mode": "negates"
+              },
+              "radiusFt": 10,
+              "duration": {
+                "unit": "minute",
+                "amount": 10
+              },
+              "facts": "impervious to all damage except a rod of cancellation, a rod of negation, disintegrate, or a targeted dispel magic; nothing passes through, inside or out; the subject breathes normally; the globe cannot be physically moved"
+            },
+            "oneUse": true
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 87
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:chime-of-opening": {
         "id": "magic:wondrous:chime-of-opening",
@@ -253994,7 +254279,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 414
         },
-        "descriptionFamilyId": "dust-of-disappearance"
+        "descriptionFamilyId": "dust-of-disappearance",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:lens-of-detection": {
         "id": "magic:wondrous:lens-of-detection",
@@ -254335,12 +254621,40 @@
         "name": "Marvelous pigments",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 854
         },
-        "descriptionFamilyId": "marvelous-pigments"
+        "descriptionFamilyId": "marvelous-pigments",
+        "consumableProfile": {
+          "kind": "pigments",
+          "creation": {
+            "volumeCuFt": 1000,
+            "depictionSurfaceSqFt": 100,
+            "time": {
+              "unit": "minute",
+              "amount": 10
+            },
+            "check": {
+              "skill": "Craft (painting)",
+              "dc": 15
+            }
+          },
+          "limits": {
+            "onlyNormalInanimateObjects": true,
+            "noCreatures": true,
+            "noMagicItems": true,
+            "valueGpLimit": 2000,
+            "valuableMaterialsAppearAs": "tin, lead, paste, brass, bone, and other such inexpensive materials",
+            "instantaneous": true
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 854
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:pearl-of-power-2nd-level-spell": {
         "id": "magic:wondrous:pearl-of-power-2nd-level-spell",
@@ -254395,7 +254709,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 1153
         },
-        "descriptionFamilyId": "stone-salve"
+        "descriptionFamilyId": "stone-salve",
+        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
       },
       "magic:wondrous:necklace-of-fireballs-type-iii": {
         "id": "magic:wondrous:necklace-of-fireballs-type-iii",
@@ -254503,12 +254818,35 @@
         "name": "Incense of meditation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 748
         },
-        "descriptionFamilyId": "incense-of-meditation"
+        "descriptionFamilyId": "incense-of-meditation",
+        "consumableProfile": {
+          "kind": "incense",
+          "requires": "divine spellcaster",
+          "meditation": {
+            "unit": "hour",
+            "amount": 8
+          },
+          "effect": {
+            "maximizeSpellAtNormalLevel": true,
+            "note": "spells prepared during the meditation are maximized at their normal level, not three levels higher"
+          },
+          "persistsHours": 24,
+          "burnHours": 8,
+          "spellcraftCheck": {
+            "dc": 15,
+            "reveals": "the special fragrance and pearly-hued smoke while it burns"
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 748
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:bag-of-holding-type-ii": {
         "id": "magic:wondrous:bag-of-holding-type-ii",
@@ -255617,12 +255955,40 @@
         "name": "Candle of invocation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 187
         },
-        "descriptionFamilyId": "candle-of-invocation"
+        "descriptionFamilyId": "candle-of-invocation",
+        "consumableProfile": {
+          "kind": "candle",
+          "burnPoolSeconds": 14400,
+          "alignmentAura": {
+            "moraleBonus": 2,
+            "radiusFt": 30,
+            "appliesTo": [
+              "attack rolls",
+              "saving throws",
+              "skill checks"
+            ],
+            "requires": "same alignment as the burning candle"
+          },
+          "clericalBoost": {
+            "effectiveLevels": 2,
+            "appliesTo": "spells per day during or just prior to spell preparation; normal spells of the higher level become castable while the candle burns"
+          },
+          "gate": {
+            "consumesCandle": true,
+            "respondent": "of the same alignment as the candle"
+          },
+          "extinguishableByBlowing": true,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 187
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:necklace-of-fireballs-type-vii": {
         "id": "magic:wondrous:necklace-of-fireballs-type-vii",
@@ -440331,6 +440697,22 @@
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor/source"
       },
+      "inventory.itemsById/magic:wondrous:feather-token-anchor/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-anchor/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor/consumableProfile/payload"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-anchor/consumableProfile/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-anchor/consumableProfile/payload/duration"
+      },
       "inventory.itemsById/magic:wondrous:universal-solvent": {
         "title": "Universal solvent",
         "kind": "reference",
@@ -440343,6 +440725,27 @@
         "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-love",
         "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/source"
       },
+      "inventory.itemsById/magic:wondrous:elixir-of-love/timedDose": {
+        "title": "Timed dose",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/timedDose",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/timedDose/source"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-love/timedDose/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/timedDose/duration"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-love/timedDose/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/timedDose/facts"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-love/timedDose/facts/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-love/timedDose/facts/save"
+      },
       "inventory.itemsById/magic:wondrous:unguent-of-timelessness": {
         "title": "Unguent of timelessness",
         "kind": "reference",
@@ -440354,6 +440757,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-fan",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-fan/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-fan/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-fan/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-fan/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-fan/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-fan/consumableProfile/payload"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-fan/consumableProfile/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-fan/consumableProfile/payload/duration"
       },
       "inventory.itemsById/magic:wondrous:dust-of-tracelessness": {
         "title": "Dust of tracelessness",
@@ -440451,11 +440870,43 @@
         "corePath": "/inventory/itemsById/magic:wondrous:silversheen",
         "sourcePath": "/inventory/itemsById/magic:wondrous:silversheen/source"
       },
+      "inventory.itemsById/magic:wondrous:silversheen/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:silversheen/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:silversheen/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:silversheen/consumableProfile/coating": {
+        "title": "Coating",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:silversheen/consumableProfile/coating"
+      },
+      "inventory.itemsById/magic:wondrous:silversheen/consumableProfile/coating/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:silversheen/consumableProfile/coating/duration"
+      },
+      "inventory.itemsById/magic:wondrous:silversheen/consumableProfile/covers": {
+        "title": "Covers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:silversheen/consumableProfile/covers"
+      },
       "inventory.itemsById/magic:wondrous:feather-token-bird": {
         "title": "Feather token, bird",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-bird",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-bird/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-bird/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-bird/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-bird/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-bird/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-bird/consumableProfile/payload"
       },
       "inventory.itemsById/magic:wondrous:feather-token-tree": {
         "title": "Feather token, tree",
@@ -440463,11 +440914,38 @@
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-tree",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-tree/source"
       },
+      "inventory.itemsById/magic:wondrous:feather-token-tree/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-tree/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-tree/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-tree/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-tree/consumableProfile/payload"
+      },
       "inventory.itemsById/magic:wondrous:feather-token-swan-boat": {
         "title": "Feather token, swan boat",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile/payload"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-swan-boat/consumableProfile/payload/duration"
       },
       "inventory.itemsById/magic:wondrous:elixir-of-truth": {
         "title": "Elixir of truth",
@@ -440475,11 +440953,53 @@
         "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth",
         "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/source"
       },
+      "inventory.itemsById/magic:wondrous:elixir-of-truth/timedDose": {
+        "title": "Timed dose",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose/source"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-truth/timedDose/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose/duration"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-truth/timedDose/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose/facts"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-truth/timedDose/facts/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose/facts/save"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-truth/timedDose/facts/secondarySave": {
+        "title": "Secondary save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-truth/timedDose/facts/secondarySave"
+      },
       "inventory.itemsById/magic:wondrous:feather-token-whip": {
         "title": "Feather token, whip",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:feather-token-whip",
         "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-whip/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-whip/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-whip/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:feather-token-whip/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-whip/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-whip/consumableProfile/payload"
+      },
+      "inventory.itemsById/magic:wondrous:feather-token-whip/consumableProfile/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:feather-token-whip/consumableProfile/payload/duration"
       },
       "inventory.itemsById/magic:wondrous:dust-of-dryness": {
         "title": "Dust of dryness",
@@ -440549,6 +441069,27 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath",
         "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/source"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-fire-breath/timedDose": {
+        "title": "Timed dose",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/timedDose",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/source"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/duration"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/facts"
+      },
+      "inventory.itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/facts/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elixir-of-fire-breath/timedDose/facts/save"
       },
       "inventory.itemsById/magic:wondrous:pipes-of-the-sewers": {
         "title": "Pipes of the sewers",
@@ -440668,6 +441209,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:elemental-gem",
         "sourcePath": "/inventory/itemsById/magic:wondrous:elemental-gem/source"
       },
+      "inventory.itemsById/magic:wondrous:elemental-gem/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elemental-gem/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:elemental-gem/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:elemental-gem/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:elemental-gem/consumableProfile/payload"
+      },
       "inventory.itemsById/magic:wondrous:robe-of-bones": {
         "title": "Robe of bones",
         "kind": "reference",
@@ -440679,6 +441231,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:sovereign-glue",
         "sourcePath": "/inventory/itemsById/magic:wondrous:sovereign-glue/source"
+      },
+      "inventory.itemsById/magic:wondrous:sovereign-glue/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:sovereign-glue/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:sovereign-glue/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:sovereign-glue/consumableProfile/ounce": {
+        "title": "Ounce",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:sovereign-glue/consumableProfile/ounce"
+      },
+      "inventory.itemsById/magic:wondrous:sovereign-glue/consumableProfile/ounce/pullApartBeforeSet": {
+        "title": "Pull apart before set",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:sovereign-glue/consumableProfile/ounce/pullApartBeforeSet"
       },
       "inventory.itemsById/magic:wondrous:bag-of-holding-type-i": {
         "title": "Bag of holding type I",
@@ -440747,6 +441315,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:candle-of-truth",
         "sourcePath": "/inventory/itemsById/magic:wondrous:candle-of-truth/source"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-truth/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-truth/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:candle-of-truth/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-truth/consumableProfile/zone": {
+        "title": "Zone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-truth/consumableProfile/zone"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-truth/consumableProfile/zone/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-truth/consumableProfile/zone/save"
       },
       "inventory.itemsById/magic:wondrous:cloak-of-elvenkind": {
         "title": "Cloak of elvenkind",
@@ -440841,6 +441425,32 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bead-of-force/source"
+      },
+      "inventory.itemsById/magic:wondrous:bead-of-force/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:bead-of-force/consumableProfile/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile/payload"
+      },
+      "inventory.itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere": {
+        "title": "Sphere",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere"
+      },
+      "inventory.itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere/save"
+      },
+      "inventory.itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bead-of-force/consumableProfile/payload/sphere/duration"
       },
       "inventory.itemsById/magic:wondrous:chime-of-opening": {
         "title": "Chime of opening",
@@ -440993,6 +441603,32 @@
         "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments",
         "sourcePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/source"
       },
+      "inventory.itemsById/magic:wondrous:marvelous-pigments/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation": {
+        "title": "Creation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation"
+      },
+      "inventory.itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation/time": {
+        "title": "Time",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation/time"
+      },
+      "inventory.itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation/check": {
+        "title": "Check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile/creation/check"
+      },
+      "inventory.itemsById/magic:wondrous:marvelous-pigments/consumableProfile/limits": {
+        "title": "Limits",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:marvelous-pigments/consumableProfile/limits"
+      },
       "inventory.itemsById/magic:wondrous:pearl-of-power-2nd-level-spell": {
         "title": "Pearl of power, 2nd-level spell",
         "kind": "reference",
@@ -441061,6 +441697,27 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation",
         "sourcePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/source"
+      },
+      "inventory.itemsById/magic:wondrous:incense-of-meditation/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:incense-of-meditation/consumableProfile/meditation": {
+        "title": "Meditation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/consumableProfile/meditation"
+      },
+      "inventory.itemsById/magic:wondrous:incense-of-meditation/consumableProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/consumableProfile/effect"
+      },
+      "inventory.itemsById/magic:wondrous:incense-of-meditation/consumableProfile/spellcraftCheck": {
+        "title": "Spellcraft check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:incense-of-meditation/consumableProfile/spellcraftCheck"
       },
       "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii": {
         "title": "Bag of holding type II",
@@ -441488,6 +442145,27 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation",
         "sourcePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/source"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-invocation/consumableProfile": {
+        "title": "Consumable profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/consumableProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/consumableProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-invocation/consumableProfile/alignmentAura": {
+        "title": "Alignment aura",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/consumableProfile/alignmentAura"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-invocation/consumableProfile/clericalBoost": {
+        "title": "Clerical boost",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/consumableProfile/clericalBoost"
+      },
+      "inventory.itemsById/magic:wondrous:candle-of-invocation/consumableProfile/gate": {
+        "title": "Gate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:candle-of-invocation/consumableProfile/gate"
       },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vii": {
         "title": "Necklace of fireballs type VII",

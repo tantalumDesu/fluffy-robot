@@ -1323,3 +1323,13 @@ of holding, handy haversack, portable hole, efficient quiver — upgrading the e
 reference-only profiles in `tools/wondrous_items.py` and stamping the hole in the new
 `link_wondrous_containers`. tools/test_item_containers.py 13 tests. UNTYPED 211→204
 (wondrous 147→140). Suite 1862 OK. Gate 0. Bake --check 0.
+## Consumables: doses, tokens, candles, incense, glue, coatings (2026-12-05)
+
+The dose machine gained rolled durations and fact-bearing receipts; use_consumable fires
+tokens/gems/beads; the candle machine tracks invocation burn pools across sessions with
+gate consumption and truth-candle snuff-ruin; incense owns its 8-hour meditation and
+24-hour effect; glue pours by the recorded ounce; silversheen and pigments consume on
+one use. Seventeen items typed in `link_wondrous_consumables`; seven stays on the
+unstated-dose-count ruling (five dusts, universal solvent, stone salve).
+tools/test_item_consumables.py 15 tests. UNTYPED 204→187 (wondrous 140→123).
+Suite 1877 OK. Gate 0. Bake --check 0.
