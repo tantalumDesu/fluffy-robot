@@ -3191,3 +3191,24 @@ confusion, lost doors as silent-image walls) plus the pick-one-of-five menu (dan
 program, magic mouths, returning stinking cloud, gust of wind, suggestion), the abjuration
 radiance, and the split removal rule — dispel takes one effect, Mage's disjunction takes the
 whole ward (the TXT's rendering of Mordenkainen's disjunction, kept verbatim).
+
+#### Abjuration slice 4: liberty and prison, the globe and the turning (2026-12-05)
+
+Five spells. Freedom: the thirteen-item restriction list (binding through web) with the
+imprisonment/maze carve-out — you must know the subject's name and background and cast at the
+entombment spot. Freedom of movement: the standing move-and-attack-normally ward (paralysis,
+solid fog, slow, web named), automatic success on grapple checks to resist and to escape, and
+the underwater clause (slashing and bludgeoning weapons wielded in hand, not hurled; no water
+breathing; the leather-thong material). Lesser globe of invulnerability: the 3rd-level-or-lower
+exclusion that swallows area and effect spells but lets anything be cast through or out, the
+4th-and-higher and already-in-effect exemptions, the targeted-not-area dispel rule, the
+suppressed-not-disrupted note, and the class-varying spell level rule (glass-bead material).
+Imprisonment: suspended animation in a sphere far beneath the earth, freedom-only release at
+the original locale, the divination carve-outs (crystal ball and locate object fail, discern
+location works, wish/miracle reveal but do not free), and the -4 save penalty for knowing the
+target's name and life facts. Spell turning: the 1d4+6 secretly rolled pool, the
+partially-turned fraction math for higher-level incoming spells (damage split, nondamaging
+proportional chance), the both-warded resonating field with its four-band d100 table (01-70
+drain, 71-80 both affected, 81-97 both nonfunctional 1d4 minutes, 98-100 rift into another
+plane, silver-mirror material) — with the row recording that the source states no saving throw
+or spell resistance.

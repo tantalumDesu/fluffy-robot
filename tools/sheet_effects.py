@@ -6435,6 +6435,119 @@ def catalogs(spells, feats, skills):
         material='burning incense, a small measure of brimstone and oil, a '
                  'knotted string, and a small amount of blood',
         focus='a small silver rod')])
+    spell('freedom', [dict(
+        operation='movement-liberation', applicationMode='adjudicate',
+        freedFrom=dict(spellsAndEffectsThatRestrict=dict(
+            movement=True,
+            including=['binding', 'entangle', 'grappling', 'imprisonment',
+                       'maze', 'paralysis', 'petrification', 'pinning',
+                       'sleep', 'slow', 'stunning', 'temporal stasis',
+                       'web'])),
+        freeingFromImprisonmentOrMaze=dict(
+            youMustKnow=dict(itsNameAndBackground=True),
+            youMustCast=dict(atTheSpotWhere=dict(
+                itWasEntombedOrBanished=dict(intoTheMaze=True)))),
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)], duration=False)
+    spell('freedom-of-movement', [dict(
+        operation='movement-freedom', applicationMode='adjudicate',
+        enables=dict(youOrACreatureYouTouch=dict(
+            toMoveAndAttackNormally=True,
+            evenUnder=dict(magicThatImpedesMovement=dict(
+                suchAs=['paralysis', 'solid fog', 'slow', 'web'])))),
+        automaticallySucceeds=dict(
+            grappleChecks=dict(toResist=dict(aGrappleAttempt=True)),
+            escaping=dict(aGrapple=dict(orAPin=True),
+                via=['grapple checks', 'escape artist checks'])),
+        underwater=dict(moveAndAttackNormally=True,
+            evenWith=dict(slashingWeapons=['axes', 'swords'],
+                bludgeoningWeapons=['flails', 'hammers', 'maces'],
+                provided=dict(theWeapon=dict(wieldedInTheHand=True,
+                    ratherThanHurled=True)))),
+        doesNot=dict(allowWaterBreathing=True),
+        material='a leather thong, bound around the arm or a similar '
+                 'appendage',
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)])
+    spell('globe-of-invulnerability-lesser', [dict(
+        operation='spell-globe', applicationMode='adjudicate',
+        immobileFaintlyShimmeringSphere=dict(
+            excludes=dict(allSpellEffects=dict(ofLevelOrLower=3))),
+        excludedSpells=dict(areaOrEffect=dict(doesNotInclude=dict(
+            theGlobesArea=True))),
+        excludedTargets=dict(anyTarget=dict(locatedWithin=dict(
+            theGlobe=True))),
+        excludedKinds=['spell-like abilities',
+                       'spells or spell-like effects from items'],
+        castable=dict(through=dict(theGlobe=True),
+                      outOf=dict(theGlobe=True)),
+        notAffected=dict(spellsOf=dict(levelOrHigher=4),
+            spellsAlreadyInEffect=dict(whenTheGlobeIsCast=True)),
+        broughtDownBy=dict(aTargetedDispelMagic=dict(yes=True),
+            anAreaDispelMagic=dict(no=True)),
+        leaveAndReturn=dict(withoutPenalty=True),
+        effectsEntering=dict(suppressed=True, notDispelled=True),
+        multiClassLevelSpells=dict(useTheLevel=dict(appropriateTo=dict(
+            theCaster=True))),
+        material='a glass or crystal bead that shatters at the expiration '
+                 'of the spell')])
+    spell('imprisonment', [dict(
+        operation='imprisonment', applicationMode='adjudicate',
+        entombs=dict(theTouchedCreature=dict(
+            inAStateOf=dict(suspendedAnimation=dict(
+                see=dict(theTemporalStasisSpell=True))),
+            inside=dict(aSmallSphere=dict(farBeneath=dict(
+                theSurfaceOfTheEarth=True))))),
+        remainsThereUnless=dict(aFreedomSpell=dict(castAt=dict(
+            theLocaleWhere=dict(theImprisonmentTookPlace=True)))),
+        magicalSearchBy=dict(doesNotReveal=dict(theImprisonedCreature=True),
+            suchAs=['a crystal ball', 'a locate object spell'],
+            butDiscernLocationDoes=True),
+        wishOrMiracle=dict(willNotFree=True,
+            willReveal=dict(whereItIsEntombed=True)),
+        ifYouKnow=dict(theTargetsName=True,
+            someFactsAbout=dict(itsLife=True)),
+        then=dict(theTarget=dict(takes=dict(savePenalty=-4))),
+        saveType='will', saveMode='negates',
+        savingThrowSeeTextNote='see text: a -4 penalty if you know the '
+                               "target's name and some facts about its life",
+        spellResistance=True)], duration=False)
+    spell('spell-turning', [dict(
+        operation='spell-turning', applicationMode='adjudicate',
+        spellsAndSpellLikeEffectsTargetedOnYou=dict(
+            turnedBack=dict(upon=dict(theOriginalCaster=True))),
+        turnsOnly=dict(spellsThatHave=dict(you=dict(asATarget=True))),
+        notAffected=['effect and area spells', 'touch-range spells'],
+        spellLevelsAffected=dict(formula='1d4+6', minimum=7, maximum=10,
+                                 rolledSecretly=True),
+        higherLevelIncomingPartiallyTurned=dict(
+            subtractTheTurningLeftFrom=dict(theIncomingSpellLevel=True),
+            divideTheResultBy=dict(theIncomingSpellLevel=dict(
+                toSeeWhatFractionGetsThrough=True)),
+            damagingSpells=dict(youAndTheCasterEachTake=dict(
+                aFractionOf=dict(theDamage=True))),
+            nondamagingSpells=dict(eachOfYou=dict(
+                hasAProportionalChance=dict(toBeAffected=True)))),
+        resonatingField=dict(
+            whenYouAndASpellcastingAttacker=dict(
+                bothWarded=dict(bySpellTurningEffects=dict(
+                    inOperation=True))),
+            rollRandomly=dict(d100=[
+                dict(range='01-70',
+                     effect='spell drains away without effect'),
+                dict(range='71-80',
+                     effect='spell affects both of you equally at full '
+                            'effect'),
+                dict(range='81-97',
+                     effect='both turning effects are rendered '
+                            'nonfunctional for 1d4 minutes'),
+                dict(range='98-100',
+                     effect='both of you go through a rift into another '
+                            'plane')])),
+        arcaneMaterial='a small silver mirror',
+        saveNotStatedInSource=True,
+        spellResistanceNotStatedInSource=True)],
+        duration={'unit': 'minute', 'perCasterLevel': 10})
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',

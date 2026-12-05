@@ -194948,6 +194948,385 @@
           }
         }
       ],
+      "freedom": [
+        {
+          "operation": "movement-liberation",
+          "applicationMode": "adjudicate",
+          "freedFrom": {
+            "spellsAndEffectsThatRestrict": {
+              "movement": true,
+              "including": [
+                "binding",
+                "entangle",
+                "grappling",
+                "imprisonment",
+                "maze",
+                "paralysis",
+                "petrification",
+                "pinning",
+                "sleep",
+                "slow",
+                "stunning",
+                "temporal stasis",
+                "web"
+              ]
+            }
+          },
+          "freeingFromImprisonmentOrMaze": {
+            "youMustKnow": {
+              "itsNameAndBackground": true
+            },
+            "youMustCast": {
+              "atTheSpotWhere": {
+                "itWasEntombedOrBanished": {
+                  "intoTheMaze": true
+                }
+              }
+            }
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "freedom:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Freedom"
+          }
+        }
+      ],
+      "freedom-of-movement": [
+        {
+          "operation": "movement-freedom",
+          "applicationMode": "adjudicate",
+          "enables": {
+            "youOrACreatureYouTouch": {
+              "toMoveAndAttackNormally": true,
+              "evenUnder": {
+                "magicThatImpedesMovement": {
+                  "suchAs": [
+                    "paralysis",
+                    "solid fog",
+                    "slow",
+                    "web"
+                  ]
+                }
+              }
+            }
+          },
+          "automaticallySucceeds": {
+            "grappleChecks": {
+              "toResist": {
+                "aGrappleAttempt": true
+              }
+            },
+            "escaping": {
+              "aGrapple": {
+                "orAPin": true
+              },
+              "via": [
+                "grapple checks",
+                "escape artist checks"
+              ]
+            }
+          },
+          "underwater": {
+            "moveAndAttackNormally": true,
+            "evenWith": {
+              "slashingWeapons": [
+                "axes",
+                "swords"
+              ],
+              "bludgeoningWeapons": [
+                "flails",
+                "hammers",
+                "maces"
+              ],
+              "provided": {
+                "theWeapon": {
+                  "wieldedInTheHand": true,
+                  "ratherThanHurled": true
+                }
+              }
+            }
+          },
+          "doesNot": {
+            "allowWaterBreathing": true
+          },
+          "material": "a leather thong, bound around the arm or a similar appendage",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "freedom-of-movement:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Freedom of Movement"
+          }
+        }
+      ],
+      "globe-of-invulnerability-lesser": [
+        {
+          "operation": "spell-globe",
+          "applicationMode": "adjudicate",
+          "immobileFaintlyShimmeringSphere": {
+            "excludes": {
+              "allSpellEffects": {
+                "ofLevelOrLower": 3
+              }
+            }
+          },
+          "excludedSpells": {
+            "areaOrEffect": {
+              "doesNotInclude": {
+                "theGlobesArea": true
+              }
+            }
+          },
+          "excludedTargets": {
+            "anyTarget": {
+              "locatedWithin": {
+                "theGlobe": true
+              }
+            }
+          },
+          "excludedKinds": [
+            "spell-like abilities",
+            "spells or spell-like effects from items"
+          ],
+          "castable": {
+            "through": {
+              "theGlobe": true
+            },
+            "outOf": {
+              "theGlobe": true
+            }
+          },
+          "notAffected": {
+            "spellsOf": {
+              "levelOrHigher": 4
+            },
+            "spellsAlreadyInEffect": {
+              "whenTheGlobeIsCast": true
+            }
+          },
+          "broughtDownBy": {
+            "aTargetedDispelMagic": {
+              "yes": true
+            },
+            "anAreaDispelMagic": {
+              "no": true
+            }
+          },
+          "leaveAndReturn": {
+            "withoutPenalty": true
+          },
+          "effectsEntering": {
+            "suppressed": true,
+            "notDispelled": true
+          },
+          "multiClassLevelSpells": {
+            "useTheLevel": {
+              "appropriateTo": {
+                "theCaster": true
+              }
+            }
+          },
+          "material": "a glass or crystal bead that shatters at the expiration of the spell",
+          "id": "globe-of-invulnerability-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Globe of Invulnerability, Lesser"
+          }
+        }
+      ],
+      "imprisonment": [
+        {
+          "operation": "imprisonment",
+          "applicationMode": "adjudicate",
+          "entombs": {
+            "theTouchedCreature": {
+              "inAStateOf": {
+                "suspendedAnimation": {
+                  "see": {
+                    "theTemporalStasisSpell": true
+                  }
+                }
+              },
+              "inside": {
+                "aSmallSphere": {
+                  "farBeneath": {
+                    "theSurfaceOfTheEarth": true
+                  }
+                }
+              }
+            }
+          },
+          "remainsThereUnless": {
+            "aFreedomSpell": {
+              "castAt": {
+                "theLocaleWhere": {
+                  "theImprisonmentTookPlace": true
+                }
+              }
+            }
+          },
+          "magicalSearchBy": {
+            "doesNotReveal": {
+              "theImprisonedCreature": true
+            },
+            "suchAs": [
+              "a crystal ball",
+              "a locate object spell"
+            ],
+            "butDiscernLocationDoes": true
+          },
+          "wishOrMiracle": {
+            "willNotFree": true,
+            "willReveal": {
+              "whereItIsEntombed": true
+            }
+          },
+          "ifYouKnow": {
+            "theTargetsName": true,
+            "someFactsAbout": {
+              "itsLife": true
+            }
+          },
+          "then": {
+            "theTarget": {
+              "takes": {
+                "savePenalty": -4
+              }
+            }
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: a -4 penalty if you know the target's name and some facts about its life",
+          "spellResistance": true,
+          "id": "imprisonment:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Imprisonment"
+          }
+        }
+      ],
+      "spell-turning": [
+        {
+          "operation": "spell-turning",
+          "applicationMode": "adjudicate",
+          "spellsAndSpellLikeEffectsTargetedOnYou": {
+            "turnedBack": {
+              "upon": {
+                "theOriginalCaster": true
+              }
+            }
+          },
+          "turnsOnly": {
+            "spellsThatHave": {
+              "you": {
+                "asATarget": true
+              }
+            }
+          },
+          "notAffected": [
+            "effect and area spells",
+            "touch-range spells"
+          ],
+          "spellLevelsAffected": {
+            "formula": "1d4+6",
+            "minimum": 7,
+            "maximum": 10,
+            "rolledSecretly": true
+          },
+          "higherLevelIncomingPartiallyTurned": {
+            "subtractTheTurningLeftFrom": {
+              "theIncomingSpellLevel": true
+            },
+            "divideTheResultBy": {
+              "theIncomingSpellLevel": {
+                "toSeeWhatFractionGetsThrough": true
+              }
+            },
+            "damagingSpells": {
+              "youAndTheCasterEachTake": {
+                "aFractionOf": {
+                  "theDamage": true
+                }
+              }
+            },
+            "nondamagingSpells": {
+              "eachOfYou": {
+                "hasAProportionalChance": {
+                  "toBeAffected": true
+                }
+              }
+            }
+          },
+          "resonatingField": {
+            "whenYouAndASpellcastingAttacker": {
+              "bothWarded": {
+                "bySpellTurningEffects": {
+                  "inOperation": true
+                }
+              }
+            },
+            "rollRandomly": {
+              "d100": [
+                {
+                  "range": "01-70",
+                  "effect": "spell drains away without effect"
+                },
+                {
+                  "range": "71-80",
+                  "effect": "spell affects both of you equally at full effect"
+                },
+                {
+                  "range": "81-97",
+                  "effect": "both turning effects are rendered nonfunctional for 1d4 minutes"
+                },
+                {
+                  "range": "98-100",
+                  "effect": "both of you go through a rift into another plane"
+                }
+              ]
+            }
+          },
+          "arcaneMaterial": "a small silver mirror",
+          "saveNotStatedInSource": true,
+          "spellResistanceNotStatedInSource": true,
+          "id": "spell-turning:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spell Turning"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -246103,7 +246482,7 @@
                 "line": 82
               },
               "spellId": "globe-of-invulnerability-lesser",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "dismissal": {
               "name": "Dismissal",
@@ -390779,6 +391158,486 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/duration"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1": {
+        "title": "Freedom:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/freedom/0/source"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freedFrom": {
+        "title": "Freed from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freedFrom"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freedFrom/spellsAndEffectsThatRestrict": {
+        "title": "Spells and effects that restrict",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freedFrom/spellsAndEffectsThatRestrict"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freeingFromImprisonmentOrMaze": {
+        "title": "Freeing from imprisonment or maze",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freeingFromImprisonmentOrMaze"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freeingFromImprisonmentOrMaze/youMustKnow": {
+        "title": "You must know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freeingFromImprisonmentOrMaze/youMustKnow"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freeingFromImprisonmentOrMaze/youMustCast": {
+        "title": "You must cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freeingFromImprisonmentOrMaze/youMustCast"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freeingFromImprisonmentOrMaze/youMustCast/atTheSpotWhere": {
+        "title": "At the spot where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freeingFromImprisonmentOrMaze/youMustCast/atTheSpotWhere"
+      },
+      "effects.spellEffectsBySpellId/freedom/freedom:1/freeingFromImprisonmentOrMaze/youMustCast/atTheSpotWhere/itWasEntombedOrBanished": {
+        "title": "It was entombed or banished",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom/0/freeingFromImprisonmentOrMaze/youMustCast/atTheSpotWhere/itWasEntombedOrBanished"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1": {
+        "title": "Freedom of movement:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/source"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/enables": {
+        "title": "Enables",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/enables"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/enables/youOrACreatureYouTouch": {
+        "title": "You or acreature you touch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/enables/youOrACreatureYouTouch"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/enables/youOrACreatureYouTouch/evenUnder": {
+        "title": "Even under",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/enables/youOrACreatureYouTouch/evenUnder"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/enables/youOrACreatureYouTouch/evenUnder/magicThatImpedesMovement": {
+        "title": "Magic that impedes movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/enables/youOrACreatureYouTouch/evenUnder/magicThatImpedesMovement"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/automaticallySucceeds": {
+        "title": "Automatically succeeds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/automaticallySucceeds"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/automaticallySucceeds/grappleChecks": {
+        "title": "Grapple checks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/automaticallySucceeds/grappleChecks"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/automaticallySucceeds/grappleChecks/toResist": {
+        "title": "To resist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/automaticallySucceeds/grappleChecks/toResist"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/automaticallySucceeds/escaping": {
+        "title": "Escaping",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/automaticallySucceeds/escaping"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/automaticallySucceeds/escaping/aGrapple": {
+        "title": "A grapple",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/automaticallySucceeds/escaping/aGrapple"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/underwater": {
+        "title": "Underwater",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/underwater"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/underwater/evenWith": {
+        "title": "Even with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/underwater/evenWith"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/underwater/evenWith/provided": {
+        "title": "Provided",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/underwater/evenWith/provided"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/underwater/evenWith/provided/theWeapon": {
+        "title": "The weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/underwater/evenWith/provided/theWeapon"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/freedom-of-movement/freedom-of-movement:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/freedom-of-movement/0/duration"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1": {
+        "title": "Globe of invulnerability lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/immobileFaintlyShimmeringSphere": {
+        "title": "Immobile faintly shimmering sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/immobileFaintlyShimmeringSphere"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/immobileFaintlyShimmeringSphere/excludes": {
+        "title": "Excludes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/immobileFaintlyShimmeringSphere/excludes"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/immobileFaintlyShimmeringSphere/excludes/allSpellEffects": {
+        "title": "All spell effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/immobileFaintlyShimmeringSphere/excludes/allSpellEffects"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedSpells": {
+        "title": "Excluded spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedSpells"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedSpells/areaOrEffect": {
+        "title": "Area or effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedSpells/areaOrEffect"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedSpells/areaOrEffect/doesNotInclude": {
+        "title": "Does not include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedSpells/areaOrEffect/doesNotInclude"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedTargets": {
+        "title": "Excluded targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedTargets"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedTargets/anyTarget": {
+        "title": "Any target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedTargets/anyTarget"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/excludedTargets/anyTarget/locatedWithin": {
+        "title": "Located within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/excludedTargets/anyTarget/locatedWithin"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/castable": {
+        "title": "Castable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/castable"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/castable/through": {
+        "title": "Through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/castable/through"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/castable/outOf": {
+        "title": "Out of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/castable/outOf"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/notAffected": {
+        "title": "Not affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/notAffected"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/notAffected/spellsOf": {
+        "title": "Spells of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/notAffected/spellsOf"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/notAffected/spellsAlreadyInEffect": {
+        "title": "Spells already in effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/notAffected/spellsAlreadyInEffect"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/broughtDownBy": {
+        "title": "Brought down by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/broughtDownBy"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/broughtDownBy/aTargetedDispelMagic": {
+        "title": "A targeted dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/broughtDownBy/aTargetedDispelMagic"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/broughtDownBy/anAreaDispelMagic": {
+        "title": "An area dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/broughtDownBy/anAreaDispelMagic"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/leaveAndReturn": {
+        "title": "Leave and return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/leaveAndReturn"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/effectsEntering": {
+        "title": "Effects entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/effectsEntering"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/multiClassLevelSpells": {
+        "title": "Multi class level spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/multiClassLevelSpells"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/multiClassLevelSpells/useTheLevel": {
+        "title": "Use the level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/multiClassLevelSpells/useTheLevel"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/multiClassLevelSpells/useTheLevel/appropriateTo": {
+        "title": "Appropriate to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/multiClassLevelSpells/useTheLevel/appropriateTo"
+      },
+      "effects.spellEffectsBySpellId/globe-of-invulnerability-lesser/globe-of-invulnerability-lesser:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/globe-of-invulnerability-lesser/0/duration"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1": {
+        "title": "Imprisonment:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/imprisonment/0/source"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs": {
+        "title": "Entombs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature": {
+        "title": "The touched creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inAStateOf": {
+        "title": "In astate of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inAStateOf"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inAStateOf/suspendedAnimation": {
+        "title": "Suspended animation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inAStateOf/suspendedAnimation"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inAStateOf/suspendedAnimation/see": {
+        "title": "See",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inAStateOf/suspendedAnimation/see"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inside": {
+        "title": "Inside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inside"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inside/aSmallSphere": {
+        "title": "A small sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inside/aSmallSphere"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/entombs/theTouchedCreature/inside/aSmallSphere/farBeneath": {
+        "title": "Far beneath",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/entombs/theTouchedCreature/inside/aSmallSphere/farBeneath"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/remainsThereUnless": {
+        "title": "Remains there unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/remainsThereUnless"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/remainsThereUnless/aFreedomSpell": {
+        "title": "A freedom spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/remainsThereUnless/aFreedomSpell"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/remainsThereUnless/aFreedomSpell/castAt": {
+        "title": "Cast at",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/remainsThereUnless/aFreedomSpell/castAt"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/remainsThereUnless/aFreedomSpell/castAt/theLocaleWhere": {
+        "title": "The locale where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/remainsThereUnless/aFreedomSpell/castAt/theLocaleWhere"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/magicalSearchBy": {
+        "title": "Magical search by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/magicalSearchBy"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/magicalSearchBy/doesNotReveal": {
+        "title": "Does not reveal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/magicalSearchBy/doesNotReveal"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/wishOrMiracle": {
+        "title": "Wish or miracle",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/wishOrMiracle"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/wishOrMiracle/willReveal": {
+        "title": "Will reveal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/wishOrMiracle/willReveal"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/ifYouKnow": {
+        "title": "If you know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/ifYouKnow"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/ifYouKnow/someFactsAbout": {
+        "title": "Some facts about",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/ifYouKnow/someFactsAbout"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/then": {
+        "title": "Then",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/then"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/then/theTarget": {
+        "title": "The target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/then/theTarget"
+      },
+      "effects.spellEffectsBySpellId/imprisonment/imprisonment:1/then/theTarget/takes": {
+        "title": "Takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imprisonment/0/then/theTarget/takes"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1": {
+        "title": "Spell turning:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spell-turning/0/source"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/spellsAndSpellLikeEffectsTargetedOnYou": {
+        "title": "Spells and spell like effects targeted on you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/spellsAndSpellLikeEffectsTargetedOnYou"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/spellsAndSpellLikeEffectsTargetedOnYou/turnedBack": {
+        "title": "Turned back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/spellsAndSpellLikeEffectsTargetedOnYou/turnedBack"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/spellsAndSpellLikeEffectsTargetedOnYou/turnedBack/upon": {
+        "title": "Upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/spellsAndSpellLikeEffectsTargetedOnYou/turnedBack/upon"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/turnsOnly": {
+        "title": "Turns only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/turnsOnly"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/turnsOnly/spellsThatHave": {
+        "title": "Spells that have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/turnsOnly/spellsThatHave"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/turnsOnly/spellsThatHave/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/turnsOnly/spellsThatHave/you"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/spellLevelsAffected": {
+        "title": "Spell levels affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/spellLevelsAffected"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned": {
+        "title": "Higher level incoming partially turned",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/subtractTheTurningLeftFrom": {
+        "title": "Subtract the turning left from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/subtractTheTurningLeftFrom"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/divideTheResultBy": {
+        "title": "Divide the result by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/divideTheResultBy"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/divideTheResultBy/theIncomingSpellLevel": {
+        "title": "The incoming spell level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/divideTheResultBy/theIncomingSpellLevel"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/damagingSpells": {
+        "title": "Damaging spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/damagingSpells"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/damagingSpells/youAndTheCasterEachTake": {
+        "title": "You and the caster each take",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/damagingSpells/youAndTheCasterEachTake"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/damagingSpells/youAndTheCasterEachTake/aFractionOf": {
+        "title": "A fraction of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/damagingSpells/youAndTheCasterEachTake/aFractionOf"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/nondamagingSpells": {
+        "title": "Nondamaging spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/nondamagingSpells"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/nondamagingSpells/eachOfYou": {
+        "title": "Each of you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/nondamagingSpells/eachOfYou"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/higherLevelIncomingPartiallyTurned/nondamagingSpells/eachOfYou/hasAProportionalChance": {
+        "title": "Has aproportional chance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/higherLevelIncomingPartiallyTurned/nondamagingSpells/eachOfYou/hasAProportionalChance"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/resonatingField": {
+        "title": "Resonating field",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/resonatingField"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/resonatingField/whenYouAndASpellcastingAttacker": {
+        "title": "When you and aspellcasting attacker",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/resonatingField/whenYouAndASpellcastingAttacker"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/resonatingField/whenYouAndASpellcastingAttacker/bothWarded": {
+        "title": "Both warded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/resonatingField/whenYouAndASpellcastingAttacker/bothWarded"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/resonatingField/whenYouAndASpellcastingAttacker/bothWarded/bySpellTurningEffects": {
+        "title": "By spell turning effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/resonatingField/whenYouAndASpellcastingAttacker/bothWarded/bySpellTurningEffects"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/resonatingField/rollRandomly": {
+        "title": "Roll randomly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/resonatingField/rollRandomly"
+      },
+      "effects.spellEffectsBySpellId/spell-turning/spell-turning:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/duration"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",

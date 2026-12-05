@@ -1071,3 +1071,17 @@ Permanent; one closer miscount (youMustBe chain, 3-for-2) caught by AST parse an
 single removal; the pre-bake scan stayed clean this slice. guards-and-wards keeps the TXT's
 "Mage's disjunction" rendering verbatim (anomaly recorded, not rewritten).
 `tools/test_abjuration_traps.py` (11 tests). Suite 1616 OK. Gate 0.
+
+## Abjuration slice 4: liberty-and-prison slice (2026-12-05)
+
+Five spells: freedom (movement-liberation), freedom-of-movement (movement-freedom), globe-of-
+invulnerability-lesser (spell-globe), imprisonment (imprisonment), and spell-turning with the
+d100 resonating-field table and the source's unstated save/SR carried as explicit
+not-stated flags. Process notes: the spell-turning heredoc row defeated three single-paren
+fixes — the depth-scan (tokenize strings, track openers/closers) pinpointed the divide chain
+closing `partiallyTurned` out of order, and the row was rebuilt flat per the standing lesson
+(the rebuild landed first try); the KWPRE scan caught `in=` (→ `inside=`) and `from=` (→
+`from_=`→ `minimum`/`maximum` in the flat rebuild) pre-bake. Registry note: spell-turning's
+"Until expended or 10 min./level" is kind=manual → explicit {'unit':'minute','perCasterLevel':10}
+with the until-expended semantics riding the row. `tools/test_abjuration_liberty.py` (12
+tests). Suite 1623 OK. Gate 0.
