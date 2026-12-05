@@ -192857,6 +192857,754 @@
           }
         }
       ],
+      "alarm": [
+        {
+          "operation": "alarm",
+          "applicationMode": "adjudicate",
+          "triggers": {
+            "anyCreatureOf": {
+              "sizeOrLarger": "Tiny",
+              "entering": {
+                "theWardedArea": true
+              },
+              "orTouching": {
+                "it": true
+              }
+            }
+          },
+          "password": {
+            "determinedByYou": {
+              "atTheTimeOfCasting": true
+            },
+            "speaker": {
+              "doesNotSetOffTheAlarm": true
+            }
+          },
+          "mental": {
+            "alerts": {
+              "you": {
+                "andOnlyYou": {
+                  "soLongAs": {
+                    "youRemain": {
+                      "within": "1 mile of the warded area"
+                    }
+                  }
+                }
+              }
+            },
+            "singleMentalPing": {
+              "awakensYouFrom": {
+                "normalSleep": true
+              },
+              "doesNotOtherwise": {
+                "disturbConcentration": true
+              }
+            },
+            "aSilenceSpellHas": {
+              "noEffect": true
+            }
+          },
+          "audible": {
+            "produces": "the sound of a hand bell",
+            "heardClearly": {
+              "withinFt": 60,
+              "ofTheWardedArea": true
+            },
+            "reduce": {
+              "perClosedDoor": "10 feet",
+              "perSubstantialInterposingWall": "20 feet"
+            },
+            "quietConditions": {
+              "heardFaintly": {
+                "asFarAsFt": 180
+              }
+            },
+            "soundLasts": "1 round",
+            "creaturesInSilence": {
+              "cannotHearTheRinging": true
+            }
+          },
+          "etherealOrAstralCreatures": {
+            "doNotTriggerTheAlarm": true
+          },
+          "permanency": true,
+          "arcaneFocus": "a tiny bell and a piece of very fine silver wire",
+          "id": "alarm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Alarm"
+          }
+        }
+      ],
+      "hold-portal": [
+        {
+          "operation": "portal-lock",
+          "applicationMode": "adjudicate",
+          "magicallyHoldsShut": {
+            "aDoorGateWindowOrShutter": {
+              "of": [
+                "wood",
+                "metal",
+                "stone"
+              ]
+            }
+          },
+          "affectsThePortal": {
+            "justAsIf": {
+              "securelyClosed": {
+                "andNormallyLocked": true
+              }
+            }
+          },
+          "negatedBy": [
+            "a knock spell",
+            "a successful dispel magic spell"
+          ],
+          "breakDc": {
+            "add": 5,
+            "toTheNormalDc": {
+              "forForcingOpen": {
+                "thePortal": true
+              }
+            }
+          },
+          "id": "hold-portal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Portal"
+          }
+        }
+      ],
+      "arcane-lock": [
+        {
+          "operation": "portal-lock",
+          "applicationMode": "adjudicate",
+          "magicallyLocks": {
+            "aDoorChestOrPortal": true
+          },
+          "youCan": {
+            "freelyPass": {
+              "yourOwnArcaneLock": {
+                "withoutAffectingIt": true
+              }
+            }
+          },
+          "otherwise": {
+            "openedOnlyBy": {
+              "breakingIn": true,
+              "aSuccessfulDispelMagic": true,
+              "aKnockSpell": true
+            }
+          },
+          "breakDc": {
+            "add": 10,
+            "toTheNormalDcToBreakOpen": {
+              "aDoorOrPortalAffectedByThisSpell": true
+            }
+          },
+          "knock": {
+            "doesNotRemoveTheLock": true,
+            "onlySuppresses": {
+              "forMinutes": 10
+            }
+          },
+          "material": "gold dust worth 25 gp",
+          "id": "arcane-lock:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Arcane Lock"
+          }
+        }
+      ],
+      "hide-from-animals": [
+        {
+          "operation": "perception-hiding",
+          "applicationMode": "adjudicate",
+          "wardedCreatures": {
+            "cannotBe": {
+              "seen": true,
+              "heard": true,
+              "smelled": true
+            },
+            "by": "animals"
+          },
+          "even": {
+            "extraordinaryOrSupernaturalSensory": {
+              "suchAs": [
+                "blindsense",
+                "blindsight",
+                "scent",
+                "tremorsense"
+              ],
+              "cannot": {
+                "detectOrLocate": {
+                  "wardedCreatures": true
+                }
+              }
+            }
+          },
+          "animalsSimplyAct": {
+            "asThough": {
+              "theWardedCreatures": {
+                "areNotThere": true
+              }
+            }
+          },
+          "spellEndsForAllRecipients": {
+            "when": {
+              "aWardedCharacter": {
+                "touchesAnAnimal": {
+                  "orAttacksAnyCreature": {
+                    "evenWithASpell": true
+                  }
+                }
+              }
+            }
+          },
+          "targetRange": "one creature touched/level",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "hide-from-animals:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hide from Animals"
+          }
+        }
+      ],
+      "hide-from-undead": [
+        {
+          "operation": "perception-hiding",
+          "applicationMode": "adjudicate",
+          "wardedCreatures": {
+            "cannotBe": {
+              "seen": true,
+              "heard": true,
+              "smelled": true
+            },
+            "by": "undead"
+          },
+          "even": {
+            "extraordinaryOrSupernaturalSensory": {
+              "suchAs": [
+                "blindsense",
+                "blindsight",
+                "scent",
+                "tremorsense"
+              ],
+              "cannot": {
+                "detectOrLocate": {
+                  "wardedCreatures": true
+                }
+              }
+            }
+          },
+          "nonintelligentUndead": {
+            "automaticallyAffected": {
+              "actAsThough": {
+                "theWardedCreatures": {
+                  "areNotThere": true
+                }
+              }
+            }
+          },
+          "intelligentUndead": {
+            "single": {
+              "will": {
+                "save": {
+                  "type": "will"
+                }
+              }
+            }
+          },
+          "onFailedSave": {
+            "theSubject": {
+              "cantSee": {
+                "anyOfTheWardedCreatures": true
+              }
+            }
+          },
+          "ifItHasReasonToBelieve": {
+            "unseenOpponents": {
+              "arePresent": {
+                "canAttempt": {
+                  "toFind": {
+                    "orStrike": {
+                      "them": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "spellEndsForAllRecipients": {
+            "when": {
+              "aWardedCreature": {
+                "attemptsTo": {
+                  "turn": {
+                    "orCommand": {
+                      "undead": true
+                    }
+                  }
+                },
+                "touchesAnUndeadCreature": true,
+                "orAttacksAnyCreature": {
+                  "evenWithASpell": true
+                }
+              }
+            }
+          },
+          "targetRange": "one touched creature/level",
+          "savingThrowSeeTextNote": "Will negates (harmless); the see text is the intelligent-undead single save",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "hide-from-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hide from Undead"
+          }
+        }
+      ],
+      "obscure-object": [
+        {
+          "operation": "divination-concealment",
+          "applicationMode": "adjudicate",
+          "hides": {
+            "anObject": {
+              "fromLocationBy": {
+                "divinationScryingEffects": {
+                  "suchAs": [
+                    "the scrying spell",
+                    "a crystal ball"
+                  ]
+                }
+              }
+            }
+          },
+          "attempt": {
+            "automaticallyFails": {
+              "ifTheDivinationIsTargetedOnTheObject": true
+            },
+            "failsToPerceive": {
+              "ifTargetedOn": {
+                "aNearbyLocationObjectOrPerson": true
+              }
+            }
+          },
+          "material": "a piece of chameleon skin",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "obscure-object:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 8,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Obscure Object"
+          }
+        }
+      ],
+      "remove-fear": [
+        {
+          "operation": "remove-fear",
+          "applicationMode": "adjudicate",
+          "instillsCourage": {
+            "grants": {
+              "aPlus4MoraleBonus": {
+                "againstFearEffects": true
+              }
+            },
+            "forMinutes": 10
+          },
+          "suppressed": {
+            "aFearEffect": {
+              "theSubjectIsUnder": {
+                "whenReceivingTheSpell": true
+              }
+            },
+            "lastingFor": {
+              "theDurationOfTheSpell": true
+            }
+          },
+          "countersAndDispels": [
+            "cause-fear"
+          ],
+          "targetRange": "one creature plus one additional creature per four levels, no two of which can be more than 30 ft. apart",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "remove-fear:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "amount": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Remove Fear"
+          }
+        }
+      ],
+      "sanctuary": [
+        {
+          "operation": "sanctuary",
+          "applicationMode": "adjudicate",
+          "opponent": {
+            "attempting": {
+              "toStrike": {
+                "orOtherwise": {
+                  "directlyAttack": {
+                    "theWardedCreature": true,
+                    "evenWith": {
+                      "aTargetedSpell": true
+                    }
+                  }
+                }
+              }
+            },
+            "must": {
+              "attempt": {
+                "aWill": {
+                  "save": {
+                    "type": "will"
+                  }
+                }
+              }
+            }
+          },
+          "onSave": {
+            "succeeded": {
+              "theOpponent": {
+                "canAttackNormally": true,
+                "unaffectedBy": {
+                  "thatCasting": {
+                    "ofTheSpell": true
+                  }
+                }
+              }
+            }
+          },
+          "onFail": {
+            "theOpponent": {
+              "cantFollowThrough": {
+                "withTheAttack": true
+              },
+              "thatPartOfItsAction": {
+                "isLost": true
+              },
+              "cantDirectlyAttack": {
+                "theWardedCreature": {
+                  "forTheDuration": true
+                }
+              }
+            }
+          },
+          "nonAttackers": {
+            "remainUnaffected": true
+          },
+          "areaSpells": {
+            "thisSpellDoesNot": {
+              "prevent": {
+                "theWardedCreature": {
+                  "fromBeing": {
+                    "attackedOrAffected": {
+                      "by": {
+                        "area": {
+                          "orEffect": {
+                            "spells": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "subject": {
+            "cannotAttack": {
+              "withoutBreaking": {
+                "theSpell": true
+              }
+            },
+            "may": {
+              "useNonattackSpells": {
+                "orOtherwiseAct": true
+              }
+            }
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": false,
+          "id": "sanctuary:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sanctuary"
+          }
+        }
+      ],
+      "undetectable-alignment": [
+        {
+          "operation": "divination-concealment",
+          "applicationMode": "adjudicate",
+          "conceals": {
+            "theAlignmentOf": {
+              "anObjectOrACreature": {
+                "fromAllFormsOf": {
+                  "divination": true
+                }
+              }
+            }
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "undetectable-alignment:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Undetectable Alignment"
+          }
+        }
+      ],
+      "protection-from-acid": [
+        {
+          "operation": "energy-protection",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "temporaryImmunityTo": "acid"
+          },
+          "pool": {
+            "absorbs": "12 points per caster level",
+            "maximum": "120 points at 10th level",
+            "of": "acid damage",
+            "whenDischarged": {
+              "theSpellIs": {
+                "discharged": true
+              }
+            }
+          },
+          "note": "protection from acid overlaps (and does not stack with) resist energy. If a character is warded by protection from acid and resist energy, the protection spell absorbs damage until its power is exhausted.",
+          "targetRange": "creature touched",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "protection-from-acid:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Acid"
+          }
+        }
+      ],
+      "protection-from-fire": [
+        {
+          "operation": "energy-protection",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "temporaryImmunityTo": "fire"
+          },
+          "pool": {
+            "absorbs": "12 points per caster level",
+            "maximum": "120 points at 10th level",
+            "of": "fire damage",
+            "whenDischarged": {
+              "theSpellIs": {
+                "discharged": true
+              }
+            }
+          },
+          "note": "protection from fire overlaps (and does not stack with) resist energy. If a character is warded by protection from fire and resist energy, the protection spell absorbs damage until its power is exhausted.",
+          "targetRange": "creature touched",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "protection-from-fire:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Fire"
+          }
+        }
+      ],
+      "protection-from-frost": [
+        {
+          "operation": "energy-protection",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "temporaryImmunityTo": "cold"
+          },
+          "pool": {
+            "absorbs": "12 points per caster level",
+            "maximum": "120 points at 10th level",
+            "of": "cold damage",
+            "whenDischarged": {
+              "theSpellIs": {
+                "discharged": true
+              }
+            }
+          },
+          "note": "protection from cold overlaps (and does not stack with) resist energy. If a character is warded by protection from cold and resist energy, the protection spell absorbs damage until its power is exhausted.",
+          "targetRange": "creature touched",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "extraNote": "the TXT spell name is protection from frost; the damage type is cold",
+          "id": "protection-from-frost:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Frost"
+          }
+        }
+      ],
+      "protection-from-lightning": [
+        {
+          "operation": "energy-protection",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "temporaryImmunityTo": "electricity"
+          },
+          "pool": {
+            "absorbs": "12 points per caster level",
+            "maximum": "120 points at 10th level",
+            "of": "electricity damage",
+            "whenDischarged": {
+              "theSpellIs": {
+                "discharged": true
+              }
+            }
+          },
+          "note": "protection from electricity overlaps (and does not stack with) resist energy. If a character is warded by protection from electricity and resist energy, the protection spell absorbs damage until its power is exhausted.",
+          "targetRange": "creature touched",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "protection-from-lightning:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Lightning"
+          }
+        }
+      ],
+      "protection-from-thunder": [
+        {
+          "operation": "energy-protection",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "temporaryImmunityTo": "sonic"
+          },
+          "pool": {
+            "absorbs": "12 points per caster level",
+            "maximum": "120 points at 10th level",
+            "of": "sonic damage",
+            "whenDischarged": {
+              "theSpellIs": {
+                "discharged": true
+              }
+            }
+          },
+          "note": "protection from sonic overlaps (and does not stack with) resist energy. If a character is warded by protection from sonic and resist energy, the protection spell absorbs damage until its power is exhausted.",
+          "targetRange": "creature touched",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "extraNote": "the TXT spell name is protection from thunder; the damage type is sonic",
+          "id": "protection-from-thunder:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Protection from Thunder"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -385861,6 +386609,965 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/tongues/0/duration"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1": {
+        "title": "Alarm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/alarm/0/source"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/triggers": {
+        "title": "Triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/triggers"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/triggers/anyCreatureOf": {
+        "title": "Any creature of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/triggers/anyCreatureOf"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/triggers/anyCreatureOf/entering": {
+        "title": "Entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/triggers/anyCreatureOf/entering"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/triggers/anyCreatureOf/orTouching": {
+        "title": "Or touching",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/triggers/anyCreatureOf/orTouching"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/password": {
+        "title": "Password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/password"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/password/determinedByYou": {
+        "title": "Determined by you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/password/determinedByYou"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/password/speaker": {
+        "title": "Speaker",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/password/speaker"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental": {
+        "title": "Mental",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/alerts": {
+        "title": "Alerts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/alerts"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/alerts/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/alerts/you"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/alerts/you/andOnlyYou": {
+        "title": "And only you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/alerts/you/andOnlyYou"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/alerts/you/andOnlyYou/soLongAs": {
+        "title": "So long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/alerts/you/andOnlyYou/soLongAs"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/alerts/you/andOnlyYou/soLongAs/youRemain": {
+        "title": "You remain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/alerts/you/andOnlyYou/soLongAs/youRemain"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/singleMentalPing": {
+        "title": "Single mental ping",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/singleMentalPing"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/singleMentalPing/awakensYouFrom": {
+        "title": "Awakens you from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/singleMentalPing/awakensYouFrom"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/singleMentalPing/doesNotOtherwise": {
+        "title": "Does not otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/singleMentalPing/doesNotOtherwise"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/mental/aSilenceSpellHas": {
+        "title": "A silence spell has",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/mental/aSilenceSpellHas"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible": {
+        "title": "Audible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible/heardClearly": {
+        "title": "Heard clearly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible/heardClearly"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible/reduce": {
+        "title": "Reduce",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible/reduce"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible/quietConditions": {
+        "title": "Quiet conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible/quietConditions"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible/quietConditions/heardFaintly": {
+        "title": "Heard faintly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible/quietConditions/heardFaintly"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/audible/creaturesInSilence": {
+        "title": "Creatures in silence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/audible/creaturesInSilence"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/etherealOrAstralCreatures": {
+        "title": "Ethereal or astral creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/etherealOrAstralCreatures"
+      },
+      "effects.spellEffectsBySpellId/alarm/alarm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/alarm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1": {
+        "title": "Hold portal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-portal/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/magicallyHoldsShut": {
+        "title": "Magically holds shut",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/magicallyHoldsShut"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/magicallyHoldsShut/aDoorGateWindowOrShutter": {
+        "title": "A door gate window or shutter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/magicallyHoldsShut/aDoorGateWindowOrShutter"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/affectsThePortal": {
+        "title": "Affects the portal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/affectsThePortal"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/affectsThePortal/justAsIf": {
+        "title": "Just as if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/affectsThePortal/justAsIf"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/affectsThePortal/justAsIf/securelyClosed": {
+        "title": "Securely closed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/affectsThePortal/justAsIf/securelyClosed"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/breakDc": {
+        "title": "Break dc",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/breakDc"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/breakDc/toTheNormalDc": {
+        "title": "To the normal dc",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/breakDc/toTheNormalDc"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/breakDc/toTheNormalDc/forForcingOpen": {
+        "title": "For forcing open",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/breakDc/toTheNormalDc/forForcingOpen"
+      },
+      "effects.spellEffectsBySpellId/hold-portal/hold-portal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-portal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1": {
+        "title": "Arcane lock:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/arcane-lock/0/source"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/magicallyLocks": {
+        "title": "Magically locks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/magicallyLocks"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/youCan": {
+        "title": "You can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/youCan"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/youCan/freelyPass": {
+        "title": "Freely pass",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/youCan/freelyPass"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/youCan/freelyPass/yourOwnArcaneLock": {
+        "title": "Your own arcane lock",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/youCan/freelyPass/yourOwnArcaneLock"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/otherwise"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/otherwise/openedOnlyBy": {
+        "title": "Opened only by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/otherwise/openedOnlyBy"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/breakDc": {
+        "title": "Break dc",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/breakDc"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/breakDc/toTheNormalDcToBreakOpen": {
+        "title": "To the normal dc to break open",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/breakDc/toTheNormalDcToBreakOpen"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/knock": {
+        "title": "Knock",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/knock"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/knock/onlySuppresses": {
+        "title": "Only suppresses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/knock/onlySuppresses"
+      },
+      "effects.spellEffectsBySpellId/arcane-lock/arcane-lock:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-lock/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1": {
+        "title": "Hide from animals:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/source"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/wardedCreatures": {
+        "title": "Warded creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/wardedCreatures"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/wardedCreatures/cannotBe": {
+        "title": "Cannot be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/wardedCreatures/cannotBe"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/even": {
+        "title": "Even",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/even"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/even/extraordinaryOrSupernaturalSensory": {
+        "title": "Extraordinary or supernatural sensory",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/even/extraordinaryOrSupernaturalSensory"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/even/extraordinaryOrSupernaturalSensory/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/even/extraordinaryOrSupernaturalSensory/cannot"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/even/extraordinaryOrSupernaturalSensory/cannot/detectOrLocate": {
+        "title": "Detect or locate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/even/extraordinaryOrSupernaturalSensory/cannot/detectOrLocate"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/animalsSimplyAct": {
+        "title": "Animals simply act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/animalsSimplyAct"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/animalsSimplyAct/asThough": {
+        "title": "As though",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/animalsSimplyAct/asThough"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/animalsSimplyAct/asThough/theWardedCreatures": {
+        "title": "The warded creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/animalsSimplyAct/asThough/theWardedCreatures"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/spellEndsForAllRecipients": {
+        "title": "Spell ends for all recipients",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/spellEndsForAllRecipients"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/spellEndsForAllRecipients/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/spellEndsForAllRecipients/when"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/spellEndsForAllRecipients/when/aWardedCharacter": {
+        "title": "A warded character",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/spellEndsForAllRecipients/when/aWardedCharacter"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/spellEndsForAllRecipients/when/aWardedCharacter/touchesAnAnimal": {
+        "title": "Touches an animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/spellEndsForAllRecipients/when/aWardedCharacter/touchesAnAnimal"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/spellEndsForAllRecipients/when/aWardedCharacter/touchesAnAnimal/orAttacksAnyCreature": {
+        "title": "Or attacks any creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/spellEndsForAllRecipients/when/aWardedCharacter/touchesAnAnimal/orAttacksAnyCreature"
+      },
+      "effects.spellEffectsBySpellId/hide-from-animals/hide-from-animals:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-animals/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1": {
+        "title": "Hide from undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/wardedCreatures": {
+        "title": "Warded creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/wardedCreatures"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/wardedCreatures/cannotBe": {
+        "title": "Cannot be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/wardedCreatures/cannotBe"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/even": {
+        "title": "Even",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/even"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/even/extraordinaryOrSupernaturalSensory": {
+        "title": "Extraordinary or supernatural sensory",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/even/extraordinaryOrSupernaturalSensory"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/even/extraordinaryOrSupernaturalSensory/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/even/extraordinaryOrSupernaturalSensory/cannot"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/even/extraordinaryOrSupernaturalSensory/cannot/detectOrLocate": {
+        "title": "Detect or locate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/even/extraordinaryOrSupernaturalSensory/cannot/detectOrLocate"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/nonintelligentUndead": {
+        "title": "Nonintelligent undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/nonintelligentUndead"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/nonintelligentUndead/automaticallyAffected": {
+        "title": "Automatically affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/nonintelligentUndead/automaticallyAffected"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/nonintelligentUndead/automaticallyAffected/actAsThough": {
+        "title": "Act as though",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/nonintelligentUndead/automaticallyAffected/actAsThough"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/nonintelligentUndead/automaticallyAffected/actAsThough/theWardedCreatures": {
+        "title": "The warded creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/nonintelligentUndead/automaticallyAffected/actAsThough/theWardedCreatures"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/intelligentUndead": {
+        "title": "Intelligent undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/intelligentUndead"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/intelligentUndead/single": {
+        "title": "Single",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/intelligentUndead/single"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/intelligentUndead/single/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/intelligentUndead/single/will"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/intelligentUndead/single/will/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/intelligentUndead/single/will/save"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/onFailedSave": {
+        "title": "On failed save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/onFailedSave"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/onFailedSave/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/onFailedSave/theSubject"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/onFailedSave/theSubject/cantSee": {
+        "title": "Cant see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/onFailedSave/theSubject/cantSee"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve": {
+        "title": "If it has reason to believe",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve/unseenOpponents": {
+        "title": "Unseen opponents",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve/unseenOpponents"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve/unseenOpponents/arePresent": {
+        "title": "Are present",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve/unseenOpponents/arePresent"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt": {
+        "title": "Can attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt/toFind": {
+        "title": "To find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt/toFind"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt/toFind/orStrike": {
+        "title": "Or strike",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/ifItHasReasonToBelieve/unseenOpponents/arePresent/canAttempt/toFind/orStrike"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients": {
+        "title": "Spell ends for all recipients",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when/aWardedCreature": {
+        "title": "A warded creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when/aWardedCreature"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo": {
+        "title": "Attempts to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo/turn": {
+        "title": "Turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo/turn"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo/turn/orCommand": {
+        "title": "Or command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when/aWardedCreature/attemptsTo/turn/orCommand"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/spellEndsForAllRecipients/when/aWardedCreature/orAttacksAnyCreature": {
+        "title": "Or attacks any creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/spellEndsForAllRecipients/when/aWardedCreature/orAttacksAnyCreature"
+      },
+      "effects.spellEffectsBySpellId/hide-from-undead/hide-from-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hide-from-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1": {
+        "title": "Obscure object:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/obscure-object/0/source"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/hides": {
+        "title": "Hides",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/hides"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/hides/anObject": {
+        "title": "An object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/hides/anObject"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/hides/anObject/fromLocationBy": {
+        "title": "From location by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/hides/anObject/fromLocationBy"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/hides/anObject/fromLocationBy/divinationScryingEffects": {
+        "title": "Divination scrying effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/hides/anObject/fromLocationBy/divinationScryingEffects"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/attempt": {
+        "title": "Attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/attempt"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/attempt/automaticallyFails": {
+        "title": "Automatically fails",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/attempt/automaticallyFails"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/attempt/failsToPerceive": {
+        "title": "Fails to perceive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/attempt/failsToPerceive"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/attempt/failsToPerceive/ifTargetedOn": {
+        "title": "If targeted on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/attempt/failsToPerceive/ifTargetedOn"
+      },
+      "effects.spellEffectsBySpellId/obscure-object/obscure-object:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/obscure-object/0/duration"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1": {
+        "title": "Remove fear:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/remove-fear/0/source"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/instillsCourage": {
+        "title": "Instills courage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/instillsCourage"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/instillsCourage/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/instillsCourage/grants"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/instillsCourage/grants/aPlus4MoraleBonus": {
+        "title": "A plus4morale bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/instillsCourage/grants/aPlus4MoraleBonus"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/suppressed": {
+        "title": "Suppressed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/suppressed"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/suppressed/aFearEffect": {
+        "title": "A fear effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/suppressed/aFearEffect"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/suppressed/aFearEffect/theSubjectIsUnder": {
+        "title": "The subject is under",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/suppressed/aFearEffect/theSubjectIsUnder"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/suppressed/lastingFor": {
+        "title": "Lasting for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/suppressed/lastingFor"
+      },
+      "effects.spellEffectsBySpellId/remove-fear/remove-fear:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-fear/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1": {
+        "title": "Sanctuary:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sanctuary/0/source"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent": {
+        "title": "Opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/attempting": {
+        "title": "Attempting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/attempting"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/attempting/toStrike": {
+        "title": "To strike",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/attempting/toStrike"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/attempting/toStrike/orOtherwise": {
+        "title": "Or otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/attempting/toStrike/orOtherwise"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/attempting/toStrike/orOtherwise/directlyAttack": {
+        "title": "Directly attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/attempting/toStrike/orOtherwise/directlyAttack"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/attempting/toStrike/orOtherwise/directlyAttack/evenWith": {
+        "title": "Even with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/attempting/toStrike/orOtherwise/directlyAttack/evenWith"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/must": {
+        "title": "Must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/must"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/must/attempt": {
+        "title": "Attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/must/attempt"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/must/attempt/aWill": {
+        "title": "A will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/must/attempt/aWill"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/opponent/must/attempt/aWill/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/opponent/must/attempt/aWill/save"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onSave": {
+        "title": "On save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onSave"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onSave/succeeded": {
+        "title": "Succeeded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onSave/succeeded"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onSave/succeeded/theOpponent": {
+        "title": "The opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onSave/succeeded/theOpponent"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onSave/succeeded/theOpponent/unaffectedBy": {
+        "title": "Unaffected by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onSave/succeeded/theOpponent/unaffectedBy"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onSave/succeeded/theOpponent/unaffectedBy/thatCasting": {
+        "title": "That casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onSave/succeeded/theOpponent/unaffectedBy/thatCasting"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail/theOpponent": {
+        "title": "The opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail/theOpponent"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail/theOpponent/cantFollowThrough": {
+        "title": "Cant follow through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail/theOpponent/cantFollowThrough"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail/theOpponent/thatPartOfItsAction": {
+        "title": "That part of its action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail/theOpponent/thatPartOfItsAction"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail/theOpponent/cantDirectlyAttack": {
+        "title": "Cant directly attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail/theOpponent/cantDirectlyAttack"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/onFail/theOpponent/cantDirectlyAttack/theWardedCreature": {
+        "title": "The warded creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/onFail/theOpponent/cantDirectlyAttack/theWardedCreature"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/nonAttackers": {
+        "title": "Non attackers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/nonAttackers"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells": {
+        "title": "Area spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot": {
+        "title": "This spell does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent": {
+        "title": "Prevent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature": {
+        "title": "The warded creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing": {
+        "title": "From being",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected": {
+        "title": "Attacked or affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by/area": {
+        "title": "Area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by/area"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by/area/orEffect": {
+        "title": "Or effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/areaSpells/thisSpellDoesNot/prevent/theWardedCreature/fromBeing/attackedOrAffected/by/area/orEffect"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/subject": {
+        "title": "Subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/subject"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/subject/cannotAttack": {
+        "title": "Cannot attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/subject/cannotAttack"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/subject/cannotAttack/withoutBreaking": {
+        "title": "Without breaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/subject/cannotAttack/withoutBreaking"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/subject/may": {
+        "title": "May",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/subject/may"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/subject/may/useNonattackSpells": {
+        "title": "Use nonattack spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/subject/may/useNonattackSpells"
+      },
+      "effects.spellEffectsBySpellId/sanctuary/sanctuary:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sanctuary/0/duration"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1": {
+        "title": "Undetectable alignment:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/source"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1/conceals": {
+        "title": "Conceals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/conceals"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1/conceals/theAlignmentOf": {
+        "title": "The alignment of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/conceals/theAlignmentOf"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1/conceals/theAlignmentOf/anObjectOrACreature": {
+        "title": "An object or acreature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/conceals/theAlignmentOf/anObjectOrACreature"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1/conceals/theAlignmentOf/anObjectOrACreature/fromAllFormsOf": {
+        "title": "From all forms of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/conceals/theAlignmentOf/anObjectOrACreature/fromAllFormsOf"
+      },
+      "effects.spellEffectsBySpellId/undetectable-alignment/undetectable-alignment:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undetectable-alignment/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1": {
+        "title": "Protection from acid:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/grants"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1/pool": {
+        "title": "Pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/pool"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1/pool/whenDischarged": {
+        "title": "When discharged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/pool/whenDischarged"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1/pool/whenDischarged/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/pool/whenDischarged/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/protection-from-acid/protection-from-acid:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-acid/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1": {
+        "title": "Protection from fire:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/grants"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1/pool": {
+        "title": "Pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/pool"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1/pool/whenDischarged": {
+        "title": "When discharged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/pool/whenDischarged"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1/pool/whenDischarged/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/pool/whenDischarged/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/protection-from-fire/protection-from-fire:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-fire/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1": {
+        "title": "Protection from frost:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/grants"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1/pool": {
+        "title": "Pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/pool"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1/pool/whenDischarged": {
+        "title": "When discharged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/pool/whenDischarged"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1/pool/whenDischarged/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/pool/whenDischarged/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/protection-from-frost/protection-from-frost:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-frost/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1": {
+        "title": "Protection from lightning:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/grants"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1/pool": {
+        "title": "Pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/pool"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1/pool/whenDischarged": {
+        "title": "When discharged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/pool/whenDischarged"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1/pool/whenDischarged/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/pool/whenDischarged/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/protection-from-lightning/protection-from-lightning:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-lightning/0/duration"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1": {
+        "title": "Protection from thunder:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/source"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/grants"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1/pool": {
+        "title": "Pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/pool"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1/pool/whenDischarged": {
+        "title": "When discharged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/pool/whenDischarged"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1/pool/whenDischarged/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/pool/whenDischarged/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/protection-from-thunder/protection-from-thunder:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/duration"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",

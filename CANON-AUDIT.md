@@ -3122,3 +3122,24 @@ with plants (the regular plant's limited surroundings), and stone tell (who-touc
 what-is-hidden revelations with the perspective caveat). Rary's telepathic bond (Int 3+
 willing creatures, leave-yourself-out option, any-distance-not-cross-plane, the two-creatures-
 per-permanency limit). Divination is closed: all 42 spells typed.
+
+#### Abjuration opens: the wards-and-barriers slice (2026-12-05)
+
+Fourteen spells. The alarm ward (Tiny-or-larger trigger with the password exemption, the mental
+variant's one-mile single-ping that wakes from sleep without breaking concentration vs the
+audible hand-bell with its 10-feet-per-door and 20-feet-per-wall reductions, the 180-foot faint
+hearing, ethereal and astral creatures exempt, permanency). The portal-lock pair on one
+operation: hold portal (wood/metal/stone, negated by knock or dispel, +5 break DC) and arcane
+lock (+10 break DC, the owner-passes-freely rule, knock suppresses for 10 minutes without
+removing, gold-dust material, permanent). The energy-protection family on a shared helper —
+protection from acid/fire/frost/lightning/thunder (the 12-points-per-caster-level pool capped at
+120 at 10th, the resist-energy overlap-and-no-stack note) with the frost/cold and thunder/sonic
+name-vs-damage-type splits noted in the rows. The perception-hiding pair: hide from animals
+(all sensory capabilities excluded, ends on touch or attack) and hide from undead (the
+nonintelligent-auto-affected vs intelligent-single-Will split, the turn-or-command trigger).
+Sanctuary's attack-refusing Will gate with the lost-action consequence and the subject-breaks-by-
+attacking rule. Remove fear (the +4 morale bonus, the suppression of an active fear effect,
+countering cause fear — its manual "10 minutes; see text" riding as an explicit 10-minute dict).
+The divination-concealment pair: undetectable alignment (24 hours, all forms of divination) and
+obscure object (8 hours, the targeted-vs-nearby failure split). Abjuration's remainder: the
+dispel family, the shell/globe/repulsion family, the glyph/trap family, and the great banishments.

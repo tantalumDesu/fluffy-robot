@@ -1033,3 +1033,16 @@ one bake at a time until clean), and a duplicate-key error (comprehend-languages
 doesNot dicts → alsoDoesNot). Lesson locked in: the reserved-word scan runs over the whole new
 section BEFORE the first bake, not after each failure. `tools/test_divination_chain.py` (21
 tests, incl. the no-untyped-Divination closure test). Suite 1583 OK. Gate 0 diffs.
+
+## Abjuration opens: wards-and-barriers slice (2026-12-05)
+
+Fourteen spells: alarm, the portal-lock pair (hold-portal + arcane-lock on one op), the
+energy-protection family via a new `_energy_protection` helper (five rows; frost/thunder carry
+name-vs-damage-type notes), the perception-hiding pair, sanctuary, remove-fear (manual registry
+kind → explicit 10-minute dict), and the divination-concealment pair. Process notes: the
+reserved-word scan is now pre-bake (caught `for=` and `if=` in the heredoc before insertion) —
+but `if=` still slipped into the printed heredoc once and was caught by the scan immediately
+after; two deep closer cascades (sanctuary, hide-from-animals) were rebuilt flat per the
+standing lesson rather than repaired paren-by-paren; hold-portal was dropped from the first
+heredoc batch and inserted separately. `tools/test_abjuration_wards.py` (14 tests). Suite 1597
+OK. Gate 0 diffs.

@@ -534,6 +534,27 @@ def _alignment_detect(alignment, vulnerable_alignment, extra=None):
     return row
 
 
+def _energy_protection(energy, resist_energy_note=None):
+    """The shared machinery of the protection-from-energy family: the
+    temporary immunity, the 12-points-per-caster-level pool (120 maximum
+    at 10th), and the resist-energy overlap note. Canon: SPELLBOOK.txt."""
+    return dict(
+        operation='energy-protection', applicationMode='adjudicate',
+        grants=dict(temporaryImmunityTo=energy),
+        pool=dict(absorbs='12 points per caster level',
+                  maximum='120 points at 10th level',
+                  of=f'{energy} damage',
+                  whenDischarged=dict(theSpellIs=dict(discharged=True))),
+        note=f'protection from {energy} overlaps (and does not stack with) '
+             'resist energy. If a character is warded by protection from '
+             f'{energy} and resist energy, the protection spell absorbs '
+             'damage until its power is exhausted.',
+        targetRange='creature touched',
+        saveType='fortitude', saveMode='negates', harmless=True,
+        spellResistance=True,
+        **({'extraNote': resist_energy_note} if resist_energy_note else {}))
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -5894,6 +5915,160 @@ def catalogs(spells, feats, skills):
         material='a small clay model of a ziggurat, which shatters when the '
                  'verbal component is pronounced',
         saveType='will', saveMode='negates', harmless=True)])
+    # The Abjuration wards-and-barriers slice: the alarm ward, the portal
+    # lock pair, the five-row energy-protection family on one shared helper,
+    # the perception-hiding pair, the attack-refusing sanctuary, the fear
+    # suppressor, and the divination-concealment pair. Canon: SPELLBOOK.txt.
+    spell('alarm', [dict(
+        operation='alarm', applicationMode='adjudicate',
+        triggers=dict(anyCreatureOf=dict(sizeOrLarger='Tiny',
+                                         entering=dict(theWardedArea=True),
+                                         orTouching=dict(it=True))),
+        password=dict(determinedByYou=dict(atTheTimeOfCasting=True),
+                      speaker=dict(doesNotSetOffTheAlarm=True)),
+        mental=dict(alerts=dict(you=dict(andOnlyYou=dict(
+            soLongAs=dict(youRemain=dict(within='1 mile of the warded '
+                                         'area'))))),
+            singleMentalPing=dict(awakensYouFrom=dict(normalSleep=True),
+                                  doesNotOtherwise=dict(disturbConcentration=True)),
+            aSilenceSpellHas=dict(noEffect=True)),
+        audible=dict(produces='the sound of a hand bell',
+                     heardClearly=dict(withinFt=60, ofTheWardedArea=True),
+                     reduce=dict(perClosedDoor='10 feet',
+                                 perSubstantialInterposingWall='20 feet'),
+                     quietConditions=dict(heardFaintly=dict(asFarAsFt=180)),
+                     soundLasts='1 round',
+                     creaturesInSilence=dict(cannotHearTheRinging=True)),
+        etherealOrAstralCreatures=dict(doNotTriggerTheAlarm=True),
+        permanency=True,
+        arcaneFocus='a tiny bell and a piece of very fine silver wire')])
+    spell('hold-portal', [dict(
+        operation='portal-lock', applicationMode='adjudicate',
+        magicallyHoldsShut=dict(aDoorGateWindowOrShutter=dict(
+            of=['wood', 'metal', 'stone'])),
+        affectsThePortal=dict(justAsIf=dict(securelyClosed=dict(
+            andNormallyLocked=True))),
+        negatedBy=['a knock spell', 'a successful dispel magic spell'],
+        breakDc=dict(add=5, toTheNormalDc=dict(
+            forForcingOpen=dict(thePortal=True))))])
+    spell('arcane-lock', [dict(
+        operation='portal-lock', applicationMode='adjudicate',
+        magicallyLocks=dict(aDoorChestOrPortal=True),
+        youCan=dict(freelyPass=dict(yourOwnArcaneLock=dict(
+            withoutAffectingIt=True))),
+        otherwise=dict(openedOnlyBy=dict(breakingIn=True,
+                                         aSuccessfulDispelMagic=True,
+                                         aKnockSpell=True)),
+        breakDc=dict(add=10, toTheNormalDcToBreakOpen=dict(
+            aDoorOrPortalAffectedByThisSpell=True)),
+        knock=dict(doesNotRemoveTheLock=True,
+                   onlySuppresses=dict(forMinutes=10)),
+        material='gold dust worth 25 gp')])
+    spell('hide-from-animals', [dict(
+        operation='perception-hiding', applicationMode='adjudicate',
+        wardedCreatures=dict(cannotBe=dict(seen=True, heard=True,
+                                           smelled=True),
+                             by='animals'),
+        even=dict(extraordinaryOrSupernaturalSensory=dict(
+            suchAs=['blindsense', 'blindsight', 'scent', 'tremorsense'],
+            cannot=dict(detectOrLocate=dict(wardedCreatures=True)))),
+        animalsSimplyAct=dict(asThough=dict(theWardedCreatures=dict(
+            areNotThere=True))),
+        spellEndsForAllRecipients=dict(when=dict(aWardedCharacter=dict(
+            touchesAnAnimal=dict(orAttacksAnyCreature=dict(
+                evenWithASpell=True))))),
+        targetRange='one creature touched/level',
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)])
+    spell('hide-from-undead', [dict(
+        operation='perception-hiding', applicationMode='adjudicate',
+        wardedCreatures=dict(cannotBe=dict(seen=True, heard=True,
+                                          smelled=True),
+                             by='undead'),
+        even=dict(extraordinaryOrSupernaturalSensory=dict(
+            suchAs=['blindsense', 'blindsight', 'scent', 'tremorsense'],
+            cannot=dict(detectOrLocate=dict(wardedCreatures=True)))),
+        nonintelligentUndead=dict(automaticallyAffected=dict(
+            actAsThough=dict(theWardedCreatures=dict(areNotThere=True)))),
+        intelligentUndead=dict(single=dict(will=dict(
+            save=dict(type='will')))),
+        onFailedSave=dict(theSubject=dict(cantSee=dict(
+            anyOfTheWardedCreatures=True))),
+        ifItHasReasonToBelieve=dict(unseenOpponents=dict(arePresent=dict(
+            canAttempt=dict(toFind=dict(orStrike=dict(them=True)))))),
+        spellEndsForAllRecipients=dict(when=dict(aWardedCreature=dict(
+            attemptsTo=dict(turn=dict(orCommand=dict(undead=True))),
+            touchesAnUndeadCreature=True,
+            orAttacksAnyCreature=dict(evenWithASpell=True)))),
+        targetRange='one touched creature/level',
+        savingThrowSeeTextNote='Will negates (harmless); the see text is '
+                               'the intelligent-undead single save',
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)])
+    spell('obscure-object', [dict(
+        operation='divination-concealment', applicationMode='adjudicate',
+        hides=dict(anObject=dict(fromLocationBy=dict(
+            divinationScryingEffects=dict(
+                suchAs=['the scrying spell', 'a crystal ball'])))),
+        attempt=dict(automaticallyFails=dict(
+            ifTheDivinationIsTargetedOnTheObject=True),
+            failsToPerceive=dict(ifTargetedOn=dict(
+                aNearbyLocationObjectOrPerson=True))),
+        material='a piece of chameleon skin',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('remove-fear', [dict(
+        operation='remove-fear', applicationMode='adjudicate',
+        instillsCourage=dict(
+            grants=dict(aPlus4MoraleBonus=dict(againstFearEffects=True)),
+            forMinutes=10),
+        suppressed=dict(aFearEffect=dict(
+            theSubjectIsUnder=dict(whenReceivingTheSpell=True)),
+            lastingFor=dict(theDurationOfTheSpell=True)),
+        countersAndDispels=['cause-fear'],
+        targetRange='one creature plus one additional creature per four '
+                    'levels, no two of which can be more than 30 ft. apart',
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)],
+        duration={'unit': 'minute', 'amount': 10})
+    spell('sanctuary', [dict(
+        operation='sanctuary', applicationMode='adjudicate',
+        opponent=dict(
+            attempting=dict(toStrike=dict(orOtherwise=dict(
+                directlyAttack=dict(theWardedCreature=True,
+                                    evenWith=dict(aTargetedSpell=True))))),
+            must=dict(attempt=dict(aWill=dict(save=dict(type='will'))))),
+        onSave=dict(succeeded=dict(theOpponent=dict(
+            canAttackNormally=True,
+            unaffectedBy=dict(thatCasting=dict(ofTheSpell=True))))),
+        onFail=dict(theOpponent=dict(
+            cantFollowThrough=dict(withTheAttack=True),
+            thatPartOfItsAction=dict(isLost=True),
+            cantDirectlyAttack=dict(theWardedCreature=dict(
+                forTheDuration=True)))),
+        nonAttackers=dict(remainUnaffected=True),
+        areaSpells=dict(thisSpellDoesNot=dict(prevent=dict(
+            theWardedCreature=dict(fromBeing=dict(attackedOrAffected=dict(
+                by=dict(area=dict(orEffect=dict(spells=True))))))))),
+        subject=dict(cannotAttack=dict(withoutBreaking=dict(theSpell=True)),
+                     may=dict(useNonattackSpells=dict(orOtherwiseAct=True))),
+        saveType='will', saveMode='negates', spellResistance=False)])
+    spell('undetectable-alignment', [dict(
+        operation='divination-concealment', applicationMode='adjudicate',
+        conceals=dict(theAlignmentOf=dict(anObjectOrACreature=dict(
+            fromAllFormsOf=dict(divination=True)))),
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('protection-from-acid', [_energy_protection('acid')])
+    spell('protection-from-fire', [_energy_protection('fire')])
+    spell('protection-from-frost', [_energy_protection('cold',
+        resist_energy_note='the TXT spell name is protection from frost; '
+                           'the damage type is cold')])
+    spell('protection-from-lightning', [_energy_protection('electricity')])
+    spell('protection-from-thunder', [_energy_protection('sonic',
+        resist_energy_note='the TXT spell name is protection from thunder; '
+                           'the damage type is sonic')])
+
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',
         overrideNote='the printed block carries legend lore\u2019s body '
