@@ -465,6 +465,75 @@ def _bigby_hand(**tier):
         **tier)
 
 
+def _alignment_detect(alignment, vulnerable_alignment, extra=None):
+    """The shared machinery of the detect-alignment quartet: the three-round
+    study ladder, the overwhelming-aura stun, the five-row aura-power table,
+    the lingering-aura table, and the barrier list. The TXT prints detect
+    good and detect law with detect evil\u2019s body verbatim plus an override
+    paragraph, and detect chaos likewise; the override text rides each row
+    with the borrowed body noted. Canon: SPELLBOOK.txt."""
+    row = dict(
+        operation='alignment-detection', applicationMode='adjudicate',
+        detects=f'the auras of {alignment}',
+        studyLadder=[
+            dict(round=1, reveals=f'presence or absence of {alignment}'),
+            dict(round=2, reveals='number of auras (creatures, objects, or '
+                                  'spells) in the area and the power of the '
+                                  'most potent aura present'),
+            dict(round=3, reveals='the power and location of each aura',
+                 outOfLineOfSight=dict(directionOnly=True))],
+        overwhelmingAuraStun=dict(
+            ifYouAreOf=vulnerable_alignment,
+            andTheStrongestAurasPowerIsOverwhelming=True,
+            andTheHdOrLevelOfTheSourceIs=dict(atLeast='twice your character '
+                                                     'level'),
+            youAreStunnedFor='1 round', theSpellEnds=True),
+        auraPowerTable=[
+            dict(creatureOrObject='evil creature¹ (HD)', faint='10 or lower',
+                 moderate='11–25', strong='26–50',
+                 overwhelming='51 or higher'),
+            dict(creatureOrObject='undead (HD)', faint='2 or lower',
+                 moderate='3–8', strong='9–20', overwhelming='21 or higher'),
+            dict(creatureOrObject='evil outsider (HD)', faint='1 or lower',
+                 moderate='2–4', strong='5–10', overwhelming='11 or higher'),
+            dict(creatureOrObject='cleric of an evil deity² (class levels)',
+                 faint='1', moderate='2–4', strong='5–10',
+                 overwhelming='11 or higher'),
+            dict(creatureOrObject='evil magic item or spell (caster level)',
+                 faint='2nd or lower', moderate='3rd–8th', strong='9th–20th',
+                 overwhelming='21st or higher')],
+        auraPowerFootnotes=dict(
+            exceptFor=dict(undead=True, outsiders=True,
+                           whichHaveTheirOwnEntries=True),
+            someNonClericsMayRadiate=dict(anAuraOfEquivalentPower=True,
+                                          theClassDescriptionIndicates=True)),
+        multipleCategories=dict(theSpellIndicatesTheStrongerOfTheTwo=True),
+        lingeringAura=dict(
+            afterItsOriginalSource=dict(
+                spells='dissipates', creaturesOrMagicItems='is destroyed'),
+            indicates='an aura strength of dim (even weaker than a faint '
+                      'aura)',
+            originalStrengthDuration=[
+                dict(strength='Faint', duration='1d6 rounds'),
+                dict(strength='Moderate', duration='1d6 minutes'),
+                dict(strength='Strong', duration='1d6x10 minutes'),
+                dict(strength='Overwhelming', duration='1d6 days')]),
+        notDetected=dict(animals=True, traps=True, poisons=True,
+                         otherPotentialPerils=True),
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']),
+        borrowedBodyNote='the TXT prints this spell with the detect evil '
+                         'body verbatim; the alignment-specific machinery '
+                         'above is transcribed as the override paragraph '
+                         'states it',
+        area='cone-shaped emanation')
+    if extra:
+        row.update(extra)
+    return row
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -4929,6 +4998,454 @@ def catalogs(spells, feats, skills):
         material='a powder composed of diamond, emerald, ruby, and sapphire '
                  'dust with a total value of at least 5,000 gp',
         saveType='fortitude', saveMode='negates', spellResistance=True)])
+    # The Divination detect family: the alignment quartet on the shared
+    # _alignment_detect machinery, the creature-kinds detector with its
+    # condition categories, the one-shot poison probe, the scrying
+    # countermeasure, and the round-ladder surveyors (secret doors, snares
+    # and pits, thoughts, undead). Canon: SPELLBOOK.txt.
+    spell('detect-animals-or-plants', [dict(
+        operation='kind-detection', applicationMode='adjudicate',
+        detects='a particular kind of animal or plant in a cone emanating '
+                'out from you in whatever direction you face',
+        mustThinkOfAKind=dict(canChangeTheKindEachRound=True),
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of that kind of '
+                                  'animal or plant in the area'),
+            dict(round=2, reveals='number of individuals of the specified '
+                                  'kind in the area, and the condition of '
+                                  'the healthiest specimen'),
+            dict(round=3, reveals='the condition and location of each '
+                                  'individual present',
+                 outOfLineOfSight=dict(directionOnly=True))],
+        conditionCategories=dict(
+            normal='has at least 90% of full normal hit points, free of '
+                   'disease',
+            fair='30% to 90% of full normal hit points remaining',
+            poor='less than 30% of full normal hit points remaining, '
+                 'afflicted with a disease, or suffering from a debilitating '
+                 'injury',
+            weak='0 or fewer hit points remaining, afflicted with a disease '
+                 'in the terminal stage, or crippled'),
+        multipleCategories=dict(theSpellIndicatesTheWeakerOfTheTwo=True),
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']))])
+    spell('detect-chaos', [_alignment_detect(
+        'chaotic creatures, clerics of chaotic deities, chaotic spells, and '
+        'chaotic magic items', 'lawful',
+        extra=dict(overrideNote='the override paragraph replaces the '
+                                'evil-specific detects and vulnerability '
+                                'with the chaotic ones; the body text is '
+                                'otherwise detect evil\u2019s verbatim'))],
+        duration=None)
+    spell('detect-evil', [_alignment_detect(
+        'evil creatures, clerics of evil deities, evil spells, and evil '
+        'magic items', 'good')])
+    spell('detect-good', [_alignment_detect(
+        'good creatures, clerics or paladins of good deities, good spells, '
+        'and good magic items', 'evil',
+        extra=dict(beneficialItemsNote='healing potions, antidotes, and '
+                                       'similar beneficial items are not '
+                                       'good, and as such this spell does '
+                                       'not detect them'))])
+    spell('detect-law', [_alignment_detect(
+        'lawful creatures, clerics of lawful deities, lawful spells, and '
+        'lawful magic items', 'chaotic')])
+    spell('detect-magic', [dict(
+        operation='magic-detection', applicationMode='adjudicate',
+        detects='magical auras',
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of magical auras'),
+            dict(round=2, reveals='number of different magical auras and '
+                                  'the power of the most potent aura'),
+            dict(round=3, reveals='the strength and location of each aura',
+                 inLineOfSight=dict(spellcraftChecks=dict(
+                     oneCheckPerAura=True,
+                     dc=dict(formula='15 + spell level',
+                             nonspellEffect='15 + half caster level',
+                             determines='the school of magic involved in '
+                                        'each'))))],
+        auraPowerTable=[
+            dict(spellOrObject='functioning spell (spell level)',
+                 faint='3rd or lower', moderate='4th–6th', strong='7th–9th',
+                 overwhelming='10th+ (deity-level)'),
+            dict(spellOrObject='magic item (caster level)',
+                 faint='5th or lower', moderate='6th–11th',
+                 strong='12th–20th', overwhelming='21st+ (artifact)')],
+        multipleCategories=dict(theSpellIndicatesTheStrongerOfTheTwo=True),
+        distortionNote='magical areas, multiple types of magic, or strong '
+                       'local magical emanations may distort or conceal '
+                       'weaker auras',
+        lingeringAura=dict(
+            afterItsOriginalSource=dict(spells='dissipates',
+                                        magicItems='is destroyed'),
+            indicates='an aura strength of dim (even weaker than a faint '
+                      'aura)',
+            originalStrengthDuration=[
+                dict(strength='Faint', duration='1d6 rounds'),
+                dict(strength='Moderate', duration='1d6 minutes'),
+                dict(strength='Strong', duration='1d6x10 minutes'),
+                dict(strength='Overwhelming', duration='1d6 days')]),
+        outsidersAndElementals=dict(notMagicalInThemselves=True,
+                                    ifSummonedTheConjurationSpellRegisters=True),
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']),
+        permanency=True)])
+    spell('detect-poison', [dict(
+        operation='detect-poison', applicationMode='adjudicate',
+        determines=dict(creature=True, object=True, area=True,
+                        whether='poisoned or poisonous'),
+        exactType=dict(wisdomCheck=dict(dc=20),
+                       craftAlchemy=dict(dc=20,
+                                         ifTheWisdomCheckFails=True,
+                                         orPriorToTheWisdomCheck=True)),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']),
+        area='one creature, one object, or a 5-ft. cube')])
+    spell('detect-scrying', [dict(
+        operation='detect-scrying', applicationMode='adjudicate',
+        immediatelyAwareOf=dict(anyAttemptToObserveYou=dict(
+            byMeansOf='a divination (scrying) spell or effect')),
+        areaRadiatesFromYou=dict(movesAsYouMove=True),
+        youKnow=dict(locationOfEveryMagicalSensorWithinTheSpellsArea=True),
+        scryingOriginates=dict(within=dict(youAlsoKnowItsLocation=True),
+                               outside=dict(opposedCasterLevelChecks=dict(
+                                   formula='1d20 + caster level',
+                                   against='the scrier',
+                                   ifYouAtLeastMatch=dict(
+                                       youGet=dict(
+                                           aVisualImageOfTheScrier=True,
+                                           accurateSenseOf=dict(
+                                               direction=True, distance=True)))))),
+        material='a small piece of mirror and a miniature brass hearing '
+                 'trumpet')])
+    spell('detect-secret-doors', [dict(
+        operation='portal-detection', applicationMode='adjudicate',
+        detects=['secret doors', 'compartments', 'caches'],
+        only=dict(passagesDoorsOrOpenings=dict(
+            specificallyConstructedToEscapeDetection=True)),
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of secret doors'),
+            dict(round=2, reveals='number of secret doors and the location '
+                                  'of each',
+                 outOfLineOfSight=dict(directionOnly=True)),
+            dict(round='each additional',
+                 reveals='the mechanism or trigger for one particular '
+                         'secret portal closely examined by you')],
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']))])
+    spell('detect-snares-and-pits', [dict(
+        operation='hazard-detection', applicationMode='adjudicate',
+        detects=dict(simplePits=True, deadfalls=True, snares=True,
+                     mechanicalTrapsConstructedOfNaturalMaterials=True),
+        doesNotDetect=dict(complexTraps=dict(including='trapdoor traps'),
+                           magicTraps=dict(exceptFor='those that operate by '
+                                                  'pit, deadfall, or '
+                                                  'snaring (see the spell '
+                                                  'snare)'),
+                           mechanicallyComplexOnes=True,
+                           trapsRenderedSafeOrInactive=True),
+        naturalHazardsDetected=dict(quicksand='a snare', sinkhole='a pit',
+                                    unsafeWallsOfNaturalRock='a deadfall'),
+        otherPotentiallyDangerousConditionsNotRevealed=True,
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of hazards'),
+            dict(round=2, reveals='number of hazards and the location of '
+                                  'each',
+                 outOfLineOfSight=dict(directionOnly=True)),
+            dict(round='each additional',
+                 reveals='the general type and trigger for one particular '
+                         'hazard closely examined by you')],
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']))])
+    spell('detect-thoughts', [dict(
+        operation='thought-detection', applicationMode='adjudicate',
+        detects='surface thoughts',
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of thoughts (from '
+                                  'conscious creatures with Intelligence '
+                                  'scores of 1 or higher)'),
+            dict(round=2, reveals='number of thinking minds and the '
+                                  'Intelligence score of each',
+                 overwhelmingMind=dict(
+                     ifTheHighestIntelligence=dict(
+                         atLeast=26,
+                         andAtLeast='10 points higher than your own '
+                                    'Intelligence score'),
+                     youAreStunnedFor='1 round', theSpellEnds=True),
+                 locationLimit=dict(cannotDetermineLocation=dict(
+                     ifYouCantSeeTheCreatures=True))),
+            dict(round=3, reveals='surface thoughts of any mind in the area',
+                 will=dict(save=dict(type='will', mode='negates'),
+                           preventsYouFromReadingItsThoughts=True,
+                           mustCastDetectThoughtsAgain=dict(
+                               forAnotherChance=True)),
+                 animalIntelligence=dict(int='1 or 2',
+                                         simpleInstinctualThoughts=dict(
+                                             youCanPickUp=True)))],
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']),
+        arcaneFocus='a copper piece')])
+    spell('detect-undead', [dict(
+        operation='undead-detection', applicationMode='adjudicate',
+        detects='the aura that surrounds undead creatures',
+        studyLadder=[
+            dict(round=1, reveals='presence or absence of undead auras'),
+            dict(round=2, reveals='number of undead auras in the area and '
+                                  'the strength of the strongest undead '
+                                  'aura present',
+                 overwhelmingAuraStun=dict(
+                     ifYouAreOf='good',
+                     andTheStrongestAurasStrengthIsOverwhelming=True,
+                     andTheCreatureHas=dict(hdAtLeast='twice your character '
+                                                   'level'),
+                     youAreStunnedFor='1 round', theSpellEnds=True)),
+            dict(round=3, reveals='the strength and location of each undead '
+                                  'aura',
+                 outOfLineOfSight=dict(directionOnly=True))],
+        auraStrengthTable=[
+            dict(hd='1 or lower', strength='Faint'),
+            dict(hd='2–4', strength='Moderate'),
+            dict(hd='5–10', strength='Strong'),
+            dict(hd='11 or higher', strength='Overwhelming')],
+        lingeringAura=dict(
+            afterItsOriginalSource='is destroyed',
+            indicates='an aura strength of dim (even weaker than a faint '
+                      'aura)',
+            originalStrengthDuration=[
+                dict(strength='Faint', duration='1d6 rounds'),
+                dict(strength='Moderate', duration='1d6 minutes'),
+                dict(strength='Strong', duration='1d6x10 minutes'),
+                dict(strength='Overwhelming', duration='1d6 days')]),
+        eachRound=dict(turnToANewArea=True),
+        penetratesBarriers=dict(
+            blockedBy=['1 foot of stone', '1 inch of common metal',
+                       'a thin sheet of lead', '3 feet of wood or dirt']),
+        material='a bit of earth from a grave')])
+    spell('locate-creature', [dict(
+        operation='direction-sensing', applicationMode='adjudicate',
+        overrideNote='the printed block carries locate object\u2019s body '
+                     'verbatim; the override paragraph is the operative '
+                     'text',
+        locates='a known or familiar creature',
+        youSlowlyTurn=dict(senseWhenFacing=dict(
+            theDirectionOfTheCreature=True, providedWithinRange=True)),
+        youAlsoKnow=dict(whichDirectionTheCreatureIsMoving=dict(ifAny=True)),
+        canLocate=dict(aCreatureOfASpecificKind=True,
+                       aSpecificCreatureKnownToYou=True),
+        cannot=dict(findACreatureOfACertainType=dict(
+            toFindAKind=dict(mustHaveSeenUpClose=dict(
+                within30Ft=True, atLeastOnce=True))),
+            detectObjects=True),
+        blockedBy='running water',
+        fooledBy=['mislead', 'nondetection', 'polymorph spells'],
+        material='a bit of fur from a bloodhound')])
+    spell('locate-object', [dict(
+        operation='direction-sensing', applicationMode='adjudicate',
+        senses='the direction of a well-known or clearly visualized object',
+        generalItems=dict(locateTheNearestOfItsKind=dict(
+            ifMoreThanOneIsWithinRange=True)),
+        specificItem=dict(requires=dict(aSpecificAndAccurateMentalImage=True,
+                                        ifNotCloseEnough=dict(theSpellFails=True))),
+        uniqueItems=dict(cannotBeSpecified=dict(unlessYouHaveObserved=dict(
+            thatParticularItemFirsthand=True,
+            notThroughDivination=True))),
+        blockedBy='even a thin sheet of lead',
+        creaturesCannotBeFound=True,
+        fooledBy='polymorph any object',
+        arcaneFocus='a forked twig')])
+    # The Divination scry-and-locate family: the sensor spells (arcane eye,
+    # clairaudience/clairvoyance, greater scrying's anti-scrier task list),
+    # the absolute locators (discern location, find the path), the search
+    # enhancer, and the compass cantrip. Canon: SPELLBOOK.txt.
+    spell('arcane-eye', [dict(
+        operation='scrying-sensor', applicationMode='adjudicate',
+        creates='an invisible magical sensor that sends you visual '
+                'information',
+        createAt=dict(anyPointYouCanSee=True,
+                      canThenTravel=dict(outsideYourLineOfSight=True,
+                                         withoutHindrance=True)),
+        speed=dict(viewingAhead=dict(ftPerRound=30, ftPerMinute=300,
+                                     asIf='primarily looking at the floor'),
+                   examiningCeilingAndWalls=dict(ftPerRound=10,
+                                                 ftPerMinute=100)),
+        seesExactlyAsYouWould=dict(ifYouWereThere=True),
+        travel=dict(anyDirection=dict(forTheDuration=True),
+                    solidBarriersBlock=True,
+                    canPassThrough=dict(holeAsSmallAs='1 inch in diameter')),
+        cantEnterAnotherPlaneOfExistence=dict(
+            evenThrough=dict(aGateOrSimilarMagicalPortal=True)),
+        concentration=dict(required=True,
+                           ifYouDoNot=dict(theEyeIsInert=dict(
+                               untilYouAgainConcentrate=True))),
+        material='a bit of bat fur')])
+    spell('clairaudience-clairvoyance', [dict(
+        operation='scrying-sensor', applicationMode='adjudicate',
+        creates=dict(anInvisibleMagicalSensor=dict(
+            atASpecificLocation=True,
+            enablesYouTo=dict(hearOrSee='your choice',
+                              almostAsIfYouWereThere=True))),
+        locale=dict(mustBeKnown=dict(aPlaceFamiliarToYouOrAnObviousOne=True),
+                    noLineOfSightOrLineOfEffectNeeded=True),
+        sensor=dict(doesntMove=True,
+                    youCanRotateIt=dict(inAllDirections=True)),
+        enhancedSenses=dict(
+            unlikeOtherScryingSpells=dict(
+                doesNotAllow=dict(magicallyOrSupernaturallyEnhancedSenses=dict(
+                    toWorkThroughIt=True)))),
+        lighting=dict(magicallyDark=dict(youSeeNothing=True),
+                      naturallyPitchBlack=dict(youCanSee=dict(
+                          radiusFt=10, around='the center of the spell\u2019s '
+                                              'effect'))),
+        planeLimit=dict(onlyOnThePlane=dict(youAreCurrentlyOccupying=True)),
+        arcaneFocus='a small horn (for hearing) or a glass eye (for seeing)')])
+    spell('discern-location', [dict(
+        operation='absolute-location', applicationMode='adjudicate',
+        among=dict(theMostPowerfulMeansOfLocating=dict(creatures=True,
+                                                       objects=True)),
+        nothingShortOf=['a mind blank spell',
+                        'the direct intervention of a deity'],
+        circumvents=dict(normalMeansOfProtectionFromScryingOrLocation=True),
+        reveals=dict(theNameOfTheCreaturesOrObjectsLocation=dict(
+            including=['place, name, business name, building name, or the '
+                       'like', 'community',
+                       'county (or similar political division)', 'country',
+                       'continent',
+                       'the plane of existence where the target lies'])),
+        requirements=dict(toFindACreature=dict(
+            mustHaveSeen=dict(theCreature=True),
+            orHave=dict(someItemThatOnceBelongedToIt=True)),
+            toFindAnObject=dict(mustHaveTouchedIt=dict(atLeastOnce=True))))])
+    spell('find-the-path', [dict(
+        operation='pathfinding', applicationMode='adjudicate',
+        recipient=dict(canFind=dict(theShortestMostDirectPhysicalRoute=dict(
+            toASpecifiedDestination=True,
+            beIt=dict(theWayInto=True, orOutOf='a locale')))),
+        locale=dict(canBe=['outdoors', 'underground',
+                           'inside a maze spell'],
+                    worksWithRespectTo=dict(locations=True,
+                                            notObjects=dict(objectsOrCreaturesAtALocale=True)),
+                    mustBeOn=dict(theSamePlane=dict(
+                        asYouAreAtTheTimeOfCasting=True))),
+        enables=dict(senseTheCorrectDirection=dict(
+            thatWillEventuallyLeadTo=dict(itsDestination=True),
+            indicating=dict(atAppropriateTimes=dict(
+                theExactPathToFollow=dict(orPhysicalActionsToTake=True)))),
+            example='the spell enables the subject to sense trip wires or '
+                    'the proper word to bypass a glyph of warding'),
+        endsWhen=dict(theDestinationIsReached=True,
+                      orTheDurationExpires=dict(whicheverComesFirst=True)),
+        maze=dict(canRemove=dict(theSubjectAndItsCompanions=dict(
+            fromTheEffectOfAMazeSpell=dict(inASingleRound=True)))),
+        keyedTo=dict(theRecipient=dict(
+            notItsCompanions=True,
+            doesNot=dict(predictOrAllowFor=dict(
+                theActionsOfCreatures=dict(includingGuardians=True))))),
+        focus='a set of divination counters of the sort you favor',
+        savingThrow='None or Will negates (harmless)',
+        spellResistance=False,
+        spellResistanceNote='Yes (harmless) for the touched-creature target')])
+    spell('find-traps', [dict(
+        operation='find-traps', applicationMode='adjudicate',
+        intuitiveInsightInto=dict(theWorkingsOfTraps=True),
+        canUse=dict(theSearchSkill=dict(toDetectTraps=dict(
+            justAsARogueCan=True))),
+        insightBonus=dict(onSearchChecksToFindTraps=True,
+                          equal=dict(oneHalfYourCasterLevel=dict(maximum=10)),
+                          whileTheSpellIsInEffect=True),
+        grants=dict(noAbilityTo=dict(disableTheTrapsYouMayFind=True)),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
+    spell('know-direction', [dict(
+        operation='know-direction', applicationMode='adjudicate',
+        instantlyKnow=dict(theDirectionOfNorth=dict(
+            fromYourCurrentPosition=True)),
+        effective=dict(inAnyEnvironment=dict(inWhich='north exists'),
+                       mayNotWork=dict(inExtraplanarSettings=True)),
+        correctAt=dict(theMomentOfCasting=True),
+        youCanGetLostAgain=dict(withinMoments=dict(
+            ifYouDontFind=dict(someExternalReferencePoint=dict(
+                toHelpYouKeepTrackOfDirection=True)))),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
+    spell('scrying-greater', [dict(
+        operation='scrying-sensor', applicationMode='adjudicate',
+        seeAndHear=dict(someCreature=dict(mayBeAtAnyDistance=True)),
+        subject=dict(will=dict(save=dict(type='will', mode='negates'),
+                               onSuccess=dict(theScryingAttemptSimplyFails=True)),
+                     otherPlane=dict(saveBonus=5)),
+        saveModifiers=dict(knowledge=dict(
+            none=dict(modifier=10, note='you must have some sort of '
+                                        'connection to a creature you have '
+                                        'no knowledge of'),
+            secondhand=dict(youHaveHeardOfTheSubject=True, modifier=5),
+            firsthand=dict(youHaveMetTheSubject=True, modifier=0),
+            familiar=dict(youKnowTheSubjectWell=True, modifier=-5)),
+            connection=dict(likenessOrPicture=-2,
+                            possessionOrGarment=-4,
+                            bodyPartLockOfHairBitOfNailEtc=-10)),
+        onFailedSave=dict(seeAndHear=dict(theSubject=True,
+                                          immediateSurroundings=dict(
+                                              approximately='10 feet in all '
+                                                           'directions')),
+                          subjectMoves=dict(sensorFollows=dict(
+                              speedUpToFt=150))),
+        sensorAcuity=dict(fullVisualAcuity=dict(
+            includingAnyMagicalEffects=True)),
+        spellsThroughSensor=dict(chance=dict(perCasterLevel='5%',
+                                             spells=['detect chaos',
+                                                     'detect evil',
+                                                     'detect good',
+                                                     'detect law',
+                                                     'detect magic',
+                                                     'message'])),
+        onSuccessfulSave=dict(cannotAttempt=dict(toScryOnThatSubject=dict(
+            againForAtLeast='24 hours'))),
+        antiScrierActions=dict(
+            eligibility=dict(youAreTheSubject=dict(
+                andHave=dict(theScryingSpell=dict(onYourClassSpellList=dict(
+                    thoughNeedNotBeAmongYourSpellsKnown=True))))),
+            via=dict(casterLevelCheck=dict(
+                against='the DCs given',
+                add=dict(anyBonusesToYourScryingCasterLevel=True))),
+            tasks=dict(learnScryer=dict(
+                dc=30,
+                determine=dict(intelligenceCheck=dict(dc=20)),
+                success=dict(youLearn=dict(name=True, race=True,
+                                           location=True))),
+                returnScrying=dict(dc=50,
+                                   allows=dict(spyOnTheScryingBeing=dict(
+                                       asIfYouHadCast='a scrying spell upon '
+                                                      'that person',
+                                       detectableByYourTarget=dict(
+                                           asNormal=True)))),
+                breakScrying=dict(
+                    dc='opposed caster level check',
+                    yourCasterLevelMustBe=dict(atLeast='21st'),
+                    onSuccess=dict(theScryingEnds=True,
+                                   scryerMayNotTargetYouWith=dict(
+                                       aDivinationScryingSpellOrEffect=dict(
+                                           lasting='a number of hours equal to '
+                                               'your Intelligence modifier '
+                                               '(minimum 1)')))))),
+        material='the eye of a hawk, an eagle, or a roc, plus nitric acid, '
+                 'copper, and zinc',
+        foci=dict(wizardSorcererOrBard='a mirror of finely wrought and '
+                                       'highly polished silver costing not '
+                                       'less than 1,000 gp (at least 2 feet '
+                                       'by 4 feet)',
+                  cleric='a holy water font costing not less than 100 gp',
+                  druid='a natural pool of water'))])
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

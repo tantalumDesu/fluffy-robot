@@ -3055,3 +3055,36 @@ violent thrust (one object or creature per CL hurled by attack rolls, weapons as
 with arrows as daggers, creatures negating by Will, the fall-as-10-feet impact). Transmutation
 is closed: all 82 spells typed, the largest school in the book, following Evocation and
 Conjuration.
+
+#### Divination opens: the detect and scry/locate families (2026-12-05)
+
+Twenty-one spells. The alignment quartet rides a shared `_alignment_detect` helper: the
+three-round study ladder (presence, count-and-strongest, power-and-location with direction-only
+outside line of sight), the overwhelming-aura stun rule (opposite-aligned caster, source HD or
+level at least twice character level, stunned 1 round and the spell ends), the five-row aura
+power table (evil creature / undead / evil outsider / evil-deity cleric / evil item or spell HD
+and level bands), the four-row lingering-aura table (dim auras from 1d6 rounds to 1d6 days), and
+the standard barrier list. The TXT prints detect good and detect law with detect evil's body
+verbatim plus override paragraphs (and detect chaos likewise) — the borrowed-body structure noted
+in each row with the override machinery transcribed per alignment; detect good's extra note that
+healing potions, antidotes, and similar beneficial items are not good is captured. Detect magic
+carries the Spellcraft-check third round (one check per aura, DC 15 + spell level or 15 + half
+caster level for a nonspell effect), the two-row spell/item power table, the distortion note, and
+permanency. Detect animals or plants brings the four condition categories (normal 90%+ through
+weak/terminal) with the weaker-category rule; detect snares and pits transcribes its hazard
+detections (quicksand the snare, sinkhole the pit, unsafe natural rock the deadfall) against its
+complex/magic/safe-trap exclusions; detect thoughts adds the Int-26-overwhelming stun, the
+location limit, and the Will-negated third round with animal-intelligence instinctual thoughts;
+detect undead gets its own four-row HD strength table and the good-aligned stun. Detect scrying
+types the opposed-caster-level-check scrier vision; the sensor family spans arcane eye (the
+30/10-foot speeds, the 1-inch gap, the inert-without-concentration rule), clairaudience/
+clairvoyance (the known-locale gate, the enhanced-senses block, the lighting asymmetry), and
+greater scrying — with the full knowledge/connection save-modifier tables, the 5%-per-level
+through-sensor spell list, the 24-hour retry bar, and the learn/return/break anti-scrier task
+list (DCs 30/50/opposed, the 21st-level floor). Locate object and locate creature split the
+shared direction-sensing operation (the latter's printed block carries locate object's body
+verbatim with the override noted); discern location's nothing-short-of list, find the path's
+maze-exit-in-a-single-round clause and the recipient-only keying, find traps' half-caster-level
+insight bonus capped at +10 with the no-disable note, and know direction's get-lost-again
+clause. Divination's remainder: the augury/commune divination chain, the legend-lore family,
+the language and telepathy utilities, and the sight enhancements.

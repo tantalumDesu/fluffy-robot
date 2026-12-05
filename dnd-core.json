@@ -189647,6 +189647,1739 @@
           }
         }
       ],
+      "detect-animals-or-plants": [
+        {
+          "operation": "kind-detection",
+          "applicationMode": "adjudicate",
+          "detects": "a particular kind of animal or plant in a cone emanating out from you in whatever direction you face",
+          "mustThinkOfAKind": {
+            "canChangeTheKindEachRound": true
+          },
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of that kind of animal or plant in the area"
+            },
+            {
+              "round": 2,
+              "reveals": "number of individuals of the specified kind in the area, and the condition of the healthiest specimen"
+            },
+            {
+              "round": 3,
+              "reveals": "the condition and location of each individual present",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "conditionCategories": {
+            "normal": "has at least 90% of full normal hit points, free of disease",
+            "fair": "30% to 90% of full normal hit points remaining",
+            "poor": "less than 30% of full normal hit points remaining, afflicted with a disease, or suffering from a debilitating injury",
+            "weak": "0 or fewer hit points remaining, afflicted with a disease in the terminal stage, or crippled"
+          },
+          "multipleCategories": {
+            "theSpellIndicatesTheWeakerOfTheTwo": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "id": "detect-animals-or-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Animals or Plants"
+          }
+        }
+      ],
+      "detect-chaos": [
+        {
+          "operation": "alignment-detection",
+          "applicationMode": "adjudicate",
+          "detects": "the auras of chaotic creatures, clerics of chaotic deities, chaotic spells, and chaotic magic items",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of chaotic creatures, clerics of chaotic deities, chaotic spells, and chaotic magic items"
+            },
+            {
+              "round": 2,
+              "reveals": "number of auras (creatures, objects, or spells) in the area and the power of the most potent aura present"
+            },
+            {
+              "round": 3,
+              "reveals": "the power and location of each aura",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "overwhelmingAuraStun": {
+            "ifYouAreOf": "lawful",
+            "andTheStrongestAurasPowerIsOverwhelming": true,
+            "andTheHdOrLevelOfTheSourceIs": {
+              "atLeast": "twice your character level"
+            },
+            "youAreStunnedFor": "1 round",
+            "theSpellEnds": true
+          },
+          "auraPowerTable": [
+            {
+              "creatureOrObject": "evil creature¹ (HD)",
+              "faint": "10 or lower",
+              "moderate": "11–25",
+              "strong": "26–50",
+              "overwhelming": "51 or higher"
+            },
+            {
+              "creatureOrObject": "undead (HD)",
+              "faint": "2 or lower",
+              "moderate": "3–8",
+              "strong": "9–20",
+              "overwhelming": "21 or higher"
+            },
+            {
+              "creatureOrObject": "evil outsider (HD)",
+              "faint": "1 or lower",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "cleric of an evil deity² (class levels)",
+              "faint": "1",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "evil magic item or spell (caster level)",
+              "faint": "2nd or lower",
+              "moderate": "3rd–8th",
+              "strong": "9th–20th",
+              "overwhelming": "21st or higher"
+            }
+          ],
+          "auraPowerFootnotes": {
+            "exceptFor": {
+              "undead": true,
+              "outsiders": true,
+              "whichHaveTheirOwnEntries": true
+            },
+            "someNonClericsMayRadiate": {
+              "anAuraOfEquivalentPower": true,
+              "theClassDescriptionIndicates": true
+            }
+          },
+          "multipleCategories": {
+            "theSpellIndicatesTheStrongerOfTheTwo": true
+          },
+          "lingeringAura": {
+            "afterItsOriginalSource": {
+              "spells": "dissipates",
+              "creaturesOrMagicItems": "is destroyed"
+            },
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "notDetected": {
+            "animals": true,
+            "traps": true,
+            "poisons": true,
+            "otherPotentialPerils": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "borrowedBodyNote": "the TXT prints this spell with the detect evil body verbatim; the alignment-specific machinery above is transcribed as the override paragraph states it",
+          "area": "cone-shaped emanation",
+          "overrideNote": "the override paragraph replaces the evil-specific detects and vulnerability with the chaotic ones; the body text is otherwise detect evil’s verbatim",
+          "id": "detect-chaos:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Chaos"
+          }
+        }
+      ],
+      "detect-evil": [
+        {
+          "operation": "alignment-detection",
+          "applicationMode": "adjudicate",
+          "detects": "the auras of evil creatures, clerics of evil deities, evil spells, and evil magic items",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of evil creatures, clerics of evil deities, evil spells, and evil magic items"
+            },
+            {
+              "round": 2,
+              "reveals": "number of auras (creatures, objects, or spells) in the area and the power of the most potent aura present"
+            },
+            {
+              "round": 3,
+              "reveals": "the power and location of each aura",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "overwhelmingAuraStun": {
+            "ifYouAreOf": "good",
+            "andTheStrongestAurasPowerIsOverwhelming": true,
+            "andTheHdOrLevelOfTheSourceIs": {
+              "atLeast": "twice your character level"
+            },
+            "youAreStunnedFor": "1 round",
+            "theSpellEnds": true
+          },
+          "auraPowerTable": [
+            {
+              "creatureOrObject": "evil creature¹ (HD)",
+              "faint": "10 or lower",
+              "moderate": "11–25",
+              "strong": "26–50",
+              "overwhelming": "51 or higher"
+            },
+            {
+              "creatureOrObject": "undead (HD)",
+              "faint": "2 or lower",
+              "moderate": "3–8",
+              "strong": "9–20",
+              "overwhelming": "21 or higher"
+            },
+            {
+              "creatureOrObject": "evil outsider (HD)",
+              "faint": "1 or lower",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "cleric of an evil deity² (class levels)",
+              "faint": "1",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "evil magic item or spell (caster level)",
+              "faint": "2nd or lower",
+              "moderate": "3rd–8th",
+              "strong": "9th–20th",
+              "overwhelming": "21st or higher"
+            }
+          ],
+          "auraPowerFootnotes": {
+            "exceptFor": {
+              "undead": true,
+              "outsiders": true,
+              "whichHaveTheirOwnEntries": true
+            },
+            "someNonClericsMayRadiate": {
+              "anAuraOfEquivalentPower": true,
+              "theClassDescriptionIndicates": true
+            }
+          },
+          "multipleCategories": {
+            "theSpellIndicatesTheStrongerOfTheTwo": true
+          },
+          "lingeringAura": {
+            "afterItsOriginalSource": {
+              "spells": "dissipates",
+              "creaturesOrMagicItems": "is destroyed"
+            },
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "notDetected": {
+            "animals": true,
+            "traps": true,
+            "poisons": true,
+            "otherPotentialPerils": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "borrowedBodyNote": "the TXT prints this spell with the detect evil body verbatim; the alignment-specific machinery above is transcribed as the override paragraph states it",
+          "area": "cone-shaped emanation",
+          "id": "detect-evil:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Evil"
+          }
+        }
+      ],
+      "detect-good": [
+        {
+          "operation": "alignment-detection",
+          "applicationMode": "adjudicate",
+          "detects": "the auras of good creatures, clerics or paladins of good deities, good spells, and good magic items",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of good creatures, clerics or paladins of good deities, good spells, and good magic items"
+            },
+            {
+              "round": 2,
+              "reveals": "number of auras (creatures, objects, or spells) in the area and the power of the most potent aura present"
+            },
+            {
+              "round": 3,
+              "reveals": "the power and location of each aura",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "overwhelmingAuraStun": {
+            "ifYouAreOf": "evil",
+            "andTheStrongestAurasPowerIsOverwhelming": true,
+            "andTheHdOrLevelOfTheSourceIs": {
+              "atLeast": "twice your character level"
+            },
+            "youAreStunnedFor": "1 round",
+            "theSpellEnds": true
+          },
+          "auraPowerTable": [
+            {
+              "creatureOrObject": "evil creature¹ (HD)",
+              "faint": "10 or lower",
+              "moderate": "11–25",
+              "strong": "26–50",
+              "overwhelming": "51 or higher"
+            },
+            {
+              "creatureOrObject": "undead (HD)",
+              "faint": "2 or lower",
+              "moderate": "3–8",
+              "strong": "9–20",
+              "overwhelming": "21 or higher"
+            },
+            {
+              "creatureOrObject": "evil outsider (HD)",
+              "faint": "1 or lower",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "cleric of an evil deity² (class levels)",
+              "faint": "1",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "evil magic item or spell (caster level)",
+              "faint": "2nd or lower",
+              "moderate": "3rd–8th",
+              "strong": "9th–20th",
+              "overwhelming": "21st or higher"
+            }
+          ],
+          "auraPowerFootnotes": {
+            "exceptFor": {
+              "undead": true,
+              "outsiders": true,
+              "whichHaveTheirOwnEntries": true
+            },
+            "someNonClericsMayRadiate": {
+              "anAuraOfEquivalentPower": true,
+              "theClassDescriptionIndicates": true
+            }
+          },
+          "multipleCategories": {
+            "theSpellIndicatesTheStrongerOfTheTwo": true
+          },
+          "lingeringAura": {
+            "afterItsOriginalSource": {
+              "spells": "dissipates",
+              "creaturesOrMagicItems": "is destroyed"
+            },
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "notDetected": {
+            "animals": true,
+            "traps": true,
+            "poisons": true,
+            "otherPotentialPerils": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "borrowedBodyNote": "the TXT prints this spell with the detect evil body verbatim; the alignment-specific machinery above is transcribed as the override paragraph states it",
+          "area": "cone-shaped emanation",
+          "beneficialItemsNote": "healing potions, antidotes, and similar beneficial items are not good, and as such this spell does not detect them",
+          "id": "detect-good:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Good"
+          }
+        }
+      ],
+      "detect-law": [
+        {
+          "operation": "alignment-detection",
+          "applicationMode": "adjudicate",
+          "detects": "the auras of lawful creatures, clerics of lawful deities, lawful spells, and lawful magic items",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of lawful creatures, clerics of lawful deities, lawful spells, and lawful magic items"
+            },
+            {
+              "round": 2,
+              "reveals": "number of auras (creatures, objects, or spells) in the area and the power of the most potent aura present"
+            },
+            {
+              "round": 3,
+              "reveals": "the power and location of each aura",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "overwhelmingAuraStun": {
+            "ifYouAreOf": "chaotic",
+            "andTheStrongestAurasPowerIsOverwhelming": true,
+            "andTheHdOrLevelOfTheSourceIs": {
+              "atLeast": "twice your character level"
+            },
+            "youAreStunnedFor": "1 round",
+            "theSpellEnds": true
+          },
+          "auraPowerTable": [
+            {
+              "creatureOrObject": "evil creature¹ (HD)",
+              "faint": "10 or lower",
+              "moderate": "11–25",
+              "strong": "26–50",
+              "overwhelming": "51 or higher"
+            },
+            {
+              "creatureOrObject": "undead (HD)",
+              "faint": "2 or lower",
+              "moderate": "3–8",
+              "strong": "9–20",
+              "overwhelming": "21 or higher"
+            },
+            {
+              "creatureOrObject": "evil outsider (HD)",
+              "faint": "1 or lower",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "cleric of an evil deity² (class levels)",
+              "faint": "1",
+              "moderate": "2–4",
+              "strong": "5–10",
+              "overwhelming": "11 or higher"
+            },
+            {
+              "creatureOrObject": "evil magic item or spell (caster level)",
+              "faint": "2nd or lower",
+              "moderate": "3rd–8th",
+              "strong": "9th–20th",
+              "overwhelming": "21st or higher"
+            }
+          ],
+          "auraPowerFootnotes": {
+            "exceptFor": {
+              "undead": true,
+              "outsiders": true,
+              "whichHaveTheirOwnEntries": true
+            },
+            "someNonClericsMayRadiate": {
+              "anAuraOfEquivalentPower": true,
+              "theClassDescriptionIndicates": true
+            }
+          },
+          "multipleCategories": {
+            "theSpellIndicatesTheStrongerOfTheTwo": true
+          },
+          "lingeringAura": {
+            "afterItsOriginalSource": {
+              "spells": "dissipates",
+              "creaturesOrMagicItems": "is destroyed"
+            },
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "notDetected": {
+            "animals": true,
+            "traps": true,
+            "poisons": true,
+            "otherPotentialPerils": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "borrowedBodyNote": "the TXT prints this spell with the detect evil body verbatim; the alignment-specific machinery above is transcribed as the override paragraph states it",
+          "area": "cone-shaped emanation",
+          "id": "detect-law:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Law"
+          }
+        }
+      ],
+      "detect-magic": [
+        {
+          "operation": "magic-detection",
+          "applicationMode": "adjudicate",
+          "detects": "magical auras",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of magical auras"
+            },
+            {
+              "round": 2,
+              "reveals": "number of different magical auras and the power of the most potent aura"
+            },
+            {
+              "round": 3,
+              "reveals": "the strength and location of each aura",
+              "inLineOfSight": {
+                "spellcraftChecks": {
+                  "oneCheckPerAura": true,
+                  "dc": {
+                    "formula": "15 + spell level",
+                    "nonspellEffect": "15 + half caster level",
+                    "determines": "the school of magic involved in each"
+                  }
+                }
+              }
+            }
+          ],
+          "auraPowerTable": [
+            {
+              "spellOrObject": "functioning spell (spell level)",
+              "faint": "3rd or lower",
+              "moderate": "4th–6th",
+              "strong": "7th–9th",
+              "overwhelming": "10th+ (deity-level)"
+            },
+            {
+              "spellOrObject": "magic item (caster level)",
+              "faint": "5th or lower",
+              "moderate": "6th–11th",
+              "strong": "12th–20th",
+              "overwhelming": "21st+ (artifact)"
+            }
+          ],
+          "multipleCategories": {
+            "theSpellIndicatesTheStrongerOfTheTwo": true
+          },
+          "distortionNote": "magical areas, multiple types of magic, or strong local magical emanations may distort or conceal weaker auras",
+          "lingeringAura": {
+            "afterItsOriginalSource": {
+              "spells": "dissipates",
+              "magicItems": "is destroyed"
+            },
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "outsidersAndElementals": {
+            "notMagicalInThemselves": true,
+            "ifSummonedTheConjurationSpellRegisters": true
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "permanency": true,
+          "id": "detect-magic:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Magic"
+          }
+        }
+      ],
+      "detect-poison": [
+        {
+          "operation": "detect-poison",
+          "applicationMode": "adjudicate",
+          "determines": {
+            "creature": true,
+            "object": true,
+            "area": true,
+            "whether": "poisoned or poisonous"
+          },
+          "exactType": {
+            "wisdomCheck": {
+              "dc": 20
+            },
+            "craftAlchemy": {
+              "dc": 20,
+              "ifTheWisdomCheckFails": true,
+              "orPriorToTheWisdomCheck": true
+            }
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "area": "one creature, one object, or a 5-ft. cube",
+          "id": "detect-poison:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Poison"
+          }
+        }
+      ],
+      "detect-scrying": [
+        {
+          "operation": "detect-scrying",
+          "applicationMode": "adjudicate",
+          "immediatelyAwareOf": {
+            "anyAttemptToObserveYou": {
+              "byMeansOf": "a divination (scrying) spell or effect"
+            }
+          },
+          "areaRadiatesFromYou": {
+            "movesAsYouMove": true
+          },
+          "youKnow": {
+            "locationOfEveryMagicalSensorWithinTheSpellsArea": true
+          },
+          "scryingOriginates": {
+            "within": {
+              "youAlsoKnowItsLocation": true
+            },
+            "outside": {
+              "opposedCasterLevelChecks": {
+                "formula": "1d20 + caster level",
+                "against": "the scrier",
+                "ifYouAtLeastMatch": {
+                  "youGet": {
+                    "aVisualImageOfTheScrier": true,
+                    "accurateSenseOf": {
+                      "direction": true,
+                      "distance": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "material": "a small piece of mirror and a miniature brass hearing trumpet",
+          "id": "detect-scrying:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Scrying"
+          }
+        }
+      ],
+      "detect-secret-doors": [
+        {
+          "operation": "portal-detection",
+          "applicationMode": "adjudicate",
+          "detects": [
+            "secret doors",
+            "compartments",
+            "caches"
+          ],
+          "only": {
+            "passagesDoorsOrOpenings": {
+              "specificallyConstructedToEscapeDetection": true
+            }
+          },
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of secret doors"
+            },
+            {
+              "round": 2,
+              "reveals": "number of secret doors and the location of each",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            },
+            {
+              "round": "each additional",
+              "reveals": "the mechanism or trigger for one particular secret portal closely examined by you"
+            }
+          ],
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "id": "detect-secret-doors:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Secret Doors"
+          }
+        }
+      ],
+      "detect-snares-and-pits": [
+        {
+          "operation": "hazard-detection",
+          "applicationMode": "adjudicate",
+          "detects": {
+            "simplePits": true,
+            "deadfalls": true,
+            "snares": true,
+            "mechanicalTrapsConstructedOfNaturalMaterials": true
+          },
+          "doesNotDetect": {
+            "complexTraps": {
+              "including": "trapdoor traps"
+            },
+            "magicTraps": {
+              "exceptFor": "those that operate by pit, deadfall, or snaring (see the spell snare)"
+            },
+            "mechanicallyComplexOnes": true,
+            "trapsRenderedSafeOrInactive": true
+          },
+          "naturalHazardsDetected": {
+            "quicksand": "a snare",
+            "sinkhole": "a pit",
+            "unsafeWallsOfNaturalRock": "a deadfall"
+          },
+          "otherPotentiallyDangerousConditionsNotRevealed": true,
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of hazards"
+            },
+            {
+              "round": 2,
+              "reveals": "number of hazards and the location of each",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            },
+            {
+              "round": "each additional",
+              "reveals": "the general type and trigger for one particular hazard closely examined by you"
+            }
+          ],
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "id": "detect-snares-and-pits:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Snares and Pits"
+          }
+        }
+      ],
+      "detect-thoughts": [
+        {
+          "operation": "thought-detection",
+          "applicationMode": "adjudicate",
+          "detects": "surface thoughts",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of thoughts (from conscious creatures with Intelligence scores of 1 or higher)"
+            },
+            {
+              "round": 2,
+              "reveals": "number of thinking minds and the Intelligence score of each",
+              "overwhelmingMind": {
+                "ifTheHighestIntelligence": {
+                  "atLeast": 26,
+                  "andAtLeast": "10 points higher than your own Intelligence score"
+                },
+                "youAreStunnedFor": "1 round",
+                "theSpellEnds": true
+              },
+              "locationLimit": {
+                "cannotDetermineLocation": {
+                  "ifYouCantSeeTheCreatures": true
+                }
+              }
+            },
+            {
+              "round": 3,
+              "reveals": "surface thoughts of any mind in the area",
+              "will": {
+                "save": {
+                  "type": "will",
+                  "mode": "negates"
+                },
+                "preventsYouFromReadingItsThoughts": true,
+                "mustCastDetectThoughtsAgain": {
+                  "forAnotherChance": true
+                }
+              },
+              "animalIntelligence": {
+                "int": "1 or 2",
+                "simpleInstinctualThoughts": {
+                  "youCanPickUp": true
+                }
+              }
+            }
+          ],
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "arcaneFocus": "a copper piece",
+          "id": "detect-thoughts:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Thoughts"
+          }
+        }
+      ],
+      "detect-undead": [
+        {
+          "operation": "undead-detection",
+          "applicationMode": "adjudicate",
+          "detects": "the aura that surrounds undead creatures",
+          "studyLadder": [
+            {
+              "round": 1,
+              "reveals": "presence or absence of undead auras"
+            },
+            {
+              "round": 2,
+              "reveals": "number of undead auras in the area and the strength of the strongest undead aura present",
+              "overwhelmingAuraStun": {
+                "ifYouAreOf": "good",
+                "andTheStrongestAurasStrengthIsOverwhelming": true,
+                "andTheCreatureHas": {
+                  "hdAtLeast": "twice your character level"
+                },
+                "youAreStunnedFor": "1 round",
+                "theSpellEnds": true
+              }
+            },
+            {
+              "round": 3,
+              "reveals": "the strength and location of each undead aura",
+              "outOfLineOfSight": {
+                "directionOnly": true
+              }
+            }
+          ],
+          "auraStrengthTable": [
+            {
+              "hd": "1 or lower",
+              "strength": "Faint"
+            },
+            {
+              "hd": "2–4",
+              "strength": "Moderate"
+            },
+            {
+              "hd": "5–10",
+              "strength": "Strong"
+            },
+            {
+              "hd": "11 or higher",
+              "strength": "Overwhelming"
+            }
+          ],
+          "lingeringAura": {
+            "afterItsOriginalSource": "is destroyed",
+            "indicates": "an aura strength of dim (even weaker than a faint aura)",
+            "originalStrengthDuration": [
+              {
+                "strength": "Faint",
+                "duration": "1d6 rounds"
+              },
+              {
+                "strength": "Moderate",
+                "duration": "1d6 minutes"
+              },
+              {
+                "strength": "Strong",
+                "duration": "1d6x10 minutes"
+              },
+              {
+                "strength": "Overwhelming",
+                "duration": "1d6 days"
+              }
+            ]
+          },
+          "eachRound": {
+            "turnToANewArea": true
+          },
+          "penetratesBarriers": {
+            "blockedBy": [
+              "1 foot of stone",
+              "1 inch of common metal",
+              "a thin sheet of lead",
+              "3 feet of wood or dirt"
+            ]
+          },
+          "material": "a bit of earth from a grave",
+          "id": "detect-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Detect Undead"
+          }
+        }
+      ],
+      "locate-creature": [
+        {
+          "operation": "direction-sensing",
+          "applicationMode": "adjudicate",
+          "overrideNote": "the printed block carries locate object’s body verbatim; the override paragraph is the operative text",
+          "locates": "a known or familiar creature",
+          "youSlowlyTurn": {
+            "senseWhenFacing": {
+              "theDirectionOfTheCreature": true,
+              "providedWithinRange": true
+            }
+          },
+          "youAlsoKnow": {
+            "whichDirectionTheCreatureIsMoving": {
+              "ifAny": true
+            }
+          },
+          "canLocate": {
+            "aCreatureOfASpecificKind": true,
+            "aSpecificCreatureKnownToYou": true
+          },
+          "cannot": {
+            "findACreatureOfACertainType": {
+              "toFindAKind": {
+                "mustHaveSeenUpClose": {
+                  "within30Ft": true,
+                  "atLeastOnce": true
+                }
+              }
+            },
+            "detectObjects": true
+          },
+          "blockedBy": "running water",
+          "fooledBy": [
+            "mislead",
+            "nondetection",
+            "polymorph spells"
+          ],
+          "material": "a bit of fur from a bloodhound",
+          "id": "locate-creature:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Locate Creature"
+          }
+        }
+      ],
+      "locate-object": [
+        {
+          "operation": "direction-sensing",
+          "applicationMode": "adjudicate",
+          "senses": "the direction of a well-known or clearly visualized object",
+          "generalItems": {
+            "locateTheNearestOfItsKind": {
+              "ifMoreThanOneIsWithinRange": true
+            }
+          },
+          "specificItem": {
+            "requires": {
+              "aSpecificAndAccurateMentalImage": true,
+              "ifNotCloseEnough": {
+                "theSpellFails": true
+              }
+            }
+          },
+          "uniqueItems": {
+            "cannotBeSpecified": {
+              "unlessYouHaveObserved": {
+                "thatParticularItemFirsthand": true,
+                "notThroughDivination": true
+              }
+            }
+          },
+          "blockedBy": "even a thin sheet of lead",
+          "creaturesCannotBeFound": true,
+          "fooledBy": "polymorph any object",
+          "arcaneFocus": "a forked twig",
+          "id": "locate-object:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Locate Object"
+          }
+        }
+      ],
+      "arcane-eye": [
+        {
+          "operation": "scrying-sensor",
+          "applicationMode": "adjudicate",
+          "creates": "an invisible magical sensor that sends you visual information",
+          "createAt": {
+            "anyPointYouCanSee": true,
+            "canThenTravel": {
+              "outsideYourLineOfSight": true,
+              "withoutHindrance": true
+            }
+          },
+          "speed": {
+            "viewingAhead": {
+              "ftPerRound": 30,
+              "ftPerMinute": 300,
+              "asIf": "primarily looking at the floor"
+            },
+            "examiningCeilingAndWalls": {
+              "ftPerRound": 10,
+              "ftPerMinute": 100
+            }
+          },
+          "seesExactlyAsYouWould": {
+            "ifYouWereThere": true
+          },
+          "travel": {
+            "anyDirection": {
+              "forTheDuration": true
+            },
+            "solidBarriersBlock": true,
+            "canPassThrough": {
+              "holeAsSmallAs": "1 inch in diameter"
+            }
+          },
+          "cantEnterAnotherPlaneOfExistence": {
+            "evenThrough": {
+              "aGateOrSimilarMagicalPortal": true
+            }
+          },
+          "concentration": {
+            "required": true,
+            "ifYouDoNot": {
+              "theEyeIsInert": {
+                "untilYouAgainConcentrate": true
+              }
+            }
+          },
+          "material": "a bit of bat fur",
+          "id": "arcane-eye:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Arcane Eye"
+          }
+        }
+      ],
+      "clairaudience-clairvoyance": [
+        {
+          "operation": "scrying-sensor",
+          "applicationMode": "adjudicate",
+          "creates": {
+            "anInvisibleMagicalSensor": {
+              "atASpecificLocation": true,
+              "enablesYouTo": {
+                "hearOrSee": "your choice",
+                "almostAsIfYouWereThere": true
+              }
+            }
+          },
+          "locale": {
+            "mustBeKnown": {
+              "aPlaceFamiliarToYouOrAnObviousOne": true
+            },
+            "noLineOfSightOrLineOfEffectNeeded": true
+          },
+          "sensor": {
+            "doesntMove": true,
+            "youCanRotateIt": {
+              "inAllDirections": true
+            }
+          },
+          "enhancedSenses": {
+            "unlikeOtherScryingSpells": {
+              "doesNotAllow": {
+                "magicallyOrSupernaturallyEnhancedSenses": {
+                  "toWorkThroughIt": true
+                }
+              }
+            }
+          },
+          "lighting": {
+            "magicallyDark": {
+              "youSeeNothing": true
+            },
+            "naturallyPitchBlack": {
+              "youCanSee": {
+                "radiusFt": 10,
+                "around": "the center of the spell’s effect"
+              }
+            }
+          },
+          "planeLimit": {
+            "onlyOnThePlane": {
+              "youAreCurrentlyOccupying": true
+            }
+          },
+          "arcaneFocus": "a small horn (for hearing) or a glass eye (for seeing)",
+          "id": "clairaudience-clairvoyance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Clairaudience/Clairvoyance"
+          }
+        }
+      ],
+      "discern-location": [
+        {
+          "operation": "absolute-location",
+          "applicationMode": "adjudicate",
+          "among": {
+            "theMostPowerfulMeansOfLocating": {
+              "creatures": true,
+              "objects": true
+            }
+          },
+          "nothingShortOf": [
+            "a mind blank spell",
+            "the direct intervention of a deity"
+          ],
+          "circumvents": {
+            "normalMeansOfProtectionFromScryingOrLocation": true
+          },
+          "reveals": {
+            "theNameOfTheCreaturesOrObjectsLocation": {
+              "including": [
+                "place, name, business name, building name, or the like",
+                "community",
+                "county (or similar political division)",
+                "country",
+                "continent",
+                "the plane of existence where the target lies"
+              ]
+            }
+          },
+          "requirements": {
+            "toFindACreature": {
+              "mustHaveSeen": {
+                "theCreature": true
+              },
+              "orHave": {
+                "someItemThatOnceBelongedToIt": true
+              }
+            },
+            "toFindAnObject": {
+              "mustHaveTouchedIt": {
+                "atLeastOnce": true
+              }
+            }
+          },
+          "id": "discern-location:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Discern Location"
+          }
+        }
+      ],
+      "find-the-path": [
+        {
+          "operation": "pathfinding",
+          "applicationMode": "adjudicate",
+          "recipient": {
+            "canFind": {
+              "theShortestMostDirectPhysicalRoute": {
+                "toASpecifiedDestination": true,
+                "beIt": {
+                  "theWayInto": true,
+                  "orOutOf": "a locale"
+                }
+              }
+            }
+          },
+          "locale": {
+            "canBe": [
+              "outdoors",
+              "underground",
+              "inside a maze spell"
+            ],
+            "worksWithRespectTo": {
+              "locations": true,
+              "notObjects": {
+                "objectsOrCreaturesAtALocale": true
+              }
+            },
+            "mustBeOn": {
+              "theSamePlane": {
+                "asYouAreAtTheTimeOfCasting": true
+              }
+            }
+          },
+          "enables": {
+            "senseTheCorrectDirection": {
+              "thatWillEventuallyLeadTo": {
+                "itsDestination": true
+              },
+              "indicating": {
+                "atAppropriateTimes": {
+                  "theExactPathToFollow": {
+                    "orPhysicalActionsToTake": true
+                  }
+                }
+              }
+            },
+            "example": "the spell enables the subject to sense trip wires or the proper word to bypass a glyph of warding"
+          },
+          "endsWhen": {
+            "theDestinationIsReached": true,
+            "orTheDurationExpires": {
+              "whicheverComesFirst": true
+            }
+          },
+          "maze": {
+            "canRemove": {
+              "theSubjectAndItsCompanions": {
+                "fromTheEffectOfAMazeSpell": {
+                  "inASingleRound": true
+                }
+              }
+            }
+          },
+          "keyedTo": {
+            "theRecipient": {
+              "notItsCompanions": true,
+              "doesNot": {
+                "predictOrAllowFor": {
+                  "theActionsOfCreatures": {
+                    "includingGuardians": true
+                  }
+                }
+              }
+            }
+          },
+          "focus": "a set of divination counters of the sort you favor",
+          "savingThrow": "None or Will negates (harmless)",
+          "spellResistance": false,
+          "spellResistanceNote": "Yes (harmless) for the touched-creature target",
+          "id": "find-the-path:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Find the Path"
+          }
+        }
+      ],
+      "find-traps": [
+        {
+          "operation": "find-traps",
+          "applicationMode": "adjudicate",
+          "intuitiveInsightInto": {
+            "theWorkingsOfTraps": true
+          },
+          "canUse": {
+            "theSearchSkill": {
+              "toDetectTraps": {
+                "justAsARogueCan": true
+              }
+            }
+          },
+          "insightBonus": {
+            "onSearchChecksToFindTraps": true,
+            "equal": {
+              "oneHalfYourCasterLevel": {
+                "maximum": 10
+              }
+            },
+            "whileTheSpellIsInEffect": true
+          },
+          "grants": {
+            "noAbilityTo": {
+              "disableTheTrapsYouMayFind": true
+            }
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "find-traps:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Find Traps"
+          }
+        }
+      ],
+      "know-direction": [
+        {
+          "operation": "know-direction",
+          "applicationMode": "adjudicate",
+          "instantlyKnow": {
+            "theDirectionOfNorth": {
+              "fromYourCurrentPosition": true
+            }
+          },
+          "effective": {
+            "inAnyEnvironment": {
+              "inWhich": "north exists"
+            },
+            "mayNotWork": {
+              "inExtraplanarSettings": true
+            }
+          },
+          "correctAt": {
+            "theMomentOfCasting": true
+          },
+          "youCanGetLostAgain": {
+            "withinMoments": {
+              "ifYouDontFind": {
+                "someExternalReferencePoint": {
+                  "toHelpYouKeepTrackOfDirection": true
+                }
+              }
+            }
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "know-direction:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Know Direction"
+          }
+        }
+      ],
+      "scrying-greater": [
+        {
+          "operation": "scrying-sensor",
+          "applicationMode": "adjudicate",
+          "seeAndHear": {
+            "someCreature": {
+              "mayBeAtAnyDistance": true
+            }
+          },
+          "subject": {
+            "will": {
+              "save": {
+                "type": "will",
+                "mode": "negates"
+              },
+              "onSuccess": {
+                "theScryingAttemptSimplyFails": true
+              }
+            },
+            "otherPlane": {
+              "saveBonus": 5
+            }
+          },
+          "saveModifiers": {
+            "knowledge": {
+              "none": {
+                "modifier": 10,
+                "note": "you must have some sort of connection to a creature you have no knowledge of"
+              },
+              "secondhand": {
+                "youHaveHeardOfTheSubject": true,
+                "modifier": 5
+              },
+              "firsthand": {
+                "youHaveMetTheSubject": true,
+                "modifier": 0
+              },
+              "familiar": {
+                "youKnowTheSubjectWell": true,
+                "modifier": -5
+              }
+            },
+            "connection": {
+              "likenessOrPicture": -2,
+              "possessionOrGarment": -4,
+              "bodyPartLockOfHairBitOfNailEtc": -10
+            }
+          },
+          "onFailedSave": {
+            "seeAndHear": {
+              "theSubject": true,
+              "immediateSurroundings": {
+                "approximately": "10 feet in all directions"
+              }
+            },
+            "subjectMoves": {
+              "sensorFollows": {
+                "speedUpToFt": 150
+              }
+            }
+          },
+          "sensorAcuity": {
+            "fullVisualAcuity": {
+              "includingAnyMagicalEffects": true
+            }
+          },
+          "spellsThroughSensor": {
+            "chance": {
+              "perCasterLevel": "5%",
+              "spells": [
+                "detect chaos",
+                "detect evil",
+                "detect good",
+                "detect law",
+                "detect magic",
+                "message"
+              ]
+            }
+          },
+          "onSuccessfulSave": {
+            "cannotAttempt": {
+              "toScryOnThatSubject": {
+                "againForAtLeast": "24 hours"
+              }
+            }
+          },
+          "antiScrierActions": {
+            "eligibility": {
+              "youAreTheSubject": {
+                "andHave": {
+                  "theScryingSpell": {
+                    "onYourClassSpellList": {
+                      "thoughNeedNotBeAmongYourSpellsKnown": true
+                    }
+                  }
+                }
+              }
+            },
+            "via": {
+              "casterLevelCheck": {
+                "against": "the DCs given",
+                "add": {
+                  "anyBonusesToYourScryingCasterLevel": true
+                }
+              }
+            },
+            "tasks": {
+              "learnScryer": {
+                "dc": 30,
+                "determine": {
+                  "intelligenceCheck": {
+                    "dc": 20
+                  }
+                },
+                "success": {
+                  "youLearn": {
+                    "name": true,
+                    "race": true,
+                    "location": true
+                  }
+                }
+              },
+              "returnScrying": {
+                "dc": 50,
+                "allows": {
+                  "spyOnTheScryingBeing": {
+                    "asIfYouHadCast": "a scrying spell upon that person",
+                    "detectableByYourTarget": {
+                      "asNormal": true
+                    }
+                  }
+                }
+              },
+              "breakScrying": {
+                "dc": "opposed caster level check",
+                "yourCasterLevelMustBe": {
+                  "atLeast": "21st"
+                },
+                "onSuccess": {
+                  "theScryingEnds": true,
+                  "scryerMayNotTargetYouWith": {
+                    "aDivinationScryingSpellOrEffect": {
+                      "lasting": "a number of hours equal to your Intelligence modifier (minimum 1)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "material": "the eye of a hawk, an eagle, or a roc, plus nitric acid, copper, and zinc",
+          "foci": {
+            "wizardSorcererOrBard": "a mirror of finely wrought and highly polished silver costing not less than 1,000 gp (at least 2 feet by 4 feet)",
+            "cleric": "a holy water font costing not less than 100 gp",
+            "druid": "a natural pool of water"
+          },
+          "id": "scrying-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Scrying, Greater"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -240961,7 +242694,7 @@
                 "line": 117
               },
               "spellId": "detect-secret-doors",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "locate-object": {
               "name": "Locate object",
@@ -240971,7 +242704,7 @@
                 "line": 118
               },
               "spellId": "locate-object",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "tongues": {
               "name": "Tongues",
@@ -240991,7 +242724,7 @@
                 "line": 120
               },
               "spellId": "locate-creature",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "prying-eyes": {
               "name": "Prying eyes",
@@ -378985,6 +380718,1447 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1": {
+        "title": "Detect animals or plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/mustThinkOfAKind": {
+        "title": "Must think of akind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/mustThinkOfAKind"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/conditionCategories": {
+        "title": "Condition categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/conditionCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-animals-or-plants/detect-animals-or-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-animals-or-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1": {
+        "title": "Detect chaos:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-chaos/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/overwhelmingAuraStun": {
+        "title": "Overwhelming aura stun",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/overwhelmingAuraStun"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs": {
+        "title": "And the hd or level of the source is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/auraPowerFootnotes": {
+        "title": "Aura power footnotes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/auraPowerFootnotes"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/auraPowerFootnotes/exceptFor": {
+        "title": "Except for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/auraPowerFootnotes/exceptFor"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/auraPowerFootnotes/someNonClericsMayRadiate": {
+        "title": "Some non clerics may radiate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/auraPowerFootnotes/someNonClericsMayRadiate"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/lingeringAura/afterItsOriginalSource": {
+        "title": "After its original source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/lingeringAura/afterItsOriginalSource"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/notDetected": {
+        "title": "Not detected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/notDetected"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-chaos/detect-chaos:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-chaos/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1": {
+        "title": "Detect evil:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-evil/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/overwhelmingAuraStun": {
+        "title": "Overwhelming aura stun",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/overwhelmingAuraStun"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs": {
+        "title": "And the hd or level of the source is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/auraPowerFootnotes": {
+        "title": "Aura power footnotes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/auraPowerFootnotes"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/auraPowerFootnotes/exceptFor": {
+        "title": "Except for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/auraPowerFootnotes/exceptFor"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/auraPowerFootnotes/someNonClericsMayRadiate": {
+        "title": "Some non clerics may radiate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/auraPowerFootnotes/someNonClericsMayRadiate"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/lingeringAura/afterItsOriginalSource": {
+        "title": "After its original source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/lingeringAura/afterItsOriginalSource"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/notDetected": {
+        "title": "Not detected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/notDetected"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-evil/detect-evil:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-evil/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1": {
+        "title": "Detect good:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-good/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/overwhelmingAuraStun": {
+        "title": "Overwhelming aura stun",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/overwhelmingAuraStun"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs": {
+        "title": "And the hd or level of the source is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/auraPowerFootnotes": {
+        "title": "Aura power footnotes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/auraPowerFootnotes"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/auraPowerFootnotes/exceptFor": {
+        "title": "Except for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/auraPowerFootnotes/exceptFor"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/auraPowerFootnotes/someNonClericsMayRadiate": {
+        "title": "Some non clerics may radiate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/auraPowerFootnotes/someNonClericsMayRadiate"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/lingeringAura/afterItsOriginalSource": {
+        "title": "After its original source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/lingeringAura/afterItsOriginalSource"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/notDetected": {
+        "title": "Not detected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/notDetected"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-good/detect-good:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-good/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1": {
+        "title": "Detect law:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-law/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/overwhelmingAuraStun": {
+        "title": "Overwhelming aura stun",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/overwhelmingAuraStun"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs": {
+        "title": "And the hd or level of the source is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/overwhelmingAuraStun/andTheHdOrLevelOfTheSourceIs"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/auraPowerFootnotes": {
+        "title": "Aura power footnotes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/auraPowerFootnotes"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/auraPowerFootnotes/exceptFor": {
+        "title": "Except for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/auraPowerFootnotes/exceptFor"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/auraPowerFootnotes/someNonClericsMayRadiate": {
+        "title": "Some non clerics may radiate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/auraPowerFootnotes/someNonClericsMayRadiate"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/lingeringAura/afterItsOriginalSource": {
+        "title": "After its original source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/lingeringAura/afterItsOriginalSource"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/notDetected": {
+        "title": "Not detected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/notDetected"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-law/detect-law:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-law/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1": {
+        "title": "Detect magic:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-magic/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/multipleCategories": {
+        "title": "Multiple categories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/multipleCategories"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/lingeringAura/afterItsOriginalSource": {
+        "title": "After its original source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/lingeringAura/afterItsOriginalSource"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/outsidersAndElementals": {
+        "title": "Outsiders and elementals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/outsidersAndElementals"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-magic/detect-magic:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-magic/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1": {
+        "title": "Detect poison:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-poison/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/determines": {
+        "title": "Determines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/determines"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/exactType": {
+        "title": "Exact type",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/exactType"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/exactType/wisdomCheck": {
+        "title": "Wisdom check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/exactType/wisdomCheck"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/exactType/craftAlchemy": {
+        "title": "Craft alchemy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/exactType/craftAlchemy"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-poison/detect-poison:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-poison/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1": {
+        "title": "Detect scrying:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-scrying/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/immediatelyAwareOf": {
+        "title": "Immediately aware of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/immediatelyAwareOf"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/immediatelyAwareOf/anyAttemptToObserveYou": {
+        "title": "Any attempt to observe you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/immediatelyAwareOf/anyAttemptToObserveYou"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/areaRadiatesFromYou": {
+        "title": "Area radiates from you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/areaRadiatesFromYou"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/youKnow"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates": {
+        "title": "Scrying originates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/within"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/outside": {
+        "title": "Outside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/outside"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/outside/opposedCasterLevelChecks": {
+        "title": "Opposed caster level checks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/outside/opposedCasterLevelChecks"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch": {
+        "title": "If you at least match",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch/youGet": {
+        "title": "You get",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch/youGet"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch/youGet/accurateSenseOf": {
+        "title": "Accurate sense of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/scryingOriginates/outside/opposedCasterLevelChecks/ifYouAtLeastMatch/youGet/accurateSenseOf"
+      },
+      "effects.spellEffectsBySpellId/detect-scrying/detect-scrying:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-scrying/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1": {
+        "title": "Detect secret doors:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1/only": {
+        "title": "Only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/only"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1/only/passagesDoorsOrOpenings": {
+        "title": "Passages doors or openings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/only/passagesDoorsOrOpenings"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-secret-doors/detect-secret-doors:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-secret-doors/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1": {
+        "title": "Detect snares and pits:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/detects": {
+        "title": "Detects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/detects"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/doesNotDetect": {
+        "title": "Does not detect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/doesNotDetect"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/doesNotDetect/complexTraps": {
+        "title": "Complex traps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/doesNotDetect/complexTraps"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/doesNotDetect/magicTraps": {
+        "title": "Magic traps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/doesNotDetect/magicTraps"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/naturalHazardsDetected": {
+        "title": "Natural hazards detected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/naturalHazardsDetected"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-snares-and-pits/detect-snares-and-pits:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-snares-and-pits/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-thoughts/detect-thoughts:1": {
+        "title": "Detect thoughts:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-thoughts/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-thoughts/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-thoughts/detect-thoughts:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-thoughts/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-thoughts/detect-thoughts:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-thoughts/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-thoughts/detect-thoughts:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-thoughts/0/duration"
+      },
+      "effects.spellEffectsBySpellId/detect-undead/detect-undead:1": {
+        "title": "Detect undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/detect-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/detect-undead/detect-undead:1/lingeringAura": {
+        "title": "Lingering aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-undead/0/lingeringAura"
+      },
+      "effects.spellEffectsBySpellId/detect-undead/detect-undead:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-undead/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/detect-undead/detect-undead:1/penetratesBarriers": {
+        "title": "Penetrates barriers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-undead/0/penetratesBarriers"
+      },
+      "effects.spellEffectsBySpellId/detect-undead/detect-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/detect-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1": {
+        "title": "Locate creature:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/locate-creature/0/source"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/youSlowlyTurn": {
+        "title": "You slowly turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/youSlowlyTurn"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/youSlowlyTurn/senseWhenFacing": {
+        "title": "Sense when facing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/youSlowlyTurn/senseWhenFacing"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/youAlsoKnow": {
+        "title": "You also know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/youAlsoKnow"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/youAlsoKnow/whichDirectionTheCreatureIsMoving": {
+        "title": "Which direction the creature is moving",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/youAlsoKnow/whichDirectionTheCreatureIsMoving"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/canLocate": {
+        "title": "Can locate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/canLocate"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/cannot/findACreatureOfACertainType": {
+        "title": "Find acreature of acertain type",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/cannot/findACreatureOfACertainType"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/cannot/findACreatureOfACertainType/toFindAKind": {
+        "title": "To find akind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/cannot/findACreatureOfACertainType/toFindAKind"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/cannot/findACreatureOfACertainType/toFindAKind/mustHaveSeenUpClose": {
+        "title": "Must have seen up close",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/cannot/findACreatureOfACertainType/toFindAKind/mustHaveSeenUpClose"
+      },
+      "effects.spellEffectsBySpellId/locate-creature/locate-creature:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-creature/0/duration"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1": {
+        "title": "Locate object:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/locate-object/0/source"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/generalItems": {
+        "title": "General items",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/generalItems"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/generalItems/locateTheNearestOfItsKind": {
+        "title": "Locate the nearest of its kind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/generalItems/locateTheNearestOfItsKind"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/specificItem": {
+        "title": "Specific item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/specificItem"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/specificItem/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/specificItem/requires"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/specificItem/requires/ifNotCloseEnough": {
+        "title": "If not close enough",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/specificItem/requires/ifNotCloseEnough"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/uniqueItems": {
+        "title": "Unique items",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/uniqueItems"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/uniqueItems/cannotBeSpecified": {
+        "title": "Cannot be specified",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/uniqueItems/cannotBeSpecified"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/uniqueItems/cannotBeSpecified/unlessYouHaveObserved": {
+        "title": "Unless you have observed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/uniqueItems/cannotBeSpecified/unlessYouHaveObserved"
+      },
+      "effects.spellEffectsBySpellId/locate-object/locate-object:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/locate-object/0/duration"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1": {
+        "title": "Arcane eye:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/arcane-eye/0/source"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/createAt": {
+        "title": "Create at",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/createAt"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/createAt/canThenTravel": {
+        "title": "Can then travel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/createAt/canThenTravel"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/speed": {
+        "title": "Speed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/speed"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/speed/viewingAhead": {
+        "title": "Viewing ahead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/speed/viewingAhead"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/speed/examiningCeilingAndWalls": {
+        "title": "Examining ceiling and walls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/speed/examiningCeilingAndWalls"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/seesExactlyAsYouWould": {
+        "title": "Sees exactly as you would",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/seesExactlyAsYouWould"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/travel": {
+        "title": "Travel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/travel"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/travel/anyDirection": {
+        "title": "Any direction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/travel/anyDirection"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/travel/canPassThrough": {
+        "title": "Can pass through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/travel/canPassThrough"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/cantEnterAnotherPlaneOfExistence": {
+        "title": "Cant enter another plane of existence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/cantEnterAnotherPlaneOfExistence"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/cantEnterAnotherPlaneOfExistence/evenThrough": {
+        "title": "Even through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/cantEnterAnotherPlaneOfExistence/evenThrough"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/concentration": {
+        "title": "Concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/concentration"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/concentration/ifYouDoNot": {
+        "title": "If you do not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/concentration/ifYouDoNot"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/concentration/ifYouDoNot/theEyeIsInert": {
+        "title": "The eye is inert",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/concentration/ifYouDoNot/theEyeIsInert"
+      },
+      "effects.spellEffectsBySpellId/arcane-eye/arcane-eye:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-eye/0/duration"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1": {
+        "title": "Clairaudience clairvoyance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/source"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/creates"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/creates/anInvisibleMagicalSensor": {
+        "title": "An invisible magical sensor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/creates/anInvisibleMagicalSensor"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/creates/anInvisibleMagicalSensor/enablesYouTo": {
+        "title": "Enables you to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/creates/anInvisibleMagicalSensor/enablesYouTo"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/locale": {
+        "title": "Locale",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/locale"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/locale/mustBeKnown": {
+        "title": "Must be known",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/locale/mustBeKnown"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/sensor": {
+        "title": "Sensor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/sensor"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/sensor/youCanRotateIt": {
+        "title": "You can rotate it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/sensor/youCanRotateIt"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/enhancedSenses": {
+        "title": "Enhanced senses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/enhancedSenses"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/enhancedSenses/unlikeOtherScryingSpells": {
+        "title": "Unlike other scrying spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/enhancedSenses/unlikeOtherScryingSpells"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/enhancedSenses/unlikeOtherScryingSpells/doesNotAllow": {
+        "title": "Does not allow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/enhancedSenses/unlikeOtherScryingSpells/doesNotAllow"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/enhancedSenses/unlikeOtherScryingSpells/doesNotAllow/magicallyOrSupernaturallyEnhancedSenses": {
+        "title": "Magically or supernaturally enhanced senses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/enhancedSenses/unlikeOtherScryingSpells/doesNotAllow/magicallyOrSupernaturallyEnhancedSenses"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/lighting": {
+        "title": "Lighting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/lighting"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/lighting/magicallyDark": {
+        "title": "Magically dark",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/lighting/magicallyDark"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/lighting/naturallyPitchBlack": {
+        "title": "Naturally pitch black",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/lighting/naturallyPitchBlack"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/lighting/naturallyPitchBlack/youCanSee": {
+        "title": "You can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/lighting/naturallyPitchBlack/youCanSee"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/planeLimit": {
+        "title": "Plane limit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/planeLimit"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/planeLimit/onlyOnThePlane": {
+        "title": "Only on the plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/planeLimit/onlyOnThePlane"
+      },
+      "effects.spellEffectsBySpellId/clairaudience-clairvoyance/clairaudience-clairvoyance:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clairaudience-clairvoyance/0/duration"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1": {
+        "title": "Discern location:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/discern-location/0/source"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/among": {
+        "title": "Among",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/among"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/among/theMostPowerfulMeansOfLocating": {
+        "title": "The most powerful means of locating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/among/theMostPowerfulMeansOfLocating"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/circumvents": {
+        "title": "Circumvents",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/circumvents"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/reveals": {
+        "title": "Reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/reveals"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/reveals/theNameOfTheCreaturesOrObjectsLocation": {
+        "title": "The name of the creatures or objects location",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/reveals/theNameOfTheCreaturesOrObjectsLocation"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements": {
+        "title": "Requirements",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements/toFindACreature": {
+        "title": "To find acreature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements/toFindACreature"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements/toFindACreature/mustHaveSeen": {
+        "title": "Must have seen",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements/toFindACreature/mustHaveSeen"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements/toFindACreature/orHave": {
+        "title": "Or have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements/toFindACreature/orHave"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements/toFindAnObject": {
+        "title": "To find an object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements/toFindAnObject"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/requirements/toFindAnObject/mustHaveTouchedIt": {
+        "title": "Must have touched it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/requirements/toFindAnObject/mustHaveTouchedIt"
+      },
+      "effects.spellEffectsBySpellId/discern-location/discern-location:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-location/0/duration"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1": {
+        "title": "Find the path:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/find-the-path/0/source"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/recipient": {
+        "title": "Recipient",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/recipient"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/recipient/canFind": {
+        "title": "Can find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/recipient/canFind"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/recipient/canFind/theShortestMostDirectPhysicalRoute": {
+        "title": "The shortest most direct physical route",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/recipient/canFind/theShortestMostDirectPhysicalRoute"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/recipient/canFind/theShortestMostDirectPhysicalRoute/beIt": {
+        "title": "Be it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/recipient/canFind/theShortestMostDirectPhysicalRoute/beIt"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/locale": {
+        "title": "Locale",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/locale"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/locale/worksWithRespectTo": {
+        "title": "Works with respect to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/locale/worksWithRespectTo"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/locale/worksWithRespectTo/notObjects": {
+        "title": "Not objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/locale/worksWithRespectTo/notObjects"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/locale/mustBeOn": {
+        "title": "Must be on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/locale/mustBeOn"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/locale/mustBeOn/theSamePlane": {
+        "title": "The same plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/locale/mustBeOn/theSamePlane"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables": {
+        "title": "Enables",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables/senseTheCorrectDirection": {
+        "title": "Sense the correct direction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables/senseTheCorrectDirection"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables/senseTheCorrectDirection/thatWillEventuallyLeadTo": {
+        "title": "That will eventually lead to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables/senseTheCorrectDirection/thatWillEventuallyLeadTo"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables/senseTheCorrectDirection/indicating": {
+        "title": "Indicating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables/senseTheCorrectDirection/indicating"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables/senseTheCorrectDirection/indicating/atAppropriateTimes": {
+        "title": "At appropriate times",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables/senseTheCorrectDirection/indicating/atAppropriateTimes"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/enables/senseTheCorrectDirection/indicating/atAppropriateTimes/theExactPathToFollow": {
+        "title": "The exact path to follow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/enables/senseTheCorrectDirection/indicating/atAppropriateTimes/theExactPathToFollow"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/endsWhen": {
+        "title": "Ends when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/endsWhen"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/endsWhen/orTheDurationExpires": {
+        "title": "Or the duration expires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/endsWhen/orTheDurationExpires"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/maze": {
+        "title": "Maze",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/maze"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/maze/canRemove": {
+        "title": "Can remove",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/maze/canRemove"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/maze/canRemove/theSubjectAndItsCompanions": {
+        "title": "The subject and its companions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/maze/canRemove/theSubjectAndItsCompanions"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/maze/canRemove/theSubjectAndItsCompanions/fromTheEffectOfAMazeSpell": {
+        "title": "From the effect of amaze spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/maze/canRemove/theSubjectAndItsCompanions/fromTheEffectOfAMazeSpell"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/keyedTo": {
+        "title": "Keyed to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/keyedTo"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/keyedTo/theRecipient": {
+        "title": "The recipient",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/keyedTo/theRecipient"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/keyedTo/theRecipient/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/keyedTo/theRecipient/doesNot"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/keyedTo/theRecipient/doesNot/predictOrAllowFor": {
+        "title": "Predict or allow for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/keyedTo/theRecipient/doesNot/predictOrAllowFor"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/keyedTo/theRecipient/doesNot/predictOrAllowFor/theActionsOfCreatures": {
+        "title": "The actions of creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/keyedTo/theRecipient/doesNot/predictOrAllowFor/theActionsOfCreatures"
+      },
+      "effects.spellEffectsBySpellId/find-the-path/find-the-path:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-the-path/0/duration"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1": {
+        "title": "Find traps:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/find-traps/0/source"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/intuitiveInsightInto": {
+        "title": "Intuitive insight into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/intuitiveInsightInto"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/canUse": {
+        "title": "Can use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/canUse"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/canUse/theSearchSkill": {
+        "title": "The search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/canUse/theSearchSkill"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/canUse/theSearchSkill/toDetectTraps": {
+        "title": "To detect traps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/canUse/theSearchSkill/toDetectTraps"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/insightBonus": {
+        "title": "Insight bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/insightBonus"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/insightBonus/equal": {
+        "title": "Equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/insightBonus/equal"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/insightBonus/equal/oneHalfYourCasterLevel": {
+        "title": "One half your caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/insightBonus/equal/oneHalfYourCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/grants"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/grants/noAbilityTo": {
+        "title": "No ability to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/grants/noAbilityTo"
+      },
+      "effects.spellEffectsBySpellId/find-traps/find-traps:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/find-traps/0/duration"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1": {
+        "title": "Know direction:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/know-direction/0/source"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/instantlyKnow": {
+        "title": "Instantly know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/instantlyKnow"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/instantlyKnow/theDirectionOfNorth": {
+        "title": "The direction of north",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/instantlyKnow/theDirectionOfNorth"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/effective": {
+        "title": "Effective",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/effective"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/effective/inAnyEnvironment": {
+        "title": "In any environment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/effective/inAnyEnvironment"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/effective/mayNotWork": {
+        "title": "May not work",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/effective/mayNotWork"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/correctAt": {
+        "title": "Correct at",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/correctAt"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/youCanGetLostAgain": {
+        "title": "You can get lost again",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/youCanGetLostAgain"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/youCanGetLostAgain/withinMoments": {
+        "title": "Within moments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/youCanGetLostAgain/withinMoments"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/youCanGetLostAgain/withinMoments/ifYouDontFind": {
+        "title": "If you dont find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/youCanGetLostAgain/withinMoments/ifYouDontFind"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/youCanGetLostAgain/withinMoments/ifYouDontFind/someExternalReferencePoint": {
+        "title": "Some external reference point",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/youCanGetLostAgain/withinMoments/ifYouDontFind/someExternalReferencePoint"
+      },
+      "effects.spellEffectsBySpellId/know-direction/know-direction:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/know-direction/0/duration"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1": {
+        "title": "Scrying greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/scrying-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/seeAndHear": {
+        "title": "See and hear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/seeAndHear"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/seeAndHear/someCreature": {
+        "title": "Some creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/seeAndHear/someCreature"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/subject": {
+        "title": "Subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/subject"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/subject/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/subject/will"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/subject/will/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/subject/will/save"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/subject/will/onSuccess": {
+        "title": "On success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/subject/will/onSuccess"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/subject/otherPlane": {
+        "title": "Other plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/subject/otherPlane"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers": {
+        "title": "Save modifiers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/knowledge": {
+        "title": "Knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/knowledge"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/knowledge/none": {
+        "title": "None",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/knowledge/none"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/knowledge/secondhand": {
+        "title": "Secondhand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/knowledge/secondhand"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/knowledge/firsthand": {
+        "title": "Firsthand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/knowledge/firsthand"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/knowledge/familiar": {
+        "title": "Familiar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/knowledge/familiar"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/saveModifiers/connection": {
+        "title": "Connection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/saveModifiers/connection"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onFailedSave": {
+        "title": "On failed save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onFailedSave"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onFailedSave/seeAndHear": {
+        "title": "See and hear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onFailedSave/seeAndHear"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onFailedSave/seeAndHear/immediateSurroundings": {
+        "title": "Immediate surroundings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onFailedSave/seeAndHear/immediateSurroundings"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onFailedSave/subjectMoves": {
+        "title": "Subject moves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onFailedSave/subjectMoves"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onFailedSave/subjectMoves/sensorFollows": {
+        "title": "Sensor follows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onFailedSave/subjectMoves/sensorFollows"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/sensorAcuity": {
+        "title": "Sensor acuity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/sensorAcuity"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/sensorAcuity/fullVisualAcuity": {
+        "title": "Full visual acuity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/sensorAcuity/fullVisualAcuity"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/spellsThroughSensor": {
+        "title": "Spells through sensor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/spellsThroughSensor"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/spellsThroughSensor/chance": {
+        "title": "Chance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/spellsThroughSensor/chance"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onSuccessfulSave": {
+        "title": "On successful save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onSuccessfulSave"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onSuccessfulSave/cannotAttempt": {
+        "title": "Cannot attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onSuccessfulSave/cannotAttempt"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/onSuccessfulSave/cannotAttempt/toScryOnThatSubject": {
+        "title": "To scry on that subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/onSuccessfulSave/cannotAttempt/toScryOnThatSubject"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions": {
+        "title": "Anti scrier actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/eligibility": {
+        "title": "Eligibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/eligibility"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/eligibility/youAreTheSubject": {
+        "title": "You are the subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/eligibility/youAreTheSubject"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/eligibility/youAreTheSubject/andHave": {
+        "title": "And have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/eligibility/youAreTheSubject/andHave"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/eligibility/youAreTheSubject/andHave/theScryingSpell": {
+        "title": "The scrying spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/eligibility/youAreTheSubject/andHave/theScryingSpell"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/eligibility/youAreTheSubject/andHave/theScryingSpell/onYourClassSpellList": {
+        "title": "On your class spell list",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/eligibility/youAreTheSubject/andHave/theScryingSpell/onYourClassSpellList"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/via": {
+        "title": "Via",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/via"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/via/casterLevelCheck": {
+        "title": "Caster level check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/via/casterLevelCheck"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/via/casterLevelCheck/add": {
+        "title": "Add",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/via/casterLevelCheck/add"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks": {
+        "title": "Tasks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/learnScryer": {
+        "title": "Learn scryer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/learnScryer"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/learnScryer/determine": {
+        "title": "Determine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/learnScryer/determine"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/learnScryer/determine/intelligenceCheck": {
+        "title": "Intelligence check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/learnScryer/determine/intelligenceCheck"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/learnScryer/success": {
+        "title": "Success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/learnScryer/success"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/learnScryer/success/youLearn": {
+        "title": "You learn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/learnScryer/success/youLearn"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/returnScrying": {
+        "title": "Return scrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/returnScrying"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/returnScrying/allows": {
+        "title": "Allows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/returnScrying/allows"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/returnScrying/allows/spyOnTheScryingBeing": {
+        "title": "Spy on the scrying being",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/returnScrying/allows/spyOnTheScryingBeing"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/returnScrying/allows/spyOnTheScryingBeing/detectableByYourTarget": {
+        "title": "Detectable by your target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/returnScrying/allows/spyOnTheScryingBeing/detectableByYourTarget"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/breakScrying": {
+        "title": "Break scrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/breakScrying"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/breakScrying/yourCasterLevelMustBe": {
+        "title": "Your caster level must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/breakScrying/yourCasterLevelMustBe"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/breakScrying/onSuccess": {
+        "title": "On success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/breakScrying/onSuccess"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/breakScrying/onSuccess/scryerMayNotTargetYouWith": {
+        "title": "Scryer may not target you with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/breakScrying/onSuccess/scryerMayNotTargetYouWith"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/antiScrierActions/tasks/breakScrying/onSuccess/scryerMayNotTargetYouWith/aDivinationScryingSpellOrEffect": {
+        "title": "A divination scrying spell or effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/antiScrierActions/tasks/breakScrying/onSuccess/scryerMayNotTargetYouWith/aDivinationScryingSpellOrEffect"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/foci": {
+        "title": "Foci",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/foci"
+      },
+      "effects.spellEffectsBySpellId/scrying-greater/scrying-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

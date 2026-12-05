@@ -1002,3 +1002,15 @@ names** — `class=True` and `for=[...]` in the reincarnate/telekinesis rows had
 three-usage block) warranted a rebuild — the tokenize-based per-row depth scan locates imbalances
 fast. `tools/test_transmutation_tail.py` (20 tests, including the school-closure accounting test
 asserting zero untyped Transmutation spells). Suite 1538 OK. Gate 0 diffs.
+
+## Divination opens: detect + scry/locate families (2026-12-05)
+
+Twenty-one spells with a new module-level helper `_alignment_detect` powering the detect
+alignment quartet (detect good/law/chaos carry detect evil's body verbatim plus overrides in the
+TXT — the borrowed-body structure noted per row). Heavier-than-usual fix cycle: three closer
+imbalances (detect-thoughts, clairaudience's early row close, find-the-path's cascade plus one
+false repair reverted after the scan showed the original was right) and **four more
+reserved-word kwargs** — `except=`, `as=`, `not=`, `for=` renamed to `exceptFor=`/`asIf=`/
+`notObjects=`/`lasting=`; the reserved-word scan is now run over the whole new section before
+baking. One finder lesson: Greater Scrying's TXT heading is "Scrying, Greater" (comma form).
+`tools/test_divination_detection.py` (22 tests). Suite 1562 OK. Gate 0 diffs.
