@@ -5,9 +5,10 @@ from tools.composed_items import effective_item_core
 from tools.item_custody import equip_item, new_inventory, quote_sale
 from tools.magic_item_creation import preview_creation
 from tools.magic_item_grants import register_magic_item, register_specific_item
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CARRIER = dict(kind='carrier', actorId='dm-owner')
 
 

@@ -533,3 +533,26 @@ verification of the present.
   parses (`alternateArmorClass`). Recorded, not changed: the SRD celestial/fiendish "better value"
   clause (no templated base carries SR/DR/resistances today), the SRD-faithful djinni SR gap, the
   mindless `—` ability scores. 1098 tests OK.
+
+## ANIMALS.txt and FEY.txt wired; the whole suite runs in one process (2026-12-04)
+
+- The 33-block ANIMALS.txt and 9-creature FEY.txt transcriptions wired into the canon (`animalsById`
+  / `feyById`, the dinosaur/whale/shark and sprite group intros with their verbatim prose, the
+  shared traits headers) on a new shared parser, `tools/statblock_file.py`, which `outsiders.py` now
+  delegates to; sections carry their verbatim text (`outsiderSectionsById` upgraded from line
+  numbers to text records). Doubled title lines absorb into their blocks, the three group-intro
+  signatures are pinned, and FEY's restated sprite-family blocks collapse as stat-identical
+  duplicates. Summon coverage 167 → **184 of 208 entries** (monkey, roc, octopus, baleen/cachalot
+  whales, grig, nixie, pixie, satyr); the 24 remaining fail closed.
+- The census extends to the 42 new records: Hit Points exact, animal BAB 3/4 per Hit Die (stated by
+  the file's own Features header), fey BAB 1/2, grapple formula with the SRD's folded Improved Grab
+  +4 (octopus, squid, giant squid) and the hoary steed's transcribed `+12/+22` recorded as-is.
+  `defenses()` now reads the MM abbreviation forms (`SR 36`, `DR 10/epic and cold iron`,
+  `Cold immunity`, `immune to poison and disease`).
+- Transcription fixes: FEY's `(102 hp hp)` doubled unit, ANIMALS' three shark Armor Class double
+  commas. Recorded, not changed: the SRD-faithful nymph SR absence, the steed's progression-less
+  grapple line.
+- The suite parses the core once per process (`tools/core_cache.load_core`): 95 test modules and the
+  audit scripts rewired, core-poisoning tests isolated with copies —
+  `python -m unittest discover -s tools` now runs all 1149 tests in a single process in ~9 s,
+  replacing the two-batch workaround. 1149 tests OK.

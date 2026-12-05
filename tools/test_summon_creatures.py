@@ -19,10 +19,11 @@ import math
 import re
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.summon_creatures import resolve_summon_list
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 COMPANIONS = CORE['companions']
 
 MELEE_SIZE_MOD = dict(fine=8, diminutive=4, tiny=2, small=1, medium=0, large=-1,
@@ -71,23 +72,27 @@ class SummonListResolutionTest(unittest.TestCase):
     """All 18 lists resolve as far as the transcription goes; nothing is
     invented for the entries still awaiting blocks."""
 
-    def test_every_list_resolves_and_the_frontier_is_167_of_208(self):
+    def test_every_list_resolves_and_the_frontier_is_184_of_208(self):
         resolved, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved, 167)
-        self.assertEqual(len(missing), 41)
-        # The remaining frontier is exactly the vermin/animal/fey families the
-        # DM is transcribing next.
+        self.assertEqual(resolved, 184)
+        self.assertEqual(len(missing), 24)
+        # The remaining frontier is exactly the vermin/girallon/sea-cat/unicorn
+        # entries whose blocks the DM has not transcribed yet.
         for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Pixie* (sprite) [NG; with sleep arrows]', 'Roc', 'Girallon',
-                     'Unicorn [CG]', 'Grig [NG; with fiddle] (sprite)'):
+                     'Girallon', 'Sea cat1', 'Unicorn [CG]',
+                     'Unicorn, celestial charger'):
             self.assertIn(name, missing)
         for name in ('Vrock (demon)', 'Elemental, Small (any)', 'Mephit (any)',
-                     'Invisible stalker', 'Thoqqua', 'Celestial dog'):
+                     'Invisible stalker', 'Thoqqua', 'Celestial dog',
+                     'Roc', 'Monkey (animal)', 'Whale, baleen1', 'Whale, cachalot1 (animal)',
+                     'Octopus1 (animal)', 'Grig [NG; with fiddle] (sprite)',
+                     'Nixie (sprite)', 'Pixie* (sprite) [NG; with sleep arrows]',
+                     'Satyr [CN; with pipes]'):
             self.assertNotIn(name, missing)
 
     def test_outsider_entries_reach_the_transcribed_blocks(self):

@@ -5,6 +5,7 @@ from fractions import Fraction
 from tools.creature_size import (armor_fit, carrying_limits, equipment_size, size_adjusted_abilities,
                                  size_profile, weapon_fit)
 from tools.effect_state import active_effects, apply_spell
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import modifier_total
 
@@ -12,7 +13,7 @@ from tools.sheet_effects import modifier_total
 class CreatureSizeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.items = cls.core['inventory']['itemsById']
 
     def test_race_modifiers_and_load_overrides(self):

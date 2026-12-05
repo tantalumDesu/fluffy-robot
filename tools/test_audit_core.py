@@ -1,13 +1,15 @@
 import json
+from copy import deepcopy
 import unittest
 
 from tools.audit_core import audit
+from tools.core_cache import load_core
 from tools.organize_core import PATH, lines
 
 
 class AuditCoreTest(unittest.TestCase):
     def test_reference_integrity_and_spell_swap_sources(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         self.assertFalse(any(audit(core)['errors'].values()))
         rules = {rule['id']: rule for rule in core['mechanics']['rules']}
         self.assertNotIn('spell-replacement', rules)
@@ -25,7 +27,9 @@ class AuditCoreTest(unittest.TestCase):
             self.assertIn(key, klass['ruleIds'])
 
     def test_flags_stale_sources_duplicate_ids_and_mismatched_keys(self):
-        core = json.loads(PATH.read_bytes())
+        # Private copies: these tests poison the core on purpose, and the
+        # shared parsed core must stay clean for the rest of the process.
+        core = deepcopy(load_core())
         core['mechanics']['rules'].append(core['mechanics']['rules'][0].copy())
         core['inventory']['itemsById']['wrong-key'] = {
             'id': 'gear:test-only', 'source': {'file': 'MISSING CANON.txt'},
@@ -36,7 +40,7 @@ class AuditCoreTest(unittest.TestCase):
         self.assertEqual(errors['missingCanonFiles'], ['MISSING CANON.txt'])
 
     def test_flags_effect_levels_below_their_stated_onset(self):
-        core = json.loads(PATH.read_bytes())
+        core = deepcopy(load_core())
         monk = next(record for record in core['progression']['classes'] if record['id'] == 'monk')
         ki_strike = next(ability for ability in monk['abilities'] if ability['id'] == 'ki-strike')
         lawful = next(effect for effect in ki_strike['effects'] if effect['display'] == 'counts as lawful')

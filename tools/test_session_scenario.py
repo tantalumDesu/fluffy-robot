@@ -11,10 +11,11 @@ from tools.crafting_jobs import complete_crafting_job, start_crafting_job, work_
 from tools.game_time import end_turn
 from tools.item_custody import equip_item
 from tools.magic_item_use import active_wondrous_effects, use_wondrous_timed_power
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.scroll_inscriptions import register_scroll, use_scroll_inscription
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 CREATOR = dict(casterLevel=10, featIds=['craft-magic-arms-and-armor'],
                availableSpellIds=['keen-edge', 'magic-weapon'])

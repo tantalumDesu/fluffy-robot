@@ -5,13 +5,14 @@ from copy import deepcopy
 
 from tools.companion_sheet import apply_active_conditions, project_creature, stat_block
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class CreatureOverlayTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     @staticmethod
     def mod(key, stat, amount, typ=None, **extra):

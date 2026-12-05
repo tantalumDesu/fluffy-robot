@@ -5,9 +5,10 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_command_word import (command_word_plan, item_family, speak_command_word,
                                      use_activated_guard)
 from tools.item_custody import add_item, buy_items, equip_item, new_inventory
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def battle():

@@ -2,12 +2,13 @@ import json
 import unittest
 
 from tools.audit_core import audit
+from tools.core_cache import load_core
 from tools.organize_core import PATH, lines
 
 
 class CombatCatalogTest(unittest.TestCase):
     def test_index_and_source_anchors(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         self.assertEqual(audit(core)['rulesListedInCanonButAbsent'], [])
         rules = {r['id']: r for r in core['mechanics']['rules'] if r.get('automaticApplication') is False}
         self.assertIn('initiative-order', rules)

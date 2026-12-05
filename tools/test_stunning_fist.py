@@ -2,12 +2,14 @@ import unittest
 
 from tools.class_abilities import stunning_fist_profile
 from tools.effect_state import apply_spell, current_temporary_hp, consume_temporary_hp
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import typed_effects
 
 import json
+from copy import deepcopy
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 FEAT_EFFECTS = CORE['effects']['featEffectsByFeatId']
 
@@ -70,7 +72,7 @@ class StunningFistProfileTest(unittest.TestCase):
         self.assertIsNone(stunning_fist_profile(CORE, {}))
 
     def test_missing_corpus_row_fails_closed(self):
-        core = json.loads(PATH.read_bytes())
+        core = deepcopy(load_core())
         core['effects']['featEffectsByFeatId']['stunning-fist'] = []
         with self.assertRaises(ValueError):
             stunning_fist_profile(core, {'monk': 4})

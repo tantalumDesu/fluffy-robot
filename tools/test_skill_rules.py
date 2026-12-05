@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.level_history import replay_level_history
 from tools.derived_stats import derive_sheet
@@ -11,7 +12,7 @@ from tools.skill_rules import class_skill, skill_definition, synergies
 class SkillRulesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.scores = dict(str=10, dex=10, con=10, int=10, wis=10, cha=10)
 
     def sheet(self, classes=('fighter',), race='human', **kwargs):

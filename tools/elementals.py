@@ -202,7 +202,7 @@ def _blocks(element, section_lines, start, appendix_lines):
 
 def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
     size_id, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
-    count, sides, bonus, hp = _hit_dice(fields['Hit Dice'])
+    count, sides, bonus, hp, hit_dice_fraction = _hit_dice(fields['Hit Dice'])
     total, components, touch, flat, alternate_ac = _armor_class(fields['Armor Class'])
     space, reach, space_reach_note = _space_reach(fields['Space/Reach'])
     bab, grapple = (int(value) for value in fields['Base Attack/Grapple'].replace('–', '-').split('/'))
@@ -216,6 +216,7 @@ def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
         typeAfterTemplate='elemental', subtypes=subtypes,
         hitDiceText=fields['Hit Dice'], hitDice=count, hitDieSize=sides,
         hitDiceBonus=bonus if bonus else None, averageHitPoints=hp,
+        hitDiceFraction=hit_dice_fraction,
         initiative=int(fields['Initiative'].replace('\u2013', '-')),
         **_speeds(fields['Speed']),
         armorClass=total, armorClassComponents=components, touchAc=touch, flatFootedAc=flat,

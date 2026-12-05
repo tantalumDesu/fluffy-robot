@@ -2,13 +2,14 @@ import json
 import unittest
 
 from tools.feat_categories import feat_ids_in_category
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class FeatCategoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_every_feat_has_known_nonexclusive_browse_categories(self):
         feats = self.core['feats']['byId']

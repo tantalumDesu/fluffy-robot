@@ -5,13 +5,14 @@ from tools.companion_sheet import apply_active_conditions, project_companion, pr
 from tools.derived_stats import derive_sheet
 from tools.effect_state import active_effects, apply_spell
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class CompanionSheetTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_wizard_familiar_on_sheet_and_master_hp(self):
         history = replay_level_history(self.core, ['wizard'] * 7 + ['fighter'])

@@ -10,9 +10,10 @@ import json
 import re
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def source_lines(name):
@@ -308,7 +309,7 @@ class DispelAlignmentTranscriptionFixTest(unittest.TestCase):
     gone."""
 
     def setUp(self):
-        self.spells = {s['name']: s for s in json.load(open(PATH))['magic']['spells']}
+        self.spells = {s['name']: s for s in load_core()['magic']['spells']}
 
     def test_long_descriptions_name_their_own_opposed_alignment(self):
         article = {'chaotic': 'a', 'evil': 'an', 'good': 'a', 'lawful': 'a'}

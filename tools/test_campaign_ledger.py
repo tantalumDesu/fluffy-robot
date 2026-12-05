@@ -10,9 +10,10 @@ from tools.campaign_ledger import (add_party_member, adjust_purses, advance_enco
                                    record_ruling, remove_party_member, sell_to,
                                    set_campaign_day, share_identification)
 from tools.item_custody import equip_item
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class CampaignLedgerTest(unittest.TestCase):

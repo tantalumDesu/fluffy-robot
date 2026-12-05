@@ -6,10 +6,11 @@ from tools.ability_damage import contagion_actor, disease_actor, poison_actor
 from tools.condition_cures import cure_actor
 from tools.derived_stats import derive_sheet
 from tools.effect_state import active_spells, apply_spell, break_enchantment, dispel_spell_instance
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import act_normally_chance
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 DISEASES = {disease['id']: disease for disease in CORE['effects']['diseases']}
 

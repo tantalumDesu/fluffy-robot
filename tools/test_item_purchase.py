@@ -2,6 +2,7 @@ import json
 import unittest
 
 from tools.item_purchase import first_level_equipment, purchase_items, quote_purchase
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.tooltip_catalog import tooltip
 
@@ -9,7 +10,7 @@ from tools.tooltip_catalog import tooltip
 class PurchaseTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_purchase_uses_listed_unit_prices(self):
         receipt = purchase_items(self.core, {'gear:bedroll': 1, 'weapon:arrows-20': 2}, funds_cp=250)

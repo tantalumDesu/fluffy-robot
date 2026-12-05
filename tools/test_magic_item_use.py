@@ -6,13 +6,14 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, equip_item, new_inventory, unequip_item
 from tools.level_history import replay_level_history
 from tools.magic_item_use import preview_trigger, register_trigger_loot, use_trigger
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class MagicItemUseTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_protection_only_when_worn_and_highest_deflection(self):
         ledger = new_inventory()

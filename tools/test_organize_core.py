@@ -2,13 +2,14 @@ import json
 import unittest
 
 from tools.character_advancement import apply_xp_award, character_level_grants, level_for_xp, minimum_xp
+from tools.core_cache import load_core
 from tools.organize_core import GROUPS, PATH, ROOT, build, lines
 
 
 class CoreTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_idempotent_and_lossless(self):
         core = self.core

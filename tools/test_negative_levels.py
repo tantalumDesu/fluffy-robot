@@ -3,6 +3,7 @@ import unittest
 
 from tools.negative_levels import (allocate_spell_losses, create_drain_levels, drain_death_aftermath,
                                    resolve_drain_level, summarize_negative_levels, weapon_negative_levels)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
 from tools.sheet_effects import modifier_total
@@ -12,7 +13,7 @@ from tools.spellcasting import new_slots, plan_cast, prepare_spell, recover_slot
 class NegativeLevelsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.rules = cls.core['mechanics']['negativeLevels']
 
     def test_opposed_weapon_is_conditional_and_distinct_from_drain(self):

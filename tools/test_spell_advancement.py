@@ -5,6 +5,7 @@ from tools.test_level_drain_lifecycle import fail_drain
 
 from tools.drain_history import apply_permanent_level_loss, projected_level_grants, restore_character_drain
 from tools.level_choices import record_level_choices
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellcasting import new_slots, plan_cast, reconcile_slot_budget, spend_slot
 
@@ -12,7 +13,7 @@ from tools.spellcasting import new_slots, plan_cast, reconcile_slot_budget, spen
 class SpellAdvancementTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_prestige_gains_swap_and_loss_restore(self):
         core = self.core

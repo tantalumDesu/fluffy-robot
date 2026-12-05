@@ -7,6 +7,7 @@ from tools.aerial_modes import resolve_aerial_end
 from tools.derived_stats import derive_sheet
 from tools.effect_state import active_effects, apply_spell
 from tools.feat_selection import check_feat_selection
+from tools.core_cache import load_core
 from tools.organize_core import PATH, lines
 from tools.sheet_effects import modifier_total
 from tools.spellcasting import plan_cast
@@ -16,7 +17,7 @@ from tools.tooltip_catalog import tooltip
 class CoreRulingIntegrationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_typed_policies_and_sources(self):
         core = self.core

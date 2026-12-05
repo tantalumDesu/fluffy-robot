@@ -2,6 +2,7 @@ import json
 import unittest
 
 from tools.actor_state import apply_cast, new_state, project_sheet, set_conditions, sweep_expired
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 HISTORY = dict(characterLevel=6, classBaseCombat=dict(bab=6, fort=5, ref=2, will=0))
@@ -12,7 +13,7 @@ BLADE = dict(instanceId='blade', itemId='weapon:longsword', proficient=True, hel
 class ActorStateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def project(self, state, now=None, **options):
         return project_sheet(self.core, HISTORY, 'human', SCORES, state, now=now, **options)

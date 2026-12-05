@@ -3,10 +3,11 @@ import unittest
 from pathlib import Path
 
 from tools.effect_state import (active_spells, apply_spell, consume_one_shot, one_shot_available)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import typed_effects
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 
 

@@ -8,13 +8,14 @@ from tools.injury import resolve_sheet_damage
 from tools.item_combat import command_weapon_property, fortification_check
 from tools.item_custody import equip_item, new_inventory
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class MagicItemSheetTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.history = replay_level_history(cls.core, ['fighter'] * 6)
 
     def sheet(self, ledger, **kwargs):

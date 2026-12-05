@@ -3,13 +3,14 @@ import unittest
 
 from tools.character_advancement import apply_multiclass_xp_penalty, minimum_xp, multiclass_xp_penalty
 from tools.level_history import advance_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class MulticlassXpTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.track = next(r for r in cls.core['mechanics']['rules']
                          if r['id'] == 'character-advancement')['mechanic']
 

@@ -4,10 +4,11 @@ import unittest
 from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, new_inventory
 from tools.magic_item_use import recall_with_pearl
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellcasting import new_slots, plan_cast, prepare_spell, slot_budget, spend_slot
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def battle(actor='hero'):

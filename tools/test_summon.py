@@ -3,10 +3,11 @@ template records resolved over base creature blocks."""
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.summon_templates import apply_summon_template
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def creature(classification, hit_dice_text, int_score=3):

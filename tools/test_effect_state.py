@@ -3,6 +3,7 @@ import unittest
 
 from tools.effect_state import (active_effects, active_spells, apply_spell, blocks_effect, constitution_hp_delta,
                                 consume_temporary_hp, full_attack_extra_attacks, movement_speed, opportunity_attack_limit)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import modifier_total
 
@@ -10,7 +11,7 @@ from tools.sheet_effects import modifier_total
 class EffectStateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.spells = cls.core['effects']['spellEffectsBySpellId']
         cls.feats = cls.core['effects']['featEffectsByFeatId']
 

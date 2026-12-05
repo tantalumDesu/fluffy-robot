@@ -3,9 +3,10 @@ import unittest
 
 from tools.condition_cures import apply_condition_cure, cure_actor
 from tools.condition_spells import attempt_condition_escape, condition_spell_actor
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 
 

@@ -2,6 +2,10 @@
 import json
 import re
 from collections import Counter
+try:
+    from tools.core_cache import load_core
+except ImportError:  # direct run: python tools/<script>.py
+    from core_cache import load_core
 
 if __package__:
     from .effect_policy import POLICY, application_mode
@@ -309,6 +313,6 @@ def audit(core):
 
 
 if __name__ == '__main__':
-    report = audit(json.loads(PATH.read_bytes()))
+    report = audit(load_core())
     print(json.dumps(report, indent=2))
     raise SystemExit(int(any(report['errors'].values())))

@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import (damage_reduction_rows, energy_resistance_totals, equipment_enhancement_total,
                                  equipment_keen_instances, modifier, modifier_total, resolve_amount,
@@ -10,7 +11,7 @@ from tools.sheet_effects import (damage_reduction_rows, energy_resistance_totals
 class SheetEffectsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        effects = json.loads(PATH.read_bytes())['effects']
+        effects = load_core()['effects']
         cls.spells = effects['spellEffectsBySpellId']
         cls.feats = effects['featEffectsByFeatId']
 

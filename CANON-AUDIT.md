@@ -1809,9 +1809,77 @@ creatures) parse.
   spell resistance is SRD-faithful, not a gap; the lemure's and retriever's `—`
   Intelligence/Constitution scores parse as None with the construct's 0-Constitution Fort save
   handled.
-- 1098 tests OK (1086 → 1098), all audits and prettier clean. The full suite now runs in two
-  discover batches in this sandbox (the whole-core JSON loads graze the memory cap when run as a
-  single process; every test still runs, 456 + 642).
+- 1098 tests OK (1086 → 1098), all audits and prettier clean. The full suite runs in two discover
+  batches in this sandbox (the whole-core JSON loads graze the memory cap when run as a single
+  process; every test still runs, 456 + 642). Superseded the same day by the shared parsed core —
+  see the ANIMALS/FEY section below.
+
+### ANIMALS.txt and FEY.txt wired; one shared parser and one shared parsed core (2026-12-04)
+
+The DM's ANIMALS.txt (33 blocks: the general animals, the aquatic pairs, and the DINOSAUR, WHALE,
+and SHARK families) and FEY.txt (9 creatures: dryad, grig, hoary hunter with its Hoary Steed mount
+sub-block, leshay, nixie, nymph, pixie, satyr) are wired into the canon: `companions.animalsById` /
+`companions.feyById` (every stat-line field plus `statBlockText` verbatim),
+`companions.animalSectionsById` / `companions.feySectionsById` (the dinosaur, whale, shark, and
+sprite group intros with their verbatim prose), and the `animalSharedTraits` / `feySharedTraits`
+Features/Traits headers.
+
+- **One shared parser.** The transcribed-statblock machinery generalized out of the outsiders module
+  into `tools.statblock_file`, which `tools.outsiders`, `tools.animals`, and `tools.fey` all
+  delegate to. Group-intro sections now carry their verbatim text — `outsiderSectionsById` upgraded
+  from bare line numbers to `{id, name, line, text, source}` records in the same change.
+- **New structural rules, pinned on synthetic corpora** (`tools/test_statblock_file.py`): a block's
+  doubled title line absorbs into it (`BALEEN WHALE` over `\tBaleen Whale`, the mixed-case
+  `Hoary Steed` twin); the three group-intro signatures are a standalone `COMBAT` header, the fey
+  pasted-header artifact (`...to protect their homelands. Combat` riding the first prose line), and
+  the family-named intro (`WHALE` whose member titles carry the same word — no COMBAT header at
+  all); prose subsections inside a block (the satyr's SATYRS AS CHARACTERS) stay in the block. The
+  SPRITE group's restated grig, nixie, and pixie blocks are stat-identical duplicates and collapse
+  into the first block (recorded in `shared.duplicates`, including the pluralized `PIXIES` → pixie
+  restatement); a restatement whose stats differ fails closed.
+- **Numeric tolerances the transcription actually uses**, each parsing without rewriting the text:
+  fractional Hit Dice (`1/2 d6+1`, `1/2 d8` — `hitDiceFraction` flags the die), fractional Challenge
+  Ratings (`1/2`, `1/6`), footnote asterisks (`+2/+8*`), en-dash negatives (`–1` initiative),
+  parenthesized Initiative breakdowns (`+19 (+11 Dex, +8 Superior Initiative)` — the leshay's Dex 45
+  makes the breakdown internally exact), variant CR and Level Adjustment texts
+  (`4 (5 with irresistible dance)`, `2 (without pipes) or 4 (with pipes)`,
+  `+4 (+6 with irresistible dance)`), an empty Special Attacks label (the Hoary Steed), and an
+  em-dash Attack (the steed's melee attacks live on its Full Attack line).
+- **`statblock_fields.defenses` reads the MM abbreviation forms** the fey file uses — `SR 36`,
+  `DR 10/epic and cold iron`, the noun-first `Cold immunity, fire vulnerability`, and
+  `immune to poison and disease` — as additive patterns over the spelled-out forms; the
+  elementals/outsiders defense meta-test is unchanged.
+- **Summon coverage 167 → 184 of the 208 entries.** The resolver gained `animalsById` and `feyById`
+  registries and the `Whale, baleen`/`Whale, cachalot` inverted aliases, and the normalizer now
+  strips the lists' `Pixie*` footnote asterisk. The 24 remaining frontier entries are exactly the
+  untranscribed blocks: the giant bee and beetles, the giant praying mantis, the thirteen monstrous
+  centipede/scorpion/spider entries, the girallon and sea cat pairs, and the unicorn and celestial
+  charger.
+- **The census extends to all 42 new records, and they run.** Average Hit Points match the dice
+  everywhere; every animal's Base Attack Bonus is floor(3/4 × Hit Dice) — the file's own Features
+  header states the rule (`Base attack bonus equal to 3/4 total Hit Dice (as cleric)`) — and every
+  fey's is floor(1/2 × Hit Dice); grapple equals BAB + Strength + the grapple size modifier, with
+  the recorded exceptions below. The templated animal entries flow through the same overlay rules
+  (the celestial roc's SR 23 = 18 Hit Dice + 5, DR 10/magic above 12 Hit Dice, animal →
+  magical-beast).
+- **Recorded exceptions:** the octopus, squid, and giant squid grapple lines carry the Improved Grab
+  +4 already folded in, exactly as the SRD prints them (the bears, crocodiles, constrictor, and lion
+  do not); the hoary steed's `+12/+22` Base Attack/Grapple matches no progression from its own stats
+  (fey 1/2 gives +6/+12; its Str 22 gives grapple 12 or 18) and is recorded verbatim, not
+  recomputed. Recorded, not changed: the 3.5 SRD nymph block itself carries no spell resistance
+  (verified against d20srd.org; the typed value stays None).
+- **Transcription corrections** per the fix rule: FEY.txt's `12d10+36 (102 hp hp)` doubled unit →
+  `(102 hp)` (12d10+36 is exactly 102); the three shark Armor Class lines' doubled comma
+  (`...+4 natural),, touch` → `), touch`).
+- **One shared parsed core.** `tools/core_cache.load_core()` parses `organize_core.PATH` once per
+  process and shares the dict; the 95 test modules and the three audit scripts read through it, and
+  the tests that deliberately poison a core (dup-rule appends, feature overlays) isolate with
+  `deepcopy`/dict-overlay so the shared dict stays clean. `python -m unittest discover -s tools` now
+  runs the **whole suite in one process** (~9 s, 1149 tests), replacing the two-batch workaround;
+  the record-load invariant (callers never mutate `load_core()` results) is documented in the module
+  docstring.
+- 1149 tests OK (1098 → 1149: 15 parser tests, 17 animal tests, 19 fey tests), all audits,
+  `untyped_entries --check`, `format_canon --check`, and prettier clean.
 
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 

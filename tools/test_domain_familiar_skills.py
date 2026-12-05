@@ -2,6 +2,7 @@ import json
 import unittest
 from copy import deepcopy
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH, ROOT
 from tools.derived_stats import derive_sheet
 from tools.level_history import replay_level_history
@@ -14,7 +15,7 @@ from tools.negative_levels import create_drain_levels
 class DomainFamiliarSkillsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.scores = dict(str=10, dex=10, con=10, int=10, wis=10, cha=10)
 
     def wizard_sheet(self, creature, context=None, **kwargs):

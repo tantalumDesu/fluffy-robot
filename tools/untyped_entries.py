@@ -10,6 +10,10 @@ import re
 import sys
 import textwrap
 from collections import defaultdict
+try:
+    from tools.core_cache import load_core
+except ImportError:  # direct run: python tools/<script>.py
+    from core_cache import load_core
 from pathlib import Path
 
 if __package__:
@@ -168,7 +172,7 @@ def entry_block(item_id, item, level):
 
 
 def main():
-    core = json.loads(PATH.read_bytes())
+    core = load_core()
     document, _ = build_document(core)
     if '--check' in sys.argv:
         current = DOC.read_text(encoding='utf-8')

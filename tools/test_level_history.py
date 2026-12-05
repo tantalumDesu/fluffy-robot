@@ -2,13 +2,14 @@ import json
 import unittest
 
 from tools.level_history import advance_level_history, replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class LevelHistoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_alternating_classes_select_only_their_next_row(self):
         history = replay_level_history(self.core, ['fighter', 'barbarian', 'fighter', 'barbarian'], xp=6000)

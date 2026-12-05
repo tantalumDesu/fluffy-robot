@@ -4,13 +4,14 @@ import unittest
 from tools.item_custody import equip_item, new_inventory, transfer_item
 from tools.item_purchase import quote_purchase
 from tools.loot_visibility import grant_cursed_loot, player_inventory, reveal_loot
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class LootVisibilityTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_all_specific_curses_can_be_looted_not_bought(self):
         core = self.core

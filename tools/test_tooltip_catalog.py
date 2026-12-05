@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH, draft_policies
 from unittest.mock import patch
 from tools.tooltip_catalog import pointer, tooltip
@@ -10,7 +11,7 @@ from tools.game_time import encounter_clock, new_encounter, start_next_turn
 class TooltipTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_catalogue_links_resolve(self):
         core = self.core

@@ -57,16 +57,21 @@ def size_type(text):
     'Large Outsider (Devil, Extraplanar, Evil, Lawful)' → ('large', 'outsider',
     ['devil', 'extraplanar', 'evil', 'lawful']); the subtype list is kept
     verbatim, whatever it holds (the retriever is 'Huge Construct
-    (Extraplanar)').
+    (Extraplanar)'). Parentheses are optional — the plain animals and fey
+    ('Medium Animal', 'Tiny Fey') carry no subtype list.
     """
     match = _SIZE_TYPE.match(text.strip())
+    if match:
+        size, type_word, subtype_text = match.groups()
+        subtypes = [part.strip().lower() for part in subtype_text.split(',')]
+        if not all(subtypes) or len(set(subtypes)) != len(subtypes):
+            raise ValueError(f'Unreadable subtype list: {text!r}')
+        return size.lower(), type_word.lower(), subtypes
+    match = re.match(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) '
+                     r'(\w+)$', text.strip())
     if not match:
         raise ValueError(f'Unreadable Size/Type: {text!r}')
-    size, type_word, subtype_text = match.groups()
-    subtypes = [part.strip().lower() for part in subtype_text.split(',')]
-    if not all(subtypes) or len(set(subtypes)) != len(subtypes):
-        raise ValueError(f'Unreadable subtype list: {text!r}')
-    return size.lower(), type_word.lower(), subtypes
+    return match.group(1).lower(), match.group(2).lower(), []
 
 
 def abilities(text):
@@ -79,11 +84,22 @@ def abilities(text):
 
 
 def hit_dice(text):
-    match = re.match(r'(\d+)d(\d+)([+-]\d+)? \((\d+) hp\)$', text.strip())
+    """(count, sides, bonus, average hit points, fractional).
+
+    The fractional die the corpus writes two ways — the grig's ascii
+    '1/2 d6+1 (2 hp)' and the raven's '¼d8 (1 hp)' — counts as one die for
+    arithmetic, flagged `fractional` so callers scale averages by the
+    fraction instead of the die count.
+    """
+    match = re.match(r'(\d+|1/2|1/4|3/4|[¼½¾])\s*d(\d+)([+-]\d+)? \((\d+) hp\)$',
+                     text.strip())
     if not match:
         raise ValueError(f'Unreadable Hit Dice: {text!r}')
     count, sides, bonus, hp = match.groups()
-    return int(count), int(sides), bonus or '', int(hp)
+    fraction = {'1/2': 0.5, '1/4': 0.25, '3/4': 0.75, '¼': 0.25, '½': 0.5,
+                '¾': 0.75}.get(count, None)
+    return (1 if fraction else int(count)), int(sides), bonus or '', int(hp), \
+        (fraction if fraction else None)
 
 
 def armor_class(text):
@@ -215,10 +231,14 @@ def defenses(special_qualities_text):
     text = special_qualities_text.lower()
     parsed = dict(spellResistance=None, damageReduction=None, energyResistance={},
                   immunities=[], vulnerabilities=[])
-    match = re.search(r'\bspell resistance (\d+)', text)
+    # The spelled-out form and the Monster Manual abbreviation both appear
+    # in the corpus (the outsiders say 'spell resistance 17', the fey say
+    # 'SR 36'); the text is lowered first, so the abbreviations are matched
+    # in lowercase.
+    match = re.search(r'\b(?:spell resistance|sr) (\d+)', text)
     if match:
         parsed['spellResistance'] = int(match.group(1))
-    match = re.search(r'\bdamage reduction (\d+)/\s*([^,;]+?)(?=(?:,\s*\w)|(?:\s*;)|$)', text)
+    match = re.search(r'\b(?:damage reduction|dr) (\d+)/\s*([^,;]+?)(?=(?:,\s*\w)|(?:\s*;)|$)', text)
     if match:
         parsed['damageReduction'] = dict(amount=int(match.group(1)),
                                          damageType=match.group(2).strip())
@@ -228,10 +248,37 @@ def defenses(special_qualities_text):
     for segment in segments:
         parsed['immunities'] += _immunities(segment)
         parsed['energyResistance'].update(_energy_resistances(segment))
+        # The inverted noun-first form ('Cold immunity, fire vulnerability')
+        # the fey file uses; every clause is checked against the closed
+        # vocabulary so an ability name ('magic circle against good') can
+        # never be read as a defense.
+        for clause in re.split(r',', segment):
+            clause = clause.strip()
+            noun = re.fullmatch(r'([a-z ]+?) (?:immunity|immunities)', clause)
+            if noun and noun.group(1).strip() in IMMUNITY_TAGS:
+                parsed['immunities'].append(noun.group(1).strip())
+                continue
+            noun = re.fullmatch(r'([a-z ]+?) vulnerabilit(?:y|ies)', clause)
+            if noun and noun.group(1).strip() in ENERGY_TAGS:
+                if noun.group(1).strip() not in parsed['vulnerabilities']:
+                    parsed['vulnerabilities'].append(noun.group(1).strip())
+                continue
+            immune = re.fullmatch(r'immune to (.+)', clause)
+            if immune:
+                found = [item for item in _split_list(immune.group(1))
+                         if item in IMMUNITY_TAGS]
+                if not found:
+                    raise ValueError(f'Cannot read the immunity list in {clause!r}')
+                parsed['immunities'] += found
     match = re.search(r'\bvulnerability to (\w+)', text)
     if match:
-        parsed['vulnerabilities'] = [match.group(1)]
+        if match.group(1) not in parsed['vulnerabilities']:
+            parsed['vulnerabilities'].append(match.group(1))
     return parsed
+
+
+def _split_list(text):
+    return [item.strip() for item in re.split(r'\s*(?:,|\band\b)\s*', text) if item.strip()]
 
 
 def _immunities(segment):

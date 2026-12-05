@@ -7,6 +7,7 @@ from tools.derived_stats import derive_sheet
 from tools.game_time import new_encounter, start_next_turn
 from tools.level_history import replay_level_history
 from tools.mounted_encounter import mount_or_dismount, move_mounted
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.rule_dialogues import resolve_driven_work
 
@@ -14,7 +15,7 @@ from tools.rule_dialogues import resolve_driven_work
 class CreatureRoleIntegrationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.scores = dict(str=14, dex=12, con=12, int=14, wis=14, cha=14)
 
     def test_ranger_companion_paladin_mount_familiar_and_draft_horse_coexist(self):

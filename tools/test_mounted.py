@@ -4,13 +4,14 @@ import unittest
 from tools.derived_stats import derive_sheet
 from tools.level_history import replay_level_history
 from tools.mounted import acquisition_training, project_mount
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class MountedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.horse = cls.core['companions']['creaturesById']['horse-light']
 
     def test_all_barding_prices_fit_and_light_load_saddlebags(self):

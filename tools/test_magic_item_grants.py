@@ -3,9 +3,10 @@ import unittest
 
 from tools.item_custody import buy_items, equip_item, new_inventory
 from tools.magic_item_grants import register_magic_item
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 CARRIER = dict(kind='carrier', actorId='dm-owner')
 

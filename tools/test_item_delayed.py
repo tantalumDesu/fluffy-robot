@@ -5,9 +5,10 @@ from tools.game_time import new_campaign_clock, advance_time
 from tools.item_custody import add_item, equip_item, new_inventory
 from tools.item_delayed import (begin_delayed_trigger_use, begin_delayed_use, complete_delayed_use,
                                 interrupt_delayed_use)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 SCROLL_FACTS = dict(deciphered=True, canRead=True, tradition='divine', spellListId='cleric',
                     abilityScore=14, casterLevel=5)
