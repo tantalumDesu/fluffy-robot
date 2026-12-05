@@ -200068,6 +200068,690 @@
           }
         }
       ],
+      "charm-person": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "threatenedOrAttackedSaveBonus": 5,
+          "targetRange": "One humanoid creature",
+          "targetNote": "Charmed: treats the caster as a trusted friend and ally (attitude friendly).",
+          "outcomes": {
+            "failed": {
+              "durationOneHourPerLevel": true,
+              "charmed": true,
+              "attitude": "friendly",
+              "ordersRequireOpposedCharismaCheck": true,
+              "orderRetriesNotAllowed": true,
+              "suicidalOrObviouslyHarmfulOrdersNeverObeyed": true,
+              "threatByCasterOrAlliesBreaksSpell": true,
+              "commandsRequireSharedLanguage": true
+            }
+          },
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Charm Person"
+          },
+          "id": "charm-person:1",
+          "target": "recipient",
+          "application": "confirmed-by-player"
+        }
+      ],
+      "charm-animal": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "threatenedOrAttackedSaveBonus": 5,
+          "targetRange": "One animal",
+          "targetNote": "Charmed: treats the caster as a trusted friend and ally (attitude friendly); affects a creature of the animal type.",
+          "outcomes": {
+            "failed": {
+              "durationOneHourPerLevel": true,
+              "charmed": true,
+              "attitude": "friendly",
+              "ordersRequireOpposedCharismaCheck": true,
+              "orderRetriesNotAllowed": true,
+              "suicidalOrObviouslyHarmfulOrdersNeverObeyed": true,
+              "threatByCasterOrAlliesBreaksSpell": true,
+              "commandsRequireSharedLanguage": true
+            }
+          },
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Charm Animal"
+          },
+          "id": "charm-animal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player"
+        }
+      ],
+      "charm-monster-mass": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "threatenedOrAttackedSaveBonus": 5,
+          "targetRange": "One or more creatures, no two of which can be more than 30 ft. apart",
+          "targetNote": "Charmed: treats the caster as a trusted friend and ally (attitude friendly); not restricted by creature type or size.",
+          "verbalOnly": true,
+          "notRestrictedByCreatureTypeOrSize": true,
+          "affects": {
+            "combinedHitDice": {
+              "doNotExceed": {
+                "twiceYourLevel": true
+              },
+              "orAtLeast": {
+                "oneCreature": {
+                  "regardlessOf": {
+                    "hd": true
+                  }
+                }
+              }
+            },
+            "tooManyPotentialTargets": {
+              "choose": {
+                "oneAtATime": {
+                  "until": {
+                    "youChoose": {
+                      "aCreature": {
+                        "withTooMany": {
+                          "hd": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "outcomes": {
+            "failed": {
+              "durationOneDayPerLevel": true,
+              "charmed": true,
+              "attitude": "friendly",
+              "ordersRequireOpposedCharismaCheck": true,
+              "orderRetriesNotAllowed": true,
+              "suicidalOrObviouslyHarmfulOrdersNeverObeyed": true,
+              "threatByCasterOrAlliesBreaksSpell": true,
+              "commandsRequireSharedLanguage": true
+            }
+          },
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Charm Monster, Mass"
+          },
+          "id": "charm-monster-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player"
+        }
+      ],
+      "enthrall": [
+        {
+          "operation": "captivation",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: creatures of a race or religion unfriendly to yours save with a +4 bonus; creatures of 4+ HD or Wisdom 16+ remain aware (indifferent) and gain a new save if they witness actions they oppose",
+          "spellResistance": true,
+          "targetRange": "Any number of creatures",
+          "casting": {
+            "requires": {
+              "youSpeakOrSing": {
+                "withoutInterruption": {
+                  "for": "1 full round"
+                }
+              }
+            }
+          },
+          "thoseAffected": {
+            "give": {
+              "you": {
+                "undividedAttention": {
+                  "ignoring": {
+                    "theirSurroundings": true
+                  }
+                }
+              }
+            },
+            "attitude": "friendly"
+          },
+          "unfriendlyRaceOrReligion": {
+            "saveBonus": 4
+          },
+          "awareRemain": {
+            "creaturesWith": {
+              "hdOrMore": 4,
+              "orWisdomScoreOf": 16
+            },
+            "attitude": "indifferent",
+            "gainNewSave": {
+              "when": {
+                "witnessing": {
+                  "actions": {
+                    "itOpposes": true
+                  }
+                }
+              }
+            }
+          },
+          "effectLasts": {
+            "asLongAs": {
+              "youSpeakOrSing": true
+            },
+            "maximum": "1 hour"
+          },
+          "whileYouSpeakOrSing": {
+            "theyTakeNoAction": true
+          },
+          "afterwards": {
+            "delayRounds": "1d3",
+            "while": {
+              "theyDiscuss": {
+                "theTopicOrPerformance": true
+              }
+            }
+          },
+          "lateEntrants": {
+            "mustSave": {
+              "orBecome": {
+                "enthralled": true
+              }
+            }
+          },
+          "speechEnds": {
+            "when": {
+              "youLose": {
+                "concentration": true
+              },
+              "orDo": {
+                "anythingOtherThan": {
+                  "speakingOrSinging": true
+                }
+              }
+            },
+            "but": {
+              "theDelay": {
+                "stillApplies": true
+              }
+            }
+          },
+          "heckling": {
+            "who": {
+              "nonEnthralledWith": {
+                "unfriendlyOrHostile": {
+                  "attitudes": true
+                }
+              }
+            },
+            "collectiveCharismaCheck": {
+              "tries": {
+                "toEnd": {
+                  "theSpell": {
+                    "byJeeringAndHeckling": true
+                  }
+                }
+              }
+            },
+            "uses": {
+              "theCharismaBonus": {
+                "of": {
+                  "theCreature": {
+                    "withTheHighestCharisma": {
+                      "inTheGroup": true
+                    }
+                  }
+                }
+              },
+              "others": {
+                "mayAssist": {
+                  "withCharismaChecks": true
+                }
+              }
+            },
+            "endsTheSpell": {
+              "when": {
+                "theCheckResult": {
+                  "beats": {
+                    "yourCharismaCheckResult": true
+                  }
+                }
+              }
+            },
+            "oneChallengePerUse": true
+          },
+          "audienceAttacked": {
+            "anyMember": {
+              "theSpell": {
+                "ends": true
+              },
+              "andAnyOvertlyHostileAct": {
+                "hasTheSameEffect": true
+              }
+            },
+            "previouslyEnthralled": {
+              "become": {
+                "immediately": {
+                  "unfriendly": {
+                    "towardYou": true
+                  }
+                }
+              }
+            },
+            "eachCreatureWith": {
+              "hdOrMore": 4,
+              "orWisdomScoreOf": 16,
+              "become": {
+                "hostile": true
+              }
+            }
+          },
+          "durationNote": "kind=manual '1 hour or less': lasts as long as you keep speaking or singing to a 1-hour maximum, plus the 1d3-round daze after the performance ends",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Enthrall"
+          },
+          "id": "enthrall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "symbol-of-persuasion": [
+        {
+          "operation": "symbol-rune",
+          "applicationMode": "adjudicate",
+          "scribes": {
+            "aPotentRune": {
+              "ofPower": {
+                "upon": {
+                  "aSurface": true
+                }
+              }
+            }
+          },
+          "trigger": {
+            "withinFt": 60,
+            "treatAs": {
+              "aBurst": true
+            },
+            "combinedTotal": {
+              "currentHitPoints": {
+                "doNotExceed": null
+              }
+            },
+            "closestCreatures": {
+              "first": true,
+              "skipping": {
+                "creaturesWith": {
+                  "tooManyHitPoints": {
+                    "toAffect": true
+                  }
+                }
+              }
+            }
+          },
+          "onceTriggered": {
+            "becomes": {
+              "active": {
+                "andGlows": true
+              }
+            },
+            "lastsFor": "10 minutes per caster level"
+          },
+          "enteringCreatures": {
+            "subjectTo": {
+              "itsEffect": {
+                "whetherOrNot": {
+                  "thatCreature": {
+                    "wasInTheArea": {
+                      "whenItWasTriggered": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "saveOnce": {
+            "whileItRemains": {
+              "withinTheArea": true
+            },
+            "leaveAndReturn": {
+              "mustSave": {
+                "again": true
+              }
+            }
+          },
+          "untilTriggered": {
+            "inactive": true,
+            "visibleAndLegible": {
+              "atADistanceOfFt": 60
+            },
+            "mustBePlaced": {
+              "inPlainSight": {
+                "andAlso": {
+                  "aProminentLocation": true
+                }
+              }
+            }
+          },
+          "covering": {
+            "orHiding": {
+              "theRune": {
+                "renders": {
+                  "theSymbol": {
+                    "ineffective": true
+                  }
+                }
+              }
+            },
+            "unless": {
+              "aCreature": {
+                "removes": {
+                  "theCovering": {
+                    "theSymbol": {
+                      "worksNormally": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "defaultTriggers": {
+            "youSelectOneOrMoreOf": [
+              "looks at the rune",
+              "reads the rune",
+              "touches the rune",
+              "passes over the rune",
+              "passes through a portal bearing the rune"
+            ],
+            "beyond60Ft": {
+              "cantTrigger": {
+                "it": true
+              }
+            },
+            "afterCasting": {
+              "conditions": {
+                "cannotBeChanged": true
+              }
+            }
+          },
+          "reading": {
+            "means": {
+              "anyAttemptTo": [
+                "study it",
+                "identify it",
+                "fathom its meaning"
+              ]
+            }
+          },
+          "coverThrow": {
+            "triggers": {
+              "it": {
+                "when": {
+                  "theSymbol": {
+                    "reactsTo": {
+                      "touch": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "offensiveUse": {
+            "forbidden": {
+              "touchTriggered": {
+                "untriggered": {
+                  "when": {
+                    "anItemBearing": {
+                      "theSymbol": {
+                        "isUsedTo": {
+                          "touch": {
+                            "aCreature": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "cannotBePlaced": {
+                "on": {
+                  "aWeapon": {
+                    "set": {
+                      "toActivate": {
+                        "when": {
+                          "theWeapon": {
+                            "strikes": {
+                              "aFoe": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "specialTriggering": {
+            "limitations": {
+              "asSimpleOrElaborate": {
+                "asYouDesire": true
+              }
+            },
+            "canBeBasedOn": {
+              "aCreatures": {
+                "nameIdentityOrAlignment": {
+                  "otherwise": {
+                    "observable": {
+                      "actionsOrQualities": true
+                    }
+                  }
+                }
+              }
+            },
+            "intangiblesDontQualify": [
+              "level",
+              "class",
+              "hit dice",
+              "hit points"
+            ]
+          },
+          "password": {
+            "preventsTriggering": {
+              "immunity": {
+                "soLongAs": {
+                  "theCreature": {
+                    "remainsWithinFt": 60
+                  }
+                }
+              }
+            },
+            "leaveAndReturn": {
+              "mustUse": {
+                "thePassword": {
+                  "again": true
+                }
+              }
+            }
+          },
+          "attunement": {
+            "anyNumberOfCreatures": {
+              "but": {
+                "canExtend": {
+                  "theCastingTime": true
+                }
+              }
+            },
+            "oneOrTwo": {
+              "negligibleTime": true
+            },
+            "asManyAsTen": {
+              "castingTime": "1 hour"
+            },
+            "asManyAsTwentyFive": {
+              "castingTime": "24 hours"
+            },
+            "larger": {
+              "proportionatelyLonger": true
+            },
+            "attunedCreatures": {
+              "cannotTrigger": {
+                "it": true
+              },
+              "immuneTo": {
+                "itsEffects": {
+                  "evenIf": {
+                    "withinItsRadius": {
+                      "whenTriggered": true
+                    }
+                  }
+                }
+              }
+            },
+            "youAreAutomatically": {
+              "attuned": {
+                "toYourOwn": {
+                  "symbols": {
+                    "always": {
+                      "ignore": {
+                        "theEffects": true
+                      },
+                      "cannot": {
+                        "inadvertentlyTrigger": {
+                          "them": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "identification": {
+            "readMagic": {
+              "dc19SpellcraftCheck": true,
+              "ifSetToBeTriggeredBy": {
+                "readingIt": {
+                  "thisWill": {
+                    "trigger": {
+                      "theSymbol": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "removal": {
+            "dispelMagic": {
+              "successful": {
+                "targeted": {
+                  "solelyOn": {
+                    "theRune": true
+                  }
+                }
+              }
+            },
+            "eraseSpell": {
+              "noEffect": true
+            },
+            "surfaceDestruction": {
+              "destroys": {
+                "theSymbol": true
+              },
+              "alsoTriggers": {
+                "it": true
+              }
+            }
+          },
+          "permanency": {
+            "canBeMadePermanent": true,
+            "permanentSymbol": {
+              "disabled": {
+                "orAlternatively": {
+                  "affectedItsMaximum": {
+                    "hitPoints": {
+                      "inactiveFor": "10 minutes"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "canBeTriggered": {
+                  "again": {
+                    "asNormal": true
+                  }
+                }
+              }
+            }
+          },
+          "magicTrapNote": {
+            "detectedAndDisabledBy": {
+              "aRogueOnly": {
+                "searchSkill": {
+                  "toFind": true
+                },
+                "disableDevice": {
+                  "toThwart": true
+                }
+              }
+            },
+            "dc": "31 (25 + spell level)"
+          },
+          "material": "mercury and phosphorus, plus powdered diamond and opal with a total value of at least 5,000 gp",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "effect": {
+            "everyCreatureWithin": {
+              "ftOf": 60,
+              "theSymbolOfPersuasion": {
+                "instead": {
+                  "becomes": {
+                    "charmed": {
+                      "byTheCaster": true,
+                      "asTheCharmMonsterSpell": true,
+                      "forDuration": "1 hour per caster level"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "noHitPointLimit": {
+            "onceTriggered": {
+              "simplyRemainsActive": "10 minutes per caster level"
+            }
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Symbol of Persuasion"
+          },
+          "id": "symbol-of-persuasion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -251611,7 +252295,7 @@
                 "line": 90
               },
               "spellId": "charm-person",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "charm-monster": {
               "name": "Charm monster",
@@ -252897,7 +253581,7 @@
                 "line": 281
               },
               "spellId": "charm-animal",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "speak-with-animals": {
               "name": "Speak with animals",
@@ -405078,6 +405762,1176 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/duration"
+      },
+      "effects.spellEffectsBySpellId/charm-person/charm-person:1": {
+        "title": "Charm person:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-person/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/charm-person/0/source"
+      },
+      "effects.spellEffectsBySpellId/charm-person/charm-person:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-person/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/charm-person/charm-person:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-person/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/charm-person/charm-person:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-person/0/duration"
+      },
+      "effects.spellEffectsBySpellId/charm-animal/charm-animal:1": {
+        "title": "Charm animal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-animal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/charm-animal/0/source"
+      },
+      "effects.spellEffectsBySpellId/charm-animal/charm-animal:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-animal/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/charm-animal/charm-animal:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-animal/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/charm-animal/charm-animal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-animal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1": {
+        "title": "Charm monster mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects": {
+        "title": "Affects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/combinedHitDice": {
+        "title": "Combined hit dice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/combinedHitDice"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/combinedHitDice/doNotExceed": {
+        "title": "Do not exceed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/combinedHitDice/doNotExceed"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/combinedHitDice/orAtLeast": {
+        "title": "Or at least",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/combinedHitDice/orAtLeast"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/combinedHitDice/orAtLeast/oneCreature": {
+        "title": "One creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/combinedHitDice/orAtLeast/oneCreature"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/combinedHitDice/orAtLeast/oneCreature/regardlessOf": {
+        "title": "Regardless of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/combinedHitDice/orAtLeast/oneCreature/regardlessOf"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets": {
+        "title": "Too many potential targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose": {
+        "title": "Choose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose/oneAtATime": {
+        "title": "One at atime",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose/oneAtATime"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose/oneAtATime/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose/oneAtATime/until"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose": {
+        "title": "You choose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose/aCreature": {
+        "title": "A creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose/aCreature"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose/aCreature/withTooMany": {
+        "title": "With too many",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/affects/tooManyPotentialTargets/choose/oneAtATime/until/youChoose/aCreature/withTooMany"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/charm-monster-mass/charm-monster-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1": {
+        "title": "Enthrall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/enthrall/0/source"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/casting"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/casting/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/casting/requires"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/casting/requires/youSpeakOrSing": {
+        "title": "You speak or sing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/casting/requires/youSpeakOrSing"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/casting/requires/youSpeakOrSing/withoutInterruption": {
+        "title": "Without interruption",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/casting/requires/youSpeakOrSing/withoutInterruption"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/thoseAffected": {
+        "title": "Those affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/thoseAffected"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/thoseAffected/give": {
+        "title": "Give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/thoseAffected/give"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/thoseAffected/give/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/thoseAffected/give/you"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/thoseAffected/give/you/undividedAttention": {
+        "title": "Undivided attention",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/thoseAffected/give/you/undividedAttention"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/thoseAffected/give/you/undividedAttention/ignoring": {
+        "title": "Ignoring",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/thoseAffected/give/you/undividedAttention/ignoring"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/unfriendlyRaceOrReligion": {
+        "title": "Unfriendly race or religion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/unfriendlyRaceOrReligion"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain": {
+        "title": "Aware remain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain/creaturesWith": {
+        "title": "Creatures with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain/creaturesWith"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain/gainNewSave": {
+        "title": "Gain new save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain/gainNewSave"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain/gainNewSave/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain/gainNewSave/when"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain/gainNewSave/when/witnessing": {
+        "title": "Witnessing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain/gainNewSave/when/witnessing"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/awareRemain/gainNewSave/when/witnessing/actions": {
+        "title": "Actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/awareRemain/gainNewSave/when/witnessing/actions"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/effectLasts": {
+        "title": "Effect lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/effectLasts"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/effectLasts/asLongAs": {
+        "title": "As long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/effectLasts/asLongAs"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/whileYouSpeakOrSing": {
+        "title": "While you speak or sing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/whileYouSpeakOrSing"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/afterwards": {
+        "title": "Afterwards",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/afterwards"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/afterwards/while": {
+        "title": "While",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/afterwards/while"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/afterwards/while/theyDiscuss": {
+        "title": "They discuss",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/afterwards/while/theyDiscuss"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/lateEntrants": {
+        "title": "Late entrants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/lateEntrants"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/lateEntrants/mustSave": {
+        "title": "Must save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/lateEntrants/mustSave"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/lateEntrants/mustSave/orBecome": {
+        "title": "Or become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/lateEntrants/mustSave/orBecome"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds": {
+        "title": "Speech ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/when"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/when/youLose": {
+        "title": "You lose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/when/youLose"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/when/orDo": {
+        "title": "Or do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/when/orDo"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/when/orDo/anythingOtherThan": {
+        "title": "Anything other than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/when/orDo/anythingOtherThan"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/but"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/speechEnds/but/theDelay": {
+        "title": "The delay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/speechEnds/but/theDelay"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling": {
+        "title": "Heckling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/who": {
+        "title": "Who",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/who"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/who/nonEnthralledWith": {
+        "title": "Non enthralled with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/who/nonEnthralledWith"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/who/nonEnthralledWith/unfriendlyOrHostile": {
+        "title": "Unfriendly or hostile",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/who/nonEnthralledWith/unfriendlyOrHostile"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/collectiveCharismaCheck": {
+        "title": "Collective charisma check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/collectiveCharismaCheck"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/collectiveCharismaCheck/tries": {
+        "title": "Tries",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/collectiveCharismaCheck/tries"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/collectiveCharismaCheck/tries/toEnd": {
+        "title": "To end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/collectiveCharismaCheck/tries/toEnd"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/collectiveCharismaCheck/tries/toEnd/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/collectiveCharismaCheck/tries/toEnd/theSpell"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses": {
+        "title": "Uses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/theCharismaBonus": {
+        "title": "The charisma bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/theCharismaBonus"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/theCharismaBonus/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/theCharismaBonus/of"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/theCharismaBonus/of/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/theCharismaBonus/of/theCreature"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/theCharismaBonus/of/theCreature/withTheHighestCharisma": {
+        "title": "With the highest charisma",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/theCharismaBonus/of/theCreature/withTheHighestCharisma"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/others": {
+        "title": "Others",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/others"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/uses/others/mayAssist": {
+        "title": "May assist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/uses/others/mayAssist"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/endsTheSpell": {
+        "title": "Ends the spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/endsTheSpell"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/endsTheSpell/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/endsTheSpell/when"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/endsTheSpell/when/theCheckResult": {
+        "title": "The check result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/endsTheSpell/when/theCheckResult"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/heckling/endsTheSpell/when/theCheckResult/beats": {
+        "title": "Beats",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/heckling/endsTheSpell/when/theCheckResult/beats"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked": {
+        "title": "Audience attacked",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/anyMember": {
+        "title": "Any member",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/anyMember"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/anyMember/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/anyMember/theSpell"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/anyMember/andAnyOvertlyHostileAct": {
+        "title": "And any overtly hostile act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/anyMember/andAnyOvertlyHostileAct"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/previouslyEnthralled": {
+        "title": "Previously enthralled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/previouslyEnthralled"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/previouslyEnthralled/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/previouslyEnthralled/become"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/previouslyEnthralled/become/immediately": {
+        "title": "Immediately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/previouslyEnthralled/become/immediately"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/previouslyEnthralled/become/immediately/unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/previouslyEnthralled/become/immediately/unfriendly"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/eachCreatureWith": {
+        "title": "Each creature with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/eachCreatureWith"
+      },
+      "effects.spellEffectsBySpellId/enthrall/enthrall:1/audienceAttacked/eachCreatureWith/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enthrall/0/audienceAttacked/eachCreatureWith/become"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1": {
+        "title": "Symbol of persuasion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/source"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/scribes": {
+        "title": "Scribes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/scribes"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/scribes/aPotentRune": {
+        "title": "A potent rune",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/scribes/aPotentRune"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/scribes/aPotentRune/ofPower": {
+        "title": "Of power",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/scribes/aPotentRune/ofPower"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/scribes/aPotentRune/ofPower/upon": {
+        "title": "Upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/scribes/aPotentRune/ofPower/upon"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger": {
+        "title": "Trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/treatAs": {
+        "title": "Treat as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/treatAs"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/combinedTotal": {
+        "title": "Combined total",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/combinedTotal"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/combinedTotal/currentHitPoints": {
+        "title": "Current hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/combinedTotal/currentHitPoints"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/closestCreatures": {
+        "title": "Closest creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/closestCreatures"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/closestCreatures/skipping": {
+        "title": "Skipping",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/closestCreatures/skipping"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/closestCreatures/skipping/creaturesWith": {
+        "title": "Creatures with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/closestCreatures/skipping/creaturesWith"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/trigger/closestCreatures/skipping/creaturesWith/tooManyHitPoints": {
+        "title": "Too many hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/trigger/closestCreatures/skipping/creaturesWith/tooManyHitPoints"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/onceTriggered": {
+        "title": "Once triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/onceTriggered"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/onceTriggered/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/onceTriggered/becomes"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/onceTriggered/becomes/active": {
+        "title": "Active",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/onceTriggered/becomes/active"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures": {
+        "title": "Entering creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures/subjectTo": {
+        "title": "Subject to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures/subjectTo"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures/subjectTo/itsEffect": {
+        "title": "Its effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures/subjectTo/itsEffect"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures/subjectTo/itsEffect/whetherOrNot": {
+        "title": "Whether or not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures/subjectTo/itsEffect/whetherOrNot"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures/subjectTo/itsEffect/whetherOrNot/thatCreature": {
+        "title": "That creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures/subjectTo/itsEffect/whetherOrNot/thatCreature"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/enteringCreatures/subjectTo/itsEffect/whetherOrNot/thatCreature/wasInTheArea": {
+        "title": "Was in the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/enteringCreatures/subjectTo/itsEffect/whetherOrNot/thatCreature/wasInTheArea"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/saveOnce": {
+        "title": "Save once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/saveOnce"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/saveOnce/whileItRemains": {
+        "title": "While it remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/saveOnce/whileItRemains"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/saveOnce/leaveAndReturn": {
+        "title": "Leave and return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/saveOnce/leaveAndReturn"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/saveOnce/leaveAndReturn/mustSave": {
+        "title": "Must save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/saveOnce/leaveAndReturn/mustSave"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/untilTriggered": {
+        "title": "Until triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/untilTriggered"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/untilTriggered/visibleAndLegible": {
+        "title": "Visible and legible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/untilTriggered/visibleAndLegible"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/untilTriggered/mustBePlaced": {
+        "title": "Must be placed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/untilTriggered/mustBePlaced"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/untilTriggered/mustBePlaced/inPlainSight": {
+        "title": "In plain sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/untilTriggered/mustBePlaced/inPlainSight"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/untilTriggered/mustBePlaced/inPlainSight/andAlso": {
+        "title": "And also",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/untilTriggered/mustBePlaced/inPlainSight/andAlso"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering": {
+        "title": "Covering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/orHiding": {
+        "title": "Or hiding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/orHiding"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/orHiding/theRune": {
+        "title": "The rune",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/orHiding/theRune"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/orHiding/theRune/renders": {
+        "title": "Renders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/orHiding/theRune/renders"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/orHiding/theRune/renders/theSymbol": {
+        "title": "The symbol",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/orHiding/theRune/renders/theSymbol"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/unless"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/unless/aCreature": {
+        "title": "A creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/unless/aCreature"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/unless/aCreature/removes": {
+        "title": "Removes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/unless/aCreature/removes"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/unless/aCreature/removes/theCovering": {
+        "title": "The covering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/unless/aCreature/removes/theCovering"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/covering/unless/aCreature/removes/theCovering/theSymbol": {
+        "title": "The symbol",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/covering/unless/aCreature/removes/theCovering/theSymbol"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/defaultTriggers": {
+        "title": "Default triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/defaultTriggers"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/defaultTriggers/beyond60Ft": {
+        "title": "Beyond60ft",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/defaultTriggers/beyond60Ft"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/defaultTriggers/beyond60Ft/cantTrigger": {
+        "title": "Cant trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/defaultTriggers/beyond60Ft/cantTrigger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/defaultTriggers/afterCasting": {
+        "title": "After casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/defaultTriggers/afterCasting"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/defaultTriggers/afterCasting/conditions": {
+        "title": "Conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/defaultTriggers/afterCasting/conditions"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/reading": {
+        "title": "Reading",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/reading"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/reading/means": {
+        "title": "Means",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/reading/means"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow": {
+        "title": "Cover throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow/triggers": {
+        "title": "Triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow/triggers"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow/triggers/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow/triggers/it"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow/triggers/it/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow/triggers/it/when"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow/triggers/it/when/theSymbol": {
+        "title": "The symbol",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow/triggers/it/when/theSymbol"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/coverThrow/triggers/it/when/theSymbol/reactsTo": {
+        "title": "Reacts to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/coverThrow/triggers/it/when/theSymbol/reactsTo"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse": {
+        "title": "Offensive use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden": {
+        "title": "Forbidden",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered": {
+        "title": "Touch triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered": {
+        "title": "Untriggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered/when"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing": {
+        "title": "An item bearing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol": {
+        "title": "The symbol",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol/isUsedTo": {
+        "title": "Is used to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol/isUsedTo"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol/isUsedTo/touch": {
+        "title": "Touch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/touchTriggered/untriggered/when/anItemBearing/theSymbol/isUsedTo/touch"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced": {
+        "title": "Cannot be placed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon": {
+        "title": "A weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set": {
+        "title": "Set",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate": {
+        "title": "To activate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when/theWeapon": {
+        "title": "The weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when/theWeapon"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when/theWeapon/strikes": {
+        "title": "Strikes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/offensiveUse/forbidden/cannotBePlaced/on/aWeapon/set/toActivate/when/theWeapon/strikes"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering": {
+        "title": "Special triggering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/limitations": {
+        "title": "Limitations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/limitations"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/limitations/asSimpleOrElaborate": {
+        "title": "As simple or elaborate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/limitations/asSimpleOrElaborate"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/canBeBasedOn": {
+        "title": "Can be based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/canBeBasedOn"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/canBeBasedOn/aCreatures": {
+        "title": "A creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/canBeBasedOn/aCreatures"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment": {
+        "title": "Name identity or alignment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment/otherwise"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment/otherwise/observable": {
+        "title": "Observable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/specialTriggering/canBeBasedOn/aCreatures/nameIdentityOrAlignment/otherwise/observable"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password": {
+        "title": "Password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/preventsTriggering": {
+        "title": "Prevents triggering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/preventsTriggering"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/preventsTriggering/immunity": {
+        "title": "Immunity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/preventsTriggering/immunity"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/preventsTriggering/immunity/soLongAs": {
+        "title": "So long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/preventsTriggering/immunity/soLongAs"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/preventsTriggering/immunity/soLongAs/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/preventsTriggering/immunity/soLongAs/theCreature"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/leaveAndReturn": {
+        "title": "Leave and return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/leaveAndReturn"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/leaveAndReturn/mustUse": {
+        "title": "Must use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/leaveAndReturn/mustUse"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/password/leaveAndReturn/mustUse/thePassword": {
+        "title": "The password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/password/leaveAndReturn/mustUse/thePassword"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement": {
+        "title": "Attunement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/anyNumberOfCreatures": {
+        "title": "Any number of creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/anyNumberOfCreatures"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/anyNumberOfCreatures/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/anyNumberOfCreatures/but"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/anyNumberOfCreatures/but/canExtend": {
+        "title": "Can extend",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/anyNumberOfCreatures/but/canExtend"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/oneOrTwo": {
+        "title": "One or two",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/oneOrTwo"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/asManyAsTen": {
+        "title": "As many as ten",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/asManyAsTen"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/asManyAsTwentyFive": {
+        "title": "As many as twenty five",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/asManyAsTwentyFive"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/larger": {
+        "title": "Larger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/larger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures": {
+        "title": "Attuned creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures/cannotTrigger": {
+        "title": "Cannot trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures/cannotTrigger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures/immuneTo": {
+        "title": "Immune to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures/immuneTo"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures/immuneTo/itsEffects": {
+        "title": "Its effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures/immuneTo/itsEffects"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures/immuneTo/itsEffects/evenIf": {
+        "title": "Even if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures/immuneTo/itsEffects/evenIf"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/attunedCreatures/immuneTo/itsEffects/evenIf/withinItsRadius": {
+        "title": "Within its radius",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/attunedCreatures/immuneTo/itsEffects/evenIf/withinItsRadius"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically": {
+        "title": "You are automatically",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned": {
+        "title": "Attuned",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn": {
+        "title": "To your own",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn/symbols": {
+        "title": "Symbols",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn/symbols"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always": {
+        "title": "Always",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/ignore": {
+        "title": "Ignore",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/ignore"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/cannot"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/cannot/inadvertentlyTrigger": {
+        "title": "Inadvertently trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/attunement/youAreAutomatically/attuned/toYourOwn/symbols/always/cannot/inadvertentlyTrigger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification": {
+        "title": "Identification",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification/readMagic": {
+        "title": "Read magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification/readMagic"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification/readMagic/ifSetToBeTriggeredBy": {
+        "title": "If set to be triggered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification/readMagic/ifSetToBeTriggeredBy"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification/readMagic/ifSetToBeTriggeredBy/readingIt": {
+        "title": "Reading it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification/readMagic/ifSetToBeTriggeredBy/readingIt"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification/readMagic/ifSetToBeTriggeredBy/readingIt/thisWill": {
+        "title": "This will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification/readMagic/ifSetToBeTriggeredBy/readingIt/thisWill"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/identification/readMagic/ifSetToBeTriggeredBy/readingIt/thisWill/trigger": {
+        "title": "Trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/identification/readMagic/ifSetToBeTriggeredBy/readingIt/thisWill/trigger"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/dispelMagic": {
+        "title": "Dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/dispelMagic"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/dispelMagic/successful": {
+        "title": "Successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/dispelMagic/successful"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/dispelMagic/successful/targeted": {
+        "title": "Targeted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/dispelMagic/successful/targeted"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/dispelMagic/successful/targeted/solelyOn": {
+        "title": "Solely on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/dispelMagic/successful/targeted/solelyOn"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/eraseSpell": {
+        "title": "Erase spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/eraseSpell"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/surfaceDestruction": {
+        "title": "Surface destruction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/surfaceDestruction"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/surfaceDestruction/destroys": {
+        "title": "Destroys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/surfaceDestruction/destroys"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/removal/surfaceDestruction/alsoTriggers": {
+        "title": "Also triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/removal/surfaceDestruction/alsoTriggers"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol": {
+        "title": "Permanent symbol",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/disabled": {
+        "title": "Disabled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/disabled"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/disabled/orAlternatively": {
+        "title": "Or alternatively",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/disabled/orAlternatively"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/disabled/orAlternatively/affectedItsMaximum": {
+        "title": "Affected its maximum",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/disabled/orAlternatively/affectedItsMaximum"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/disabled/orAlternatively/affectedItsMaximum/hitPoints": {
+        "title": "Hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/disabled/orAlternatively/affectedItsMaximum/hitPoints"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/then": {
+        "title": "Then",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/then"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/then/canBeTriggered": {
+        "title": "Can be triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/then/canBeTriggered"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/permanency/permanentSymbol/then/canBeTriggered/again": {
+        "title": "Again",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/permanency/permanentSymbol/then/canBeTriggered/again"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/magicTrapNote": {
+        "title": "Magic trap note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/magicTrapNote"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/magicTrapNote/detectedAndDisabledBy": {
+        "title": "Detected and disabled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/magicTrapNote/detectedAndDisabledBy"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly": {
+        "title": "A rogue only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill": {
+        "title": "Search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice": {
+        "title": "Disable device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect/everyCreatureWithin": {
+        "title": "Every creature within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect/everyCreatureWithin"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect/everyCreatureWithin/theSymbolOfPersuasion": {
+        "title": "The symbol of persuasion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect/everyCreatureWithin/theSymbolOfPersuasion"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect/everyCreatureWithin/theSymbolOfPersuasion/instead": {
+        "title": "Instead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect/everyCreatureWithin/theSymbolOfPersuasion/instead"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect/everyCreatureWithin/theSymbolOfPersuasion/instead/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect/everyCreatureWithin/theSymbolOfPersuasion/instead/becomes"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/effect/everyCreatureWithin/theSymbolOfPersuasion/instead/becomes/charmed": {
+        "title": "Charmed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/effect/everyCreatureWithin/theSymbolOfPersuasion/instead/becomes/charmed"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/noHitPointLimit": {
+        "title": "No hit point limit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/noHitPointLimit"
+      },
+      "effects.spellEffectsBySpellId/symbol-of-persuasion/symbol-of-persuasion:1/noHitPointLimit/onceTriggered": {
+        "title": "Once triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/noHitPointLimit/onceTriggered"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",

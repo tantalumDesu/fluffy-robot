@@ -3377,3 +3377,26 @@ gem) and the insidious trigger-object version (name + trigger word inscribed at 
 sympathy optional, acceptance auto-transfers with no save and no SR); 1,000 gp per Hit Die
 gem, under-valued gems shatter. **The Conjuration school is fully closed** — and with it all
 six spell schools: Abjuration, Conjuration, Divination, Evocation, Necromancy, Transmutation.
+
+#### Enchantment slice 1: the Charm family opens the school (2026-12-05)
+
+Five spells. The charm trio on charm-monster's row shape — charm person (one humanoid, 1 hour/
+level), charm animal (the animal-type override, 1 hour/level), and charm monster, mass (not
+restricted by type or size; combined HD not exceeding twice your level or at least one creature
+regardless of HD; more potential targets than you can affect → choose one at a time until you
+choose a creature with too many HD; verbal-only; one day/level) — all carrying the shared
+outcomes: attitude friendly, the +5 threatened-or-attacked save bonus, orders via opposed
+Charisma check with no retries, suicidal or obviously harmful orders never obeyed, threat by
+the caster or allies breaks the spell, commands require a shared language. Enthrall: the
+captivation performance (op captivation, kind=manual → duration=False) — 1 full round of
+uninterrupted speaking or singing, undivided attention ignoring surroundings at friendly, +4
+save for unfriendly race or religion, 4+ HD or Wisdom 16+ stay aware and indifferent with a
+new save on witnessing opposed actions, lasts while you speak or sing to a 1-hour maximum, the
+1d3-round daze after, late entrants save too, the speech ends (delay still applies) on lost
+concentration or non-speaking action, the collective heckling Charisma check (highest-Cha
+bonus, assisted) that ends the spell once per use, and the overtly-hostile-act ending that
+turns previously enthralled members immediately unfriendly (4+ HD or Wis 16+ hostile).
+Symbol of persuasion: built by deep-copying the baked symbol-of-weakness shared prose and
+overriding — the charm override (all creatures within the radius become charmed as charm
+monster for 1 hour per caster level), no hit-point limit (simply remains active 10 minutes per
+caster level), rogue DC 31, Will negates, the 5,000-gp material.

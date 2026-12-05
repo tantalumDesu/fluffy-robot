@@ -1174,3 +1174,13 @@ ConjurationSchoolClosedTest) were updated to assert full closure; the stay reaso
 recorded in CANON-AUDIT.md with the lift noted. `tools/test_conjuration_summons.py` (8 tests,
 first run clean — the two-version trap-the-soul split into its own methods). Suite 1686 OK.
 Gate 0.
+
+## Enchantment slice 1: the Charm family (2026-12-05)
+
+Five spells; Enchantment opens (5/31 — the Charm subtotal closes). Process notes: charm rows
+modeled on charm-monster's baked condition-delivery shape; symbol-of-persuasion was built by
+deep-copying the baked symbol-of-weakness row from core_cache and overriding (effect, DC,
+material, save type, source) — the strongest shared-prose fidelity guarantee so far, and the
+pattern for the three remaining Compulsion symbols in the closing slice. The JSON-splice ran
+first try. `tools/test_enchantment_charm.py` (11 tests, 1 first-run fix: an assertion on a
+nested dict literal instead of its boolean leaf). Suite 1697 OK. Gate 0.
