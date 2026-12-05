@@ -1148,3 +1148,16 @@ remaining chain imbalances). Lesson reinforced: never patch a failed generator p
 revert to HEAD and regenerate with the scan baked in. Symbol rows are kind=manual →
 duration=False emitted by the generator itself (no post-hoc tail surgery).
 `tools/test_necromancy_creation.py` (11 tests, first run clean). Suite 1666 OK. Gate 0.
+
+## Necromancy slice 4: soul utilities — school closure (2026-12-05)
+
+Eight spells; Necromancy seals at 34/34. Process notes: after two splice-and-mangle cycles on
+dict-var generators (each re-verified clean and reverted before any row landed), the final
+generator was assembled from JSON-serialized rows — strictly parsed, KWPRE-scanned, pformatted
+one-row-per-spell — and spliced by line number after the symbol-of-weakness tail. Lesson:
+JSON-serialize complex rows and splice by exact line, never by heredoc-anchor matching.
+Astral projection and magic jar are kind=manual → duration=False emitted in the splice.
+`tools/test_necromancy_soul.py` (12 tests, 2 first-run fixes: a multi-line subscript chain in
+the test itself silently split into a no-op statement, and magic jar's "leaving your body
+lifeless" nests under youPlace). The closure test pins Conjuration's known summoning trio as
+the exact remaining untyped set. Suite 1677 OK. Gate 0.

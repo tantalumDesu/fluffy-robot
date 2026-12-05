@@ -198516,6 +198516,1128 @@
           }
         }
       ],
+      "astral-projection": [
+        {
+          "operation": "astral-projection",
+          "applicationMode": "adjudicate",
+          "frees": {
+            "yourSpirit": {
+              "outOf": {
+                "yourPhysicalBody": {
+                  "projecting": {
+                    "anAstralBody": {
+                      "onto": {
+                        "anotherPlane": {
+                          "altogether": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "fellowTravelers": {
+            "astralFormsOf": {
+              "otherWillingCreatures": true
+            },
+            "provided": {
+              "linkedIn": {
+                "aCircle": {
+                  "withYou": {
+                    "atTheTimeOf": {
+                      "theCasting": true
+                    }
+                  }
+                }
+              }
+            },
+            "dependentUpon": {
+              "you": true
+            },
+            "mustAccompany": {
+              "you": {
+                "atAllTimes": true
+              }
+            },
+            "ifSomethingHappensTo": {
+              "you": {
+                "yourCompanions": {
+                  "areStranded": {
+                    "whereverYouLeftThem": true
+                  }
+                }
+              }
+            }
+          },
+          "physicalBody": {
+            "leftBehind": {
+              "onTheMaterialPlane": {
+                "inAStateOf": {
+                  "suspendedAnimation": true
+                }
+              }
+            }
+          },
+          "astralCopy": {
+            "ofYou": {
+              "andAllYou": {
+                "wearOrCarry": {
+                  "ontoTheAstralPlane": true
+                }
+              }
+            }
+          },
+          "travel": {
+            "astrallyTo": {
+              "anyOfTheseOtherPlanes": {
+                "asYouWill": true
+              }
+            },
+            "entering": {
+              "youLeave": {
+                "theAstralPlane": {
+                  "forming": {
+                    "aNewPhysicalBody": {
+                      "andEquipment": {
+                        "on": {
+                          "thePlaneOfExistence": {
+                            "youHaveChosen": {
+                              "toEnter": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "silveryCord": {
+            "connects": {
+              "yourAstralBody": {
+                "to": {
+                  "yourPhysicalBody": {
+                    "atAllTimes": {
+                      "whileOnTheAstralPlane": true
+                    }
+                  }
+                }
+              }
+            },
+            "broken": {
+              "youAre": {
+                "killed": {
+                  "astrally": {
+                    "andPhysically": true
+                  }
+                }
+              }
+            },
+            "veryFewThings": {
+              "canDestroy": {
+                "aSilverCord": true
+              }
+            },
+            "secondBody": {
+              "theCord": {
+                "remains": {
+                  "invisibly": {
+                    "attached": {
+                      "to": {
+                        "theNewBody": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "slain": {
+              "secondBodyOrAstralForm": {
+                "theCord": {
+                  "returns": {
+                    "toYourBody": {
+                      "reviving": {
+                        "it": {
+                          "fromSuspendedAnimation": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "actionsOnTheAstralPlane": {
+            "affectOnly": {
+              "creaturesExisting": {
+                "onTheAstralPlane": {
+                  "aPhysicalBody": {
+                    "mustBe": {
+                      "materialized": {
+                        "onOtherPlanes": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "travelIndefinitely": {
+            "bodiesWait": {
+              "inSuspendedAnimation": {
+                "until": {
+                  "youChoose": {
+                    "toReturn": {
+                      "yourSpirits": {
+                        "toThem": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "spellEnds": {
+            "when": {
+              "youDesire": {
+                "toEnd": {
+                  "it": true
+                }
+              }
+            },
+            "terminatedBy": {
+              "outsideMeans": [
+                "dispel magic cast upon either the physical body or the astral form",
+                "the breaking of the silver cord",
+                "the destruction of your body back on the Material Plane"
+              ],
+              "destruction": {
+                "kills": {
+                  "you": true
+                }
+              }
+            }
+          },
+          "material": "a jacinth worth at least 1,000 gp, plus a silver bar worth 5 gp for each person to be affected",
+          "targetRange": "you plus one additional willing creature touched per two caster levels",
+          "spellResistance": true,
+          "id": "astral-projection:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Astral Projection"
+          }
+        }
+      ],
+      "clone": [
+        {
+          "operation": "clone",
+          "applicationMode": "adjudicate",
+          "makes": {
+            "anInertDuplicate": {
+              "of": {
+                "aCreature": true
+              }
+            }
+          },
+          "originalSlain": {
+            "soul": {
+              "immediately": {
+                "transfers": {
+                  "to": {
+                    "theClone": {
+                      "creating": {
+                        "aReplacement": {
+                          "provided": {
+                            "theSoul": {
+                              "free": {
+                                "andWilling": {
+                                  "toReturn": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "remains": {
+              "become": {
+                "inert": {
+                  "cannotThereafter": {
+                    "beRestored": {
+                      "toLife": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "naturalDeath": {
+            "anyCloningAttempt": {
+              "fails": true
+            }
+          },
+          "requirements": {
+            "pieceOfFlesh": {
+              "volume": "at least 1 cubic inch",
+              "takenFrom": {
+                "theOriginalCreatures": {
+                  "livingBody": true
+                }
+              },
+              "needNotBe": {
+                "fresh": true
+              },
+              "mustBe": {
+                "keptFromRotting": true
+              }
+            },
+            "growth": {
+              "inALaboratory": {
+                "duration": "2d4 months"
+              }
+            }
+          },
+          "whenCompleted": {
+            "theOriginalsSoul": {
+              "enters": {
+                "it": {
+                  "immediately": {
+                    "whenAlreadyDead": true
+                  }
+                }
+              }
+            }
+          },
+          "clone": {
+            "physicallyIdentical": true,
+            "possesses": {
+              "theSame": {
+                "personality": {
+                  "andMemories": {
+                    "asTheOriginal": true
+                  }
+                }
+              }
+            }
+          },
+          "raisedFromDead": {
+            "treatAs": {
+              "theOriginal": {
+                "including": {
+                  "lossOf": {
+                    "oneLevel": {
+                      "orConstitutionPoints": 2,
+                      "when": {
+                        "theOriginal": {
+                          "was": {
+                            "a1stLevelCharacter": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "constitutionZero": {
+            "theSpell": {
+              "fails": true
+            }
+          },
+          "levelLoss": {
+            "whenTheOriginal": {
+              "diedAtALowerLevel": {
+                "theClone": {
+                  "endsUp": {
+                    "oneLevelBelow": {
+                      "theLevel": {
+                        "atWhich": {
+                          "theOriginal": {
+                            "died": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "duplicates": {
+            "body": {
+              "andMind": true
+            },
+            "notEquipment": true
+          },
+          "grownWhileOriginalLives": {
+            "resultingBody": {
+              "merelyASoulless": {
+                "bitOfInertFlesh": {
+                  "rots": {
+                    "ifNotPreserved": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "the piece of flesh and various laboratory supplies (cost 1,000 gp)",
+          "focus": "special laboratory equipment (cost 500 gp)",
+          "spellResistance": false,
+          "id": "clone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Clone"
+          }
+        }
+      ],
+      "deathwatch": [
+        {
+          "operation": "deathwatch",
+          "applicationMode": "adjudicate",
+          "determines": {
+            "theCondition": {
+              "of": {
+                "creaturesNearDeath": {
+                  "within": {
+                    "theSpellsRange": true
+                  }
+                }
+              }
+            }
+          },
+          "instantlyKnow": {
+            "eachCreatureWithin": {
+              "theArea": {
+                "isOneOf": [
+                  "dead",
+                  "fragile (alive and wounded, with 3 or fewer hit points left)",
+                  "fighting off death (alive with 4 or more hit points)",
+                  "undead",
+                  "neither alive nor dead (such as a construct)"
+                ]
+              }
+            }
+          },
+          "seesThrough": {
+            "anySpellOrAbility": {
+              "thatAllows": {
+                "creatures": {
+                  "toFeign": {
+                    "death": true
+                  }
+                }
+              }
+            }
+          },
+          "targetRange": "cone-shaped emanation",
+          "spellResistance": false,
+          "id": "deathwatch:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Deathwatch"
+          }
+        }
+      ],
+      "magic-jar": [
+        {
+          "operation": "soul-transfer",
+          "applicationMode": "adjudicate",
+          "casting": {
+            "youPlace": {
+              "yourSoul": {
+                "into": {
+                  "aGemOrLargeCrystal": {
+                    "knownAs": {
+                      "theMagicJar": true
+                    }
+                  }
+                }
+              },
+              "leaving": {
+                "yourBody": {
+                  "lifeless": true
+                }
+              }
+            }
+          },
+          "possession": {
+            "attemptToTake": {
+              "controlOf": {
+                "aNearbyBody": {
+                  "forcing": {
+                    "itsSoul": {
+                      "into": {
+                        "theMagicJar": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fullRoundAction": true,
+            "blockedBy": [
+              "protection from evil",
+              "a similar ward"
+            ],
+            "subject": {
+              "success": {
+                "on": {
+                  "aWill": {
+                    "save": {
+                      "avoids": {
+                        "it": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "failure": {
+              "leaves": {
+                "yourLifeForce": {
+                  "inTheMagicJar": true
+                }
+              },
+              "target": {
+                "automatically": {
+                  "succeeds": {
+                    "on": {
+                      "furtherSavingThrows": {
+                        "ifYouAttempt": {
+                          "toPossess": {
+                            "itsBody": {
+                              "again": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "whileInTheJar": {
+            "senseAndAttack": {
+              "anyLifeForce": {
+                "withinFtPerCasterLevel": 10,
+                "on": {
+                  "theSamePlane": {
+                    "ofExistence": true
+                  }
+                }
+              }
+            },
+            "youDoNeed": {
+              "lineOfEffect": {
+                "fromTheJar": true
+              }
+            },
+            "cannotDetermine": {
+              "exactCreatureTypes": {
+                "orPositions": true
+              }
+            },
+            "group": {
+              "sense": {
+                "aDifferenceOf": {
+                  "hitDiceOrMore": 4
+                }
+              },
+              "determine": {
+                "positiveOrNegative": {
+                  "energy": true
+                }
+              }
+            },
+            "undead": {
+              "poweredBy": {
+                "negativeEnergy": true
+              },
+              "onlySentient": {
+                "have": {
+                  "orAre": {
+                    "souls": true
+                  }
+                }
+              }
+            }
+          },
+          "strongerOrWeaker": {
+            "whichParticular": {
+              "determined": {
+                "randomly": true
+              }
+            }
+          },
+          "successful": {
+            "yourLifeForce": {
+              "occupies": {
+                "theHostBody": true
+              }
+            },
+            "hostsLifeForce": {
+              "imprisoned": {
+                "inTheMagicJar": true
+              }
+            },
+            "youKeep": [
+              "intelligence",
+              "wisdom",
+              "charisma",
+              "level",
+              "class",
+              "base attack bonus",
+              "base save bonuses",
+              "alignment",
+              "mental abilities"
+            ],
+            "bodyRetains": [
+              "strength",
+              "dexterity",
+              "constitution",
+              "hit points",
+              "natural abilities",
+              "automatic abilities"
+            ],
+            "extraLimbs": {
+              "noMoreAttacks": {
+                "thanNormal": true
+              }
+            },
+            "cantActivate": {
+              "theBodys": {
+                "extraordinaryOrSupernatural": {
+                  "abilities": true
+                }
+              }
+            },
+            "spellsAndSpellLike": {
+              "doNotStayWith": {
+                "theBody": true
+              }
+            }
+          },
+          "shifting": {
+            "asAStandardAction": {
+              "freely": {
+                "fromAHost": {
+                  "toTheMagicJar": {
+                    "ifWithinRange": {
+                      "sending": {
+                        "theTrappedSoul": {
+                          "back": {
+                            "toItsBody": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "spellEnds": {
+            "when": {
+              "youShift": {
+                "fromTheJar": {
+                  "to": {
+                    "yourOwnBody": true
+                  }
+                }
+              }
+            }
+          },
+          "hostSlain": {
+            "withinRange": {
+              "youReturn": {
+                "toTheMagicJar": true
+              },
+              "theHostsLifeForce": {
+                "departs": {
+                  "itIsDead": true
+                }
+              }
+            },
+            "beyondRange": {
+              "both": {
+                "youAndTheHost": {
+                  "die": true
+                }
+              }
+            },
+            "nowhereToGo": {
+              "treatedAs": {
+                "slain": true
+              }
+            }
+          },
+          "endsWhileInTheJar": {
+            "youReturn": {
+              "toYourBody": {
+                "orDie": {
+                  "when": {
+                    "yourBody": {
+                      "outOfRangeOrDestroyed": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "endsWhileInAHost": {
+            "youReturn": {
+              "toYourBody": {
+                "orDie": {
+                  "whenOutOfRange": {
+                    "ofYourCurrentPosition": true
+                  }
+                }
+              }
+            },
+            "theSoulInTheJar": {
+              "returns": {
+                "toItsBody": {
+                  "orDies": {
+                    "whenOutOfRange": true
+                  }
+                }
+              }
+            }
+          },
+          "destroyingTheReceptacle": {
+            "ends": {
+              "theSpell": true
+            }
+          },
+          "dispellable": {
+            "at": [
+              "the magic jar",
+              "the host's location"
+            ]
+          },
+          "focus": "a gem or crystal worth at least 100 gp",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: a failed possession attempt gives the target automatic success on further saves",
+          "spellResistance": true,
+          "id": "magic-jar:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Jar"
+          }
+        }
+      ],
+      "mark-of-justice": [
+        {
+          "operation": "justice-mark",
+          "applicationMode": "adjudicate",
+          "draws": {
+            "anIndelibleMark": {
+              "on": {
+                "theSubject": true
+              }
+            }
+          },
+          "youState": {
+            "someBehavior": {
+              "thatWill": {
+                "activate": {
+                  "theMark": true
+                }
+              }
+            }
+          },
+          "whenActivated": {
+            "theMark": {
+              "curses": {
+                "theSubject": true
+              }
+            }
+          },
+          "typically": {
+            "criminalBehavior": {
+              "activates": {
+                "theMark": true
+              }
+            },
+            "youCanPick": {
+              "anyAct": {
+                "youPlease": true
+              }
+            }
+          },
+          "effect": {
+            "identicalWith": {
+              "theEffectOf": {
+                "theBestowCurseSpell": true
+              }
+            }
+          },
+          "casting": {
+            "minutes": 10,
+            "involves": {
+              "writing": {
+                "onTheTarget": true
+              }
+            },
+            "onlyOn": {
+              "aCreature": {
+                "willing": {
+                  "orRestrained": true
+                }
+              }
+            }
+          },
+          "notDispellable": true,
+          "removableBy": {
+            "via": [
+              "break enchantment",
+              "limited wish",
+              "miracle",
+              "remove curse",
+              "wish"
+            ],
+            "removeCurse": {
+              "worksOnly": {
+                "when": {
+                  "itsCasterLevel": {
+                    "equalOrHigher": {
+                      "yourMarkOfJustice": {
+                        "casterLevel": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "restrictionsApply": {
+            "regardless": {
+              "ofWhether": {
+                "theMark": {
+                  "hasActivated": true
+                }
+              }
+            }
+          },
+          "spellResistance": true,
+          "id": "mark-of-justice:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mark of Justice"
+          }
+        }
+      ],
+      "soul-bind": [
+        {
+          "operation": "soul-bind",
+          "applicationMode": "adjudicate",
+          "draws": {
+            "theSoul": {
+              "outOf": {
+                "aNewlyDeadBody": {
+                  "imprisoning": {
+                    "it": {
+                      "inside": {
+                        "aBlackSapphireGem": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "subject": {
+            "dead": {
+              "noMoreThan": "1 round per caster level"
+            }
+          },
+          "trappedSoul": {
+            "cannotBeReturned": {
+              "through": [
+                "clone",
+                "raise dead",
+                "reincarnation",
+                "resurrection",
+                "true resurrection",
+                "miracle",
+                "wish"
+              ]
+            },
+            "freedOnlyBy": {
+              "destroysTheGem": true,
+              "dispelsTheSpell": true
+            },
+            "which": {
+              "then": {
+                "stillDead": true
+              }
+            }
+          },
+          "focus": "a black sapphire of at least 1,000 gp value for every Hit Die possessed by the creature whose soul is to be bound; an under-valued gem shatters when the binding is attempted",
+          "targetRange": "corpse",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": false,
+          "id": "soul-bind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Soul Bind"
+          }
+        }
+      ],
+      "speak-with-dead": [
+        {
+          "operation": "corpse-interview",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "theSemblanceOf": {
+              "lifeAndIntellect": {
+                "to": {
+                  "aCorpse": {
+                    "allowing": {
+                      "it": {
+                        "toAnswer": {
+                          "severalQuestions": {
+                            "youPut": {
+                              "toIt": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "questions": {
+            "onePer": {
+              "twoCasterLevels": true
+            },
+            "unasked": {
+              "wasted": {
+                "when": {
+                  "theDuration": {
+                    "expires": true
+                  }
+                }
+              }
+            }
+          },
+          "knowledge": {
+            "limitedTo": {
+              "whatTheCreature": {
+                "knew": {
+                  "duringLife": {
+                    "including": {
+                      "theLanguages": {
+                        "itSpoke": {
+                          "ifAny": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "answers": {
+            "usually": [
+              "brief",
+              "cryptic",
+              "repetitive"
+            ]
+          },
+          "alignment": {
+            "ifDifferent": {
+              "fromYours": {
+                "theCorpse": {
+                  "gets": {
+                    "aWill": {
+                      "save": {
+                        "toResist": {
+                          "theSpell": {
+                            "asIf": {
+                              "itWere": {
+                                "alive": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "recentCasting": {
+            "withinThePastWeek": {
+              "theNewSpell": {
+                "fails": true
+              }
+            }
+          },
+          "corpse": {
+            "anyAge": true,
+            "mustBe": {
+              "mostlyIntact": {
+                "toRespond": true
+              }
+            },
+            "damaged": {
+              "mayGive": {
+                "partialOrPartiallyCorrect": {
+                  "answers": true
+                }
+              },
+              "mustHave": {
+                "aMouth": {
+                  "toSpeak": {
+                    "atAll": true
+                  }
+                }
+              }
+            }
+          },
+          "notThePerson": {
+            "theSoul": {
+              "hasDeparted": true
+            },
+            "drawsOn": {
+              "theImprintedKnowledge": {
+                "storedIn": {
+                  "theCorpse": true
+                }
+              }
+            },
+            "retains": {
+              "theImprintOf": {
+                "theSoul": {
+                  "thatOnce": {
+                    "inhabited": {
+                      "it": true
+                    }
+                  }
+                }
+              }
+            },
+            "cannot": {
+              "learn": {
+                "newInformation": true
+              }
+            },
+            "cannotEven": {
+              "remember": {
+                "beingQuestioned": true
+              }
+            }
+          },
+          "undeadCorpse": {
+            "notAffected": true
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: the corpse saves as if alive only if its alignment differed from yours",
+          "spellResistance": false,
+          "id": "speak-with-dead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Speak with Dead"
+          }
+        }
+      ],
+      "undeath-to-death": [
+        {
+          "operation": "circle-of-death",
+          "applicationMode": "adjudicate",
+          "destroys": {
+            "undeadCreatures": {
+              "asNoted": {
+                "above": true
+              }
+            }
+          },
+          "slays": {
+            "hdWorth": "1d4 per caster level",
+            "maximumDice": "20d4",
+            "of": "undead creatures"
+          },
+          "affectedFirst": {
+            "fewestHD": true,
+            "amongEqual": {
+              "closestTo": {
+                "theBursts": {
+                  "pointOfOrigin": true
+                }
+              }
+            }
+          },
+          "noCreatureOf": {
+            "hdOrMore": 9,
+            "canBeAffected": true
+          },
+          "insufficientHD": {
+            "areWasted": true
+          },
+          "material": "the powder of a crushed diamond worth at least 500 gp",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "undeath-to-death:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Undeath to Death"
+          }
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -250993,7 +252115,7 @@
                 "line": 224
               },
               "spellId": "astral-projection",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 17,
@@ -400690,6 +401812,2074 @@
         "title": "Once triggered",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/symbol-of-weakness/0/noHitPointLimit/onceTriggered"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1": {
+        "title": "Astral projection:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/astral-projection/0/source"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees": {
+        "title": "Frees",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit": {
+        "title": "Your spirit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf": {
+        "title": "Out of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf/yourPhysicalBody": {
+        "title": "Your physical body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf/yourPhysicalBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf/yourPhysicalBody/projecting": {
+        "title": "Projecting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf/yourPhysicalBody/projecting"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody": {
+        "title": "An astral body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody/onto": {
+        "title": "Onto",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody/onto"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody/onto/anotherPlane": {
+        "title": "Another plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/frees/yourSpirit/outOf/yourPhysicalBody/projecting/anAstralBody/onto/anotherPlane"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers": {
+        "title": "Fellow travelers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/astralFormsOf": {
+        "title": "Astral forms of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/astralFormsOf"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/provided": {
+        "title": "Provided",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/provided"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/provided/linkedIn": {
+        "title": "Linked in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/provided/linkedIn"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/provided/linkedIn/aCircle": {
+        "title": "A circle",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/provided/linkedIn/aCircle"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/provided/linkedIn/aCircle/withYou": {
+        "title": "With you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/provided/linkedIn/aCircle/withYou"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/provided/linkedIn/aCircle/withYou/atTheTimeOf": {
+        "title": "At the time of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/provided/linkedIn/aCircle/withYou/atTheTimeOf"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/dependentUpon": {
+        "title": "Dependent upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/dependentUpon"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/mustAccompany": {
+        "title": "Must accompany",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/mustAccompany"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/mustAccompany/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/mustAccompany/you"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/ifSomethingHappensTo": {
+        "title": "If something happens to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/ifSomethingHappensTo"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/ifSomethingHappensTo/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/ifSomethingHappensTo/you"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/ifSomethingHappensTo/you/yourCompanions": {
+        "title": "Your companions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/ifSomethingHappensTo/you/yourCompanions"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/fellowTravelers/ifSomethingHappensTo/you/yourCompanions/areStranded": {
+        "title": "Are stranded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/fellowTravelers/ifSomethingHappensTo/you/yourCompanions/areStranded"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/physicalBody": {
+        "title": "Physical body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/physicalBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/physicalBody/leftBehind": {
+        "title": "Left behind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/physicalBody/leftBehind"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/physicalBody/leftBehind/onTheMaterialPlane": {
+        "title": "On the material plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/physicalBody/leftBehind/onTheMaterialPlane"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/physicalBody/leftBehind/onTheMaterialPlane/inAStateOf": {
+        "title": "In astate of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/physicalBody/leftBehind/onTheMaterialPlane/inAStateOf"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/astralCopy": {
+        "title": "Astral copy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/astralCopy"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/astralCopy/ofYou": {
+        "title": "Of you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/astralCopy/ofYou"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/astralCopy/ofYou/andAllYou": {
+        "title": "And all you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/astralCopy/ofYou/andAllYou"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/astralCopy/ofYou/andAllYou/wearOrCarry": {
+        "title": "Wear or carry",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/astralCopy/ofYou/andAllYou/wearOrCarry"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel": {
+        "title": "Travel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/astrallyTo": {
+        "title": "Astrally to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/astrallyTo"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/astrallyTo/anyOfTheseOtherPlanes": {
+        "title": "Any of these other planes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/astrallyTo/anyOfTheseOtherPlanes"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering": {
+        "title": "Entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave": {
+        "title": "You leave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane": {
+        "title": "The astral plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming": {
+        "title": "Forming",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody": {
+        "title": "A new physical body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment": {
+        "title": "And equipment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on/thePlaneOfExistence": {
+        "title": "The plane of existence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on/thePlaneOfExistence"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on/thePlaneOfExistence/youHaveChosen": {
+        "title": "You have chosen",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travel/entering/youLeave/theAstralPlane/forming/aNewPhysicalBody/andEquipment/on/thePlaneOfExistence/youHaveChosen"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord": {
+        "title": "Silvery cord",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/connects": {
+        "title": "Connects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/connects"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/connects/yourAstralBody": {
+        "title": "Your astral body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/connects/yourAstralBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/connects/yourAstralBody/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/connects/yourAstralBody/to"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/connects/yourAstralBody/to/yourPhysicalBody": {
+        "title": "Your physical body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/connects/yourAstralBody/to/yourPhysicalBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/connects/yourAstralBody/to/yourPhysicalBody/atAllTimes": {
+        "title": "At all times",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/connects/yourAstralBody/to/yourPhysicalBody/atAllTimes"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/broken": {
+        "title": "Broken",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/broken"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/broken/youAre": {
+        "title": "You are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/broken/youAre"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/broken/youAre/killed": {
+        "title": "Killed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/broken/youAre/killed"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/broken/youAre/killed/astrally": {
+        "title": "Astrally",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/broken/youAre/killed/astrally"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/veryFewThings": {
+        "title": "Very few things",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/veryFewThings"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/veryFewThings/canDestroy": {
+        "title": "Can destroy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/veryFewThings/canDestroy"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody": {
+        "title": "Second body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody/theCord": {
+        "title": "The cord",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody/theCord"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody/theCord/remains": {
+        "title": "Remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody/theCord/remains"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody/theCord/remains/invisibly": {
+        "title": "Invisibly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody/theCord/remains/invisibly"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody/theCord/remains/invisibly/attached": {
+        "title": "Attached",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody/theCord/remains/invisibly/attached"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/secondBody/theCord/remains/invisibly/attached/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/secondBody/theCord/remains/invisibly/attached/to"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain": {
+        "title": "Slain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm": {
+        "title": "Second body or astral form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm/theCord": {
+        "title": "The cord",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm/theCord"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm/theCord/returns": {
+        "title": "Returns",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm/theCord/returns"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody": {
+        "title": "To your body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody/reviving": {
+        "title": "Reviving",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody/reviving"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody/reviving/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/silveryCord/slain/secondBodyOrAstralForm/theCord/returns/toYourBody/reviving/it"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane": {
+        "title": "Actions on the astral plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly": {
+        "title": "Affect only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly/creaturesExisting": {
+        "title": "Creatures existing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly/creaturesExisting"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane": {
+        "title": "On the astral plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody": {
+        "title": "A physical body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody/mustBe"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody/mustBe/materialized": {
+        "title": "Materialized",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/actionsOnTheAstralPlane/affectOnly/creaturesExisting/onTheAstralPlane/aPhysicalBody/mustBe/materialized"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely": {
+        "title": "Travel indefinitely",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait": {
+        "title": "Bodies wait",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait/inSuspendedAnimation": {
+        "title": "In suspended animation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait/inSuspendedAnimation"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait/inSuspendedAnimation/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait/inSuspendedAnimation/until"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose": {
+        "title": "You choose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose/toReturn": {
+        "title": "To return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose/toReturn"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose/toReturn/yourSpirits": {
+        "title": "Your spirits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/travelIndefinitely/bodiesWait/inSuspendedAnimation/until/youChoose/toReturn/yourSpirits"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds": {
+        "title": "Spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/when"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/when/youDesire": {
+        "title": "You desire",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/when/youDesire"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/when/youDesire/toEnd": {
+        "title": "To end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/when/youDesire/toEnd"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/terminatedBy": {
+        "title": "Terminated by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/terminatedBy"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/terminatedBy/destruction": {
+        "title": "Destruction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/terminatedBy/destruction"
+      },
+      "effects.spellEffectsBySpellId/astral-projection/astral-projection:1/spellEnds/terminatedBy/destruction/kills": {
+        "title": "Kills",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/astral-projection/0/spellEnds/terminatedBy/destruction/kills"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1": {
+        "title": "Clone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/clone/0/source"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/makes": {
+        "title": "Makes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/makes"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/makes/anInertDuplicate": {
+        "title": "An inert duplicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/makes/anInertDuplicate"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/makes/anInertDuplicate/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/makes/anInertDuplicate/of"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain": {
+        "title": "Original slain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul": {
+        "title": "Soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately": {
+        "title": "Immediately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers": {
+        "title": "Transfers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone": {
+        "title": "The clone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating": {
+        "title": "Creating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement": {
+        "title": "A replacement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided": {
+        "title": "Provided",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul": {
+        "title": "The soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul/free": {
+        "title": "Free",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul/free"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul/free/andWilling": {
+        "title": "And willing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/soul/immediately/transfers/to/theClone/creating/aReplacement/provided/theSoul/free/andWilling"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/remains": {
+        "title": "Remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/remains"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/remains/become": {
+        "title": "Become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/remains/become"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/remains/become/inert": {
+        "title": "Inert",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/remains/become/inert"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/remains/become/inert/cannotThereafter": {
+        "title": "Cannot thereafter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/remains/become/inert/cannotThereafter"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/originalSlain/remains/become/inert/cannotThereafter/beRestored": {
+        "title": "Be restored",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/originalSlain/remains/become/inert/cannotThereafter/beRestored"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/naturalDeath": {
+        "title": "Natural death",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/naturalDeath"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/naturalDeath/anyCloningAttempt": {
+        "title": "Any cloning attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/naturalDeath/anyCloningAttempt"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements": {
+        "title": "Requirements",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/pieceOfFlesh": {
+        "title": "Piece of flesh",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/pieceOfFlesh"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/pieceOfFlesh/takenFrom": {
+        "title": "Taken from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/pieceOfFlesh/takenFrom"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/pieceOfFlesh/takenFrom/theOriginalCreatures": {
+        "title": "The original creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/pieceOfFlesh/takenFrom/theOriginalCreatures"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/pieceOfFlesh/needNotBe": {
+        "title": "Need not be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/pieceOfFlesh/needNotBe"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/pieceOfFlesh/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/pieceOfFlesh/mustBe"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/growth": {
+        "title": "Growth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/growth"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/requirements/growth/inALaboratory": {
+        "title": "In alaboratory",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/requirements/growth/inALaboratory"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/whenCompleted": {
+        "title": "When completed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/whenCompleted"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/whenCompleted/theOriginalsSoul": {
+        "title": "The originals soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/whenCompleted/theOriginalsSoul"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/whenCompleted/theOriginalsSoul/enters": {
+        "title": "Enters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/whenCompleted/theOriginalsSoul/enters"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/whenCompleted/theOriginalsSoul/enters/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/whenCompleted/theOriginalsSoul/enters/it"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/whenCompleted/theOriginalsSoul/enters/it/immediately": {
+        "title": "Immediately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/whenCompleted/theOriginalsSoul/enters/it/immediately"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/clone": {
+        "title": "Clone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/clone"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/clone/possesses": {
+        "title": "Possesses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/clone/possesses"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/clone/possesses/theSame": {
+        "title": "The same",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/clone/possesses/theSame"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/clone/possesses/theSame/personality": {
+        "title": "Personality",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/clone/possesses/theSame/personality"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/clone/possesses/theSame/personality/andMemories": {
+        "title": "And memories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/clone/possesses/theSame/personality/andMemories"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead": {
+        "title": "Raised from dead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs": {
+        "title": "Treat as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal": {
+        "title": "The original",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including/lossOf": {
+        "title": "Loss of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including/lossOf"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel": {
+        "title": "One level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when/theOriginal": {
+        "title": "The original",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when/theOriginal"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when/theOriginal/was": {
+        "title": "Was",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/raisedFromDead/treatAs/theOriginal/including/lossOf/oneLevel/when/theOriginal/was"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/constitutionZero": {
+        "title": "Constitution zero",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/constitutionZero"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/constitutionZero/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/constitutionZero/theSpell"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss": {
+        "title": "Level loss",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal": {
+        "title": "When the original",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel": {
+        "title": "Died at alower level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone": {
+        "title": "The clone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp": {
+        "title": "Ends up",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow": {
+        "title": "One level below",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel": {
+        "title": "The level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel/atWhich": {
+        "title": "At which",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel/atWhich"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel/atWhich/theOriginal": {
+        "title": "The original",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/levelLoss/whenTheOriginal/diedAtALowerLevel/theClone/endsUp/oneLevelBelow/theLevel/atWhich/theOriginal"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/duplicates": {
+        "title": "Duplicates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/duplicates"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/duplicates/body": {
+        "title": "Body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/duplicates/body"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/grownWhileOriginalLives": {
+        "title": "Grown while original lives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/grownWhileOriginalLives"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/grownWhileOriginalLives/resultingBody": {
+        "title": "Resulting body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/grownWhileOriginalLives/resultingBody"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/grownWhileOriginalLives/resultingBody/merelyASoulless": {
+        "title": "Merely asoulless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/grownWhileOriginalLives/resultingBody/merelyASoulless"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/grownWhileOriginalLives/resultingBody/merelyASoulless/bitOfInertFlesh": {
+        "title": "Bit of inert flesh",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/grownWhileOriginalLives/resultingBody/merelyASoulless/bitOfInertFlesh"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/grownWhileOriginalLives/resultingBody/merelyASoulless/bitOfInertFlesh/rots": {
+        "title": "Rots",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/grownWhileOriginalLives/resultingBody/merelyASoulless/bitOfInertFlesh/rots"
+      },
+      "effects.spellEffectsBySpellId/clone/clone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/clone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1": {
+        "title": "Deathwatch:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/deathwatch/0/source"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/determines": {
+        "title": "Determines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/determines"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/determines/theCondition": {
+        "title": "The condition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/determines/theCondition"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/determines/theCondition/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/determines/theCondition/of"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/determines/theCondition/of/creaturesNearDeath": {
+        "title": "Creatures near death",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/determines/theCondition/of/creaturesNearDeath"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/determines/theCondition/of/creaturesNearDeath/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/determines/theCondition/of/creaturesNearDeath/within"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/instantlyKnow": {
+        "title": "Instantly know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/instantlyKnow"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/instantlyKnow/eachCreatureWithin": {
+        "title": "Each creature within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/instantlyKnow/eachCreatureWithin"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/instantlyKnow/eachCreatureWithin/theArea": {
+        "title": "The area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/instantlyKnow/eachCreatureWithin/theArea"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/seesThrough": {
+        "title": "Sees through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/seesThrough"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/seesThrough/anySpellOrAbility": {
+        "title": "Any spell or ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/seesThrough/anySpellOrAbility"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/seesThrough/anySpellOrAbility/thatAllows": {
+        "title": "That allows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/seesThrough/anySpellOrAbility/thatAllows"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/seesThrough/anySpellOrAbility/thatAllows/creatures": {
+        "title": "Creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/seesThrough/anySpellOrAbility/thatAllows/creatures"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/seesThrough/anySpellOrAbility/thatAllows/creatures/toFeign": {
+        "title": "To feign",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/seesThrough/anySpellOrAbility/thatAllows/creatures/toFeign"
+      },
+      "effects.spellEffectsBySpellId/deathwatch/deathwatch:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deathwatch/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1": {
+        "title": "Magic jar:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-jar/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace": {
+        "title": "You place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/yourSoul": {
+        "title": "Your soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/yourSoul"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/yourSoul/into": {
+        "title": "Into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/yourSoul/into"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/yourSoul/into/aGemOrLargeCrystal": {
+        "title": "A gem or large crystal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/yourSoul/into/aGemOrLargeCrystal"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/yourSoul/into/aGemOrLargeCrystal/knownAs": {
+        "title": "Known as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/yourSoul/into/aGemOrLargeCrystal/knownAs"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/leaving": {
+        "title": "Leaving",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/leaving"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/casting/youPlace/leaving/yourBody": {
+        "title": "Your body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/casting/youPlace/leaving/yourBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession": {
+        "title": "Possession",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake": {
+        "title": "Attempt to take",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake/controlOf": {
+        "title": "Control of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake/controlOf"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake/controlOf/aNearbyBody": {
+        "title": "A nearby body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake/controlOf/aNearbyBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake/controlOf/aNearbyBody/forcing": {
+        "title": "Forcing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake/controlOf/aNearbyBody/forcing"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake/controlOf/aNearbyBody/forcing/itsSoul": {
+        "title": "Its soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake/controlOf/aNearbyBody/forcing/itsSoul"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/attemptToTake/controlOf/aNearbyBody/forcing/itsSoul/into": {
+        "title": "Into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/attemptToTake/controlOf/aNearbyBody/forcing/itsSoul/into"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject": {
+        "title": "Subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject/success": {
+        "title": "Success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject/success"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject/success/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject/success/on"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject/success/on/aWill": {
+        "title": "A will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject/success/on/aWill"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject/success/on/aWill/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject/success/on/aWill/save"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/subject/success/on/aWill/save/avoids": {
+        "title": "Avoids",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/subject/success/on/aWill/save/avoids"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure": {
+        "title": "Failure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/leaves": {
+        "title": "Leaves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/leaves"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/leaves/yourLifeForce": {
+        "title": "Your life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/leaves/yourLifeForce"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically": {
+        "title": "Automatically",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds": {
+        "title": "Succeeds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds/on"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds/on/furtherSavingThrows": {
+        "title": "Further saving throws",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds/on/furtherSavingThrows"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt": {
+        "title": "If you attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt/toPossess": {
+        "title": "To possess",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt/toPossess"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt/toPossess/itsBody": {
+        "title": "Its body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/possession/failure/target/automatically/succeeds/on/furtherSavingThrows/ifYouAttempt/toPossess/itsBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar": {
+        "title": "While in the jar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/senseAndAttack": {
+        "title": "Sense and attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/senseAndAttack"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/senseAndAttack/anyLifeForce": {
+        "title": "Any life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/senseAndAttack/anyLifeForce"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/senseAndAttack/anyLifeForce/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/senseAndAttack/anyLifeForce/on"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/senseAndAttack/anyLifeForce/on/theSamePlane": {
+        "title": "The same plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/senseAndAttack/anyLifeForce/on/theSamePlane"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/youDoNeed": {
+        "title": "You do need",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/youDoNeed"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/youDoNeed/lineOfEffect": {
+        "title": "Line of effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/youDoNeed/lineOfEffect"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/cannotDetermine": {
+        "title": "Cannot determine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/cannotDetermine"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/cannotDetermine/exactCreatureTypes": {
+        "title": "Exact creature types",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/cannotDetermine/exactCreatureTypes"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/group": {
+        "title": "Group",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/group"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/group/sense": {
+        "title": "Sense",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/group/sense"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/group/sense/aDifferenceOf": {
+        "title": "A difference of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/group/sense/aDifferenceOf"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/group/determine": {
+        "title": "Determine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/group/determine"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/group/determine/positiveOrNegative": {
+        "title": "Positive or negative",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/group/determine/positiveOrNegative"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/undead": {
+        "title": "Undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/undead"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/undead/poweredBy": {
+        "title": "Powered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/undead/poweredBy"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/undead/onlySentient": {
+        "title": "Only sentient",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/undead/onlySentient"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/undead/onlySentient/have": {
+        "title": "Have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/undead/onlySentient/have"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/whileInTheJar/undead/onlySentient/have/orAre": {
+        "title": "Or are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/whileInTheJar/undead/onlySentient/have/orAre"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/strongerOrWeaker": {
+        "title": "Stronger or weaker",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/strongerOrWeaker"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/strongerOrWeaker/whichParticular": {
+        "title": "Which particular",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/strongerOrWeaker/whichParticular"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/strongerOrWeaker/whichParticular/determined": {
+        "title": "Determined",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/strongerOrWeaker/whichParticular/determined"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful": {
+        "title": "Successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/yourLifeForce": {
+        "title": "Your life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/yourLifeForce"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/yourLifeForce/occupies": {
+        "title": "Occupies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/yourLifeForce/occupies"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/hostsLifeForce": {
+        "title": "Hosts life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/hostsLifeForce"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/hostsLifeForce/imprisoned": {
+        "title": "Imprisoned",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/hostsLifeForce/imprisoned"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/extraLimbs": {
+        "title": "Extra limbs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/extraLimbs"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/extraLimbs/noMoreAttacks": {
+        "title": "No more attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/extraLimbs/noMoreAttacks"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/cantActivate": {
+        "title": "Cant activate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/cantActivate"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/cantActivate/theBodys": {
+        "title": "The bodys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/cantActivate/theBodys"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/cantActivate/theBodys/extraordinaryOrSupernatural": {
+        "title": "Extraordinary or supernatural",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/cantActivate/theBodys/extraordinaryOrSupernatural"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/spellsAndSpellLike": {
+        "title": "Spells and spell like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/spellsAndSpellLike"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/successful/spellsAndSpellLike/doNotStayWith": {
+        "title": "Do not stay with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/successful/spellsAndSpellLike/doNotStayWith"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting": {
+        "title": "Shifting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction": {
+        "title": "As astandard action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely": {
+        "title": "Freely",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost": {
+        "title": "From ahost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar": {
+        "title": "To the magic jar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange": {
+        "title": "If within range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending": {
+        "title": "Sending",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending/theTrappedSoul": {
+        "title": "The trapped soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending/theTrappedSoul"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending/theTrappedSoul/back": {
+        "title": "Back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/shifting/asAStandardAction/freely/fromAHost/toTheMagicJar/ifWithinRange/sending/theTrappedSoul/back"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/spellEnds": {
+        "title": "Spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/spellEnds"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/spellEnds/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/spellEnds/when"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/spellEnds/when/youShift": {
+        "title": "You shift",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/spellEnds/when/youShift"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/spellEnds/when/youShift/fromTheJar": {
+        "title": "From the jar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/spellEnds/when/youShift/fromTheJar"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/spellEnds/when/youShift/fromTheJar/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/spellEnds/when/youShift/fromTheJar/to"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain": {
+        "title": "Host slain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/withinRange": {
+        "title": "Within range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/withinRange"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/withinRange/youReturn": {
+        "title": "You return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/withinRange/youReturn"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/withinRange/theHostsLifeForce": {
+        "title": "The hosts life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/withinRange/theHostsLifeForce"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/withinRange/theHostsLifeForce/departs": {
+        "title": "Departs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/withinRange/theHostsLifeForce/departs"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/beyondRange": {
+        "title": "Beyond range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/beyondRange"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/beyondRange/both": {
+        "title": "Both",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/beyondRange/both"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/beyondRange/both/youAndTheHost": {
+        "title": "You and the host",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/beyondRange/both/youAndTheHost"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/nowhereToGo": {
+        "title": "Nowhere to go",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/nowhereToGo"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/hostSlain/nowhereToGo/treatedAs": {
+        "title": "Treated as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/hostSlain/nowhereToGo/treatedAs"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar": {
+        "title": "Ends while in the jar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar/youReturn": {
+        "title": "You return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar/youReturn"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar/youReturn/toYourBody": {
+        "title": "To your body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar/youReturn/toYourBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar/youReturn/toYourBody/orDie": {
+        "title": "Or die",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar/youReturn/toYourBody/orDie"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar/youReturn/toYourBody/orDie/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar/youReturn/toYourBody/orDie/when"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInTheJar/youReturn/toYourBody/orDie/when/yourBody": {
+        "title": "Your body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInTheJar/youReturn/toYourBody/orDie/when/yourBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost": {
+        "title": "Ends while in ahost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/youReturn": {
+        "title": "You return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/youReturn"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/youReturn/toYourBody": {
+        "title": "To your body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/youReturn/toYourBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/youReturn/toYourBody/orDie": {
+        "title": "Or die",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/youReturn/toYourBody/orDie"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/youReturn/toYourBody/orDie/whenOutOfRange": {
+        "title": "When out of range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/youReturn/toYourBody/orDie/whenOutOfRange"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/theSoulInTheJar": {
+        "title": "The soul in the jar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/theSoulInTheJar"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/theSoulInTheJar/returns": {
+        "title": "Returns",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/theSoulInTheJar/returns"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/theSoulInTheJar/returns/toItsBody": {
+        "title": "To its body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/theSoulInTheJar/returns/toItsBody"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/endsWhileInAHost/theSoulInTheJar/returns/toItsBody/orDies": {
+        "title": "Or dies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/endsWhileInAHost/theSoulInTheJar/returns/toItsBody/orDies"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/destroyingTheReceptacle": {
+        "title": "Destroying the receptacle",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/destroyingTheReceptacle"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/destroyingTheReceptacle/ends": {
+        "title": "Ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/destroyingTheReceptacle/ends"
+      },
+      "effects.spellEffectsBySpellId/magic-jar/magic-jar:1/dispellable": {
+        "title": "Dispellable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-jar/0/dispellable"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1": {
+        "title": "Mark of justice:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/source"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/draws": {
+        "title": "Draws",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/draws"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/draws/anIndelibleMark": {
+        "title": "An indelible mark",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/draws/anIndelibleMark"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/draws/anIndelibleMark/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/draws/anIndelibleMark/on"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/youState": {
+        "title": "You state",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/youState"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/youState/someBehavior": {
+        "title": "Some behavior",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/youState/someBehavior"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/youState/someBehavior/thatWill": {
+        "title": "That will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/youState/someBehavior/thatWill"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/youState/someBehavior/thatWill/activate": {
+        "title": "Activate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/youState/someBehavior/thatWill/activate"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/whenActivated": {
+        "title": "When activated",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/whenActivated"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/whenActivated/theMark": {
+        "title": "The mark",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/whenActivated/theMark"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/whenActivated/theMark/curses": {
+        "title": "Curses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/whenActivated/theMark/curses"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/typically": {
+        "title": "Typically",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/typically"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/typically/criminalBehavior": {
+        "title": "Criminal behavior",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/typically/criminalBehavior"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/typically/criminalBehavior/activates": {
+        "title": "Activates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/typically/criminalBehavior/activates"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/typically/youCanPick": {
+        "title": "You can pick",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/typically/youCanPick"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/typically/youCanPick/anyAct": {
+        "title": "Any act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/typically/youCanPick/anyAct"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/effect"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/effect/identicalWith": {
+        "title": "Identical with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/effect/identicalWith"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/effect/identicalWith/theEffectOf": {
+        "title": "The effect of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/effect/identicalWith/theEffectOf"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting/involves": {
+        "title": "Involves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting/involves"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting/involves/writing": {
+        "title": "Writing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting/involves/writing"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting/onlyOn": {
+        "title": "Only on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting/onlyOn"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting/onlyOn/aCreature": {
+        "title": "A creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting/onlyOn/aCreature"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/casting/onlyOn/aCreature/willing": {
+        "title": "Willing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/casting/onlyOn/aCreature/willing"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy": {
+        "title": "Removable by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse": {
+        "title": "Remove curse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse/worksOnly": {
+        "title": "Works only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse/worksOnly"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse/worksOnly/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse/worksOnly/when"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse/worksOnly/when/itsCasterLevel": {
+        "title": "Its caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse/worksOnly/when/itsCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse/worksOnly/when/itsCasterLevel/equalOrHigher": {
+        "title": "Equal or higher",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse/worksOnly/when/itsCasterLevel/equalOrHigher"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/removableBy/removeCurse/worksOnly/when/itsCasterLevel/equalOrHigher/yourMarkOfJustice": {
+        "title": "Your mark of justice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/removableBy/removeCurse/worksOnly/when/itsCasterLevel/equalOrHigher/yourMarkOfJustice"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/restrictionsApply": {
+        "title": "Restrictions apply",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/restrictionsApply"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/restrictionsApply/regardless": {
+        "title": "Regardless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/restrictionsApply/regardless"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/restrictionsApply/regardless/ofWhether": {
+        "title": "Of whether",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/restrictionsApply/regardless/ofWhether"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/restrictionsApply/regardless/ofWhether/theMark": {
+        "title": "The mark",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/restrictionsApply/regardless/ofWhether/theMark"
+      },
+      "effects.spellEffectsBySpellId/mark-of-justice/mark-of-justice:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mark-of-justice/0/duration"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1": {
+        "title": "Soul bind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/soul-bind/0/source"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws": {
+        "title": "Draws",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul": {
+        "title": "The soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul/outOf": {
+        "title": "Out of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul/outOf"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul/outOf/aNewlyDeadBody": {
+        "title": "A newly dead body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul/outOf/aNewlyDeadBody"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul/outOf/aNewlyDeadBody/imprisoning": {
+        "title": "Imprisoning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul/outOf/aNewlyDeadBody/imprisoning"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul/outOf/aNewlyDeadBody/imprisoning/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul/outOf/aNewlyDeadBody/imprisoning/it"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/draws/theSoul/outOf/aNewlyDeadBody/imprisoning/it/inside": {
+        "title": "Inside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/draws/theSoul/outOf/aNewlyDeadBody/imprisoning/it/inside"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/subject": {
+        "title": "Subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/subject"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/subject/dead": {
+        "title": "Dead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/subject/dead"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/trappedSoul": {
+        "title": "Trapped soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/trappedSoul"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/trappedSoul/cannotBeReturned": {
+        "title": "Cannot be returned",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/trappedSoul/cannotBeReturned"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/trappedSoul/freedOnlyBy": {
+        "title": "Freed only by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/trappedSoul/freedOnlyBy"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/trappedSoul/which": {
+        "title": "Which",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/trappedSoul/which"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/trappedSoul/which/then": {
+        "title": "Then",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/trappedSoul/which/then"
+      },
+      "effects.spellEffectsBySpellId/soul-bind/soul-bind:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soul-bind/0/duration"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1": {
+        "title": "Speak with dead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/source"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf": {
+        "title": "The semblance of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect": {
+        "title": "Life and intellect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse": {
+        "title": "A corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing": {
+        "title": "Allowing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer": {
+        "title": "To answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer/severalQuestions": {
+        "title": "Several questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer/severalQuestions"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer/severalQuestions/youPut": {
+        "title": "You put",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/grants/theSemblanceOf/lifeAndIntellect/to/aCorpse/allowing/it/toAnswer/severalQuestions/youPut"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions": {
+        "title": "Questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions/onePer": {
+        "title": "One per",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions/onePer"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions/unasked": {
+        "title": "Unasked",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions/unasked"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions/unasked/wasted": {
+        "title": "Wasted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions/unasked/wasted"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions/unasked/wasted/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions/unasked/wasted/when"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/questions/unasked/wasted/when/theDuration": {
+        "title": "The duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/questions/unasked/wasted/when/theDuration"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge": {
+        "title": "Knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo": {
+        "title": "Limited to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature": {
+        "title": "What the creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature/knew": {
+        "title": "Knew",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature/knew"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature/knew/duringLife": {
+        "title": "During life",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature/knew/duringLife"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature/knew/duringLife/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature/knew/duringLife/including"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature/knew/duringLife/including/theLanguages": {
+        "title": "The languages",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature/knew/duringLife/including/theLanguages"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/knowledge/limitedTo/whatTheCreature/knew/duringLife/including/theLanguages/itSpoke": {
+        "title": "It spoke",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/knowledge/limitedTo/whatTheCreature/knew/duringLife/including/theLanguages/itSpoke"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/answers": {
+        "title": "Answers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/answers"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment": {
+        "title": "Alignment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent": {
+        "title": "If different",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours": {
+        "title": "From yours",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse": {
+        "title": "The corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets": {
+        "title": "Gets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill": {
+        "title": "A will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist": {
+        "title": "To resist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell/asIf": {
+        "title": "As if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell/asIf"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell/asIf/itWere": {
+        "title": "It were",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/alignment/ifDifferent/fromYours/theCorpse/gets/aWill/save/toResist/theSpell/asIf/itWere"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/recentCasting": {
+        "title": "Recent casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/recentCasting"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/recentCasting/withinThePastWeek": {
+        "title": "Within the past week",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/recentCasting/withinThePastWeek"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/recentCasting/withinThePastWeek/theNewSpell": {
+        "title": "The new spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/recentCasting/withinThePastWeek/theNewSpell"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse": {
+        "title": "Corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/mustBe"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/mustBe/mostlyIntact": {
+        "title": "Mostly intact",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/mustBe/mostlyIntact"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged": {
+        "title": "Damaged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged/mayGive": {
+        "title": "May give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged/mayGive"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged/mayGive/partialOrPartiallyCorrect": {
+        "title": "Partial or partially correct",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged/mayGive/partialOrPartiallyCorrect"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged/mustHave": {
+        "title": "Must have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged/mustHave"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged/mustHave/aMouth": {
+        "title": "A mouth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged/mustHave/aMouth"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/corpse/damaged/mustHave/aMouth/toSpeak": {
+        "title": "To speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/corpse/damaged/mustHave/aMouth/toSpeak"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson": {
+        "title": "Not the person",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/theSoul": {
+        "title": "The soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/theSoul"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/drawsOn": {
+        "title": "Draws on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/drawsOn"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/drawsOn/theImprintedKnowledge": {
+        "title": "The imprinted knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/drawsOn/theImprintedKnowledge"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/drawsOn/theImprintedKnowledge/storedIn": {
+        "title": "Stored in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/drawsOn/theImprintedKnowledge/storedIn"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/retains": {
+        "title": "Retains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/retains"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/retains/theImprintOf": {
+        "title": "The imprint of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/retains/theImprintOf"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/retains/theImprintOf/theSoul": {
+        "title": "The soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/retains/theImprintOf/theSoul"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/retains/theImprintOf/theSoul/thatOnce": {
+        "title": "That once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/retains/theImprintOf/theSoul/thatOnce"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/retains/theImprintOf/theSoul/thatOnce/inhabited": {
+        "title": "Inhabited",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/retains/theImprintOf/theSoul/thatOnce/inhabited"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/cannot"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/cannot/learn": {
+        "title": "Learn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/cannot/learn"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/cannotEven": {
+        "title": "Cannot even",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/cannotEven"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/notThePerson/cannotEven/remember": {
+        "title": "Remember",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/notThePerson/cannotEven/remember"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/undeadCorpse": {
+        "title": "Undead corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/undeadCorpse"
+      },
+      "effects.spellEffectsBySpellId/speak-with-dead/speak-with-dead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-dead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1": {
+        "title": "Undeath to death:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/source"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/destroys": {
+        "title": "Destroys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/destroys"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/destroys/undeadCreatures": {
+        "title": "Undead creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/destroys/undeadCreatures"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/destroys/undeadCreatures/asNoted": {
+        "title": "As noted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/destroys/undeadCreatures/asNoted"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/slays": {
+        "title": "Slays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/slays"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/affectedFirst": {
+        "title": "Affected first",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/affectedFirst"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/affectedFirst/amongEqual": {
+        "title": "Among equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/affectedFirst/amongEqual"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/affectedFirst/amongEqual/closestTo": {
+        "title": "Closest to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/affectedFirst/amongEqual/closestTo"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/affectedFirst/amongEqual/closestTo/theBursts": {
+        "title": "The bursts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/affectedFirst/amongEqual/closestTo/theBursts"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/noCreatureOf": {
+        "title": "No creature of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/noCreatureOf"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/insufficientHD": {
+        "title": "Insufficient hd",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/insufficientHD"
+      },
+      "effects.spellEffectsBySpellId/undeath-to-death/undeath-to-death:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/duration"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",

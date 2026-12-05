@@ -3313,3 +3313,44 @@ fear panics for 1 round per caster level (Will negates); pain imposes a -4 penal
 rolls, skill checks, and ability checks lasting an hour after leaving the radius; weakness
 deals 3d6 Strength damage. Symbol rows are kind=manual (See text) → duration=False with the
 active window carried in the row data.
+
+#### Necromancy slice 4: soul utilities — SCHOOL CLOSED (2026-12-05)
+
+Eight spells, closing Necromancy at 34/34. Astral projection: the spirit freed onto the
+Astral Plane with linked-circle fellow travelers (stranded wherever left if something happens
+to you), the physical body in suspended animation, and the silvery cord — broken, you are
+killed astrally and physically; astral form or second body slain, the cord returns and revives
+you; the spell ends on desire or outside means (dispel on either body or form, cord break,
+body destruction — which kills you); jacinth 1,000 gp plus 5 gp silver bars. Clone: the inert
+duplicate receiving the slain original's free and willing soul (remains go permanently inert,
+natural-death cloning fails), the 1-cubic-inch flesh sample (not hair, nails, or scales),
+2d4 months of laboratory growth, raised-from-dead treatment including one level or two
+Constitution points (a 0-Constitution clone fails), the died-lower one-level-below rule,
+body-and-mind-not-equipment, and the soulless rotting flesh grown while the original lives
+(1,000 gp supplies, 500 gp equipment). Deathwatch: the five-way census (dead / fragile 3-or-
+fewer HP / fighting off death 4-or-more / undead / neither alive nor dead) that sees through
+feigned death, cone-shaped emanation. Magic jar: soul into the gem, the full-round possession
+attempt blocked by protection from evil, failed-attempt automatic target saves, 10 ft/level
+life-force sensing with the 4-HD difference and positive/negative discernment, the
+you-keep/body-retains split, host-slain geography (beyond range, both die), dispellable at jar
+or host, 100 gp gem — kind=manual → duration=False. Mark of justice: the indelible
+behavior-triggered bestow-curse twin, willing-or-restrained only, not dispellable but
+removable by break enchantment / limited wish / miracle / remove curse / wish (remove curse
+only at equal or higher caster level), restrictions regardless of activation. Soul bind: the
+newly dead soul (1 round/CL window) in the black sapphire, unreturnable through clone, raise
+dead, reincarnation, resurrection, true resurrection, miracle, and wish, freed only by gem
+destruction or dispelling (then still dead), 1,000 gp per HD. Speak with dead: one question
+per two caster levels from the imprinted knowledge (not the departed soul), brief cryptic
+repetitive answers, Will save when alignments differ, week-recency failure, mostly-intact-with-
+a-mouth, cannot learn or remember being questioned, undead corpses unaffected. Undeath to
+death: circle of death's slaying machinery pointed at the undead (1d4 HD per level, max 20d4,
+fewest-first closest-first, 9+ HD immune, wasted dice, crushed diamond 500 gp).
+
+#### NECROMANCY SCHOOL CLOSED — 34/34 typed (2026-12-05)
+
+Slices: 8 command/animation (0d9d163), 10 death-dealers (cf5a5bd), 8 creation-and-symbols
+(1f831c1), 8 soul utilities (this commit). Registry anomalies held: astral projection and
+magic jar are kind=manual (See text) → duration=False with end conditions riding the row;
+undeath-to-death shares circle of death's prose and operation. Conjuration deliberately keeps
+its known summoning trio (drawmijs instant summons, Leomund's secret chest, trap the soul) —
+pinned as the exact remainder in the closure test.
