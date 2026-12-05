@@ -180955,6 +180955,303 @@
           }
         }
       ],
+      "summon-swarm": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoices": [
+            {
+              "registry": "verminById",
+              "creatureId": "spider-swarm"
+            }
+          ],
+          "awaitingTranscription": [
+            "Swarm of bats",
+            "Swarm of rats"
+          ],
+          "attacksAllOtherCreaturesInItsArea": true,
+          "mayShareAreaOfOtherCreatures": true,
+          "attacksOrPursuesNearestIfAreaEmpty": true,
+          "casterHasNoControlOfTargetOrDirection": true,
+          "id": "summon-swarm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 2
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Swarm"
+          }
+        }
+      ],
+      "insect-plague": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoices": [
+            {
+              "registry": "verminById",
+              "creatureId": "locust-swarm"
+            }
+          ],
+          "swarmCount": {
+            "perThreeCasterLevels": 1,
+            "maximum": 6
+          },
+          "mustFillOneContiguousArea": true,
+          "mayShareAreaOfOtherCreatures": true,
+          "stationaryAfterSummoned": true,
+          "willNotPursueCreaturesThatFlee": true,
+          "id": "insect-plague:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Insect Plague"
+          }
+        }
+      ],
+      "creeping-doom": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoices": [
+            {
+              "registry": "verminById",
+              "creatureId": "centipede-swarm"
+            }
+          ],
+          "swarmCount": {
+            "perTwoCasterLevels": 1,
+            "maximum": 10
+          },
+          "placementNeedNotBeAdjacent": true,
+          "mayShareAreaOfOtherCreatures": true,
+          "stationaryUnlessCommanded": {
+            "commandAction": "standard",
+            "commandRangeFt": 100,
+            "note": "A standard action commands any number of the swarms toward prey within 100 feet; a swarm left more than 100 feet away stays stationary, attacking the creatures in its area, until the caster moves within 100 feet of it again (and can then command it)."
+          },
+          "id": "creeping-doom:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Creeping Doom"
+          }
+        }
+      ],
+      "elemental-swarm": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoices": [
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "air-elemental-large"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "air-elemental-huge"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "air-elemental-greater"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "earth-elemental-large"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "earth-elemental-huge"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "earth-elemental-greater"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "fire-elemental-large"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "fire-elemental-huge"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "fire-elemental-greater"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "water-elemental-large"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "water-elemental-huge"
+            },
+            {
+              "registry": "summonCreaturesById",
+              "creatureId": "water-elemental-greater"
+            }
+          ],
+          "waves": [
+            {
+              "countDice": "2d4",
+              "size": "large",
+              "arrival": "when the spell completes"
+            },
+            {
+              "countDice": "1d4",
+              "size": "huge",
+              "minutesAfterPreviousWave": 10
+            },
+            {
+              "count": 1,
+              "size": "greater",
+              "minutesAfterPreviousWave": 10
+            }
+          ],
+          "planeChoice": {
+            "druid": [
+              "air",
+              "earth",
+              "fire",
+              "water"
+            ],
+            "cleric": "the plane matching the cleric’s domain"
+          },
+          "maximumHitPointsPerHitDice": true,
+          "elementalsObeyExplicitly": true,
+          "neverAttackTheSummonerEvenIfSomeoneElseGainsControl": true,
+          "noConcentrationNeededToMaintainControl": true,
+          "dismissibleSinglyOrInGroupsAtAnyTime": true,
+          "spellTakesTheSummonedElementsType": true,
+          "id": "elemental-swarm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Elemental Swarm"
+          }
+        }
+      ],
+      "summon-instrument": [
+        {
+          "operation": "summon-object",
+          "applicationMode": "adjudicate",
+          "object": "one handheld musical instrument of the caster’s choice",
+          "appearsInHandsOrAtFeet": true,
+          "typicalForItsType": true,
+          "onlyTheSummonerCanPlayIt": true,
+          "mustBeHoldableInTwoHands": true,
+          "oneInstrumentPerCasting": true,
+          "id": "summon-instrument:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Summon Instrument"
+          }
+        }
+      ],
+      "storm-of-vengeance": [
+        {
+          "operation": "storm-of-vengeance",
+          "applicationMode": "adjudicate",
+          "radiusFt": 360,
+          "concentratedRoundsMaximum": 10,
+          "rounds": [
+            {
+              "rounds": [
+                1
+              ],
+              "save": {
+                "type": "fortitude",
+                "negates": true
+              },
+              "onFailedSaveConditionId": "deafened",
+              "onFailedSaveDuration": "1d4x10 minutes"
+            },
+            {
+              "rounds": [
+                2
+              ],
+              "damageType": "acid",
+              "dice": "1d6",
+              "save": null
+            },
+            {
+              "rounds": [
+                3
+              ],
+              "damageType": "electricity",
+              "dice": "10d6",
+              "save": {
+                "type": "reflex",
+                "mode": "half"
+              },
+              "bolts": 6,
+              "boltTargeting": "the caster decides where the bolts strike; no two bolts may be directed at the same target"
+            },
+            {
+              "rounds": [
+                4
+              ],
+              "damageType": "bludgeoning",
+              "dice": "5d6",
+              "save": null
+            },
+            {
+              "rounds": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "areaRules": {
+                "sightObscuredBeyondFt": 5,
+                "includesDarkvision": true,
+                "concealmentAt5Ft": "20% miss chance",
+                "concealmentBeyond5Ft": "total concealment (50% miss chance)",
+                "speedReducedBy": "three-quarters",
+                "rangedAttacksImpossible": true,
+                "spellDisruptionDc": "the storm’s save DC + the level of the spell the caster is trying to cast"
+              }
+            }
+          ],
+          "id": "storm-of-vengeance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Storm of Vengeance"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -232137,7 +232434,7 @@
                 "line": 98
               },
               "spellId": "summon-swarm",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "stinking-cloud": {
               "name": "Stinking cloud",
@@ -233250,7 +233547,7 @@
                 "line": 263
               },
               "spellId": "summon-swarm",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "insect-plague": {
               "name": "Insect plague",
@@ -233260,7 +233557,7 @@
                 "line": 264
               },
               "spellId": "insect-plague",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 9,
@@ -364215,6 +364512,87 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/mount/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-swarm/summon-swarm:1": {
+        "title": "Summon swarm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-swarm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-swarm/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-swarm/summon-swarm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-swarm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/insect-plague/insect-plague:1": {
+        "title": "Insect plague:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insect-plague/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/insect-plague/0/source"
+      },
+      "effects.spellEffectsBySpellId/insect-plague/insect-plague:1/swarmCount": {
+        "title": "Swarm count",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insect-plague/0/swarmCount"
+      },
+      "effects.spellEffectsBySpellId/insect-plague/insect-plague:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insect-plague/0/duration"
+      },
+      "effects.spellEffectsBySpellId/creeping-doom/creeping-doom:1": {
+        "title": "Creeping doom:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/creeping-doom/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/creeping-doom/0/source"
+      },
+      "effects.spellEffectsBySpellId/creeping-doom/creeping-doom:1/swarmCount": {
+        "title": "Swarm count",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/creeping-doom/0/swarmCount"
+      },
+      "effects.spellEffectsBySpellId/creeping-doom/creeping-doom:1/stationaryUnlessCommanded": {
+        "title": "Stationary unless commanded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/creeping-doom/0/stationaryUnlessCommanded"
+      },
+      "effects.spellEffectsBySpellId/creeping-doom/creeping-doom:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/creeping-doom/0/duration"
+      },
+      "effects.spellEffectsBySpellId/elemental-swarm/elemental-swarm:1": {
+        "title": "Elemental swarm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/elemental-swarm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/elemental-swarm/0/source"
+      },
+      "effects.spellEffectsBySpellId/elemental-swarm/elemental-swarm:1/planeChoice": {
+        "title": "Plane choice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/elemental-swarm/0/planeChoice"
+      },
+      "effects.spellEffectsBySpellId/elemental-swarm/elemental-swarm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/elemental-swarm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/summon-instrument/summon-instrument:1": {
+        "title": "Summon instrument:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-instrument/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/summon-instrument/0/source"
+      },
+      "effects.spellEffectsBySpellId/summon-instrument/summon-instrument:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/summon-instrument/0/duration"
+      },
+      "effects.spellEffectsBySpellId/storm-of-vengeance/storm-of-vengeance:1": {
+        "title": "Storm of vengeance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/storm-of-vengeance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/storm-of-vengeance/0/source"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

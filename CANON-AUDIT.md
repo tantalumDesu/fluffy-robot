@@ -2664,3 +2664,28 @@ applies its typed smite maximum (+20; the 24-HD colossus was the first creature 
 it). Summon frontier: closed at 208 of 208 — the DM's girallon transcription (filed in ANIMALS.txt
 beside the sea cat as the file's second magical beast, with its own BAB exception pin) completed it
 the same day.
+
+#### The Summoning school completes its typing (2026-12-05)
+
+With the creature registries complete, the remaining creature-summoning spells typed: `summon-swarm`
+(one bat/rat/spider swarm — the spider swarm resolves through `companions.verminById`, the bat and
+rat swarms recorded `awaitingTranscription`), `insect-plague` (one locust swarm per three caster
+levels, maximum six at 18th, contiguous placement, stationary), `creeping-doom` (one centipede swarm
+per two caster levels, maximum ten at 20th, non-adjacent placement, stationary unless commanded as a
+standard action within 100 feet), `elemental-swarm` (three waves — 2d4 Large at completion, 1d4 Huge
+ten minutes later, one greater ten minutes after that, at maximum hit points per Hit Die, with the
+druid's plane choice and the cleric's domain-matched portal, explicit obedience, and dismissal
+singly or in groups; all twelve elementals resolve through `summonCreaturesById`),
+`summon-instrument` (the one object summon: a handheld instrument of the caster's choice that plays
+only for the summoner), and `storm-of-vengeance` (the staged concentrated-rounds schedule: deafening
+thunder, acid, six caster-directed lightning bolts, hail, and the rounds-5-10 visibility, speed,
+ranged-attack, and spell-disruption rules). Creature references are registry-qualified
+(`creatureChoices`), and the bake validates them fail closed in both directions: an unresolvable
+choice is a bake error, and a transcribed block left in `awaitingTranscription` is a bake error
+demanding promotion into the choice list. Three Summoning-school spells stay deliberately untyped
+for lack of their machinery — Drawmij's instant summons and Leomund's secret chest (both need the
+item-custody transfer machinery: mark-paired anchors, ethereal relocation, retrieval conditions) and
+trap the soul (soul-imprisonment semantics: the HD-priced gem vessel and the trigger-object
+auto-capture) — with this paragraph as their recorded stay reason. The Conjuration (Calling) family
+(gate, the planar binding and planar ally trios) and the Creation neighbors (phantom steed,
+shambler, unseen servant) remain the summon-system's next slices.

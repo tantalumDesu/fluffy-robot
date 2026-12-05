@@ -1461,6 +1461,27 @@ def trade_catalog():
                           rounding=rounding, excludedCategories=[excluded], source=source(file, line=line)))
 
 
+def validate_summon_creature_rows(spell_effects, **registries):
+    """Every summon-creature row's creatureChoices entry resolves in its
+    named registry, and every awaitingTranscription name stays absent from
+    all creature registries: a newly transcribed block must be promoted into
+    the choice list, not left silently awaiting (fail closed)."""
+    for spell_id, rows in spell_effects.items():
+        for row in rows:
+            for choice in row.get('creatureChoices', ()):
+                registry = registries.get(choice.get('registry'))
+                if registry is None or choice.get('creatureId') not in registry:
+                    raise ValueError(f'summon-creature row for {spell_id} has an '
+                                     f'unresolvable creature choice: {choice!r}')
+            for awaiting in row.get('awaitingTranscription', ()):
+                for registry in registries.values():
+                    if any(record.get('name', '').casefold() == awaiting.casefold()
+                           for record in registry.values()):
+                        raise ValueError(
+                            f'{spell_id}: {awaiting!r} has a transcribed block \u2014 promote '
+                            'it into the summon-creature choice list')
+
+
 def apply_derived_carrying_capacity(all_definitions, capacity_table, size_categories):
     """Type a derived carryingCapacity for every mount-flagged creature whose
     source prints no capacity prose (tools/carrying_capacity.py; engine extra,
@@ -2099,6 +2120,14 @@ def build(old):
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
     vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
+    validate_summon_creature_rows(spell_effects,
+                                  creaturesById=companions,
+                                  verminById=vermin_creatures,
+                                  animalsById=animal_creatures,
+                                  feyById=fey_creatures,
+                                  summonCreaturesById=summon_creatures,
+                                  improvedFamiliarOptionsById=improved_familiars,
+                                  outsidersById=outsider_creatures)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',

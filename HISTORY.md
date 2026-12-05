@@ -802,3 +802,30 @@ the fiendish template application exercises the Int floor (2 → 3), SR (7 HD + 
 damage at the HD total (7, under the typed +20 cap). The frontier tests moved to their closed form —
 208 of 208, `missing` empty — and the resolver's never-invent fail-closed behavior now pins on a
 name no registry carries. Suite 1292 OK.
+
+## Summoning-school typing: six spells, fail-closed creature references (2026-12-05)
+
+The closed creature frontier (208 of 208) paid its first dividend: the remaining creature-summoning
+spells typed against the complete registries. `summon-swarm`, `insect-plague`, and `creeping-doom`
+resolve their swarms through registry-qualified `creatureChoices` (the spider, locust, and centipede
+swarms in `companions.verminById`), with the prose's count schedules (per-three-levels maximum six,
+per-two-levels maximum ten), placement rules (contiguous vs non-adjacent), and behavior flags
+(stationary, share-area, the no-control swarm, the standard-action command range) on the rows.
+`elemental-swarm` carries its three waves (2d4 Large, 1d4 Huge after ten minutes, one greater after
+twenty) against the twelve large/huge/greater elemental blocks in `summonCreaturesById`, the druid's
+plane choice and the cleric's domain portal, maximum hit points per Hit Die, and the
+explicit-obedience rules. `summon-instrument` types the school's one object summon;
+`storm-of-vengeance` types its five-stage concentrated round schedule as an adjudicate-only row (the
+schedule carries the timing).
+
+The bake grew `validate_summon_creature_rows`: every `creatureChoices` entry must resolve in its
+named registry, and every `awaitingTranscription` name must stay absent from all creature registries
+— so the bat and rat swarms summon swarm awaits cannot silently appear (a transcribed block fails
+the bake until it is promoted into the choice list). The pass itself caught an id bug in the first
+elemental-wave draft (`air-large` vs `air-elemental-large`) before any test could. Three
+Summoning-school spells stay deliberately untyped with recorded reasons (Drawmij's instant summons
+and Leomund's secret chest await the item-custody transfer machinery; trap the soul awaits
+soul-imprisonment semantics), pinned by a school-accounting test: every Conjuration (Summoning)
+spell is either typed or carries its stay reason. The Conjuration (Calling) family and the Creation
+neighbors (phantom steed, shambler, unseen servant) remain the summon-system's next slices.
+`tools/test_summon_spells.py` (16 tests). Suite 1308 OK.

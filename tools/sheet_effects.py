@@ -1476,6 +1476,104 @@ def catalogs(spells, feats, skills):
         creatureChoiceIds=['horse-light', 'pony'], servesAsMount=True,
         arrivesWithTack=['bit-and-bridle', 'riding-saddle'],
         servesOnlyTheSummoner=True)])
+    # The remaining creature-summons the Summoning school supports. The swarm
+    # spells resolve their swarms against companions.verminById; the locust
+    # and centipede counts ride the prose's per-level schedules, and the bat
+    # and rat swarms summon swarm offers await transcription (recorded, fail
+    # closed: the bake errors if the blocks appear without being promoted
+    # into the choice list). Canon: SPELLBOOK.txt.
+    spell('summon-swarm', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoices=[dict(registry='verminById', creatureId='spider-swarm')],
+        awaitingTranscription=['Swarm of bats', 'Swarm of rats'],
+        attacksAllOtherCreaturesInItsArea=True,
+        mayShareAreaOfOtherCreatures=True,
+        attacksOrPursuesNearestIfAreaEmpty=True,
+        casterHasNoControlOfTargetOrDirection=True)])
+    spell('insect-plague', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoices=[dict(registry='verminById', creatureId='locust-swarm')],
+        swarmCount=dict(perThreeCasterLevels=1, maximum=6),
+        mustFillOneContiguousArea=True,
+        mayShareAreaOfOtherCreatures=True,
+        stationaryAfterSummoned=True,
+        willNotPursueCreaturesThatFlee=True)])
+    spell('creeping-doom', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoices=[dict(registry='verminById', creatureId='centipede-swarm')],
+        swarmCount=dict(perTwoCasterLevels=1, maximum=10),
+        placementNeedNotBeAdjacent=True,
+        mayShareAreaOfOtherCreatures=True,
+        stationaryUnlessCommanded=dict(
+            commandAction='standard', commandRangeFt=100,
+            note='A standard action commands any number of the swarms toward prey within '
+                 '100 feet; a swarm left more than 100 feet away stays stationary, attacking '
+                 'the creatures in its area, until the caster moves within 100 feet of it '
+                 'again (and can then command it).'))])
+    # Elemental swarm: three waves two caster-decided elements apart — 2d4
+    # Large at completion, 1d4 Huge ten minutes later, one greater ten
+    # minutes after that — at maximum hit points per Hit Die. The druid
+    # chooses the plane; the cleric's portal opens to the plane matching his
+    # domain. The elementals obey explicitly, never attack the summoner even
+    # if someone else gains control, need no concentration to maintain, and
+    # are dismissible singly or in groups; the spell takes the summoned
+    # element's type. Canon: SPELLBOOK.txt.
+    spell('elemental-swarm', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoices=[dict(registry='summonCreaturesById',
+                              creatureId=f'{plane}-elemental-{size}')
+                         for plane in ('air', 'earth', 'fire', 'water')
+                         for size in ('large', 'huge', 'greater')],
+        waves=[dict(countDice='2d4', size='large', arrival='when the spell completes'),
+               dict(countDice='1d4', size='huge', minutesAfterPreviousWave=10),
+               dict(count=1, size='greater', minutesAfterPreviousWave=10)],
+        planeChoice=dict(druid=['air', 'earth', 'fire', 'water'],
+                         cleric='the plane matching the cleric\u2019s domain'),
+        maximumHitPointsPerHitDice=True,
+        elementalsObeyExplicitly=True,
+        neverAttackTheSummonerEvenIfSomeoneElseGainsControl=True,
+        noConcentrationNeededToMaintainControl=True,
+        dismissibleSinglyOrInGroupsAtAnyTime=True,
+        spellTakesTheSummonedElementsType=True)])
+    # Summon instrument: one handheld musical instrument of the caster's
+    # choice — in the hands or at the feet — typical for its type, playing
+    # only for the summoner, and never too large to hold in two hands.
+    # Canon: SPELLBOOK.txt.
+    spell('summon-instrument', [dict(
+        operation='summon-object', applicationMode='adjudicate',
+        object='one handheld musical instrument of the caster\u2019s choice',
+        appearsInHandsOrAtFeet=True,
+        typicalForItsType=True,
+        onlyTheSummonerCanPlayIt=True,
+        mustBeHoldableInTwoHands=True,
+        oneInstrumentPerCasting=True)])
+    # Storm of vengeance: a 360-foot storm cloud whose concentrated rounds
+    # deliver the staged effects — round 1 deafens on a failed Fortitude
+    # save, round 2 acid, round 3 six caster-directed lightning bolts (no
+    # two on one target), round 4 hail, rounds 5-10 the visibility, speed,
+    # ranged-attack, and spell-disruption rules. Canon: SPELLBOOK.txt.
+    spell('storm-of-vengeance', [dict(
+        operation='storm-of-vengeance', applicationMode='adjudicate',
+        radiusFt=360, concentratedRoundsMaximum=10,
+        rounds=[
+            dict(rounds=[1], save=dict(type='fortitude', negates=True),
+                 onFailedSaveConditionId='deafened',
+                 onFailedSaveDuration='1d4x10 minutes'),
+            dict(rounds=[2], damageType='acid', dice='1d6', save=None),
+            dict(rounds=[3], damageType='electricity', dice='10d6',
+                 save=dict(type='reflex', mode='half'), bolts=6,
+                 boltTargeting='the caster decides where the bolts strike; no two '
+                               'bolts may be directed at the same target'),
+            dict(rounds=[4], damageType='bludgeoning', dice='5d6', save=None),
+            dict(rounds=[5, 6, 7, 8, 9, 10], areaRules=dict(
+                sightObscuredBeyondFt=5, includesDarkvision=True,
+                concealmentAt5Ft='20% miss chance',
+                concealmentBeyond5Ft='total concealment (50% miss chance)',
+                speedReducedBy='three-quarters',
+                rangedAttacksImpossible=True,
+                spellDisruptionDc='the storm\u2019s save DC + the level of the spell '
+                                  'the caster is trying to cast'))])],
+        duration=False)
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor
