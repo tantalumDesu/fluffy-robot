@@ -5,6 +5,7 @@ from tools.composed_items import register_magic_loot
 from tools.derived_stats import derive_sheet
 from tools.item_custody import add_item, drop_item, equip_item, new_inventory
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellcasting import armor_spell_failure
 
@@ -12,7 +13,7 @@ from tools.spellcasting import armor_spell_failure
 class ItemSheetRulesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.history = replay_level_history(cls.core, ['fighter'])
         cls.scores = dict(str=18, dex=16, con=12, int=10, wis=10, cha=10)
         cls.location = dict(kind='carrier', actorId='hero')

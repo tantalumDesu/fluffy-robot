@@ -7,10 +7,11 @@ from tools.composed_items import register_magic_loot
 from tools.item_custody import (buy_items, equip_item, inventory_for, new_inventory,
                                 quote_sale, transfer_item)
 from tools.derived_stats import derive_sheet
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.level_history import replay_level_history
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def clock(seconds):

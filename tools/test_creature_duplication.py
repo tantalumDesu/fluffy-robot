@@ -8,13 +8,14 @@ from tools.companion_sheet import project_creature, stat_block
 from tools.derived_stats import derive_sheet
 from tools.level_history import replay_level_history
 from tools.natural_weapons import project, source_improved_natural_attacks, weapon
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class CreatureDuplicationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.scores = dict(str=10, dex=10, con=10, int=10, wis=10, cha=10)
 
     def test_all_nine_sizes_use_grapple_size_in_place_of_attack_size(self):

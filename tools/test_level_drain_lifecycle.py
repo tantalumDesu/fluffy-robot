@@ -5,6 +5,7 @@ from tools.drain_history import (apply_permanent_level_loss, commit_negative_lev
                                  resolve_character_drain_save, restore_character_drain)
 from tools.level_choices import record_level_choices
 from tools.negative_levels import create_drain_levels, minimum_restoration_caster_level
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
@@ -18,7 +19,7 @@ def fail_drain(core, actor, event, *, hd=4, delay=0):
 
 class LevelDrainLifecycleTest(unittest.TestCase):
     def test_minimum_restoring_caster_level_and_irreversible_loss(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         old_feat = {'featId': 'toughness'}
         actor = dict(classChoices=['fighter'] * 3, xp=3100, maxHp=20, featChoices=[old_feat],
                      abilityScores=dict(con=12, int=10), levelGrantsByLevel={'3': dict(
@@ -48,7 +49,7 @@ class LevelDrainLifecycleTest(unittest.TestCase):
     def test_earned_level_consumes_only_one_loss_and_restoration_cannot_overlevel(self):
         from tools.drain_history import lost_level_recovery_options
 
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         feat = {'featId': 'toughness'}
         actor = dict(classChoices=['fighter'] * 4, xp=6200, maxHp=30, featChoices=[feat],
                      abilityScores=dict(str=15, con=12, int=10), levelGrantsByLevel={
@@ -77,7 +78,7 @@ class LevelDrainLifecycleTest(unittest.TestCase):
     def test_confirmed_greater_restoration_pays_caster_xp_only(self):
         from tools.drain_history import commit_restoration_cast
 
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         caster = dict(classChoices=['cleric'] * 13, xp=78900)
         target = dict(classChoices=['fighter'] * 3, xp=3100, maxHp=20,
                       abilityScores=dict(con=12), levelGrantsByLevel={

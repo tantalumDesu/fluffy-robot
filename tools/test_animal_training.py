@@ -3,13 +3,14 @@ import json
 import unittest
 
 from tools.animal_training import plan_training, training_choices, training_status, work_command
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.mounted import acquisition_training
 
 
 class AnimalTrainingTest(unittest.TestCase):
     def setUp(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         self.rules = core['skills']['animalTraining']
         self.pony = core['companions']['creaturesById']['pony']
         self.assertEqual(acquisition_training(core, self.pony, purchase_item_id='gear:pony')['purposeId'], 'riding')
@@ -81,7 +82,7 @@ class AnimalTrainingTest(unittest.TestCase):
 
     def test_sheet_training_choices_and_source_specific_training(self):
         from tools.companion_sheet import project_creature
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         link = dict(instanceId='mount', definitionId='griffon',
                     trainingContext=dict(handler_ranks=2, purpose_suitability={'combat-riding': True}))
         subject = project_creature(core, {}, link)

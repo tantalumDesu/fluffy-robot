@@ -5,13 +5,14 @@ from tools.animal_companions import (acquire_animal_companion, animal_companion_
                                      release_animal_companion)
 from tools.derived_stats import derive_sheet
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class AnimalCompanionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.scores = dict(str=12, dex=12, con=12, int=10, wis=14, cha=10)
 
     def history(self, druid=0, ranger=0):

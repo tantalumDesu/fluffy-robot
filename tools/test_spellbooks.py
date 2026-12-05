@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook, pages_used
 from tools.spellcasting import new_slots, plan_cast, prepare_spell, spend_slot
@@ -9,7 +10,7 @@ from tools.spellcasting import new_slots, plan_cast, prepare_spell, spend_slot
 class SpellbookTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_learning_uses_wizard_levels_and_capacity_atomically(self):
         blank = new_spellbook(self.core, 'book')

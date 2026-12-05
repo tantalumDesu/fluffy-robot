@@ -3,13 +3,14 @@ import unittest
 
 from tools.feat_selection import check_feat_selection
 from tools.improved_familiars import check_improved_familiar
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class ImprovedFamiliarTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_feat_and_acquisition_are_separate(self):
         feats = self.core['feats']['byId']

@@ -1724,6 +1724,218 @@ lighter, and no eating, sleeping, or breathing).
   anomalies, the correction, and the resolver's aliasing, templating, coverage, and fail-closed
   behavior. 1079 tests OK.
 
+### ELEMENTALS.txt appendix: the named elemental creatures (2026-12-04)
+
+The DM's follow-up upload appended five named elemental creatures after the six size-rank sections,
+and they parse into `companions.summonCreaturesById` beside the 24 classic blocks (29 records):
+**belker** (Large Air, CR 6, usually neutral evil), **crysmal** (Small Earth with the Psionic
+subtype, CR 3, any lawful, Underground, double goods in gems), **invisible stalker** (Large Air, CR
+7, em-dash Special Attacks), **magmin** (Small Fire, CR 3, always chaotic neutral), and **thoqqua**
+(Medium Elemental (Earth, Extraplanar, Fire), CR 2, burrow 20). The parser generalized: the
+Size/Type line takes any subtype list (the element comes from the first elemental subtype), an
+em-dash Special Attacks value parses as an empty list, and attack routines the sheet cannot reduce
+to one weapon — the magmin's touch-or-slam `or` alternatives and the belker's three-weapon
+`and`-joined Full Attack — stay verbatim in the text fields, flagged with `attackAlternatives` and
+`fullAttackMultiweapon` rather than parsed into weapon records. Each record carries its Size/Type
+line verbatim as `classification`, and the small crysmal gets no `improvedFamiliarOptionId` — it is
+not one of the corpus's improved-familiar small elementals.
+
+- Summon-list coverage rises **123 → 126 of 208 entries**: the invisible stalker (summon monster
+  VI), thoqqua (summon monster II), and magmin (summon monster IV) now resolve; 81 entries remain,
+  failing closed with "awaiting transcription" (OUTSIDERS.txt is in progress).
+- **Merge reversion recorded:** the follow-up upload was made from a copy that predated the Large
+  Air Elemental Full-Attack fix, so the merge that landed it restored the raw "+2 slams +12 melee
+  (2d6+2)" line and the unnormalized `Label: \t` spacing. The transcription fix was re-applied and
+  the file re-normalized through the canon formatter; the drift test pins it again.
+- Recorded, not changed: the appendix blocks keep their all-caps title lines (with no tab-indented
+  alt name), the crysmal's Psionic subtype, the thoqqua's dual earth/fire subtyping with the fire
+  plane environment, and the belker/stalker/magmin/thoqqua prose with its embedded COMBAT headers.
+- `tools/test_elementals.py` grows to 29 tests with an appendix class pinning each creature's
+  verified values, the no-bleed bounding of the elder water block, and the resolver's new coverage.
+  1086 tests OK.
+
+### OUTSIDERS.txt wired and the summoned creatures proven to run (2026-12-04)
+
+The DM's OUTSIDERS.txt transcription — 56 outsider stat blocks from the generic outsiders through
+the demons, devils, angels, archons, genies, salamanders, tojanidas, and xorns — is wired into the
+canon with the same machinery as ELEMENTALS.txt: `companions.outsidersById` (every stat-line field
+plus `statBlockText` verbatim), `companions.outsiderSectionsById` (the seven group intros —
+arrowhawk, angel, archon, genie, salamander, tojanida, xorn — with their shared prose and COMBAT
+text), and `companions.outsiderSharedTraits` (the outsider Features/Traits header). The shared
+stat-line field parsers moved into `tools.statblock_fields`, used by both creature files; a block
+starts on the line directly before its `Size/Type:` line, all-caps titles keep their parenthetical
+true names as `alternateName` (`BARBED DEVIL (HAMATULA)`), and tab-prefixed variant titles follow
+the established grouped-entry convention. The type word comes from the block itself (the retriever
+is Huge Construct), subtype lists parse verbatim (Devil/Extraplanar/Evil/Lawful, the couatl's and
+janni's plain `(Native)` among them), Space/Reach notes ride along as `spaceReachNote` (the barbed
+devil's whip reach, the chain devil's chains), and fractional spaces (the `2-1/2 ft.` Tiny
+creatures) parse.
+
+- The summon-list resolver gained the inverted group-title aliases (`Archon, hound` → Hound Archon,
+  `Devil, barbed` → Barbed Devil, the salamander/tojanida/xorn/arrowhawk variants) and reads the
+  outsiders registry third. Coverage: **167 of the 208 summon-list entries resolve**; the remaining
+  41 are exactly the vermin, animals, and fey families the DM is transcribing next (monstrous
+  centipedes/scorpions/spiders beyond the small familiar blocks, the giant bees and beetles, whales
+  and sea cats, the sprites, the unicorn, the roc, the girallon), all failing closed with "awaiting
+  transcription".
+- **Every resolved summoned creature now runs, proven arithmetically.** New
+  `tools/test_summon_creatures.py` (12 tests) checks each of the 85 transcribed records against the
+  arithmetic its own prose implies: average hit points from the dice text; base attack bonus by the
+  block's own creature type (outsiders a full Hit Die, elementals and constructs 3/4 — the retriever
+  is the construct rule's proof); grapple (BAB + Strength + size, +4 Improved Grapple); initiative
+  (Dexterity, +4 Improved Initiative); saves (good/poor progression by type and element, +2 Great
+  Fortitude/Iron Will/Lightning Reflexes); and exact attack bonuses for single-weapon lines (max of
+  Strength and Dexterity under Weapon Finesse, +1 Weapon Focus, the named weapons' enhancement
+  bonuses). **Zero transcription errors** — every discrepancy traced to the checking formula, not
+  the blocks, and each verified against the SRD text of the same monster (the invisible stalker's
+  `+6/+14` and the fire elders' Weapon Focus were formula gaps, not errors). Two recorded
+  exceptions, both book values: the bebilith's grapple +29 and the night hag's saves, which include
+  the +2 heartstone resistance bonus her prose states.
+- **New typed abilities.** `statblock_fields.defenses` reads the combat defenses out of each Special
+  Qualities line with closed vocabularies, fail-closed: `spellResistance`, `damageReduction`
+  (amount + verbatim damage type, from `10/–` through `15/cold iron and good` and
+  `15/epic and evil`), `energyResistance` (the tojanidas' bare `electricity 10 and fire 10` pairs
+  included), `immunities` (the night hag's charm/sleep/fear among them — the clause stops at the
+  first non-immunity word, so the magmin's melt weapons stays out), and `vulnerabilities`. Wired
+  into every elemental and outsider record; a meta-test re-derives the defenses from the verbatim
+  lines and pins the records.
+- **Transcription correction.** The night hag's two-armor-class line (with and without her
+  heartstone) was wrapped across a blank line, leaving the tail `, or` on the Armor Class line and
+  the alternate AC orphaned; the wrap is joined in OUTSIDERS.txt per the transcription-fix rule,
+  `armor_class` parses the `or` alternate into `alternateArmorClass`, and a drift test pins it.
+- **Recorded, not changed:** the SRD's celestial/fiendish "use the better value" clause for base
+  creatures that already carry SR/DR/resistances is noted but not implemented — no current templated
+  base carries any (checked in test), so the overlay formula is exact today; the djinni's absence of
+  spell resistance is SRD-faithful, not a gap; the lemure's and retriever's `—`
+  Intelligence/Constitution scores parse as None with the construct's 0-Constitution Fort save
+  handled.
+- 1098 tests OK (1086 → 1098), all audits and prettier clean. The full suite runs in two discover
+  batches in this sandbox (the whole-core JSON loads graze the memory cap when run as a single
+  process; every test still runs, 456 + 642). Superseded the same day by the shared parsed core —
+  see the ANIMALS/FEY section below.
+
+### ANIMALS.txt and FEY.txt wired; one shared parser and one shared parsed core (2026-12-04)
+
+The DM's ANIMALS.txt (33 blocks: the general animals, the aquatic pairs, and the DINOSAUR, WHALE,
+and SHARK families) and FEY.txt (9 creatures: dryad, grig, hoary hunter with its Hoary Steed mount
+sub-block, leshay, nixie, nymph, pixie, satyr) are wired into the canon: `companions.animalsById` /
+`companions.feyById` (every stat-line field plus `statBlockText` verbatim),
+`companions.animalSectionsById` / `companions.feySectionsById` (the dinosaur, whale, shark, and
+sprite group intros with their verbatim prose), and the `animalSharedTraits` / `feySharedTraits`
+Features/Traits headers.
+
+- **One shared parser.** The transcribed-statblock machinery generalized out of the outsiders module
+  into `tools.statblock_file`, which `tools.outsiders`, `tools.animals`, and `tools.fey` all
+  delegate to. Group-intro sections now carry their verbatim text — `outsiderSectionsById` upgraded
+  from bare line numbers to `{id, name, line, text, source}` records in the same change.
+- **New structural rules, pinned on synthetic corpora** (`tools/test_statblock_file.py`): a block's
+  doubled title line absorbs into it (`BALEEN WHALE` over `\tBaleen Whale`, the mixed-case
+  `Hoary Steed` twin); the three group-intro signatures are a standalone `COMBAT` header, the fey
+  pasted-header artifact (`...to protect their homelands. Combat` riding the first prose line), and
+  the family-named intro (`WHALE` whose member titles carry the same word — no COMBAT header at
+  all); prose subsections inside a block (the satyr's SATYRS AS CHARACTERS) stay in the block. The
+  SPRITE group's restated grig, nixie, and pixie blocks are stat-identical duplicates and collapse
+  into the first block (recorded in `shared.duplicates`, including the pluralized `PIXIES` → pixie
+  restatement); a restatement whose stats differ fails closed.
+- **Numeric tolerances the transcription actually uses**, each parsing without rewriting the text:
+  fractional Hit Dice (`1/2 d6+1`, `1/2 d8` — `hitDiceFraction` flags the die), fractional Challenge
+  Ratings (`1/2`, `1/6`), footnote asterisks (`+2/+8*`), en-dash negatives (`–1` initiative),
+  parenthesized Initiative breakdowns (`+19 (+11 Dex, +8 Superior Initiative)` — the leshay's Dex 45
+  makes the breakdown internally exact), variant CR and Level Adjustment texts
+  (`4 (5 with irresistible dance)`, `2 (without pipes) or 4 (with pipes)`,
+  `+4 (+6 with irresistible dance)`), an empty Special Attacks label (the Hoary Steed), and an
+  em-dash Attack (the steed's melee attacks live on its Full Attack line).
+- **`statblock_fields.defenses` reads the MM abbreviation forms** the fey file uses — `SR 36`,
+  `DR 10/epic and cold iron`, the noun-first `Cold immunity, fire vulnerability`, and
+  `immune to poison and disease` — as additive patterns over the spelled-out forms; the
+  elementals/outsiders defense meta-test is unchanged.
+- **Summon coverage 167 → 184 of the 208 entries.** The resolver gained `animalsById` and `feyById`
+  registries and the `Whale, baleen`/`Whale, cachalot` inverted aliases, and the normalizer now
+  strips the lists' `Pixie*` footnote asterisk. The 24 remaining frontier entries are exactly the
+  untranscribed blocks: the giant bee and beetles, the giant praying mantis, the thirteen monstrous
+  centipede/scorpion/spider entries, the girallon and sea cat pairs, and the unicorn and celestial
+  charger.
+- **The census extends to all 42 new records, and they run.** Average Hit Points match the dice
+  everywhere; every animal's Base Attack Bonus is floor(3/4 × Hit Dice) — the file's own Features
+  header states the rule (`Base attack bonus equal to 3/4 total Hit Dice (as cleric)`) — and every
+  fey's is floor(1/2 × Hit Dice); grapple equals BAB + Strength + the grapple size modifier, with
+  the recorded exceptions below. The templated animal entries flow through the same overlay rules
+  (the celestial roc's SR 23 = 18 Hit Dice + 5, DR 10/magic above 12 Hit Dice, animal →
+  magical-beast).
+- **Recorded exceptions:** the octopus, squid, and giant squid grapple lines carry the Improved Grab
+  +4 already folded in, exactly as the SRD prints them (the bears, crocodiles, constrictor, and lion
+  do not); the hoary steed's `+12/+22` Base Attack/Grapple matches no progression from its own stats
+  (fey 1/2 gives +6/+12; its Str 22 gives grapple 12 or 18) and is recorded verbatim, not
+  recomputed. Recorded, not changed: the 3.5 SRD nymph block itself carries no spell resistance
+  (verified against d20srd.org; the typed value stays None).
+- **Transcription corrections** per the fix rule: FEY.txt's `12d10+36 (102 hp hp)` doubled unit →
+  `(102 hp)` (12d10+36 is exactly 102); the three shark Armor Class lines' doubled comma
+  (`...+4 natural),, touch` → `), touch`).
+- **One shared parsed core.** `tools/core_cache.load_core()` parses `organize_core.PATH` once per
+  process and shares the dict; the 95 test modules and the three audit scripts read through it, and
+  the tests that deliberately poison a core (dup-rule appends, feature overlays) isolate with
+  `deepcopy`/dict-overlay so the shared dict stays clean. `python -m unittest discover -s tools` now
+  runs the **whole suite in one process** (~9 s, 1149 tests), replacing the two-batch workaround;
+  the record-load invariant (callers never mutate `load_core()` results) is documented in the module
+  docstring.
+- 1149 tests OK (1098 → 1149: 15 parser tests, 17 animal tests, 19 fey tests), all audits,
+  `untyped_entries --check`, `format_canon --check`, and prettier clean.
+
+### ANIMALS.txt and FEY.txt transcription audit against the SRD (2026-12-05)
+
+Every animal and fey block (plus the epic Hoary Hunter/Steed and Leshay tables) was diffed field by
+field against a cloned SRD 3.5 markdown mirror (Obsidian-TTRPG-Community/DnD-3.5-SRD-Markdown: the
+RST `Monsters - Animals.md`, the compendium pipe tables, and the epic RST tables) with a
+purpose-built diff harness; every residual difference was then adjudicated against the official
+_Monster Manual v.3.5_ errata (6/15/04) and the SRD 3.5 document as mirrored by the Fandom/dandwiki
+SRD pages. The verdict, in full:
+
+- **Two transcription corrections applied** (fix rule): ANIMALS.txt's megaraptor `Skills: Hide ++9`
+  → `Hide +9` (the errata's rebuilt megaraptor carries Hide +9; the doubled `+` is a typo), and
+  FEY.txt's Hoary Steed `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` — a copy-paste
+  of the hunter's line; the SRD steed column reads Large Magical Beast (Cold), which explains its
+  d10 Hit Dice, its AC 23 (−1 size, +4 Dex, +10 natural), and its grapple: +12 BAB + Str 22 (+6) +
+  Large (+4) = +22, exactly the printed line. The steed therefore joins the grapple census; its Base
+  Attack Bonus stays the one recorded exception (see below).
+- **The "doubled" skill values and "extra" feats in lizard, monkey, grig, nixie, and pixie are
+  verbatim the official SRD 3.5 document**, not transcription errors. The MM v.3.5 errata's Weapon
+  Finesse Bonus Feat Changes table makes Weapon Finesse a bonus feat and adds one feat per creature
+  — Lizard and Grig → Stealthy, Monkey → Agile, Nixie and Pixie → Alertness — and the SRD document
+  renders the adjusted skills as base-plus-feat pairs (`Hide +10 +12`, `Balance +10 +12`,
+  `Listen +6 +8`, `Listen +8 +10`, `Move Silently +8 +10*`, `Hide +16 +18`) with the `^B` markers.
+  The transcription matches the SRD text exactly (verified against the errata PDF and the
+  Fandom/dandwiki SRD mirrors); d20srd.org silently cleans these to single values, and the cloned
+  mirror dropped the additional feats. Recorded, not changed.
+- **Deinonychus and Megaraptor are the post-errata stat blocks, and the TXT is authoritative.** The
+  MM v.3.5 errata rebuilt both dinosaurs ("four creatures underwent significant change"); the
+  transcription matches the errata line for line (Deinonychus Medium animal, 4d8+16, AC 17 (+2 Dex,
+  +5 natural), talons +7 (1d8+4), advancement 5–8 HD (Medium); Megaraptor Large animal, 8d8+43, AC
+  17 (−1 size, +2 Dex, +6 natural), +6/+15, talons +10 (2d6+5), Hide +9, advancement 9–16 HD
+  (Large); 17–24 HD (Huge)), while the cloned mirror retains the superseded 3.0-era values for both
+  (AC 16, talons 2d6+4, +3/+11; AC 16 (−2 size), +6/+19, Hide +5, Huge/Gargantuan advancement). No
+  size edits; never single-source a dinosaur fix from the mirror.
+- **Everything else the diff surfaced is faithful.** The `Treasure: None` /
+  `Alignment: Always neutral` rows are the 3.5-era table layout (the mirror's Animals file omits
+  them); the leshay and hoary hunter merge the epic tables' separate `Epic Feats` row into the Feats
+  line alphabetically (Leshay: Blinding Speed, Polyglot, Spell Stowaway (heal); hunter: Dire Charge,
+  Epic Weapon Focus, Overwhelming Critical, Superior Initiative); the steed's em-dash Attack line
+  stands (the SRD's Attack column repeats its primary hoof, which the Full Attack carries verbatim);
+  the hunter's Feats/AC/Environment/Level-Adjustment "missing" rows were label synonyms (AC/Armor
+  Class, Climate/Terrain/Environment) and a wrapped `Base Attack/\Grapple:` label, not differences;
+  the satyr's `Shortbow`/`acting`/`aboveground` casing is the transcription's normalization of the
+  mirror's own inconsistent casing.
+- **Parser hardening:** `statblock_fields.size_type` now accepts two-word creature types
+  (`Large Magical Beast (Cold)`) alongside the single-word ones, normalizing whitespace; the
+  elementals/outsiders parses are unchanged.
+- **Test updates:** the steed pins moved to the corrected classification/size/type
+  (`Large Magical Beast (Cold)`, large, magical beast, cold subtypes); the grapple census covers all
+  nine fey again (the steed now follows the formula from its verbatim BAB), and the Base Attack
+  exception is documented as the SRD's own line — a 12-HD magical beast computes +9, the SRD records
+  +12 — superseding the earlier "no progression fits" note (fey 1/2 no longer applies once the type
+  is corrected). The `test_statblock_file` STEED fixture carries the corrected line.
+- 1149 tests OK, all audits and prettier clean; the /tmp diff harness is session-local and not
+  committed.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

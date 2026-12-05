@@ -31,6 +31,9 @@ if __package__:
     from .condition_cures import catalog as cure_catalog
     from . import summon_templates
     from . import elementals
+    from . import outsiders
+    from . import animals
+    from . import fey
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -74,6 +77,9 @@ else:
     from condition_cures import catalog as cure_catalog
     import summon_templates
     import elementals
+    import outsiders
+    import animals
+    import fey
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2048,6 +2054,9 @@ def build(old):
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
     summon_shared, summon_sections, summon_creatures = elementals.catalog(lines)
+    outsider_shared, outsider_sections, outsider_creatures = outsiders.catalog(lines)
+    animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
+    fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
@@ -2057,6 +2066,12 @@ def build(old):
                             'summonTemplatesById': summon_templates.catalog(),
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
                             'summonCreaturesById': summon_creatures,
+                            'outsiderSharedTraits': outsider_shared, 'outsiderSectionsById': outsider_sections,
+                            'outsidersById': outsider_creatures,
+                            'animalSharedTraits': animal_shared, 'animalSectionsById': animal_sections,
+                            'animalsById': animal_creatures,
+                            'feySharedTraits': fey_shared, 'feySectionsById': fey_sections,
+                            'feyById': fey_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

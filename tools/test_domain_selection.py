@@ -8,6 +8,7 @@ from tools.domain_selection import (alignment_passes, check_domain, check_domain
                                     cleric_deity_prompt, domain_choice_counts, domain_spell_levels,
                                     prerequisites, recorded_domains)
 from tools.level_choices import record_level_choices
+from tools.core_cache import load_core
 from tools.organize_core import PATH, ROOT
 from tools.test_level_drain_lifecycle import fail_drain
 
@@ -39,7 +40,7 @@ def cleric_first_level(core, *, domains, alignment_id='NG', deity_context=True):
 class DomainPrerequisitesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.parsed = prerequisites((ROOT / 'DOMAINS.txt').read_text(encoding='utf-8').splitlines())
 
     def test_every_domain_parsed_with_expected_axes(self):
@@ -119,7 +120,7 @@ class DomainPrerequisitesTest(unittest.TestCase):
 class ClericDomainRecordingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_first_level_cleric_records_picked_domains(self):
         cleric = cleric_first_level(self.core, domains=['good', 'healing'])
@@ -191,7 +192,7 @@ class ClericDomainRecordingTest(unittest.TestCase):
 class DomainLevelLossTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_permanent_loss_of_the_cleric_level_discards_domains(self):
         cleric = cleric_first_level(self.core, domains=['good', 'healing'])
@@ -236,7 +237,7 @@ class ClericDeityPromptTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_good_cleric_prompt_offers_one_step_deity_candidates(self):
         cleric = cleric_first_level(self.core, domains=['good', 'healing'])
@@ -280,7 +281,7 @@ class DomainBalanceTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_availability_spread(self):
         counts = domain_choice_counts(self.core)

@@ -9,6 +9,7 @@ import json
 import re
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH, ROOT
 
 MULT = {'pp': 1000, 'gp': 100, 'sp': 10, 'cp': 1}
@@ -28,7 +29,7 @@ class CreationEconomyFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.crafting = cls.core['inventory']['magicItemCreation']['crafting']
 
     def test_supplies_half_and_xp_one_twentyfifth(self):
@@ -67,7 +68,7 @@ class CreationPolicyFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.crafting = cls.core['inventory']['magicItemCreation']['crafting']
         cls.limits = cls.core['inventory']['magicItemCreation']['limits']
         cls.recipes = cls.core['inventory']['magicItemCreation']['recipesById']
@@ -137,7 +138,7 @@ class PriceTableFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.pricing = cls.core['inventory']['magicItemCreation']['pricing']
 
     def test_bonus_price_tables(self):
@@ -227,7 +228,7 @@ class AccessoryFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.tables = cls.core['inventory']['magicAccessoryTables']['tablesById']
 
     def test_market_rows_match_their_lines(self):
@@ -277,7 +278,7 @@ class EffectFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.effects = cls.core['inventory']['magicItemCreation']['effectsById']
         cls.spell_names = {spell['id']: spell['name'].casefold() for spell in cls.core['magic']['spells']}
 
@@ -375,7 +376,7 @@ class WondrousFidelityTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.wondrous = cls.core['inventory']['wondrousItemTables']
 
     def test_every_row_links_to_prose_without_conflicts(self):

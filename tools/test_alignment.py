@@ -4,6 +4,7 @@ import unittest
 from tools.alignment import (aligned_burst_plan, class_alignment_status, evaluate_alignment_change,
                              source_alignment_context)
 from tools.level_history import advance_level_history, replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import modifier_total
 from tools.spellcasting import plan_cast
@@ -12,7 +13,7 @@ from tools.spellcasting import plan_cast
 class AlignmentTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_class_entry_and_persistent_fall(self):
         core = self.core

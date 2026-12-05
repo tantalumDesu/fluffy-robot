@@ -1,11 +1,12 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.untyped_entries import DOC as UNTYPED_ENTRIES_DOC
 from tools.untyped_entries import ROOT, build_document
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class UntypedEntriesDocTest(unittest.TestCase):

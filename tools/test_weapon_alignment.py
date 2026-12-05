@@ -3,10 +3,11 @@ import unittest
 
 from tools.actor_state import apply_cast, new_state
 from tools.effect_state import apply_spell
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import equipment_enhancement_total, weapon_alignment_grants
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 
 

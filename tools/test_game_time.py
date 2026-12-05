@@ -4,6 +4,7 @@ import unittest
 from tools.effect_state import active_spells, apply_spell
 from tools.game_time import (duration_timing, encounter_clock, end_turn, interrupt_cast, new_encounter,
                              schedule_cast, schedule_downtime_cast, seconds, spend_action, start_next_turn)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
 from tools.spellcasting import (begin_encounter_cast, new_slots, plan_cast, prepare_spell, recover_slots,
@@ -15,7 +16,7 @@ class TimingTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_regular_turn_contract_matches_the_prose(self):
         timing = self.core['mechanics']['timing']
@@ -158,7 +159,7 @@ class CampaignClockTest(unittest.TestCase):
         self.assertTrue(expired(expiry, dict(other_clock, gameSeconds=6)))
 
     def test_temporary_hp_value_does_not_set_spell_duration(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         result = apply_spell([], core['effects']['spellEffectsBySpellId'], 'false-life', 3,
                              {'gameSeconds': 60}, lambda _: 7)[0]
         self.assertEqual(list(result['temporaryHp'].values()), [10])
@@ -167,7 +168,7 @@ class CampaignClockTest(unittest.TestCase):
     def test_natural_healing_does_not_reuse_overlapping_rest(self):
         from tools.injury import natural_recovery
 
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         result = natural_recovery(core, {'hp': 3, 'maxHp': 20}, 5,
                                   start_seconds=0, end_seconds=28800, mode='nightlyRest')
         self.assertEqual((result['state']['hp'], result['abilityDamageRecoveryPerScore']), (8, 1))
@@ -210,7 +211,7 @@ class CampaignClockTest(unittest.TestCase):
 
         clock, fight = open_campaign_encounter(new_campaign_clock(), ['actor'])
         clock, fight, _, _ = campaign_next_turn(clock, fight)
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         plan = plan_cast(core, 'wizard', 'summon-monster-i', 14)
         fight, _ = schedule_cast(fight, 'actor', plan)
         fight, _ = end_turn(fight)

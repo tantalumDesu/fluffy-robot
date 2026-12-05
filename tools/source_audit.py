@@ -3,6 +3,10 @@ import difflib
 import json
 import re
 from collections import defaultdict
+try:
+    from tools.core_cache import load_core
+except ImportError:  # direct run: python tools/<script>.py
+    from core_cache import load_core
 from functools import lru_cache
 
 if __package__:
@@ -85,4 +89,4 @@ def audit_source(core):
 
 
 if __name__ == '__main__':
-    print(json.dumps(audit_source(json.loads(PATH.read_bytes())), indent=2))
+    print(json.dumps(audit_source(load_core()), indent=2))

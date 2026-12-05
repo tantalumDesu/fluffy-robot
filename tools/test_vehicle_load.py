@@ -3,6 +3,7 @@ import unittest
 from copy import deepcopy
 from decimal import Decimal
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.vehicle_load import evaluate_vehicle_load, validate_vehicle_assignments
 
@@ -10,7 +11,7 @@ from tools.vehicle_load import evaluate_vehicle_load, validate_vehicle_assignmen
 class VehicleLoadTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_mule_wagon_payload(self):
         result = evaluate_vehicle_load(self.core, 'gear:wagon', {'mule-1': 'mule'},

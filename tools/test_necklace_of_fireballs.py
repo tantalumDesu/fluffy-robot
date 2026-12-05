@@ -4,9 +4,10 @@ import unittest
 from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, new_inventory
 from tools.magic_item_use import detonate_remaining_beads, hurl_bead
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class NecklaceOfFireballsTest(unittest.TestCase):

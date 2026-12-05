@@ -4,9 +4,10 @@ import unittest
 from tools.game_time import advance_time, new_campaign_clock
 from tools.item_checkout import check_in_item, check_out_item, overdue_loans
 from tools.item_custody import add_item, inventory_for, new_inventory
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class CheckoutTest(unittest.TestCase):

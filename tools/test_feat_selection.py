@@ -2,13 +2,14 @@ import json
 import unittest
 
 from tools.feat_selection import check_feat_selection
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class FeatSelectionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.feats = json.loads(PATH.read_bytes())['feats']['byId']
+        cls.feats = load_core()['feats']['byId']
 
     def status(self, feat, facts, **kwargs):
         return check_feat_selection(self.feats, feat, facts, **kwargs)['status']

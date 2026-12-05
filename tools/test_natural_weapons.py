@@ -4,12 +4,13 @@ import unittest
 from tools.drain_history import derive_level_loss_sheet
 from tools.level_choices import record_level_choices
 from tools.natural_weapons import attach_sheet_numbers, form_roster, project
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class NaturalWeaponsTest(unittest.TestCase):
     def test_one_claw_pick_across_forms(self):
-        core = json.loads(PATH.read_bytes())
+        core = load_core()
         bear = 'bear-black'
         tiger = 'tiger'
         actor = dict(classChoices=['fighter'] * 5, xp=10000, maxHp=30,

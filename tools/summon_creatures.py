@@ -5,6 +5,8 @@ maps each name to the creature block or blocks it summons, applying the
 celestial or fiendish template where the name prefixes one. Lookup order:
 `companions.summonCreaturesById` (transcribed summon creatures), then
 `companions.creaturesById` (companion and mount blocks), then
+`companions.animalsById` and `companions.feyById` (the transcribed ANIMALS.txt
+and FEY.txt blocks), then
 `companions.improvedFamiliarOptionsById` (full stat blocks behind the
 improved-familiar choices — the only corpus blocks for the small vermin).
 Fail-closed: an entry whose block has not been transcribed raises, listing
@@ -34,11 +36,28 @@ ALIASES = {
     'octopus, giant': 'Octopus, Giant', 'shark, huge': 'Shark, Huge',
     'shark, large': 'Shark, Large', 'shark, medium': 'Shark, Medium',
     'whale, orca': 'Whale, Orca', 'orca whale': 'Whale, Orca',
+    'whale, baleen': 'Baleen Whale', 'whale, cachalot': 'Cachalot Whale',
+    # The summon lists invert the OUTSIDERS.txt group titles.
+    'archon, hound': 'Hound Archon', 'archon, lantern': 'Lantern Archon',
+    'arrowhawk, adult': 'Adult Arrowhawk', 'arrowhawk, juvenile': 'Juvenile Arrowhawk',
+    'arrowhawk, elder': 'Elder Arrowhawk',
+    'devil, barbed': 'Barbed Devil', 'devil, bearded': 'Bearded Devil',
+    'devil, bone': 'Bone Devil', 'devil, chain': 'Chain Devil',
+    'salamander, average': 'Average Salamander',
+    'salamander, flamebrother': 'Flamebrother Salamander',
+    'salamander, noble': 'Noble Salamander',
+    'tojanida, adult': 'Adult Tojanida', 'tojanida, juvenile': 'Juvenile Tojanida',
+    'tojanida, elder': 'Elder Tojanida',
+    'xorn, average': 'Average Xorn', 'xorn, minor': 'Minor Xorn',
+    'xorn, elder': 'Elder Xorn',
+    'giant squid': 'Squid, Giant',
 }
 
 
 def _normalize(name):
-    name = name.strip().rstrip('*').strip()
+    # The asterisk is the summon lists' variant footnote marker ('Pixie*');
+    # it never appears inside a creature name.
+    name = name.strip().replace('*', '').strip()
     # Parenthesized scope markers first — the aquatic `1` suffix sits before
     # them ("Elasmosaurus1 (dinosaur)"), so the trailing-digit strip only
     # fires afterwards.
@@ -136,7 +155,10 @@ def resolve_summon_entry(core, name):
         return dict(name=stripped, baseName=normalized, options=_mephit_options(core))
     lookup = ALIASES.get(normalized.casefold(), normalized)
     registries = (('summonCreaturesById', core['companions']['summonCreaturesById']),
+                  ('outsidersById', core['companions']['outsidersById']),
                   ('creaturesById', core['companions']['creaturesById']),
+                  ('animalsById', core['companions']['animalsById']),
+                  ('feyById', core['companions']['feyById']),
                   ('improvedFamiliarOptionsById', core['companions']['improvedFamiliarOptionsById']))
     for registry_name, registry in registries:
         record = _match(registry, lookup)

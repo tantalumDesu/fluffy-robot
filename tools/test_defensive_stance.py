@@ -5,9 +5,10 @@ from pathlib import Path
 from tools.class_abilities import (defensive_stance_profile, defensive_stance_sheet_effects,
                                    class_sheet_modifiers)
 from tools.derived_stats import derive_sheet
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def sheet(core, levels, **options):

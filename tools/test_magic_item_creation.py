@@ -1,14 +1,16 @@
 import json
+from copy import deepcopy
 import unittest
 
 from tools.magic_item_creation import preview_creation
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.tooltip_catalog import tooltip
 
 
 class MagicItemCreationTest(unittest.TestCase):
     def setUp(self):
-        self.core = json.loads(PATH.read_bytes())
+        self.core = load_core()
 
     def test_production_catalog_exposes_sourced_choices(self):
         draft = preview_creation(self.core, base_item_id='weapon:longsword')
@@ -21,8 +23,9 @@ class MagicItemCreationTest(unittest.TestCase):
         self.assertEqual(tooltip(self.core, 'magic-item-creation', draft)['kind'], 'projection')
 
     def test_fixture_composition_explains_choices_and_does_not_commit(self):
-        catalog = self.core['inventory']['magicItemCreation']
-        catalog.update(
+        # A non-mutating fixture overlay: the shared parsed core stays clean
+        # and the name's promise ("does not commit") holds.
+        fixtures = dict(
             recipesById={'test-recipe': dict(baseKinds=['weapon'], requiredFeatIds=['test-feat'])},
             materialsById={'test-metal': dict(baseKinds=['weapon'])},
             effectsById={
@@ -31,21 +34,24 @@ class MagicItemCreationTest(unittest.TestCase):
                 'test-other': {},
             },
         )
+        catalog = self.core['inventory']['magicItemCreation']
+        fixture_core = dict(self.core, inventory=dict(self.core['inventory'],
+                                                      magicItemCreation=dict(catalog, **fixtures)))
         selection = dict(base_item_id='weapon:longsword', recipe_id='test-recipe',
                          material_id='test-metal', effect_ids=['test-effect'])
-        missing = preview_creation(self.core, **selection)
+        missing = preview_creation(fixture_core, **selection)
         self.assertEqual(missing['status'], 'needs-input')
         self.assertEqual(missing['missingFactIds'], ['featIds', 'casterLevel'])
         creator = dict(featIds=['test-feat'], casterLevel=3)
-        eligible = preview_creation(self.core, **selection, creator=creator)
+        eligible = preview_creation(fixture_core, **selection, creator=creator)
         self.assertEqual(eligible['status'], 'composition-eligible')
         self.assertFalse(eligible['canCraft'])
         self.assertIn('incompatible-effects', eligible['effectChoicesById']['test-other']['blockerIds'])
-        conflicting = preview_creation(self.core, **dict(selection, effect_ids=['test-effect', 'test-other']),
+        conflicting = preview_creation(fixture_core, **dict(selection, effect_ids=['test-effect', 'test-other']),
                                        creator=creator)
         self.assertEqual(conflicting['status'], 'blocked')
         self.assertEqual(conflicting['blockerIds'], ['incompatible-effects'])
-        wrong_base = preview_creation(self.core, **dict(selection, base_item_id='gear:bedroll'), creator=creator)
+        wrong_base = preview_creation(fixture_core, **dict(selection, base_item_id='gear:bedroll'), creator=creator)
         self.assertIn('base-kind-not-allowed', wrong_base['blockerIds'])
 
     def test_found_loot_uses_typed_grants_without_crafting_or_name_parsing(self):
@@ -54,7 +60,7 @@ class MagicItemCreationTest(unittest.TestCase):
         from tools.item_custody import equip_item, new_inventory, transfer_item, unequip_item
         from tools.level_history import replay_level_history
 
-        core = self.core
+        core = deepcopy(self.core)
         options = core['inventory']['magicItemCreation']
         def grant(scope, stat, amount, bonus):
             return dict(scope=scope, modifier=dict(id='fixture-' + stat, operation='modifier',

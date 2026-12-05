@@ -5,13 +5,14 @@ from tools.game_time import end_turn, new_encounter, start_next_turn
 from tools.mounted import project_mount
 from tools.mounted_encounter import (control_mount, mount_or_dismount, mounted_attack_context,
                                      move_mounted, resolve_mount_fall, spend_mounted_attack)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class MountedEncounterTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def projection(self, definition, **kwargs):
         base = self.core['companions']['creaturesById'][definition]

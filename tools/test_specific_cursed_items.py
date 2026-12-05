@@ -2,13 +2,14 @@ import json
 import unittest
 
 from tools.specific_cursed_items import sphere_control_check
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class SpecificCursedItemTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_control_uses_talisman_terms_but_not_talisman_range_scaling(self):
         core = self.core

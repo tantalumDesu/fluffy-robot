@@ -5,10 +5,11 @@ import json
 import unittest
 
 from tools.elementals import catalog, FILE
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.summon_creatures import resolve_summon_entry, resolve_summon_list
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def corpus_lines(_file=FILE):
@@ -26,15 +27,22 @@ class ElementalCatalogTest(unittest.TestCase):
     def setUpClass(cls):
         cls.shared, cls.sections, cls.creatures = load_catalog()
 
-    def test_all_twenty_four_blocks_parse_under_the_established_ids(self):
-        self.assertEqual(len(self.creatures), 24)
+    def test_all_twenty_four_classic_blocks_parse_under_the_established_ids(self):
+        classic = {key: record for key, record in self.creatures.items() if record['sizeRank']}
+        self.assertEqual(len(classic), 24)
+        self.assertEqual(len(self.creatures), 29)
         for element in ('air', 'earth', 'fire', 'water'):
             for size in ('small', 'medium', 'large', 'huge', 'greater', 'elder'):
-                self.assertIn(f'{element}-elemental-{size}', self.creatures)
+                self.assertIn(f'{element}-elemental-{size}', classic)
         # The id convention matches the corpus's existing improved-familiar
         # option for the small elementals.
         self.assertIn('air-elemental-small',
                       CORE['companions']['improvedFamiliarOptionsById'])
+
+    def test_the_appended_named_creatures_parse_with_their_ids(self):
+        self.assertEqual(sorted(key for key, record in self.creatures.items()
+                                if not record['sizeRank']),
+                         ['belker', 'crysmal', 'invisible-stalker', 'magmin', 'thoqqua'])
 
     def test_prose_verified_small_air_elemental(self):
         rec = self.creatures['air-elemental-small']
@@ -66,8 +74,10 @@ class ElementalCatalogTest(unittest.TestCase):
         self.assertEqual(elder_water['challengeRating'], 11)
         self.assertEqual(elder_water['hitDiceText'], '24d8+120 (228 hp)')
 
-    def test_every_block_is_an_extraplanar_elemental_with_neutral_alignment(self):
+    def test_every_classic_block_is_an_extraplanar_elemental_with_neutral_alignment(self):
         for cid, rec in self.creatures.items():
+            if not rec['sizeRank']:
+                continue
             self.assertEqual(rec['typeAfterTemplate'], 'elemental', cid)
             self.assertEqual(rec['subtypes'], [rec['element'], 'extraplanar'], cid)
             self.assertEqual(rec['alignmentText'], 'Usually neutral', cid)
@@ -103,6 +113,10 @@ class ElementalCatalogTest(unittest.TestCase):
                       elder_water['armorClassText'])
         self.assertEqual((elder_water['armorClass'], elder_water['touchAc'],
                           elder_water['flatFootedAc']), (23, 14, 17))
+        # The appendix blocks the DM added afterwards must not bleed into the
+        # last classic block.
+        self.assertNotIn('BELKER', elder_water['statBlockText'])
+        self.assertIn('Level Adjustment:\t—', elder_water['statBlockText'])
 
     def test_the_elder_water_block_title_is_verbatim_all_caps(self):
         rec = self.creatures['water-elemental-elder']
@@ -176,6 +190,84 @@ class ElementalCatalogTest(unittest.TestCase):
             self.assertEqual(section['source']['file'], FILE)
 
 
+class AppendixElementalsTest(unittest.TestCase):
+    """The named elemental creatures the DM appended after the six
+    size-rank sections: belker, crysmal, invisible stalker, magmin,
+    thoqqua."""
+
+    @classmethod
+    def setUpClass(cls):
+        _, _, cls.creatures = load_catalog()
+
+    def test_belker(self):
+        rec = self.creatures['belker']
+        self.assertEqual((rec['name'], rec['element']), ('Belker', 'air'))
+        self.assertEqual(rec['subtypes'], ['air', 'extraplanar'])
+        self.assertEqual(rec['hitDiceText'], '7d8+7 (38 hp)')
+        self.assertEqual(rec['challengeRating'], 6)
+        self.assertEqual(rec['alignmentText'], 'Usually neutral evil')
+        self.assertEqual(rec['meleeAttack'],
+                         dict(count=1, name='wing', attackBonus=9, damageText='1d6+2'))
+        # The three-weapon Full Attack routine stays verbatim, flagged, not
+        # parsed into a weapon record.
+        self.assertIsNone(rec['fullAttack'])
+        self.assertTrue(rec['fullAttackMultiweapon'])
+        self.assertIn('2 wings +9 melee (1d6+2) and bite +4 melee (1d4+1) '
+                      'and 2 claws +4 melee (1d3+1)', rec['fullAttackText'])
+
+    def test_crysmal(self):
+        rec = self.creatures['crysmal']
+        self.assertEqual(rec['subtypes'], ['earth', 'psionic'])
+        self.assertIsNone(rec['sizeRank'])
+        self.assertEqual(rec['environment'], 'Underground')
+        self.assertEqual(rec['alignmentText'], 'Any lawful')
+        self.assertEqual(rec['treasure'], 'Double goods (gems only)')
+        self.assertEqual(rec['challengeRating'], 3)
+        self.assertEqual(rec['meleeAttack'],
+                         dict(count=1, name='sting', attackBonus=7, damageText='1d3+3'))
+        self.assertEqual(rec['burrowSpeedFt'], 20)
+        # Not one of the corpus's improved-familiar small elementals.
+        self.assertNotIn('improvedFamiliarOptionId', rec)
+
+    def test_invisible_stalker(self):
+        rec = self.creatures['invisible-stalker']
+        self.assertEqual(rec['name'], 'Invisible Stalker')
+        self.assertEqual(rec['challengeRating'], 7)
+        # The em-dash Special Attacks line parses as an empty list.
+        self.assertEqual(rec['specialAttackNames'], [])
+        self.assertEqual(rec['fullAttack'],
+                         dict(count=2, name='slams', attackBonus=10, damageText='2d6+4'))
+
+    def test_magmin(self):
+        rec = self.creatures['magmin']
+        self.assertEqual(rec['element'], 'fire')
+        self.assertEqual(rec['alignmentText'], 'Always chaotic neutral')
+        # The touch-or-slam alternative line stays verbatim, flagged.
+        self.assertIsNone(rec['meleeAttack'])
+        self.assertTrue(rec['attackAlternatives'])
+        self.assertIn('Burning touch +4 melee touch (1d8 fire plus combustion) '
+                      'or slam +4 melee (1d3+3 plus combustion)', rec['attackText'])
+
+    def test_thoqqua(self):
+        rec = self.creatures['thoqqua']
+        # Three subtypes on the Size/Type line, parsed verbatim.
+        self.assertEqual(rec['subtypes'], ['earth', 'extraplanar', 'fire'])
+        self.assertEqual(rec['challengeRating'], 2)
+        self.assertEqual(rec['meleeAttack'],
+                         dict(count=1, name='slam', attackBonus=4,
+                              damageText='1d6+3 plus 2d6 fire'))
+        self.assertEqual(rec['burrowSpeedFt'], 20)
+
+    def test_appendix_blocks_carry_their_prose_and_sources(self):
+        for cid in ('belker', 'crysmal', 'invisible-stalker', 'magmin', 'thoqqua'):
+            rec = self.creatures[cid]
+            self.assertIn('COMBAT', rec['statBlockText'], cid)
+            self.assertTrue(rec['statBlockText'].splitlines()[1].endswith(
+                rec['classification']), cid)
+            self.assertEqual(rec['source']['file'], FILE, cid)
+            self.assertIsNone(rec['levelAdjustment'], cid)
+
+
 class SummonEntryResolutionTest(unittest.TestCase):
     """Summon-list entries resolve to the transcribed elemental blocks, the
     companion blocks, or the improved-familiar blocks, applying the
@@ -244,23 +336,30 @@ class SummonEntryResolutionTest(unittest.TestCase):
 
     def test_ungated_failures_fail_closed(self):
         with self.assertRaisesRegex(ValueError, 'awaiting transcription'):
-            resolve_summon_entry(CORE, 'Vrock (demon)')
+            resolve_summon_entry(CORE, 'Celestial giant bee')
         with self.assertRaisesRegex(ValueError, 'no celestial or fiendish template'):
             resolve_summon_entry(CORE, 'Celestial Elemental, Small (any)')
 
     def test_the_lists_resolve_against_the_current_coverage_frontier(self):
         # The resolver never invents a block: entries whose blocks the DM has
         # not transcribed yet land in `missing`, and everything else
-        # resolves. 123 of the 208 entries resolve on the current corpus.
+        # resolves. 184 of the 208 entries resolve on the current corpus —
+        # the DM's OUTSIDERS.txt transcription lifted the outsiders, devils,
+        # demons, angels, archons, genies, salamanders, tojanidas, and xorns,
+        # and ANIMALS.txt/FEY.txt the animals and fey, into the resolved set.
         resolved_count, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved_count += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved_count, 123)
-        self.assertEqual(len(missing), 83)
-        for name in ('Vrock (demon)', 'Elemental, Huge (any)', 'Celestial dog'):
-            self.assertEqual(name in missing, name == 'Vrock (demon)')
-        self.assertIn('Celestial giant bee', missing)
+        self.assertEqual(resolved_count, 184)
+        self.assertEqual(len(missing), 24)
+        for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
+                     'Girallon', 'Unicorn [CG]'):
+            self.assertIn(name, missing)
+        self.assertNotIn('Vrock (demon)', missing)
         self.assertNotIn('Fiendish raven', missing)
+        self.assertNotIn('Invisible stalker', missing)
+        self.assertNotIn('Thoqqua', missing)
+        self.assertNotIn('Magmin', missing)

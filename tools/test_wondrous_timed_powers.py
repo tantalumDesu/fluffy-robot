@@ -6,9 +6,10 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, equip_item, move_item, new_inventory, unequip_item
 from tools.level_history import replay_level_history
 from tools.magic_item_use import (active_wondrous_effects, use_wondrous_timed_power)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class TimedSpellEquivalentPowerTest(unittest.TestCase):

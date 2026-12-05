@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 import unittest
 
 from tools.item_command_word import speak_command_word
@@ -8,9 +9,10 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import equip_item, new_inventory
 from tools.level_history import replay_level_history
 from tools.magic_item_creation import preview_creation
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def battle():
@@ -28,7 +30,10 @@ class TranscriptionTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.effects = CORE['inventory']['magicItemCreation']['effectsById']
+        # A private copy of the catalog: bind_traits writes derived records
+        # into the dict it is given, and the shared parsed core must stay
+        # clean for the rest of the process.
+        cls.effects = deepcopy(CORE['inventory']['magicItemCreation']['effectsById'])
         cls.spell_ids = {spell['id'] for spell in CORE['magic']['spells']}
 
     NAMED = ('armor-animated', 'armor-arrow-catching', 'armor-arrow-deflection', 'armor-bashing',

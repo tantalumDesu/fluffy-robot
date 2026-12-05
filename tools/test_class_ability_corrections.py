@@ -3,9 +3,10 @@ import unittest
 from pathlib import Path
 
 from tools.audit_core import audit
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CLASSES = {c['id']: c for c in CORE['progression']['classes'] if c['type'] == 'base'}
 
 

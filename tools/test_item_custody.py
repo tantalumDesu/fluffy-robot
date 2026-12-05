@@ -7,13 +7,14 @@ from tools.item_custody import (preview_leave_behind, store_item, adjust_purse, 
                                 transition_mount_inventory, vehicle_cargo_weight_lb)
 from tools.vehicle_load import evaluate_vehicle_load
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class CustodyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_purchase_equip_drop_recover_transfer_and_leave(self):
         core = self.core

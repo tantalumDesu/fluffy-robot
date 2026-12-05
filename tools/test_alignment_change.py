@@ -7,6 +7,7 @@ from tools.alignment_change import (alignment_status_report, change_character_al
 from tools.class_abilities import class_sheet_modifiers, rage_uses_per_day, turning_levels
 from tools.derived_stats import derive_sheet
 from tools.level_choices import record_level_choices
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellcasting import plan_cast
 
@@ -22,7 +23,7 @@ def grant_ledger(levels):
 class AlignmentChangeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def paladin_fighter(self):
         return dict(classChoices=['paladin'] * 6 + ['fighter'] * 4, xp=19000, maxHp=60,
@@ -160,7 +161,7 @@ class AlignmentChangeTest(unittest.TestCase):
 class ClericDomainConsequenceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def cleric(self, domains=('good', 'healing'), alignment_id='NG'):
         scores = dict(str=10, dex=10, con=12, int=10, wis=14, cha=10)
@@ -202,7 +203,7 @@ class ClericDomainConsequenceTest(unittest.TestCase):
 class LiveStateAdvancementTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_live_alignment_validates_future_levels_without_explicit_facts(self):
         scores = dict(str=10, dex=10, con=12, int=10, wis=14, cha=10)

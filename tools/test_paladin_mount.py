@@ -4,6 +4,7 @@ import unittest
 from tools.derived_stats import derive_sheet
 from tools.game_time import new_encounter, start_next_turn
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.paladin_mount import mount_service, transition_mount, update_mount_gear
 
@@ -11,7 +12,7 @@ from tools.paladin_mount import mount_service, transition_mount, update_mount_ge
 class PaladinMountTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.history = replay_level_history(cls.core, ['paladin'] * 5)
         cls.link = dict(instanceId='steed', definitionId='warhorse-heavy', acquiredByClassId='paladin', bonusHitDieRolls=[4, 4])
         cls.scores = dict(str=14, dex=12, con=12, int=10, wis=14, cha=14)

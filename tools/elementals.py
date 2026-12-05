@@ -2,114 +2,83 @@
 summon lists.
 
 The DM transcribed the stat blocks; this module parses them into
-`companions.summonCreaturesById` (24 records, ids matching the corpus's
-existing `air-elemental-small` convention) and
+`companions.summonCreaturesById` (the 24 classic size-rank blocks with ids
+matching the corpus's existing `air-elemental-small` convention, plus the
+appendix creatures the DM added afterwards — belker, crysmal, invisible
+stalker, magmin, thoqqua — whose ids slug their title lines) and
 `companions.summonElementSectionsById` (the shared Features/Traits prose and
 each element's verbatim combat prose with its parsed size table). Fields the
 sheet needs are parsed from the `Label:\tvalue` lines; `statBlockText` keeps
 every block verbatim. Anomalies in the transcription are recorded, never
 silently rewritten — the doubled commas in the earth and water armor-class
 lines and the all-caps `ELDER` title of the elder water block parse as-is.
+
+The appendix blocks are the named elemental creatures that follow the six
+size-rank sections: all-caps title lines with no tab-indented alt name, a
+generalized subtype list on the Size/Type line (the crysmal is `(Earth,
+Psionic)`; the thoqqua is `(Earth, Extraplanar, Fire)`), an em-dash meaning an
+empty Special Attacks list, and attack routines with `or` alternatives or
+`and`-joined multi-weapon sequences (kept verbatim, flagged, not parsed into
+weapon records).
 """
 import re
+
+try:
+    from . import statblock_fields
+except ImportError:  # bare-import fallback
+    import statblock_fields
 
 FILE = 'ELEMENTALS.txt'
 SIZES = ('Small', 'Medium', 'Large', 'Huge', 'Greater', 'Elder')
 ELEMENTS = ('Air', 'Earth', 'Fire', 'Water')
+_ELEMENTS_LOWER = {element.lower() for element in ELEMENTS}
+_RANK_CAPS = {size.upper() for size in SIZES}
 
 _TITLE = re.compile(r'^(Small|Medium|Large|Huge|Greater|Elder) (Air|Earth|Fire|Water) '
                     r'Elemental$|^(SMALL|MEDIUM|LARGE|HUGE|GREATER|ELDER)$', re.M)
 _SIZE_TABLE_ROW = re.compile(r'^(Small|Medium|Large|Huge|Greater|Elder)\s*\t')
+_APPENDIX_TITLE = re.compile(r"^[A-Z][A-Z ']*$")
+_APPENDIX_EXCLUDED = re.compile(r'^(COMBAT|(AIR|EARTH|FIRE|WATER) ELEMENTAL)$')
 
 
 def _number(text):
-    text = text.strip().replace(',', '')
-    try:
-        return int(text)
-    except ValueError:
-        return None
+    return statblock_fields.number(text)
 
 
-def _field_value(line):
-    """Read one `Label: \tvalue` stat line."""
-    parts = line.split('\t', 1)
-    if len(parts) != 2 or not parts[0].rstrip().endswith(':'):
-        raise ValueError(f'Unrecognized stat line: {line!r}')
-    return parts[0].strip()[:-1], parts[1].strip()
+def _fields(block_lines, owner):
+    return statblock_fields.fields(block_lines, owner)
 
 
 def _abilities(text):
-    scores = {}
-    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|—)', text):
-        scores[match.group(1).lower()] = _number(match.group(2))
-    if len(scores) != 6:
-        raise ValueError(f'Incomplete ability scores: {text!r}')
-    return scores
+    return statblock_fields.abilities(text)
 
 
 def _hit_dice(text):
-    match = re.match(r'(\d+)d(\d+)([+-]\d+)? \((\d+) hp\)$', text.strip())
-    if not match:
-        raise ValueError(f'Unreadable Hit Dice: {text!r}')
-    count, sides, bonus, hp = match.groups()
-    return int(count), int(sides), bonus or '', int(hp)
+    return statblock_fields.hit_dice(text)
 
 
 def _armor_class(text):
-    text = text.strip()
-    match = re.match(r'(\d+) \((.*)\),+? touch (\d+), flat-footed (\d+)$', text)
-    if not match:
-        raise ValueError(f'Unreadable Armor Class: {text!r}')
-    total, components, touch, flat = match.groups()
-    return int(total), components.strip(), int(touch), int(flat)
+    return statblock_fields.armor_class(text)
 
 
 def _saves(text):
-    match = re.match(r'Fort ([+-\u2013-]\d+), Ref ([+-\u2013-]\d+), Will ([+-\u2013-]\d+)$',
-                     text.strip())
-    if not match:
-        raise ValueError(f'Unreadable saves: {text!r}')
-    return {key: int(value.replace('\u2013', '-')) for key, value in
-            zip(('fort', 'ref', 'will'), match.groups())}
+    return statblock_fields.saves(text)
 
 
 def _attacks(text):
-    """Parse one attack line: '2 slams +23 melee (2d8+5)' or 'Slam +5 melee (1d4)'.
-    Multi-weapon routines (an 'and' between attacks) stay in the verbatim
-    text; only single-weapon lines parse."""
-    match = re.match(r'(.+?) ([+-]\d+) melee \(([^()]+)\)$', text.strip())
-    if not match:
-        return None
-    name_part, bonus, damage = match.groups()
-    count_match = re.match(r'(\d+) (.+)$', name_part)
-    return dict(count=int(count_match.group(1)) if count_match else 1,
-                name=(count_match.group(2) if count_match else name_part).strip().lower(),
-                attackBonus=int(bonus), damageText=damage.strip())
+    return statblock_fields.attacks(text)
 
 
 def _speeds(text):
-    speeds = {}
-    for mode in ('burrow', 'climb', 'fly', 'swim'):
-        match = re.search(rf'\b{mode} (\d+) ft', text, re.I)
-        if match:
-            speeds[f'{mode}SpeedFt'] = int(match.group(1))
-    match = re.match(r'(\d+) ft', text.strip())
-    speeds['landSpeedFt'] = int(match.group(1)) if match else 0
-    return speeds
+    return statblock_fields.speeds(text)
 
 
 def _space_reach(text):
-    match = re.match(r'(\d+) ft\.?/(\d+) ft\.?$', text.strip())
-    if not match:
-        raise ValueError(f'Unreadable Space/Reach: {text!r}')
-    return int(match.group(1)), int(match.group(2))
+    return statblock_fields.space_reach(text)
 
 
 def _names_list(text):
-    names = [part.strip() for part in text.split(',') if part.strip()]
-    if not names:
-        raise ValueError(f'Empty list: {text!r}')
-    return names
+    return statblock_fields.names_list(text)
 
 
 def catalog(lines):
@@ -120,6 +89,8 @@ def catalog(lines):
                      for element in ELEMENTS}
     features_line = next(i for i, line in enumerate(text, 1) if line == 'Features')
     traits_line = next(i for i, line in enumerate(text, 1) if line == 'Traits')
+    appendix_lines = _appendix_titles(text)
+    appendix_start = appendix_lines[0] if appendix_lines else len(text) + 1
     shared = dict(
         featuresText='\n'.join(text[features_line - 1:traits_line - 2]).strip(),
         traitsText='\n'.join(text[traits_line - 1:element_lines[ELEMENTS[0]] - 1]).strip(),
@@ -128,14 +99,40 @@ def catalog(lines):
     creatures, sections = {}, {}
     for index, element in enumerate(ELEMENTS):
         start = element_lines[element]
-        end = element_lines[ELEMENTS[index + 1]] - 1 if index + 1 < len(ELEMENTS) else len(text)
+        natural_end = element_lines[ELEMENTS[index + 1]] - 1 if index + 1 < len(ELEMENTS) \
+            else len(text)
+        end = min(natural_end, appendix_start - 1)
         section_lines = text[start - 1:end]
         sections[element.lower()] = _section(element, section_lines, start)
-        for record in _blocks(element, section_lines, start):
+        for record in _blocks(element, section_lines, start, appendix_lines):
             creatures[record['id']] = record
-    if len(creatures) != 24:
-        raise ValueError(f'Expected 24 elemental blocks, parsed {len(creatures)}')
+    for index, title_line in enumerate(appendix_lines):
+        block_start = title_line
+        block_end = appendix_lines[index + 1] - 1 if index + 1 < len(appendix_lines) \
+            else len(text)
+        record = _appendix_block(text[block_start - 1:block_end], title_line)
+        creatures[record['id']] = record
+    classic = [record for record in creatures.values() if record['sizeRank']]
+    if len(classic) != 24:
+        raise ValueError(f'Expected 24 classic elemental blocks, parsed {len(classic)}')
     return shared, sections, creatures
+
+
+def _appendix_titles(text):
+    """The named elemental creatures appended after the size-rank sections:
+    all-caps title lines (not COMBAT, not the section headers, not the
+    all-caps rank titles of the water blocks) immediately followed by their
+    Size/Type line."""
+    titles = []
+    for i, line in enumerate(text, 1):
+        if not _APPENDIX_TITLE.fullmatch(line) or _APPENDIX_EXCLUDED.fullmatch(line):
+            continue
+        if line in _RANK_CAPS:
+            continue
+        rest = [candidate for candidate in text[i:] if candidate]
+        if rest and rest[0].startswith('Size/Type:'):
+            titles.append(i)
+    return titles
 
 
 def _section(element, section_lines, start):
@@ -189,69 +186,50 @@ def _table_row(cells):
     return parsed
 
 
-def _blocks(element, section_lines, start):
+def _blocks(element, section_lines, start, appendix_lines):
     title_lines = [i for i, line in enumerate(section_lines, start) if _TITLE.match(line)]
     for index, block_start in enumerate(title_lines):
-        block_end = title_lines[index + 1] - 1 if index + 1 < len(title_lines) else \
-            start - 1 + len(section_lines)
+        bounds = [start - 1 + len(section_lines)]
+        if index + 1 < len(title_lines):
+            bounds.append(title_lines[index + 1] - 1)
+        following_appendix = [line for line in appendix_lines if line > block_start]
+        if following_appendix:
+            bounds.append(following_appendix[0] - 1)
+        block_end = min(bounds)
         yield _block(element, section_lines[block_start - start:block_end - start + 1],
                      block_start)
 
 
-def _block(element, block_lines, offset):
-    lines = list(block_lines)
-    fields = {}
-    for line in lines:
-        if line.startswith('\t'):
-            continue
-        if ':' in line and '\t' in line:
-            label, value = _field_value(line)
-            fields[label] = value
-    required = ('Size/Type', 'Hit Dice', 'Initiative', 'Speed', 'Armor Class',
-                'Base Attack/Grapple', 'Attack', 'Full Attack', 'Space/Reach',
-                'Special Attacks', 'Special Qualities', 'Saves', 'Abilities', 'Skills',
-                'Feats', 'Environment', 'Organization', 'Challenge Rating', 'Treasure',
-                'Alignment', 'Advancement', 'Level Adjustment')
-    missing = [label for label in required if label not in fields]
-    if missing:
-        raise ValueError(f'{element} block missing {missing}: {lines[0]!r}')
-    size_type = fields['Size/Type']
-    size_match = re.match(r'(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) '
-                          r'Elemental \((\w+), Extraplanar\)$', size_type)
-    if not size_match or size_match.group(2).lower() != element.lower():
-        raise ValueError(f'Unreadable Size/Type for {element}: {size_type!r}')
-    count, sides, bonus, hp = _hit_dice(fields['Hit Dice'])
-    total, components, touch, flat = _armor_class(fields['Armor Class'])
-    space, reach = _space_reach(fields['Space/Reach'])
+def _record(*, name, element, size_rank, block_id, fields, block_lines, offset):
+    size_id, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
+    count, sides, bonus, hp, hit_dice_fraction = _hit_dice(fields['Hit Dice'])
+    total, components, touch, flat, alternate_ac = _armor_class(fields['Armor Class'])
+    space, reach, space_reach_note = _space_reach(fields['Space/Reach'])
     bab, grapple = (int(value) for value in fields['Base Attack/Grapple'].replace('–', '-').split('/'))
-    alt_name = lines[1].strip()
-    inverted = re.match(r'\w+ Elemental, (\w+)$', alt_name)
-    direct = re.match(r'(\w+) \w+ Elemental$', alt_name)
-    if inverted and inverted.group(1) in SIZES:
-        size_rank = inverted.group(1)
-    elif direct and direct.group(1) in SIZES:
-        size_rank = direct.group(1)
-    else:
-        raise ValueError(f'Unreadable elemental size: {alt_name!r}')
     attack = _attacks(fields['Attack'])
     full_attack = _attacks(fields['Full Attack'])
     record = dict(
-        id=f'{element.lower()}-elemental-{size_rank.lower()}',
-        name=alt_name, element=element.lower(), sizeId=size_match.group(1).lower(),
-        sizeRank=size_rank.lower(),
-        typeAfterTemplate='elemental', subtypes=[element.lower(), 'extraplanar'],
+        id=block_id,
+        name=name, element=element, sizeId=size_id,
+        sizeRank=size_rank.lower() if size_rank else None,
+        classification=fields['Size/Type'],
+        typeAfterTemplate='elemental', subtypes=subtypes,
         hitDiceText=fields['Hit Dice'], hitDice=count, hitDieSize=sides,
         hitDiceBonus=bonus if bonus else None, averageHitPoints=hp,
+        hitDiceFraction=hit_dice_fraction,
         initiative=int(fields['Initiative'].replace('\u2013', '-')),
         **_speeds(fields['Speed']),
         armorClass=total, armorClassComponents=components, touchAc=touch, flatFootedAc=flat,
-        armorClassText=fields['Armor Class'],
+        armorClassText=fields['Armor Class'], alternateArmorClass=alternate_ac,
         baseAttackBonus=bab, grappleBonus=grapple,
         attackText=fields['Attack'], fullAttackText=fields['Full Attack'],
         meleeAttack=attack, fullAttack=full_attack,
-        spaceFt=space, reachFt=reach,
+        attackAlternatives=' or ' in fields['Attack'],
+        fullAttackMultiweapon=' and ' in fields['Full Attack'],
+        spaceFt=space, reachFt=reach, spaceReachNote=space_reach_note,
         specialAttackNames=_names_list(fields['Special Attacks']),
         specialQualityNames=_names_list(fields['Special Qualities']),
+        **statblock_fields.defenses(fields['Special Qualities']),
         **_saves(fields['Saves']),
         abilityScores=_abilities(fields['Abilities']),
         skillsText=fields['Skills'], featsText=fields['Feats'],
@@ -261,9 +239,41 @@ def _block(element, block_lines, offset):
         advancementText=fields['Advancement'],
         levelAdjustment=None if fields['Level Adjustment'].strip() == '—'
         else fields['Level Adjustment'].strip(),
-        statBlockText='\n'.join(lines).rstrip(),
+        statBlockText='\n'.join(block_lines).rstrip(),
         source={'file': FILE, 'line': offset + 1},
     )
-    if element.lower() in ('air', 'fire', 'water') and size_rank == 'Small':
-        record['improvedFamiliarOptionId'] = f'{element.lower()}-elemental-small'
+    if size_rank == 'Small' and element in ('air', 'fire', 'water'):
+        record['improvedFamiliarOptionId'] = f'{element}-elemental-small'
     return record
+
+
+def _block(element, block_lines, offset):
+    lines = list(block_lines)
+    fields = _fields(lines, element)
+    _, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
+    if subtypes != [element.lower(), 'extraplanar']:
+        raise ValueError(f'Unreadable Size/Type for {element}: {fields["Size/Type"]!r}')
+    alt_name = lines[1].strip()
+    inverted = re.match(r'\w+ Elemental, (\w+)$', alt_name)
+    direct = re.match(r'(\w+) \w+ Elemental$', alt_name)
+    if inverted and inverted.group(1) in SIZES:
+        size_rank = inverted.group(1)
+    elif direct and direct.group(1) in SIZES:
+        size_rank = direct.group(1)
+    else:
+        raise ValueError(f'Unreadable elemental size: {alt_name!r}')
+    return _record(name=alt_name, element=element.lower(), size_rank=size_rank,
+                   block_id=f'{element.lower()}-elemental-{size_rank.lower()}',
+                   fields=fields, block_lines=lines, offset=offset)
+
+
+def _appendix_block(block_lines, title_line):
+    lines = list(block_lines)
+    fields = _fields(lines, lines[0])
+    title = lines[0].strip()
+    _, _, subtypes = statblock_fields.size_type(fields['Size/Type'])
+    element = next((subtype for subtype in subtypes if subtype in _ELEMENTS_LOWER), None)
+    return _record(name=' '.join(word.capitalize() for word in title.split()),
+                   element=element, size_rank=None,
+                   block_id=re.sub(r'\s+', '-', title.lower()),
+                   fields=fields, block_lines=lines, offset=title_line)

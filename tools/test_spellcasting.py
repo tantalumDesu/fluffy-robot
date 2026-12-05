@@ -3,6 +3,7 @@ import unittest
 
 from tools.effect_state import apply_spell
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
 from tools.spellcasting import (bonus_spell_ladder, new_slots, numeric_spell_result, plan_cast,
@@ -12,7 +13,7 @@ from tools.spellcasting import (bonus_spell_ladder, new_slots, numeric_spell_res
 class SpellcastingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def plan(self, class_id, spell, ability, *feats, **kwargs):
         owned = feats + tuple(kwargs.pop('extra_feats', ()))

@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.prestige_admission import check_prestige_admission, evaluate_prestige_requirements
 from tools.level_choices import record_level_choices
@@ -24,7 +25,7 @@ def spells_from_schools(core, list_id, min_level, count):
 class PrestigeAdmissionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_dwarven_defender_eligible(self):
         facts = dict(raceId='dwarf', alignmentId='LN', baseAttackBonus=7,
@@ -302,7 +303,7 @@ class PrestigeAdmissionEnforcementTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def dwarven_defender_actor(self, race='dwarf'):
         return dict(classChoices=['fighter'] * 7, xp=21000, maxHp=70,

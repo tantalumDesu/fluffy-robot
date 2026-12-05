@@ -5,13 +5,14 @@ from tools.test_level_drain_lifecycle import fail_drain
 
 from tools.drain_history import (apply_permanent_level_loss, derive_level_loss_sheet,
                                  projected_level_grants)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class LevelLossTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_recorded_grants_and_companion_reproject(self):
         feat = {'featId': 'toughness'}

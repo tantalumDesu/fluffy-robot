@@ -5,13 +5,14 @@ from tools.aerial_modes import resolve_aerial_end
 from tools.companion_sheet import apply_active_conditions
 from tools.derived_stats import derive_sheet
 from tools.effect_state import active_effects, apply_spell
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 
 class AerialModesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.catalog = cls.core['effects']['spellEffectsBySpellId']
         cls.history = dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1))
         cls.scores = dict(str=14, dex=16, con=12, int=10, wis=10, cha=10)

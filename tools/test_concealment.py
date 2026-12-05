@@ -3,10 +3,11 @@ import unittest
 
 from tools.actor_state import apply_cast, new_state, project_sheet
 from tools.effect_state import active_spells, apply_spell
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import defensive_concealment
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 CATALOG = CORE['effects']['spellEffectsBySpellId']
 
 

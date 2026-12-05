@@ -5,9 +5,10 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import equip_item, new_inventory
 from tools.scroll_inscriptions import (SCROLL_MISHAPS, SCROLL_UMD_BASE_DC, WIS_MISHAP_DC,
                                        register_scroll, scroll_entry_plan, use_scroll_inscription)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 def turn(actor='hero'):

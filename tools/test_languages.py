@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.languages import (check_bonus_language_selection, class_languages, character_languages,
                              known_languages, language_catalog, literacy_status,
@@ -14,7 +15,7 @@ from tools.level_history import replay_level_history
 class LanguageCatalogTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_catalog_flags_secret_languages(self):
         catalog = language_catalog(self.core)
@@ -80,7 +81,7 @@ class LanguageCatalogTest(unittest.TestCase):
 class KnownLanguagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_categorized_spoken_union(self):
         state = known_languages(self.core, 'elf', {'wizard': 1, 'druid': 1},
@@ -125,7 +126,7 @@ class LanguageChoicesTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_bonus_languages_recorded_at_first_level(self):
         core = self.core

@@ -505,3 +505,73 @@ verification of the present.
   changed: 12 doubled-comma armor-class lines, the all-caps ELDER block title, Greater/Elder statted
   as Huge (sizeRank separates the ranks), and the small elementals kept in both improved-familiar
   and summon registries without deduping. 1079 tests OK.
+
+## ELEMENTALS.txt appendix: the named elemental creatures (2026-12-04)
+
+- The DM's follow-up upload appended five named elementals — belker, crysmal, invisible stalker,
+  magmin, thoqqua — parsing into `companions.summonCreaturesById` beside the 24 classic blocks with
+  generalized subtype parsing, verbatim `or`/`and` attack routines flagged instead of parsed, and
+  the em-dash empty Special Attacks list. Summon-list coverage 123 → 126 of 208 entries (invisible
+  stalker, thoqqua, magmin now resolve).
+- Re-applied the Large Air Elemental "+2 slams" → "2 slams" transcription fix and re-normalized the
+  file after the upload's merge resolution restored the pre-fix raw text. 1086 tests OK.
+
+## OUTSIDERS.txt wired; the summoned creatures proven to run (2026-12-04)
+
+- The 56-block OUTSIDERS.txt transcription wired into the canon (`outsidersById`, the seven group
+  intros as `outsiderSectionsById`, the shared traits header) on the shared `statblock_fields` field
+  parsers; summon-list aliases added for the inverted group titles. Coverage 126 → **167 of 208
+  entries**; the 41 remaining fail closed until the vermin/animals/fey transcription lands.
+- The summoned creatures proven to run: new arithmetic tests verify all 85 transcribed records
+  against their own prose (Hit Dice, BAB by creature type, grapple, initiative, saves, attack
+  bonuses), each rule SRD-verified. Zero transcription errors; two recorded book-value exceptions
+  (bebilith grapple, night hag heartstone saves).
+- New typed abilities: spell resistance, damage reduction, energy resistance, immunities, and
+  vulnerabilities parsed fail-closed into every elemental and outsider record from the Special
+  Qualities lines, pinned by a re-derivation meta-test.
+- Transcription fix: the night hag's wrapped two-armor-class line joined; the alternate AC now
+  parses (`alternateArmorClass`). Recorded, not changed: the SRD celestial/fiendish "better value"
+  clause (no templated base carries SR/DR/resistances today), the SRD-faithful djinni SR gap, the
+  mindless `—` ability scores. 1098 tests OK.
+
+## ANIMALS.txt and FEY.txt wired; the whole suite runs in one process (2026-12-04)
+
+- The 33-block ANIMALS.txt and 9-creature FEY.txt transcriptions wired into the canon (`animalsById`
+  / `feyById`, the dinosaur/whale/shark and sprite group intros with their verbatim prose, the
+  shared traits headers) on a new shared parser, `tools/statblock_file.py`, which `outsiders.py` now
+  delegates to; sections carry their verbatim text (`outsiderSectionsById` upgraded from line
+  numbers to text records). Doubled title lines absorb into their blocks, the three group-intro
+  signatures are pinned, and FEY's restated sprite-family blocks collapse as stat-identical
+  duplicates. Summon coverage 167 → **184 of 208 entries** (monkey, roc, octopus, baleen/cachalot
+  whales, grig, nixie, pixie, satyr); the 24 remaining fail closed.
+- The census extends to the 42 new records: Hit Points exact, animal BAB 3/4 per Hit Die (stated by
+  the file's own Features header), fey BAB 1/2, grapple formula with the SRD's folded Improved Grab
+  +4 (octopus, squid, giant squid) and the hoary steed's transcribed `+12/+22` recorded as-is.
+  `defenses()` now reads the MM abbreviation forms (`SR 36`, `DR 10/epic and cold iron`,
+  `Cold immunity`, `immune to poison and disease`).
+- Transcription fixes: FEY's `(102 hp hp)` doubled unit, ANIMALS' three shark Armor Class double
+  commas. Recorded, not changed: the SRD-faithful nymph SR absence, the steed's progression-less
+  grapple line.
+- The suite parses the core once per process (`tools/core_cache.load_core`): 95 test modules and the
+  audit scripts rewired, core-poisoning tests isolated with copies —
+  `python -m unittest discover -s tools` now runs all 1149 tests in a single process in ~9 s,
+  replacing the two-batch workaround. 1149 tests OK.
+
+## ANIMALS.txt and FEY.txt transcription audit against the SRD (2026-12-05)
+
+- All 41 animal/fey/epic blocks diffed field-by-field against a cloned SRD 3.5 markdown mirror and
+  adjudicated against the official MM v.3.5 errata (6/15/04) and the Fandom/dandwiki SRD mirrors.
+- Transcription fixes (fix rule): the megaraptor's `Hide ++9` → `Hide +9`; the Hoary Steed's
+  copy-pasted `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` (SRD steed column;
+  explains its d10 Hit Dice, −1-size AC 23, and grapple +12+6+4 = +22 — the steed rejoins the
+  grapple census).
+- Recorded, not changed: lizard/monkey/grig/nixie/pixie's doubled skill values (`Hide +10 +12`,
+  `Listen +6 +8`, …) and additional feats (Stealthy/Agile/Alertness) are the official SRD's own
+  rendering of the errata's Weapon Finesse bonus-feat table, `^B` markers included — d20srd.org
+  silently cleans them and the mirror dropped the feats; Deinonychus and Megaraptor are the
+  post-errata stat blocks (the cloned mirror retains superseded 3.0-era values for both — TXT is
+  authoritative); Treasure/Alignment rows, Epic-Feats merges, the steed's em-dash Attack line, and
+  the satyr's casing are faithful.
+- `statblock_fields.size_type` accepts two-word creature types (`Magical Beast`). Steed test pins
+  updated; grapple census covers all nine fey; the steed's Base Attack line (+12 vs the
+  magical-beast +9) remains the one recorded BAB exception. 1149 tests OK.

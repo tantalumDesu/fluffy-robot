@@ -6,6 +6,7 @@ from tools.test_level_drain_lifecycle import fail_drain
 from tools.drain_history import apply_permanent_level_loss, projected_level_grants, restore_character_drain
 from tools.epic_spell_feats import active_spellbooks, apply_epic_spell_pick, epic_known_levels
 from tools.level_choices import record_level_choices
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import add_spellbook
 from tools.spellcasting import feat_slot_budget, new_slots, plan_cast, prepare_spell, spend_slot
@@ -14,7 +15,7 @@ from tools.spellcasting import feat_slot_budget, new_slots, plan_cast, prepare_s
 class EpicSpellFeatsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
 
     def test_capacity_repeats_and_bonus_once(self):
         feats = []

@@ -6,6 +6,7 @@ from fractions import Fraction
 from tools.derived_stats import derive_sheet
 from tools.effect_state import active_effects, apply_spell
 from tools.mounted import project_mount
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.tactical_speed import reduced_speed
 
@@ -13,7 +14,7 @@ from tools.tactical_speed import reduced_speed
 class TacticalSpeedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.policy = cls.core['mechanics']['tacticalGroundMovement']['speedAdjustment']
 
     def test_campaign_table_and_unbounded_formula(self):

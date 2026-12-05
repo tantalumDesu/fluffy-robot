@@ -4,6 +4,7 @@ import unittest
 from tools.effect_state import active_effects, apply_spell
 from tools.negative_levels import (active_negative_levels, apply_drain_restoration, apply_drain_spell,
                                    resolve_drain_level, summarize_negative_levels, weapon_negative_levels)
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.sheet_effects import modifier_total
 from tools.spellcasting import new_slots, plan_cast, slot_budget
@@ -12,7 +13,7 @@ from tools.spellcasting import new_slots, plan_cast, slot_budget
 class SpellDrainTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.core = json.loads(PATH.read_bytes())
+        cls.core = load_core()
         cls.rules = cls.core['mechanics']['negativeLevels']
 
     def ray(self, spell_id, **kwargs):

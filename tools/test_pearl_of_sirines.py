@@ -4,9 +4,10 @@ import unittest
 from tools.derived_stats import derive_sheet
 from tools.item_custody import add_item, move_item, new_inventory
 from tools.level_history import replay_level_history
+from tools.core_cache import load_core
 from tools.organize_core import PATH
 
-CORE = json.loads(PATH.read_bytes())
+CORE = load_core()
 
 
 class PearlOfTheSirinesTest(unittest.TestCase):
