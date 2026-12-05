@@ -3814,3 +3814,31 @@ awaits a table ruling — the engine refuses monthly windows. The goat of travai
 with its monthly window intact in the profile but refused at animate time for the same
 reason (a pending-rules row records the question: how many days is a month on the
 campaign clock?).
+
+## Container family typed: bags of holding, haversack, portable hole, quiver (2026-12-05)
+
+Seven containers moved to `supported-workflow` behind the container machine
+(`tools/item_containers.py`): the four bags of holding (stated weight/volume limits per
+type, fixed carried weight), the handy haversack (three compartments with per-compartment
+limits), the portable hole (6-ft-diameter, 10-ft-deep space; cloth stamps weight 0 — its
+own weight is unstated and "the cloth does not accumulate weight even if its hole is
+filled"), and the efficient quiver (per-compartment count limits by shape). The machine
+types placement (weight limits enforced against descendant content weight, scoped per
+compartment; count limits for the quiver's compartments) and retrieval — the bag of
+holding's retrieval goes full-round once contents exceed "an ordinary backpack," resolved
+against the ordinary backpack's stated 60 lb content limit in custodyRules rather than an
+invented number; the haversack is a move action that never provokes (its sought item is
+"always on top"); the quiver and hole record only comparables (no action stated in prose
+— receipts carry None for the caller). The bag's inside-out spill moves all contents out
+unharmed and gates reuse until the bag is put right.
+
+**The bag/hole rupture pair types as canon outcomes.** Hole placed within a bag of
+holding opens a gate to the Astral Plane: both containers and their contents are
+destroyed permanently and creatures within a 10-foot radius are drawn there (flagged on
+the receipt for caller adjudication). Bag placed within the hole tears a rift: both are
+sucked into the void and forever lost, with no radius effect. Overload rupture cannot
+happen through the engine — placements over the stated limit refuse before they land —
+so piercing/overload stays caller-adjudicated, alongside the volume limits (no ledger
+item carries volume data) and living-creature air (creatures are not ledger items): the
+bag's 10-minute suffocation clock and the hole's 10 minutes of air for one Medium or two
+Small creatures ride the profiles as facts.

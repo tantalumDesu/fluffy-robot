@@ -40,7 +40,6 @@ FAMILY_NOTES = {
     'bag-of-tricks': 'needs the same summoned-creature state machine as the figurines (audit)',
     'strand-of-prayer-beads': 'needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)',
     'crystal-ball': 'scrying is untyped (audit)',
-    'bag-of-holding': 'containers stay reference-only; the efficient quiver carries the one containerProfile',
     'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
     'ioun-stones': 'orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)',
     'golem-manual': 'crafting-context bonus (audit)',

@@ -1312,3 +1312,14 @@ custody and a ten-draw weekly budget. `prune_window_uses` generalized in
 (`link_summon_items`, verbatim prose guards); marble elephant stays on the monthly
 ruling. tools/test_item_summons.py 14 tests. UNTYPED 224→211 (wondrous 160→147).
 Suite 1849 OK. Gate 0. Bake --check 0.
+## Container family: bags, haversack, hole, quiver (2026-12-05)
+
+The container machine landed (`tools/item_containers.py`): placement with stated weight
+limits (compartment-scoped) and count limits, retrieval plans (bag's backpack-comparable
+full-round gate, haversack's never-provoking move, quiver/hole comparables), the
+inside-out spill with its put-right reuse gate, and the bag/hole rupture pair (rift into
+the void; gate that also draws creatures within 10 feet). Seven items typed — four bags
+of holding, handy haversack, portable hole, efficient quiver — upgrading the existing
+reference-only profiles in `tools/wondrous_items.py` and stamping the hole in the new
+`link_wondrous_containers`. tools/test_item_containers.py 13 tests. UNTYPED 211→204
+(wondrous 147→140). Suite 1862 OK. Gate 0. Bake --check 0.

@@ -253440,7 +253440,7 @@
         "name": "Efficient quiver",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 436
@@ -253466,11 +253466,14 @@
             }
           ],
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "comparableTo": "a regular quiver or scabbard"
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 436
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:amulet-of-natural-armor-1": {
@@ -253506,7 +253509,7 @@
         "name": "Handy haversack",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 642
@@ -253532,11 +253535,17 @@
             }
           ],
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "move",
+            "alwaysOnTop": true,
+            "provokesAttackOfOpportunity": false,
+            "text": "Retrieving any specific item from a haversack is a move action, but it does not provoke the attacks of opportunity that retrieving a stored item usually does"
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 642
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:horn-of-fog": {
@@ -253592,7 +253601,7 @@
         "name": "Bag of holding type I",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 53
@@ -253603,11 +253612,41 @@
           "contentsWeightLimitLb": 250,
           "contentsVolumeLimitCuFt": 30,
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "move",
+            "ordinaryBackpackComparable": "gear:backpack-empty",
+            "fullRoundWhenContentWeightExceedsComparable": true,
+            "text": "Retrieving a specific item from a bag of holding is a move action—unless the bag contains more than an ordinary backpack would hold, in which case retrieving a specific item is a full-round action"
+          },
+          "livingCreatures": {
+            "surviveMinutes": 10,
+            "then": "suffocate"
+          },
+          "overloadRupture": {
+            "statement": "If the bag is overloaded, or if sharp objects pierce it (from inside or outside), the bag ruptures and is ruined. All contents are lost forever",
+            "engineBehavior": "the engine refuses placements over the stated limit; piercing and overload stay caller-adjudicated"
+          },
+          "turnInsideOut": {
+            "contents": "spill out, unharmed",
+            "unusableUntilPutRight": true
+          },
+          "rupture": {
+            "pairedItemId": "magic:wondrous:portable-hole",
+            "whenPairedItemPlacedWithin": {
+              "effect": "gate",
+              "radiusFt": 10,
+              "text": "The hole, the bag, and any creatures within a 10-foot radius are drawn there, destroying the portable hole and bag of holding in the process"
+            },
+            "whenPlacedWithinPairedItem": {
+              "effect": "rift",
+              "text": "Bag and hole alike are sucked into the void and forever lost"
+            }
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 59
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:boots-of-elvenkind": {
@@ -254476,7 +254515,7 @@
         "name": "Bag of holding type II",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 53
@@ -254487,11 +254526,41 @@
           "contentsWeightLimitLb": 500,
           "contentsVolumeLimitCuFt": 70,
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "move",
+            "ordinaryBackpackComparable": "gear:backpack-empty",
+            "fullRoundWhenContentWeightExceedsComparable": true,
+            "text": "Retrieving a specific item from a bag of holding is a move action—unless the bag contains more than an ordinary backpack would hold, in which case retrieving a specific item is a full-round action"
+          },
+          "livingCreatures": {
+            "surviveMinutes": 10,
+            "then": "suffocate"
+          },
+          "overloadRupture": {
+            "statement": "If the bag is overloaded, or if sharp objects pierce it (from inside or outside), the bag ruptures and is ruined. All contents are lost forever",
+            "engineBehavior": "the engine refuses placements over the stated limit; piercing and overload stay caller-adjudicated"
+          },
+          "turnInsideOut": {
+            "contents": "spill out, unharmed",
+            "unusableUntilPutRight": true
+          },
+          "rupture": {
+            "pairedItemId": "magic:wondrous:portable-hole",
+            "whenPairedItemPlacedWithin": {
+              "effect": "gate",
+              "radiusFt": 10,
+              "text": "The hole, the bag, and any creatures within a 10-foot radius are drawn there, destroying the portable hole and bag of holding in the process"
+            },
+            "whenPlacedWithinPairedItem": {
+              "effect": "rift",
+              "text": "Bag and hole alike are sucked into the void and forever lost"
+            }
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 60
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:bracers-of-archery-lesser": {
@@ -255126,7 +255195,7 @@
         "name": "Bag of holding type III",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 53
@@ -255137,11 +255206,41 @@
           "contentsWeightLimitLb": 1000,
           "contentsVolumeLimitCuFt": 150,
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "move",
+            "ordinaryBackpackComparable": "gear:backpack-empty",
+            "fullRoundWhenContentWeightExceedsComparable": true,
+            "text": "Retrieving a specific item from a bag of holding is a move action—unless the bag contains more than an ordinary backpack would hold, in which case retrieving a specific item is a full-round action"
+          },
+          "livingCreatures": {
+            "surviveMinutes": 10,
+            "then": "suffocate"
+          },
+          "overloadRupture": {
+            "statement": "If the bag is overloaded, or if sharp objects pierce it (from inside or outside), the bag ruptures and is ruined. All contents are lost forever",
+            "engineBehavior": "the engine refuses placements over the stated limit; piercing and overload stay caller-adjudicated"
+          },
+          "turnInsideOut": {
+            "contents": "spill out, unharmed",
+            "unusableUntilPutRight": true
+          },
+          "rupture": {
+            "pairedItemId": "magic:wondrous:portable-hole",
+            "whenPairedItemPlacedWithin": {
+              "effect": "gate",
+              "radiusFt": 10,
+              "text": "The hole, the bag, and any creatures within a 10-foot radius are drawn there, destroying the portable hole and bag of holding in the process"
+            },
+            "whenPlacedWithinPairedItem": {
+              "effect": "rift",
+              "text": "Bag and hole alike are sucked into the void and forever lost"
+            }
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 61
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:periapt-of-health": {
@@ -255783,7 +255882,7 @@
         "name": "Bag of holding type IV",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 53
@@ -255794,11 +255893,41 @@
           "contentsWeightLimitLb": 1500,
           "contentsVolumeLimitCuFt": 250,
           "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "move",
+            "ordinaryBackpackComparable": "gear:backpack-empty",
+            "fullRoundWhenContentWeightExceedsComparable": true,
+            "text": "Retrieving a specific item from a bag of holding is a move action—unless the bag contains more than an ordinary backpack would hold, in which case retrieving a specific item is a full-round action"
+          },
+          "livingCreatures": {
+            "surviveMinutes": 10,
+            "then": "suffocate"
+          },
+          "overloadRupture": {
+            "statement": "If the bag is overloaded, or if sharp objects pierce it (from inside or outside), the bag ruptures and is ruined. All contents are lost forever",
+            "engineBehavior": "the engine refuses placements over the stated limit; piercing and overload stay caller-adjudicated"
+          },
+          "turnInsideOut": {
+            "contents": "spill out, unharmed",
+            "unusableUntilPutRight": true
+          },
+          "rupture": {
+            "pairedItemId": "magic:wondrous:portable-hole",
+            "whenPairedItemPlacedWithin": {
+              "effect": "gate",
+              "radiusFt": 10,
+              "text": "The hole, the bag, and any creatures within a 10-foot radius are drawn there, destroying the portable hole and bag of holding in the process"
+            },
+            "whenPlacedWithinPairedItem": {
+              "effect": "rift",
+              "text": "Bag and hole alike are sucked into the void and forever lost"
+            }
+          },
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 62
           },
-          "resolution": "reference-only"
+          "resolution": "supported-workflow"
         }
       },
       "magic:wondrous:figurine-of-wondrous-power-bronze-griffon": {
@@ -256665,12 +256794,48 @@
         "name": "Portable hole",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 982
         },
-        "descriptionFamilyId": "portable-hole"
+        "descriptionFamilyId": "portable-hole",
+        "weightLb": 0,
+        "containerProfile": {
+          "space": {
+            "diameterFt": 6,
+            "depthFt": 10,
+            "foldsTo": "as small as a pocket handkerchief"
+          },
+          "pickedUpFromInsideOrOut": true,
+          "entranceDisappearsContentsRemain": true,
+          "opensOnItsOwnNondimensionalSpace": true,
+          "air": {
+            "oneMediumOrTwoSmallCreaturesForMinutes": 10
+          },
+          "contentsCountTowardCarriedWeight": false,
+          "clothWeight": {
+            "ownWeightUnstated": true,
+            "contentsAddNoWeight": true
+          },
+          "rupture": {
+            "pairedItemId": "magic:wondrous:bag-of-holding",
+            "whenPairedItemPlacedWithin": {
+              "effect": "rift",
+              "text": "Both the bag and the cloth are sucked into the void and forever lost"
+            },
+            "whenPlacedWithinPairedItem": {
+              "effect": "gate",
+              "radiusFt": 10,
+              "text": "The hole, the bag, and any creatures within a 10-foot radius are drawn there, the portable hole and bag of holding being destroyed in the process"
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 982
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:stone-of-good-luck-luckstone": {
         "id": "magic:wondrous:stone-of-good-luck-luckstone",
@@ -440462,6 +440627,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/containerProfile/source"
       },
+      "inventory.itemsById/magic:wondrous:efficient-quiver/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:efficient-quiver/containerProfile/retrieval"
+      },
       "inventory.itemsById/magic:wondrous:amulet-of-natural-armor-1": {
         "title": "Amulet of natural armor +1",
         "kind": "reference",
@@ -440479,6 +440649,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:handy-haversack/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:handy-haversack/containerProfile/retrieval/text"
       },
       "inventory.itemsById/magic:wondrous:horn-of-fog": {
         "title": "Horn of fog",
@@ -440515,6 +440691,44 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/retrieval/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/livingCreatures": {
+        "title": "Living creatures",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/livingCreatures"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/overloadRupture": {
+        "title": "Overload rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/overloadRupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/turnInsideOut": {
+        "title": "Turn inside out",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/turnInsideOut"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture": {
+        "title": "Rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPairedItemPlacedWithin": {
+        "title": "When paired item placed within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPairedItemPlacedWithin",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPairedItemPlacedWithin/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPlacedWithinPairedItem": {
+        "title": "When placed within paired item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPlacedWithinPairedItem",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-i/containerProfile/rupture/whenPlacedWithinPairedItem/text"
       },
       "inventory.itemsById/magic:wondrous:boots-of-elvenkind": {
         "title": "Boots of elvenkind",
@@ -440860,6 +441074,44 @@
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/source"
       },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/retrieval/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/livingCreatures": {
+        "title": "Living creatures",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/livingCreatures"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/overloadRupture": {
+        "title": "Overload rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/overloadRupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/turnInsideOut": {
+        "title": "Turn inside out",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/turnInsideOut"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture": {
+        "title": "Rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPairedItemPlacedWithin": {
+        "title": "When paired item placed within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPairedItemPlacedWithin",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPairedItemPlacedWithin/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPlacedWithinPairedItem": {
+        "title": "When placed within paired item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPlacedWithinPairedItem",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-ii/containerProfile/rupture/whenPlacedWithinPairedItem/text"
+      },
       "inventory.itemsById/magic:wondrous:bracers-of-archery-lesser": {
         "title": "Bracers of archery, lesser",
         "kind": "reference",
@@ -441061,6 +441313,44 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/retrieval/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/livingCreatures": {
+        "title": "Living creatures",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/livingCreatures"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/overloadRupture": {
+        "title": "Overload rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/overloadRupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/turnInsideOut": {
+        "title": "Turn inside out",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/turnInsideOut"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture": {
+        "title": "Rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPairedItemPlacedWithin": {
+        "title": "When paired item placed within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPairedItemPlacedWithin",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPairedItemPlacedWithin/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPlacedWithinPairedItem": {
+        "title": "When placed within paired item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPlacedWithinPairedItem",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iii/containerProfile/rupture/whenPlacedWithinPairedItem/text"
       },
       "inventory.itemsById/magic:wondrous:periapt-of-health": {
         "title": "Periapt of health",
@@ -441331,6 +441621,44 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/retrieval/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/livingCreatures": {
+        "title": "Living creatures",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/livingCreatures"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/overloadRupture": {
+        "title": "Overload rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/overloadRupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/turnInsideOut": {
+        "title": "Turn inside out",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/turnInsideOut"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture": {
+        "title": "Rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPairedItemPlacedWithin": {
+        "title": "When paired item placed within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPairedItemPlacedWithin",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPairedItemPlacedWithin/text"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPlacedWithinPairedItem": {
+        "title": "When placed within paired item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPlacedWithinPairedItem",
+        "textPath": "/inventory/itemsById/magic:wondrous:bag-of-holding-type-iv/containerProfile/rupture/whenPlacedWithinPairedItem/text"
       },
       "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon": {
         "title": "Figurine of wondrous power, bronze griffon",
@@ -441724,6 +442052,44 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:portable-hole",
         "sourcePath": "/inventory/itemsById/magic:wondrous:portable-hole/source"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile": {
+        "title": "Container profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/space": {
+        "title": "Space",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/space"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/air": {
+        "title": "Air",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/air"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/clothWeight": {
+        "title": "Cloth weight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/clothWeight"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/rupture": {
+        "title": "Rupture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/rupture"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPairedItemPlacedWithin": {
+        "title": "When paired item placed within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPairedItemPlacedWithin",
+        "textPath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPairedItemPlacedWithin/text"
+      },
+      "inventory.itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPlacedWithinPairedItem": {
+        "title": "When placed within paired item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPlacedWithinPairedItem",
+        "textPath": "/inventory/itemsById/magic:wondrous:portable-hole/containerProfile/rupture/whenPlacedWithinPairedItem/text"
       },
       "inventory.itemsById/magic:wondrous:stone-of-good-luck-luckstone": {
         "title": "Stone of good luck (luckstone)",

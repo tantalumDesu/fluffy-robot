@@ -362,7 +362,9 @@ def link_wondrous(catalogue, items, lines, source, slug):
                     dict(compartmentId='javelin', shape='javelin', contentsCountLimit=18),
                     dict(compartmentId='bow', shape='bow', contentsCountLimit=6)],
                 contentsCountTowardCarriedWeight=False,
-                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
+                retrieval=dict(comparableTo='a regular quiver or scabbard'),
+                source=source(PROSE, line=headings[section][0]), resolution='supported-workflow')
+            item['resolution'] = 'supported-workflow'
         elif section == 'robe-of-useful-items':
             # The twelve standard patches map to exact catalog items where one
             # exists; the robe's special mirror and every rolled extra patch
@@ -456,7 +458,12 @@ def link_wondrous(catalogue, items, lines, source, slug):
                     dict(compartmentId='pouch-right', contentsWeightLimitLb=20, contentsVolumeLimitCuFt=2),
                     dict(compartmentId='main', contentsWeightLimitLb=80, contentsVolumeLimitCuFt=8)],
                 contentsCountTowardCarriedWeight=False,
-                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
+                retrieval=dict(action='move', alwaysOnTop=True, provokesAttackOfOpportunity=False,
+                               text='Retrieving any specific item from a haversack is a move '
+                                    'action, but it does not provoke the attacks of '
+                                    'opportunity that retrieving a stored item usually does'),
+                source=source(PROSE, line=headings[section][0]), resolution='supported-workflow')
+            item['resolution'] = 'supported-workflow'
         elif section == 'bracers-of-armor':
             grant('ac', amount, 'armor', 'arms')
             item['itemGrants'][0]['modifier']['appliesAgainstIncorporeal'] = True
@@ -634,9 +641,35 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 raise ValueError('Review Talisman maintenance cadence')
         elif section == 'bag-of-holding':
             i, weight, limit, volume = bags[key.removeprefix('bag-of-holding-')]
-            item.update(weightLb=weight, containerProfile=dict(contentsWeightLimitLb=limit,
-                        contentsVolumeLimitCuFt=volume, contentsCountTowardCarriedWeight=False,
-                        source=source(PROSE, line=i), resolution='reference-only'))
+            item.update(weightLb=weight, containerProfile=dict(
+                contentsWeightLimitLb=limit, contentsVolumeLimitCuFt=volume,
+                contentsCountTowardCarriedWeight=False,
+                retrieval=dict(action='move', ordinaryBackpackComparable='gear:backpack-empty',
+                               fullRoundWhenContentWeightExceedsComparable=True,
+                               text='Retrieving a specific item from a bag of holding is a '
+                                    'move action—unless the bag contains more than an '
+                                    'ordinary backpack would hold, in which case retrieving '
+                                    'a specific item is a full-round action'),
+                livingCreatures=dict(surviveMinutes=10, then='suffocate'),
+                overloadRupture=dict(
+                    statement='If the bag is overloaded, or if sharp objects pierce it '
+                              '(from inside or outside), the bag ruptures and is ruined. '
+                              'All contents are lost forever',
+                    engineBehavior='the engine refuses placements over the stated limit; '
+                                   'piercing and overload stay caller-adjudicated'),
+                turnInsideOut=dict(contents='spill out, unharmed', unusableUntilPutRight=True),
+                rupture=dict(pairedItemId='magic:wondrous:portable-hole',
+                             whenPairedItemPlacedWithin=dict(
+                                 effect='gate', radiusFt=10,
+                                 text='The hole, the bag, and any creatures within a 10-foot '
+                                      'radius are drawn there, destroying the portable hole '
+                                      'and bag of holding in the process'),
+                             whenPlacedWithinPairedItem=dict(
+                                 effect='rift',
+                                 text='Bag and hole alike are sucked into the void and '
+                                      'forever lost')),
+                source=source(PROSE, line=i), resolution='supported-workflow'))
+            item['resolution'] = 'supported-workflow'
 
 
 def link_wondrous_powers(items, lines, source):
@@ -1027,3 +1060,54 @@ def link_summon_items(items, lines, source):
             raise ValueError(f'marble elephant source changed: missing {phrase!r}')
     item['stayReason'] = ('the once-per-month window awaits the rolling-window ruling '
                           'extension to months (the engine refuses monthly windows)')
+
+
+def link_wondrous_containers(items, lines, source):
+    """Type the portable hole, completing the container family.
+
+    The bags of holding, handy haversack, and efficient quiver typed in
+    link_wondrous; the hole closes the family with its space, air, and the
+    rupture pair shared with the bag. The cloth's own weight is unstated in
+    prose and its contents add none ("the cloth does not accumulate weight
+    even if its hole is filled"), so the hole stamps weight 0. Volume limits
+    and creature air stay caller facts — no ledger item carries volume data
+    and creatures are not ledger items. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+    prefix = 'Portable Hole:'
+    line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+    prose = ' '.join(lines(file)[line - 1:line + 5])
+    for phrase in ('When opened fully, a portable hole is 6 feet in diameter',
+                   'it causes an extradimensional space 10 feet deep to come into being',
+                   'It contains enough air to supply one Medium creature or two Small '
+                   'creatures for 10 minutes',
+                   'The cloth does not accumulate weight even if its hole is filled',
+                   'Each portable hole opens on its own particular nondimensional space',
+                   'Both the bag and the cloth are sucked into the void and forever lost',
+                   'The hole, the bag, and any creatures within a 10-foot radius are '
+                   'drawn there'):
+        if phrase not in prose:
+            raise ValueError(f'portable hole source changed: missing {phrase!r}')
+    item = items['magic:wondrous:portable-hole']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Item already typed: portable hole')
+    item['weightLb'] = 0
+    item['containerProfile'] = dict(
+        space=dict(diameterFt=6, depthFt=10, foldsTo='as small as a pocket handkerchief'),
+        pickedUpFromInsideOrOut=True, entranceDisappearsContentsRemain=True,
+        opensOnItsOwnNondimensionalSpace=True,
+        air=dict(oneMediumOrTwoSmallCreaturesForMinutes=10),
+        contentsCountTowardCarriedWeight=False,
+        clothWeight=dict(ownWeightUnstated=True, contentsAddNoWeight=True),
+        rupture=dict(pairedItemId='magic:wondrous:bag-of-holding',
+                     whenPairedItemPlacedWithin=dict(
+                         effect='rift',
+                         text='Both the bag and the cloth are sucked into the void and '
+                              'forever lost'),
+                     whenPlacedWithinPairedItem=dict(
+                         effect='gate', radiusFt=10,
+                         text='The hole, the bag, and any creatures within a 10-foot radius '
+                              'are drawn there, the portable hole and bag of holding being '
+                              'destroyed in the process')),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
