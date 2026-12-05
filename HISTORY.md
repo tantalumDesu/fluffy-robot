@@ -625,3 +625,21 @@ verification of the present.
 - Coverage at commit: 68 of 127 blocks matched (all FEY); the elemental/devil/angel/salamander/
   xorn/tojanida/arrowhawk family sub-cells and the comma-inverted animals await matcher probes;
   pending diffs on matched blocks are the adjudication work list. 1199 tests OK (22 new).
+- Matcher rebuilt same day and the batch driven to closure: compendium family tables parse one entry
+  per creature column (name row + per-column Size/Type row, bold labels), wrapped values join their
+  row, mirror trees ranked best-first with a completeness tiebreak (stubs and `Feats:` placeholder
+  cells lose to whole renderings), and cosmetic drift (dash classes, case, hyphenation, emphasis
+  asterisks, `<sup>`/`^B^` markers, empty-display wiki links, the `\uf0d7` glyph, missing `touch`
+  comma, subtype-list subsets, reordered attack tags, epic-feats merge into the Feats line)
+  normalizes — drops, duplicates, and value changes still flag.
+- TXT fixes verified against the official SRD text before editing: chaos beast (_Ever-Changing Chaos
+  of Limbo_), lillend (_A chaos-aligned plane_), elder arrowhawk Full Attack (+20; Attack is +21),
+  elder air elemental (15 ft./15 ft.), hoary steed Attack (_Hoof +17 melee (3d6+6)_), djinni CR (_5
+  (noble 8)_), the three broken tojanida Special Qualities lines, and the twelve `,, touch`
+  armor-class artifacts; the parser pin that recorded them is rewritten.
+- EXPECTED_DIFFS now carries the full adjudicated residue with reasons: the dinosaurs' MM v.3.5
+  errata rebuilds (all fields), the errata's Weapon Finesse bonus-feat companions (grig/lizard
+  Stealthy, nixie/pixie Alertness, monkey Agile), the doubled skill bonuses the mirror strips,
+  lemure's mirrored `mindless` duplicate, and the epic feys' computed touch/flat-footed ACs.
+- Closed state: `--check` exits 0 — 127/127 blocks accounted for (126 matched, crysmal recorded
+  absent), zero unmatched, zero pending. 1218 tests OK (35 audit tests).

@@ -99,17 +99,15 @@ class ElementalCatalogTest(unittest.TestCase):
             rec = self.creatures[f'{element}-elemental-huge']
             self.assertEqual((rec['sizeId'], rec['sizeRank']), ('huge', 'huge'))
 
-    def test_doubled_comma_ac_lines_are_recorded_not_rewritten(self):
-        # The earth and water transcriptions carry ",, touch" in every armor
-        # class line; the parser reads the numbers and keeps the verbatim text.
-        count = 0
+    def test_doubled_comma_ac_lines_were_fixed_to_the_single_comma(self):
+        # The earth and water transcriptions carried ",, touch" in every
+        # armor class line — a transcription artifact the SRD audit fixed
+        # to the single comma of the official SRD text. The parser reads
+        # the numbers either way and keeps the verbatim text.
         for cid, rec in self.creatures.items():
-            if ',, touch' in rec['armorClassText']:
-                count += 1
-                self.assertEqual(rec['armorClassText'].count(',, '), 1, cid)
-        self.assertEqual(count, 12)
+            self.assertNotIn(',, ', rec['armorClassText'], cid)
         elder_water = self.creatures['water-elemental-elder']
-        self.assertIn('23 (–2 size, +6 Dex, +9 natural),, touch 14, flat-footed 17',
+        self.assertIn('23 (–2 size, +6 Dex, +9 natural), touch 14, flat-footed 17',
                       elder_water['armorClassText'])
         self.assertEqual((elder_water['armorClass'], elder_water['touchAc'],
                           elder_water['flatFootedAc']), (23, 14, 17))

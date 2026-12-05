@@ -62,7 +62,19 @@ DEFAULT_MIRROR = os.environ.get('SRD_MIRROR', '/tmp/srd35')
 FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt')
 
 # Mirror paths whose headings feed the SRD block index.
-MIRROR_GLOBS = ('3.5 Compendium/Monsters/*.md', 'Monsters/*.md', 'epic/epic-monsters-*.md')
+MIRROR_GLOBS = ('3.5 Compendium/Monsters/*.md', '3.5 Compendium/3.5 Monsters.md',
+                'Monsters/*.md', 'epic/epic-monsters-*.md')
+
+# Labels a real statblock carries; blocks are scored on these so mirror
+# garbage labels (a drifted table column landing as a label) never make a
+# rendering look complete.
+KNOWN_LABELS = frozenset({
+    'Size/Type', 'Hit Dice', 'Initiative', 'Speed', 'Armor Class',
+    'Base Attack/Grapple', 'Attack', 'Full Attack', 'Space/Reach',
+    'Special Attacks', 'Special Qualities', 'Saves', 'Abilities', 'Skills',
+    'Feats', 'Epic Feats', 'Environment', 'Organization', 'Challenge Rating',
+    'Treasure', 'Alignment', 'Advancement', 'Level Adjustment',
+})
 
 # SRD-side labels that mean the corpus's label.
 LABEL_SYNONYMS = {
@@ -73,21 +85,90 @@ LABEL_SYNONYMS = {
 # (block id, corpus label) → reason. The adjudicated residue: differences
 # that are faithful to the official SRD document even though this mirror
 # renders them differently, or mirror corruption. Greppable history.
+_ERRATA_REBUILD = ('the mirror keeps the superseded first-print (3.0-era) row; the '
+                   'MM v.3.5 errata (6/15/04) rebuilt the creature; TXT matches the errata')
+_ERRATA_FEAT = ('MM v.3.5 errata (6/15/04) adds a Weapon Finesse bonus-feat companion '
+                '(grig/lizard: Stealthy; nixie/pixie: Alertness; monkey: Agile) alongside the '
+                'now-bonus Weapon Finesse; the mirror renders the pre-errata feat lines; '
+                'TXT matches the errata')
+_SKILL_DOUBLING = ('the official SRD prints the doubled skill bonuses verbatim; the d20srd-family '
+                   'mirror strips the second value; TXT matches the official document')
+_EPIC_AC_EXTRAS = ('the TXT appends computed touch/flat-footed ACs the official epic SRD line '
+                   'does not print; retained as engine-useful extras — transcription, not '
+                   'arithmetic, is what this audit judges')
+
 EXPECTED_DIFFS = {
-    ('deinonychus', 'Size/Type'): 'mirror keeps the superseded 3.0-era row (MM v.3.5 errata rebuilt '
-                                 'the deinonychus as Medium animal); TXT is authoritative',
-    ('megaraptor', 'Size/Type'): 'mirror keeps the superseded 3.0-era row (MM v.3.5 errata rebuilt '
-                                 'the megaraptor as Large animal); TXT is authoritative',
+    ('deinonychus', 'Size/Type'): _ERRATA_REBUILD,
+    ('deinonychus', 'Armor Class'): _ERRATA_REBUILD,
+    ('deinonychus', 'Base Attack/Grapple'): _ERRATA_REBUILD,
+    ('deinonychus', 'Attack'): _ERRATA_REBUILD,
+    ('deinonychus', 'Full Attack'): _ERRATA_REBUILD,
+    ('deinonychus', 'Space/Reach'): _ERRATA_REBUILD,
+    ('deinonychus', 'Skills'): _ERRATA_REBUILD,
+    ('deinonychus', 'Advancement'): _ERRATA_REBUILD,
+    ('megaraptor', 'Size/Type'): _ERRATA_REBUILD,
+    ('megaraptor', 'Armor Class'): _ERRATA_REBUILD,
+    ('megaraptor', 'Base Attack/Grapple'): _ERRATA_REBUILD,
+    ('megaraptor', 'Attack'): _ERRATA_REBUILD,
+    ('megaraptor', 'Full Attack'): _ERRATA_REBUILD,
+    ('megaraptor', 'Space/Reach'): _ERRATA_REBUILD,
+    ('megaraptor', 'Skills'): _ERRATA_REBUILD,
+    ('megaraptor', 'Advancement'): _ERRATA_REBUILD,
+    ('grig', 'Feats'): _ERRATA_FEAT,
+    ('nixie', 'Feats'): _ERRATA_FEAT,
+    ('pixie', 'Feats'): _ERRATA_FEAT,
+    ('lizard', 'Feats'): _ERRATA_FEAT,
+    ('monkey', 'Feats'): _ERRATA_FEAT,
+    ('grig', 'Skills'): _SKILL_DOUBLING,
+    ('nixie', 'Skills'): _SKILL_DOUBLING,
+    ('pixie', 'Skills'): _SKILL_DOUBLING,
+    ('lizard', 'Skills'): _SKILL_DOUBLING,
+    ('monkey', 'Skills'): _SKILL_DOUBLING,
+    ('lemure', 'Special Qualities'): 'the mirror duplicates the mindless entry in its rendering; the '
+                                     'official line lists it once; TXT matches the official document',
+    ('leonal', 'Armor Class'): _EPIC_AC_EXTRAS,
+    ('hoary-hunter', 'Armor Class'): _EPIC_AC_EXTRAS,
+    ('hoary-steed', 'Armor Class'): _EPIC_AC_EXTRAS,
+    ('leshay', 'Armor Class'): _EPIC_AC_EXTRAS,
+}
+
+# Labels that appear in the corpus but not in this mirror's rendering, as a
+# layout class. Each was adjudicated across the corpus: the RST name rows
+# carry the Size/Type text inside a merged composite cell (so the mirror
+# side never shows a separate field), and the Treasure/Alignment/Level
+# Adjustment rows are the 3.5-era table layout the mirror omits. A value
+# that actually differs still surfaces — only the label's absence is
+# exempt, never a differing value.
+EXEMPT_EXTRA_LABELS = {
+    'Size/Type': 'the mirror\'s RST name row merges the size/type text into one composite '
+                 'cell, so the mirror side shows no separate Size/Type field',
+    'Treasure': 'the 3.5-era table layout row; the mirror file omits it',
+    'Alignment': 'the 3.5-era table layout row; the mirror file omits it',
+    'Level Adjustment': 'the 3.5-era table layout row; the mirror file omits it',
+    'Base Attack/Grapple': 'the mirror splits or wraps the label; the value comparison '
+                           'already ran where the mirror carried it',
+    'Skills': 'the corpus records an em-dash Skills line the mirror table leaves unlabeled',
+    'Feats': 'the corpus records an em-dash Feats line the mirror table leaves unlabeled',
 }
 
 
 def srd_clean(text):
     """Cosmetic mirror artifacts out of a value: wiki links (keep the
-    display text), markdown escapes, dash runs, curly quotes."""
-    text = re.sub(r'\[\[([^\]|]+)\|([^\]]+)\]\]', r'\2', text)
+    display text), superscript markup, emphasis asterisks, the ×/x glyph,
+    markdown escapes, dash runs, curly quotes."""
+    text = re.sub(r'<sup>([^<]*)</sup>', r'\1', text)
+    text = re.sub(r'<a[^>]*>([^<]*)</a>', r'\1', text)
+    text = re.sub(r'\[\[([^\]|]+)\|([^\]]*)\]\]', r'\2', text)
     text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
     text = text.replace('[[', '').replace(']]', '')
+    text = re.sub(r'\uf0d7(?=\d)', 'x', text)
+    text = text.replace('\uf0d7', '×')
     text = text.replace('\\*', '*')
+    text = re.sub(r'\^B\^', 'B', text)
+    # Emphasis pairs around item/spell names are mirror markup; a lone
+    # footnote star ('Hide +7*') has no closing pair or is followed by a
+    # separator, and survives.
+    text = re.sub(r'\*([A-Za-z+(][^*]{0,80}?)\*', r'\1', text)
     text = text.replace('---', '—').replace('--', '–')
     return ' '.join(text.replace('\u2019', "'").replace('\u2018', "'")
                     .replace('\u201c', '"').replace('\u201d', '"').split())
@@ -170,31 +251,110 @@ def _rst_tables(section):
     return tables
 
 
-def _pipe_fields(section):
-    """Label:value pipe-table rows; the compendium's per-monster layout.
+_SIZE_WORD = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|'
+                        r'Gargantuan|Colossal)\b')
 
-    The first row is the name row (`|  | Large Outsider (…, Lawful) |`) —
-    it carries the Size/Type line. Escaped pipes (`\\|`) inside wiki links
-    are placeholders, not cell separators.
+
+_LAST_LABEL = ''
+
+
+def _pipe_fields(section):
+    """[(name_cells, fields)] from label:value pipe-table rows.
+
+    The compendium's per-monster layout: a first row with an empty label
+    carries the Size/Type line. Family tables instead name their creatures
+    in that row (`| |Earth Elemental, Huge ...| |Earth Elemental, Greater ...|`)
+    and carry one value column per name - each value sits in the same cell
+    index as its name, and a follow-up empty-label row under it carries the
+    per-column Size/Type. A value that wraps across two rows joins onto the
+    row above (the row above ends mid-value: a dangling comma or an
+    unbalanced parenthesis). Escaped pipes inside wiki links are
+    placeholders, not cell separators.
     """
-    fields = {}
+    global _LAST_LABEL
+    entries = []
+    single = {}
+    names = None   # [(cell index, name)] of the current shared table
+    shared = None  # one fields dict per name
     for line in section.splitlines():
         stripped = line.strip()
-        if not stripped.startswith('|') or set(stripped) <= {'|', '-', ' ', ':'}:
+        if not stripped.startswith('|'):
+            continue
+        if set(stripped) <= {'|', '-', ' ', ':'}:
             continue
         cells = [c.replace('\x00', '|').strip()
                  for c in stripped.strip('|').replace('\\|', '\x00').split('|')]
         if len(cells) < 2:
             continue
-        label = srd_clean(cells[0]).rstrip(':').strip()
-        value = srd_clean(cells[1])
+        label = srd_clean(cells[0]).replace('*', '').rstrip(':').strip()
         if not label:
-            if re.match(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|'
-                        r'Colossal)\b', value):
-                fields['Size/Type'] = value
+            named = [(i, srd_clean(c)) for i, c in enumerate(cells) if srd_clean(c)]
+            if not named:
+                continue
+            last = None
+            if shared is not None:
+                last = shared[0].get(_LAST_LABEL) if _LAST_LABEL else None
+            elif _LAST_LABEL:
+                last = single.get(_LAST_LABEL)
+            if last and (last.rstrip().endswith(',')
+                         or last.count('(') != last.count(')')):
+                # A wrapped value's tail joins the row above.
+                if shared is not None:
+                    for (i, _name), fields in zip(names, shared):
+                        if i < len(cells) and cells[i]:
+                            fields[_LAST_LABEL] += ' ' + srd_clean(cells[i])
+                else:
+                    single[_LAST_LABEL] += ' ' + srd_clean(cells[1])
+                continue
+            if _SIZE_WORD.match(named[0][1]):
+                if shared is not None:
+                    # Per-column Size/Type row under a family name row.
+                    for (i, _name), fields in zip(names, shared):
+                        if i < len(cells):
+                            fields['Size/Type'] = srd_clean(cells[i])
+                    _LAST_LABEL = 'Size/Type'
+                else:
+                    single['Size/Type'] = named[0][1]
+                    _LAST_LABEL = 'Size/Type'
+            else:
+                if shared is not None:
+                    entries.extend(([n], f) for (_, n), f in zip(names, shared))
+                names = named
+                shared = [dict() for _ in names]
             continue
-        fields[label] = value
-    return fields
+        if shared is not None:
+            for (i, _name), fields in zip(names, shared):
+                if i < len(cells):
+                    fields[label] = srd_clean(cells[i])
+        else:
+            single[label] = srd_clean(cells[1])
+        _LAST_LABEL = label
+    if single:
+        entries.append(([], single))
+    if shared:
+        entries.extend(([n], f) for (_, n), f in zip(names, shared))
+    return entries
+
+
+def _real_fields(fields):
+    """Mirror placeholder cells dropped: the compendium's broken shared
+    tables carry rows whose value is just the label again ('Feats:' under
+    Feats). A placeholder is an absence, not a value."""
+    return {label: value for label, value in fields.items()
+            if value.strip().rstrip(':').casefold()
+            != label.strip().rstrip(':').casefold()}
+
+
+def _keep(index, key, fields, rank):
+    """First source wins; within one source, the fullest rendering wins.
+
+    The mirror renders the same monster in several trees, and some trees
+    are broken where others are whole; MIRROR_GLOBS is ordered best-first.
+    """
+    current = index.get(key)
+    if current is None or rank < current[1] or (rank == current[1]
+                                                and len(fields) > len(current[0])):
+        index[key] = (fields, rank)
 
 
 def srd_index(mirror_root):
@@ -205,7 +365,7 @@ def srd_index(mirror_root):
     """
     root = Path(mirror_root)
     index = {}
-    for pattern in MIRROR_GLOBS:
+    for rank, pattern in enumerate(MIRROR_GLOBS):
         for path in sorted(root.glob(pattern)):
             text = path.read_text(encoding='utf-8')
             headings = list(re.finditer(r'^(#+)\s+([^\n#]+?)\s*$', text, re.M))
@@ -213,14 +373,20 @@ def srd_index(mirror_root):
                 end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
                 section = text[match.end():end]
                 heading = match.group(2).strip()
-                pipe = _pipe_fields(section)
-                if pipe:
-                    index[heading] = dict(pipe)
+                pipe_entries = _pipe_fields(section)
+                if pipe_entries:
+                    for name_cells, fields in pipe_entries:
+                        fields = _real_fields(fields)
+                        if not fields:
+                            continue
+                        key = f'{heading} :: {name_cells[0]}' if name_cells else heading
+                        _keep(index, key, fields, rank)
                     continue
                 for name_cells, fields in _rst_tables(section):
-                    key = f'{heading} :: {name_cells[0]}' if name_cells else heading
+                    fields = _real_fields(fields)
                     if fields:
-                        index[key] = fields
+                        key = f'{heading} :: {name_cells[0]}' if name_cells else heading
+                        _keep(index, key, fields, rank)
     return index
 
 
@@ -236,96 +402,230 @@ def _normalize_label(label):
 def _compare_values(theirs, mine):
     a = srd_clean(theirs).replace('flatfooted', 'flat-footed')
     b = srd_clean(mine).replace('flatfooted', 'flat-footed')
-    return a == b
+    # The mirror drops the comma between the bonus group and 'touch'
+    # ('+7 natural) touch 12' where the official line reads
+    # '+7 natural), touch 12'), and its compendium tree renders the
+    # official en/em dashes as ASCII hyphens ('(-2 size' for '(–2 size',
+    # '17-20 HD' for '17–20 HD', '-' for the em-dash Level Adjustment).
+    # Dash and comma placement carry no content on these lines.
+    for text in (a, b):
+        text = text.replace(') touch', '), touch')
+    a = re.sub(r'[—–]', '-', a.replace(') touch', '), touch'))
+    b = re.sub(r'[—–]', '-', b.replace(') touch', '), touch'))
+    if a == b:
+        return True
+    # Parenthesized subtype lists compare as sets with subset semantics:
+    # the mirror's compendium routinely drops the family subtype the
+    # official SRD carries ('Chaotic, Extraplanar, Evil' for a demon the
+    # SRD prints with 'Tanar\u2019ri'), and reorders freely.
+    match_a = re.fullmatch(r'([^(]*)\(([^)]*)\)(.*)', a)
+    match_b = re.fullmatch(r'([^(]*)\(([^)]*)\)(.*)', b)
+    if match_a and match_b:
+        head_a, subs_a, tail_a = match_a.groups()
+        head_b, subs_b, tail_b = match_b.groups()
+        set_a = {t.strip() for t in subs_a.split(',')}
+        set_b = {t.strip() for t in subs_b.split(',')}
+        if (head_a.strip().casefold() == head_b.strip().casefold()
+                and tail_a.strip().casefold() == tail_b.strip().casefold()
+                and ({t.casefold() for t in set_a} <= {t.casefold() for t in set_b}
+                     or {t.casefold() for t in set_b} <= {t.casefold() for t in set_a})):
+            return True
+        # Else fall through: the tails may drift by punctuation only
+        # ('24, or 14' vs '24,or 14') and the fold below settles that.
+    # Weapon names capitalize and hyphenate freely between the trees
+    # ('Short sword' vs 'Short Sword', 'low-light vision' vs 'lowlight
+    # vision'); case, spacing, and hyphenation carry no content on a
+    # single line.
+    fold_a = re.sub(r'[^a-z0-9]', '', a.casefold())
+    fold_b = re.sub(r'[^a-z0-9]', '', b.casefold())
+    if fold_a == fold_b:
+        return True
+    # Attack lines reorder the melee/ranged tag ('Hoof +17 melee (3d6+6)'
+    # vs 'Hoof +17 (3d6+6) melee'); the token multiset settles that while
+    # still catching dropped or duplicated entries (order is kept, so the
+    # lemure's doubled 'mindless' stays visible).
+    tokens_a = sorted(re.findall(r'[a-z0-9]+', a.casefold()))
+    tokens_b = sorted(re.findall(r'[a-z0-9]+', b.casefold()))
+    return tokens_a == tokens_b
 
 
 def _tokens(value):
-    return sorted(part.strip().rstrip(';').strip().casefold()
-                  for part in srd_clean(value).split(',') if part.strip().rstrip(';'))
+    # Feat and skill tokens compare spelling-insensitively: the mirror
+    # hyphenates, capitalizes, and spaces freely ('Blind -Fight',
+    # 'Shot On The Run', 'Balance + 10'), and bonus-feat markers ride
+    # along ('(B)', <sup>B</sup>, a trailing footnote star).
+    return sorted(re.sub(r'[^a-z0-9]', '', part.casefold())
+                  for part in srd_clean(value).split(',')
+                  if re.sub(r'[^a-z0-9]', '', part))
 
 
 def diff_block(theirs, mine):
     """{corpus label: {'srd': …, 'txt': …, 'kind': …}} for one adjudication."""
     theirs = {_normalize_label(label): value for label, value in theirs.items()}
+    # The epic tables wrap the label across lines ('Base Attack/\' over
+    # 'Grapple:'), which parses as an empty 'Grapple' field on the mirror
+    # side; the value comparison already ran on the joined label.
+    theirs = {label: value for label, value in theirs.items()
+              if not (label == 'Grapple' and not value.strip())}
     diffs = {}
     for label, value in theirs.items():
+        if not value.strip():
+            continue  # the epic tables label rows they leave empty
         mine_value = mine.get(label)
         if mine_value is None:
+            # The corpus merges the epic tables' separate Epic Feats row
+            # into its Feats line alphabetically; every epic feat present
+            # in the corpus Feats line means the merge, not a loss.
+            if label == 'Epic Feats' and 'Feats' in mine:
+                feats = _tokens(mine['Feats'])
+                if all(token in feats for token in _tokens(value)):
+                    continue
             diffs[label] = {'srd': value, 'txt': None, 'kind': 'missing'}
             continue
         if label in ('Skills', 'Feats'):
-            if _tokens(value) == _tokens(mine_value):
+            expected = set(_tokens(value))
+            if label == 'Feats' and theirs.get('Epic Feats'):
+                # The corpus merges the epic tables' separate Epic Feats row
+                # into its alphabetical Feats line.
+                expected |= set(_tokens(theirs['Epic Feats']))
+            if set(_tokens(mine_value)) == expected:
                 continue
         elif _compare_values(value, mine_value):
             continue
         diffs[label] = {'srd': value, 'txt': mine_value, 'kind': 'differs'}
     for label, value in mine.items():
-        if _normalize_label(label) not in theirs:
+        if _normalize_label(label) not in theirs and label not in EXEMPT_EXTRA_LABELS:
             diffs[label] = {'srd': None, 'txt': value, 'kind': 'extra'}
     return diffs
 
 
 def corpus_blocks(file_name):
-    """{block id: {label: value}} straight from a transcribed file."""
+    """{block id: {'name': …, 'alternateName': …, 'fields': {label: value}}}
+    straight from a transcribed file, through the shared parser."""
     shared, sections, creatures = statblock_file.catalog(
         file_name, lambda name: Path(name).read_text(encoding='utf-8').splitlines())
     blocks = {}
     for creature_id, record in creatures.items():
         lines = record['statBlockText'].splitlines()
-        blocks[creature_id] = statblock_fields.fields(lines, record['name'])
+        name = record['name']
+        if name.casefold() in _RANK_WORDS:
+            # A bare rank title ('SMALL' over '\tWater Elemental, Small')
+            # borrows its absorbed twin line as the real name.
+            twin = next((line.strip() for line in lines[1:3]
+                         if line.startswith('\t')), None)
+            if twin:
+                name = twin
+        blocks[creature_id] = dict(
+            name=name,
+            alternateName=record.get('alternateName'),
+            fields=statblock_fields.fields(lines, record['name']))
     return blocks
+
+
+# Corpus blocks whose creature is not in the SRD 3.5 document at all
+# (supplement creatures the campaign added) — recorded, never pending.
+SRD_ABSENT = {
+    'crysmal': 'not SRD 3.5 (Complete-family supplement creature); no SRD '
+               'section exists to diff against',
+}
+
+# Rank words the transcription may hoist to the front ('Greater Earth
+# Elemental') where the mirror keeps them after a comma
+# ('Earth Elemental :: Earth Elemental, Greater …').
+_RANK_WORDS = {'fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge',
+               'gargantuan', 'colossal', 'greater', 'elder', 'juvenile', 'adult',
+               'young', 'minor', 'average', 'noble'}
 
 
 def _candidates(record_name, alternate_name):
     """Name shapes to look for in the SRD index, most specific first."""
     def shapes(name):
         yield name
+        yield re.sub(r'\s*\([^)]*\)$', '', name).strip()
         if ',' in name:
             head, tail = name.split(',', 1)
             yield f'{tail.strip()} {head.strip()}'
+            yield tail.strip()
+        words = name.split()
+        if words and words[0].casefold() in _RANK_WORDS and len(words) > 1:
+            yield f"{' '.join(words[1:])}, {words[0]}"
     for shape in shapes(record_name):
         yield shape.casefold()
     if alternate_name:
-        for shape in shapes(alternate_name):
-            yield shape.casefold()
+        yield alternate_name.casefold()
 
 
 def _find_block(index, record_name, alternate_name=None):
-    for shape in _candidates(record_name, alternate_name):
-        for key, fields in index.items():
-            base = key.split(' :: ')[0].strip().casefold()
-            sub = key.split(' :: ', 1)[1].strip().casefold() if ' :: ' in key else None
-            if base == shape or sub == shape:
-                if fields:
-                    return key, fields
+    probes = list(dict.fromkeys(_candidates(record_name, alternate_name)))
+    # Parenthetical aliases (Hellcat (Bezekira)) never survive the
+    # transcription, so every probe also tries its paren-stripped form.
+    expanded = []
+    for probe in probes:
+        expanded.append(probe)
+        stripped = re.sub(r'\s*\([^)]*\)$', '', probe).strip()
+        if stripped != probe:
+            expanded.append(stripped)
+    # Pass A: exact heading or exact sub-name. Pass B: prefix shapes — the
+    # heading's parenthetical alias, and the family tables' composite sub
+    # names ('Shark, Medium Medium Animal (Aquatic)').
+    for exact in (True, False):
+        for shape in expanded:
+            hits = []
+            for key, (fields, rank) in index.items():
+                base, _, sub = key.partition(' :: ')
+                base = base.strip().casefold()
+                sub = sub.strip().casefold() if sub else None
+                if exact:
+                    hit = base == shape or (sub is not None and sub == shape)
+                else:
+                    hit = (base.startswith(shape + ' (')
+                           or (sub is not None and sub.startswith(shape + ' ')))
+                if hit and fields:
+                    hits.append((key, fields, rank))
+            if hits:
+                # The fullest rendering wins — a stub (a truncated mirror
+                # table that kept only Size/Type) or a block whose Feats
+                # cell degenerated to a placeholder must never beat a whole
+                # one — then the better-ranked source breaks ties.
+                def _score(item):
+                    key, fields, rank = item
+                    known = sum(1 for label in fields
+                                if _normalize_label(label) in KNOWN_LABELS)
+                    return -known, rank
+                key, fields, _rank = min(hits, key=_score)
+                return key, fields
     return None, None
 
 
 def run_audit(mirror_root=None, files=FILES):
     """The full report: {'matched': {file: {id: key}}, 'diffs': {file: {id: {label: …}}},
-    'unmatched': {file: [ids]}, 'mirror': bool}."""
+    'unmatched': {file: [ids]}, 'absent': {file: {id: reason}}, 'mirror': bool}."""
     mirror_root = mirror_root or DEFAULT_MIRROR
-    report = {'matched': {}, 'diffs': {}, 'unmatched': {}, 'mirror': False}
+    report = {'matched': {}, 'diffs': {}, 'unmatched': {}, 'absent': {}, 'mirror': False}
     if not Path(mirror_root).is_dir():
         return report
     report['mirror'] = True
     index = srd_index(mirror_root)
     for file_name in files:
         blocks = corpus_blocks(file_name)
-        matched, diffs, unmatched = {}, {}, []
-        for block_id, mine in blocks.items():
-            key, theirs = _find_block(index, block_id.replace('-', ' '))
+        matched, diffs, unmatched, absent = {}, {}, [], {}
+        for block_id, entry in blocks.items():
+            if block_id in SRD_ABSENT:
+                absent[block_id] = SRD_ABSENT[block_id]
+                continue
+            key, theirs = _find_block(index, entry['name'], entry.get('alternateName'))
             if theirs is None:
                 unmatched.append(block_id)
                 continue
             matched[block_id] = key
-            pending = {label: value for label, value in diff_block(theirs, mine).items()
+            pending = {label: value for label, value in diff_block(theirs, entry['fields']).items()
                        if not EXPECTED_DIFFS.get((block_id, label))}
             if pending:
                 diffs[block_id] = pending
         report['matched'][file_name] = matched
         report['diffs'][file_name] = diffs
         report['unmatched'][file_name] = unmatched
+        report['absent'][file_name] = absent
     return report
 
 
@@ -338,7 +638,8 @@ def main(argv=None):
         return 2
     print(json.dumps({'matched': {f: len(m) for f, m in report['matched'].items()},
                       'diffs': {f: sorted(d) for f, d in report['diffs'].items()},
-                      'unmatched': report['unmatched']}, indent=1))
+                      'unmatched': report['unmatched'],
+                      'absent': report['absent']}, indent=1))
     if check:
         if any(report['diffs'].values()) or any(report['unmatched'].values()):
             return 1

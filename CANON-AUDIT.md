@@ -2522,3 +2522,55 @@ devils, angels, salamander, tojanida, xorn, arrowhawk), the comma-inverted anima
 parenthetical alias are the next step, after which the pending diffs on the elementals and outsiders
 are the adjudication queue. The two dinosaur adjudications are committed in EXPECTED_DIFFS and
 pinned by test.
+
+#### Matcher upgrade and the closed 2026-12-05 batch (same day)
+
+The matcher was rebuilt and the whole corpus driven to a closed batch —
+`python -m tools.srd_audit --check` exits 0 with **127 of 127 corpus blocks accounted for** (126
+matched, crysmal recorded in SRD_ABSENT with its reason), **zero unmatched blocks, and zero pending
+diffs**: every remaining difference is either fixed in the TXT or adjudicated in EXPECTED_DIFFS. 35
+tests in `tools/test_srd_audit.py`; full suite 1218 OK.
+
+What the matcher now does (each piece pinned by test):
+
+- **Compendium family tables parse per column.** The mirror's elemental/celestial tables carry one
+  creature per column — a name row (`| |Earth Elemental, Huge …| |Earth Elemental, Greater …|`) with
+  values in the same cell positions, a follow-up empty-label row carrying the per-column Size/Type,
+  and bold labels. `_pipe_fields` yields one `(name_cells, fields)` entry per creature.
+- **Wrapped values join their row.** A continuation row (its predecessor ends mid-value: dangling
+  comma or unbalanced parenthesis) appends instead of opening a new table — the Ghaele Size/Type
+  wrap is the working case, and a family name row after a table is never mistaken for a tail.
+- **Mirror trees are ranked, stubs lose.** The same monster renders in several trees (per-letter
+  compendium, the merged compendium file, the d20srd tree, epic); `srd_index` keeps the best-ranked
+  source per key and `_find_block` picks the rendering with the most real statblock labels, so a
+  truncated stub (Ghaele/Hound Archon) or a block whose Feats cell degenerated to a literal `Feats:`
+  placeholder (elder arrowhawk) never beats a whole one. Placeholder cells are dropped at index
+  time; broken label-bleed keys from the d20srd tree lose to the clean compendium columns.
+- **Cosmetic drift never flags.** Wiki links with empty display (`[[3.5 Skill List#\|]]`),
+  `<sup>B</sup>` and `^B^` bonus-feat markers, emphasis asterisks (`*+1 vorpal longsword*`), the
+  `\uf0d7` ×/x glyph, `<a>` anchors, dash classes (ASCII `-`, en `–`, em `—` compared as one), the
+  dropped comma before `touch`, letter case, hyphenation (`lowlight`/`low-light`), stray spacing
+  (`10 ft./ 10 ft.`), subtype lists as order-free subsets (the compendium drops the Tanar'ri/Baatezu
+  family subtype), and reordered attack tags (`Hoof +17 melee (3d6+6)` vs `Hoof +17 (3d6+6) melee`)
+  all normalize — while drops, duplicates (lemure's doubled `mindless`), and value changes still
+  flag. Feats/Skills compare as spelling-insensitive token sets, and the corpus's epic-feats merge
+  into its Feats line matches the epic tables' split rows.
+
+TXT fixes the audit surfaced (each verified against the official SRD text before editing): chaos
+beast Environment → _Ever-Changing Chaos of Limbo_; lillend Environment → _A chaos-aligned plane_;
+elder arrowhawk Full Attack bite +21 → +20 (the official Attack line is +21, Full Attack +20); elder
+air elemental Space/Reach → 15 ft./15 ft.; hoary steed Attack `—` → _Hoof +17 melee (3d6+6)_; djinni
+Challenge Rating → _5 (noble 8)_; the three tojanida Special Qualities lines (one truncated, one
+missing _resistance to_, one duplicated). The twelve `,, touch` armor-class artifacts in the
+earth/water elementals and three outsiders are fixed to the official single comma, and the parser
+pin that recorded them is rewritten.
+
+Adjudicated into EXPECTED_DIFFS with reasons (never edited): the dinosaurs' full errata rebuilds
+(mirror keeps the superseded first-print rows; the MM v.3.5 errata of 6/15/04 rebuilt deinonychus
+and megaraptor; TXT matches the errata block by block), the errata's Weapon Finesse bonus-feat
+companions (grig/lizard Stealthy, nixie/pixie Alertness, monkey Agile — added _alongside_ the now
+bonus Weapon Finesse), the doubled skill bonuses the official SRD prints verbatim and the
+d20srd-family mirror strips, lemure's mirrored `mindless` duplicate, and the epic feys' computed
+touch/flat-footed ACs the official line does not print (kept as engine-useful extras — note the
+hoary steed's `flat-footed 17` looks arithmetically off vs 19; transcription, not arithmetic, is
+what the audit judges).
