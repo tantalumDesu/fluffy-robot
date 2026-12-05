@@ -5446,6 +5446,475 @@ def catalogs(spells, feats, skills):
                                        'by 4 feet)',
                   cleric='a holy water font costing not less than 100 gp',
                   druid='a natural pool of water'))])
+    # The Divination divination-chain family: the yes/no pair, the deity
+    # contact, the terrain commune, and the legend pair (vision printed
+    # with legend lore\u2019s body verbatim plus an override, like the
+    # alignment quartet). Canon: SPELLBOOK.txt.
+    spell('analyze-dweomer', [dict(
+        operation='analyze-dweomer', applicationMode='adjudicate',
+        discerns='all spells and magical properties present in a number of '
+                 'creatures or objects',
+        eachRound=dict(mayExamine=dict(oneCreatureOrObject=dict(
+            youCanSee=True),
+            action='a free action')),
+        magicItem=dict(learn=dict(functions=True,
+                                  howToActivate=dict(ifAppropriate=True),
+                                  howManyChargesLeft=dict(ifItUsesCharges=True))),
+        activeSpells=dict(onObjectOrCreature=dict(learn=dict(eachSpell=True,
+                                                             itsEffect=True,
+                                                             itsCasterLevel=True))),
+        attendedObject=dict(will=dict(save=dict(type='will', mode='negates'),
+                                      ifItsHolderSoDesires=True),
+                            onSuccess=dict(youLearnNothing=dict(
+                                exceptWhatYouCanDiscern=dict(
+                                    byLookingAtIt=True))),
+                            cannotBeAffected=dict(
+                                byAnyOtherAnalyzeDweomerSpells=dict(
+                                    forHours='24 hours'))),
+        artifactsNotAffected=True,
+        focus='a tiny lens of ruby or sapphire set in a small golden loop '
+              '(gemstone worth at least 1,500 gp)',
+        savingThrow='None or Will negates; see text')])
+    spell('arcane-sight', [dict(
+        operation='arcane-sight', applicationMode='adjudicate',
+        eyesGlowBlue=True,
+        seeMagicalAuras=dict(withinFt=120),
+        like='detect magic',
+        doesntRequireConcentration=True,
+        discernsAuraLocationAndPower=dict(moreQuickly=True),
+        youKnow=dict(locationAndPowerOf=dict(allMagicalAuras=dict(
+            withinYourSight=True))),
+        auraPowerDependsOn=dict(spellFunctioningLevel=True,
+                                itemCasterLevel=True,
+                                asNotedIn='the description of the detect '
+                                          'magic spell'),
+        spellcraft=dict(inLineOfSight=dict(oneCheckPerAura=True,
+                                           dc=dict(formula='15 + spell level',
+                                                   nonspellEffect='15 + '
+                                                                  'one-half '
+                                                                  'caster '
+                                                                  'level',
+                                                   determines='the school of '
+                                                              'magic '
+                                                              'involved in '
+                                                              'each'))),
+        concentrate=dict(onASpecificCreature=dict(
+            withinFt=120,
+            action='a standard action',
+            determine=dict(hasSpellcastingOrSpellLikeAbilities=True,
+                           arcaneOrDivine=dict(
+                               spellLikeRegisterAsArcane=True),
+                           strengthOf=dict(theMostPowerfulSpellOrSpellLikeAbility=dict(
+                               theCreatureCurrentlyHasAvailableForUse=True))))),
+        permanency=True)])
+    spell('arcane-sight-greater', [dict(
+        operation='arcane-sight', applicationMode='adjudicate',
+        overrideNote='the printed block carries arcane sight\u2019s body '
+                     'verbatim; the override paragraph is the operative '
+                     'text',
+        automaticallyKnow=dict(whichSpellsOrMagicalEffects=dict(
+            areActiveUpon=dict(anyIndividualOrObjectYouSee=True))),
+        doesntLetYou=dict(identifyMagicItems=True),
+        permanency=False,
+        permanencyNote='unlike arcane sight, this spell cannot be made '
+                       'permanent')])
+    spell('augury', [dict(
+        operation='divination-chain', applicationMode='adjudicate',
+        tells=dict(whetherAParticularAction=dict(
+            willBring=dict(good=dict(orBad=dict(results=dict(
+                forYou=dict(inTheImmediateFuture=True))))))),
+        baseChance=dict(formula='70% + 1% per caster level', maximum='90%',
+                        rollMadeSecretly=True),
+        straightforward=dict(successAutomatic=True),
+        vague=dict(noChanceOfSuccess=True),
+        results=['Weal (if the action will probably bring good results)',
+                 'Woe (for bad results)',
+                 'Weal and woe (for both)',
+                 'Nothing (for actions that don\u2019t have especially good '
+                 'or bad results)'],
+        ifTheSpellFails=dict(youGet='the \u201cnothing\u201d result',
+                             clericNote=dict(aCleric=dict(
+                 whoGetsTheNothingResult=dict(
+                     hasNoWayToTell=dict(whetherItWas=dict(
+                         consequenceOf='a failed or successful augury')))))),
+        foresight=dict(seesIntoTheFuture=dict(onlyAbout='half an hour'),
+                       anythingAfter=dict(doesNotAffectTheResult=True),
+                       longTermConsequences=dict(
+                           mightNotBeTakenIntoAccount=True)),
+        repeatedCastings=dict(allByTheSamePersonAboutTheSameTopic=dict(
+            useTheSameDiceResult=dict(asTheFirstCasting=True))),
+        material='incense worth at least 25 gp',
+        focus='a set of marked sticks, bones, or similar tokens of at least '
+              '25 gp value')])
+    spell('commune', [dict(
+        operation='divination-chain', applicationMode='adjudicate',
+        contacts='your deity\u2014or agents thereof (a cleric of no '
+                 'particular deity contacts a philosophically allied deity)',
+        asks=dict(questionsAnsweredBy=dict(aSimpleYesOrNo=True)),
+        questions=dict(onePerCasterLevel=True),
+        answers=dict(correct=dict(withinTheLimitsOf=dict(
+            theEntitysKnowledge=True)),
+            unclear=dict(isALegitimateAnswer=dict(
+                because=dict(powerfulBeingsOfTheOuterPlanes=dict(
+                    notNecessarilyOmniscient=True)))),
+            shortPhrase=dict(fiveWordsOrLess=dict(
+                given=dict(inCasesWhere=dict(aOneWordAnswer=dict(
+                    wouldBeMisleading=dict(orContraryTo=dict(
+                        theDeitysInterests=True)))))))),
+        atBest=dict(providesInformation=dict(toAidCharacterDecisions=True),
+                   entitiesStructureTheirAnswers=dict(
+                       toFurtherTheirOwnPurposes=True)),
+        spellEndsIf=dict(youLag=True, youDiscussTheAnswers=True,
+                         youGoOffToDoAnythingElse=True),
+        material='holy (or unholy) water and incense',
+        xpCost=100)])
+    spell('commune-with-nature', [dict(
+        operation='divination-chain', applicationMode='adjudicate',
+        attainKnowledgeOf=dict(theSurroundingTerritory=True),
+        facts=dict(asManyAs=3, subjects=['the ground or terrain', 'plants',
+                                         'minerals', 'bodies of water',
+                                         'people',
+                                         'general animal population',
+                                         'presence of woodland creatures',
+                                         'presence of powerful unnatural '
+                                         'creatures',
+                                         'the general state of the natural '
+                                         'setting']),
+        radius=dict(outdoorSettings='1 mile per caster level',
+                   naturalUndergroundSettings=dict(
+                       cavesCavernsAndTheLike=dict(
+                           limitedTo='100 feet per caster level'))),
+        doesNotFunctionWhere=dict(natureReplacedBy=dict(
+            construction=True, settlement=True,
+            suchAs=['dungeons', 'towns'])))])
+    spell('comprehend-languages', [dict(
+        operation='language-comprehension', applicationMode='adjudicate',
+        understand=dict(spokenWordsOfCreatures=True),
+        read=dict(otherwiseIncomprehensibleWrittenMessages=True),
+        mustTouch=dict(theCreatureOrTheWriting=True),
+        literalMeaning=dict(doesNotImpart=dict(insightIntoTheMaterial=True)),
+        enables=dict(understandOrRead=dict(anUnknownLanguage=True)),
+        doesNot=dict(speakOrWrite=dict(it=True)),
+        readingRate=dict(onePage=dict(words=250, per='minute')),
+        magicalWriting=dict(cannotBeRead=dict(
+            thoughTheSpellReveals=dict(thatItIsMagical=True))),
+        foiledBy=dict(certainWardingMagic=dict(
+            suchAs=['the secret page', 'illusory script spells'])),
+        alsoDoesNot=dict(decipherCodes=True,
+                         revealMessages=dict(concealedIn=dict(
+                             otherwiseNormalText=True))),
+        permanency=True,
+        material='a pinch of soot and a few grains of salt')])
+    spell('contact-other-plane', [dict(
+        operation='divination-chain', applicationMode='adjudicate',
+        sendsYourMind=dict(toAnotherPlane=dict(
+            anElementalPlane=dict(orSomePlaneFartherRemoved=True),
+            to=dict(receiveAdviceAndInformation=dict(fromPowersThere=True)))),
+        replies=dict(inALanguageYouUnderstand=True,
+                     powersResent=dict(suchContact=True),
+                     briefAnswers=dict(
+                         oneWord=['yes', 'no', 'maybe', 'never',
+                                  'irrelevant',
+                                  'some other one-word answer'])),
+        concentration=dict(required=dict(toAskQuestions=dict(
+            rate=dict(onePerRound=True),
+            action='a standard action',
+            answered=dict(duringTheSameRound=True)))),
+        questions=dict(onePer='every two caster levels'),
+        distantPlades=dict(note='the farther the plane, the greater the risk '
+                                'of Int/Cha decrease but also the greater '
+                                'the chance of a true answer'),
+        outerPlanes=dict(powerOfTheDeityContacted=dict(
+            determines=dict(theEffects=True),
+            randomResults=dict(subjectTo=dict(
+                personalitiesOfIndividualDeities=True)))),
+        rareBlockedBy=dict(anActOf=dict(certainDeitiesOrForces=True)),
+        planeTable=[
+            dict(plane='Elemental Plane (appropriate)',
+                 avoidIntCha='DC 7/1 week', trueAnswer='01–34',
+                 dontKnow='35–62', lie='63–83', random='84–100',
+                 parenthetical=dict(trueAnswer='01–68', dontKnow='69–75',
+                                    lie='76–98', random='99–100')),
+            dict(plane='Positive/Negative Energy Plane', avoidIntCha='DC '
+                 '8/1 week', trueAnswer='01–39', dontKnow='40–65',
+                 lie='66–86', random='87–100'),
+            dict(plane='Astral Plane', avoidIntCha='DC 9/1 week',
+                 trueAnswer='01–44', dontKnow='45–67', lie='68–88',
+                 random='89–100'),
+            dict(plane='Outer Plane, demideity', avoidIntCha='DC 10/2 weeks',
+                 trueAnswer='01–49', dontKnow='50–70', lie='71–91',
+                 random='92–100'),
+            dict(plane='Outer Plane, lesser deity', avoidIntCha='DC 12/3 '
+                 'weeks', trueAnswer='01–60', dontKnow='61–75', lie='76–95',
+                 random='96–100'),
+            dict(plane='Outer Plane, intermediate deity', avoidIntCha='DC '
+                 '14/4 weeks', trueAnswer='01–73', dontKnow='74–81',
+                 lie='82–98', random='99–100'),
+            dict(plane='Outer Plane, greater deity', avoidIntCha='DC 16/5 '
+                 'weeks', trueAnswer='01–88', dontKnow='89–90', lie='91–99',
+                 random='100')],
+        avoidDecrease=dict(intelligenceCheck=dict(
+            againstThisDc=True),
+            onFail=dict(intAndCha=dict(eachFallTo=8,
+                                       forTheStatedDuration=True),
+                        unableToCastArcaneSpells=True,
+                        strikes=dict(asSoonAs=dict(theFirstQuestion=dict(
+                            isAsked=True))),
+                        noAnswerReceived=True)),
+        results=dict(trueAnswer=dict(get='a true, one-word answer',
+                                     unanswerableQuestions=dict(
+                                         answeredRandomly=True)),
+                     dontKnow=dict(theEntity=dict(tellsYou=dict(
+                         thatItDoesntKnow=True))),
+                     lie=dict(theEntity=dict(intentionallyLies=True)),
+                     randomAnswer=dict(theEntity=dict(
+                         triesToLie=dict(doesntKnowTheAnswer=dict(
+                             makesOneUp=True))))))],
+        duration={'kind': 'concentration'})
+    spell('discern-lies', [dict(
+        operation='discern-lies', applicationMode='adjudicate',
+        eachRound=dict(concentrateOn=dict(oneSubject=dict(mustBe=dict(
+            withinRange=True))),
+                       mayConcentrateOn=dict(aDifferentSubject=True)),
+        youKnow=dict(ifTheSubject=dict(
+            deliberatelyAndKnowinglySpeaksALie=True,
+            via=dict(discerningDisturbances=dict(
+                inItsAura=dict(causedByLying=True))))),
+        doesNot=dict(revealTheTruth=True,
+                     uncoverUnintentionalInaccuracies=True,
+                     necessarilyRevealEvasions=True),
+        saveType='will', saveMode='negates', spellResistance=False)])
+    spell('divination', [dict(
+        operation='divination-chain', applicationMode='adjudicate',
+        like='augury but more powerful',
+        provides=dict(aUsefulPieceOfAdvice=dict(inReplyTo=dict(
+            aQuestion=dict(concerning=dict(aSpecificGoalEventOrActivity=dict(
+                thatIsToOccur=dict(within='one week'))))))),
+        adviceForm=dict(asSimpleAs=dict(aShortPhrase=True),
+                        orAs=dict(aCrypticRhymeOrOmen=True)),
+        conditions=dict(mayChange=dict(
+            ifYourPartyDoesntActOnTheInformation=dict(
+                theInformation=dict(noLongerUseful=True)))),
+        baseChance=dict(formula='70% + 1% per caster level', maximum='90%'),
+        ifTheDiceRollFails=dict(youKnow=dict(theSpellFailed=True),
+                                unless=dict(specificMagic=dict(
+                                    yieldingFalseInformation=dict(
+                                        isAtWork=True)))),
+        repeatedCastings=dict(asWithAugury=dict(
+            multipleAboutTheSameTopicByTheSameCaster=dict(
+                useTheSameDiceResult=dict(asTheFirstDivinationSpell=True),
+                yielding=dict(theSameAnswer=dict(eachTime=True))))),
+        material='incense and a sacrificial offering appropriate to your '
+                 'religion, together worth at least 25 gp')])
+    spell('identify', [dict(
+        operation='identify', applicationMode='adjudicate',
+        determines=dict(allMagicPropertiesOf=dict(aSingleMagicItem=True),
+                        including=dict(howToActivate=dict(
+                            thoseFunctions=dict(ifAppropriate=True)),
+                            howManyChargesLeft=dict(ifAny=True))),
+        doesNotFunction=dict(onAnArtifact=True),
+        material='a pearl of at least 100 gp value, crushed and stirred '
+                 'into wine with an owl feather; the infusion must be '
+                 'drunk prior to spellcasting')])
+    spell('legend-lore', [dict(
+        operation='legend-lore', applicationMode='adjudicate',
+        bringsToMind=dict(legendsAbout=dict(anImportantPersonPlaceOrThing=True)),
+        castingTimeByKnowledge=dict(
+            personOrThingAtHand=dict(orYouAreInThePlace=dict(
+                casting='1d4x10 minutes')),
+            onlyDetailedInformation=dict(casting='1d10 days',
+                                         lore=dict(lessCompleteAndSpecific=True,
+                                                   oftenProvides=dict(
+                                                       enoughToFind=dict(
+                                                           allowing=dict(aBetterLegendLoreResult=dict(
+                                                               nextTime=True)))))),
+            onlyRumors=dict(casting='2d6 weeks',
+                            lore=dict(vagueAndIncomplete=True,
+                                      oftenDirectsYou=dict(toMoreDetailedInformation=dict(
+                                          allowing=dict(aBetterLegendLoreResult=dict(
+                                              nextTime=True))))))),
+        duringCasting=dict(cannotEngage=dict(otherThan=dict(
+            routineActivities=dict(suchAs=['eating', 'sleeping'])))),
+        legends=dict(mayBe=dict(stillCurrent=True, forgotten=True,
+                                neverGenerallyKnown=True)),
+        notOfLegendaryImportance=dict(youGain=dict(noInformation=True)),
+        ruleOfThumb=dict(charactersWhoAre=dict(levelAndHigher=11,
+                                               are='legendary'),
+                         asAre=dict(theSortsOfCreaturesTheyContendWith=True,
+                                    theMajorMagicItemsTheyWield=True,
+                                    thePlacesWhere=dict(
+                                        theyPerform=dict(
+                                            theirKeyDeeds=True)))),
+        material='incense worth at least 250 gp',
+        focus='four strips of ivory (worth 50 gp each) formed into a '
+              'rectangle')],
+        duration=False)
+    spell('prying-eyes', [dict(
+        operation='prying-eyes', applicationMode='adjudicate',
+        eyes=dict(count='1d4 + your caster level',
+                  form='semitangible, visible magical orbs called \u201ceyes\u201d',
+                  moveOutScoutAroundAndReturn=dict(asYouDirect=dict(
+                      whenCastingTheSpell=True)),
+                  each=dict(see=dict(ft=120, normalVisionOnly=True,
+                                     inAllDirections=True))),
+        stats=dict(size='about the size of a small apple',
+                   type='Fine construct', hitPoints=1,
+                   armorClass=18, acNote='+8 bonus for its size',
+                   fly=dict(speedFt=30, maneuverability='perfect'),
+                   hideModifier=16,
+                   spotModifier=dict(equal='your caster level', maximum=15),
+                   subjectTo=['illusions', 'darkness', 'fog',
+                              'other factors affecting visual information'],
+                   darkness=dict(mustFindItsWay=dict(byTouch=True))),
+        command=dict(noMoreThan='twenty-five words',
+                     specifiedWhenYouCreateTheEyes=True,
+                     yourKnowledge=dict(isKnownBy=dict(theEyes=dict(
+                         asWell=True)))),
+        reporting=dict(mustReturn=dict(toYourHand=True),
+                       each=dict(replaysInYourMind=dict(allItHasSeen=dict(
+                           duringItsExistence=True))),
+                       replayRate='1 round to replay 1 hour of recorded '
+                                  'images',
+                       afterRelaying=dict(anEyeDisappears=True)),
+        range=dict(ifEverMoreThan=dict(miles=1, away=dict(
+            instantlyCeases=dict(toExist=True))),
+            youWontKnow=dict(ifTheEyeWasDestroyed=dict(
+                because=dict(outOfRange=dict(orSomeOtherEvent=True)))),
+            fromYou=True),
+        lifespan=dict(upTo=dict(unit='hour', perCasterLevel=1),
+                      orUntil=dict(theyReturn=dict(toYou=True))),
+        dispel=dict(canDestroyEyes=True,
+                    rollSeparately=dict(forEachEye=dict(
+                        caughtIn=dict(anAreaDispel=True)))),
+        darknessHazard=dict(could=dict(hit=dict(aWallOrSimilarObstacle=dict(
+            andDestroy=dict(itself=True))))),
+        material='a handful of crystal marbles')],
+        duration={'unit': 'hour', 'perCasterLevel': 1,
+                  'orUntil': 'they return to you'})
+    spell('prying-eyes-greater', [dict(
+        operation='prying-eyes', applicationMode='adjudicate',
+        overrideNote='the printed block carries prying eyes\u2019s body '
+                     'verbatim; the override paragraph is the operative '
+                     'text',
+        eyes=dict(canSee=dict(allThings=dict(asTheyActuallyAre=True),
+                              justAsIf=dict(theyHad=dict(trueSeeing=dict(
+                                  rangeFt=120))))),
+        darkenedAreas=dict(navigate=dict(atFullNormalSpeed=True)),
+        spotModifierMaximum=25,
+        spotNote='instead of +15')],
+        duration={'unit': 'hour', 'perCasterLevel': 1,
+                  'orUntil': 'they return to you'})
+    spell('rarys-telepathic-bond', [dict(
+        operation='telepathic-bond', applicationMode='adjudicate',
+        forges=dict(aTelepathicBond=dict(
+            among=dict(yourself=True,
+                       aNumberOfWillingCreatures=dict(
+                           eachMustHave=dict(intelligenceScore=dict(
+                               atLeast=3)))),
+            eachCreature=dict(isLinkedTo=dict(allTheOthers=True)))),
+        communication=dict(telepathically=dict(
+            regardlessOfLanguage=True)),
+        noSpecialPowerOrInfluence=dict(established=dict(
+            asAResultOf=dict(theBond=True))),
+        works=dict(overAnyDistance=True,
+                   butNot=dict(fromOnePlaneToAnother=True)),
+        youMay=dict(leaveYourselfOut=dict(ofTheTelepathicBond=dict(
+            decision=dict(made=dict(atTheTimeOfCasting=True))))),
+        permanency=dict(canBeMadePermanent=True,
+                        but=dict(onlyBonds=dict(twoCreatures=dict(
+            perCastingOf=dict(permanency=True))))),
+        material='pieces of eggshell from two different kinds of creatures')])
+    spell('read-magic', [dict(
+        operation='read-magic', applicationMode='adjudicate',
+        deciphers=dict(magicalInscriptions=dict(
+            on=['books', 'scrolls', 'weapons',
+                'and the like that would otherwise be unintelligible'])),
+        deciphering=dict(doesNotNormallyInvoke=dict(theMagic=dict(
+            containedInTheWriting=True)),
+            mayDoSo=dict(inTheCaseOf=dict(aCursedScroll=True))),
+        thereafter=dict(readThatParticularWriting=dict(
+            withoutRecourseTo=dict(theUseOfReadMagic=True))),
+        readingRate=dict(onePage=dict(words=250, per='minute')),
+        identify=dict(aGlyphOfWarding=dict(spellcraftDc=13),
+                     aGreaterGlyphOfWarding=dict(spellcraftDc=16),
+                     anySymbolSpell=dict(spellcraftDc='10 + spell level')),
+        permanency=True,
+        focus='a clear crystal or mineral prism')])
+    spell('speak-with-animals', [dict(
+        operation='beast-speech', applicationMode='adjudicate',
+        comprehendAndCommunicate=dict(withAnimals=True),
+        can=dict(askQuestionsOf=dict(andReceiveAnswersFrom=dict(animals=True))),
+        doesntMakeThem=dict(anyMoreFriendly=dict(orCooperative=dict(
+            thanNormal=True))),
+        waryAndCunning=dict(likely=dict(toBe=dict(terse=True, evasive=True))),
+        moreStupid=dict(mayMake=dict(inaneComments=True)),
+        friendly=dict(anAnimal=dict(mayDo=dict(someFavorOrService=dict(
+            forYou=True)))))])
+    spell('speak-with-plants', [dict(
+        operation='beast-speech', applicationMode='adjudicate',
+        comprehendAndCommunicate=dict(withPlants=dict(
+            including=dict(both=dict(normalPlants=True,
+                                     plantCreatures=True)))),
+        regularPlant=dict(senseOfSurroundings=dict(limited=dict(
+            wontGive=dict(orRecognize=dict(
+                detailedDescriptions=dict(ofCreatures=True),
+                answersAbout=dict(events=dict(
+                    outside=dict(itsImmediateVicinity=True)))))))),
+        doesntMakePlantCreatures=dict(anyMoreFriendly=dict(
+            orCooperative=dict(thanNormal=True))),
+        waryAndCunning=dict(likely=dict(toBe=dict(terse=True, evasive=True))),
+        moreStupid=dict(mayMake=dict(inaneComments=True)),
+        friendly=dict(aPlantCreature=dict(mayDo=dict(someFavorOrService=dict(
+            forYou=True)))))])
+    spell('stone-tell', [dict(
+        operation='beast-speech', applicationMode='adjudicate',
+        speakWith=dict(natural=dict(orWorked=dict(stone=True))),
+        stonesRelate=dict(whoOrWhat=dict(hasTouchedThem=True),
+                          revealing=dict(whatIs=dict(coveredOrConcealed=dict(
+                              behindOrUnderThem=True))),
+                          completeDescriptions=dict(ifAsked=True)),
+        perspective=dict(aStonesPerceptionAndKnowledge=dict(
+            mayPrevent=dict(theStone=dict(fromProviding=dict(
+                theDetails=dict(youAreLookingFor=True)))))))])
+    spell('tongues', [dict(
+        operation='language-comprehension', applicationMode='adjudicate',
+        grants=dict(theCreatureTouched=dict(theAbility=dict(
+            toSpeakAndUnderstand=dict(theLanguageOf=dict(
+                anyIntelligentCreature=dict(
+                    whether=dict(aRacialTongue=dict(
+                        orARegionalDialect=True)))))))),
+        speak=dict(onlyOneLanguage=dict(atATime=True),
+                   asFarAs=dict(itsVoice=dict(carries=True))),
+        may=dict(understandSeveralLanguages=True),
+        doesNot=dict(enableSpeakingWith=dict(
+            creatures=dict(whoDontSpeak=True)),
+            predispose=dict(anyCreatureAddressed=dict(
+                towardTheSubject=dict(inAnyWay=True)))),
+        permanency=True,
+        material='a small clay model of a ziggurat, which shatters when the '
+                 'verbal component is pronounced',
+        saveType='will', saveMode='negates', harmless=True)])
+    spell('vision', [dict(
+        operation='legend-lore', applicationMode='adjudicate',
+        overrideNote='the printed block carries legend lore\u2019s body '
+                     'verbatim (plus the lesser-spells preamble); the '
+                     'override paragraph is the operative text',
+        works=dict(moreQuickly=dict(but=dict(produces=dict(
+            someStrain=dict(onYou=True))))),
+        poseAQuestion=dict(about=dict(somePersonPlaceOrObject=dict(
+            then=dict(castTheSpell=True)))),
+        atHand=dict(personOrObject=dict(orYouAreInThePlace=dict(
+            receive=dict(aVision=dict(about=dict(it=dict(
+                by=dict(succeeding=dict(on=dict(
+                    casterLevelCheck=dict(
+                        formula='1d20 +1 per caster level',
+                        maximum='+25',
+                        against=dict(dc=20))))))))))) ),
+        onlyDetailedInformation=dict(dc=25,
+                                     informationGained=dict(incomplete=True)),
+        onlyRumors=dict(dc=30, informationGained=dict(vague=True)),
+        xpCost=100)],
+        duration=False)
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

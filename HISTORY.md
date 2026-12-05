@@ -1014,3 +1014,22 @@ reserved-word kwargs** — `except=`, `as=`, `not=`, `for=` renamed to `exceptFo
 `notObjects=`/`lasting=`; the reserved-word scan is now run over the whole new section before
 baking. One finder lesson: Greater Scrying's TXT heading is "Scrying, Greater" (comma form).
 `tools/test_divination_detection.py` (22 tests). Suite 1562 OK. Gate 0 diffs.
+
+## Divination school closes: divination chain + utilities (2026-12-05)
+
+Twenty-one spells close the school — all 42 Divination spells typed, the fourth closed school
+(after Evocation, Conjuration, and Transmutation). The tail: the divination chain (augury/
+divination/commune/commune-with-nature/contact-other-plane with its full 7-row plane table, plus
+legend-lore and its vision override — the borrowed-body pattern again), analyze-dweomer +
+identify, arcane-sight + its greater override, comprehend-languages + read-magic + tongues
+(language-comprehension op), prying-eyes + greater (shared op, override pattern), the beast-speech
+trio (speak-with-animals/plants/stone-tell), and rarys-telepathic-bond. Manual kinds: legend-lore
+("See text" — the casting-time tiers live in the row) and vision likewise → duration=False;
+prying-eyes pair rode explicit hour/level + orUntil dicts. Fix cycle heaviest yet: six closer
+imbalances (legend-lore's deep rule-of-thumb chain, stone-tell's perspective chain — rebuilt flat
+— and discern-lies' youKnow chain — rebuilt flat), **six more reserved-word kwargs** (as, for,
+in, or, not, yield → action/forHours/inItsAura/orAs/butNot/yielding; the scan kept catching them
+one bake at a time until clean), and a duplicate-key error (comprehend-languages carried two
+doesNot dicts → alsoDoesNot). Lesson locked in: the reserved-word scan runs over the whole new
+section BEFORE the first bake, not after each failure. `tools/test_divination_chain.py` (21
+tests, incl. the no-untyped-Divination closure test). Suite 1583 OK. Gate 0 diffs.

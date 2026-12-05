@@ -191380,6 +191380,1558 @@
           }
         }
       ],
+      "analyze-dweomer": [
+        {
+          "operation": "analyze-dweomer",
+          "applicationMode": "adjudicate",
+          "discerns": "all spells and magical properties present in a number of creatures or objects",
+          "eachRound": {
+            "mayExamine": {
+              "oneCreatureOrObject": {
+                "youCanSee": true
+              },
+              "action": "a free action"
+            }
+          },
+          "magicItem": {
+            "learn": {
+              "functions": true,
+              "howToActivate": {
+                "ifAppropriate": true
+              },
+              "howManyChargesLeft": {
+                "ifItUsesCharges": true
+              }
+            }
+          },
+          "activeSpells": {
+            "onObjectOrCreature": {
+              "learn": {
+                "eachSpell": true,
+                "itsEffect": true,
+                "itsCasterLevel": true
+              }
+            }
+          },
+          "attendedObject": {
+            "will": {
+              "save": {
+                "type": "will",
+                "mode": "negates"
+              },
+              "ifItsHolderSoDesires": true
+            },
+            "onSuccess": {
+              "youLearnNothing": {
+                "exceptWhatYouCanDiscern": {
+                  "byLookingAtIt": true
+                }
+              }
+            },
+            "cannotBeAffected": {
+              "byAnyOtherAnalyzeDweomerSpells": {
+                "forHours": "24 hours"
+              }
+            }
+          },
+          "artifactsNotAffected": true,
+          "focus": "a tiny lens of ruby or sapphire set in a small golden loop (gemstone worth at least 1,500 gp)",
+          "savingThrow": "None or Will negates; see text",
+          "id": "analyze-dweomer:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Analyze Dweomer"
+          }
+        }
+      ],
+      "arcane-sight": [
+        {
+          "operation": "arcane-sight",
+          "applicationMode": "adjudicate",
+          "eyesGlowBlue": true,
+          "seeMagicalAuras": {
+            "withinFt": 120
+          },
+          "like": "detect magic",
+          "doesntRequireConcentration": true,
+          "discernsAuraLocationAndPower": {
+            "moreQuickly": true
+          },
+          "youKnow": {
+            "locationAndPowerOf": {
+              "allMagicalAuras": {
+                "withinYourSight": true
+              }
+            }
+          },
+          "auraPowerDependsOn": {
+            "spellFunctioningLevel": true,
+            "itemCasterLevel": true,
+            "asNotedIn": "the description of the detect magic spell"
+          },
+          "spellcraft": {
+            "inLineOfSight": {
+              "oneCheckPerAura": true,
+              "dc": {
+                "formula": "15 + spell level",
+                "nonspellEffect": "15 + one-half caster level",
+                "determines": "the school of magic involved in each"
+              }
+            }
+          },
+          "concentrate": {
+            "onASpecificCreature": {
+              "withinFt": 120,
+              "action": "a standard action",
+              "determine": {
+                "hasSpellcastingOrSpellLikeAbilities": true,
+                "arcaneOrDivine": {
+                  "spellLikeRegisterAsArcane": true
+                },
+                "strengthOf": {
+                  "theMostPowerfulSpellOrSpellLikeAbility": {
+                    "theCreatureCurrentlyHasAvailableForUse": true
+                  }
+                }
+              }
+            }
+          },
+          "permanency": true,
+          "id": "arcane-sight:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Arcane Sight"
+          }
+        }
+      ],
+      "arcane-sight-greater": [
+        {
+          "operation": "arcane-sight",
+          "applicationMode": "adjudicate",
+          "overrideNote": "the printed block carries arcane sight’s body verbatim; the override paragraph is the operative text",
+          "automaticallyKnow": {
+            "whichSpellsOrMagicalEffects": {
+              "areActiveUpon": {
+                "anyIndividualOrObjectYouSee": true
+              }
+            }
+          },
+          "doesntLetYou": {
+            "identifyMagicItems": true
+          },
+          "permanency": false,
+          "permanencyNote": "unlike arcane sight, this spell cannot be made permanent",
+          "id": "arcane-sight-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Arcane Sight, Greater"
+          }
+        }
+      ],
+      "augury": [
+        {
+          "operation": "divination-chain",
+          "applicationMode": "adjudicate",
+          "tells": {
+            "whetherAParticularAction": {
+              "willBring": {
+                "good": {
+                  "orBad": {
+                    "results": {
+                      "forYou": {
+                        "inTheImmediateFuture": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "baseChance": {
+            "formula": "70% + 1% per caster level",
+            "maximum": "90%",
+            "rollMadeSecretly": true
+          },
+          "straightforward": {
+            "successAutomatic": true
+          },
+          "vague": {
+            "noChanceOfSuccess": true
+          },
+          "results": [
+            "Weal (if the action will probably bring good results)",
+            "Woe (for bad results)",
+            "Weal and woe (for both)",
+            "Nothing (for actions that don’t have especially good or bad results)"
+          ],
+          "ifTheSpellFails": {
+            "youGet": "the “nothing” result",
+            "clericNote": {
+              "aCleric": {
+                "whoGetsTheNothingResult": {
+                  "hasNoWayToTell": {
+                    "whetherItWas": {
+                      "consequenceOf": "a failed or successful augury"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "foresight": {
+            "seesIntoTheFuture": {
+              "onlyAbout": "half an hour"
+            },
+            "anythingAfter": {
+              "doesNotAffectTheResult": true
+            },
+            "longTermConsequences": {
+              "mightNotBeTakenIntoAccount": true
+            }
+          },
+          "repeatedCastings": {
+            "allByTheSamePersonAboutTheSameTopic": {
+              "useTheSameDiceResult": {
+                "asTheFirstCasting": true
+              }
+            }
+          },
+          "material": "incense worth at least 25 gp",
+          "focus": "a set of marked sticks, bones, or similar tokens of at least 25 gp value",
+          "id": "augury:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Augury"
+          }
+        }
+      ],
+      "commune": [
+        {
+          "operation": "divination-chain",
+          "applicationMode": "adjudicate",
+          "contacts": "your deity—or agents thereof (a cleric of no particular deity contacts a philosophically allied deity)",
+          "asks": {
+            "questionsAnsweredBy": {
+              "aSimpleYesOrNo": true
+            }
+          },
+          "questions": {
+            "onePerCasterLevel": true
+          },
+          "answers": {
+            "correct": {
+              "withinTheLimitsOf": {
+                "theEntitysKnowledge": true
+              }
+            },
+            "unclear": {
+              "isALegitimateAnswer": {
+                "because": {
+                  "powerfulBeingsOfTheOuterPlanes": {
+                    "notNecessarilyOmniscient": true
+                  }
+                }
+              }
+            },
+            "shortPhrase": {
+              "fiveWordsOrLess": {
+                "given": {
+                  "inCasesWhere": {
+                    "aOneWordAnswer": {
+                      "wouldBeMisleading": {
+                        "orContraryTo": {
+                          "theDeitysInterests": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "atBest": {
+            "providesInformation": {
+              "toAidCharacterDecisions": true
+            },
+            "entitiesStructureTheirAnswers": {
+              "toFurtherTheirOwnPurposes": true
+            }
+          },
+          "spellEndsIf": {
+            "youLag": true,
+            "youDiscussTheAnswers": true,
+            "youGoOffToDoAnythingElse": true
+          },
+          "material": "holy (or unholy) water and incense",
+          "xpCost": 100,
+          "id": "commune:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Commune"
+          }
+        }
+      ],
+      "commune-with-nature": [
+        {
+          "operation": "divination-chain",
+          "applicationMode": "adjudicate",
+          "attainKnowledgeOf": {
+            "theSurroundingTerritory": true
+          },
+          "facts": {
+            "asManyAs": 3,
+            "subjects": [
+              "the ground or terrain",
+              "plants",
+              "minerals",
+              "bodies of water",
+              "people",
+              "general animal population",
+              "presence of woodland creatures",
+              "presence of powerful unnatural creatures",
+              "the general state of the natural setting"
+            ]
+          },
+          "radius": {
+            "outdoorSettings": "1 mile per caster level",
+            "naturalUndergroundSettings": {
+              "cavesCavernsAndTheLike": {
+                "limitedTo": "100 feet per caster level"
+              }
+            }
+          },
+          "doesNotFunctionWhere": {
+            "natureReplacedBy": {
+              "construction": true,
+              "settlement": true,
+              "suchAs": [
+                "dungeons",
+                "towns"
+              ]
+            }
+          },
+          "id": "commune-with-nature:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Commune with Nature"
+          }
+        }
+      ],
+      "comprehend-languages": [
+        {
+          "operation": "language-comprehension",
+          "applicationMode": "adjudicate",
+          "understand": {
+            "spokenWordsOfCreatures": true
+          },
+          "read": {
+            "otherwiseIncomprehensibleWrittenMessages": true
+          },
+          "mustTouch": {
+            "theCreatureOrTheWriting": true
+          },
+          "literalMeaning": {
+            "doesNotImpart": {
+              "insightIntoTheMaterial": true
+            }
+          },
+          "enables": {
+            "understandOrRead": {
+              "anUnknownLanguage": true
+            }
+          },
+          "doesNot": {
+            "speakOrWrite": {
+              "it": true
+            }
+          },
+          "readingRate": {
+            "onePage": {
+              "words": 250,
+              "per": "minute"
+            }
+          },
+          "magicalWriting": {
+            "cannotBeRead": {
+              "thoughTheSpellReveals": {
+                "thatItIsMagical": true
+              }
+            }
+          },
+          "foiledBy": {
+            "certainWardingMagic": {
+              "suchAs": [
+                "the secret page",
+                "illusory script spells"
+              ]
+            }
+          },
+          "alsoDoesNot": {
+            "decipherCodes": true,
+            "revealMessages": {
+              "concealedIn": {
+                "otherwiseNormalText": true
+              }
+            }
+          },
+          "permanency": true,
+          "material": "a pinch of soot and a few grains of salt",
+          "id": "comprehend-languages:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Comprehend Languages"
+          }
+        }
+      ],
+      "contact-other-plane": [
+        {
+          "operation": "divination-chain",
+          "applicationMode": "adjudicate",
+          "sendsYourMind": {
+            "toAnotherPlane": {
+              "anElementalPlane": {
+                "orSomePlaneFartherRemoved": true
+              },
+              "to": {
+                "receiveAdviceAndInformation": {
+                  "fromPowersThere": true
+                }
+              }
+            }
+          },
+          "replies": {
+            "inALanguageYouUnderstand": true,
+            "powersResent": {
+              "suchContact": true
+            },
+            "briefAnswers": {
+              "oneWord": [
+                "yes",
+                "no",
+                "maybe",
+                "never",
+                "irrelevant",
+                "some other one-word answer"
+              ]
+            }
+          },
+          "concentration": {
+            "required": {
+              "toAskQuestions": {
+                "rate": {
+                  "onePerRound": true
+                },
+                "action": "a standard action",
+                "answered": {
+                  "duringTheSameRound": true
+                }
+              }
+            }
+          },
+          "questions": {
+            "onePer": "every two caster levels"
+          },
+          "distantPlades": {
+            "note": "the farther the plane, the greater the risk of Int/Cha decrease but also the greater the chance of a true answer"
+          },
+          "outerPlanes": {
+            "powerOfTheDeityContacted": {
+              "determines": {
+                "theEffects": true
+              },
+              "randomResults": {
+                "subjectTo": {
+                  "personalitiesOfIndividualDeities": true
+                }
+              }
+            }
+          },
+          "rareBlockedBy": {
+            "anActOf": {
+              "certainDeitiesOrForces": true
+            }
+          },
+          "planeTable": [
+            {
+              "plane": "Elemental Plane (appropriate)",
+              "avoidIntCha": "DC 7/1 week",
+              "trueAnswer": "01–34",
+              "dontKnow": "35–62",
+              "lie": "63–83",
+              "random": "84–100",
+              "parenthetical": {
+                "trueAnswer": "01–68",
+                "dontKnow": "69–75",
+                "lie": "76–98",
+                "random": "99–100"
+              }
+            },
+            {
+              "plane": "Positive/Negative Energy Plane",
+              "avoidIntCha": "DC 8/1 week",
+              "trueAnswer": "01–39",
+              "dontKnow": "40–65",
+              "lie": "66–86",
+              "random": "87–100"
+            },
+            {
+              "plane": "Astral Plane",
+              "avoidIntCha": "DC 9/1 week",
+              "trueAnswer": "01–44",
+              "dontKnow": "45–67",
+              "lie": "68–88",
+              "random": "89–100"
+            },
+            {
+              "plane": "Outer Plane, demideity",
+              "avoidIntCha": "DC 10/2 weeks",
+              "trueAnswer": "01–49",
+              "dontKnow": "50–70",
+              "lie": "71–91",
+              "random": "92–100"
+            },
+            {
+              "plane": "Outer Plane, lesser deity",
+              "avoidIntCha": "DC 12/3 weeks",
+              "trueAnswer": "01–60",
+              "dontKnow": "61–75",
+              "lie": "76–95",
+              "random": "96–100"
+            },
+            {
+              "plane": "Outer Plane, intermediate deity",
+              "avoidIntCha": "DC 14/4 weeks",
+              "trueAnswer": "01–73",
+              "dontKnow": "74–81",
+              "lie": "82–98",
+              "random": "99–100"
+            },
+            {
+              "plane": "Outer Plane, greater deity",
+              "avoidIntCha": "DC 16/5 weeks",
+              "trueAnswer": "01–88",
+              "dontKnow": "89–90",
+              "lie": "91–99",
+              "random": "100"
+            }
+          ],
+          "avoidDecrease": {
+            "intelligenceCheck": {
+              "againstThisDc": true
+            },
+            "onFail": {
+              "intAndCha": {
+                "eachFallTo": 8,
+                "forTheStatedDuration": true
+              },
+              "unableToCastArcaneSpells": true,
+              "strikes": {
+                "asSoonAs": {
+                  "theFirstQuestion": {
+                    "isAsked": true
+                  }
+                }
+              },
+              "noAnswerReceived": true
+            }
+          },
+          "results": {
+            "trueAnswer": {
+              "get": "a true, one-word answer",
+              "unanswerableQuestions": {
+                "answeredRandomly": true
+              }
+            },
+            "dontKnow": {
+              "theEntity": {
+                "tellsYou": {
+                  "thatItDoesntKnow": true
+                }
+              }
+            },
+            "lie": {
+              "theEntity": {
+                "intentionallyLies": true
+              }
+            },
+            "randomAnswer": {
+              "theEntity": {
+                "triesToLie": {
+                  "doesntKnowTheAnswer": {
+                    "makesOneUp": true
+                  }
+                }
+              }
+            }
+          },
+          "id": "contact-other-plane:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "concentration"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Contact Other Plane"
+          }
+        }
+      ],
+      "discern-lies": [
+        {
+          "operation": "discern-lies",
+          "applicationMode": "adjudicate",
+          "eachRound": {
+            "concentrateOn": {
+              "oneSubject": {
+                "mustBe": {
+                  "withinRange": true
+                }
+              }
+            },
+            "mayConcentrateOn": {
+              "aDifferentSubject": true
+            }
+          },
+          "youKnow": {
+            "ifTheSubject": {
+              "deliberatelyAndKnowinglySpeaksALie": true,
+              "via": {
+                "discerningDisturbances": {
+                  "inItsAura": {
+                    "causedByLying": true
+                  }
+                }
+              }
+            }
+          },
+          "doesNot": {
+            "revealTheTruth": true,
+            "uncoverUnintentionalInaccuracies": true,
+            "necessarilyRevealEvasions": true
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": false,
+          "id": "discern-lies:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Discern Lies"
+          }
+        }
+      ],
+      "divination": [
+        {
+          "operation": "divination-chain",
+          "applicationMode": "adjudicate",
+          "like": "augury but more powerful",
+          "provides": {
+            "aUsefulPieceOfAdvice": {
+              "inReplyTo": {
+                "aQuestion": {
+                  "concerning": {
+                    "aSpecificGoalEventOrActivity": {
+                      "thatIsToOccur": {
+                        "within": "one week"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "adviceForm": {
+            "asSimpleAs": {
+              "aShortPhrase": true
+            },
+            "orAs": {
+              "aCrypticRhymeOrOmen": true
+            }
+          },
+          "conditions": {
+            "mayChange": {
+              "ifYourPartyDoesntActOnTheInformation": {
+                "theInformation": {
+                  "noLongerUseful": true
+                }
+              }
+            }
+          },
+          "baseChance": {
+            "formula": "70% + 1% per caster level",
+            "maximum": "90%"
+          },
+          "ifTheDiceRollFails": {
+            "youKnow": {
+              "theSpellFailed": true
+            },
+            "unless": {
+              "specificMagic": {
+                "yieldingFalseInformation": {
+                  "isAtWork": true
+                }
+              }
+            }
+          },
+          "repeatedCastings": {
+            "asWithAugury": {
+              "multipleAboutTheSameTopicByTheSameCaster": {
+                "useTheSameDiceResult": {
+                  "asTheFirstDivinationSpell": true
+                },
+                "yielding": {
+                  "theSameAnswer": {
+                    "eachTime": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "incense and a sacrificial offering appropriate to your religion, together worth at least 25 gp",
+          "id": "divination:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Divination"
+          }
+        }
+      ],
+      "identify": [
+        {
+          "operation": "identify",
+          "applicationMode": "adjudicate",
+          "determines": {
+            "allMagicPropertiesOf": {
+              "aSingleMagicItem": true
+            },
+            "including": {
+              "howToActivate": {
+                "thoseFunctions": {
+                  "ifAppropriate": true
+                }
+              },
+              "howManyChargesLeft": {
+                "ifAny": true
+              }
+            }
+          },
+          "doesNotFunction": {
+            "onAnArtifact": true
+          },
+          "material": "a pearl of at least 100 gp value, crushed and stirred into wine with an owl feather; the infusion must be drunk prior to spellcasting",
+          "id": "identify:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Identify"
+          }
+        }
+      ],
+      "legend-lore": [
+        {
+          "operation": "legend-lore",
+          "applicationMode": "adjudicate",
+          "bringsToMind": {
+            "legendsAbout": {
+              "anImportantPersonPlaceOrThing": true
+            }
+          },
+          "castingTimeByKnowledge": {
+            "personOrThingAtHand": {
+              "orYouAreInThePlace": {
+                "casting": "1d4x10 minutes"
+              }
+            },
+            "onlyDetailedInformation": {
+              "casting": "1d10 days",
+              "lore": {
+                "lessCompleteAndSpecific": true,
+                "oftenProvides": {
+                  "enoughToFind": {
+                    "allowing": {
+                      "aBetterLegendLoreResult": {
+                        "nextTime": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "onlyRumors": {
+              "casting": "2d6 weeks",
+              "lore": {
+                "vagueAndIncomplete": true,
+                "oftenDirectsYou": {
+                  "toMoreDetailedInformation": {
+                    "allowing": {
+                      "aBetterLegendLoreResult": {
+                        "nextTime": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "duringCasting": {
+            "cannotEngage": {
+              "otherThan": {
+                "routineActivities": {
+                  "suchAs": [
+                    "eating",
+                    "sleeping"
+                  ]
+                }
+              }
+            }
+          },
+          "legends": {
+            "mayBe": {
+              "stillCurrent": true,
+              "forgotten": true,
+              "neverGenerallyKnown": true
+            }
+          },
+          "notOfLegendaryImportance": {
+            "youGain": {
+              "noInformation": true
+            }
+          },
+          "ruleOfThumb": {
+            "charactersWhoAre": {
+              "levelAndHigher": 11,
+              "are": "legendary"
+            },
+            "asAre": {
+              "theSortsOfCreaturesTheyContendWith": true,
+              "theMajorMagicItemsTheyWield": true,
+              "thePlacesWhere": {
+                "theyPerform": {
+                  "theirKeyDeeds": true
+                }
+              }
+            }
+          },
+          "material": "incense worth at least 250 gp",
+          "focus": "four strips of ivory (worth 50 gp each) formed into a rectangle",
+          "id": "legend-lore:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Legend Lore"
+          }
+        }
+      ],
+      "prying-eyes": [
+        {
+          "operation": "prying-eyes",
+          "applicationMode": "adjudicate",
+          "eyes": {
+            "count": "1d4 + your caster level",
+            "form": "semitangible, visible magical orbs called “eyes”",
+            "moveOutScoutAroundAndReturn": {
+              "asYouDirect": {
+                "whenCastingTheSpell": true
+              }
+            },
+            "each": {
+              "see": {
+                "ft": 120,
+                "normalVisionOnly": true,
+                "inAllDirections": true
+              }
+            }
+          },
+          "stats": {
+            "size": "about the size of a small apple",
+            "type": "Fine construct",
+            "hitPoints": 1,
+            "armorClass": 18,
+            "acNote": "+8 bonus for its size",
+            "fly": {
+              "speedFt": 30,
+              "maneuverability": "perfect"
+            },
+            "hideModifier": 16,
+            "spotModifier": {
+              "equal": "your caster level",
+              "maximum": 15
+            },
+            "subjectTo": [
+              "illusions",
+              "darkness",
+              "fog",
+              "other factors affecting visual information"
+            ],
+            "darkness": {
+              "mustFindItsWay": {
+                "byTouch": true
+              }
+            }
+          },
+          "command": {
+            "noMoreThan": "twenty-five words",
+            "specifiedWhenYouCreateTheEyes": true,
+            "yourKnowledge": {
+              "isKnownBy": {
+                "theEyes": {
+                  "asWell": true
+                }
+              }
+            }
+          },
+          "reporting": {
+            "mustReturn": {
+              "toYourHand": true
+            },
+            "each": {
+              "replaysInYourMind": {
+                "allItHasSeen": {
+                  "duringItsExistence": true
+                }
+              }
+            },
+            "replayRate": "1 round to replay 1 hour of recorded images",
+            "afterRelaying": {
+              "anEyeDisappears": true
+            }
+          },
+          "range": {
+            "ifEverMoreThan": {
+              "miles": 1,
+              "away": {
+                "instantlyCeases": {
+                  "toExist": true
+                }
+              }
+            },
+            "youWontKnow": {
+              "ifTheEyeWasDestroyed": {
+                "because": {
+                  "outOfRange": {
+                    "orSomeOtherEvent": true
+                  }
+                }
+              }
+            },
+            "fromYou": true
+          },
+          "lifespan": {
+            "upTo": {
+              "unit": "hour",
+              "perCasterLevel": 1
+            },
+            "orUntil": {
+              "theyReturn": {
+                "toYou": true
+              }
+            }
+          },
+          "dispel": {
+            "canDestroyEyes": true,
+            "rollSeparately": {
+              "forEachEye": {
+                "caughtIn": {
+                  "anAreaDispel": true
+                }
+              }
+            }
+          },
+          "darknessHazard": {
+            "could": {
+              "hit": {
+                "aWallOrSimilarObstacle": {
+                  "andDestroy": {
+                    "itself": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "a handful of crystal marbles",
+          "id": "prying-eyes:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "orUntil": "they return to you",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prying Eyes"
+          }
+        }
+      ],
+      "prying-eyes-greater": [
+        {
+          "operation": "prying-eyes",
+          "applicationMode": "adjudicate",
+          "overrideNote": "the printed block carries prying eyes’s body verbatim; the override paragraph is the operative text",
+          "eyes": {
+            "canSee": {
+              "allThings": {
+                "asTheyActuallyAre": true
+              },
+              "justAsIf": {
+                "theyHad": {
+                  "trueSeeing": {
+                    "rangeFt": 120
+                  }
+                }
+              }
+            }
+          },
+          "darkenedAreas": {
+            "navigate": {
+              "atFullNormalSpeed": true
+            }
+          },
+          "spotModifierMaximum": 25,
+          "spotNote": "instead of +15",
+          "id": "prying-eyes-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "orUntil": "they return to you",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Prying Eyes, Greater"
+          }
+        }
+      ],
+      "rarys-telepathic-bond": [
+        {
+          "operation": "telepathic-bond",
+          "applicationMode": "adjudicate",
+          "forges": {
+            "aTelepathicBond": {
+              "among": {
+                "yourself": true,
+                "aNumberOfWillingCreatures": {
+                  "eachMustHave": {
+                    "intelligenceScore": {
+                      "atLeast": 3
+                    }
+                  }
+                }
+              },
+              "eachCreature": {
+                "isLinkedTo": {
+                  "allTheOthers": true
+                }
+              }
+            }
+          },
+          "communication": {
+            "telepathically": {
+              "regardlessOfLanguage": true
+            }
+          },
+          "noSpecialPowerOrInfluence": {
+            "established": {
+              "asAResultOf": {
+                "theBond": true
+              }
+            }
+          },
+          "works": {
+            "overAnyDistance": true,
+            "butNot": {
+              "fromOnePlaneToAnother": true
+            }
+          },
+          "youMay": {
+            "leaveYourselfOut": {
+              "ofTheTelepathicBond": {
+                "decision": {
+                  "made": {
+                    "atTheTimeOfCasting": true
+                  }
+                }
+              }
+            }
+          },
+          "permanency": {
+            "canBeMadePermanent": true,
+            "but": {
+              "onlyBonds": {
+                "twoCreatures": {
+                  "perCastingOf": {
+                    "permanency": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "pieces of eggshell from two different kinds of creatures",
+          "id": "rarys-telepathic-bond:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rary’s Telepathic Bond"
+          }
+        }
+      ],
+      "read-magic": [
+        {
+          "operation": "read-magic",
+          "applicationMode": "adjudicate",
+          "deciphers": {
+            "magicalInscriptions": {
+              "on": [
+                "books",
+                "scrolls",
+                "weapons",
+                "and the like that would otherwise be unintelligible"
+              ]
+            }
+          },
+          "deciphering": {
+            "doesNotNormallyInvoke": {
+              "theMagic": {
+                "containedInTheWriting": true
+              }
+            },
+            "mayDoSo": {
+              "inTheCaseOf": {
+                "aCursedScroll": true
+              }
+            }
+          },
+          "thereafter": {
+            "readThatParticularWriting": {
+              "withoutRecourseTo": {
+                "theUseOfReadMagic": true
+              }
+            }
+          },
+          "readingRate": {
+            "onePage": {
+              "words": 250,
+              "per": "minute"
+            }
+          },
+          "identify": {
+            "aGlyphOfWarding": {
+              "spellcraftDc": 13
+            },
+            "aGreaterGlyphOfWarding": {
+              "spellcraftDc": 16
+            },
+            "anySymbolSpell": {
+              "spellcraftDc": "10 + spell level"
+            }
+          },
+          "permanency": true,
+          "focus": "a clear crystal or mineral prism",
+          "id": "read-magic:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Read Magic"
+          }
+        }
+      ],
+      "speak-with-animals": [
+        {
+          "operation": "beast-speech",
+          "applicationMode": "adjudicate",
+          "comprehendAndCommunicate": {
+            "withAnimals": true
+          },
+          "can": {
+            "askQuestionsOf": {
+              "andReceiveAnswersFrom": {
+                "animals": true
+              }
+            }
+          },
+          "doesntMakeThem": {
+            "anyMoreFriendly": {
+              "orCooperative": {
+                "thanNormal": true
+              }
+            }
+          },
+          "waryAndCunning": {
+            "likely": {
+              "toBe": {
+                "terse": true,
+                "evasive": true
+              }
+            }
+          },
+          "moreStupid": {
+            "mayMake": {
+              "inaneComments": true
+            }
+          },
+          "friendly": {
+            "anAnimal": {
+              "mayDo": {
+                "someFavorOrService": {
+                  "forYou": true
+                }
+              }
+            }
+          },
+          "id": "speak-with-animals:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Speak with Animals"
+          }
+        }
+      ],
+      "speak-with-plants": [
+        {
+          "operation": "beast-speech",
+          "applicationMode": "adjudicate",
+          "comprehendAndCommunicate": {
+            "withPlants": {
+              "including": {
+                "both": {
+                  "normalPlants": true,
+                  "plantCreatures": true
+                }
+              }
+            }
+          },
+          "regularPlant": {
+            "senseOfSurroundings": {
+              "limited": {
+                "wontGive": {
+                  "orRecognize": {
+                    "detailedDescriptions": {
+                      "ofCreatures": true
+                    },
+                    "answersAbout": {
+                      "events": {
+                        "outside": {
+                          "itsImmediateVicinity": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "doesntMakePlantCreatures": {
+            "anyMoreFriendly": {
+              "orCooperative": {
+                "thanNormal": true
+              }
+            }
+          },
+          "waryAndCunning": {
+            "likely": {
+              "toBe": {
+                "terse": true,
+                "evasive": true
+              }
+            }
+          },
+          "moreStupid": {
+            "mayMake": {
+              "inaneComments": true
+            }
+          },
+          "friendly": {
+            "aPlantCreature": {
+              "mayDo": {
+                "someFavorOrService": {
+                  "forYou": true
+                }
+              }
+            }
+          },
+          "id": "speak-with-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Speak with Plants"
+          }
+        }
+      ],
+      "stone-tell": [
+        {
+          "operation": "beast-speech",
+          "applicationMode": "adjudicate",
+          "speakWith": {
+            "natural": {
+              "orWorked": {
+                "stone": true
+              }
+            }
+          },
+          "stonesRelate": {
+            "whoOrWhat": {
+              "hasTouchedThem": true
+            },
+            "revealing": {
+              "whatIs": {
+                "coveredOrConcealed": {
+                  "behindOrUnderThem": true
+                }
+              }
+            },
+            "completeDescriptions": {
+              "ifAsked": true
+            }
+          },
+          "perspective": {
+            "aStonesPerceptionAndKnowledge": {
+              "mayPrevent": {
+                "theStone": {
+                  "fromProviding": {
+                    "theDetails": {
+                      "youAreLookingFor": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "stone-tell:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Stone Tell"
+          }
+        }
+      ],
+      "tongues": [
+        {
+          "operation": "language-comprehension",
+          "applicationMode": "adjudicate",
+          "grants": {
+            "theCreatureTouched": {
+              "theAbility": {
+                "toSpeakAndUnderstand": {
+                  "theLanguageOf": {
+                    "anyIntelligentCreature": {
+                      "whether": {
+                        "aRacialTongue": {
+                          "orARegionalDialect": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "speak": {
+            "onlyOneLanguage": {
+              "atATime": true
+            },
+            "asFarAs": {
+              "itsVoice": {
+                "carries": true
+              }
+            }
+          },
+          "may": {
+            "understandSeveralLanguages": true
+          },
+          "doesNot": {
+            "enableSpeakingWith": {
+              "creatures": {
+                "whoDontSpeak": true
+              }
+            },
+            "predispose": {
+              "anyCreatureAddressed": {
+                "towardTheSubject": {
+                  "inAnyWay": true
+                }
+              }
+            }
+          },
+          "permanency": true,
+          "material": "a small clay model of a ziggurat, which shatters when the verbal component is pronounced",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "id": "tongues:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tongues"
+          }
+        }
+      ],
+      "vision": [
+        {
+          "operation": "legend-lore",
+          "applicationMode": "adjudicate",
+          "overrideNote": "the printed block carries legend lore’s body verbatim (plus the lesser-spells preamble); the override paragraph is the operative text",
+          "works": {
+            "moreQuickly": {
+              "but": {
+                "produces": {
+                  "someStrain": {
+                    "onYou": true
+                  }
+                }
+              }
+            }
+          },
+          "poseAQuestion": {
+            "about": {
+              "somePersonPlaceOrObject": {
+                "then": {
+                  "castTheSpell": true
+                }
+              }
+            }
+          },
+          "atHand": {
+            "personOrObject": {
+              "orYouAreInThePlace": {
+                "receive": {
+                  "aVision": {
+                    "about": {
+                      "it": {
+                        "by": {
+                          "succeeding": {
+                            "on": {
+                              "casterLevelCheck": {
+                                "formula": "1d20 +1 per caster level",
+                                "maximum": "+25",
+                                "against": {
+                                  "dc": 20
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "onlyDetailedInformation": {
+            "dc": 25,
+            "informationGained": {
+              "incomplete": true
+            }
+          },
+          "onlyRumors": {
+            "dc": 30,
+            "informationGained": {
+              "vague": true
+            }
+          },
+          "xpCost": 100,
+          "id": "vision:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Vision"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -242714,7 +244266,7 @@
                 "line": 119
               },
               "spellId": "tongues",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "locate-creature": {
               "name": "Locate creature",
@@ -242734,7 +244286,7 @@
                 "line": 121
               },
               "spellId": "prying-eyes",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "true-seeing": {
               "name": "True seeing",
@@ -243807,7 +245359,7 @@
                 "line": 282
               },
               "spellId": "speak-with-animals",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "barkskin": {
               "name": "Barkskin",
@@ -382159,6 +383711,2287 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/scrying-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1": {
+        "title": "Analyze dweomer:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/source"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/eachRound/mayExamine": {
+        "title": "May examine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/eachRound/mayExamine"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/eachRound/mayExamine/oneCreatureOrObject": {
+        "title": "One creature or object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/eachRound/mayExamine/oneCreatureOrObject"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/magicItem": {
+        "title": "Magic item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/magicItem"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/magicItem/learn": {
+        "title": "Learn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/magicItem/learn"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/magicItem/learn/howToActivate": {
+        "title": "How to activate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/magicItem/learn/howToActivate"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/magicItem/learn/howManyChargesLeft": {
+        "title": "How many charges left",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/magicItem/learn/howManyChargesLeft"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/activeSpells": {
+        "title": "Active spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/activeSpells"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/activeSpells/onObjectOrCreature": {
+        "title": "On object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/activeSpells/onObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/activeSpells/onObjectOrCreature/learn": {
+        "title": "Learn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/activeSpells/onObjectOrCreature/learn"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject": {
+        "title": "Attended object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/will"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/will/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/will/save"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/onSuccess": {
+        "title": "On success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/onSuccess"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/onSuccess/youLearnNothing": {
+        "title": "You learn nothing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/onSuccess/youLearnNothing"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/onSuccess/youLearnNothing/exceptWhatYouCanDiscern": {
+        "title": "Except what you can discern",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/onSuccess/youLearnNothing/exceptWhatYouCanDiscern"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/cannotBeAffected": {
+        "title": "Cannot be affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/cannotBeAffected"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/attendedObject/cannotBeAffected/byAnyOtherAnalyzeDweomerSpells": {
+        "title": "By any other analyze dweomer spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/attendedObject/cannotBeAffected/byAnyOtherAnalyzeDweomerSpells"
+      },
+      "effects.spellEffectsBySpellId/analyze-dweomer/analyze-dweomer:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/analyze-dweomer/0/duration"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1": {
+        "title": "Arcane sight:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/arcane-sight/0/source"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/seeMagicalAuras": {
+        "title": "See magical auras",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/seeMagicalAuras"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/discernsAuraLocationAndPower": {
+        "title": "Discerns aura location and power",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/discernsAuraLocationAndPower"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/youKnow"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/youKnow/locationAndPowerOf": {
+        "title": "Location and power of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/youKnow/locationAndPowerOf"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/youKnow/locationAndPowerOf/allMagicalAuras": {
+        "title": "All magical auras",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/youKnow/locationAndPowerOf/allMagicalAuras"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/auraPowerDependsOn": {
+        "title": "Aura power depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/auraPowerDependsOn"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/spellcraft": {
+        "title": "Spellcraft",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/spellcraft"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/spellcraft/inLineOfSight": {
+        "title": "In line of sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/spellcraft/inLineOfSight"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/spellcraft/inLineOfSight/dc": {
+        "title": "Dc",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/spellcraft/inLineOfSight/dc"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate": {
+        "title": "Concentrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate/onASpecificCreature": {
+        "title": "On aspecific creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate/onASpecificCreature"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate/onASpecificCreature/determine": {
+        "title": "Determine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate/onASpecificCreature/determine"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate/onASpecificCreature/determine/arcaneOrDivine": {
+        "title": "Arcane or divine",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate/onASpecificCreature/determine/arcaneOrDivine"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate/onASpecificCreature/determine/strengthOf": {
+        "title": "Strength of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate/onASpecificCreature/determine/strengthOf"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/concentrate/onASpecificCreature/determine/strengthOf/theMostPowerfulSpellOrSpellLikeAbility": {
+        "title": "The most powerful spell or spell like ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/concentrate/onASpecificCreature/determine/strengthOf/theMostPowerfulSpellOrSpellLikeAbility"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight/arcane-sight:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight/0/duration"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1": {
+        "title": "Arcane sight greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1/automaticallyKnow": {
+        "title": "Automatically know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/automaticallyKnow"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1/automaticallyKnow/whichSpellsOrMagicalEffects": {
+        "title": "Which spells or magical effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/automaticallyKnow/whichSpellsOrMagicalEffects"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1/automaticallyKnow/whichSpellsOrMagicalEffects/areActiveUpon": {
+        "title": "Are active upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/automaticallyKnow/whichSpellsOrMagicalEffects/areActiveUpon"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1/doesntLetYou": {
+        "title": "Doesnt let you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/doesntLetYou"
+      },
+      "effects.spellEffectsBySpellId/arcane-sight-greater/arcane-sight-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/arcane-sight-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1": {
+        "title": "Augury:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/augury/0/source"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells": {
+        "title": "Tells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction": {
+        "title": "Whether aparticular action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction/willBring": {
+        "title": "Will bring",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction/willBring"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction/willBring/good": {
+        "title": "Good",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction/willBring/good"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction/willBring/good/orBad": {
+        "title": "Or bad",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction/willBring/good/orBad"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction/willBring/good/orBad/results": {
+        "title": "Results",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction/willBring/good/orBad/results"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/tells/whetherAParticularAction/willBring/good/orBad/results/forYou": {
+        "title": "For you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/tells/whetherAParticularAction/willBring/good/orBad/results/forYou"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/baseChance": {
+        "title": "Base chance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/baseChance"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/straightforward": {
+        "title": "Straightforward",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/straightforward"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/vague": {
+        "title": "Vague",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/vague"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails": {
+        "title": "If the spell fails",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails/clericNote": {
+        "title": "Cleric note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails/clericNote"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails/clericNote/aCleric": {
+        "title": "A cleric",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails/clericNote/aCleric"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult": {
+        "title": "Who gets the nothing result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult/hasNoWayToTell": {
+        "title": "Has no way to tell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult/hasNoWayToTell"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult/hasNoWayToTell/whetherItWas": {
+        "title": "Whether it was",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/ifTheSpellFails/clericNote/aCleric/whoGetsTheNothingResult/hasNoWayToTell/whetherItWas"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/foresight": {
+        "title": "Foresight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/foresight"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/foresight/seesIntoTheFuture": {
+        "title": "Sees into the future",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/foresight/seesIntoTheFuture"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/foresight/anythingAfter": {
+        "title": "Anything after",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/foresight/anythingAfter"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/foresight/longTermConsequences": {
+        "title": "Long term consequences",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/foresight/longTermConsequences"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/repeatedCastings": {
+        "title": "Repeated castings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/repeatedCastings"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/repeatedCastings/allByTheSamePersonAboutTheSameTopic": {
+        "title": "All by the same person about the same topic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/repeatedCastings/allByTheSamePersonAboutTheSameTopic"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/repeatedCastings/allByTheSamePersonAboutTheSameTopic/useTheSameDiceResult": {
+        "title": "Use the same dice result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/repeatedCastings/allByTheSamePersonAboutTheSameTopic/useTheSameDiceResult"
+      },
+      "effects.spellEffectsBySpellId/augury/augury:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/augury/0/duration"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1": {
+        "title": "Commune:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/commune/0/source"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/asks": {
+        "title": "Asks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/asks"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/asks/questionsAnsweredBy": {
+        "title": "Questions answered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/asks/questionsAnsweredBy"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/questions": {
+        "title": "Questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/questions"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers": {
+        "title": "Answers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/correct": {
+        "title": "Correct",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/correct"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/correct/withinTheLimitsOf": {
+        "title": "Within the limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/correct/withinTheLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/unclear": {
+        "title": "Unclear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/unclear"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/unclear/isALegitimateAnswer": {
+        "title": "Is alegitimate answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/unclear/isALegitimateAnswer"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/unclear/isALegitimateAnswer/because": {
+        "title": "Because",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/unclear/isALegitimateAnswer/because"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/unclear/isALegitimateAnswer/because/powerfulBeingsOfTheOuterPlanes": {
+        "title": "Powerful beings of the outer planes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/unclear/isALegitimateAnswer/because/powerfulBeingsOfTheOuterPlanes"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase": {
+        "title": "Short phrase",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess": {
+        "title": "Five words or less",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess/given": {
+        "title": "Given",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess/given"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere": {
+        "title": "In cases where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer": {
+        "title": "A one word answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer/wouldBeMisleading": {
+        "title": "Would be misleading",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer/wouldBeMisleading"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer/wouldBeMisleading/orContraryTo": {
+        "title": "Or contrary to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/answers/shortPhrase/fiveWordsOrLess/given/inCasesWhere/aOneWordAnswer/wouldBeMisleading/orContraryTo"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/atBest": {
+        "title": "At best",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/atBest"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/atBest/providesInformation": {
+        "title": "Provides information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/atBest/providesInformation"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/atBest/entitiesStructureTheirAnswers": {
+        "title": "Entities structure their answers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/atBest/entitiesStructureTheirAnswers"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/spellEndsIf": {
+        "title": "Spell ends if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/spellEndsIf"
+      },
+      "effects.spellEffectsBySpellId/commune/commune:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune/0/duration"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1": {
+        "title": "Commune with nature:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/source"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/attainKnowledgeOf": {
+        "title": "Attain knowledge of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/attainKnowledgeOf"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/facts"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/radius": {
+        "title": "Radius",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/radius"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/radius/naturalUndergroundSettings": {
+        "title": "Natural underground settings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/radius/naturalUndergroundSettings"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/radius/naturalUndergroundSettings/cavesCavernsAndTheLike": {
+        "title": "Caves caverns and the like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/radius/naturalUndergroundSettings/cavesCavernsAndTheLike"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/doesNotFunctionWhere": {
+        "title": "Does not function where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/doesNotFunctionWhere"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/doesNotFunctionWhere/natureReplacedBy": {
+        "title": "Nature replaced by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/doesNotFunctionWhere/natureReplacedBy"
+      },
+      "effects.spellEffectsBySpellId/commune-with-nature/commune-with-nature:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/commune-with-nature/0/duration"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1": {
+        "title": "Comprehend languages:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/source"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/understand": {
+        "title": "Understand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/understand"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/read": {
+        "title": "Read",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/read"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/mustTouch": {
+        "title": "Must touch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/mustTouch"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/literalMeaning": {
+        "title": "Literal meaning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/literalMeaning"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/literalMeaning/doesNotImpart": {
+        "title": "Does not impart",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/literalMeaning/doesNotImpart"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/enables": {
+        "title": "Enables",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/enables"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/enables/understandOrRead": {
+        "title": "Understand or read",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/enables/understandOrRead"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/doesNot/speakOrWrite": {
+        "title": "Speak or write",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/doesNot/speakOrWrite"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/readingRate": {
+        "title": "Reading rate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/readingRate"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/readingRate/onePage": {
+        "title": "One page",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/readingRate/onePage"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/magicalWriting": {
+        "title": "Magical writing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/magicalWriting"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/magicalWriting/cannotBeRead": {
+        "title": "Cannot be read",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/magicalWriting/cannotBeRead"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/magicalWriting/cannotBeRead/thoughTheSpellReveals": {
+        "title": "Though the spell reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/magicalWriting/cannotBeRead/thoughTheSpellReveals"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/foiledBy": {
+        "title": "Foiled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/foiledBy"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/foiledBy/certainWardingMagic": {
+        "title": "Certain warding magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/foiledBy/certainWardingMagic"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/alsoDoesNot": {
+        "title": "Also does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/alsoDoesNot"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/alsoDoesNot/revealMessages": {
+        "title": "Reveal messages",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/alsoDoesNot/revealMessages"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/alsoDoesNot/revealMessages/concealedIn": {
+        "title": "Concealed in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/alsoDoesNot/revealMessages/concealedIn"
+      },
+      "effects.spellEffectsBySpellId/comprehend-languages/comprehend-languages:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/comprehend-languages/0/duration"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1": {
+        "title": "Contact other plane:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/source"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/sendsYourMind": {
+        "title": "Sends your mind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/sendsYourMind"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/sendsYourMind/toAnotherPlane": {
+        "title": "To another plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/sendsYourMind/toAnotherPlane"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/sendsYourMind/toAnotherPlane/anElementalPlane": {
+        "title": "An elemental plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/sendsYourMind/toAnotherPlane/anElementalPlane"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/sendsYourMind/toAnotherPlane/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/sendsYourMind/toAnotherPlane/to"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/sendsYourMind/toAnotherPlane/to/receiveAdviceAndInformation": {
+        "title": "Receive advice and information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/sendsYourMind/toAnotherPlane/to/receiveAdviceAndInformation"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/replies": {
+        "title": "Replies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/replies"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/replies/powersResent": {
+        "title": "Powers resent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/replies/powersResent"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/replies/briefAnswers": {
+        "title": "Brief answers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/replies/briefAnswers"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/concentration": {
+        "title": "Concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/concentration"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/concentration/required": {
+        "title": "Required",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/concentration/required"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/concentration/required/toAskQuestions": {
+        "title": "To ask questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/concentration/required/toAskQuestions"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/concentration/required/toAskQuestions/rate": {
+        "title": "Rate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/concentration/required/toAskQuestions/rate"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/concentration/required/toAskQuestions/answered": {
+        "title": "Answered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/concentration/required/toAskQuestions/answered"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/questions": {
+        "title": "Questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/questions"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/distantPlades": {
+        "title": "Distant plades",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/distantPlades"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/outerPlanes": {
+        "title": "Outer planes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/outerPlanes"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/outerPlanes/powerOfTheDeityContacted": {
+        "title": "Power of the deity contacted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/outerPlanes/powerOfTheDeityContacted"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/outerPlanes/powerOfTheDeityContacted/determines": {
+        "title": "Determines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/outerPlanes/powerOfTheDeityContacted/determines"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/outerPlanes/powerOfTheDeityContacted/randomResults": {
+        "title": "Random results",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/outerPlanes/powerOfTheDeityContacted/randomResults"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/outerPlanes/powerOfTheDeityContacted/randomResults/subjectTo": {
+        "title": "Subject to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/outerPlanes/powerOfTheDeityContacted/randomResults/subjectTo"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/rareBlockedBy": {
+        "title": "Rare blocked by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/rareBlockedBy"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/rareBlockedBy/anActOf": {
+        "title": "An act of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/rareBlockedBy/anActOf"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease": {
+        "title": "Avoid decrease",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/intelligenceCheck": {
+        "title": "Intelligence check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/intelligenceCheck"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/onFail"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/onFail/intAndCha": {
+        "title": "Int and cha",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/onFail/intAndCha"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/onFail/strikes": {
+        "title": "Strikes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/onFail/strikes"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/onFail/strikes/asSoonAs": {
+        "title": "As soon as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/onFail/strikes/asSoonAs"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/avoidDecrease/onFail/strikes/asSoonAs/theFirstQuestion": {
+        "title": "The first question",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/avoidDecrease/onFail/strikes/asSoonAs/theFirstQuestion"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results": {
+        "title": "Results",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/trueAnswer": {
+        "title": "True answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/trueAnswer"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/trueAnswer/unanswerableQuestions": {
+        "title": "Unanswerable questions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/trueAnswer/unanswerableQuestions"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/dontKnow": {
+        "title": "Dont know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/dontKnow"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/dontKnow/theEntity": {
+        "title": "The entity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/dontKnow/theEntity"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/dontKnow/theEntity/tellsYou": {
+        "title": "Tells you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/dontKnow/theEntity/tellsYou"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/lie": {
+        "title": "Lie",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/lie"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/lie/theEntity": {
+        "title": "The entity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/lie/theEntity"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/randomAnswer": {
+        "title": "Random answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/randomAnswer"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/randomAnswer/theEntity": {
+        "title": "The entity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/randomAnswer/theEntity"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/randomAnswer/theEntity/triesToLie": {
+        "title": "Tries to lie",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/randomAnswer/theEntity/triesToLie"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/results/randomAnswer/theEntity/triesToLie/doesntKnowTheAnswer": {
+        "title": "Doesnt know the answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/results/randomAnswer/theEntity/triesToLie/doesntKnowTheAnswer"
+      },
+      "effects.spellEffectsBySpellId/contact-other-plane/contact-other-plane:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contact-other-plane/0/duration"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1": {
+        "title": "Discern lies:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/discern-lies/0/source"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/eachRound": {
+        "title": "Each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/eachRound"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/eachRound/concentrateOn": {
+        "title": "Concentrate on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/eachRound/concentrateOn"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/eachRound/concentrateOn/oneSubject": {
+        "title": "One subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/eachRound/concentrateOn/oneSubject"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/eachRound/concentrateOn/oneSubject/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/eachRound/concentrateOn/oneSubject/mustBe"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/eachRound/mayConcentrateOn": {
+        "title": "May concentrate on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/eachRound/mayConcentrateOn"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/youKnow"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/youKnow/ifTheSubject": {
+        "title": "If the subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/youKnow/ifTheSubject"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/youKnow/ifTheSubject/via": {
+        "title": "Via",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/youKnow/ifTheSubject/via"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/youKnow/ifTheSubject/via/discerningDisturbances": {
+        "title": "Discerning disturbances",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/youKnow/ifTheSubject/via/discerningDisturbances"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/youKnow/ifTheSubject/via/discerningDisturbances/inItsAura": {
+        "title": "In its aura",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/youKnow/ifTheSubject/via/discerningDisturbances/inItsAura"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/discern-lies/discern-lies:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/discern-lies/0/duration"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1": {
+        "title": "Divination:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/divination/0/source"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides": {
+        "title": "Provides",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice": {
+        "title": "A useful piece of advice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice/inReplyTo": {
+        "title": "In reply to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice/inReplyTo"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion": {
+        "title": "A question",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning": {
+        "title": "Concerning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning/aSpecificGoalEventOrActivity": {
+        "title": "A specific goal event or activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning/aSpecificGoalEventOrActivity"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning/aSpecificGoalEventOrActivity/thatIsToOccur": {
+        "title": "That is to occur",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/provides/aUsefulPieceOfAdvice/inReplyTo/aQuestion/concerning/aSpecificGoalEventOrActivity/thatIsToOccur"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/adviceForm": {
+        "title": "Advice form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/adviceForm"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/adviceForm/asSimpleAs": {
+        "title": "As simple as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/adviceForm/asSimpleAs"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/adviceForm/orAs": {
+        "title": "Or as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/adviceForm/orAs"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/conditions": {
+        "title": "Conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/conditions"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/conditions/mayChange": {
+        "title": "May change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/conditions/mayChange"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/conditions/mayChange/ifYourPartyDoesntActOnTheInformation": {
+        "title": "If your party doesnt act on the information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/conditions/mayChange/ifYourPartyDoesntActOnTheInformation"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/conditions/mayChange/ifYourPartyDoesntActOnTheInformation/theInformation": {
+        "title": "The information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/conditions/mayChange/ifYourPartyDoesntActOnTheInformation/theInformation"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/baseChance": {
+        "title": "Base chance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/baseChance"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/ifTheDiceRollFails": {
+        "title": "If the dice roll fails",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/ifTheDiceRollFails"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/ifTheDiceRollFails/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/ifTheDiceRollFails/youKnow"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/ifTheDiceRollFails/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/ifTheDiceRollFails/unless"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/ifTheDiceRollFails/unless/specificMagic": {
+        "title": "Specific magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/ifTheDiceRollFails/unless/specificMagic"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/ifTheDiceRollFails/unless/specificMagic/yieldingFalseInformation": {
+        "title": "Yielding false information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/ifTheDiceRollFails/unless/specificMagic/yieldingFalseInformation"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings": {
+        "title": "Repeated castings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings/asWithAugury": {
+        "title": "As with augury",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings/asWithAugury"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster": {
+        "title": "Multiple about the same topic by the same caster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/useTheSameDiceResult": {
+        "title": "Use the same dice result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/useTheSameDiceResult"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/yielding": {
+        "title": "Yielding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/yielding"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/yielding/theSameAnswer": {
+        "title": "The same answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/repeatedCastings/asWithAugury/multipleAboutTheSameTopicByTheSameCaster/yielding/theSameAnswer"
+      },
+      "effects.spellEffectsBySpellId/divination/divination:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/divination/0/duration"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1": {
+        "title": "Identify:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/identify/0/source"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines": {
+        "title": "Determines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines/allMagicPropertiesOf": {
+        "title": "All magic properties of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines/allMagicPropertiesOf"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines/including"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines/including/howToActivate": {
+        "title": "How to activate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines/including/howToActivate"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines/including/howToActivate/thoseFunctions": {
+        "title": "Those functions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines/including/howToActivate/thoseFunctions"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/determines/including/howManyChargesLeft": {
+        "title": "How many charges left",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/determines/including/howManyChargesLeft"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/doesNotFunction": {
+        "title": "Does not function",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/doesNotFunction"
+      },
+      "effects.spellEffectsBySpellId/identify/identify:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/identify/0/duration"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1": {
+        "title": "Legend lore:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/legend-lore/0/source"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/bringsToMind": {
+        "title": "Brings to mind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/bringsToMind"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/bringsToMind/legendsAbout": {
+        "title": "Legends about",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/bringsToMind/legendsAbout"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge": {
+        "title": "Casting time by knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/personOrThingAtHand": {
+        "title": "Person or thing at hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/personOrThingAtHand"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/personOrThingAtHand/orYouAreInThePlace": {
+        "title": "Or you are in the place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/personOrThingAtHand/orYouAreInThePlace"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation": {
+        "title": "Only detailed information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation/lore": {
+        "title": "Lore",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation/lore"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides": {
+        "title": "Often provides",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind": {
+        "title": "Enough to find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind/allowing": {
+        "title": "Allowing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind/allowing"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind/allowing/aBetterLegendLoreResult": {
+        "title": "A better legend lore result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyDetailedInformation/lore/oftenProvides/enoughToFind/allowing/aBetterLegendLoreResult"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors": {
+        "title": "Only rumors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors/lore": {
+        "title": "Lore",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors/lore"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou": {
+        "title": "Often directs you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation": {
+        "title": "To more detailed information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation/allowing": {
+        "title": "Allowing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation/allowing"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation/allowing/aBetterLegendLoreResult": {
+        "title": "A better legend lore result",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/castingTimeByKnowledge/onlyRumors/lore/oftenDirectsYou/toMoreDetailedInformation/allowing/aBetterLegendLoreResult"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/duringCasting": {
+        "title": "During casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/duringCasting"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/duringCasting/cannotEngage": {
+        "title": "Cannot engage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/duringCasting/cannotEngage"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/duringCasting/cannotEngage/otherThan": {
+        "title": "Other than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/duringCasting/cannotEngage/otherThan"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/duringCasting/cannotEngage/otherThan/routineActivities": {
+        "title": "Routine activities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/duringCasting/cannotEngage/otherThan/routineActivities"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/legends": {
+        "title": "Legends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/legends"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/legends/mayBe": {
+        "title": "May be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/legends/mayBe"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/notOfLegendaryImportance": {
+        "title": "Not of legendary importance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/notOfLegendaryImportance"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/notOfLegendaryImportance/youGain": {
+        "title": "You gain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/notOfLegendaryImportance/youGain"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/ruleOfThumb": {
+        "title": "Rule of thumb",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/ruleOfThumb"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/ruleOfThumb/charactersWhoAre": {
+        "title": "Characters who are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/ruleOfThumb/charactersWhoAre"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/ruleOfThumb/asAre": {
+        "title": "As are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/ruleOfThumb/asAre"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/ruleOfThumb/asAre/thePlacesWhere": {
+        "title": "The places where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/ruleOfThumb/asAre/thePlacesWhere"
+      },
+      "effects.spellEffectsBySpellId/legend-lore/legend-lore:1/ruleOfThumb/asAre/thePlacesWhere/theyPerform": {
+        "title": "They perform",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/legend-lore/0/ruleOfThumb/asAre/thePlacesWhere/theyPerform"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1": {
+        "title": "Prying eyes:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prying-eyes/0/source"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/eyes": {
+        "title": "Eyes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/eyes"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/eyes/moveOutScoutAroundAndReturn": {
+        "title": "Move out scout around and return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/eyes/moveOutScoutAroundAndReturn"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/eyes/moveOutScoutAroundAndReturn/asYouDirect": {
+        "title": "As you direct",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/eyes/moveOutScoutAroundAndReturn/asYouDirect"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/eyes/each": {
+        "title": "Each",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/eyes/each"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/eyes/each/see": {
+        "title": "See",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/eyes/each/see"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/stats": {
+        "title": "Stats",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/stats"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/stats/fly": {
+        "title": "Fly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/stats/fly"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/stats/spotModifier": {
+        "title": "Spot modifier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/stats/spotModifier"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/stats/darkness": {
+        "title": "Darkness",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/stats/darkness"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/stats/darkness/mustFindItsWay": {
+        "title": "Must find its way",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/stats/darkness/mustFindItsWay"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/command": {
+        "title": "Command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/command"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/command/yourKnowledge": {
+        "title": "Your knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/command/yourKnowledge"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/command/yourKnowledge/isKnownBy": {
+        "title": "Is known by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/command/yourKnowledge/isKnownBy"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/command/yourKnowledge/isKnownBy/theEyes": {
+        "title": "The eyes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/command/yourKnowledge/isKnownBy/theEyes"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting": {
+        "title": "Reporting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting/mustReturn": {
+        "title": "Must return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting/mustReturn"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting/each": {
+        "title": "Each",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting/each"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting/each/replaysInYourMind": {
+        "title": "Replays in your mind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting/each/replaysInYourMind"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting/each/replaysInYourMind/allItHasSeen": {
+        "title": "All it has seen",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting/each/replaysInYourMind/allItHasSeen"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/reporting/afterRelaying": {
+        "title": "After relaying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/reporting/afterRelaying"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/ifEverMoreThan": {
+        "title": "If ever more than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/ifEverMoreThan"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/ifEverMoreThan/away": {
+        "title": "Away",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/ifEverMoreThan/away"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/ifEverMoreThan/away/instantlyCeases": {
+        "title": "Instantly ceases",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/ifEverMoreThan/away/instantlyCeases"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/youWontKnow": {
+        "title": "You wont know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/youWontKnow"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/youWontKnow/ifTheEyeWasDestroyed": {
+        "title": "If the eye was destroyed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/youWontKnow/ifTheEyeWasDestroyed"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/youWontKnow/ifTheEyeWasDestroyed/because": {
+        "title": "Because",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/youWontKnow/ifTheEyeWasDestroyed/because"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/range/youWontKnow/ifTheEyeWasDestroyed/because/outOfRange": {
+        "title": "Out of range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/range/youWontKnow/ifTheEyeWasDestroyed/because/outOfRange"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/lifespan": {
+        "title": "Lifespan",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/lifespan"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/lifespan/upTo": {
+        "title": "Up to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/lifespan/upTo"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/lifespan/orUntil": {
+        "title": "Or until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/lifespan/orUntil"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/lifespan/orUntil/theyReturn": {
+        "title": "They return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/lifespan/orUntil/theyReturn"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/dispel": {
+        "title": "Dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/dispel"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/dispel/rollSeparately": {
+        "title": "Roll separately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/dispel/rollSeparately"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/dispel/rollSeparately/forEachEye": {
+        "title": "For each eye",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/dispel/rollSeparately/forEachEye"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/dispel/rollSeparately/forEachEye/caughtIn": {
+        "title": "Caught in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/dispel/rollSeparately/forEachEye/caughtIn"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/darknessHazard": {
+        "title": "Darkness hazard",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/darknessHazard"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/darknessHazard/could": {
+        "title": "Could",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/darknessHazard/could"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/darknessHazard/could/hit": {
+        "title": "Hit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/darknessHazard/could/hit"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/darknessHazard/could/hit/aWallOrSimilarObstacle": {
+        "title": "A wall or similar obstacle",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/darknessHazard/could/hit/aWallOrSimilarObstacle"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/darknessHazard/could/hit/aWallOrSimilarObstacle/andDestroy": {
+        "title": "And destroy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/darknessHazard/could/hit/aWallOrSimilarObstacle/andDestroy"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes/prying-eyes:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes/0/duration"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1": {
+        "title": "Prying eyes greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes": {
+        "title": "Eyes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes/canSee": {
+        "title": "Can see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes/canSee"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes/canSee/allThings": {
+        "title": "All things",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes/canSee/allThings"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes/canSee/justAsIf": {
+        "title": "Just as if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes/canSee/justAsIf"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes/canSee/justAsIf/theyHad": {
+        "title": "They had",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes/canSee/justAsIf/theyHad"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/eyes/canSee/justAsIf/theyHad/trueSeeing": {
+        "title": "True seeing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/eyes/canSee/justAsIf/theyHad/trueSeeing"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/darkenedAreas": {
+        "title": "Darkened areas",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/darkenedAreas"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/darkenedAreas/navigate": {
+        "title": "Navigate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/darkenedAreas/navigate"
+      },
+      "effects.spellEffectsBySpellId/prying-eyes-greater/prying-eyes-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/prying-eyes-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1": {
+        "title": "Rarys telepathic bond:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/source"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges": {
+        "title": "Forges",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond": {
+        "title": "A telepathic bond",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/among": {
+        "title": "Among",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/among"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/among/aNumberOfWillingCreatures": {
+        "title": "A number of willing creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/among/aNumberOfWillingCreatures"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/among/aNumberOfWillingCreatures/eachMustHave": {
+        "title": "Each must have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/among/aNumberOfWillingCreatures/eachMustHave"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/among/aNumberOfWillingCreatures/eachMustHave/intelligenceScore": {
+        "title": "Intelligence score",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/among/aNumberOfWillingCreatures/eachMustHave/intelligenceScore"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/eachCreature": {
+        "title": "Each creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/eachCreature"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/forges/aTelepathicBond/eachCreature/isLinkedTo": {
+        "title": "Is linked to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/forges/aTelepathicBond/eachCreature/isLinkedTo"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/communication": {
+        "title": "Communication",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/communication"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/communication/telepathically": {
+        "title": "Telepathically",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/communication/telepathically"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/noSpecialPowerOrInfluence": {
+        "title": "No special power or influence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/noSpecialPowerOrInfluence"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/noSpecialPowerOrInfluence/established": {
+        "title": "Established",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/noSpecialPowerOrInfluence/established"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/noSpecialPowerOrInfluence/established/asAResultOf": {
+        "title": "As aresult of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/noSpecialPowerOrInfluence/established/asAResultOf"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/works": {
+        "title": "Works",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/works"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/works/butNot": {
+        "title": "But not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/works/butNot"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/youMay": {
+        "title": "You may",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/youMay"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/youMay/leaveYourselfOut": {
+        "title": "Leave yourself out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/youMay/leaveYourselfOut"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/youMay/leaveYourselfOut/ofTheTelepathicBond": {
+        "title": "Of the telepathic bond",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/youMay/leaveYourselfOut/ofTheTelepathicBond"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/youMay/leaveYourselfOut/ofTheTelepathicBond/decision": {
+        "title": "Decision",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/youMay/leaveYourselfOut/ofTheTelepathicBond/decision"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/youMay/leaveYourselfOut/ofTheTelepathicBond/decision/made": {
+        "title": "Made",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/youMay/leaveYourselfOut/ofTheTelepathicBond/decision/made"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/permanency/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/permanency/but"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/permanency/but/onlyBonds": {
+        "title": "Only bonds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/permanency/but/onlyBonds"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/permanency/but/onlyBonds/twoCreatures": {
+        "title": "Two creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/permanency/but/onlyBonds/twoCreatures"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/permanency/but/onlyBonds/twoCreatures/perCastingOf": {
+        "title": "Per casting of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/permanency/but/onlyBonds/twoCreatures/perCastingOf"
+      },
+      "effects.spellEffectsBySpellId/rarys-telepathic-bond/rarys-telepathic-bond:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-telepathic-bond/0/duration"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1": {
+        "title": "Read magic:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/read-magic/0/source"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphers": {
+        "title": "Deciphers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphers"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphers/magicalInscriptions": {
+        "title": "Magical inscriptions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphers/magicalInscriptions"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphering": {
+        "title": "Deciphering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphering"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphering/doesNotNormallyInvoke": {
+        "title": "Does not normally invoke",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphering/doesNotNormallyInvoke"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphering/doesNotNormallyInvoke/theMagic": {
+        "title": "The magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphering/doesNotNormallyInvoke/theMagic"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphering/mayDoSo": {
+        "title": "May do so",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphering/mayDoSo"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/deciphering/mayDoSo/inTheCaseOf": {
+        "title": "In the case of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/deciphering/mayDoSo/inTheCaseOf"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/thereafter": {
+        "title": "Thereafter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/thereafter"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/thereafter/readThatParticularWriting": {
+        "title": "Read that particular writing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/thereafter/readThatParticularWriting"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/thereafter/readThatParticularWriting/withoutRecourseTo": {
+        "title": "Without recourse to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/thereafter/readThatParticularWriting/withoutRecourseTo"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/readingRate": {
+        "title": "Reading rate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/readingRate"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/readingRate/onePage": {
+        "title": "One page",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/readingRate/onePage"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/identify": {
+        "title": "Identify",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/identify"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/identify/aGlyphOfWarding": {
+        "title": "A glyph of warding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/identify/aGlyphOfWarding"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/identify/aGreaterGlyphOfWarding": {
+        "title": "A greater glyph of warding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/identify/aGreaterGlyphOfWarding"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/identify/anySymbolSpell": {
+        "title": "Any symbol spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/identify/anySymbolSpell"
+      },
+      "effects.spellEffectsBySpellId/read-magic/read-magic:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/read-magic/0/duration"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1": {
+        "title": "Speak with animals:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/source"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/comprehendAndCommunicate": {
+        "title": "Comprehend and communicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/comprehendAndCommunicate"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/can": {
+        "title": "Can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/can"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/can/askQuestionsOf": {
+        "title": "Ask questions of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/can/askQuestionsOf"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/can/askQuestionsOf/andReceiveAnswersFrom": {
+        "title": "And receive answers from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/can/askQuestionsOf/andReceiveAnswersFrom"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/doesntMakeThem": {
+        "title": "Doesnt make them",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/doesntMakeThem"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/doesntMakeThem/anyMoreFriendly": {
+        "title": "Any more friendly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/doesntMakeThem/anyMoreFriendly"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/doesntMakeThem/anyMoreFriendly/orCooperative": {
+        "title": "Or cooperative",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/doesntMakeThem/anyMoreFriendly/orCooperative"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/waryAndCunning": {
+        "title": "Wary and cunning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/waryAndCunning"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/waryAndCunning/likely": {
+        "title": "Likely",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/waryAndCunning/likely"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/waryAndCunning/likely/toBe": {
+        "title": "To be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/waryAndCunning/likely/toBe"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/moreStupid": {
+        "title": "More stupid",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/moreStupid"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/moreStupid/mayMake": {
+        "title": "May make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/moreStupid/mayMake"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/friendly"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/friendly/anAnimal": {
+        "title": "An animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/friendly/anAnimal"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/friendly/anAnimal/mayDo": {
+        "title": "May do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/friendly/anAnimal/mayDo"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/friendly/anAnimal/mayDo/someFavorOrService": {
+        "title": "Some favor or service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/friendly/anAnimal/mayDo/someFavorOrService"
+      },
+      "effects.spellEffectsBySpellId/speak-with-animals/speak-with-animals:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-animals/0/duration"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1": {
+        "title": "Speak with plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/comprehendAndCommunicate": {
+        "title": "Comprehend and communicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/comprehendAndCommunicate"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/comprehendAndCommunicate/withPlants": {
+        "title": "With plants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/comprehendAndCommunicate/withPlants"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/comprehendAndCommunicate/withPlants/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/comprehendAndCommunicate/withPlants/including"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/comprehendAndCommunicate/withPlants/including/both": {
+        "title": "Both",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/comprehendAndCommunicate/withPlants/including/both"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant": {
+        "title": "Regular plant",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings": {
+        "title": "Sense of surroundings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited": {
+        "title": "Limited",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive": {
+        "title": "Wont give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize": {
+        "title": "Or recognize",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/detailedDescriptions": {
+        "title": "Detailed descriptions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/detailedDescriptions"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout": {
+        "title": "Answers about",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout/events": {
+        "title": "Events",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout/events"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout/events/outside": {
+        "title": "Outside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/regularPlant/senseOfSurroundings/limited/wontGive/orRecognize/answersAbout/events/outside"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/doesntMakePlantCreatures": {
+        "title": "Doesnt make plant creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/doesntMakePlantCreatures"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/doesntMakePlantCreatures/anyMoreFriendly": {
+        "title": "Any more friendly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/doesntMakePlantCreatures/anyMoreFriendly"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/doesntMakePlantCreatures/anyMoreFriendly/orCooperative": {
+        "title": "Or cooperative",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/doesntMakePlantCreatures/anyMoreFriendly/orCooperative"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/waryAndCunning": {
+        "title": "Wary and cunning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/waryAndCunning"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/waryAndCunning/likely": {
+        "title": "Likely",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/waryAndCunning/likely"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/waryAndCunning/likely/toBe": {
+        "title": "To be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/waryAndCunning/likely/toBe"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/moreStupid": {
+        "title": "More stupid",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/moreStupid"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/moreStupid/mayMake": {
+        "title": "May make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/moreStupid/mayMake"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/friendly"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/friendly/aPlantCreature": {
+        "title": "A plant creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/friendly/aPlantCreature"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/friendly/aPlantCreature/mayDo": {
+        "title": "May do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/friendly/aPlantCreature/mayDo"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/friendly/aPlantCreature/mayDo/someFavorOrService": {
+        "title": "Some favor or service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/friendly/aPlantCreature/mayDo/someFavorOrService"
+      },
+      "effects.spellEffectsBySpellId/speak-with-plants/speak-with-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/speak-with-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1": {
+        "title": "Stone tell:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/stone-tell/0/source"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/speakWith": {
+        "title": "Speak with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/speakWith"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/speakWith/natural": {
+        "title": "Natural",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/speakWith/natural"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/speakWith/natural/orWorked": {
+        "title": "Or worked",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/speakWith/natural/orWorked"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate": {
+        "title": "Stones relate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate/whoOrWhat": {
+        "title": "Who or what",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate/whoOrWhat"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate/revealing": {
+        "title": "Revealing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate/revealing"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate/revealing/whatIs": {
+        "title": "What is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate/revealing/whatIs"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate/revealing/whatIs/coveredOrConcealed": {
+        "title": "Covered or concealed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate/revealing/whatIs/coveredOrConcealed"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/stonesRelate/completeDescriptions": {
+        "title": "Complete descriptions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/stonesRelate/completeDescriptions"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective": {
+        "title": "Perspective",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective/aStonesPerceptionAndKnowledge": {
+        "title": "A stones perception and knowledge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective/aStonesPerceptionAndKnowledge"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective/aStonesPerceptionAndKnowledge/mayPrevent": {
+        "title": "May prevent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective/aStonesPerceptionAndKnowledge/mayPrevent"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone": {
+        "title": "The stone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone/fromProviding": {
+        "title": "From providing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone/fromProviding"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone/fromProviding/theDetails": {
+        "title": "The details",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/perspective/aStonesPerceptionAndKnowledge/mayPrevent/theStone/fromProviding/theDetails"
+      },
+      "effects.spellEffectsBySpellId/stone-tell/stone-tell:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-tell/0/duration"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1": {
+        "title": "Tongues:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tongues/0/source"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched": {
+        "title": "The creature touched",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility": {
+        "title": "The ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand": {
+        "title": "To speak and understand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf": {
+        "title": "The language of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature": {
+        "title": "Any intelligent creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature/whether": {
+        "title": "Whether",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature/whether"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature/whether/aRacialTongue": {
+        "title": "A racial tongue",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/grants/theCreatureTouched/theAbility/toSpeakAndUnderstand/theLanguageOf/anyIntelligentCreature/whether/aRacialTongue"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/speak": {
+        "title": "Speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/speak"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/speak/onlyOneLanguage": {
+        "title": "Only one language",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/speak/onlyOneLanguage"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/speak/asFarAs": {
+        "title": "As far as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/speak/asFarAs"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/speak/asFarAs/itsVoice": {
+        "title": "Its voice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/speak/asFarAs/itsVoice"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/may": {
+        "title": "May",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/may"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot/enableSpeakingWith": {
+        "title": "Enable speaking with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot/enableSpeakingWith"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot/enableSpeakingWith/creatures": {
+        "title": "Creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot/enableSpeakingWith/creatures"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot/predispose": {
+        "title": "Predispose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot/predispose"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot/predispose/anyCreatureAddressed": {
+        "title": "Any creature addressed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot/predispose/anyCreatureAddressed"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/doesNot/predispose/anyCreatureAddressed/towardTheSubject": {
+        "title": "Toward the subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/doesNot/predispose/anyCreatureAddressed/towardTheSubject"
+      },
+      "effects.spellEffectsBySpellId/tongues/tongues:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tongues/0/duration"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1": {
+        "title": "Vision:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/vision/0/source"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/works": {
+        "title": "Works",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/works"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/works/moreQuickly": {
+        "title": "More quickly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/works/moreQuickly"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/works/moreQuickly/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/works/moreQuickly/but"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/works/moreQuickly/but/produces": {
+        "title": "Produces",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/works/moreQuickly/but/produces"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/works/moreQuickly/but/produces/someStrain": {
+        "title": "Some strain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/works/moreQuickly/but/produces/someStrain"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/poseAQuestion": {
+        "title": "Pose aquestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/poseAQuestion"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/poseAQuestion/about": {
+        "title": "About",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/poseAQuestion/about"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/poseAQuestion/about/somePersonPlaceOrObject": {
+        "title": "Some person place or object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/poseAQuestion/about/somePersonPlaceOrObject"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/poseAQuestion/about/somePersonPlaceOrObject/then": {
+        "title": "Then",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/poseAQuestion/about/somePersonPlaceOrObject/then"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand": {
+        "title": "At hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject": {
+        "title": "Person or object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace": {
+        "title": "Or you are in the place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive": {
+        "title": "Receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision": {
+        "title": "A vision",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about": {
+        "title": "About",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding": {
+        "title": "Succeeding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on/casterLevelCheck": {
+        "title": "Caster level check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on/casterLevelCheck"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on/casterLevelCheck/against": {
+        "title": "Against",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/atHand/personOrObject/orYouAreInThePlace/receive/aVision/about/it/by/succeeding/on/casterLevelCheck/against"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/onlyDetailedInformation": {
+        "title": "Only detailed information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/onlyDetailedInformation"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/onlyDetailedInformation/informationGained": {
+        "title": "Information gained",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/onlyDetailedInformation/informationGained"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/onlyRumors": {
+        "title": "Only rumors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/onlyRumors"
+      },
+      "effects.spellEffectsBySpellId/vision/vision:1/onlyRumors/informationGained": {
+        "title": "Information gained",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vision/0/onlyRumors/informationGained"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

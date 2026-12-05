@@ -3088,3 +3088,37 @@ maze-exit-in-a-single-round clause and the recipient-only keying, find traps' ha
 insight bonus capped at +10 with the no-disable note, and know direction's get-lost-again
 clause. Divination's remainder: the augury/commune divination chain, the legend-lore family,
 the language and telepathy utilities, and the sight enhancements.
+
+#### Divination school closes: the divination chain and the utilities (2026-12-05)
+
+Twenty-one spells close the school. The divination chain: augury (the 70% + 1%-per-level chance
+capped at 90%, the secretly-made roll, the four-result ladder Weal/Woe/Weal-and-woe/Nothing, the
+half-an-hour foresight horizon, and the shared-dice rule for repeated castings on the same topic),
+divination (the same chance machinery at one-week horizon with the false-information exception),
+commune (one yes-or-no question per caster level with "Unclear" legitimate and the five-word
+phrase escape hatch, the entity-purpose caveat, the 100 XP cost), commune with nature (three
+facts from the nine-subject list, the mile-per-level outdoor vs 100-feet-per-level underground
+radii, the no-dungeons-or-towns bar), contact other plane (the full seven-row plane table with
+the parenthesized appropriate-Elemental column, the Int/Cha-to-8 decrease machinery, one question
+per two caster levels, the four answer results), legend lore (the three knowledge tiers
+1d4×10-minutes/1d10-days/2d6-weeks with the recursive better-next-time clauses, the 11th-level
+rule of thumb), and vision — printed with legend lore's body verbatim (plus the lesser-spells
+preamble) and the override paragraph operative: the CL-check-with-maximum-+25 machinery and the
+100 XP cost. The item-analysis pair: analyze dweomer (free-action-per-round examination, the
+attended object's Will save with the 24-hour immunity, artifacts excluded) and identify (the
+100-gp pearl infusion, artifact exclusion). The sight pair: arcane sight (the no-concentration
+detect-magic analogue at 120 feet, the standard-action creature probe registering spell-like as
+arcane, permanency) with its greater override (automatic spell/effect identification, no item
+identification, no permanency — the borrowed body noted). The language utilities: comprehend
+languages (touch-gated, literal-meaning-only, the 250-word page rate, secret-page/illusory-script
+foiling, permanency), read magic (the thereafter-reads-free clause, the glyph/symbol Spellcraft
+DCs 13/16/10+level, permanency), and tongues (one language at a time with several understood, the
+voice-range limit, permanency). The eyes: prying eyes (1d4+CL Fine-construct scouts with the full
+stat block — 1 hp, AC 18, fly 30 perfect, +16 Hide, CL-capped +15 Spot — the 25-word command, the
+1-round-per-hour replay rate, the 1-mile range cutoff with the can't-tell-why-it-died clause, the
+per-eye dispel rolls) with its greater override (true seeing at 120 feet, full-speed darkened
+navigation, +25 Spot cap). The beast-speech trio shares one operation: speak with animals, speak
+with plants (the regular plant's limited surroundings), and stone tell (who-touched-them and
+what-is-hidden revelations with the perspective caveat). Rary's telepathic bond (Int 3+
+willing creatures, leave-yourself-out option, any-distance-not-cross-plane, the two-creatures-
+per-permanency limit). Divination is closed: all 42 spells typed.
