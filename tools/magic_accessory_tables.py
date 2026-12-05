@@ -609,8 +609,8 @@ def link_rod_powers(items, lines, source):
         item['family'] = 'rod'
         return item, line, prose
 
-    def power(power_id, action, *, daily=None, **payload):
-        return dict(id=power_id, action=action, dailyLimit=daily,
+    def power(power_id, action, *, daily=None, weekly=None, **payload):
+        return dict(id=power_id, action=action, dailyLimit=daily, weeklyLimit=weekly,
                     activation='command-word', payload=payload)
 
     # Splendor: the +4 Charisma enhancement applies for as long as the rod
@@ -618,23 +618,34 @@ def link_rod_powers(items, lines, source):
     # once-per-week palatial tent (week-window pending) stay unwired.
     item, line, prose = typed('magic:rods:splendor', 'Splendor',
                               'gains a +4 enhancement bonus to her Charisma score for as long '
-                              'as she holds or carries the item', 'CL 12th', span=8)
+                              'as she holds or carries the item', 'CL 12th',
+                              'creates a palatial tent', '60 feet across', span=8)
     item.setdefault('itemGrants', []).append(dict(
         scope='possessed', modifier=dict(operation='modifier', statId='ability:cha',
                                          amount=4, bonusType='enhancement',
                                          stacking='highest-same-type',
                                          id='magic:rods:splendor:ability:cha')))
+    # The tent runs on the resolved rolling week window (one use, freed
+    # again once seven consecutive days have passed); the garb stays
+    # unwired on the creation transaction, not the window.
     item['unwiredAbilityText'] = ('Once per day the rod creates noble garb worth 1d4+6 x 1,000 '
                                   'gp that lasts 12 hours (and vanishes if sold, given away, '
-                                  'used as a component, or taken); once per week it creates a '
-                                  '60-foot palatial tent with furnishings for one hundred '
-                                  'persons that lasts one day — the tent waits on the '
-                                  'week-window decision, the garb on a creation transaction.')
-    item['commandWordPowers'] = [power(
-        'noble-garb', 'standard', daily=1, comparableTo='major-creation',
-        fabricValue=dict(roll='1d4+6 x 1,000 gp', minGp=7000, maxGp=10000, fabricGp=1000,
-                         fursGp=5000, gemTrim=dict(maxGems=20, maxGpEach=200)),
-        lasts=dict(unit='hour', amount=12), creationResolution='caller-adjudicated')]
+                                  'used as a component, or taken) — a creation transaction '
+                                  'the engine does not yet own.')
+    item['commandWordPowers'] = [
+        power('noble-garb', 'standard', daily=1, comparableTo='major-creation',
+              fabricValue=dict(roll='1d4+6 x 1,000 gp', minGp=7000, maxGp=10000, fabricGp=1000,
+                               fursGp=5000, gemTrim=dict(maxGems=20, maxGpEach=200)),
+              lasts=dict(unit='hour', amount=12), creationResolution='caller-adjudicated',
+              unwiredCreation=True),
+        power('palatial-tent', 'standard', weekly=1, comparableTo='major-creation',
+              pavilion=dict(shape='silk pavilion 60 feet across',
+                            furnishings='temporary furnishings and food suitable to the '
+                                        'splendor of the pavilion, sufficient to entertain '
+                                        'as many as one hundred persons'),
+              lasts=dict(unit='day', amount=1),
+              vanishesWith=dict(includesItemsTakenOutOfTheTent=True,
+                                endOfDuration=True))]
 
     # Alertness: the +1 insight initiative bonus rides on possession; the
     # eight held detection powers, the planted prayer-alertness, and the
@@ -733,14 +744,15 @@ def link_rod_powers(items, lines, source):
                               'sonic damage, target deafened for 2d6 rounds)',
                               'a 5-foot-wide lightning bolt (9d6 points of electricity '
                               'damage, Reflex DC 16 half ) to a range of 200 feet',
-                              'Once per week as a standard action', span=16)
-    item['unwiredAbilityText'] = ('Once per week as a standard action the wielder can combine '
-                                  'the thunderclap with a lightning bolt (thunderclap within '
-                                  '10 feet of the bolt, 9d6 electricity counting 1s and 2s as '
-                                  '3s, 2d6 sonic, single DC 16 Reflex save for both) — this '
-                                  'power waits on the week-window decision, like the '
-                                  'figurine family. The rod form is a +2 light mace, pending '
-                                  'the weapon-form relation.')
+                              'Once per week as a standard action',
+                              'The thunderclap affects all within 10 feet of the bolt',
+                              'count rolls of 1 or 2 as rolls of 3, for a range of 27 to 54 '
+                              'points',
+                              'A single DC 16 Reflex save applies for both effects', span=16)
+    # The weekly combo runs on the resolved rolling week window; the rod
+    # form relation stays unwired.
+    item['unwiredAbilityText'] = ('The rod form is a +2 light mace, pending the '
+                                  'weapon-form relation.')
     item['commandWordPowers'] = [
         power('thunder-strike', 'free', daily=1, strikeAs='+3 light mace',
               stun=dict(fortDc=16, mode='negates'), activationWindow=dict(unit='round',
@@ -755,4 +767,14 @@ def link_rod_powers(items, lines, source):
               damageType='sonic'), deafened=dict(unit='round', dice='2d6')),
         power('lightning-stroke', 'standard', daily=1, damage=dict(dice='9d6',
               damageType='electricity'), reflex=dict(dc=16, mode='half'),
-              rangeFt=200, lineFtWide=5)]
+              rangeFt=200, lineFtWide=5),
+        power('thunder-and-lightning', 'standard', weekly=1,
+              combined=dict(thunderclap=dict(damage=dict(dice='2d6', damageType='sonic'),
+                                             affectsAllWithin=dict(ofTheBolt=True, ft=10)),
+                            lightningStroke=dict(damage=dict(dice='9d6',
+                                                             damageType='electricity',
+                                                             minPerDie=3,
+                                                             note='count rolls of 1 or 2 as '
+                                                                  'rolls of 3 (27-54 points)')),
+                            singleSave=dict(reflex=dict(dc=16, mode='half'),
+                                            appliesTo='both effects')))]

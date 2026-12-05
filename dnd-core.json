@@ -280985,6 +280985,7 @@
             "id": "anchor-toggle",
             "action": "move",
             "dailyLimit": null,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "toggle": true,
@@ -281016,6 +281017,7 @@
             "id": "metal-sweep",
             "action": "full-round",
             "dailyLimit": null,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "rangeFt": 30,
@@ -281056,6 +281058,7 @@
             "id": "wondrous-effect",
             "action": "standard",
             "dailyLimit": null,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "effectTable": [
@@ -281140,6 +281143,7 @@
             "id": "enemy-sweep",
             "action": "standard",
             "dailyLimit": 3,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "rangeFt": 60,
@@ -281186,12 +281190,13 @@
             }
           }
         ],
-        "unwiredAbilityText": "Once per day the rod creates noble garb worth 1d4+6 x 1,000 gp that lasts 12 hours (and vanishes if sold, given away, used as a component, or taken); once per week it creates a 60-foot palatial tent with furnishings for one hundred persons that lasts one day — the tent waits on the week-window decision, the garb on a creation transaction.",
+        "unwiredAbilityText": "Once per day the rod creates noble garb worth 1d4+6 x 1,000 gp that lasts 12 hours (and vanishes if sold, given away, used as a component, or taken) — a creation transaction the engine does not yet own.",
         "commandWordPowers": [
           {
             "id": "noble-garb",
             "action": "standard",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "comparableTo": "major-creation",
@@ -281210,7 +281215,30 @@
                 "unit": "hour",
                 "amount": 12
               },
-              "creationResolution": "caller-adjudicated"
+              "creationResolution": "caller-adjudicated",
+              "unwiredCreation": true
+            }
+          },
+          {
+            "id": "palatial-tent",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "major-creation",
+              "pavilion": {
+                "shape": "silk pavilion 60 feet across",
+                "furnishings": "temporary furnishings and food suitable to the splendor of the pavilion, sufficient to entertain as many as one hundred persons"
+              },
+              "lasts": {
+                "unit": "day",
+                "amount": 1
+              },
+              "vanishesWith": {
+                "includesItemsTakenOutOfTheTent": true,
+                "endOfDuration": true
+              }
             }
           }
         ]
@@ -281238,12 +281266,13 @@
         },
         "resolution": "supported-workflow",
         "family": "rod",
-        "unwiredAbilityText": "Once per week as a standard action the wielder can combine the thunderclap with a lightning bolt (thunderclap within 10 feet of the bolt, 9d6 electricity counting 1s and 2s as 3s, 2d6 sonic, single DC 16 Reflex save for both) — this power waits on the week-window decision, like the figurine family. The rod form is a +2 light mace, pending the weapon-form relation.",
+        "unwiredAbilityText": "The rod form is a +2 light mace, pending the weapon-form relation.",
         "commandWordPowers": [
           {
             "id": "thunder-strike",
             "action": "free",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "strikeAs": "+3 light mace",
@@ -281262,6 +281291,7 @@
             "id": "lightning-spark",
             "action": "free",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "extraDamage": {
@@ -281282,6 +281312,7 @@
             "id": "thunderclap",
             "action": "standard",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "comparableTo": "shout",
@@ -281303,6 +281334,7 @@
             "id": "lightning-stroke",
             "action": "standard",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "damage": {
@@ -281315,6 +281347,42 @@
               },
               "rangeFt": 200,
               "lineFtWide": 5
+            }
+          },
+          {
+            "id": "thunder-and-lightning",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "combined": {
+                "thunderclap": {
+                  "damage": {
+                    "dice": "2d6",
+                    "damageType": "sonic"
+                  },
+                  "affectsAllWithin": {
+                    "ofTheBolt": true,
+                    "ft": 10
+                  }
+                },
+                "lightningStroke": {
+                  "damage": {
+                    "dice": "9d6",
+                    "damageType": "electricity",
+                    "minPerDie": 3,
+                    "note": "count rolls of 1 or 2 as rolls of 3 (27-54 points)"
+                  }
+                },
+                "singleSave": {
+                  "reflex": {
+                    "dc": 16,
+                    "mode": "half"
+                  },
+                  "appliesTo": "both effects"
+                }
+              }
             }
           }
         ]
@@ -281420,6 +281488,7 @@
             "id": "held-detection",
             "action": "standard",
             "dailyLimit": null,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "choices": [
@@ -281440,6 +281509,7 @@
             "id": "planted-alertness",
             "action": "standard",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "senses": {
@@ -281459,6 +281529,7 @@
             "id": "planted-animate",
             "action": "standard",
             "dailyLimit": 1,
+            "weeklyLimit": null,
             "activation": "command-word",
             "payload": {
               "comparableTo": "animate-objects",
@@ -455705,6 +455776,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/0/payload/lasts"
       },
+      "inventory.itemsById/magic:rods:splendor/commandWordPowers/palatial-tent": {
+        "title": "Palatial tent",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rods:splendor/commandWordPowers/palatial-tent/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rods:splendor/commandWordPowers/palatial-tent/payload/pavilion": {
+        "title": "Pavilion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/1/payload/pavilion"
+      },
+      "inventory.itemsById/magic:rods:splendor/commandWordPowers/palatial-tent/payload/lasts": {
+        "title": "Lasts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/1/payload/lasts"
+      },
+      "inventory.itemsById/magic:rods:splendor/commandWordPowers/palatial-tent/payload/vanishesWith": {
+        "title": "Vanishes with",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:splendor/commandWordPowers/1/payload/vanishesWith"
+      },
       "inventory.itemsById/magic:rods:withering": {
         "title": "Withering",
         "kind": "reference",
@@ -455806,6 +455902,56 @@
         "title": "Reflex",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/3/payload/reflex"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning": {
+        "title": "Thunder and lightning",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined": {
+        "title": "Combined",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/thunderclap": {
+        "title": "Thunderclap",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/thunderclap"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/thunderclap/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/thunderclap/damage"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/thunderclap/affectsAllWithin": {
+        "title": "Affects all within",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/thunderclap/affectsAllWithin"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/lightningStroke": {
+        "title": "Lightning stroke",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/lightningStroke"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/lightningStroke/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/lightningStroke/damage"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/singleSave": {
+        "title": "Single save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/singleSave"
+      },
+      "inventory.itemsById/magic:rods:thunder-and-lightning/commandWordPowers/thunder-and-lightning/payload/combined/singleSave/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:thunder-and-lightning/commandWordPowers/4/payload/combined/singleSave/reflex"
       },
       "inventory.itemsById/magic:rods:negation": {
         "title": "Negation",

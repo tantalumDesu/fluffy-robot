@@ -3764,3 +3764,28 @@ supported-workflow):
   hooves slot; the +30-ft enhancement and no-touch flight need a mount-equipment relation).
 
 UNTYPED-ENTRIES.md regenerated: 224 reference-only entries, wondrous section 160.
+
+#### Campaign ruling: rolling week windows — resolved (2026-12-05)
+
+The table resolved the deferred week-window question: "twice per week"-style limits run on a
+**rolling seven-day window** — each use records its campaign-clock position, and a use is
+available again once seven consecutive days (604,800 game seconds) have passed since it. No
+canonical week boundary is asserted; the source never defines one. Recorded as a Resolved
+decision in pending-rules.md (the row leaves the deferred table).
+
+Implementation: `speak_command_word`/`command_word_plan` gained a `weekly_limit` — the
+activation records `weekUses` timestamps on the instance, the plan prunes fully elapsed
+records, a still-live budget produces the `no-weekly-uses-remaining` blocker, and a recorded
+timestamp ahead of the clock refuses (the campaign clock cannot move backwards through a
+week-window use). The receipt carries the post-use `weekUsesRemaining`.
+
+Unblocked immediately: the rod of splendor's once-per-week **palatial tent** (silk pavilion
+60 feet across, furnishings and food for up to one hundred persons, lasts one day, vanishes
+with everything taken out) and the rod of thunder and lightning's once-per-week **combined
+power** (thunderclap within 10 feet of the bolt + 9d6 lightning stroke counting 1s and 2s as
+3s, 2d6 sonic, a single DC 16 Reflex save for both) — both wired as weekly command-word
+payloads with verbatim prose guards. The `unwiredAbilityText` stays on both rods now name
+only the weapon-form relation and the garb creation transaction. Items whose blockers were
+only partly the window (figurines, stone horse, bag of tricks, djinni calling, elemental
+command rings, shooting stars) still wait on their remaining family machinery — the summon
+state machine and activation conditions.

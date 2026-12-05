@@ -182,14 +182,20 @@ class RodCommandWordTest(unittest.TestCase):
                       if p['id'] == 'lightning-stroke')
         self.assertEqual(stroke['payload']['damage']['dice'], '9d6')
 
-    def test_the_week_window_powers_stay_unwired(self):
+    def test_the_week_window_powers_are_wired(self):
+        # The resolved rolling-week ruling unblocked both powers; what
+        # stays unwired is the weapon-form relation and the garb creation.
         tnl = ITEMS['magic:rods:thunder-and-lightning']
-        self.assertIn('week-window decision', tnl['unwiredAbilityText'])
         self.assertEqual({p['id'] for p in tnl['commandWordPowers']},
                          {'thunder-strike', 'lightning-spark', 'thunderclap',
-                          'lightning-stroke'})
+                          'lightning-stroke', 'thunder-and-lightning'})
+        self.assertEqual({p['weeklyLimit'] for p in tnl['commandWordPowers']},
+                         {None, 1})
+        self.assertIn('weapon-form relation', tnl['unwiredAbilityText'])
         splendor = ITEMS['magic:rods:splendor']
-        self.assertIn('week-window decision', splendor['unwiredAbilityText'])
+        self.assertEqual({p['id'] for p in splendor['commandWordPowers']},
+                         {'noble-garb', 'palatial-tent'})
+        self.assertIn('creation transaction', splendor['unwiredAbilityText'])
 
     def test_wonder_transcribes_the_full_table(self):
         power = ITEMS['magic:rods:wonder']['commandWordPowers'][0]
@@ -219,3 +225,77 @@ class RodCommandWordTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RollingWeekWindowTest(unittest.TestCase):
+    """The resolved ruling: weekly limits run on a rolling 7-day window."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.history = replay_level_history(CORE, ['fighter'])
+
+    def carried(self, slug):
+        state, key = add_item(CORE, new_inventory(), 'magic:rods:' + slug,
+                              dict(kind='carrier', actorId='hero'), owner_id='hero')
+        return state, key
+
+    def encounter_at(self, game_seconds):
+        encounter, _ = start_next_turn(new_encounter(['hero']))
+        encounter['startSeconds'] = game_seconds
+        encounter['round'] = 1
+        return encounter
+
+    def activate(self, slug, power_id, attempt, encounter, *, carried=None):
+        state, key = carried if carried is not None else self.carried(slug)
+        updated, spent, receipt = speak_command_word(
+            CORE, state, encounter, 'hero', key, attempt_id=attempt,
+            power_id=power_id, caller_action='standard', caller_provokes=False,
+            weekly_limit=1)
+        return updated, receipt, (updated, key)
+
+    def test_second_use_inside_the_window_refuses(self):
+        enc = self.encounter_at(1000)
+        inventory, receipt, carried = self.activate(
+            'splendor', 'palatial-tent', 'w1', enc)
+        self.assertEqual(receipt['weekUsesRemaining'], 0)
+        self.assertEqual(receipt['usage']['weekUses'],
+                         [dict(gameSeconds=1000)])
+        with self.assertRaisesRegex(ValueError, 'no-weekly-uses-remaining'):
+            self.activate('splendor', 'palatial-tent', 'w2',
+                          self.encounter_at(1000 + 6 * 86400), carried=carried)
+
+    def test_the_use_frees_after_seven_consecutive_days(self):
+        enc = self.encounter_at(1000)
+        inventory, receipt, carried = self.activate(
+            'thunder-and-lightning', 'thunder-and-lightning', 'c1', enc)
+        # Six days later: still inside the window.
+        with self.assertRaisesRegex(ValueError, 'no-weekly-uses-remaining'):
+            self.activate('thunder-and-lightning', 'thunder-and-lightning',
+                          'c2', self.encounter_at(1000 + 6 * 86400 - 1),
+                          carried=carried)
+        # Seven full days after the use: the window has elapsed and the
+        # power frees. The pruned record keeps only the live use.
+        inventory, receipt, carried = self.activate(
+            'thunder-and-lightning', 'thunder-and-lightning', 'c2',
+            self.encounter_at(1000 + 7 * 86400), carried=carried)
+        self.assertEqual(receipt['usage']['weekUses'], [dict(gameSeconds=1000 + 7 * 86400)])
+
+    def test_backwards_clock_through_a_recorded_use_refuses(self):
+        enc = self.encounter_at(1000)
+        inventory, receipt, carried = self.activate(
+            'splendor', 'palatial-tent', 'b1', enc)
+        with self.assertRaisesRegex(ValueError, 'cannot move backwards'):
+            self.activate('splendor', 'palatial-tent', 'b2',
+                          self.encounter_at(500), carried=carried)
+
+    def test_the_combo_payload_carries_the_transcribed_numbers(self):
+        combo = next(p for p in
+                     ITEMS['magic:rods:thunder-and-lightning']['commandWordPowers']
+                     if p['id'] == 'thunder-and-lightning')['payload']['combined']
+        self.assertEqual(combo['thunderclap']['affectsAllWithin'],
+                         dict(ofTheBolt=True, ft=10))
+        stroke = combo['lightningStroke']['damage']
+        self.assertEqual((stroke['dice'], stroke['minPerDie']), ('9d6', 3))
+        self.assertEqual(combo['singleSave'],
+                         dict(reflex=dict(dc=16, mode='half'),
+                              appliesTo='both effects'))

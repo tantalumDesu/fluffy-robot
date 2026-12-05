@@ -1293,3 +1293,12 @@ prose states no cadence or cap (a second entry-name case slip — 'against' lowe
 guard). Stale counts flipped (171→160 wondrous, 235→224 total).
 tools/test_wondrous_powers_2.py (10 tests, first run clean). Suite 1831 OK. Gate 0.
 UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Campaign ruling: rolling week windows (2026-12-05)
+
+The table resolved the week-window question: rolling seven-day windows, per-use timestamps,
+no canonical boundary. Engine: `weekly_limit` on the command-word transaction (plan prunes
+elapsed records and surfaces the blocker; speak records the timestamp and refuses backwards
+clocks). Two rod powers unblocked and wired (splendor's palatial tent, thunder-and-lightning's
+combo) with their stay text corrected. Stale "week-window stays unwired" pin flipped.
+tools/test_rod_powers.py 13→17 tests. Suite 1835 OK. Gate 0.
