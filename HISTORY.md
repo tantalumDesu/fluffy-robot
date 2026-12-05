@@ -896,3 +896,17 @@ escape with the 10-minute expiry. Tree stride's unstated save/SR recorded as a s
 Creation-slice accounting test retired in favor of the final school accounting: Conjuration's only
 untyped spells are the three deliberate Summoning stays. The spell-typing frontier now moves beyond
 Conjuration. `tools/test_teleportation_spells.py` (18 tests). Suite 1387 OK. Gate 0 diffs.
+
+## Evocation energy-blast family: 33 spells (2026-12-05)
+
+The `_energy_blast` helper carries the shared shape (energy, dice schedule, save, area, SR) and 33
+spells type through it or as fixture-shaped strays: fireball, delayed-blast-fireball,
+lightning-bolt, chain-lightning, burning-hands, cone-of-cold, ice-storm, meteor-swarm,
+scorching-ray, searing-light, polar-ray, ray-of-frost, shocking-grasp, magic-missile, produce-flame,
+flame-blade, flame-strike, fire-storm, call-lightning, call-lightning-storm, shatter, sunbeam,
+sunburst, flaming-sphere, chaos-hammer, holy-sword, sympathetic-vibration, whirlwind, blade-barrier,
+fire-shield, gust-of-wind, wind-wall, wall-of-fire. Two rosters slips (magic-missile, wall-of-fire)
+caught by the remainder-accounting test before landing. The Evocation remainder is pinned: the
+force-object family, the light family, and the odd fixtures (contingency, miracle, sending, imbue
+with spell ability, helping hand, earthquake). `tools/test_evocation_blasts.py` (29 tests). Suite
+1415 OK. Gate 0 diffs.

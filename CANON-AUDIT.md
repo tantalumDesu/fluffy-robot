@@ -2797,3 +2797,33 @@ stride's unstated saving throw and spell resistance are recorded as a source not
 invented. **The Conjuration school is complete**: every spell typed except Drawmij's instant
 summons, Leomund's secret chest, and trap the soul, whose recorded stay reasons are unchanged. The
 spell-typing frontier moves to the school of the user's choosing.
+
+#### The Evocation energy-blast family closes (2026-12-05)
+
+The largest spell family slice: 33 Evocation spells typed — the damage-delivery core through the
+shared `_energy_blast` helper (energy, the dice schedule, the save, the area, spell resistance) plus
+the fixture-shaped strays. The blasts: fireball and delayed blast fireball (the bead rules — ranged
+touch through narrow passages, the 5-round delay, the 25% handle-detonation chance), lightning bolt
+and chain lightning (the arc targeting: secondaries = caster level max 20, half damage, 30 feet of
+the primary, no repeats), burning hands, cone of cold, ice storm (the one no-save blast, 3d6
+bludgeoning + 2d6 cold, −4 Listen, half-speed ground), meteor swarm (four spheres; targeted = ranged
+touch with 2d6 bludgeoning no save and no save vs fire; separate saves per sphere), scorching ray
+(rays 1 + 1 per four levels beyond 3rd, max 3), searing light (the four-row per-target damage table
+with the light-vulnerable-undead tier), polar ray, ray of frost, shocking grasp (+3 vs metal), magic
+missile (unerring force; two at 3rd through five at 9th), produce flame and flame blade (dual
+touch/thrown delivery, per-attack duration costs), flame strike (half fire, half divine power immune
+to fire resistance), fire storm (the plant-creature exclusion), call lightning and call lightning
+storm (3d6/5d6 bolts, 3d10/5d10 stormy outdoors, max 10/15 bolts), shatter (area, targeted, and
+crystalline-creature forms), sunbeam and sunburst (blindness with the undead 1d6/level tiers and the
+destruction clause, fungi/mold/oozes/slimes treated as undead, sunburst's darkness-dispelling),
+flaming sphere (the directed rolling ball), chaos hammer (the lawful/neutral/chaotic damage split
+with the slow rider), blade barrier (force damage with the cover bonus), fire shield (warm/chill
+retaliation split, the source's unstated save/SR recorded as a review note), gust of wind (the size
+ladder, Fortitude negates as printed), wind wall (the ranged-deflection rules), wall of fire (the
+radiant bands, pass-through damage, cold extinguishing), whirlwind (the two-save pickup ladder),
+holy sword (+5 holy, magic circle emission), and sympathetic vibration (structure-only, hardness
+ignored). The Evocation remainder is the force-object family (the five Bigby's hands, Mordenkainen's
+sword, spiritual weapon, Tenser's floating disk, Otiluke's spheres, forcecage, wall of force, wall
+of ice), the light family (dancing lights, continual flame, darkness, deeper darkness, daylight,
+faerie fire, invisibility purge), and the odd fixtures (contingency, miracle, sending, imbue with
+spell ability, helping hand, earthquake).

@@ -420,6 +420,26 @@ def _teleport_party_rules():
         hugeCountsAsTwoLarge=True, contactRequired=True)
 
 
+
+def _energy_blast(energy, **fields):
+    """The shared Evocation blast shape: energy, the dice schedule, the
+    save, the area, and spell resistance; per-spell fields override. Canon:
+    SPELLBOOK.txt."""
+    row = dict(operation='damage-delivery', applicationMode='adjudicate',
+               spellResistance=True)
+    damage = dict(energy=energy)
+    for key in ('dice', 'dicePerCasterLevel', 'maximumDice',
+                'dicePerTwoCasterLevels'):
+        if key in fields:
+            damage[key] = fields.pop(key)
+    row['damage'] = damage
+    for key in ('save', 'area', 'attack'):
+        if key in fields:
+            row[key] = fields.pop(key)
+    row.update(fields)
+    return row
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -2416,6 +2436,364 @@ def catalogs(spells, feats, skills):
             teleportAndDimensionDoorDoNotHelp=True,
             planeShiftAllowsExitToTheDesignatedPlane=True),
         minotaursAreNotAffected=True, spellResistance=True)], duration=False)
+    # The Evocation energy-blast family: one damage-delivery shape per the
+    # _energy_blast helper, with per-spell area, schedule, and special rules
+    # on the rows. Canon: SPELLBOOK.txt.
+    spell('fireball', [_energy_blast('fire',
+        dicePerCasterLevel='1d6', maximumDice='10d6',
+        save=dict(type='reflex', mode='half'),
+        area='20-ft.-radius spread',
+        unattendedObjectsAlsoTakeTheDamage=True,
+        setsFireToCombustibles=True,
+        meltsLowMeltingPointMetals=True,
+        canContinueBeyondABreakthroughBarrier='if the area permits; otherwise it '
+                                               'stops at the barrier',
+        beadThroughNarrowPassage=dict(requiresARangedTouchHit=True,
+                                      otherwiseDetonatesPrematurely=True))])
+    spell('delayed-blast-fireball', [_energy_blast('fire',
+        dicePerCasterLevel='1d6', maximumDice='20d6',
+        save=dict(type='reflex', mode='half'),
+        area='20-ft.-radius spread',
+        asFireballExceptMorePowerful=True,
+        detonation=dict(immediatelyOrDelayedUpToRounds=5,
+                        delayChosenOnCompletionAndCannotChange=True,
+                        beadSitsAtItsDestination=True),
+        bead=dict(canBePickedUpAndHurled='as a thrown weapon (range increment '
+                                         '10 feet)',
+                  handledWithinOneRoundOfDetonation='25% chance the bead '
+                                                    'detonates while being '
+                                                    'handled'))], duration=False)
+    spell('lightning-bolt', [_energy_blast('electricity',
+        dicePerCasterLevel='1d6', maximumDice='10d6',
+        save=dict(type='reflex', mode='half'),
+        area='120-ft. line',
+        setsFireToCombustibles=True,
+        meltsLowMeltingPointMetals=True,
+        mayContinueBeyondABreakthroughBarrier='if the spell\u2019s range permits')])
+    spell('chain-lightning', [_energy_blast('electricity',
+        dicePerCasterLevel='1d6', maximumDice='20d6',
+        save=dict(type='reflex', mode='half'),
+        strikesOnePrimaryTargetThenArcs=dict(
+            secondaryTargets='one per caster level (maximum 20)',
+            eachSecondaryDeals='half the primary damage, rounded down',
+            secondaryTargetsMustBeWithinFtOfThePrimary=30,
+            noTargetStruckMoreThanOnce=True,
+            fewerThanTheMaximumAllowed=True))])
+    spell('burning-hands', [_energy_blast('fire',
+        dicePerCasterLevel='1d4', maximumDice='5d4',
+        save=dict(type='reflex', mode='half'),
+        area='cone-shaped burst',
+        flammableMaterialsBurn=True,
+        extinguishBurningItems='a full-round action')])
+    spell('cone-of-cold', [_energy_blast('cold',
+        dicePerCasterLevel='1d6', maximumDice='15d6',
+        save=dict(type='reflex', mode='half'),
+        area='cone-shaped burst')])
+    spell('ice-storm', [_energy_blast('bludgeoning',
+        dice='3d6',
+        save=None,
+        area='cylinder (20-ft. radius, 40 ft. high)',
+        everyCreatureInTheAreaTakes=dict(bludgeoning='3d6', cold='2d6'),
+        poundDownForAFullRound=True,
+        listenCheckPenalty=-4,
+        landMovementWithinTheAreaAtHalfSpeed=True,
+        hailDisappearsAtTheEndLeavingNoAftereffects=True)],
+        duration={'unit': 'round', 'amount': 1})
+    spell('meteor-swarm', [_energy_blast('fire',
+        dice='6d6',
+        save=dict(type='reflex', mode='half', targeted='None or Reflex half; see text'),
+        area='four 40-ft.-radius spreads',
+        spheres=dict(count=4, diameterFt=2, streakToSpotsYouSelect=True,
+                     aimMoreThanOneAtTheSameTarget=True),
+        targetedSphere=dict(attack='ranged touch',
+                            struckTakes=dict(bludgeoning='2d6 (no save)',
+                                             fire='no saving throw'),
+                            missesExplodeAtNearestCornerOfTheTargetSpace=True),
+        inMultipleAreas='save separately against each sphere; fire resistance '
+                        'applies to each sphere\u2019s damage individually')])
+    spell('scorching-ray', [_energy_blast('fire',
+        dice='4d6', attack='ranged touch',
+        rays=dict(onePlusOnePerFourLevelsBeyond3rd=True, maximum=3,
+                  maximumAtLevel=11),
+        rayTargeting='the same or different targets, all within 30 feet of each '
+                     'other, fired simultaneously')])
+    spell('searing-light', [_energy_blast(None,
+        attack='ranged touch',
+        byTarget=dict(
+            livingCreature=dict(dicePerTwoCasterLevels='1d8', maximumDice='5d8'),
+            undead=dict(dicePerCasterLevel='1d6', maximumDice='10d6'),
+            undeadVulnerableToBrightLight=dict(dicePerCasterLevel='1d8',
+                                               maximumDice='10d8'),
+            constructOrInanimateObject=dict(dicePerTwoCasterLevels='1d6',
+                                            maximumDice='5d6')))])
+    spell('polar-ray', [_energy_blast('cold',
+        dicePerCasterLevel='1d6', maximumDice='25d6', attack='ranged touch')])
+    spell('ray-of-frost', [_energy_blast('cold', dice='1d3', attack='ranged touch')])
+    spell('magic-missile', [_energy_blast('force',
+        dice='1d4', fixedDamageBonus=1,
+        save=None, spellResistance=True,
+        missiles=dict(onePlusOnePerTwoLevelsBeyond1st=True,
+                      schedule='two at 3rd, three at 5th, four at 7th, five at '
+                               '9th or higher',
+                      maximum=5),
+        strikesUnerringly='even if the target is in melee combat or has less than '
+                          'total cover or total concealment',
+        specificPartsCantBeSingledOut=True,
+        inanimateObjectsAreNotDamaged=True,
+        targets='up to five creatures, no two of which can be more than 15 ft. apart',
+        targetDesignation='designate targets before checking spell resistance or '
+                          'rolling damage')])
+    spell('shocking-grasp', [_energy_blast('electricity',
+        dicePerCasterLevel='1d6', maximumDice='5d6', attack='melee touch',
+        attackBonusVsMetal=dict(bonus=3,
+                                when='the opponent wears, is made of, or carries a '
+                                     'lot of metal'))])
+    spell('produce-flame', [_energy_blast('fire',
+        dice='1d6', pointsPerCasterLevel=1, maximumPoints=5,
+        flamesInYourHand=dict(provideIllumination=True,
+                              harmNeitherYouNorYourEquipment=True),
+        delivery=dict(meleeTouch=True,
+                      hurled='up to 120 feet as a thrown weapon (ranged touch, '
+                             'no range penalty)',
+                      aNewSetAppearsAfterEachHurl=True),
+        eachAttackReducesTheRemainingDurationByMinutes=1,
+        spellEndsAfterTheAttackIfDurationReachesZero=True,
+        doesNotFunctionUnderwater=True)])
+    spell('flame-blade', [_energy_blast('fire',
+        dice='1d8', pointsPerTwoCasterLevels=1, maximumPoints=10,
+        wieldedAs='a scimitar (melee touch attacks)',
+        bladelikeBeam=dict(lengthFt=3, strengthModifierDoesNotApplyToDamage=True,
+                           immaterial=True, ignitesCombustibles=True),
+        doesNotFunctionUnderwater=True)])
+    spell('flame-strike', [_energy_blast('fire',
+        dicePerCasterLevel='1d6', maximumDice='15d6',
+        save=dict(type='reflex', mode='half'),
+        area='cylinder (10-ft. radius, 40 ft. high)',
+        halfTheDamage=dict(fire=True,
+                           divine='the other half comes directly from divine '
+                                  'power and is not subject to resistance to '
+                                  'fire-based attacks'))])
+    spell('fire-storm', [_energy_blast('fire',
+        dicePerCasterLevel='1d6', maximumDice='20d6',
+        save=dict(type='reflex', mode='half'),
+        area='two 10-ft. cubes per level (S)',
+        doesNotHarm='natural vegetation, ground cover, and any plant creatures '
+                    'in the area that you wish to exclude')])
+    spell('call-lightning', [_energy_blast('electricity',
+        dice='3d6',
+        save=dict(type='reflex', mode='half'),
+        bolts=dict(widthFt=5, lengthFt=30, verticalStroke=True,
+                   firstImmediatelyThenOncePerRound=True,
+                   totalEqualCasterLevel=True, maximum=10,
+                   otherActionsAllowedBetweenBolts=True,
+                   laterBoltsUseAStandardActionConcentrating=True),
+        stormyOutdoors='each bolt deals 3d10 instead of 3d6 (rain shower, clouds '
+                       'and wind, hot and cloudy conditions, or a tornado '
+                       'including a Large-or-larger djinni or air elemental '
+                       'whirlwind)',
+        functionsIndoorsOrUndergroundButNotUnderwater=True)])
+    spell('call-lightning-storm', [_energy_blast('electricity',
+        dice='5d6',
+        save=dict(type='reflex', mode='half'),
+        bolts=dict(widthFt=5, lengthFt=30, verticalStroke=True,
+                   firstImmediatelyThenOncePerRound=True,
+                   totalEqualCasterLevel=True, maximum=15),
+        stormyOutdoors='each bolt deals 5d10 instead of 5d6',
+        functionsIndoorsOrUndergroundButNotUnderwater=True)])
+    spell('shatter', [_energy_blast('sonic',
+        dicePerCasterLevel='1d6', maximumDice='10d6',
+        save=dict(type='fortitude', mode='half', crystallineCreatures=True),
+        areaForm=dict(objects='crystal, glass, ceramic, or porcelain, nonmagical, '
+                              'within a 5-ft. radius, smashed to pieces',
+                      weightLimit='objects weighing more than 1 pound per your '
+                                  'level are not affected'),
+        targetedForm=dict(singleSolidNonmagicalObject=True,
+                          weightLimitPoundsPerCasterLevel=10,
+                          save='Will negates (object)'))], duration=False)
+    spell('sunbeam', [_energy_blast('light',
+        dice='4d6',
+        save=dict(type='reflex', negatesTheBlindnessAndHalvesTheDamage=True),
+        beams=dict(perThreeCasterLevels=1, maximum=6, maximumAtLevel=18,
+                   standardActionEach=True,
+                   theSpellEndsWhenDurationRunsOutOrBeamsAreExhausted=True),
+        eachCreatureInTheBeam=dict(blinded=True, damage='4d6'),
+        sunlightHarmfulCreaturesTakeDoubleDamage=True,
+        undead=dict(dicePerCasterLevel='1d6', maximumDice='20d6',
+                    destroyedIfHarmedByBrightLightAndFailedTheSave=True),
+        fungiMoldOozesAndSlimes='treated as undead creatures for the ultraviolet '
+                                'damage')],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('sunburst', [_energy_blast('light',
+        dice='6d6',
+        save=dict(type='reflex', negatesTheBlindnessAndHalvesTheDamage=True),
+        area='80-ft.-radius burst',
+        eachCreatureInTheGlobe=dict(blinded=True, damage='6d6'),
+        sunlightHarmfulCreaturesTakeDoubleDamage=True,
+        undead=dict(dicePerCasterLevel='1d6', maximumDice='25d6',
+                    destroyedIfHarmedByBrightLightAndFailedTheSave=True),
+        fungiMoldOozesAndSlimes='treated as undead creatures for the ultraviolet '
+                                'damage',
+        dispelsDarknessSpellsOfLowerThanLevel=9)])
+    spell('flaming-sphere', [_energy_blast('fire',
+        dice='2d6',
+        save=dict(type='reflex', negates=True),
+        sphere=dict(diameterFt=5, moves30FtPerRound='as directed, ascending or '
+                    'jumping up to 30 feet to strike a target',
+                    rollsOverBarriersShorterThanFt=4,
+                    stopsAndDamagesWhenItEntersACreaturesSpace=True,
+                    directedWithAMoveAction=True,
+                    otherwiseItMerelyStaysAtRestAndBurns=True,
+                    ignitesFlammableSubstances=True,
+                    illuminatesAsATorch=True,
+                    extinguishedByAnyMeansThatWouldPutOutANormalFireOfItsSize=True,
+                    winksOutIfItExceedsTheSpellsRange=True,
+                    spongySurface='no damage except by its flame; cannot push '
+                                  'aside unwilling creatures or batter down large '
+                                  'obstacles'))],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('chaos-hammer', [_energy_blast('chaotic',
+        dicePerTwoCasterLevels='1d8', maximumDice='5d8',
+        save=dict(type='will', mode='partial',
+                  halvedDamageAndNegatesTheSlow=True),
+        area='20-ft.-radius burst',
+        lawfulCreatures=dict(damage=dict(dicePerTwoCasterLevels='1d8',
+                                         maximumDice='5d8'),
+                             lawfulOutsiders=dict(dicePerCasterLevel='1d6',
+                                                  maximumDice='10d6'),
+                             slowedFor='1d6 rounds',
+                             slowedPenalties='see the slow spell: -2 AC, attack '
+                                             'rolls, damage rolls, and Reflex '
+                                             'saves'),
+        neutralCreatures=dict(halfDamage=True, notSlowed=True,
+                              canHalveAgain='down to one-quarter with a '
+                                            'successful Will save'),
+        chaoticCreaturesAreUnaffected=True)], duration=False)
+    spell('holy-sword', [dict(
+        operation='weapon-enhancement', applicationMode='adjudicate',
+        weapon=dict(becomes='+5 holy',
+                    enhancementBonus=5,
+                    extraDamage='2d6 against evil opponents'),
+        emitsAMagicCircleAgainstEvil=dict(recreatedAsAFreeActionOnYourTurnIfItEnds=True),
+        canceled='1 round after the weapon leaves your hand',
+        supersedes='any powers of a magic weapon it is cast on (rendered '
+                  'inoperative for the duration)',
+        notCumulativeWith=['bless weapon', 'any other spell that might modify '
+                           'the weapon'],
+        doesNotWorkOnArtifacts=True,
+        oneHolySwordAtATime=True)],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('sympathetic-vibration', [dict(
+        operation='damage-delivery', applicationMode='adjudicate',
+        damage=dict(energy='sonic', dice='2d6', dicePerRound=True),
+        target='one freestanding structure',
+        hardnessHasNoEffect=True,
+        creaturesIncludingConstructsUnaffected=True,
+        unattendedObjectGetsNoSave=True,
+        notFreestanding='the surrounding stone dissipates the effect and no '
+                        'damage occurs',
+        optionalShorterDurationAtCasting=True)], duration=False)
+    spell('whirlwind', [dict(
+        operation='whirlwind', applicationMode='adjudicate',
+        cyclone=dict(speedFtPerRound=60,
+                     shape='10 ft. wide at base, 30 ft. wide at top, 30 ft. tall',
+                     movesThroughAirGroundOrWater=True,
+                     concentratingOrSimpleProgram=True,
+                     directingIsAStandardAction=True,
+                     alwaysMovesOnYourTurn=True,
+                     beyondRange='moves randomly for 1d3 rounds and dissipates '
+                                 '(uncontrollable even if it returns)'),
+        contact=dict(largeOrSmaller=dict(save=dict(type='reflex', negates=True),
+                                         damage='3d6'),
+                      mediumOrSmallerFailedFirstSave=dict(
+                          secondSave=dict(type='reflex', mode='negates'),
+                          pickedUpAndHeld=True,
+                          damage='1d8 each round on your turn, no save'),
+                      mayEjectCarriedCreaturesWheneverYouWish=True,
+                      depositedWhereverTheCycloneIs=True))],
+        duration={'unit': 'round', 'perCasterLevel': 1, 'dismissible': True})
+    spell('blade-barrier', [_energy_blast('force',
+        dicePerCasterLevel='1d6', maximumDice='15d6',
+        save=dict(type='reflex', mode='half', onAppear='Reflex negates: avoid '
+                  'the wall (side of your choice) and take no damage'),
+        area='wall of whirling blades up to 20 ft. long/level, or a ringed wall '
+             'of radius up to 5 ft. per two levels; either form 20 ft. high',
+        providesCover=dict(acBonus=4, reflexBonus=2,
+                           against='attacks made through it'))])
+    spell('fire-shield', [dict(
+        operation='fire-shield', applicationMode='adjudicate',
+        attackerTakes=dict(dice='1d6', pointsPerCasterLevel=1, maximumPoints=15,
+                           energy='cold if the shield protects against fire-based '
+                                  'attacks, fire if it protects against cold-based',
+                           spellResistanceApplies=True,
+                           exceptionalReachWeaponsNotSubject=True),
+        shieldChoice=dict(warm=dict(halfDamageFrom='cold-based attacks',
+                                    successfulReflexSaveMeansNoDamage=True,
+                                    flameColor='violet or blue'),
+                          chill=dict(halfDamageFrom='fire-based attacks',
+                                     successfulReflexSaveMeansNoDamage=True,
+                                     flameColor='blue or green'),
+                          colorRandom50Percent=True),
+        light='half the illumination of a normal torch (10 feet)',
+        sourceNote='saving throw and spell resistance are unstated in the source '
+                   '(review)')],
+        duration={'unit': 'round', 'perCasterLevel': 1, 'dismissible': True})
+    spell('gust-of-wind', [dict(
+        operation='gust-of-wind', applicationMode='adjudicate',
+        blast='severe (approximately 50 mph), originating from you',
+        bySize=dict(
+            tinyOrSmallerOnGround=dict(knockedDown=True,
+                                       rolled='1d4x10 feet',
+                                       nonlethal='1d4 per 10 feet'),
+            tinyOrSmallerFlying=dict(blownBack='2d6x10 feet',
+                                     nonlethal='2d6 from battering'),
+            small=dict(knockedProne=True, blownBackIfFlying='1d6x10 feet'),
+            medium=dict(cannotMoveForward=True, blownBackIfFlying='1d6x5 feet'),
+            largeOrLarger=dict(moveNormally=True)),
+        cantMoveACreatureBeyondTheRange=True,
+        rangedAttackAndListenPenalty=-4,
+        flames=dict(unprotectedExtinguishedAutomatically=True,
+                    protectedDanceWildly=True,
+                    protectedExtinguishChance='50%'),
+        miscEffects='anything a sudden blast of wind would do: sand or dust '
+                    'spray, fanning fires, overturning hangings, heeling small '
+                    'boats, blowing gases to the range edge',
+        save=dict(type='fortitude', mode='negates'))],
+        duration={'unit': 'round', 'amount': 1})
+    spell('wind-wall', [dict(
+        operation='wind-wall', applicationMode='adjudicate',
+        wall='an invisible vertical curtain of wind, 2 feet thick',
+        blowsAway='any bird smaller than an eagle; papers and similar materials '
+                  'from unsuspecting hands',
+        grasp=dict(save=dict(type='reflex'), allows='a creature to maintain its '
+                   'grasp on an object'),
+        tinyAndSmallFlyingCreaturesCannotPass=True,
+        looseMaterialsAndClothGarmentsFlyUpward=True,
+        arrowsAndBoltsAreDeflectedUpwardAndMiss=True,
+        otherNormalRangedWeapons=dict(missChance='30%'),
+        massiveRangedWeapons='giant-thrown boulders, siege engine projectiles, '
+                             'and other massive ranged weapons are not affected',
+        gasesGaseousBreathWeaponsAndGaseousCreaturesCannotPass=True,
+        noBarrierToIncorporealCreatures=True,
+        shape='any continuous path along the ground; cylindrical or square walls '
+              'to enclose points')],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('wall-of-fire', [dict(
+        operation='wall-of-fire', applicationMode='adjudicate',
+        wall='an opaque sheet of flame up to 20 ft. long/level, or a ring of fire '
+             'with a radius of up to 5 ft. per two levels; either form 20 ft. high',
+        oneSideSendsForthWavesOfHeat=True,
+        radiantDamage=dict(within10Ft='2d4 fire',
+                           past10Within20Ft='1d4 fire',
+                           timing='when the wall appears and on your turn each '
+                                  'round to all creatures in the area'),
+        passingThrough=dict(dice='2d6', pointsPerCasterLevel=1, maximumPoints=20),
+        doubleDamageToUndeadCreatures=True,
+        appearingWhereCreaturesAre='each creature takes damage as if passing '
+                                   'through the wall',
+        coldExtinguishes=dict(lengthGoesOutAfterColdDamageInOneRound=20,
+                              doNotDivideColdDamageBy4=True),
+        permanency=dict(extinguishedByColdInactiveForMinutes=10,
+                        thenReformsAtNormalStrength=True))])
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor

@@ -183351,6 +183351,1148 @@
           }
         }
       ],
+      "fireball": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "10d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "20-ft.-radius spread",
+          "unattendedObjectsAlsoTakeTheDamage": true,
+          "setsFireToCombustibles": true,
+          "meltsLowMeltingPointMetals": true,
+          "canContinueBeyondABreakthroughBarrier": "if the area permits; otherwise it stops at the barrier",
+          "beadThroughNarrowPassage": {
+            "requiresARangedTouchHit": true,
+            "otherwiseDetonatesPrematurely": true
+          },
+          "id": "fireball:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fireball"
+          }
+        }
+      ],
+      "delayed-blast-fireball": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "20d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "20-ft.-radius spread",
+          "asFireballExceptMorePowerful": true,
+          "detonation": {
+            "immediatelyOrDelayedUpToRounds": 5,
+            "delayChosenOnCompletionAndCannotChange": true,
+            "beadSitsAtItsDestination": true
+          },
+          "bead": {
+            "canBePickedUpAndHurled": "as a thrown weapon (range increment 10 feet)",
+            "handledWithinOneRoundOfDetonation": "25% chance the bead detonates while being handled"
+          },
+          "id": "delayed-blast-fireball:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Delayed Blast Fireball"
+          }
+        }
+      ],
+      "lightning-bolt": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "electricity",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "10d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "120-ft. line",
+          "setsFireToCombustibles": true,
+          "meltsLowMeltingPointMetals": true,
+          "mayContinueBeyondABreakthroughBarrier": "if the spell’s range permits",
+          "id": "lightning-bolt:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Lightning Bolt"
+          }
+        }
+      ],
+      "chain-lightning": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "electricity",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "20d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "strikesOnePrimaryTargetThenArcs": {
+            "secondaryTargets": "one per caster level (maximum 20)",
+            "eachSecondaryDeals": "half the primary damage, rounded down",
+            "secondaryTargetsMustBeWithinFtOfThePrimary": 30,
+            "noTargetStruckMoreThanOnce": true,
+            "fewerThanTheMaximumAllowed": true
+          },
+          "id": "chain-lightning:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Chain Lightning"
+          }
+        }
+      ],
+      "burning-hands": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dicePerCasterLevel": "1d4",
+            "maximumDice": "5d4"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "cone-shaped burst",
+          "flammableMaterialsBurn": true,
+          "extinguishBurningItems": "a full-round action",
+          "id": "burning-hands:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Burning Hands"
+          }
+        }
+      ],
+      "cone-of-cold": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "cold",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "15d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "cone-shaped burst",
+          "id": "cone-of-cold:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cone of Cold"
+          }
+        }
+      ],
+      "ice-storm": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "bludgeoning",
+            "dice": "3d6"
+          },
+          "save": null,
+          "area": "cylinder (20-ft. radius, 40 ft. high)",
+          "everyCreatureInTheAreaTakes": {
+            "bludgeoning": "3d6",
+            "cold": "2d6"
+          },
+          "poundDownForAFullRound": true,
+          "listenCheckPenalty": -4,
+          "landMovementWithinTheAreaAtHalfSpeed": true,
+          "hailDisappearsAtTheEndLeavingNoAftereffects": true,
+          "id": "ice-storm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ice Storm"
+          }
+        }
+      ],
+      "meteor-swarm": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dice": "6d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half",
+            "targeted": "None or Reflex half; see text"
+          },
+          "area": "four 40-ft.-radius spreads",
+          "spheres": {
+            "count": 4,
+            "diameterFt": 2,
+            "streakToSpotsYouSelect": true,
+            "aimMoreThanOneAtTheSameTarget": true
+          },
+          "targetedSphere": {
+            "attack": "ranged touch",
+            "struckTakes": {
+              "bludgeoning": "2d6 (no save)",
+              "fire": "no saving throw"
+            },
+            "missesExplodeAtNearestCornerOfTheTargetSpace": true
+          },
+          "inMultipleAreas": "save separately against each sphere; fire resistance applies to each sphere’s damage individually",
+          "id": "meteor-swarm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Meteor Swarm"
+          }
+        }
+      ],
+      "scorching-ray": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dice": "4d6"
+          },
+          "attack": "ranged touch",
+          "rays": {
+            "onePlusOnePerFourLevelsBeyond3rd": true,
+            "maximum": 3,
+            "maximumAtLevel": 11
+          },
+          "rayTargeting": "the same or different targets, all within 30 feet of each other, fired simultaneously",
+          "id": "scorching-ray:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Scorching Ray"
+          }
+        }
+      ],
+      "searing-light": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": null
+          },
+          "attack": "ranged touch",
+          "byTarget": {
+            "livingCreature": {
+              "dicePerTwoCasterLevels": "1d8",
+              "maximumDice": "5d8"
+            },
+            "undead": {
+              "dicePerCasterLevel": "1d6",
+              "maximumDice": "10d6"
+            },
+            "undeadVulnerableToBrightLight": {
+              "dicePerCasterLevel": "1d8",
+              "maximumDice": "10d8"
+            },
+            "constructOrInanimateObject": {
+              "dicePerTwoCasterLevels": "1d6",
+              "maximumDice": "5d6"
+            }
+          },
+          "id": "searing-light:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Searing Light"
+          }
+        }
+      ],
+      "polar-ray": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "cold",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "25d6"
+          },
+          "attack": "ranged touch",
+          "id": "polar-ray:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Polar Ray"
+          }
+        }
+      ],
+      "ray-of-frost": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "cold",
+            "dice": "1d3"
+          },
+          "attack": "ranged touch",
+          "id": "ray-of-frost:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ray of Frost"
+          }
+        }
+      ],
+      "magic-missile": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "force",
+            "dice": "1d4"
+          },
+          "save": null,
+          "fixedDamageBonus": 1,
+          "missiles": {
+            "onePlusOnePerTwoLevelsBeyond1st": true,
+            "schedule": "two at 3rd, three at 5th, four at 7th, five at 9th or higher",
+            "maximum": 5
+          },
+          "strikesUnerringly": "even if the target is in melee combat or has less than total cover or total concealment",
+          "specificPartsCantBeSingledOut": true,
+          "inanimateObjectsAreNotDamaged": true,
+          "targets": "up to five creatures, no two of which can be more than 15 ft. apart",
+          "targetDesignation": "designate targets before checking spell resistance or rolling damage",
+          "id": "magic-missile:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Missile"
+          }
+        }
+      ],
+      "shocking-grasp": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "electricity",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "5d6"
+          },
+          "attack": "melee touch",
+          "attackBonusVsMetal": {
+            "bonus": 3,
+            "when": "the opponent wears, is made of, or carries a lot of metal"
+          },
+          "id": "shocking-grasp:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shocking Grasp"
+          }
+        }
+      ],
+      "produce-flame": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dice": "1d6"
+          },
+          "pointsPerCasterLevel": 1,
+          "maximumPoints": 5,
+          "flamesInYourHand": {
+            "provideIllumination": true,
+            "harmNeitherYouNorYourEquipment": true
+          },
+          "delivery": {
+            "meleeTouch": true,
+            "hurled": "up to 120 feet as a thrown weapon (ranged touch, no range penalty)",
+            "aNewSetAppearsAfterEachHurl": true
+          },
+          "eachAttackReducesTheRemainingDurationByMinutes": 1,
+          "spellEndsAfterTheAttackIfDurationReachesZero": true,
+          "doesNotFunctionUnderwater": true,
+          "id": "produce-flame:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Produce Flame"
+          }
+        }
+      ],
+      "flame-blade": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dice": "1d8"
+          },
+          "pointsPerTwoCasterLevels": 1,
+          "maximumPoints": 10,
+          "wieldedAs": "a scimitar (melee touch attacks)",
+          "bladelikeBeam": {
+            "lengthFt": 3,
+            "strengthModifierDoesNotApplyToDamage": true,
+            "immaterial": true,
+            "ignitesCombustibles": true
+          },
+          "doesNotFunctionUnderwater": true,
+          "id": "flame-blade:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flame Blade"
+          }
+        }
+      ],
+      "flame-strike": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "15d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "cylinder (10-ft. radius, 40 ft. high)",
+          "halfTheDamage": {
+            "fire": true,
+            "divine": "the other half comes directly from divine power and is not subject to resistance to fire-based attacks"
+          },
+          "id": "flame-strike:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flame Strike"
+          }
+        }
+      ],
+      "fire-storm": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "20d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "two 10-ft. cubes per level (S)",
+          "doesNotHarm": "natural vegetation, ground cover, and any plant creatures in the area that you wish to exclude",
+          "id": "fire-storm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fire Storm"
+          }
+        }
+      ],
+      "call-lightning": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "electricity",
+            "dice": "3d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "bolts": {
+            "widthFt": 5,
+            "lengthFt": 30,
+            "verticalStroke": true,
+            "firstImmediatelyThenOncePerRound": true,
+            "totalEqualCasterLevel": true,
+            "maximum": 10,
+            "otherActionsAllowedBetweenBolts": true,
+            "laterBoltsUseAStandardActionConcentrating": true
+          },
+          "stormyOutdoors": "each bolt deals 3d10 instead of 3d6 (rain shower, clouds and wind, hot and cloudy conditions, or a tornado including a Large-or-larger djinni or air elemental whirlwind)",
+          "functionsIndoorsOrUndergroundButNotUnderwater": true,
+          "id": "call-lightning:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Call Lightning"
+          }
+        }
+      ],
+      "call-lightning-storm": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "electricity",
+            "dice": "5d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "bolts": {
+            "widthFt": 5,
+            "lengthFt": 30,
+            "verticalStroke": true,
+            "firstImmediatelyThenOncePerRound": true,
+            "totalEqualCasterLevel": true,
+            "maximum": 15
+          },
+          "stormyOutdoors": "each bolt deals 5d10 instead of 5d6",
+          "functionsIndoorsOrUndergroundButNotUnderwater": true,
+          "id": "call-lightning-storm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Call Lightning Storm"
+          }
+        }
+      ],
+      "shatter": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "sonic",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "10d6"
+          },
+          "save": {
+            "type": "fortitude",
+            "mode": "half",
+            "crystallineCreatures": true
+          },
+          "areaForm": {
+            "objects": "crystal, glass, ceramic, or porcelain, nonmagical, within a 5-ft. radius, smashed to pieces",
+            "weightLimit": "objects weighing more than 1 pound per your level are not affected"
+          },
+          "targetedForm": {
+            "singleSolidNonmagicalObject": true,
+            "weightLimitPoundsPerCasterLevel": 10,
+            "save": "Will negates (object)"
+          },
+          "id": "shatter:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shatter"
+          }
+        }
+      ],
+      "sunbeam": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "light",
+            "dice": "4d6"
+          },
+          "save": {
+            "type": "reflex",
+            "negatesTheBlindnessAndHalvesTheDamage": true
+          },
+          "beams": {
+            "perThreeCasterLevels": 1,
+            "maximum": 6,
+            "maximumAtLevel": 18,
+            "standardActionEach": true,
+            "theSpellEndsWhenDurationRunsOutOrBeamsAreExhausted": true
+          },
+          "eachCreatureInTheBeam": {
+            "blinded": true,
+            "damage": "4d6"
+          },
+          "sunlightHarmfulCreaturesTakeDoubleDamage": true,
+          "undead": {
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "20d6",
+            "destroyedIfHarmedByBrightLightAndFailedTheSave": true
+          },
+          "fungiMoldOozesAndSlimes": "treated as undead creatures for the ultraviolet damage",
+          "id": "sunbeam:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sunbeam"
+          }
+        }
+      ],
+      "sunburst": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "light",
+            "dice": "6d6"
+          },
+          "save": {
+            "type": "reflex",
+            "negatesTheBlindnessAndHalvesTheDamage": true
+          },
+          "area": "80-ft.-radius burst",
+          "eachCreatureInTheGlobe": {
+            "blinded": true,
+            "damage": "6d6"
+          },
+          "sunlightHarmfulCreaturesTakeDoubleDamage": true,
+          "undead": {
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "25d6",
+            "destroyedIfHarmedByBrightLightAndFailedTheSave": true
+          },
+          "fungiMoldOozesAndSlimes": "treated as undead creatures for the ultraviolet damage",
+          "dispelsDarknessSpellsOfLowerThanLevel": 9,
+          "id": "sunburst:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sunburst"
+          }
+        }
+      ],
+      "flaming-sphere": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "fire",
+            "dice": "2d6"
+          },
+          "save": {
+            "type": "reflex",
+            "negates": true
+          },
+          "sphere": {
+            "diameterFt": 5,
+            "moves30FtPerRound": "as directed, ascending or jumping up to 30 feet to strike a target",
+            "rollsOverBarriersShorterThanFt": 4,
+            "stopsAndDamagesWhenItEntersACreaturesSpace": true,
+            "directedWithAMoveAction": true,
+            "otherwiseItMerelyStaysAtRestAndBurns": true,
+            "ignitesFlammableSubstances": true,
+            "illuminatesAsATorch": true,
+            "extinguishedByAnyMeansThatWouldPutOutANormalFireOfItsSize": true,
+            "winksOutIfItExceedsTheSpellsRange": true,
+            "spongySurface": "no damage except by its flame; cannot push aside unwilling creatures or batter down large obstacles"
+          },
+          "id": "flaming-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flaming Sphere"
+          }
+        }
+      ],
+      "chaos-hammer": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "chaotic",
+            "maximumDice": "5d8",
+            "dicePerTwoCasterLevels": "1d8"
+          },
+          "save": {
+            "type": "will",
+            "mode": "partial",
+            "halvedDamageAndNegatesTheSlow": true
+          },
+          "area": "20-ft.-radius burst",
+          "lawfulCreatures": {
+            "damage": {
+              "dicePerTwoCasterLevels": "1d8",
+              "maximumDice": "5d8"
+            },
+            "lawfulOutsiders": {
+              "dicePerCasterLevel": "1d6",
+              "maximumDice": "10d6"
+            },
+            "slowedFor": "1d6 rounds",
+            "slowedPenalties": "see the slow spell: -2 AC, attack rolls, damage rolls, and Reflex saves"
+          },
+          "neutralCreatures": {
+            "halfDamage": true,
+            "notSlowed": true,
+            "canHalveAgain": "down to one-quarter with a successful Will save"
+          },
+          "chaoticCreaturesAreUnaffected": true,
+          "id": "chaos-hammer:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Chaos Hammer"
+          }
+        }
+      ],
+      "holy-sword": [
+        {
+          "operation": "weapon-enhancement",
+          "applicationMode": "adjudicate",
+          "weapon": {
+            "becomes": "+5 holy",
+            "enhancementBonus": 5,
+            "extraDamage": "2d6 against evil opponents"
+          },
+          "emitsAMagicCircleAgainstEvil": {
+            "recreatedAsAFreeActionOnYourTurnIfItEnds": true
+          },
+          "canceled": "1 round after the weapon leaves your hand",
+          "supersedes": "any powers of a magic weapon it is cast on (rendered inoperative for the duration)",
+          "notCumulativeWith": [
+            "bless weapon",
+            "any other spell that might modify the weapon"
+          ],
+          "doesNotWorkOnArtifacts": true,
+          "oneHolySwordAtATime": true,
+          "id": "holy-sword:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Holy Sword"
+          }
+        }
+      ],
+      "sympathetic-vibration": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "damage": {
+            "energy": "sonic",
+            "dice": "2d6",
+            "dicePerRound": true
+          },
+          "target": "recipient",
+          "hardnessHasNoEffect": true,
+          "creaturesIncludingConstructsUnaffected": true,
+          "unattendedObjectGetsNoSave": true,
+          "notFreestanding": "the surrounding stone dissipates the effect and no damage occurs",
+          "optionalShorterDurationAtCasting": true,
+          "id": "sympathetic-vibration:1",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sympathetic Vibration"
+          }
+        }
+      ],
+      "whirlwind": [
+        {
+          "operation": "whirlwind",
+          "applicationMode": "adjudicate",
+          "cyclone": {
+            "speedFtPerRound": 60,
+            "shape": "10 ft. wide at base, 30 ft. wide at top, 30 ft. tall",
+            "movesThroughAirGroundOrWater": true,
+            "concentratingOrSimpleProgram": true,
+            "directingIsAStandardAction": true,
+            "alwaysMovesOnYourTurn": true,
+            "beyondRange": "moves randomly for 1d3 rounds and dissipates (uncontrollable even if it returns)"
+          },
+          "contact": {
+            "largeOrSmaller": {
+              "save": {
+                "type": "reflex",
+                "negates": true
+              },
+              "damage": "3d6"
+            },
+            "mediumOrSmallerFailedFirstSave": {
+              "secondSave": {
+                "type": "reflex",
+                "mode": "negates"
+              },
+              "pickedUpAndHeld": true,
+              "damage": "1d8 each round on your turn, no save"
+            },
+            "mayEjectCarriedCreaturesWheneverYouWish": true,
+            "depositedWhereverTheCycloneIs": true
+          },
+          "id": "whirlwind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Whirlwind"
+          }
+        }
+      ],
+      "blade-barrier": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "force",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "15d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half",
+            "onAppear": "Reflex negates: avoid the wall (side of your choice) and take no damage"
+          },
+          "area": "wall of whirling blades up to 20 ft. long/level, or a ringed wall of radius up to 5 ft. per two levels; either form 20 ft. high",
+          "providesCover": {
+            "acBonus": 4,
+            "reflexBonus": 2,
+            "against": "attacks made through it"
+          },
+          "id": "blade-barrier:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blade Barrier"
+          }
+        }
+      ],
+      "fire-shield": [
+        {
+          "operation": "fire-shield",
+          "applicationMode": "adjudicate",
+          "attackerTakes": {
+            "dice": "1d6",
+            "pointsPerCasterLevel": 1,
+            "maximumPoints": 15,
+            "energy": "cold if the shield protects against fire-based attacks, fire if it protects against cold-based",
+            "spellResistanceApplies": true,
+            "exceptionalReachWeaponsNotSubject": true
+          },
+          "shieldChoice": {
+            "warm": {
+              "halfDamageFrom": "cold-based attacks",
+              "successfulReflexSaveMeansNoDamage": true,
+              "flameColor": "violet or blue"
+            },
+            "chill": {
+              "halfDamageFrom": "fire-based attacks",
+              "successfulReflexSaveMeansNoDamage": true,
+              "flameColor": "blue or green"
+            },
+            "colorRandom50Percent": true
+          },
+          "light": "half the illumination of a normal torch (10 feet)",
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "fire-shield:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fire Shield"
+          }
+        }
+      ],
+      "gust-of-wind": [
+        {
+          "operation": "gust-of-wind",
+          "applicationMode": "adjudicate",
+          "blast": "severe (approximately 50 mph), originating from you",
+          "bySize": {
+            "tinyOrSmallerOnGround": {
+              "knockedDown": true,
+              "rolled": "1d4x10 feet",
+              "nonlethal": "1d4 per 10 feet"
+            },
+            "tinyOrSmallerFlying": {
+              "blownBack": "2d6x10 feet",
+              "nonlethal": "2d6 from battering"
+            },
+            "small": {
+              "knockedProne": true,
+              "blownBackIfFlying": "1d6x10 feet"
+            },
+            "medium": {
+              "cannotMoveForward": true,
+              "blownBackIfFlying": "1d6x5 feet"
+            },
+            "largeOrLarger": {
+              "moveNormally": true
+            }
+          },
+          "cantMoveACreatureBeyondTheRange": true,
+          "rangedAttackAndListenPenalty": -4,
+          "flames": {
+            "unprotectedExtinguishedAutomatically": true,
+            "protectedDanceWildly": true,
+            "protectedExtinguishChance": "50%"
+          },
+          "miscEffects": "anything a sudden blast of wind would do: sand or dust spray, fanning fires, overturning hangings, heeling small boats, blowing gases to the range edge",
+          "save": {
+            "type": "fortitude",
+            "mode": "negates"
+          },
+          "id": "gust-of-wind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Gust of Wind"
+          }
+        }
+      ],
+      "wind-wall": [
+        {
+          "operation": "wind-wall",
+          "applicationMode": "adjudicate",
+          "wall": "an invisible vertical curtain of wind, 2 feet thick",
+          "blowsAway": "any bird smaller than an eagle; papers and similar materials from unsuspecting hands",
+          "grasp": {
+            "save": {
+              "type": "reflex"
+            },
+            "allows": "a creature to maintain its grasp on an object"
+          },
+          "tinyAndSmallFlyingCreaturesCannotPass": true,
+          "looseMaterialsAndClothGarmentsFlyUpward": true,
+          "arrowsAndBoltsAreDeflectedUpwardAndMiss": true,
+          "otherNormalRangedWeapons": {
+            "missChance": "30%"
+          },
+          "massiveRangedWeapons": "giant-thrown boulders, siege engine projectiles, and other massive ranged weapons are not affected",
+          "gasesGaseousBreathWeaponsAndGaseousCreaturesCannotPass": true,
+          "noBarrierToIncorporealCreatures": true,
+          "shape": "any continuous path along the ground; cylindrical or square walls to enclose points",
+          "id": "wind-wall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wind Wall"
+          }
+        }
+      ],
+      "wall-of-fire": [
+        {
+          "operation": "wall-of-fire",
+          "applicationMode": "adjudicate",
+          "wall": "an opaque sheet of flame up to 20 ft. long/level, or a ring of fire with a radius of up to 5 ft. per two levels; either form 20 ft. high",
+          "oneSideSendsForthWavesOfHeat": true,
+          "radiantDamage": {
+            "within10Ft": "2d4 fire",
+            "past10Within20Ft": "1d4 fire",
+            "timing": "when the wall appears and on your turn each round to all creatures in the area"
+          },
+          "passingThrough": {
+            "dice": "2d6",
+            "pointsPerCasterLevel": 1,
+            "maximumPoints": 20
+          },
+          "doubleDamageToUndeadCreatures": true,
+          "appearingWhereCreaturesAre": "each creature takes damage as if passing through the wall",
+          "coldExtinguishes": {
+            "lengthGoesOutAfterColdDamageInOneRound": 20,
+            "doNotDivideColdDamageBy4": true
+          },
+          "permanency": {
+            "extinguishedByColdInactiveForMinutes": 10,
+            "thenReformsAtNormalStrength": true
+          },
+          "id": "wall-of-fire:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Fire"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -234868,7 +236010,7 @@
                 "line": 146
               },
               "spellId": "magic-missile",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "shatter": {
               "name": "Shatter",
@@ -234878,7 +236020,7 @@
                 "line": 147
               },
               "spellId": "shatter",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "fireball": {
               "name": "Fireball",
@@ -234888,7 +236030,7 @@
                 "line": 148
               },
               "spellId": "fireball",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "ice-storm": {
               "name": "Ice storm",
@@ -234898,7 +236040,7 @@
                 "line": 149
               },
               "spellId": "ice-storm",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "wall-of-force": {
               "name": "Wall of force",
@@ -234918,7 +236060,7 @@
                 "line": 151
               },
               "spellId": "chain-lightning",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -234949,7 +236091,7 @@
                 "line": 157
               },
               "spellId": "burning-hands",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "fireball": {
               "name": "Fireball",
@@ -234959,7 +236101,7 @@
                 "line": 158
               },
               "spellId": "fireball",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "wall-of-fire": {
               "name": "Wall of fire",
@@ -234969,7 +236111,7 @@
                 "line": 159
               },
               "spellId": "wall-of-fire",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 8,
@@ -235000,7 +236142,7 @@
                 "line": 165
               },
               "spellId": "ice-storm",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "wall-of-ice": {
               "name": "Wall of ice",
@@ -235020,7 +236162,7 @@
                 "line": 167
               },
               "spellId": "cone-of-cold",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 10,
@@ -235223,7 +236365,7 @@
                 "line": 196
               },
               "spellId": "sunburst",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 15,
@@ -235447,7 +236589,7 @@
                 "line": 230
               },
               "spellId": "magic-missile",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "ray-of-enfeeblement": {
               "name": "Ray of enfeeblement (heightened to 5th level)",
@@ -235513,7 +236655,7 @@
                 "line": 236
               },
               "spellId": "cone-of-cold",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "hold-monster": {
               "name": "Hold monster",
@@ -367941,6 +369083,879 @@
         "title": "Reappears where it had been",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/maze/0/reappearsWhereItHadBeen"
+      },
+      "effects.spellEffectsBySpellId/fireball/fireball:1": {
+        "title": "Fireball:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fireball/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fireball/0/source"
+      },
+      "effects.spellEffectsBySpellId/fireball/fireball:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fireball/0/damage"
+      },
+      "effects.spellEffectsBySpellId/fireball/fireball:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fireball/0/save"
+      },
+      "effects.spellEffectsBySpellId/fireball/fireball:1/beadThroughNarrowPassage": {
+        "title": "Bead through narrow passage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fireball/0/beadThroughNarrowPassage"
+      },
+      "effects.spellEffectsBySpellId/fireball/fireball:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fireball/0/duration"
+      },
+      "effects.spellEffectsBySpellId/delayed-blast-fireball/delayed-blast-fireball:1": {
+        "title": "Delayed blast fireball:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0/source"
+      },
+      "effects.spellEffectsBySpellId/delayed-blast-fireball/delayed-blast-fireball:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0/damage"
+      },
+      "effects.spellEffectsBySpellId/delayed-blast-fireball/delayed-blast-fireball:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0/save"
+      },
+      "effects.spellEffectsBySpellId/delayed-blast-fireball/delayed-blast-fireball:1/detonation": {
+        "title": "Detonation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0/detonation"
+      },
+      "effects.spellEffectsBySpellId/delayed-blast-fireball/delayed-blast-fireball:1/bead": {
+        "title": "Bead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delayed-blast-fireball/0/bead"
+      },
+      "effects.spellEffectsBySpellId/lightning-bolt/lightning-bolt:1": {
+        "title": "Lightning bolt:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lightning-bolt/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/lightning-bolt/0/source"
+      },
+      "effects.spellEffectsBySpellId/lightning-bolt/lightning-bolt:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lightning-bolt/0/damage"
+      },
+      "effects.spellEffectsBySpellId/lightning-bolt/lightning-bolt:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lightning-bolt/0/save"
+      },
+      "effects.spellEffectsBySpellId/lightning-bolt/lightning-bolt:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lightning-bolt/0/duration"
+      },
+      "effects.spellEffectsBySpellId/chain-lightning/chain-lightning:1": {
+        "title": "Chain lightning:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chain-lightning/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/chain-lightning/0/source"
+      },
+      "effects.spellEffectsBySpellId/chain-lightning/chain-lightning:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chain-lightning/0/damage"
+      },
+      "effects.spellEffectsBySpellId/chain-lightning/chain-lightning:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chain-lightning/0/save"
+      },
+      "effects.spellEffectsBySpellId/chain-lightning/chain-lightning:1/strikesOnePrimaryTargetThenArcs": {
+        "title": "Strikes one primary target then arcs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chain-lightning/0/strikesOnePrimaryTargetThenArcs"
+      },
+      "effects.spellEffectsBySpellId/chain-lightning/chain-lightning:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chain-lightning/0/duration"
+      },
+      "effects.spellEffectsBySpellId/burning-hands/burning-hands:1": {
+        "title": "Burning hands:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/burning-hands/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/burning-hands/0/source"
+      },
+      "effects.spellEffectsBySpellId/burning-hands/burning-hands:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/burning-hands/0/damage"
+      },
+      "effects.spellEffectsBySpellId/burning-hands/burning-hands:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/burning-hands/0/save"
+      },
+      "effects.spellEffectsBySpellId/burning-hands/burning-hands:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/burning-hands/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cone-of-cold/cone-of-cold:1": {
+        "title": "Cone of cold:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cone-of-cold/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cone-of-cold/0/source"
+      },
+      "effects.spellEffectsBySpellId/cone-of-cold/cone-of-cold:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cone-of-cold/0/damage"
+      },
+      "effects.spellEffectsBySpellId/cone-of-cold/cone-of-cold:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cone-of-cold/0/save"
+      },
+      "effects.spellEffectsBySpellId/cone-of-cold/cone-of-cold:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cone-of-cold/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ice-storm/ice-storm:1": {
+        "title": "Ice storm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ice-storm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ice-storm/0/source"
+      },
+      "effects.spellEffectsBySpellId/ice-storm/ice-storm:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ice-storm/0/damage"
+      },
+      "effects.spellEffectsBySpellId/ice-storm/ice-storm:1/everyCreatureInTheAreaTakes": {
+        "title": "Every creature in the area takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ice-storm/0/everyCreatureInTheAreaTakes"
+      },
+      "effects.spellEffectsBySpellId/ice-storm/ice-storm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ice-storm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1": {
+        "title": "Meteor swarm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/source"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/damage"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/save"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/spheres": {
+        "title": "Spheres",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/spheres"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/targetedSphere": {
+        "title": "Targeted sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/targetedSphere"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/targetedSphere/struckTakes": {
+        "title": "Struck takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/targetedSphere/struckTakes"
+      },
+      "effects.spellEffectsBySpellId/meteor-swarm/meteor-swarm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meteor-swarm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/scorching-ray/scorching-ray:1": {
+        "title": "Scorching ray:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scorching-ray/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/scorching-ray/0/source"
+      },
+      "effects.spellEffectsBySpellId/scorching-ray/scorching-ray:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scorching-ray/0/damage"
+      },
+      "effects.spellEffectsBySpellId/scorching-ray/scorching-ray:1/rays": {
+        "title": "Rays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scorching-ray/0/rays"
+      },
+      "effects.spellEffectsBySpellId/scorching-ray/scorching-ray:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/scorching-ray/0/duration"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1": {
+        "title": "Searing light:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/searing-light/0/source"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/damage"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/byTarget": {
+        "title": "By target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/byTarget"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/byTarget/livingCreature": {
+        "title": "Living creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/byTarget/livingCreature"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/byTarget/undead": {
+        "title": "Undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/byTarget/undead"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/byTarget/undeadVulnerableToBrightLight": {
+        "title": "Undead vulnerable to bright light",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/byTarget/undeadVulnerableToBrightLight"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/byTarget/constructOrInanimateObject": {
+        "title": "Construct or inanimate object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/byTarget/constructOrInanimateObject"
+      },
+      "effects.spellEffectsBySpellId/searing-light/searing-light:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/searing-light/0/duration"
+      },
+      "effects.spellEffectsBySpellId/polar-ray/polar-ray:1": {
+        "title": "Polar ray:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polar-ray/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/polar-ray/0/source"
+      },
+      "effects.spellEffectsBySpellId/polar-ray/polar-ray:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polar-ray/0/damage"
+      },
+      "effects.spellEffectsBySpellId/polar-ray/polar-ray:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polar-ray/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ray-of-frost/ray-of-frost:1": {
+        "title": "Ray of frost:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-frost/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ray-of-frost/0/source"
+      },
+      "effects.spellEffectsBySpellId/ray-of-frost/ray-of-frost:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-frost/0/damage"
+      },
+      "effects.spellEffectsBySpellId/ray-of-frost/ray-of-frost:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ray-of-frost/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-missile/magic-missile:1": {
+        "title": "Magic missile:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-missile/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-missile/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-missile/magic-missile:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-missile/0/damage"
+      },
+      "effects.spellEffectsBySpellId/magic-missile/magic-missile:1/missiles": {
+        "title": "Missiles",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-missile/0/missiles"
+      },
+      "effects.spellEffectsBySpellId/magic-missile/magic-missile:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-missile/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shocking-grasp/shocking-grasp:1": {
+        "title": "Shocking grasp:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shocking-grasp/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shocking-grasp/0/source"
+      },
+      "effects.spellEffectsBySpellId/shocking-grasp/shocking-grasp:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shocking-grasp/0/damage"
+      },
+      "effects.spellEffectsBySpellId/shocking-grasp/shocking-grasp:1/attackBonusVsMetal": {
+        "title": "Attack bonus vs metal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shocking-grasp/0/attackBonusVsMetal"
+      },
+      "effects.spellEffectsBySpellId/shocking-grasp/shocking-grasp:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shocking-grasp/0/duration"
+      },
+      "effects.spellEffectsBySpellId/produce-flame/produce-flame:1": {
+        "title": "Produce flame:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/produce-flame/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/produce-flame/0/source"
+      },
+      "effects.spellEffectsBySpellId/produce-flame/produce-flame:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/produce-flame/0/damage"
+      },
+      "effects.spellEffectsBySpellId/produce-flame/produce-flame:1/flamesInYourHand": {
+        "title": "Flames in your hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/produce-flame/0/flamesInYourHand"
+      },
+      "effects.spellEffectsBySpellId/produce-flame/produce-flame:1/delivery": {
+        "title": "Delivery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/produce-flame/0/delivery"
+      },
+      "effects.spellEffectsBySpellId/produce-flame/produce-flame:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/produce-flame/0/duration"
+      },
+      "effects.spellEffectsBySpellId/flame-blade/flame-blade:1": {
+        "title": "Flame blade:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-blade/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flame-blade/0/source"
+      },
+      "effects.spellEffectsBySpellId/flame-blade/flame-blade:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-blade/0/damage"
+      },
+      "effects.spellEffectsBySpellId/flame-blade/flame-blade:1/bladelikeBeam": {
+        "title": "Bladelike beam",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-blade/0/bladelikeBeam"
+      },
+      "effects.spellEffectsBySpellId/flame-blade/flame-blade:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-blade/0/duration"
+      },
+      "effects.spellEffectsBySpellId/flame-strike/flame-strike:1": {
+        "title": "Flame strike:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-strike/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flame-strike/0/source"
+      },
+      "effects.spellEffectsBySpellId/flame-strike/flame-strike:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-strike/0/damage"
+      },
+      "effects.spellEffectsBySpellId/flame-strike/flame-strike:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-strike/0/save"
+      },
+      "effects.spellEffectsBySpellId/flame-strike/flame-strike:1/halfTheDamage": {
+        "title": "Half the damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-strike/0/halfTheDamage"
+      },
+      "effects.spellEffectsBySpellId/flame-strike/flame-strike:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-strike/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fire-storm/fire-storm:1": {
+        "title": "Fire storm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-storm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fire-storm/0/source"
+      },
+      "effects.spellEffectsBySpellId/fire-storm/fire-storm:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-storm/0/damage"
+      },
+      "effects.spellEffectsBySpellId/fire-storm/fire-storm:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-storm/0/save"
+      },
+      "effects.spellEffectsBySpellId/fire-storm/fire-storm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-storm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/call-lightning/call-lightning:1": {
+        "title": "Call lightning:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/call-lightning/0/source"
+      },
+      "effects.spellEffectsBySpellId/call-lightning/call-lightning:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning/0/damage"
+      },
+      "effects.spellEffectsBySpellId/call-lightning/call-lightning:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning/0/save"
+      },
+      "effects.spellEffectsBySpellId/call-lightning/call-lightning:1/bolts": {
+        "title": "Bolts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning/0/bolts"
+      },
+      "effects.spellEffectsBySpellId/call-lightning/call-lightning:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning/0/duration"
+      },
+      "effects.spellEffectsBySpellId/call-lightning-storm/call-lightning-storm:1": {
+        "title": "Call lightning storm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0/source"
+      },
+      "effects.spellEffectsBySpellId/call-lightning-storm/call-lightning-storm:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0/damage"
+      },
+      "effects.spellEffectsBySpellId/call-lightning-storm/call-lightning-storm:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0/save"
+      },
+      "effects.spellEffectsBySpellId/call-lightning-storm/call-lightning-storm:1/bolts": {
+        "title": "Bolts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0/bolts"
+      },
+      "effects.spellEffectsBySpellId/call-lightning-storm/call-lightning-storm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/call-lightning-storm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shatter/shatter:1": {
+        "title": "Shatter:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shatter/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shatter/0/source"
+      },
+      "effects.spellEffectsBySpellId/shatter/shatter:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shatter/0/damage"
+      },
+      "effects.spellEffectsBySpellId/shatter/shatter:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shatter/0/save"
+      },
+      "effects.spellEffectsBySpellId/shatter/shatter:1/areaForm": {
+        "title": "Area form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shatter/0/areaForm"
+      },
+      "effects.spellEffectsBySpellId/shatter/shatter:1/targetedForm": {
+        "title": "Targeted form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shatter/0/targetedForm"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1": {
+        "title": "Sunbeam:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sunbeam/0/source"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/damage"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/save"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/beams": {
+        "title": "Beams",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/beams"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/eachCreatureInTheBeam": {
+        "title": "Each creature in the beam",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/eachCreatureInTheBeam"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/undead": {
+        "title": "Undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/undead"
+      },
+      "effects.spellEffectsBySpellId/sunbeam/sunbeam:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunbeam/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1": {
+        "title": "Sunburst:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sunburst/0/source"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0/damage"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0/save"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1/eachCreatureInTheGlobe": {
+        "title": "Each creature in the globe",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0/eachCreatureInTheGlobe"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1/undead": {
+        "title": "Undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0/undead"
+      },
+      "effects.spellEffectsBySpellId/sunburst/sunburst:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sunburst/0/duration"
+      },
+      "effects.spellEffectsBySpellId/flaming-sphere/flaming-sphere:1": {
+        "title": "Flaming sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flaming-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flaming-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/flaming-sphere/flaming-sphere:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flaming-sphere/0/damage"
+      },
+      "effects.spellEffectsBySpellId/flaming-sphere/flaming-sphere:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flaming-sphere/0/save"
+      },
+      "effects.spellEffectsBySpellId/flaming-sphere/flaming-sphere:1/sphere": {
+        "title": "Sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flaming-sphere/0/sphere"
+      },
+      "effects.spellEffectsBySpellId/flaming-sphere/flaming-sphere:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flaming-sphere/0/duration"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1": {
+        "title": "Chaos hammer:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/source"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/damage"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/save"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/lawfulCreatures": {
+        "title": "Lawful creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/lawfulCreatures"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/lawfulCreatures/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/lawfulCreatures/damage"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/lawfulCreatures/lawfulOutsiders": {
+        "title": "Lawful outsiders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/lawfulCreatures/lawfulOutsiders"
+      },
+      "effects.spellEffectsBySpellId/chaos-hammer/chaos-hammer:1/neutralCreatures": {
+        "title": "Neutral creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chaos-hammer/0/neutralCreatures"
+      },
+      "effects.spellEffectsBySpellId/holy-sword/holy-sword:1": {
+        "title": "Holy sword:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-sword/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/holy-sword/0/source"
+      },
+      "effects.spellEffectsBySpellId/holy-sword/holy-sword:1/weapon": {
+        "title": "Weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-sword/0/weapon"
+      },
+      "effects.spellEffectsBySpellId/holy-sword/holy-sword:1/emitsAMagicCircleAgainstEvil": {
+        "title": "Emits amagic circle against evil",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-sword/0/emitsAMagicCircleAgainstEvil"
+      },
+      "effects.spellEffectsBySpellId/holy-sword/holy-sword:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/holy-sword/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sympathetic-vibration/sympathetic-vibration:1": {
+        "title": "Sympathetic vibration:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sympathetic-vibration/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sympathetic-vibration/0/source"
+      },
+      "effects.spellEffectsBySpellId/sympathetic-vibration/sympathetic-vibration:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sympathetic-vibration/0/damage"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1": {
+        "title": "Whirlwind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/whirlwind/0/source"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/cyclone": {
+        "title": "Cyclone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/cyclone"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/contact": {
+        "title": "Contact",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/contact"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/contact/largeOrSmaller": {
+        "title": "Large or smaller",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/contact/largeOrSmaller"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/contact/largeOrSmaller/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/contact/largeOrSmaller/save"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/contact/mediumOrSmallerFailedFirstSave": {
+        "title": "Medium or smaller failed first save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/contact/mediumOrSmallerFailedFirstSave"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/contact/mediumOrSmallerFailedFirstSave/secondSave": {
+        "title": "Second save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/contact/mediumOrSmallerFailedFirstSave/secondSave"
+      },
+      "effects.spellEffectsBySpellId/whirlwind/whirlwind:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whirlwind/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blade-barrier/blade-barrier:1": {
+        "title": "Blade barrier:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blade-barrier/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blade-barrier/0/source"
+      },
+      "effects.spellEffectsBySpellId/blade-barrier/blade-barrier:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blade-barrier/0/damage"
+      },
+      "effects.spellEffectsBySpellId/blade-barrier/blade-barrier:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blade-barrier/0/save"
+      },
+      "effects.spellEffectsBySpellId/blade-barrier/blade-barrier:1/providesCover": {
+        "title": "Provides cover",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blade-barrier/0/providesCover"
+      },
+      "effects.spellEffectsBySpellId/blade-barrier/blade-barrier:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blade-barrier/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1": {
+        "title": "Fire shield:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fire-shield/0/source"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1/attackerTakes": {
+        "title": "Attacker takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0/attackerTakes"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1/shieldChoice": {
+        "title": "Shield choice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0/shieldChoice"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1/shieldChoice/warm": {
+        "title": "Warm",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0/shieldChoice/warm"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1/shieldChoice/chill": {
+        "title": "Chill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0/shieldChoice/chill"
+      },
+      "effects.spellEffectsBySpellId/fire-shield/fire-shield:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-shield/0/duration"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1": {
+        "title": "Gust of wind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/source"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize": {
+        "title": "By size",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize/tinyOrSmallerOnGround": {
+        "title": "Tiny or smaller on ground",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize/tinyOrSmallerOnGround"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize/tinyOrSmallerFlying": {
+        "title": "Tiny or smaller flying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize/tinyOrSmallerFlying"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize/small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize/small"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize/medium": {
+        "title": "Medium",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize/medium"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/bySize/largeOrLarger": {
+        "title": "Large or larger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/bySize/largeOrLarger"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/flames": {
+        "title": "Flames",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/flames"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/save"
+      },
+      "effects.spellEffectsBySpellId/gust-of-wind/gust-of-wind:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gust-of-wind/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wind-wall/wind-wall:1": {
+        "title": "Wind wall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-wall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wind-wall/0/source"
+      },
+      "effects.spellEffectsBySpellId/wind-wall/wind-wall:1/grasp": {
+        "title": "Grasp",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-wall/0/grasp"
+      },
+      "effects.spellEffectsBySpellId/wind-wall/wind-wall:1/grasp/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-wall/0/grasp/save"
+      },
+      "effects.spellEffectsBySpellId/wind-wall/wind-wall:1/otherNormalRangedWeapons": {
+        "title": "Other normal ranged weapons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-wall/0/otherNormalRangedWeapons"
+      },
+      "effects.spellEffectsBySpellId/wind-wall/wind-wall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-wall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1": {
+        "title": "Wall of fire:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1/radiantDamage": {
+        "title": "Radiant damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/radiantDamage"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1/passingThrough": {
+        "title": "Passing through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/passingThrough"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1/coldExtinguishes": {
+        "title": "Cold extinguishes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/coldExtinguishes"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/wall-of-fire/wall-of-fire:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",
