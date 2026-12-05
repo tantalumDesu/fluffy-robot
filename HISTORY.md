@@ -666,3 +666,48 @@ verification of the present.
   (fail-closed — acquisition/training are DM rulings). `Unicorn [CG]` and
   `Unicorn, celestial charger` resolve (bracket strip + new alias) — frontier 186 → 188 of 208 (20
   left: vermin + girallon). Suite 1231 OK (10 mount tests added).
+
+## Mount-system audit: role flags, acquisition, paladin service, and the beast sheets (2026-12-05)
+
+With every mount-family sheet transcribed and wired, the mount system itself got the same treatment
+the summon system received: a dedicated coherence audit, `tools/mount_audit.py`, run over the
+organized core in the same fail-closed style as `srd_audit` — findings are questions, contradictions
+block (`--check` exits 1), and intended absences are recorded gaps with reasons that never rot
+silently. Nine checks cover the mount wiring end to end: role-flag coherence (paladin-mount implies
+mount; flagged creatures fully typed), acquisition coverage against the recorded DM-only set,
+purchase records vs the sheets' price prose, ruling deferral for sheet creatures without mount
+eligibility, the training policy (war stock trains combat-riding, riding stock riding, working stock
+— donkey, mule, ox — untrained; purchase never grants combat training), carrying-capacity typing vs
+the custody saddlebags rule, barding and saddle-family coverage, the paladin mount service, and a
+fail-closed sheet-number census re-deriving BAB, grapple, hp, and armor from each sheet's own
+progressions.
+
+The gate side grew first: `srd_audit` now also transcribes-audits `BEASTS OF BURDEN.txt` and
+`WAR MOUNTS.txt` (seven files total), behind the shared `pack_animals` name tuples. The warpony
+resolves through a mirror alias (`Pony, War`), the ox is recorded `SRD_ABSENT` (no mirror section;
+the sheet stands as transcribed, unverified), and the sheet-row CR decimals (0.17 vs 1/6, 0.5 vs
+1/2) joined the elision classes. The gate census reached 142 blocks with zero unmatched blocks, zero
+pending diffs, and zero value errors.
+
+The audit's first run raised eight contradictions; every one was adjudicated as an audit-expectation
+bug rather than a canon bug, and each adjudication is now pinned. The hippogriff egg and young
+purchase records sit on an improved-familiar option, not a catalog creature — the flagged-creature
+map now includes the standalone improved-familiar definitions, whose sheet prints carrying-capacity
+prose. The barding size-gap set gained `tiny` (hawk and owl are the only tiny mount-flagged
+creatures, and the barding table prices Medium and Large armor only — surfaced as recorded gap
+findings alongside small and huge). The paladin service's `hoursPerPaladinLevel` is 2, verified
+verbatim against the SRD mirror ("remains for 2 hours per paladin level"). The celestial charger's
+155 hp is the official document's own d10-average-up arithmetic (8x6 + 7x4.5 + 75) and sits in the
+census as a recorded document-verbatim exception. And the paladin-service check now reads the
+CREATURE ROLES.txt rows for their three semantics instead of demanding one flag shape: a `yes`
+paladin column is a default choice with no DM gate (the heavy warhorse and warpony, the SRD's
+"usually" mounts), `approval` demands DM approval (the light warhorse, and the ruling's unusual
+mounts), and a plain mount row gains the paladin path with both the approval flag and the
+advancement-review flag.
+
+Final state: `--check` exit 0, zero contradictions, 63 recorded gaps — 60 creatures whose sources
+print no carrying-capacity prose (the custody saddlebags rule keeps their bags empty, fail closed,
+until the DM states a load) plus the three barding size gaps. `tools/test_mount_audit.py` pins all
+of it in 17 tests: the committed batch's coherence, the census's fail-closed behavior under
+corrupted records, the roles-row approval semantics, the training policy, the ox's recorded absence,
+and the warpony's mirror alias. Suite 1248 OK.

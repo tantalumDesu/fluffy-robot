@@ -2590,3 +2590,23 @@ and Advancement/Space-Reach/Skills rows omitted where the detail lives in the sh
 matcher gained a comma-variant prefix pass so leveled-sample sub-names
 (`Celestial Charger, 7th-Level Cleric`) match their sheet name. The newly transcribed unicorn and
 celestial charger sheets matched the mirror's own lines except for those elision classes.
+
+#### The mount-system audit (2026-12-05)
+
+The mount system's internal coherence is now audited by `tools/mount_audit.py` (nine checks, fail
+closed) alongside the gate's cross-audit of all three mount-sheet files. Canon decisions the audit
+pins: the CREATURE ROLES.txt paladin column carries three meanings — `yes` is a default choice with
+no DM gate (warpony, heavy warhorse: the SRD's "usually" mounts), `approval` demands DM approval
+(light warhorse; the ruling's unusual mounts), and a plain mount row gains the paladin path with
+both `paladinMountRequiresApproval` and `paladinMountAdvancementNeedsReview`. The paladin service
+constants are verified against the SRD mirror: called once per day as a full-round action, remaining
+2 hours per paladin level, death lockout 30 days. The celestial charger's 155 hp is the official
+document's own arithmetic (d10 averages rounded up), recorded as a document-verbatim census
+exception. The hippogriff (egg, young, adult) participates through the improved-familiar registry —
+its sheet prints carrying-capacity prose, so it is the one improved-familiar mount outside the
+custody gap list. Working stock (donkey, mule, ox) is typed without training purposes; purchase
+never grants combat training. The ox sheet stands as transcribed but unverified (no mirror section —
+recorded `SRD_ABSENT`). Recorded gaps, 63 at audit time: 60 mount-flagged creatures whose sources
+print no carrying-capacity prose (custody keeps their saddlebags empty until the DM states a load)
+and the three barding size gaps (small, tiny, huge — the equipment table prices Medium and Large
+armor only).

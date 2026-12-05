@@ -7,6 +7,8 @@ FILE = 'BEASTS OF BURDEN.txt'
 UNUSUAL_MOUNT_NAMES = ('Griffon', 'Pegasus', 'Eagle, Giant', 'Owl, Giant',
                        'Giant Wasp', 'Monstrous Spider, Large', 'Unicorn',
                        'Celestial Charger')
+BEAST_NAMES = ('Donkey', 'Mule', 'Ox')
+WAR_MOUNT_NAMES = ('Warpony', 'Warhorse, Light', 'Warhorse, Heavy')
 SCORES = ('str', 'dex', 'con', 'int', 'wis', 'cha')
 
 
@@ -23,10 +25,8 @@ def beasts(lines, *, war_mounts=False, unusual_mounts=False):
     file = 'UNUSUAL MOUNTS.txt' if unusual_mounts else 'WAR MOUNTS.txt' if war_mounts else FILE
     mount = unusual_mounts or war_mounts
     text = lines(file)
-    names = ('Warpony', 'Warhorse, Light', 'Warhorse, Heavy') if war_mounts else (
-        'Donkey', 'Mule', 'Ox')
-    if unusual_mounts:
-        names = UNUSUAL_MOUNT_NAMES
+    names = (WAR_MOUNT_NAMES if war_mounts
+             else UNUSUAL_MOUNT_NAMES if unusual_mounts else BEAST_NAMES)
     headings = [text.index(name) for name in names]
     for start, end in zip(headings, headings[1:] + [len(text)]):
         name = text[start]

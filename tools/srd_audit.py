@@ -62,7 +62,7 @@ DEFAULT_MIRROR = os.environ.get('SRD_MIRROR', '/tmp/srd35')
 # The transcribed monster files the audit covers, in intake order. A new
 # Monster Manual file joins this list the moment it lands.
 FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt',
-         'UNUSUAL MOUNTS.txt')
+         'BEASTS OF BURDEN.txt', 'WAR MOUNTS.txt', 'UNUSUAL MOUNTS.txt')
 
 # Mirror paths whose headings feed the SRD block index.
 MIRROR_GLOBS = ('3.5 Compendium/Monsters/*.md', '3.5 Compendium/3.5 Monsters.md',
@@ -159,6 +159,15 @@ _SHEET_SA = ('the mount sheet folds the Special Attacks entries into its '
 _SHEET_ROWS = ('the mount sheet omits this row entirely (the detail lives in '
                'the sheet prose or is elided); the official line is recorded '
                'in the SRD source')
+_SHEET_AC_BREAKDOWN = ('the beast sheet records only the final Armor Class, '
+                       'touch, and flat-footed values; the official line also '
+                       'prints the size/Dex/natural bonus breakdown')
+_SHEET_ATTACKS = ('the BEASTS OF BURDEN preamble declares that working-stock '
+                  'stat blocks do not list combat attacks; the sheet elides '
+                  'them by design')
+_SHEET_CR_DECIMAL = ('the sheet renders the official Challenge Rating fraction '
+                     'as a decimal in its classification line (0.17 for 1/6, '
+                     '0.5 for 1/2); the war mounts\' whole CRs match exactly')
 
 _SHEET_AC_BLOCKS = ('griffon', 'pegasus', 'eagle-giant', 'owl-giant',
                     'giant-wasp', 'monstrous-spider-large', 'unicorn',
@@ -185,6 +194,30 @@ for _block in ('griffon', 'pegasus', 'eagle-giant', 'owl-giant', 'giant-wasp'):
 EXPECTED_DIFFS[('griffon', 'Feats')] = (
     'the sheet lists Weapon Focus without its (bite) specificity; the '
     'official line names Weapon Focus (bite) — the sheet elides it')
+
+# The beast-of-burden and war-mount sheets (BEASTS OF BURDEN.txt, WAR
+# MOUNTS.txt): same elision classes, no value errors — every number the
+# sheets carry matches the official line.
+for _block in ('mule', 'warpony', 'warhorse-light', 'warhorse-heavy'):
+    EXPECTED_DIFFS[(_block, 'Armor Class')] = _SHEET_AC_BREAKDOWN
+for _block in ('donkey', 'mule'):
+    for _label in ('Attack', 'Full Attack'):
+        EXPECTED_DIFFS[(_block, _label)] = _SHEET_ATTACKS
+for _block, _cr in (('donkey', '0.17'), ('warpony', '0.5')):
+    assert EXPECTED_DIFFS.get((_block, 'Challenge Rating')) is None
+    EXPECTED_DIFFS[(_block, 'Challenge Rating')] = _SHEET_CR_DECIMAL
+for _block in ('warpony', 'warhorse-light', 'warhorse-heavy'):
+    EXPECTED_DIFFS[(_block, 'Environment')] = _SHEET_ENV
+for _block in ('donkey', 'mule', 'warpony', 'warhorse-light', 'warhorse-heavy'):
+    EXPECTED_DIFFS[(_block, 'Speed')] = _SHEET_SPEED
+for _block, _labels in (
+        ('donkey', ('Armor Class', 'Base Attack/Grapple', 'Skills',
+                    'Space/Reach', 'Organization', 'Environment')),
+        ('warpony', ('Skills', 'Space/Reach')),
+        ('warhorse-light', ('Skills', 'Space/Reach')),
+        ('warhorse-heavy', ('Skills', 'Space/Reach'))):
+    for _label in _labels:
+        EXPECTED_DIFFS[(_block, _label)] = _SHEET_ROWS
 
 # Labels that appear in the corpus but not in this mirror's rendering, as a
 # layout class. Each was adjudicated across the corpus: the RST name rows
@@ -553,9 +586,20 @@ def diff_block(theirs, mine):
     return diffs
 
 
-# The DM's mount-sheet files: the unusual mounts (UNUSUAL MOUNTS.txt) use a
-# label + indented-value sheet format, not the tab-label statblock layout.
-MOUNT_SHEET_FILES = ('UNUSUAL MOUNTS.txt',)
+# The DM's mount-sheet files: label + indented-value sheet format, not the
+# tab-label statblock layout. The name lists are the complete ordered sheet
+# sets (shared with the block slicer in pack_animals), so a sheet runs to the
+# next sheet's heading. Some sheets carry an alias the mirror prints instead
+# (the SRD calls the warpony 'Pony, War').
+MOUNT_SHEET_FILES = ('BEASTS OF BURDEN.txt', 'WAR MOUNTS.txt', 'UNUSUAL MOUNTS.txt')
+
+MOUNT_SHEET_NAMES = {
+    'BEASTS OF BURDEN.txt': pack_animals.BEAST_NAMES,
+    'WAR MOUNTS.txt': pack_animals.WAR_MOUNT_NAMES,
+    'UNUSUAL MOUNTS.txt': pack_animals.UNUSUAL_MOUNT_NAMES,
+}
+
+MOUNT_SHEET_ALIASES = {'Warpony': 'Pony, War'}
 
 _MOUNT_VALUE_LABELS = {
     'Speed': 'Speed', 'Hit Dice': 'Hit Dice', 'Initiative': 'Initiative',
@@ -583,13 +627,19 @@ def mount_sheet_blocks(file_name):
     then label lines with indented values, and name-list sections
     (Special Abilities, Feats) of unindented lines."""
     lines = Path(file_name).read_text(encoding='utf-8').splitlines()
-    names = pack_animals.UNUSUAL_MOUNT_NAMES
+    names = MOUNT_SHEET_NAMES[file_name]
     headings = [lines.index(name) for name in names]
     blocks = {}
     for start, end in zip(headings, headings[1:] + [len(lines)]):
         name = lines[start]
         raw = lines[start:end]
         fields = {'Size/Type': raw[2].split('—')[0].strip()}
+        # Sheets that carry no Challenge Rating row print it in the
+        # classification line instead ('Medium Animal — CR 0.17'); the
+        # unusual mounts carry a full row, which overrides this fallback.
+        cr = re.search(r'— CR (\S+)', raw[2])
+        if cr:
+            fields['Challenge Rating'] = cr[1]
         abilities = {}
         i = 0
         while i < len(raw):
@@ -632,7 +682,7 @@ def mount_sheet_blocks(file_name):
             # line does not.
             fields['Speed'] = re.sub(r'^Land\s+', '', speed)
         blocks[re.sub(r'[^a-z]+', '-', name.lower())] = dict(
-            name=name, alternateName=None, fields=fields)
+            name=name, alternateName=MOUNT_SHEET_ALIASES.get(name), fields=fields)
     return blocks
 
 
@@ -664,6 +714,10 @@ def corpus_blocks(file_name):
 SRD_ABSENT = {
     'crysmal': 'not SRD 3.5 (Complete-family supplement creature); no SRD '
                'section exists to diff against',
+    'ox': 'no Ox section exists in the SRD mirror (the 3.5 SRD carries no ox '
+          'statblock; the mule sheet cites d20srd as its source, the ox sheet '
+          'cites none) — the sheet numbers stand as transcribed, unverified '
+          'by the gate',
 }
 
 # Rank words the transcription may hoist to the front ('Greater Earth
