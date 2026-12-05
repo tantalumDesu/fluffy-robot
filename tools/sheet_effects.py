@@ -3948,6 +3948,264 @@ def catalogs(spells, feats, skills):
                     '1 cu. ft./level',
         saveType='will', saveMode='negates', saveAppliesToObjects=True,
         spellResistance=True)])
+    # The object/cantrip utilities: the conjurer's pocket toolkit (mage hand,
+    # open/close, the mending/make-whole repair pair), the writing utilities
+    # (erase, secret page), the rope pair (animate rope, rope trick's
+    # extradimensional pocket), the mass movers and makers (animate objects,
+    # fabricate, shrink item), and the messaging pair (message,
+    # whispering wind). Canon: SPELLBOOK.txt.
+    spell('animate-objects', [dict(
+        operation='animate-objects', applicationMode='adjudicate',
+        animatedObjects=dict(
+            immediatelyAttackYourInitialDesignation=True,
+            anyNonmagicalMaterial=True),
+        capacity=dict(oneSmallOrSmallerObjectPerCasterLevel=True,
+                      mediumCountsAsTwo=True, largeCountsAsFour=True,
+                      hugeCountsAsEight=True, gargantuanCountsAsSixteen=True,
+                      colossalCountsAsThirtyTwo=True),
+        retarget=dict(action='move action', asIfDirectingAnActiveSpell=True),
+        cannotAnimateObjectsCarriedOrWornByACreature=True,
+        permanency=True)])
+    spell('animate-rope', [dict(
+        operation='animate-rope', applicationMode='adjudicate',
+        animates='a nonliving ropelike object',
+        lengthLimit='50 ft. + 5 ft./level at a 1-inch diameter',
+        lengthAdjustment=dict(
+            reduceBy50PercentForEachAdditionalInchOfThickness=True,
+            increaseBy50PercentForEachDiameterHalving=True),
+        commands=['coil (form a neat, coiled stack)', 'coil and knot',
+                  'loop', 'loop and knot', 'tie and knot',
+                  'the opposites of all of the above (uncoil, and so forth)'],
+        oneCommandEachRound=dict(action='move action',
+                                 asIfDirectingAnActiveSpell=True),
+        enwrap=dict(onlyWithin1FtOfTheRope=True, doesNotSnakeOutward=True,
+                    thrownNearTheIntendedTarget=True,
+                    viaRangedTouchAttack=dict(rangeIncrementFt=10)),
+        typicalOneInchHempenRope=dict(hitPoints=2, armorClass=10,
+                                      strengthCheckToBurstDc=23),
+        ropeDoesNotDealDamage=True,
+        uses=dict(tripLine=True,
+                  entangle=dict(singleOpponent=True,
+                                onFailedReflexSave=True)),
+        boundSpellcaster=dict(castRequiresConcentrationCheckDc=15),
+        entangledCreatureSlipsFree=dict(escapeArtistCheckDc=20),
+        ropeAndKnotsAreNotMagical=True,
+        useRopeBonus=2,
+        cannotAnimateObjectsCarriedOrWornByACreature=True)])
+    spell('erase', [dict(
+        operation='erase', applicationMode='adjudicate',
+        removes='writings of either magical or mundane nature, from a scroll '
+                'or from one or two pages of paper, parchment, or similar '
+                'surfaces',
+        canRemove=['explosive runes', 'glyph of warding', 'sepia snake sigil',
+                   'arcane mark'],
+        cannotRemove=['illusory script', 'symbol spells'],
+        nonmagicalWriting=dict(
+            automaticallyErased=dict(ifYouTouchIt=True,
+                                     noOneElseIsHoldingIt=True),
+            otherwise=dict(chanceOfErasing='90%')),
+        magicalWriting=dict(mustBeTouchedToBeErased=True,
+                            casterLevelCheck=dict(formula='1d20 + caster level',
+                                                  dc=15,
+                                                  natural1Or2AlwaysFails=True),
+                            failingOn=['explosive runes', 'glyph of warding',
+                                       'sepia snake sigil'],
+                            failureActivatesThatWritingInstead=True),
+        savingThrowSeeText=True, proseDefinesNoSavingThrow=True)])
+    spell('fabricate', [dict(
+        operation='fabricate', applicationMode='adjudicate',
+        converts='material of one sort into a product that is of the same '
+                 'material',
+        cannot=dict(createCreaturesOrMagicItems=True,
+                    transmuteCreaturesOrMagicItems=True),
+        qualityCommensurateWithTheMaterialUsed=True,
+        minerals=dict(cubicFtPerLevel=1, insteadOfCubicFtPerLevel=10),
+        craftsmanship=dict(highDegreeRequiresAnAppropriateCraftCheck=True),
+        castingTime='1 round per 10 cu. ft. (or 1 cu. ft. of mineral) of '
+                    'material affected',
+        material='the original material, costing the same as the raw '
+                 'materials required to craft the item')])
+    spell('knock', [dict(
+        operation='knock', applicationMode='adjudicate',
+        opens=dict(stuck=True, barred=True, locked=True, held=True,
+                   arcaneLocked=True,
+                   secretDoors=True,
+                   lockedOrTrickOpeningBoxesOrChests=True,
+                   loosensWeldsShacklesOrChains=dict(
+                       providedTheyServeToHoldClosuresShut=True)),
+        arcaneLockedDoor=dict(doesNotRemoveTheLock=True,
+                              suspendsItsFunctioningFor='10 minutes'),
+        inAllOtherCases=dict(doesNotRelockOrRestickOnItsOwn=True),
+        doesNot=dict(raiseBarredGatesOrSimilarImpediments=True,
+                     affectRopesVinesAndTheLike=True),
+        limitedByTheArea=True,
+        undoesUpToTwoMeansOfPreventingEgressPerCasting=True)])
+    spell('mage-hand', [dict(
+        operation='mage-hand', applicationMode='adjudicate',
+        targetRange='one nonmagical, unattended object weighing up to 5 lb.',
+        pointYourFingerAndLift=True, moveItAtWillFromADistance=True,
+        propel=dict(action='move action', upToFt=15, anyDirection=True),
+        spellEndsIfTheDistanceEverExceedsTheSpellsRange=True)],
+        duration={'kind': 'concentration'})
+    spell('make-whole', [dict(
+        operation='make-whole', applicationMode='adjudicate',
+        completelyRepairs=dict(anySubstance=True, multipleBreaks=True,
+                               asStrongAsNew=True),
+        sharedMendingIntroNote='the printed block repeats the mending prose '
+                               '(small breaks, one-break welds, rejoined '
+                               'ceramic/wood/leather) before the override '
+                               'paragraph \u2014 the override is make '
+                               'whole\u2019s operative text',
+        doesNotRestoreTheMagicalAbilitiesOfABrokenMagicItem=True,
+        cannotMendBrokenMagicRodsStaffsOrWands=True,
+        doesNotRepairItems=dict(warped=True, burned=True, disintegrated=True,
+                                groundToPowder=True, melted=True,
+                                vaporized=True),
+        doesNotAffectCreaturesIncludingConstructs=True,
+        targetRange='one object of up to 10 cu. ft./level',
+        saveType='will', saveMode='negates', harmless=True,
+        saveAppliesToObjects=True, spellResistance=True)])
+    spell('mending', [dict(
+        operation='mending', applicationMode='adjudicate',
+        repairsSmallBreaksOrTears=True,
+        doesNotRepairWarps=dict(suchAsMightBeCausedByAWarpWoodSpell=True),
+        weldsBrokenMetallicObjects=dict(
+            examples=['a ring', 'a chain link', 'a medallion',
+                      'a slender dagger'],
+            providingButOneBreakExists=True),
+        ceramicOrWoodenObjectsWithMultipleBreaks=dict(
+            invisiblyRejoined=True, asStrongAsNew=True),
+        leatherHoleCompletelyHealedOver=True,
+        canRepairAMagicItem=dict(butTheItemsMagicalAbilitiesAreNotRestored=True),
+        cannot=dict(mendBrokenMagicRodsStaffsOrWands=True,
+                    affectCreaturesIncludingConstructs=True),
+        targetRange='one object of up to 1 lb.',
+        saveType='will', saveMode='negates', harmless=True,
+        saveAppliesToObjects=True, spellResistance=True)])
+    spell('message', [dict(
+        operation='message', applicationMode='adjudicate',
+        whisperMessagesAndReceiveWhisperedReplies=True,
+        littleChanceOfBeingOverheard=True,
+        pointYourFingerAtEachCreatureYouWantToReceiveTheMessage=True,
+        audibleToAllTargetedCreaturesInRange=True,
+        blockedBy=['magical silence', '1 foot of stone',
+                   '1 inch of common metal (or a thin sheet of lead)',
+                   '3 feet of wood or dirt'],
+        needNotTravelInAStraightLine=dict(
+            circumventsABarrierIfThereIsAnOpenPath=True,
+            pathsEntireLengthLiesWithinTheSpellsRange=True),
+        recipientsCanWhisperAReply=True,
+        transmitsSoundNotMeaning=True, doesntTranscendLanguageBarriers=True,
+        mustMouthTheWordsAndWhisper=dict(
+            observersMayReadYourLips=True),
+        focus='a short piece of copper wire')])
+    spell('open-close', [dict(
+        operation='open-close', applicationMode='adjudicate',
+        opensOrCloses=dict(yourChoice=True,
+                           things=['a door', 'a chest', 'a box', 'a window',
+                                   'a bag', 'a pouch', 'a bottle', 'a barrel',
+                                   'other containers']),
+        failsIfAnythingResists=dict(examples=['a bar on a door',
+                                              'a lock on a chest']),
+        weightLimitPounds=30,
+        enormousCreatureSizedObjectsMayBeBeyondItsAbility=True,
+        focus='a brass key',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('rope-trick', [dict(
+        operation='rope-trick', applicationMode='adjudicate',
+        rope='one touched piece of rope from 5 ft. to 30 ft. long',
+        oneEndRisesUntilTheRopeHangsPerpendicular=True,
+        upperEndFastenedTo=dict(
+            anExtradimensionalSpace=True,
+            outsideTheMultiverseOfExtradimensionalSpaces=True),
+        creaturesHidden=True,
+        beyondTheReachOfSpellsIncludingDivinations=dict(
+            unlessThoseSpellsWorkAcrossPlanes=True),
+        spaceHolds=dict(upToEightCreaturesOfAnySize=True,
+                        aPulledUpRopeCountsAsOneOfTheEight=True),
+        ropeSupports=dict(pounds=16000,
+                          greaterWeightCanPullTheRopeFree=True),
+        spellsCannotBeCastAcrossTheExtradimensionalInterface=True,
+        areaEffectsCannotCrossIt=True,
+        seeOut=dict(through='a 3-ft.-by-5-ft. window centered on the rope',
+                    windowPresentOnTheMaterialPlane=True, invisible=True,
+                    evenCreaturesThatCanSeeTheWindowCantSeeThroughIt=True),
+        everythingInsideDropsOutWhenTheSpellEnds=True,
+        onePersonClimbsAtATime=True,
+        reachingANormalPlace=dict(
+            possibleIfClimbersDoNotClimbAllTheWayToTheSpace=True),
+        hazardNote='it is hazardous to create an extradimensional space '
+                   'within an existing extradimensional space, or to take an '
+                   'extradimensional space into an existing one',
+        material='powdered corn extract and a twisted loop of parchment')])
+    spell('sculpt-sound', [dict(
+        operation='sculpt-sound', applicationMode='adjudicate',
+        changes=dict(createSoundsWhereNoneExist=True, deadenSounds=True,
+                     transformSoundsIntoOtherSounds=True),
+        allAffectedCreaturesOrObjectsTransmutedInTheSameWay=True,
+        onceTheTransmutationIsMadeYouCannotChangeIt=True,
+        canChangeQualitiesBut=dict(cannotCreateWordsYouAreUnfamiliarWith=True),
+        dramaticallyChangedVoice=dict(
+            spellcasterCannotCastVerbalComponentSpells=True),
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('secret-page', [dict(
+        operation='secret-page', applicationMode='adjudicate',
+        altersAPage=dict(contentsAppearToBeSomethingEntirelyDifferent=True,
+                         spellTextCanBeChangedToShowEvenAnotherSpell=True),
+        explosiveRunesOrSepiaSnakeSigilCanBeCastUponIt=True,
+        comprehendLanguagesAloneCannotRevealTheContents=True,
+        reveal=dict(bySpeakingASpecialWord=True,
+                    thenPeruseTheActualPage=True,
+                    returnItToSecretPageFormAtWill=True,
+                    doubleRepetitionOfTheWordRemovesTheSpell=True),
+        detectMagic=dict(revealsDimMagicOnly=True,
+                         doesNotRevealTheTrueContents=True),
+        trueSeeing=dict(revealsThePresenceOfTheHiddenMaterial=True,
+                        notTheContentsUnlessCombinedWithComprehendLanguages=True),
+        canBeDispelled=True,
+        hiddenWritingsDestroyedByAnEraseSpell=True,
+        material='powdered herring scales and will-o\u2019-wisp essence')])
+    spell('shrink-item', [dict(
+        operation='shrink-item', applicationMode='adjudicate',
+        shrinks=dict(oneNonmagicalItemWithinTheSizeLimit=True,
+                     toOneSixteenthNormalSizeInEachDimension=True,
+                     aboutOneFourThousandthOriginalVolumeAndMass=True,
+                     reducesSizeByFourCategories=True),
+        optionalClothlikeComposition=True,
+        restore=dict(tossingOntoAnySolidSurface=True,
+                     wordOfCommandFromTheOriginalCaster=True,
+                     endsTheSpell=True),
+        evenABurningFireAndItsFuelCanBeShrunk=True,
+        permanency=dict(shrunkAndExpandedIndefinitely=True,
+                        onlyByTheOriginalCaster=True),
+        durationSeeTextNote='one day/level; the see text is the '
+                            'restore-ends-spell clause and the permanency '
+                            'option',
+        targetRange='one touched object of up to 2 cu. ft./level',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)],
+        duration={'unit': 'day', 'perCasterLevel': 1})
+    spell('whispering-wind', [dict(
+        operation='whispering-wind', applicationMode='adjudicate',
+        sends='a message or sound on the wind to a designated spot within '
+              'range that is familiar to you, provided it can find a way',
+        gentleAndUnnoticedAsAZephyrUntilItReachesTheLocation=True,
+        deliversWhisperQuietMessage=True,
+        deliveredRegardlessOfWhetherAnyoneIsPresent=True,
+        theWindThenDissipates=True,
+        payload=dict(upToTwentyFiveWords=True,
+                     otherSoundsFor=dict(rounds=1),
+                     orAMereFaintStirringOfTheAir=True),
+        speed=dict(asSlowAs='1 mile per hour',
+                   asQuicklyAs='1 mile per 10 minutes'),
+        atTheObjective=dict(swirlsAndRemainsUntilTheMessageIsDelivered=True),
+        cannot=dict(speakVerbalComponents=True, useCommandWords=True,
+                    activateMagicalEffects=True),
+        area='a 10-ft.-radius spread')],
+        duration={'unit': 'hour', 'perCasterLevel': 1, 'noMoreThan': True,
+                  'untilDischarged': 'the destination is reached'})
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

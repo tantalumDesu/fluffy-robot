@@ -2941,3 +2941,41 @@ extinguishing, the +15-capped dispel check, 15d6-capped fire-elemental damage, t
 immune magic-item targeting), and giant vermin (the CL-to-size ladder Medium through Colossal,
 simple commands only). Transmutation's remainder: the object-transmutation utilities, the
 telekinesis family, and the rest of the buffs.
+
+#### Transmutation continues: the object/cantrip utilities (2026-12-05)
+
+Fifteen spells. The pocket toolkit: mage hand (5-lb. unattended telekinesis, move-action 15-foot
+propulsion, range-exceeded ending, the school's first concentration-kind duration riding as
+{'kind': 'concentration'}) and open/close (the 30-pound cap, the anything-resists failure, the
+brass key). The repair pair: mending's full text (small breaks, the one-break weld list, rejoined
+ceramic/wood/leather, magic items repaired but not restored, no rods/staffs/wands, no creatures
+including constructs) and make whole — whose printed block repeats the mending prose before an
+override paragraph that removes the small-breaks and one-break limits entirely (any substance,
+multiple breaks, as strong as new); the override transcribed as operative with the borrowed-intro
+structure noted in the row. The writing utilities: erase (the removable list vs illusory script
+and symbol spells, the 90% unheld nonmagical chance, the DC 15 caster-level check with the
+natural-1-or-2 always-fail clause and the activate-instead failure on explosive runes/glyph/sepia
+snake sigil — the registry's "See text" saving throw carries a prose-defines-no-save note) and
+secret page (the special-word reveal with at-will re-hiding and double-repetition removal,
+detect magic's dim-magic-only, true seeing's presence-not-contents unless combined with
+comprehend languages, the erase vulnerability). The rope pair: animate rope (the 50-ft.+5/level
+length with the thickness/diameter adjustments, the six-command vocabulary at one move-action
+command per round, the 1-foot enwrap radius via ranged touch, the 2-HP/AC-10/DC-23-burst hempen
+statistics, the bound-spellcaster DC 15 Concentration check, the +2 Use Rope bonus) and rope
+trick (the extradimensional space outside the multiverse of extradimensional spaces, the
+eight-creature cap with the rope-counts-as-one rule, 16,000-pound support, the invisible
+see-only-out window, the interface blocks spells and area effects, the everything-drops-out
+ending, the nesting hazard note). The movers and makers: animate objects (one Small/CL with the
+five-step equivalence ladder, permanency), fabricate (same-material conversion, minerals at
+one-tenth volume, the Craft-check clause, casting time 1 round per 10 cu. ft.), and shrink item
+(1/16 per dimension ≈ 1/4,000 volume/mass, four size categories, the clothlike option, the
+toss-or-command restore that ends the spell, shrinking even burning fire, the permanency
+caster-only clause; the registry's manual "One day/level; see text" rode as an explicit
+day/level dict). The messaging pair: message (the four-item barrier list, the non-straight
+open-path circumvention, sound-not-meaning, the lip-reading note, copper-wire focus) and
+whispering wind (delivery-whether-or-not-anyone-listens, the 25-word/1-round-sounds/faint-stirring
+payload options, the 1-mph to 1-mile-per-10-minutes speed band, the swirl-and-wait delivery, the
+no-verbal-components rule shared with magic mouth; the registry's manual "No more than 1
+hour/level or until discharged" rode as an explicit hour/level dict with noMoreThan and
+untilDischarged flags). Transmutation's remainder: the stone/earth/metal family and the misc
+tail.

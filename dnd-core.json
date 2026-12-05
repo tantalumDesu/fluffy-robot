@@ -187197,6 +187197,631 @@
           }
         }
       ],
+      "animate-objects": [
+        {
+          "operation": "animate-objects",
+          "applicationMode": "adjudicate",
+          "animatedObjects": {
+            "immediatelyAttackYourInitialDesignation": true,
+            "anyNonmagicalMaterial": true
+          },
+          "capacity": {
+            "oneSmallOrSmallerObjectPerCasterLevel": true,
+            "mediumCountsAsTwo": true,
+            "largeCountsAsFour": true,
+            "hugeCountsAsEight": true,
+            "gargantuanCountsAsSixteen": true,
+            "colossalCountsAsThirtyTwo": true
+          },
+          "retarget": {
+            "action": "move action",
+            "asIfDirectingAnActiveSpell": true
+          },
+          "cannotAnimateObjectsCarriedOrWornByACreature": true,
+          "permanency": true,
+          "id": "animate-objects:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animate Objects"
+          }
+        }
+      ],
+      "animate-rope": [
+        {
+          "operation": "animate-rope",
+          "applicationMode": "adjudicate",
+          "animates": "a nonliving ropelike object",
+          "lengthLimit": "50 ft. + 5 ft./level at a 1-inch diameter",
+          "lengthAdjustment": {
+            "reduceBy50PercentForEachAdditionalInchOfThickness": true,
+            "increaseBy50PercentForEachDiameterHalving": true
+          },
+          "commands": [
+            "coil (form a neat, coiled stack)",
+            "coil and knot",
+            "loop",
+            "loop and knot",
+            "tie and knot",
+            "the opposites of all of the above (uncoil, and so forth)"
+          ],
+          "oneCommandEachRound": {
+            "action": "move action",
+            "asIfDirectingAnActiveSpell": true
+          },
+          "enwrap": {
+            "onlyWithin1FtOfTheRope": true,
+            "doesNotSnakeOutward": true,
+            "thrownNearTheIntendedTarget": true,
+            "viaRangedTouchAttack": {
+              "rangeIncrementFt": 10
+            }
+          },
+          "typicalOneInchHempenRope": {
+            "hitPoints": 2,
+            "armorClass": 10,
+            "strengthCheckToBurstDc": 23
+          },
+          "ropeDoesNotDealDamage": true,
+          "uses": {
+            "tripLine": true,
+            "entangle": {
+              "singleOpponent": true,
+              "onFailedReflexSave": true
+            }
+          },
+          "boundSpellcaster": {
+            "castRequiresConcentrationCheckDc": 15
+          },
+          "entangledCreatureSlipsFree": {
+            "escapeArtistCheckDc": 20
+          },
+          "ropeAndKnotsAreNotMagical": true,
+          "useRopeBonus": 2,
+          "cannotAnimateObjectsCarriedOrWornByACreature": true,
+          "id": "animate-rope:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animate Rope"
+          }
+        }
+      ],
+      "erase": [
+        {
+          "operation": "erase",
+          "applicationMode": "adjudicate",
+          "removes": "writings of either magical or mundane nature, from a scroll or from one or two pages of paper, parchment, or similar surfaces",
+          "canRemove": [
+            "explosive runes",
+            "glyph of warding",
+            "sepia snake sigil",
+            "arcane mark"
+          ],
+          "cannotRemove": [
+            "illusory script",
+            "symbol spells"
+          ],
+          "nonmagicalWriting": {
+            "automaticallyErased": {
+              "ifYouTouchIt": true,
+              "noOneElseIsHoldingIt": true
+            },
+            "otherwise": {
+              "chanceOfErasing": "90%"
+            }
+          },
+          "magicalWriting": {
+            "mustBeTouchedToBeErased": true,
+            "casterLevelCheck": {
+              "formula": "1d20 + caster level",
+              "dc": 15,
+              "natural1Or2AlwaysFails": true
+            },
+            "failingOn": [
+              "explosive runes",
+              "glyph of warding",
+              "sepia snake sigil"
+            ],
+            "failureActivatesThatWritingInstead": true
+          },
+          "savingThrowSeeText": true,
+          "proseDefinesNoSavingThrow": true,
+          "id": "erase:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Erase"
+          }
+        }
+      ],
+      "fabricate": [
+        {
+          "operation": "fabricate",
+          "applicationMode": "adjudicate",
+          "converts": "material of one sort into a product that is of the same material",
+          "cannot": {
+            "createCreaturesOrMagicItems": true,
+            "transmuteCreaturesOrMagicItems": true
+          },
+          "qualityCommensurateWithTheMaterialUsed": true,
+          "minerals": {
+            "cubicFtPerLevel": 1,
+            "insteadOfCubicFtPerLevel": 10
+          },
+          "craftsmanship": {
+            "highDegreeRequiresAnAppropriateCraftCheck": true
+          },
+          "castingTime": "1 round per 10 cu. ft. (or 1 cu. ft. of mineral) of material affected",
+          "material": "the original material, costing the same as the raw materials required to craft the item",
+          "id": "fabricate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fabricate"
+          }
+        }
+      ],
+      "knock": [
+        {
+          "operation": "knock",
+          "applicationMode": "adjudicate",
+          "opens": {
+            "stuck": true,
+            "barred": true,
+            "locked": true,
+            "held": true,
+            "arcaneLocked": true,
+            "secretDoors": true,
+            "lockedOrTrickOpeningBoxesOrChests": true,
+            "loosensWeldsShacklesOrChains": {
+              "providedTheyServeToHoldClosuresShut": true
+            }
+          },
+          "arcaneLockedDoor": {
+            "doesNotRemoveTheLock": true,
+            "suspendsItsFunctioningFor": "10 minutes"
+          },
+          "inAllOtherCases": {
+            "doesNotRelockOrRestickOnItsOwn": true
+          },
+          "doesNot": {
+            "raiseBarredGatesOrSimilarImpediments": true,
+            "affectRopesVinesAndTheLike": true
+          },
+          "limitedByTheArea": true,
+          "undoesUpToTwoMeansOfPreventingEgressPerCasting": true,
+          "id": "knock:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Knock"
+          }
+        }
+      ],
+      "mage-hand": [
+        {
+          "operation": "mage-hand",
+          "applicationMode": "adjudicate",
+          "targetRange": "one nonmagical, unattended object weighing up to 5 lb.",
+          "pointYourFingerAndLift": true,
+          "moveItAtWillFromADistance": true,
+          "propel": {
+            "action": "move action",
+            "upToFt": 15,
+            "anyDirection": true
+          },
+          "spellEndsIfTheDistanceEverExceedsTheSpellsRange": true,
+          "id": "mage-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "concentration"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mage Hand"
+          }
+        }
+      ],
+      "make-whole": [
+        {
+          "operation": "make-whole",
+          "applicationMode": "adjudicate",
+          "completelyRepairs": {
+            "anySubstance": true,
+            "multipleBreaks": true,
+            "asStrongAsNew": true
+          },
+          "sharedMendingIntroNote": "the printed block repeats the mending prose (small breaks, one-break welds, rejoined ceramic/wood/leather) before the override paragraph — the override is make whole’s operative text",
+          "doesNotRestoreTheMagicalAbilitiesOfABrokenMagicItem": true,
+          "cannotMendBrokenMagicRodsStaffsOrWands": true,
+          "doesNotRepairItems": {
+            "warped": true,
+            "burned": true,
+            "disintegrated": true,
+            "groundToPowder": true,
+            "melted": true,
+            "vaporized": true
+          },
+          "doesNotAffectCreaturesIncludingConstructs": true,
+          "targetRange": "one object of up to 10 cu. ft./level",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "make-whole:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Make Whole"
+          }
+        }
+      ],
+      "mending": [
+        {
+          "operation": "mending",
+          "applicationMode": "adjudicate",
+          "repairsSmallBreaksOrTears": true,
+          "doesNotRepairWarps": {
+            "suchAsMightBeCausedByAWarpWoodSpell": true
+          },
+          "weldsBrokenMetallicObjects": {
+            "examples": [
+              "a ring",
+              "a chain link",
+              "a medallion",
+              "a slender dagger"
+            ],
+            "providingButOneBreakExists": true
+          },
+          "ceramicOrWoodenObjectsWithMultipleBreaks": {
+            "invisiblyRejoined": true,
+            "asStrongAsNew": true
+          },
+          "leatherHoleCompletelyHealedOver": true,
+          "canRepairAMagicItem": {
+            "butTheItemsMagicalAbilitiesAreNotRestored": true
+          },
+          "cannot": {
+            "mendBrokenMagicRodsStaffsOrWands": true,
+            "affectCreaturesIncludingConstructs": true
+          },
+          "targetRange": "one object of up to 1 lb.",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "mending:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mending"
+          }
+        }
+      ],
+      "message": [
+        {
+          "operation": "message",
+          "applicationMode": "adjudicate",
+          "whisperMessagesAndReceiveWhisperedReplies": true,
+          "littleChanceOfBeingOverheard": true,
+          "pointYourFingerAtEachCreatureYouWantToReceiveTheMessage": true,
+          "audibleToAllTargetedCreaturesInRange": true,
+          "blockedBy": [
+            "magical silence",
+            "1 foot of stone",
+            "1 inch of common metal (or a thin sheet of lead)",
+            "3 feet of wood or dirt"
+          ],
+          "needNotTravelInAStraightLine": {
+            "circumventsABarrierIfThereIsAnOpenPath": true,
+            "pathsEntireLengthLiesWithinTheSpellsRange": true
+          },
+          "recipientsCanWhisperAReply": true,
+          "transmitsSoundNotMeaning": true,
+          "doesntTranscendLanguageBarriers": true,
+          "mustMouthTheWordsAndWhisper": {
+            "observersMayReadYourLips": true
+          },
+          "focus": "a short piece of copper wire",
+          "id": "message:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Message"
+          }
+        }
+      ],
+      "open-close": [
+        {
+          "operation": "open-close",
+          "applicationMode": "adjudicate",
+          "opensOrCloses": {
+            "yourChoice": true,
+            "things": [
+              "a door",
+              "a chest",
+              "a box",
+              "a window",
+              "a bag",
+              "a pouch",
+              "a bottle",
+              "a barrel",
+              "other containers"
+            ]
+          },
+          "failsIfAnythingResists": {
+            "examples": [
+              "a bar on a door",
+              "a lock on a chest"
+            ]
+          },
+          "weightLimitPounds": 30,
+          "enormousCreatureSizedObjectsMayBeBeyondItsAbility": true,
+          "focus": "a brass key",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "open-close:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Open/Close"
+          }
+        }
+      ],
+      "rope-trick": [
+        {
+          "operation": "rope-trick",
+          "applicationMode": "adjudicate",
+          "rope": "one touched piece of rope from 5 ft. to 30 ft. long",
+          "oneEndRisesUntilTheRopeHangsPerpendicular": true,
+          "upperEndFastenedTo": {
+            "anExtradimensionalSpace": true,
+            "outsideTheMultiverseOfExtradimensionalSpaces": true
+          },
+          "creaturesHidden": true,
+          "beyondTheReachOfSpellsIncludingDivinations": {
+            "unlessThoseSpellsWorkAcrossPlanes": true
+          },
+          "spaceHolds": {
+            "upToEightCreaturesOfAnySize": true,
+            "aPulledUpRopeCountsAsOneOfTheEight": true
+          },
+          "ropeSupports": {
+            "pounds": 16000,
+            "greaterWeightCanPullTheRopeFree": true
+          },
+          "spellsCannotBeCastAcrossTheExtradimensionalInterface": true,
+          "areaEffectsCannotCrossIt": true,
+          "seeOut": {
+            "through": "a 3-ft.-by-5-ft. window centered on the rope",
+            "windowPresentOnTheMaterialPlane": true,
+            "invisible": true,
+            "evenCreaturesThatCanSeeTheWindowCantSeeThroughIt": true
+          },
+          "everythingInsideDropsOutWhenTheSpellEnds": true,
+          "onePersonClimbsAtATime": true,
+          "reachingANormalPlace": {
+            "possibleIfClimbersDoNotClimbAllTheWayToTheSpace": true
+          },
+          "hazardNote": "it is hazardous to create an extradimensional space within an existing extradimensional space, or to take an extradimensional space into an existing one",
+          "material": "powdered corn extract and a twisted loop of parchment",
+          "id": "rope-trick:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rope Trick"
+          }
+        }
+      ],
+      "sculpt-sound": [
+        {
+          "operation": "sculpt-sound",
+          "applicationMode": "adjudicate",
+          "changes": {
+            "createSoundsWhereNoneExist": true,
+            "deadenSounds": true,
+            "transformSoundsIntoOtherSounds": true
+          },
+          "allAffectedCreaturesOrObjectsTransmutedInTheSameWay": true,
+          "onceTheTransmutationIsMadeYouCannotChangeIt": true,
+          "canChangeQualitiesBut": {
+            "cannotCreateWordsYouAreUnfamiliarWith": true
+          },
+          "dramaticallyChangedVoice": {
+            "spellcasterCannotCastVerbalComponentSpells": true
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "sculpt-sound:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sculpt Sound"
+          }
+        }
+      ],
+      "secret-page": [
+        {
+          "operation": "secret-page",
+          "applicationMode": "adjudicate",
+          "altersAPage": {
+            "contentsAppearToBeSomethingEntirelyDifferent": true,
+            "spellTextCanBeChangedToShowEvenAnotherSpell": true
+          },
+          "explosiveRunesOrSepiaSnakeSigilCanBeCastUponIt": true,
+          "comprehendLanguagesAloneCannotRevealTheContents": true,
+          "reveal": {
+            "bySpeakingASpecialWord": true,
+            "thenPeruseTheActualPage": true,
+            "returnItToSecretPageFormAtWill": true,
+            "doubleRepetitionOfTheWordRemovesTheSpell": true
+          },
+          "detectMagic": {
+            "revealsDimMagicOnly": true,
+            "doesNotRevealTheTrueContents": true
+          },
+          "trueSeeing": {
+            "revealsThePresenceOfTheHiddenMaterial": true,
+            "notTheContentsUnlessCombinedWithComprehendLanguages": true
+          },
+          "canBeDispelled": true,
+          "hiddenWritingsDestroyedByAnEraseSpell": true,
+          "material": "powdered herring scales and will-o’-wisp essence",
+          "id": "secret-page:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Secret Page"
+          }
+        }
+      ],
+      "shrink-item": [
+        {
+          "operation": "shrink-item",
+          "applicationMode": "adjudicate",
+          "shrinks": {
+            "oneNonmagicalItemWithinTheSizeLimit": true,
+            "toOneSixteenthNormalSizeInEachDimension": true,
+            "aboutOneFourThousandthOriginalVolumeAndMass": true,
+            "reducesSizeByFourCategories": true
+          },
+          "optionalClothlikeComposition": true,
+          "restore": {
+            "tossingOntoAnySolidSurface": true,
+            "wordOfCommandFromTheOriginalCaster": true,
+            "endsTheSpell": true
+          },
+          "evenABurningFireAndItsFuelCanBeShrunk": true,
+          "permanency": {
+            "shrunkAndExpandedIndefinitely": true,
+            "onlyByTheOriginalCaster": true
+          },
+          "durationSeeTextNote": "one day/level; the see text is the restore-ends-spell clause and the permanency option",
+          "targetRange": "one touched object of up to 2 cu. ft./level",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "shrink-item:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shrink Item"
+          }
+        }
+      ],
+      "whispering-wind": [
+        {
+          "operation": "whispering-wind",
+          "applicationMode": "adjudicate",
+          "sends": "a message or sound on the wind to a designated spot within range that is familiar to you, provided it can find a way",
+          "gentleAndUnnoticedAsAZephyrUntilItReachesTheLocation": true,
+          "deliversWhisperQuietMessage": true,
+          "deliveredRegardlessOfWhetherAnyoneIsPresent": true,
+          "theWindThenDissipates": true,
+          "payload": {
+            "upToTwentyFiveWords": true,
+            "otherSoundsFor": {
+              "rounds": 1
+            },
+            "orAMereFaintStirringOfTheAir": true
+          },
+          "speed": {
+            "asSlowAs": "1 mile per hour",
+            "asQuicklyAs": "1 mile per 10 minutes"
+          },
+          "atTheObjective": {
+            "swirlsAndRemainsUntilTheMessageIsDelivered": true
+          },
+          "cannot": {
+            "speakVerbalComponents": true,
+            "useCommandWords": true,
+            "activateMagicalEffects": true
+          },
+          "area": "a 10-ft.-radius spread",
+          "id": "whispering-wind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "noMoreThan": true,
+            "untilDischarged": "the destination is reached"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Whispering Wind"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -239441,7 +240066,7 @@
                 "line": 255
               },
               "spellId": "shrink-item",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "enlarge-person-mass": {
               "name": "Enlarge person, mass",
@@ -374459,6 +375084,461 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/wood-shape/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animate-objects/animate-objects:1": {
+        "title": "Animate objects:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-objects/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animate-objects/0/source"
+      },
+      "effects.spellEffectsBySpellId/animate-objects/animate-objects:1/animatedObjects": {
+        "title": "Animated objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-objects/0/animatedObjects"
+      },
+      "effects.spellEffectsBySpellId/animate-objects/animate-objects:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-objects/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/animate-objects/animate-objects:1/retarget": {
+        "title": "Retarget",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-objects/0/retarget"
+      },
+      "effects.spellEffectsBySpellId/animate-objects/animate-objects:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-objects/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1": {
+        "title": "Animate rope:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animate-rope/0/source"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/lengthAdjustment": {
+        "title": "Length adjustment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/lengthAdjustment"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/oneCommandEachRound": {
+        "title": "One command each round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/oneCommandEachRound"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/enwrap": {
+        "title": "Enwrap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/enwrap"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/enwrap/viaRangedTouchAttack": {
+        "title": "Via ranged touch attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/enwrap/viaRangedTouchAttack"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/typicalOneInchHempenRope": {
+        "title": "Typical one inch hempen rope",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/typicalOneInchHempenRope"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/uses": {
+        "title": "Uses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/uses"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/uses/entangle": {
+        "title": "Entangle",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/uses/entangle"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/boundSpellcaster": {
+        "title": "Bound spellcaster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/boundSpellcaster"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/entangledCreatureSlipsFree": {
+        "title": "Entangled creature slips free",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/entangledCreatureSlipsFree"
+      },
+      "effects.spellEffectsBySpellId/animate-rope/animate-rope:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-rope/0/duration"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1": {
+        "title": "Erase:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/erase/0/source"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/nonmagicalWriting": {
+        "title": "Nonmagical writing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/nonmagicalWriting"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/nonmagicalWriting/automaticallyErased": {
+        "title": "Automatically erased",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/nonmagicalWriting/automaticallyErased"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/nonmagicalWriting/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/nonmagicalWriting/otherwise"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/magicalWriting": {
+        "title": "Magical writing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/magicalWriting"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/magicalWriting/casterLevelCheck": {
+        "title": "Caster level check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/magicalWriting/casterLevelCheck"
+      },
+      "effects.spellEffectsBySpellId/erase/erase:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/erase/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fabricate/fabricate:1": {
+        "title": "Fabricate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fabricate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fabricate/0/source"
+      },
+      "effects.spellEffectsBySpellId/fabricate/fabricate:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fabricate/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/fabricate/fabricate:1/minerals": {
+        "title": "Minerals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fabricate/0/minerals"
+      },
+      "effects.spellEffectsBySpellId/fabricate/fabricate:1/craftsmanship": {
+        "title": "Craftsmanship",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fabricate/0/craftsmanship"
+      },
+      "effects.spellEffectsBySpellId/fabricate/fabricate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fabricate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1": {
+        "title": "Knock:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/knock/0/source"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/opens": {
+        "title": "Opens",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/opens"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/opens/loosensWeldsShacklesOrChains": {
+        "title": "Loosens welds shackles or chains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/opens/loosensWeldsShacklesOrChains"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/arcaneLockedDoor": {
+        "title": "Arcane locked door",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/arcaneLockedDoor"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/inAllOtherCases": {
+        "title": "In all other cases",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/inAllOtherCases"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/knock/knock:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/knock/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mage-hand/mage-hand:1": {
+        "title": "Mage hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mage-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mage-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/mage-hand/mage-hand:1/propel": {
+        "title": "Propel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mage-hand/0/propel"
+      },
+      "effects.spellEffectsBySpellId/mage-hand/mage-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mage-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/make-whole/make-whole:1": {
+        "title": "Make whole:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/make-whole/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/make-whole/0/source"
+      },
+      "effects.spellEffectsBySpellId/make-whole/make-whole:1/completelyRepairs": {
+        "title": "Completely repairs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/make-whole/0/completelyRepairs"
+      },
+      "effects.spellEffectsBySpellId/make-whole/make-whole:1/doesNotRepairItems": {
+        "title": "Does not repair items",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/make-whole/0/doesNotRepairItems"
+      },
+      "effects.spellEffectsBySpellId/make-whole/make-whole:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/make-whole/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1": {
+        "title": "Mending:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mending/0/source"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/doesNotRepairWarps": {
+        "title": "Does not repair warps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/doesNotRepairWarps"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/weldsBrokenMetallicObjects": {
+        "title": "Welds broken metallic objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/weldsBrokenMetallicObjects"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/ceramicOrWoodenObjectsWithMultipleBreaks": {
+        "title": "Ceramic or wooden objects with multiple breaks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/ceramicOrWoodenObjectsWithMultipleBreaks"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/canRepairAMagicItem": {
+        "title": "Can repair amagic item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/canRepairAMagicItem"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/mending/mending:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mending/0/duration"
+      },
+      "effects.spellEffectsBySpellId/message/message:1": {
+        "title": "Message:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/message/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/message/0/source"
+      },
+      "effects.spellEffectsBySpellId/message/message:1/needNotTravelInAStraightLine": {
+        "title": "Need not travel in astraight line",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/message/0/needNotTravelInAStraightLine"
+      },
+      "effects.spellEffectsBySpellId/message/message:1/mustMouthTheWordsAndWhisper": {
+        "title": "Must mouth the words and whisper",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/message/0/mustMouthTheWordsAndWhisper"
+      },
+      "effects.spellEffectsBySpellId/message/message:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/message/0/duration"
+      },
+      "effects.spellEffectsBySpellId/open-close/open-close:1": {
+        "title": "Open close:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/open-close/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/open-close/0/source"
+      },
+      "effects.spellEffectsBySpellId/open-close/open-close:1/opensOrCloses": {
+        "title": "Opens or closes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/open-close/0/opensOrCloses"
+      },
+      "effects.spellEffectsBySpellId/open-close/open-close:1/failsIfAnythingResists": {
+        "title": "Fails if anything resists",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/open-close/0/failsIfAnythingResists"
+      },
+      "effects.spellEffectsBySpellId/open-close/open-close:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/open-close/0/duration"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1": {
+        "title": "Rope trick:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rope-trick/0/source"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/upperEndFastenedTo": {
+        "title": "Upper end fastened to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/upperEndFastenedTo"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/beyondTheReachOfSpellsIncludingDivinations": {
+        "title": "Beyond the reach of spells including divinations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/beyondTheReachOfSpellsIncludingDivinations"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/spaceHolds": {
+        "title": "Space holds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/spaceHolds"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/ropeSupports": {
+        "title": "Rope supports",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/ropeSupports"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/seeOut": {
+        "title": "See out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/seeOut"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/reachingANormalPlace": {
+        "title": "Reaching anormal place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/reachingANormalPlace"
+      },
+      "effects.spellEffectsBySpellId/rope-trick/rope-trick:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rope-trick/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sculpt-sound/sculpt-sound:1": {
+        "title": "Sculpt sound:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sculpt-sound/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sculpt-sound/0/source"
+      },
+      "effects.spellEffectsBySpellId/sculpt-sound/sculpt-sound:1/changes": {
+        "title": "Changes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sculpt-sound/0/changes"
+      },
+      "effects.spellEffectsBySpellId/sculpt-sound/sculpt-sound:1/canChangeQualitiesBut": {
+        "title": "Can change qualities but",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sculpt-sound/0/canChangeQualitiesBut"
+      },
+      "effects.spellEffectsBySpellId/sculpt-sound/sculpt-sound:1/dramaticallyChangedVoice": {
+        "title": "Dramatically changed voice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sculpt-sound/0/dramaticallyChangedVoice"
+      },
+      "effects.spellEffectsBySpellId/sculpt-sound/sculpt-sound:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sculpt-sound/0/duration"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1": {
+        "title": "Secret page:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/secret-page/0/source"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1/altersAPage": {
+        "title": "Alters apage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0/altersAPage"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1/reveal": {
+        "title": "Reveal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0/reveal"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1/detectMagic": {
+        "title": "Detect magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0/detectMagic"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1/trueSeeing": {
+        "title": "True seeing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0/trueSeeing"
+      },
+      "effects.spellEffectsBySpellId/secret-page/secret-page:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/secret-page/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shrink-item/shrink-item:1": {
+        "title": "Shrink item:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shrink-item/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shrink-item/0/source"
+      },
+      "effects.spellEffectsBySpellId/shrink-item/shrink-item:1/shrinks": {
+        "title": "Shrinks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shrink-item/0/shrinks"
+      },
+      "effects.spellEffectsBySpellId/shrink-item/shrink-item:1/restore": {
+        "title": "Restore",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shrink-item/0/restore"
+      },
+      "effects.spellEffectsBySpellId/shrink-item/shrink-item:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shrink-item/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/shrink-item/shrink-item:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shrink-item/0/duration"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1": {
+        "title": "Whispering wind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/whispering-wind/0/source"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/payload"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/payload/otherSoundsFor": {
+        "title": "Other sounds for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/payload/otherSoundsFor"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/speed": {
+        "title": "Speed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/speed"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/atTheObjective": {
+        "title": "At the objective",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/atTheObjective"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/whispering-wind/whispering-wind:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

@@ -962,3 +962,14 @@ registry's own dismissible flag where the raw carries (D)), only animate-plants'
 "1 round/level or 1 hour/level; see text" needed an explicit dict (animated usage rides the row
 duration; the entangle usage carries its own hour/level). `tools/test_transmutation_plant_family.py`
 (18 tests). Suite 1486 OK. Gate 0 diffs.
+
+## Transmutation continues: object/cantrip utilities (2026-12-05)
+
+Fifteen spells: mage-hand (first concentration-kind row — duration rides as {'kind':
+'concentration'} from the explicit kwarg), open-close, mending + make-whole (the make-whole block
+repeats the mending prose before its override paragraph; override transcribed as operative),
+erase + secret-page, animate-rope + rope-trick, animate-objects + fabricate + shrink-item, and
+message + whispering-wind (the two manual-kind registry durations rode as explicit dicts —
+shrink-item day/level, whispering-wind hour/level with noMoreThan + untilDischarged flags). The
+spell() 'target' overwrite bit again (mage-hand) — custom target text stays on 'targetRange'.
+`tools/test_transmutation_utilities.py` (16 tests). Suite 1502 OK. Gate 0 diffs.
