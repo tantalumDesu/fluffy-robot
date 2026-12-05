@@ -1740,6 +1740,348 @@ def catalogs(spells, feats, skills):
         cannotAttackInAnyWayNeverAllowedAnAttackRoll=True,
         dissipatesIfItTakesDamage=dict(pointsFromAreaAttacks=6, getsNoSaves=True),
         ceasesToExistIfSentBeyondRangeMeasuredFromCurrentPosition=True)])
+    # The Creation school's remainder. The fog family shares a bank of fog
+    # 20 feet in radius and 20 feet high; solid fog thickens it into a
+    # movement barrier, acid fog adds its round-by-round acid, cloudkill
+    # stages its poison by Hit Dice, and incendiary cloud burns. The area
+    # hazards (sleet storm, web, Evard's black tentacles) attack movement
+    # and grapple; the acid pair are the first damage-delivery rows (ranged
+    # touch); the object creations are the Conjuration create-object family;
+    # the wall trio builds obstacles with hit points, hardness, and break
+    # DCs; the refuges and guards are their own operations.
+    # Canon: SPELLBOOK.txt.
+    spell('fog-cloud', [dict(
+        operation='fog-area', applicationMode='adjudicate',
+        radiusFt=20, heightFt=20,
+        obscuresAllSightIncludingDarkvisionBeyondFt=5,
+        concealmentAt5Ft='20% miss chance',
+        concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
+                             'can\u2019t use sight to locate the target)',
+        windDispersal=dict(moderateWind='11+ mph', moderateDispersesInRounds=4,
+                           strongWind='21+ mph', strongDispersesInRounds=1),
+        doesNotFunctionUnderwater=True)])
+    spell('solid-fog', [dict(
+        operation='fog-area', applicationMode='adjudicate',
+        radiusFt=20, heightFt=20,
+        obscuresAllSightIncludingDarkvisionBeyondFt=5,
+        concealmentAt5Ft='20% miss chance',
+        concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
+                             'can\u2019t use sight to locate the target)',
+        movement=dict(speedFt=5, regardlessOfNormalSpeed=True,
+                      noFiveFootStep=True),
+        meleeAttackAndDamagePenalty=-2,
+        preventsRangedWeaponAttacksExcept='magic rays and the like',
+        falling=dict(slowed=True, each10FtOfVaporReducesFallingDamageBy='1d6'),
+        windDispersal=dict(severeWind='31+ mph', severeDispersesInRounds=1),
+        permanency=dict(permanentDispersedByWindReformsInMinutes=10),
+        doesNotFunctionUnderwater=True)])
+    spell('acid-fog', [dict(
+        operation='fog-area', applicationMode='adjudicate',
+        radiusFt=20, heightFt=20,
+        obscuresAllSightIncludingDarkvisionBeyondFt=5,
+        concealmentAt5Ft='20% miss chance',
+        concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
+                             'can\u2019t use sight to locate the target)',
+        movement=dict(speedFt=5, regardlessOfNormalSpeed=True,
+                      noFiveFootStep=True),
+        meleeAttackAndDamagePenalty=-2,
+        preventsRangedWeaponAttacksExcept='magic rays and the like',
+        damagePerRound=dict(dice='2d6', energy='acid',
+                            onYourTurnEachRound=True,
+                            toEachCreatureAndObjectWithin=True),
+        windDispersal=dict(severeWind='31+ mph', severeDispersesInRounds=1),
+        doesNotFunctionUnderwater=True)])
+    spell('cloudkill', [dict(
+        operation='cloudkill', applicationMode='adjudicate',
+        radiusFt=20, heightFt=20,
+        hitDiceBands=[
+            dict(maxHitDice=3,
+                 outcome='automatically killed (no save)'),
+            dict(minHitDice=4, maxHitDice=6,
+                 outcome='slain unless it succeeds on a Fortitude save; a successful '
+                         'save deals 1d4 points of Constitution damage on your turn '
+                         'each round while in the cloud'),
+            dict(minHitDice=6,
+                 outcome='1d4 points of Constitution damage on your turn each round '
+                         'while in the cloud (a successful Fortitude save halves this '
+                         'damage)')],
+        holdingBreathDoesntHelp=True,
+        creaturesImmuneToPoisonAreUnaffected=True,
+        movesAwayFromYouFtPerRound=10,
+        rollsAlongTheGroundSurface=True,
+        sinksToTheLowestLevelPouringDownDenAndSinkholeOpenings=True,
+        cannotPenetrateLiquids=True,
+        cannotBeCastUnderwater=True)])
+    spell('incendiary-cloud', [dict(
+        operation='incendiary-cloud', applicationMode='adjudicate',
+        radiusFt=20, heightFt=20,
+        obscuresAllSightAsAFogCloudDoes=True,
+        damagePerRound=dict(dice='4d6', energy='fire',
+                            onYourTurnEachRound=True,
+                            reflexHalfEachRound=True),
+        movesAwayFromYouFtPerRound=10,
+        concentratingMovesTheCloudFtPerRound=60,
+        beyondMaximumRangeDissipatesHarmlesslyReducingTheSpread=True,
+        windDispersesAsFogCloud=True,
+        cannotBeCastUnderwater=True)])
+    spell('sleet-storm', [dict(
+        operation='sleet-storm', applicationMode='adjudicate',
+        cylinderRadiusFt=40, cylinderHeightFt=20,
+        blocksAllSightEvenDarkvision=True,
+        icyGround=dict(walkAtHalfSpeedWithBalanceDc=10,
+                       failure='can\u2019t move that round',
+                       failureBy5OrMore='falls'),
+        extinguishesTorchesAndSmallFires=True)])
+    spell('web', [dict(
+        operation='web-area', applicationMode='adjudicate',
+        radiusFt=20,
+        anchoredToTwoSolidDiametricallyOpposedPointsOrCollapses=True,
+        attackingACreatureInAWebDoesntEntangleYou=True,
+        initialSave=dict(type='reflex',
+                         success='entangled but not prevented from moving',
+                         failure=dict(entangled=True, cantMoveFromItsSpace=True,
+                                      breakLoose=dict(takesRounds=1,
+                                                      strengthDc=20,
+                                                      escapeArtistDc=25))),
+        movementThrough=dict(newCheckEachRound=True,
+                             moves5FtPer5PointsByWhichTheCheckExceeds=10),
+        cover=dict(atLeast5FtBetweenYouAndAnOpponent='cover',
+                   atLeast20FtBetweenYou='total cover'),
+        flammable=dict(burnAwaySquareFeetPerRound=5,
+                       fireDamageToCreaturesWithin='2d4',
+                       magicFlamingSlashesThemAway='as easily as a hand brushes '
+                                                   'away cobwebs'),
+        permanency=dict(damagedPermanentRegrowsInMinutes=10))])
+    spell('evards-black-tentacles', [dict(
+        operation='black-tentacles', applicationMode='adjudicate',
+        radiusSpreadFt=20, tentacleLengthFt=10,
+        tentacles=dict(grappleCheckModifier='caster level + 8',
+                       treatAs=dict(size='Large', baseAttackBonus='caster level',
+                                    strength=19),
+                       opposedByEveryCreatureInTheArea=True,
+                       damageOnceGrappled='1d6+4 bludgeoning each round on your '
+                                          'turn until the spell ends or the '
+                                          'opponent escapes',
+                       immuneToAllTypesOfDamage=True),
+        enteringTheAreaIsImmediatelyAttacked=True,
+        nonGrappledCreaturesMoveAtHalfSpeed=True)])
+    spell('acid-splash', [dict(
+        operation='damage-delivery', applicationMode='adjudicate',
+        attack='ranged touch', damage=dict(energy='acid', dice='1d3'),
+        noSplashDamage=True)])
+    spell('melfs-acid-arrow', [dict(
+        operation='damage-delivery', applicationMode='adjudicate',
+        attack='ranged touch', initialDamage=dict(energy='acid', dice='2d4'),
+        additionalDamage=dict(energy='acid', dice='2d4',
+                              rounds='1 round plus one round per three caster levels '
+                                     '(maximum 18th)',
+                              unlessSomehowNeutralized=True),
+        noSplashDamage=True)], duration=False)
+    spell('create-water', [dict(
+        operation='create-object', applicationMode='adjudicate',
+        object='wholesome, drinkable water, just like clean rain water',
+        gallonsPerCasterLevel=2,
+        placement=dict(asSmallAsWillContainTheLiquid=True,
+                       orAnAreaThreeTimesAsLarge='possibly a downpour or filling '
+                                                 'many small receptacles'),
+        conjurationNote='conjuration spells can\u2019t create substances or objects '
+                        'within a creature',
+        waterWeights=dict(poundsPerGallon=8, gallonsPerCubicFoot=8,
+                          poundsPerCubicFoot=60))])
+    spell('create-food-and-water', [dict(
+        operation='create-object', applicationMode='adjudicate',
+        object='simple, nourishing, rather bland food of the caster\u2019s choice; '
+               'water just like clean rain water',
+        sustainsPerCasterLevel=dict(humans=3, orOneHorse=True, forHours=24),
+        foodDecaysInedibleWithinHours=24,
+        purifyFoodAndWaterKeepsItFreshAnotherHours=24,
+        waterDoesntGoBad=True)], duration=False)
+    spell('minor-creation', [dict(
+        operation='create-object', applicationMode='adjudicate',
+        object='a nonmagical, unattended object of nonliving, vegetable matter',
+        volumeCubicFeetPerCasterLevel=1,
+        complexItemRequiresAnAppropriateSkillCheck=True,
+        usingACreatedObjectAsAMaterialComponentFailsTheSpell=True)])
+    spell('major-creation', [dict(
+        operation='create-object', applicationMode='adjudicate',
+        object='as minor creation, plus mineral matter: stone, crystal, metal, '
+               'or the like',
+        volumeCubicFeetPerCasterLevel=1,
+        complexItemRequiresAnAppropriateSkillCheck=True,
+        usingACreatedObjectAsAMaterialComponentFailsTheSpell=True,
+        durationByMaterial=[
+            dict(matter='vegetable matter', unit='hour', perCasterLevel=2),
+            dict(matter='stone, crystal, base metals', unit='hour', perCasterLevel=1),
+            dict(matter='precious metals', unit='minute', perCasterLevel=20),
+            dict(matter='gems', unit='minute', perCasterLevel=10),
+            dict(matter='rare metals (adamantine, alchemical silver, mithral)',
+                 unit='round', perCasterLevel=1)],
+        cannotCreateAColdIronItem=True)], duration=False)
+    spell('wall-of-iron', [dict(
+        operation='wall', applicationMode='adjudicate',
+        material='iron', thicknessInchesPerFourCasterLevels=1,
+        fiveFootSquaresPerCasterLevel=1,
+        doubleAreaByHalvingThickness=True,
+        flatPlaneOnlyButEdgesShapedToFit=True,
+        cannotConjureIntoTheSameSpaceAsACreatureOrObject=True,
+        perFiveFootSquare=dict(hitPointsPerInchOfThickness=30, hardness=10,
+                               breachedWhenHitPointsDropToZero=True),
+        breakThroughStrengthDc='25 + 2 per inch of thickness',
+        topple=dict(canRestUnattachedOnAFlatSurface=True,
+                    unpushedTipEitherDirection50Percent=True,
+                    pushOverStrengthDc=40,
+                    roomToFleeReflexSaves=True,
+                    failedSaveDamage='10d6',
+                    maximumCrushedSize='Large or smaller',
+                    cannotCrushHugeOrLarger=True),
+        subjectToRustPerforationAndOtherNaturalPhenomena=True)])
+    spell('wall-of-stone', [dict(
+        operation='wall', applicationMode='adjudicate',
+        material='stone', thicknessInchesPerFourCasterLevels=1,
+        fiveFootSquaresPerCasterLevel=1,
+        doubleAreaByHalvingThickness=True,
+        almostAnyShapeNeedNotBeVerticalOrFounded=True,
+        mustMergeWithAndBeSolidlySupportedByExistingStone=True,
+        bridge=dict(spanBeyondFt=20, mustBeArchedAndButtressed=True,
+                    requirementReducesAreaByHalf=True),
+        crudelyShapedCrenellationsReduceAreaLikewise=True,
+        cannotConjureIntoTheSameSpaceAsACreatureOrObject=True,
+        perFiveFootSquare=dict(hitPointsPerInchOfThickness=15, hardness=8,
+                               breachedWhenHitPointsDropToZero=True),
+        breakThroughStrengthDc='20 + 2 per inch of thickness',
+        disintegrateDestroysIt=True,
+        trappingOpponents=dict(possibleButDifficult=True,
+                               creaturesAvoidWithSuccessfulReflexSaves=True))])
+    spell('wall-of-thorns', [dict(
+        operation='wall', applicationMode='adjudicate',
+        material='tangled brush bearing needle-sharp thorns',
+        damagePerRoundOfMovement='25 minus the creature\u2019s AC (Dexterity and '
+                                 'dodge bonuses do not count)',
+        noDamageAtAc25OrHigherWithoutDexOrDodge=True,
+        thinAs5Ft=dict(blocks10By10By5FtPerCasterLevel=2,
+                       noEffectOnDamage=True,
+                       breakingThroughTakesThatMuchLessTime=True),
+        forcingThrough=dict(action='full-round Strength check',
+                            moves5FtPer5PointsByWhichTheCheckExceeds=20,
+                            maximumDistance='the creature\u2019s normal land speed'),
+        creaturesWithinWhenCast=dict(damageAsIfTheyHadMovedIn=True,
+                                     caughtInside=True,
+                                     escape='push their way free or wait until '
+                                            'the spell ends'),
+        overgrownAreaPassersGoThroughAtNormalSpeedWithoutDamage=True,
+        edgedWeaponBreach=dict(footOfDepthPer10MinutesOfWork=1),
+        fire=dict(normalFireCannotHarm=True,
+                  magicalFireBurnsItAwayInMinutes=10),
+        notActuallyALivingPlantUnaffectedByPlantSpells=True)])
+    spell('leomunds-secure-shelter', [dict(
+        operation='secure-shelter', applicationMode='adjudicate',
+        structure='a sturdy 20-ft.-square cottage or lodge of material common '
+                  'in the area where the spell is cast',
+        furnishings='eight bunks, a trestle table, eight stools, and a writing desk',
+        asStrongAsANormalStoneBuildingRegardlessOfItsMaterial=True,
+        resistsFlamesAndFireAsIfStone=True,
+        imperviousToNormalMissilesNotSiegeEnginesOrGiants=True,
+        doorAndShuttersArcaneLocked=True,
+        chimneySecuredByIronGrateAndNarrowFlue=True,
+        doorShuttersAndChimneyProtectedByAnAlarmSpell=True,
+        unseenServantConjuredForTheDuration=True,
+        noHeatingOrCoolingSourceBeyondNaturalInsulation=True)])
+    spell('mordenkainens-faithful-hound', [dict(
+        operation='faithful-hound', applicationMode='adjudicate',
+        invisibleToEveryoneButYou=True,
+        guardsWhereConjuredAndDoesNotMove=True,
+        barking=dict(whenSmallOrLargerCreatureApproachesWithinFt=30,
+                     conjuredOccupantsMayMoveAboutButLeavingAndReturningActivates=True),
+        seesInvisibleAndEthereal=True,
+        reactsToShadowIllusionsButNotFigments=True,
+        bite=dict(whenAnIntruderIsWithinFt=5, stopsBarking=True,
+                  attackBonus=10, damage='2d6+3 piercing', oncePerRound=True,
+                  firstBiteOnTheIntrudersTurn=True,
+                  equivalentToAMagicWeaponForDamageReduction=True),
+        invisibleBonusesApply=True,
+        cannotBeAttackedButCanBeDispelled=True,
+        durations=dict(quietHoursPerCasterLevel=1,
+                       onceBarkingBeginsRoundsPerCasterLevel=1,
+                       endsIfYouAreMoreThanFtAway=100))], duration=False)
+    spell('mordenkainens-magnificent-mansion', [dict(
+        operation='magnificent-mansion', applicationMode='adjudicate',
+        entry='a faint shimmering in the air, 4 feet wide and 8 feet high',
+        onlyThoseYouDesignateMayEnter=True,
+        portalShutAndInvisibleBehindYouOnEntering=True,
+        reopenableFromYourSideAtWill=True,
+        floorPlan='any you desire, to the limit of three 10-ft. cubes per '
+                  'caster level',
+        foodstuffs='a nine-course banquet for a dozen people per caster level',
+        servants=dict(asManyAsTwoPerCasterLevel=True,
+                      functionAsUnseenServantSpells=True,
+                      visible=True, canGoAnywhereInTheMansion=True),
+        sealedBothWays='outside conditions do not affect the mansion, nor do '
+                       'conditions inside it pass to the plane beyond')])
+    spell('phase-door', [dict(
+        operation='phase-door', applicationMode='adjudicate',
+        passageThrough='wood, plaster, or stone (not other materials)',
+        opening=dict(widthFt=5, heightFt=8,
+                     depthFt=10, depthFtMorePerThreeCasterLevels=5),
+        invisibleAndInaccessibleToAllButYou=True,
+        oneMediumOrSmallerCreatureThroughCostsTwoUses=True,
+        allowsNoLightSoundOrSpellEffectsThrough=True,
+        phaseSpidersCanFollow=True,
+        gemOfTrueSeeingRevealsPresenceButNotUse=True,
+        dispelled=dict(occupantEjectedHarmlesslyAsPasswall=True),
+        triggerConditions=dict(basedOnNameIdentityOrAlignment='but otherwise must '
+                               'be based on observable actions or qualities',
+                               intangiblesDontQualify=['level', 'class', 'Hit Dice',
+                                                       'hit points']),
+        permanency=True,
+        usagesPerTwoCasterLevels=1)], duration=False)
+    spell('sepia-snake-sigil', [dict(
+        operation='sepia-snake-sigil', applicationMode='adjudicate',
+        sigil=dict(inTheTextOfOneWrittenWork='book, scroll, or map',
+                   textMustBeAtLeastWordsLong=25,
+                   undetectableByNormalObservation=True,
+                   detectMagicRevealsOnlyThatTheEntireTextIsMagical=True),
+        triggers=dict(when='anyone deliberately reads the text (simply seeing it '
+                         'is not sufficient)',
+                      requiresLineOfEffect=True),
+        save=dict(type='reflex', negates=True,
+                  onSaved='the sepia snake dissipates in a flash of brown light '
+                          'with a puff of dun-colored smoke and a loud noise'),
+        onFailed=dict(engulfedIn='a shimmering amber field of force',
+                      immobilizedUntilReleased=dict(atYourCommand=True,
+                                                    orAfter='1d4 days + one day '
+                                                            'per caster level'),
+                      suspendedAnimation=dict(noAgingBreathingHungerSleepOrSpellRegain=True,
+                                              unawareOfSurroundings=True,
+                                              noProtectionAgainstPhysicalInjury=True,
+                                              aDyingSubjectDoesNotLoseHitPointsOrBecomeStableUntilTheSpellEnds=True)),
+        removal=dict(dispelMagicRemovesTheSigil=True,
+                     eraseDestroysTheEntirePage=True),
+        stackableWithSecretPage=True)])
+    # Fire seeds: the two-version conjuration — acorn grenades (a pool of
+    # 1d6 per caster level, maximum 20d6, divided among up to four thrown
+    # splash weapons) and holly berry bombs (up to eight command-detonated
+    # 5-foot bursts). The seeds last 10 minutes per level or until used.
+    # Canon: SPELLBOOK.txt.
+    spell('fire-seeds', [dict(
+        operation='fire-seeds', applicationMode='adjudicate',
+        acornGrenades=dict(maximumAcorns=4, rangeFt=100,
+                           attack='ranged touch',
+                           damagePool=dict(dicePerCasterLevel='1d6', energy='fire',
+                                           maximumDice='20d6',
+                                           dividedAmongTheAcornsAsYouWish=True),
+                           explodesOnStrikingAnyHardSurface=True,
+                           splashDamagePerDie=1,
+                           ignitesCombustiblesWithinFt=10,
+                           creaturesInAreaReflexHalf=True,
+                           creatureStruckDirectlyGetsNoSave=True),
+        hollyBerryBombs=dict(maximumBerries=8,
+                             placedByHandTooLightToThrowBeyondFt=5,
+                             detonate=dict(ifYouAreWithinFt=200,
+                                           byASpokenWordOfCommand=True,
+                                           burst=dict(radiusFt=5,
+                                                      damage='1d8 fire +1 per caster level'),
+                                           ignitesCombustiblesWithinFt=5,
+                                           reflexHalf=True)))], duration=False)
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor

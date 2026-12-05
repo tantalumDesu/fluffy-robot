@@ -181735,6 +181735,817 @@
           }
         }
       ],
+      "fog-cloud": [
+        {
+          "operation": "fog-area",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "heightFt": 20,
+          "obscuresAllSightIncludingDarkvisionBeyondFt": 5,
+          "concealmentAt5Ft": "20% miss chance",
+          "concealmentBeyond5Ft": "total concealment (50% miss chance, and the attacker can’t use sight to locate the target)",
+          "windDispersal": {
+            "moderateWind": "11+ mph",
+            "moderateDispersesInRounds": 4,
+            "strongWind": "21+ mph",
+            "strongDispersesInRounds": 1
+          },
+          "doesNotFunctionUnderwater": true,
+          "id": "fog-cloud:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fog Cloud"
+          }
+        }
+      ],
+      "solid-fog": [
+        {
+          "operation": "fog-area",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "heightFt": 20,
+          "obscuresAllSightIncludingDarkvisionBeyondFt": 5,
+          "concealmentAt5Ft": "20% miss chance",
+          "concealmentBeyond5Ft": "total concealment (50% miss chance, and the attacker can’t use sight to locate the target)",
+          "movement": {
+            "speedFt": 5,
+            "regardlessOfNormalSpeed": true,
+            "noFiveFootStep": true
+          },
+          "meleeAttackAndDamagePenalty": -2,
+          "preventsRangedWeaponAttacksExcept": "magic rays and the like",
+          "falling": {
+            "slowed": true,
+            "each10FtOfVaporReducesFallingDamageBy": "1d6"
+          },
+          "windDispersal": {
+            "severeWind": "31+ mph",
+            "severeDispersesInRounds": 1
+          },
+          "permanency": {
+            "permanentDispersedByWindReformsInMinutes": 10
+          },
+          "doesNotFunctionUnderwater": true,
+          "id": "solid-fog:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Solid Fog"
+          }
+        }
+      ],
+      "acid-fog": [
+        {
+          "operation": "fog-area",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "heightFt": 20,
+          "obscuresAllSightIncludingDarkvisionBeyondFt": 5,
+          "concealmentAt5Ft": "20% miss chance",
+          "concealmentBeyond5Ft": "total concealment (50% miss chance, and the attacker can’t use sight to locate the target)",
+          "movement": {
+            "speedFt": 5,
+            "regardlessOfNormalSpeed": true,
+            "noFiveFootStep": true
+          },
+          "meleeAttackAndDamagePenalty": -2,
+          "preventsRangedWeaponAttacksExcept": "magic rays and the like",
+          "damagePerRound": {
+            "dice": "2d6",
+            "energy": "acid",
+            "onYourTurnEachRound": true,
+            "toEachCreatureAndObjectWithin": true
+          },
+          "windDispersal": {
+            "severeWind": "31+ mph",
+            "severeDispersesInRounds": 1
+          },
+          "doesNotFunctionUnderwater": true,
+          "id": "acid-fog:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Acid Fog"
+          }
+        }
+      ],
+      "cloudkill": [
+        {
+          "operation": "cloudkill",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "heightFt": 20,
+          "hitDiceBands": [
+            {
+              "maxHitDice": 3,
+              "outcome": "automatically killed (no save)"
+            },
+            {
+              "minHitDice": 4,
+              "maxHitDice": 6,
+              "outcome": "slain unless it succeeds on a Fortitude save; a successful save deals 1d4 points of Constitution damage on your turn each round while in the cloud"
+            },
+            {
+              "minHitDice": 6,
+              "outcome": "1d4 points of Constitution damage on your turn each round while in the cloud (a successful Fortitude save halves this damage)"
+            }
+          ],
+          "holdingBreathDoesntHelp": true,
+          "creaturesImmuneToPoisonAreUnaffected": true,
+          "movesAwayFromYouFtPerRound": 10,
+          "rollsAlongTheGroundSurface": true,
+          "sinksToTheLowestLevelPouringDownDenAndSinkholeOpenings": true,
+          "cannotPenetrateLiquids": true,
+          "cannotBeCastUnderwater": true,
+          "id": "cloudkill:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cloudkill"
+          }
+        }
+      ],
+      "incendiary-cloud": [
+        {
+          "operation": "incendiary-cloud",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "heightFt": 20,
+          "obscuresAllSightAsAFogCloudDoes": true,
+          "damagePerRound": {
+            "dice": "4d6",
+            "energy": "fire",
+            "onYourTurnEachRound": true,
+            "reflexHalfEachRound": true
+          },
+          "movesAwayFromYouFtPerRound": 10,
+          "concentratingMovesTheCloudFtPerRound": 60,
+          "beyondMaximumRangeDissipatesHarmlesslyReducingTheSpread": true,
+          "windDispersesAsFogCloud": true,
+          "cannotBeCastUnderwater": true,
+          "id": "incendiary-cloud:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Incendiary Cloud"
+          }
+        }
+      ],
+      "sleet-storm": [
+        {
+          "operation": "sleet-storm",
+          "applicationMode": "adjudicate",
+          "cylinderRadiusFt": 40,
+          "cylinderHeightFt": 20,
+          "blocksAllSightEvenDarkvision": true,
+          "icyGround": {
+            "walkAtHalfSpeedWithBalanceDc": 10,
+            "failure": "can’t move that round",
+            "failureBy5OrMore": "falls"
+          },
+          "extinguishesTorchesAndSmallFires": true,
+          "id": "sleet-storm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sleet Storm"
+          }
+        }
+      ],
+      "web": [
+        {
+          "operation": "web-area",
+          "applicationMode": "adjudicate",
+          "radiusFt": 20,
+          "anchoredToTwoSolidDiametricallyOpposedPointsOrCollapses": true,
+          "attackingACreatureInAWebDoesntEntangleYou": true,
+          "initialSave": {
+            "type": "reflex",
+            "success": "entangled but not prevented from moving",
+            "failure": {
+              "entangled": true,
+              "cantMoveFromItsSpace": true,
+              "breakLoose": {
+                "takesRounds": 1,
+                "strengthDc": 20,
+                "escapeArtistDc": 25
+              }
+            }
+          },
+          "movementThrough": {
+            "newCheckEachRound": true,
+            "moves5FtPer5PointsByWhichTheCheckExceeds": 10
+          },
+          "cover": {
+            "atLeast5FtBetweenYouAndAnOpponent": "cover",
+            "atLeast20FtBetweenYou": "total cover"
+          },
+          "flammable": {
+            "burnAwaySquareFeetPerRound": 5,
+            "fireDamageToCreaturesWithin": "2d4",
+            "magicFlamingSlashesThemAway": "as easily as a hand brushes away cobwebs"
+          },
+          "permanency": {
+            "damagedPermanentRegrowsInMinutes": 10
+          },
+          "id": "web:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Web"
+          }
+        }
+      ],
+      "evards-black-tentacles": [
+        {
+          "operation": "black-tentacles",
+          "applicationMode": "adjudicate",
+          "radiusSpreadFt": 20,
+          "tentacleLengthFt": 10,
+          "tentacles": {
+            "grappleCheckModifier": "caster level + 8",
+            "treatAs": {
+              "size": "Large",
+              "baseAttackBonus": "caster level",
+              "strength": 19
+            },
+            "opposedByEveryCreatureInTheArea": true,
+            "damageOnceGrappled": "1d6+4 bludgeoning each round on your turn until the spell ends or the opponent escapes",
+            "immuneToAllTypesOfDamage": true
+          },
+          "enteringTheAreaIsImmediatelyAttacked": true,
+          "nonGrappledCreaturesMoveAtHalfSpeed": true,
+          "id": "evards-black-tentacles:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Evard’s Black Tentacles"
+          }
+        }
+      ],
+      "acid-splash": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "attack": "ranged touch",
+          "damage": {
+            "energy": "acid",
+            "dice": "1d3"
+          },
+          "noSplashDamage": true,
+          "id": "acid-splash:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Acid Splash"
+          }
+        }
+      ],
+      "melfs-acid-arrow": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "attack": "ranged touch",
+          "initialDamage": {
+            "energy": "acid",
+            "dice": "2d4"
+          },
+          "additionalDamage": {
+            "energy": "acid",
+            "dice": "2d4",
+            "rounds": "1 round plus one round per three caster levels (maximum 18th)",
+            "unlessSomehowNeutralized": true
+          },
+          "noSplashDamage": true,
+          "id": "melfs-acid-arrow:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Melf’s Acid Arrow"
+          }
+        }
+      ],
+      "create-water": [
+        {
+          "operation": "create-object",
+          "applicationMode": "adjudicate",
+          "object": "wholesome, drinkable water, just like clean rain water",
+          "gallonsPerCasterLevel": 2,
+          "placement": {
+            "asSmallAsWillContainTheLiquid": true,
+            "orAnAreaThreeTimesAsLarge": "possibly a downpour or filling many small receptacles"
+          },
+          "conjurationNote": "conjuration spells can’t create substances or objects within a creature",
+          "waterWeights": {
+            "poundsPerGallon": 8,
+            "gallonsPerCubicFoot": 8,
+            "poundsPerCubicFoot": 60
+          },
+          "id": "create-water:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Create Water"
+          }
+        }
+      ],
+      "create-food-and-water": [
+        {
+          "operation": "create-object",
+          "applicationMode": "adjudicate",
+          "object": "simple, nourishing, rather bland food of the caster’s choice; water just like clean rain water",
+          "sustainsPerCasterLevel": {
+            "humans": 3,
+            "orOneHorse": true,
+            "forHours": 24
+          },
+          "foodDecaysInedibleWithinHours": 24,
+          "purifyFoodAndWaterKeepsItFreshAnotherHours": 24,
+          "waterDoesntGoBad": true,
+          "id": "create-food-and-water:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Create Food and Water"
+          }
+        }
+      ],
+      "minor-creation": [
+        {
+          "operation": "create-object",
+          "applicationMode": "adjudicate",
+          "object": "a nonmagical, unattended object of nonliving, vegetable matter",
+          "volumeCubicFeetPerCasterLevel": 1,
+          "complexItemRequiresAnAppropriateSkillCheck": true,
+          "usingACreatedObjectAsAMaterialComponentFailsTheSpell": true,
+          "id": "minor-creation:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Minor Creation"
+          }
+        }
+      ],
+      "major-creation": [
+        {
+          "operation": "create-object",
+          "applicationMode": "adjudicate",
+          "object": "as minor creation, plus mineral matter: stone, crystal, metal, or the like",
+          "volumeCubicFeetPerCasterLevel": 1,
+          "complexItemRequiresAnAppropriateSkillCheck": true,
+          "usingACreatedObjectAsAMaterialComponentFailsTheSpell": true,
+          "durationByMaterial": [
+            {
+              "matter": "vegetable matter",
+              "unit": "hour",
+              "perCasterLevel": 2
+            },
+            {
+              "matter": "stone, crystal, base metals",
+              "unit": "hour",
+              "perCasterLevel": 1
+            },
+            {
+              "matter": "precious metals",
+              "unit": "minute",
+              "perCasterLevel": 20
+            },
+            {
+              "matter": "gems",
+              "unit": "minute",
+              "perCasterLevel": 10
+            },
+            {
+              "matter": "rare metals (adamantine, alchemical silver, mithral)",
+              "unit": "round",
+              "perCasterLevel": 1
+            }
+          ],
+          "cannotCreateAColdIronItem": true,
+          "id": "major-creation:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Major Creation"
+          }
+        }
+      ],
+      "wall-of-iron": [
+        {
+          "operation": "wall",
+          "applicationMode": "adjudicate",
+          "material": "iron",
+          "thicknessInchesPerFourCasterLevels": 1,
+          "fiveFootSquaresPerCasterLevel": 1,
+          "doubleAreaByHalvingThickness": true,
+          "flatPlaneOnlyButEdgesShapedToFit": true,
+          "cannotConjureIntoTheSameSpaceAsACreatureOrObject": true,
+          "perFiveFootSquare": {
+            "hitPointsPerInchOfThickness": 30,
+            "hardness": 10,
+            "breachedWhenHitPointsDropToZero": true
+          },
+          "breakThroughStrengthDc": "25 + 2 per inch of thickness",
+          "topple": {
+            "canRestUnattachedOnAFlatSurface": true,
+            "unpushedTipEitherDirection50Percent": true,
+            "pushOverStrengthDc": 40,
+            "roomToFleeReflexSaves": true,
+            "failedSaveDamage": "10d6",
+            "maximumCrushedSize": "Large or smaller",
+            "cannotCrushHugeOrLarger": true
+          },
+          "subjectToRustPerforationAndOtherNaturalPhenomena": true,
+          "id": "wall-of-iron:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Iron"
+          }
+        }
+      ],
+      "wall-of-stone": [
+        {
+          "operation": "wall",
+          "applicationMode": "adjudicate",
+          "material": "stone",
+          "thicknessInchesPerFourCasterLevels": 1,
+          "fiveFootSquaresPerCasterLevel": 1,
+          "doubleAreaByHalvingThickness": true,
+          "almostAnyShapeNeedNotBeVerticalOrFounded": true,
+          "mustMergeWithAndBeSolidlySupportedByExistingStone": true,
+          "bridge": {
+            "spanBeyondFt": 20,
+            "mustBeArchedAndButtressed": true,
+            "requirementReducesAreaByHalf": true
+          },
+          "crudelyShapedCrenellationsReduceAreaLikewise": true,
+          "cannotConjureIntoTheSameSpaceAsACreatureOrObject": true,
+          "perFiveFootSquare": {
+            "hitPointsPerInchOfThickness": 15,
+            "hardness": 8,
+            "breachedWhenHitPointsDropToZero": true
+          },
+          "breakThroughStrengthDc": "20 + 2 per inch of thickness",
+          "disintegrateDestroysIt": true,
+          "trappingOpponents": {
+            "possibleButDifficult": true,
+            "creaturesAvoidWithSuccessfulReflexSaves": true
+          },
+          "id": "wall-of-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Stone"
+          }
+        }
+      ],
+      "wall-of-thorns": [
+        {
+          "operation": "wall",
+          "applicationMode": "adjudicate",
+          "material": "tangled brush bearing needle-sharp thorns",
+          "damagePerRoundOfMovement": "25 minus the creature’s AC (Dexterity and dodge bonuses do not count)",
+          "noDamageAtAc25OrHigherWithoutDexOrDodge": true,
+          "thinAs5Ft": {
+            "blocks10By10By5FtPerCasterLevel": 2,
+            "noEffectOnDamage": true,
+            "breakingThroughTakesThatMuchLessTime": true
+          },
+          "forcingThrough": {
+            "action": "full-round Strength check",
+            "moves5FtPer5PointsByWhichTheCheckExceeds": 20,
+            "maximumDistance": "the creature’s normal land speed"
+          },
+          "creaturesWithinWhenCast": {
+            "damageAsIfTheyHadMovedIn": true,
+            "caughtInside": true,
+            "escape": "push their way free or wait until the spell ends"
+          },
+          "overgrownAreaPassersGoThroughAtNormalSpeedWithoutDamage": true,
+          "edgedWeaponBreach": {
+            "footOfDepthPer10MinutesOfWork": 1
+          },
+          "fire": {
+            "normalFireCannotHarm": true,
+            "magicalFireBurnsItAwayInMinutes": 10
+          },
+          "notActuallyALivingPlantUnaffectedByPlantSpells": true,
+          "id": "wall-of-thorns:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Thorns"
+          }
+        }
+      ],
+      "leomunds-secure-shelter": [
+        {
+          "operation": "secure-shelter",
+          "applicationMode": "adjudicate",
+          "structure": "a sturdy 20-ft.-square cottage or lodge of material common in the area where the spell is cast",
+          "furnishings": "eight bunks, a trestle table, eight stools, and a writing desk",
+          "asStrongAsANormalStoneBuildingRegardlessOfItsMaterial": true,
+          "resistsFlamesAndFireAsIfStone": true,
+          "imperviousToNormalMissilesNotSiegeEnginesOrGiants": true,
+          "doorAndShuttersArcaneLocked": true,
+          "chimneySecuredByIronGrateAndNarrowFlue": true,
+          "doorShuttersAndChimneyProtectedByAnAlarmSpell": true,
+          "unseenServantConjuredForTheDuration": true,
+          "noHeatingOrCoolingSourceBeyondNaturalInsulation": true,
+          "id": "leomunds-secure-shelter:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Leomund’s Secure Shelter"
+          }
+        }
+      ],
+      "mordenkainens-faithful-hound": [
+        {
+          "operation": "faithful-hound",
+          "applicationMode": "adjudicate",
+          "invisibleToEveryoneButYou": true,
+          "guardsWhereConjuredAndDoesNotMove": true,
+          "barking": {
+            "whenSmallOrLargerCreatureApproachesWithinFt": 30,
+            "conjuredOccupantsMayMoveAboutButLeavingAndReturningActivates": true
+          },
+          "seesInvisibleAndEthereal": true,
+          "reactsToShadowIllusionsButNotFigments": true,
+          "bite": {
+            "whenAnIntruderIsWithinFt": 5,
+            "stopsBarking": true,
+            "attackBonus": 10,
+            "damage": "2d6+3 piercing",
+            "oncePerRound": true,
+            "firstBiteOnTheIntrudersTurn": true,
+            "equivalentToAMagicWeaponForDamageReduction": true
+          },
+          "invisibleBonusesApply": true,
+          "cannotBeAttackedButCanBeDispelled": true,
+          "durations": {
+            "quietHoursPerCasterLevel": 1,
+            "onceBarkingBeginsRoundsPerCasterLevel": 1,
+            "endsIfYouAreMoreThanFtAway": 100
+          },
+          "id": "mordenkainens-faithful-hound:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Faithful Hound"
+          }
+        }
+      ],
+      "mordenkainens-magnificent-mansion": [
+        {
+          "operation": "magnificent-mansion",
+          "applicationMode": "adjudicate",
+          "entry": "a faint shimmering in the air, 4 feet wide and 8 feet high",
+          "onlyThoseYouDesignateMayEnter": true,
+          "portalShutAndInvisibleBehindYouOnEntering": true,
+          "reopenableFromYourSideAtWill": true,
+          "floorPlan": "any you desire, to the limit of three 10-ft. cubes per caster level",
+          "foodstuffs": "a nine-course banquet for a dozen people per caster level",
+          "servants": {
+            "asManyAsTwoPerCasterLevel": true,
+            "functionAsUnseenServantSpells": true,
+            "visible": true,
+            "canGoAnywhereInTheMansion": true
+          },
+          "sealedBothWays": "outside conditions do not affect the mansion, nor do conditions inside it pass to the plane beyond",
+          "id": "mordenkainens-magnificent-mansion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Magnificent Mansion"
+          }
+        }
+      ],
+      "phase-door": [
+        {
+          "operation": "phase-door",
+          "applicationMode": "adjudicate",
+          "passageThrough": "wood, plaster, or stone (not other materials)",
+          "opening": {
+            "widthFt": 5,
+            "heightFt": 8,
+            "depthFt": 10,
+            "depthFtMorePerThreeCasterLevels": 5
+          },
+          "invisibleAndInaccessibleToAllButYou": true,
+          "oneMediumOrSmallerCreatureThroughCostsTwoUses": true,
+          "allowsNoLightSoundOrSpellEffectsThrough": true,
+          "phaseSpidersCanFollow": true,
+          "gemOfTrueSeeingRevealsPresenceButNotUse": true,
+          "dispelled": {
+            "occupantEjectedHarmlesslyAsPasswall": true
+          },
+          "triggerConditions": {
+            "basedOnNameIdentityOrAlignment": "but otherwise must be based on observable actions or qualities",
+            "intangiblesDontQualify": [
+              "level",
+              "class",
+              "Hit Dice",
+              "hit points"
+            ]
+          },
+          "permanency": true,
+          "usagesPerTwoCasterLevels": 1,
+          "id": "phase-door:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Phase Door"
+          }
+        }
+      ],
+      "sepia-snake-sigil": [
+        {
+          "operation": "sepia-snake-sigil",
+          "applicationMode": "adjudicate",
+          "sigil": {
+            "inTheTextOfOneWrittenWork": "book, scroll, or map",
+            "textMustBeAtLeastWordsLong": 25,
+            "undetectableByNormalObservation": true,
+            "detectMagicRevealsOnlyThatTheEntireTextIsMagical": true
+          },
+          "triggers": {
+            "when": "anyone deliberately reads the text (simply seeing it is not sufficient)",
+            "requiresLineOfEffect": true
+          },
+          "save": {
+            "type": "reflex",
+            "negates": true,
+            "onSaved": "the sepia snake dissipates in a flash of brown light with a puff of dun-colored smoke and a loud noise"
+          },
+          "onFailed": {
+            "engulfedIn": "a shimmering amber field of force",
+            "immobilizedUntilReleased": {
+              "atYourCommand": true,
+              "orAfter": "1d4 days + one day per caster level"
+            },
+            "suspendedAnimation": {
+              "noAgingBreathingHungerSleepOrSpellRegain": true,
+              "unawareOfSurroundings": true,
+              "noProtectionAgainstPhysicalInjury": true,
+              "aDyingSubjectDoesNotLoseHitPointsOrBecomeStableUntilTheSpellEnds": true
+            }
+          },
+          "removal": {
+            "dispelMagicRemovesTheSigil": true,
+            "eraseDestroysTheEntirePage": true
+          },
+          "stackableWithSecretPage": true,
+          "id": "sepia-snake-sigil:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sepia Snake Sigil"
+          }
+        }
+      ],
+      "fire-seeds": [
+        {
+          "operation": "fire-seeds",
+          "applicationMode": "adjudicate",
+          "acornGrenades": {
+            "maximumAcorns": 4,
+            "rangeFt": 100,
+            "attack": "ranged touch",
+            "damagePool": {
+              "dicePerCasterLevel": "1d6",
+              "energy": "fire",
+              "maximumDice": "20d6",
+              "dividedAmongTheAcornsAsYouWish": true
+            },
+            "explodesOnStrikingAnyHardSurface": true,
+            "splashDamagePerDie": 1,
+            "ignitesCombustiblesWithinFt": 10,
+            "creaturesInAreaReflexHalf": true,
+            "creatureStruckDirectlyGetsNoSave": true
+          },
+          "hollyBerryBombs": {
+            "maximumBerries": 8,
+            "placedByHandTooLightToThrowBeyondFt": 5,
+            "detonate": {
+              "ifYouAreWithinFt": 200,
+              "byASpokenWordOfCommand": true,
+              "burst": {
+                "radiusFt": 5,
+                "damage": "1d8 fire +1 per caster level"
+              },
+              "ignitesCombustiblesWithinFt": 5,
+              "reflexHalf": true
+            }
+          },
+          "id": "fire-seeds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fire Seeds"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -232937,7 +233748,7 @@
                 "line": 100
               },
               "spellId": "minor-creation",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "cloudkill": {
               "name": "Cloudkill",
@@ -232947,7 +233758,7 @@
                 "line": 101
               },
               "spellId": "cloudkill",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "summon-monster-vi": {
               "name": "Summon monster VI",
@@ -233780,7 +234591,7 @@
                 "line": 222
               },
               "spellId": "phase-door",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "greater-teleport": {
               "name": "Greater teleport",
@@ -234182,7 +234993,7 @@
                 "line": 284
               },
               "spellId": "wall-of-thorns",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "summon-nature-s-ally-vi": {
               "name": "Summon nature’s ally VI",
@@ -365404,6 +366215,499 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/unseen-servant/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fog-cloud/fog-cloud:1": {
+        "title": "Fog cloud:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fog-cloud/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fog-cloud/0/source"
+      },
+      "effects.spellEffectsBySpellId/fog-cloud/fog-cloud:1/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fog-cloud/0/windDispersal"
+      },
+      "effects.spellEffectsBySpellId/fog-cloud/fog-cloud:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fog-cloud/0/duration"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1": {
+        "title": "Solid fog:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/solid-fog/0/source"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1/movement": {
+        "title": "Movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0/movement"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1/falling": {
+        "title": "Falling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0/falling"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0/windDispersal"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/solid-fog/solid-fog:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/solid-fog/0/duration"
+      },
+      "effects.spellEffectsBySpellId/acid-fog/acid-fog:1": {
+        "title": "Acid fog:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-fog/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/acid-fog/0/source"
+      },
+      "effects.spellEffectsBySpellId/acid-fog/acid-fog:1/movement": {
+        "title": "Movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-fog/0/movement"
+      },
+      "effects.spellEffectsBySpellId/acid-fog/acid-fog:1/damagePerRound": {
+        "title": "Damage per round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-fog/0/damagePerRound"
+      },
+      "effects.spellEffectsBySpellId/acid-fog/acid-fog:1/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-fog/0/windDispersal"
+      },
+      "effects.spellEffectsBySpellId/acid-fog/acid-fog:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-fog/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cloudkill/cloudkill:1": {
+        "title": "Cloudkill:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloudkill/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cloudkill/0/source"
+      },
+      "effects.spellEffectsBySpellId/cloudkill/cloudkill:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cloudkill/0/duration"
+      },
+      "effects.spellEffectsBySpellId/incendiary-cloud/incendiary-cloud:1": {
+        "title": "Incendiary cloud:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/incendiary-cloud/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/incendiary-cloud/0/source"
+      },
+      "effects.spellEffectsBySpellId/incendiary-cloud/incendiary-cloud:1/damagePerRound": {
+        "title": "Damage per round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/incendiary-cloud/0/damagePerRound"
+      },
+      "effects.spellEffectsBySpellId/incendiary-cloud/incendiary-cloud:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/incendiary-cloud/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sleet-storm/sleet-storm:1": {
+        "title": "Sleet storm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleet-storm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sleet-storm/0/source"
+      },
+      "effects.spellEffectsBySpellId/sleet-storm/sleet-storm:1/icyGround": {
+        "title": "Icy ground",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleet-storm/0/icyGround"
+      },
+      "effects.spellEffectsBySpellId/sleet-storm/sleet-storm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sleet-storm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/web/web:1": {
+        "title": "Web:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/web/0/source"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/initialSave": {
+        "title": "Initial save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/initialSave"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/initialSave/failure": {
+        "title": "Failure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/initialSave/failure"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/initialSave/failure/breakLoose": {
+        "title": "Break loose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/initialSave/failure/breakLoose"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/movementThrough": {
+        "title": "Movement through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/movementThrough"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/cover": {
+        "title": "Cover",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/cover"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/flammable": {
+        "title": "Flammable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/flammable"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/web/web:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/web/0/duration"
+      },
+      "effects.spellEffectsBySpellId/evards-black-tentacles/evards-black-tentacles:1": {
+        "title": "Evards black tentacles:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/evards-black-tentacles/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/evards-black-tentacles/0/source"
+      },
+      "effects.spellEffectsBySpellId/evards-black-tentacles/evards-black-tentacles:1/tentacles": {
+        "title": "Tentacles",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/evards-black-tentacles/0/tentacles"
+      },
+      "effects.spellEffectsBySpellId/evards-black-tentacles/evards-black-tentacles:1/tentacles/treatAs": {
+        "title": "Treat as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/evards-black-tentacles/0/tentacles/treatAs"
+      },
+      "effects.spellEffectsBySpellId/evards-black-tentacles/evards-black-tentacles:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/evards-black-tentacles/0/duration"
+      },
+      "effects.spellEffectsBySpellId/acid-splash/acid-splash:1": {
+        "title": "Acid splash:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-splash/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/acid-splash/0/source"
+      },
+      "effects.spellEffectsBySpellId/acid-splash/acid-splash:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-splash/0/damage"
+      },
+      "effects.spellEffectsBySpellId/acid-splash/acid-splash:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/acid-splash/0/duration"
+      },
+      "effects.spellEffectsBySpellId/melfs-acid-arrow/melfs-acid-arrow:1": {
+        "title": "Melfs acid arrow:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/melfs-acid-arrow/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/melfs-acid-arrow/0/source"
+      },
+      "effects.spellEffectsBySpellId/melfs-acid-arrow/melfs-acid-arrow:1/initialDamage": {
+        "title": "Initial damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/melfs-acid-arrow/0/initialDamage"
+      },
+      "effects.spellEffectsBySpellId/melfs-acid-arrow/melfs-acid-arrow:1/additionalDamage": {
+        "title": "Additional damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/melfs-acid-arrow/0/additionalDamage"
+      },
+      "effects.spellEffectsBySpellId/create-water/create-water:1": {
+        "title": "Create water:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-water/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/create-water/0/source"
+      },
+      "effects.spellEffectsBySpellId/create-water/create-water:1/placement": {
+        "title": "Placement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-water/0/placement"
+      },
+      "effects.spellEffectsBySpellId/create-water/create-water:1/waterWeights": {
+        "title": "Water weights",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-water/0/waterWeights"
+      },
+      "effects.spellEffectsBySpellId/create-water/create-water:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-water/0/duration"
+      },
+      "effects.spellEffectsBySpellId/create-food-and-water/create-food-and-water:1": {
+        "title": "Create food and water:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-food-and-water/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/create-food-and-water/0/source"
+      },
+      "effects.spellEffectsBySpellId/create-food-and-water/create-food-and-water:1/sustainsPerCasterLevel": {
+        "title": "Sustains per caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/create-food-and-water/0/sustainsPerCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/minor-creation/minor-creation:1": {
+        "title": "Minor creation:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-creation/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/minor-creation/0/source"
+      },
+      "effects.spellEffectsBySpellId/minor-creation/minor-creation:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-creation/0/duration"
+      },
+      "effects.spellEffectsBySpellId/major-creation/major-creation:1": {
+        "title": "Major creation:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-creation/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/major-creation/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-iron/wall-of-iron:1": {
+        "title": "Wall of iron:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-iron/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-iron/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-iron/wall-of-iron:1/perFiveFootSquare": {
+        "title": "Per five foot square",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-iron/0/perFiveFootSquare"
+      },
+      "effects.spellEffectsBySpellId/wall-of-iron/wall-of-iron:1/topple": {
+        "title": "Topple",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-iron/0/topple"
+      },
+      "effects.spellEffectsBySpellId/wall-of-iron/wall-of-iron:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-iron/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wall-of-stone/wall-of-stone:1": {
+        "title": "Wall of stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-stone/wall-of-stone:1/bridge": {
+        "title": "Bridge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-stone/0/bridge"
+      },
+      "effects.spellEffectsBySpellId/wall-of-stone/wall-of-stone:1/perFiveFootSquare": {
+        "title": "Per five foot square",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-stone/0/perFiveFootSquare"
+      },
+      "effects.spellEffectsBySpellId/wall-of-stone/wall-of-stone:1/trappingOpponents": {
+        "title": "Trapping opponents",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-stone/0/trappingOpponents"
+      },
+      "effects.spellEffectsBySpellId/wall-of-stone/wall-of-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1": {
+        "title": "Wall of thorns:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/thinAs5Ft": {
+        "title": "Thin as5ft",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/thinAs5Ft"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/forcingThrough": {
+        "title": "Forcing through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/forcingThrough"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/creaturesWithinWhenCast": {
+        "title": "Creatures within when cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/creaturesWithinWhenCast"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/edgedWeaponBreach": {
+        "title": "Edged weapon breach",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/edgedWeaponBreach"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/fire": {
+        "title": "Fire",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/fire"
+      },
+      "effects.spellEffectsBySpellId/wall-of-thorns/wall-of-thorns:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-thorns/0/duration"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secure-shelter/leomunds-secure-shelter:1": {
+        "title": "Leomunds secure shelter:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secure-shelter/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/leomunds-secure-shelter/0/source"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secure-shelter/leomunds-secure-shelter:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secure-shelter/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-faithful-hound/mordenkainens-faithful-hound:1": {
+        "title": "Mordenkainens faithful hound:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-faithful-hound/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-faithful-hound/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-faithful-hound/mordenkainens-faithful-hound:1/barking": {
+        "title": "Barking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-faithful-hound/0/barking"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-faithful-hound/mordenkainens-faithful-hound:1/bite": {
+        "title": "Bite",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-faithful-hound/0/bite"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-faithful-hound/mordenkainens-faithful-hound:1/durations": {
+        "title": "Durations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-faithful-hound/0/durations"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-magnificent-mansion/mordenkainens-magnificent-mansion:1": {
+        "title": "Mordenkainens magnificent mansion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-magnificent-mansion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-magnificent-mansion/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-magnificent-mansion/mordenkainens-magnificent-mansion:1/servants": {
+        "title": "Servants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-magnificent-mansion/0/servants"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-magnificent-mansion/mordenkainens-magnificent-mansion:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-magnificent-mansion/0/duration"
+      },
+      "effects.spellEffectsBySpellId/phase-door/phase-door:1": {
+        "title": "Phase door:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phase-door/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/phase-door/0/source"
+      },
+      "effects.spellEffectsBySpellId/phase-door/phase-door:1/opening": {
+        "title": "Opening",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phase-door/0/opening"
+      },
+      "effects.spellEffectsBySpellId/phase-door/phase-door:1/dispelled": {
+        "title": "Dispelled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phase-door/0/dispelled"
+      },
+      "effects.spellEffectsBySpellId/phase-door/phase-door:1/triggerConditions": {
+        "title": "Trigger conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phase-door/0/triggerConditions"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1": {
+        "title": "Sepia snake sigil:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/source"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/sigil": {
+        "title": "Sigil",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/sigil"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/triggers": {
+        "title": "Triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/triggers"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/save"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/onFailed": {
+        "title": "On failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/onFailed"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/onFailed/immobilizedUntilReleased": {
+        "title": "Immobilized until released",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/onFailed/immobilizedUntilReleased"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/onFailed/suspendedAnimation": {
+        "title": "Suspended animation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/onFailed/suspendedAnimation"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/removal"
+      },
+      "effects.spellEffectsBySpellId/sepia-snake-sigil/sepia-snake-sigil:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sepia-snake-sigil/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1": {
+        "title": "Fire seeds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fire-seeds/0/source"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1/acornGrenades": {
+        "title": "Acorn grenades",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/acornGrenades"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1/acornGrenades/damagePool": {
+        "title": "Damage pool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/acornGrenades/damagePool"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1/hollyBerryBombs": {
+        "title": "Holly berry bombs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/hollyBerryBombs"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1/hollyBerryBombs/detonate": {
+        "title": "Detonate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/hollyBerryBombs/detonate"
+      },
+      "effects.spellEffectsBySpellId/fire-seeds/fire-seeds:1/hollyBerryBombs/detonate/burst": {
+        "title": "Burst",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/hollyBerryBombs/detonate/burst"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

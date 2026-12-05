@@ -850,3 +850,18 @@ against an ANIMALS.txt plant — the spell's 11-HD override recorded with its 11
 derivation, fail-closed through the bake's registry validator), and unseen servant. Adjudicate-only
 rows carry `duration=False`; phantom steed and unseen servant derive their 1 hour/level.
 `tools/test_calling_creation_spells.py` (20 tests). Suite 1329 OK.
+
+## Creation school closes: 24 spells in one slice (2026-12-05)
+
+The largest spell slice: fog-cloud, solid-fog, acid-fog (the shared `fog-area` operation with the
+per-spell divergence), cloudkill (Hit-Dice-staged poison bands; the source's 6-HD band overlap
+transcribed as printed), incendiary-cloud, sleet-storm, web, evards-black-tentacles, acid-splash +
+melfs-acid-arrow (the engine's first `damage-delivery` rows — ranged touch), create-water,
+create-food-and-water, minor-creation, major-creation (the per-material duration table),
+wall-of-iron, wall-of-stone, wall-of-thorns (the `wall` operation with hp/hardness/break DCs),
+leomunds-secure-shelter, mordenkainens-faithful-hound, mordenkainens-magnificent-mansion,
+phase-door, sepia-snake-sigil, and fire-seeds. Adjudicate-only rows (`duration=False`) where the
+registry's timing is manual or the duration lives in row data; the rest derive. The
+school-accounting test pins the exact remaining Conjuration frontier: Healing 13, Teleportation 10,
+the three deliberate Summoning stays. A sandbox recycle mid-slice required a hard reset to the
+remote tip (all prior work already pushed; tree clean after). Suite 1357 OK.

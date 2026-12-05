@@ -2710,3 +2710,37 @@ mounds at 11 HD, seven days or seven months guard duty), and unseen servant (Str
 20/100-pound limits, DC-10 untrained-skill ceiling, no attack rolls ever, dissipates on 6 points of
 area damage). The Creation school's remainder (the fog walls, the object-creation pair,
 Mordenkainen's faithful hound and mansion, phase door, and friends) is the next slice.
+
+#### The Conjuration (Creation) school closes (2026-12-05)
+
+The largest spell slice yet: all 24 untyped Creation spells typed, closing the school. The fog
+family shares the `fog-area` operation — a 20-foot-radius, 20-foot-high bank obscuring sight beyond
+5 feet (20% / total concealment), with wind dispersal per the prose (fog cloud: moderate 4 rounds /
+strong 1; solid fog and acid fog: severe only) — that solid fog thickens into a movement barrier
+(5-foot speed, −2 melee attack and damage, no ranged weapons but magic rays, no 5-foot step, falling
+damage reduced 1d6 per 10 feet) and acid fog adds 2d6 acid on the caster's turn to every creature
+and object within. Cloudkill stages its poison by Hit Dice (≤3 auto-kill no save; 4–6 slain unless
+Fortitude — success means 1d4 Con damage each round; 6+ takes 1d4 Con damage each round, Fort
+halves; the source's 6-HD overlap transcribed as printed) and rolls forward 10 feet per round;
+incendiary cloud burns 4d6 fire (Reflex half each round) and moves up to 60 feet per round under
+concentration. Sleet storm (40-foot cylinder, DC 10 Balance at half speed, extinguishes torches),
+web (anchoring, the DC 20 Strength / DC 25 Escape Artist escape ladder, 5-feet-cover /
+20-feet-total-cover, 2d4 fire to creatures within burning webs), and Evard's black tentacles
+(grapple modifier caster level +8 as a Large Str-19 attacker, 1d6+4 crushing, immune to all damage)
+type the area hazards. Acid splash and Melf's acid arrow are the engine's first `damage-delivery`
+rows (ranged touch). The object creations ride `create-object`: create water (2 gallons/level, the
+8-lb-gallon weights), create food and water (three humans or one horse per level for 24 hours; decay
+and purify-freshness rules), minor creation (1 cu ft/level of vegetable matter; using a created
+object as a material component fails the spell), and major creation with its per-material duration
+table (vegetable 2 hr/level → stone 1 hr/level → precious 20 min/level → gems 10 min/level → rare
+metals 1 round/level, no cold iron). The wall trio rides `wall` with per-square hit points,
+hardness, and break DCs (iron 30 hp/inch hardness 10 DC 25+2; stone 15 hp/inch hardness 8 DC 20+2;
+iron's topple crush 10d6 Large-or-smaller), and wall of thorns deals 25-minus-AC per round of
+movement (Dexterity and dodge excluded). The refuges and guards are their own operations: Leomund's
+secure shelter (arcane-locked, alarmed, unseen-servant staffed), Mordenkainen's faithful hound
+(30-foot bark, +10 bite 2d6+3, the 1-hour → 1-round duration flip, 100-foot leash), the magnificent
+mansion (two servants per level as visible unseen servants), phase door (usage-counted,
+observable-actions-only trigger conditions), sepia snake sigil (suspended animation without spell
+recovery), and fire seeds (the 20d6 acorn pool and the eight-berry command-detonated bombs). The
+Conjuration frontier is now exactly accounted: Healing (13) and Teleportation (10) remain their own
+coherent slices, plus the three deliberate Summoning stays with recorded reasons.
