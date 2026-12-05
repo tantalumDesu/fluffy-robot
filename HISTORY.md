@@ -910,3 +910,17 @@ caught by the remainder-accounting test before landing. The Evocation remainder 
 force-object family, the light family, and the odd fixtures (contingency, miracle, sending, imbue
 with spell ability, helping hand, earthquake). `tools/test_evocation_blasts.py` (29 tests). Suite
 1415 OK. Gate 0 diffs.
+
+## Evocation force-object family: 14 spells (2026-12-05)
+
+The five Bigby's hands share `_bigby_hand` (interposing-hand base machinery; tiers differ only in
+offense: interpose cover, the +14/+16/+15/+18 bull-rush ladder, the grasping grapple, the clenched
+fist's stun, the crushing hand's lethal constrict). Spiritual weapon and Mordenkainen's sword typed
+as self-striking force weapons with the first-strike SR check (resistance dispels the spell) and the
+return-and-hover rules; Tenser's floating disk carries its 100-lb/level load. The Otiluke's spheres
+typed as one damage-immune trap machinery (resilient + telekinetic variants) with the freezing
+sphere riding `_energy_blast` (water-freezing escape DCs, held-charge rules). Forcecage, wall of
+force, and wall of ice typed with their immunity, destroyers, and bypass lists. Wall of force's
+manual timing needed the explicit 1-round/level dismissible duration. The Evocation remainder
+updated to the light family + odd fixtures. `tools/test_force_objects.py` (20 tests). Suite 1434 OK.
+Gate 0 diffs.

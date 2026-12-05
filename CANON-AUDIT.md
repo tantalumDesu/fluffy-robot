@@ -2827,3 +2827,31 @@ sword, spiritual weapon, Tenser's floating disk, Otiluke's spheres, forcecage, w
 of ice), the light family (dancing lights, continual flame, darkness, deeper darkness, daylight,
 faerie fire, invisibility purge), and the odd fixtures (contingency, miracle, sending, imbue with
 spell ability, helping hand, earthquake).
+
+#### The Evocation force-object family closes (2026-12-05)
+
+Fourteen spells typed. The five Bigby's hands share `_bigby_hand` — the interposing-hand base
+machinery (a Large hand with the caster's undamaged hit points, AC 20 (−1 size, +11 natural), saves
+as the caster, no attacks of opportunity, blocked by antimagic fields but not by prismatic walls,
+destroyed by disintegrate or dispel magic, the 2,000-pound push-past slowdown, move-action
+retargeting) — and differ only in offense: interposing (cover +4, never pursues), forceful (the +14
+bull rush with its always-on charging bonus and no speed limit), grasping (contact +10 / grapple
+with +4-for-Large, holds without harming, +16 bull rush), clenched fist (moves 60 feet, 1d8+11,
+Fortitude or stunned 1 round, +15 bull rush), and crushing (grapple +12 for Strength 35, 2d6+12
+lethal per check, +18 bull rush). The floating weapons strike on their own: spiritual weapon (1d8 +1
+per three levels max +5, BAB + Wisdom, strikes as a spell so damage reduction doesn't help, force so
+incorporeal miss chances don't apply, the first-strike spell-resistance check that dispels on
+resistance, move-action redirection, touch AC 12) and Mordenkainen's sword (CLA +3 enhancement,
+4d6+3 force, 19–20/×2, standard-action redirection, AC 13). Tenser's floating disk carries the
+100-lb-per-level load and the wink-out conditions. The Otiluke's spheres trap: resilient sphere's
+damage-immune globe with its four destroyers (rods of cancellation and negation, disintegrate,
+targeted dispel magic — all without harm to the subject), the telekinetic variant's one-sixteenth
+weightlessness with the 5,000-pound lift and the harmless 60-foot fall, and the freezing sphere's
+water-freezing rules with the DC 25 Strength/Escape Artist escape and the held-charge burst on the
+caster. The force walls: forcecage (barred 20-foot cube vs windowless 10-foot cell,
+ethereal-blocking walls, resists dispel magic), wall of force (immune to all damage, the four
+destroyers, gaze attacks operate through it), and wall of ice (3 hp/inch, break DC 15 + caster
+level, the no-save frigid air after a breach, the hemisphere without it, the disruption save that
+fails the spell). Evocation's remainder is now exactly the light family (7) and the odd fixtures
+(contingency, earthquake, helping hand, imbue with spell ability, miracle, sending) plus Leomund's
+tiny hut.

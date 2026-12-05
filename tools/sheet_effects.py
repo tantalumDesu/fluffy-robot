@@ -440,6 +440,31 @@ def _energy_blast(energy, **fields):
     return row
 
 
+
+def _bigby_hand(**tier):
+    """The shared Large-force-hand machinery of the Bigby's hand family
+    (the tiers differ in their offense). Canon: SPELLBOOK.txt."""
+    return dict(
+        operation='bigby-hand', applicationMode='adjudicate',
+        hand='a Large magic hand, 10 feet long and about that wide',
+        hitPointsEqual='your undamaged hit points',
+        armorClass=20, armorClassComponents='-1 size, +11 natural',
+        nothingFoolsIt='sticks with the selected opponent in spite of darkness, '
+                       'invisibility, polymorphing, or any other attempt at hiding '
+                       'or disguise',
+        neverProvokesAttacksOfOpportunity=True,
+        cannotPushThroughAWallOfForceOrEnterAnAntimagicField=True,
+        suffersTheFullEffectOfAPrismaticWallOrSphere=True,
+        savingThrowsAsItsCaster=True,
+        disintegrateOrASuccessfulDispelMagicDestroysIt=True,
+        directingToANewTarget='a move action',
+        pushPast=dict(creaturesWeighingAtMostPounds=2000,
+                      slowedTo='half normal speed',
+                      heavierCreatures='speed unaffected, but attacks still '
+                                       'affected'),
+        **tier)
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -2794,6 +2819,265 @@ def catalogs(spells, feats, skills):
                               doNotDivideColdDamageBy4=True),
         permanency=dict(extinguishedByColdInactiveForMinutes=10,
                         thenReformsAtNormalStrength=True))])
+    # The Evocation force-object family: the five Bigby's hands share one
+    # machinery helper (the interposing-hand base), the floating weapons
+    # strike on their own, the Otiluke's spheres trap, and the force walls
+    # block. Canon: SPELLBOOK.txt.
+    spell('bigbys-interposing-hand', [_bigby_hand(
+        tier='interposing',
+        providesCoverForYouAgainstThatOpponent=dict(acBonus=4),
+        doesNotPursueAnOpponent=True)])
+    spell('bigbys-forceful-hand', [_bigby_hand(
+        tier='forceful',
+        pursuesAndPushesAwayTheDesignatedOpponent=dict(
+            bullRushStrengthCheckBonus=14,
+            breakdown='+8 for Strength 27, +4 for being Large, +2 for charging '
+                      '(which it always gets)',
+            movesWithTheOpponent='to push that target back the full distance '
+                                 'allowed',
+            noSpeedLimit=True),
+        cannotBePushedOutOfItsWay='it instantly repositions itself between the '
+                                  'creature and you',
+        canBePushedUpAgainstYou='an opponent could by successfully bull rushing '
+                                'it')])
+    spell('bigbys-grasping-hand', [_bigby_hand(
+        tier='grasping',
+        grapplesOneOpponent=dict(oneGrappleAttackPerRound=True,
+                                 attackBonusToMakeContact='caster level + Int, '
+                                 'Wis, or Cha modifier (wizard, cleric, or '
+                                 'sorcerer) +10 (Strength 31) -1 for Large',
+                                 grappleBonus='the same figure with +4 for Large '
+                                              'instead of -1',
+                                 holdsButDoesNotHarm=True),
+        canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=16,
+                             breakdown='+10 for Strength 35, +4 for being Large, '
+                                       '+2 for charging (which it always gets)'),
+        canAlsoInterpose=True)])
+    spell('bigbys-clenched-fist', [_bigby_hand(
+        tier='clenched-fist',
+        interposesPushesOrStrikesOneOpponent=True,
+        movesAsFarAsFt=60, canAttackInTheSameRound=True,
+        noticesInvisibleOrConcealedCreaturesNoBetterThanYou=True,
+        attack=dict(oncePerRound=True,
+                    attackBonus='caster level + Int, Wis, or Cha modifier '
+                                '(wizard, cleric, or sorcerer) +11 (Strength 33) '
+                                '-1 for Large',
+                    damage='1d8+11',
+                    onHit='Fortitude save against this spell\u2019s save DC or '
+                          'be stunned for 1 round'),
+        canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=15),
+        canAlsoInterpose=True)])
+    spell('bigbys-crushing-hand', [_bigby_hand(
+        tier='crushing',
+        grapplesLikeBigbysGraspingHand=dict(
+            grappleBonus='caster level + Int, Wis, or Cha modifier (wizard, '
+                         'cleric, or sorcerer) +12 for Strength 35, +4 for '
+                         'being Large',
+            damageOnEachSuccessfulGrapple='2d6+12 (lethal, not nonlethal)'),
+        canAlsoInterpose=True,
+        canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=18))])
+    spell('spiritual-weapon', [dict(
+        operation='spiritual-weapon', applicationMode='adjudicate',
+        weapon='a weapon of pure force shaped like your deity\u2019s favored '
+               'weapon or something spiritually significant to you',
+        damage=dict(dice='1d8', energy='force',
+                    pointsPerThreeCasterLevels=1, maximumPoints=5,
+                    maximumAtLevel=15,
+                    sameThreatRangeAndCriticalMultiplierAsARealWeaponOfItsForm=True),
+        attack=dict(bonus='your base attack bonus (possibly allowing multiple '
+                          'attacks per round) + your Wisdom modifier',
+                    firstInTheRoundCast=True, thenEachRoundOnYourTurn=True,
+                    strikesAsASpell='it can damage creatures with damage '
+                                    'reduction',
+                    asAForceEffect='it strikes incorporeal creatures without the '
+                                   'normal miss chance',
+                    alwaysStrikesFromYourDirection=True,
+                    noFlankingBonusAndDoesNotHelpOne=True,
+                    yourFeatsOrCombatActionsDoNotAffectIt=True),
+        redirection=dict(eachRoundAfterTheFirst='a move action',
+                         switchingTargetsRound='one attack that round',
+                         rangedWeapons='use the spell\u2019s range, not the '
+                                       'weapon\u2019s range increment'),
+        returnsAndHovers=dict(ifBeyondRange=True, ifOutOfYourSight=True,
+                              ifYouAreNotDirectingIt=True),
+        cannotBeAttackedOrHarmedByPhysicalAttacks=True,
+        affectedBy=['dispel magic', 'disintegrate', 'a sphere of annihilation',
+                    'a rod of cancellation'],
+        armorClassAgainstTouchAttacks=12,
+        spellResistance=dict(checkedTheFirstTimeItStrikes=True,
+                             ifResistedTheSpellIsDispelled=True))])
+    spell('mordenkainens-sword', [dict(
+        operation='mordenkainens-sword', applicationMode='adjudicate',
+        sword='a shimmering, swordlike plane of force',
+        attack=dict(onceEachRoundOnYourTurn=True,
+                    bonus='your caster level + your Int or Cha bonus (wizard or '
+                          'sorcerer) +3 enhancement',
+                    strikesEtherealAndIncorporeal=True),
+        damage=dict(dice='4d6', fixedBonus=3, energy='force',
+                    threatRange='19-20', criticalMultiplier='x2'),
+        redirection=dict(eachRoundAfterTheFirst='a standard action',
+                         otherwise='continues on the previous round\u2019s '
+                                   'target'),
+        returnsAndHovers=dict(ifBeyondRange=True, ifOutOfYourSight=True,
+                              ifYouAreNotDirectingIt=True),
+        cannotBeAttackedOrHarmedByPhysicalAttacks=True,
+        affectedBy=['dispel magic', 'disintegrate', 'a sphere of annihilation',
+                    'a rod of cancellation'],
+        armorClass=13, armorClassComponents='10, +0 size (Medium), +3 deflection',
+        spellResistance=dict(checkedTheFirstTimeItStrikes=True,
+                             ifResistedTheSpellIsDispelled=True),
+        focus='a miniature platinum sword (250 gp to construct)')])
+    spell('tensers-floating-disk', [dict(
+        operation='floating-disk', applicationMode='adjudicate',
+        disk='a slightly concave, circular plane of force, 3 feet in diameter '
+             'and 1 inch deep at its center',
+        capacity=dict(poundsPerCasterLevel=100,
+                      ifTransportingALiquidGallons=2),
+        floats=dict(fourFeetAbove='approximately 3 feet above the ground',
+                    remainsLevel=True,
+                    followsYou='within spell range at no more than your normal '
+                               'speed each round',
+                    otherwiseMaintainsFtBetweenItselfAndYou=5),
+        winksOut=dict(whenTheDurationExpires=True,
+                      ifYouMoveBeyondRange=True,
+                      ifYouTryToTakeItMoreThanFtFromTheSurfaceBeneath=3),
+        whenItWinksOut='whatever it was supporting falls to the surface beneath '
+                       'it')])
+    spell('otilukes-resilient-sphere', [dict(
+        operation='resilient-sphere', applicationMode='adjudicate',
+        sphere=dict(diameterFtPerCasterLevel=1, centeredAroundACreature=True,
+                    subjectMustBeSmallEnoughToFit=True),
+        containsItsSubjectForTheDuration=True,
+        notSubjectToDamageOfAnySortExcept=dict(destroyers=['a rod of cancellation',
+                                                           'a rod of negation',
+                                                           'a disintegrate spell',
+                                                           'a targeted dispel '
+                                                           'magic spell'],
+                                               destroyTheSphereWithoutHarmToTheSubject=True),
+        nothingPassesThroughInsideOrOut=True,
+        theSubjectCanBreatheNormally=True,
+        cannotBePhysicallyMoved=dict(byPeopleOutside=True,
+                                     byTheStrugglesOfThoseWithin=True),
+        save=dict(type='reflex', negates=True))])
+    spell('otilukes-telekinetic-sphere', [dict(
+        operation='resilient-sphere', applicationMode='adjudicate',
+        sphere=dict(diameterFtPerCasterLevel=1,
+                    centeredAroundCreaturesOrObjects=True),
+        containsItsSubjectForTheDuration=True,
+        notSubjectToDamageOfAnySortExcept=dict(destroyers=['a rod of cancellation',
+                                                           'a rod of negation',
+                                                           'a disintegrate spell',
+                                                           'a targeted dispel '
+                                                           'magic spell'],
+                                               destroyTheSphereWithoutHarmToTheSubject=True),
+        nothingPassesThroughInsideOrOut=True,
+        theSubjectCanBreatheNormally=True,
+        cannotBePhysicallyMoved=dict(byPeopleOutside=True,
+                                     byTheStrugglesOfThoseWithin=True),
+        telekinesis=dict(contentsWeighOneSixteenthOfNormal=True,
+                         canLiftAnythingInTheSphereWeighingAtMostPounds=5000,
+                         controlExtendsTo='medium range (100 feet + 10 feet per '
+                                          'caster level) after encapsulation',
+                         moveByConcentrating=dict(action='standard',
+                                                  ftPerRound=30,
+                                                  beginsTheRoundAfterCasting=True,
+                                                  ceased='the sphere does not '
+                                                         'move (level surface) '
+                                                         'or descends at its '
+                                                         'falling rate (aloft) '
+                                                         'until it reaches a '
+                                                         'level surface, the '
+                                                         'duration expires, or '
+                                                         'you begin again',
+                                         resumable='your next turn or any later '
+                                                   'turn'),
+                         fallRateFtPerRound=60,
+                         tooSlowToDamageContents=True,
+                         youCanMoveItEvenIfYouAreInIt=True),
+        save=dict(type='reflex', negates=True, object=True),
+        spellResistance='yes (object)')])
+    spell('otilukes-freezing-sphere', [_energy_blast('cold',
+        dicePerCasterLevel='1d6', maximumDice='15d6',
+        save=dict(type='reflex', mode='half'),
+        area='10-ft.-radius burst',
+        waterElementalCreatures=dict(dicePerCasterLevel='1d8', maximumDice='15d8'),
+        freezesWater=dict(depthInches=6,
+                          area='100 square feet (a 10-foot square) per caster '
+                               'level, maximum 1,500 square feet',
+                          iceLasts='1 round per caster level',
+                          surfaceSwimmersTrapped=True,
+                          breakFree='a full-round action; DC 25 Strength or DC 25 '
+                                    'Escape Artist check'),
+        holdTheCharge=dict(asATouchSpellHeld=True,
+                           maximumRounds='1 round per level',
+                           atExpiry='the sphere bursts centered on you (no save '
+                                    'to resist)',
+                           firingLaterIs='a standard action'))], duration=False)
+    spell('forcecage', [dict(
+        operation='forcecage', applicationMode='adjudicate',
+        versions=dict(
+            barredCage=dict(cubeFt=20,
+                            bars='bands of force half an inch wide with half-inch '
+                                 'gaps',
+                            creaturesCapableOfPassingSuchASmallSpaceCanEscape=True,
+                            weapons='you can\u2019t attack a creature inside with a '
+                                    'weapon unless it fits between the gaps',
+                            cover='a creature in the barred cage has cover even '
+                                  'against weapons that fit',
+                            spellsAndBreathWeaponsPassThroughTheGaps=True),
+            windowlessCell=dict(cubeFt=10, solidWallsOfForceOnAllSixSides=True,
+                                noWayInAndNoWayOut=True)),
+        creaturesTooBigToFit='the spell automatically fails',
+        escape=dict(teleportationAndAstralTravelWork=True,
+                    theWallsExtendIntoTheEtherealPlaneBlockingEtherealTravel=True),
+        resistsDispelMagic=True,
+        vulnerableTo=['a disintegrate spell', 'a sphere of annihilation',
+                      'a rod of cancellation'],
+        material='ruby dust worth 1,500 gp')])
+    spell('wall-of-force', [dict(
+        operation='wall-of-force', applicationMode='adjudicate',
+        wall='an invisible wall of force',
+        cannotMove=True, immuneToDamageOfAllKinds=True,
+        unaffectedByMostSpellsIncludingDispelMagic=True,
+        destroyedImmediatelyBy=['disintegrate', 'a rod of cancellation',
+                                'a sphere of annihilation',
+                                'a mage\u2019s disjunction spell'],
+        breathWeaponsAndSpellsCannotPassInEitherDirection=True,
+        bypassedBy=['dimension door', 'teleport', 'and similar effects'],
+        blocksEtherealCreaturesAsWellAsMaterialOnes=True,
+        gazeAttacksCanOperateThroughIt=True,
+        shape='a flat, vertical plane whose area is up to one 10-ft. square per '
+              'level; continuous and unbroken when formed',
+        ifItsSurfaceIsBrokenByAnyObjectOrCreatureTheSpellFails=True,
+        permanency=True)],
+        duration={'unit': 'round', 'perCasterLevel': 1, 'dismissible': True})
+    spell('wall-of-ice', [dict(
+        operation='wall-of-ice', applicationMode='adjudicate',
+        versions=dict(
+            icePlane=dict(thicknessInchesPerCasterLevel=1,
+                          area='up to a 10-ft. square per caster level',
+                          anchoring='a vertical wall anchors on the floor; a '
+                                    'horizontal or slanting wall on two opposite '
+                                    'sides',
+                          perTenFootSquare=dict(hitPointsPerInchOfThickness=3,
+                                                breachedWhenHitPointsDropToZero=True),
+                          creaturesHitItAutomatically=True,
+                          breakThroughStrengthDc='15 + caster level',
+                          frigidAirAfterBreach='1d6 cold +1 per caster level (no '
+                                               'save) to any creature stepping '
+                                               'through'),
+            hemisphere=dict(maximumRadius='3 feet + 1 foot per caster level',
+                            asHardToBreakThroughAsThePlane=True,
+                            doesNotDealDamageToThoseWhoGoThroughABreach=True)),
+        cannotFormInAnAreaOccupiedByPhysicalObjectsOrCreatures=True,
+        surfaceMustBeSmoothAndUnbroken=True,
+        adjacentCreatures=dict(save=dict(type='reflex', negates=True,
+                                         seeText=True),
+                               aSuccessfulSaveDisruptsTheWallAndTheSpellFails=True),
+        fire='deals full damage to the wall (instead of the normal half taken by '
+             'objects)',
+        suddenMelting='creates a great cloud of steamy fog lasting 10 minutes')])
+
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor

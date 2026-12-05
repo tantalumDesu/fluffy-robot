@@ -314,16 +314,15 @@ class EvocationBlastAccountingTest(unittest.TestCase):
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Evocation' in s['schoolFull'])
+        # The force-object family closed in its own slice (the five Bigby's
+        # hands, the floating weapons, Tenser's disk, the Otiluke's spheres,
+        # forcecage, wall of force, wall of ice); what remains is the light
+        # family and the odd fixtures.
         self.assertEqual(untyped, [
-            'bigbys-clenched-fist', 'bigbys-crushing-hand', 'bigbys-forceful-hand',
-            'bigbys-grasping-hand', 'bigbys-interposing-hand', 'contingency',
-            'continual-flame', 'dancing-lights', 'darkness', 'daylight',
-            'deeper-darkness', 'earthquake', 'faerie-fire', 'forcecage',
+            'contingency', 'continual-flame', 'dancing-lights', 'darkness',
+            'daylight', 'deeper-darkness', 'earthquake', 'faerie-fire',
             'helping-hand', 'imbue-with-spell-ability', 'invisibility-purge',
-            'leomunds-tiny-hut', 'miracle', 'mordenkainens-sword',
-            'otilukes-freezing-sphere', 'otilukes-resilient-sphere',
-            'otilukes-telekinetic-sphere', 'sending', 'spiritual-weapon',
-            'tensers-floating-disk', 'wall-of-force', 'wall-of-ice'])
+            'leomunds-tiny-hut', 'miracle', 'sending'])
 
 
 if __name__ == '__main__':

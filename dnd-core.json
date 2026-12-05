@@ -184493,6 +184493,652 @@
           }
         }
       ],
+      "bigbys-interposing-hand": [
+        {
+          "operation": "bigby-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a Large magic hand, 10 feet long and about that wide",
+          "hitPointsEqual": "your undamaged hit points",
+          "armorClass": 20,
+          "armorClassComponents": "-1 size, +11 natural",
+          "nothingFoolsIt": "sticks with the selected opponent in spite of darkness, invisibility, polymorphing, or any other attempt at hiding or disguise",
+          "neverProvokesAttacksOfOpportunity": true,
+          "cannotPushThroughAWallOfForceOrEnterAnAntimagicField": true,
+          "suffersTheFullEffectOfAPrismaticWallOrSphere": true,
+          "savingThrowsAsItsCaster": true,
+          "disintegrateOrASuccessfulDispelMagicDestroysIt": true,
+          "directingToANewTarget": "a move action",
+          "pushPast": {
+            "creaturesWeighingAtMostPounds": 2000,
+            "slowedTo": "half normal speed",
+            "heavierCreatures": "speed unaffected, but attacks still affected"
+          },
+          "tier": "interposing",
+          "providesCoverForYouAgainstThatOpponent": {
+            "acBonus": 4
+          },
+          "doesNotPursueAnOpponent": true,
+          "id": "bigbys-interposing-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bigby’s Interposing Hand"
+          }
+        }
+      ],
+      "bigbys-forceful-hand": [
+        {
+          "operation": "bigby-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a Large magic hand, 10 feet long and about that wide",
+          "hitPointsEqual": "your undamaged hit points",
+          "armorClass": 20,
+          "armorClassComponents": "-1 size, +11 natural",
+          "nothingFoolsIt": "sticks with the selected opponent in spite of darkness, invisibility, polymorphing, or any other attempt at hiding or disguise",
+          "neverProvokesAttacksOfOpportunity": true,
+          "cannotPushThroughAWallOfForceOrEnterAnAntimagicField": true,
+          "suffersTheFullEffectOfAPrismaticWallOrSphere": true,
+          "savingThrowsAsItsCaster": true,
+          "disintegrateOrASuccessfulDispelMagicDestroysIt": true,
+          "directingToANewTarget": "a move action",
+          "pushPast": {
+            "creaturesWeighingAtMostPounds": 2000,
+            "slowedTo": "half normal speed",
+            "heavierCreatures": "speed unaffected, but attacks still affected"
+          },
+          "tier": "forceful",
+          "pursuesAndPushesAwayTheDesignatedOpponent": {
+            "bullRushStrengthCheckBonus": 14,
+            "breakdown": "+8 for Strength 27, +4 for being Large, +2 for charging (which it always gets)",
+            "movesWithTheOpponent": "to push that target back the full distance allowed",
+            "noSpeedLimit": true
+          },
+          "cannotBePushedOutOfItsWay": "it instantly repositions itself between the creature and you",
+          "canBePushedUpAgainstYou": "an opponent could by successfully bull rushing it",
+          "id": "bigbys-forceful-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bigby’s Forceful Hand"
+          }
+        }
+      ],
+      "bigbys-grasping-hand": [
+        {
+          "operation": "bigby-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a Large magic hand, 10 feet long and about that wide",
+          "hitPointsEqual": "your undamaged hit points",
+          "armorClass": 20,
+          "armorClassComponents": "-1 size, +11 natural",
+          "nothingFoolsIt": "sticks with the selected opponent in spite of darkness, invisibility, polymorphing, or any other attempt at hiding or disguise",
+          "neverProvokesAttacksOfOpportunity": true,
+          "cannotPushThroughAWallOfForceOrEnterAnAntimagicField": true,
+          "suffersTheFullEffectOfAPrismaticWallOrSphere": true,
+          "savingThrowsAsItsCaster": true,
+          "disintegrateOrASuccessfulDispelMagicDestroysIt": true,
+          "directingToANewTarget": "a move action",
+          "pushPast": {
+            "creaturesWeighingAtMostPounds": 2000,
+            "slowedTo": "half normal speed",
+            "heavierCreatures": "speed unaffected, but attacks still affected"
+          },
+          "tier": "grasping",
+          "grapplesOneOpponent": {
+            "oneGrappleAttackPerRound": true,
+            "attackBonusToMakeContact": "caster level + Int, Wis, or Cha modifier (wizard, cleric, or sorcerer) +10 (Strength 31) -1 for Large",
+            "grappleBonus": "the same figure with +4 for Large instead of -1",
+            "holdsButDoesNotHarm": true
+          },
+          "canAlsoBullRush": {
+            "asBigbysForcefulHand": true,
+            "strengthCheckBonus": 16,
+            "breakdown": "+10 for Strength 35, +4 for being Large, +2 for charging (which it always gets)"
+          },
+          "canAlsoInterpose": true,
+          "id": "bigbys-grasping-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bigby’s Grasping Hand"
+          }
+        }
+      ],
+      "bigbys-clenched-fist": [
+        {
+          "operation": "bigby-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a Large magic hand, 10 feet long and about that wide",
+          "hitPointsEqual": "your undamaged hit points",
+          "armorClass": 20,
+          "armorClassComponents": "-1 size, +11 natural",
+          "nothingFoolsIt": "sticks with the selected opponent in spite of darkness, invisibility, polymorphing, or any other attempt at hiding or disguise",
+          "neverProvokesAttacksOfOpportunity": true,
+          "cannotPushThroughAWallOfForceOrEnterAnAntimagicField": true,
+          "suffersTheFullEffectOfAPrismaticWallOrSphere": true,
+          "savingThrowsAsItsCaster": true,
+          "disintegrateOrASuccessfulDispelMagicDestroysIt": true,
+          "directingToANewTarget": "a move action",
+          "pushPast": {
+            "creaturesWeighingAtMostPounds": 2000,
+            "slowedTo": "half normal speed",
+            "heavierCreatures": "speed unaffected, but attacks still affected"
+          },
+          "tier": "clenched-fist",
+          "interposesPushesOrStrikesOneOpponent": true,
+          "movesAsFarAsFt": 60,
+          "canAttackInTheSameRound": true,
+          "noticesInvisibleOrConcealedCreaturesNoBetterThanYou": true,
+          "attack": {
+            "oncePerRound": true,
+            "attackBonus": "caster level + Int, Wis, or Cha modifier (wizard, cleric, or sorcerer) +11 (Strength 33) -1 for Large",
+            "damage": "1d8+11",
+            "onHit": "Fortitude save against this spell’s save DC or be stunned for 1 round"
+          },
+          "canAlsoBullRush": {
+            "asBigbysForcefulHand": true,
+            "strengthCheckBonus": 15
+          },
+          "canAlsoInterpose": true,
+          "id": "bigbys-clenched-fist:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bigby’s Clenched Fist"
+          }
+        }
+      ],
+      "bigbys-crushing-hand": [
+        {
+          "operation": "bigby-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a Large magic hand, 10 feet long and about that wide",
+          "hitPointsEqual": "your undamaged hit points",
+          "armorClass": 20,
+          "armorClassComponents": "-1 size, +11 natural",
+          "nothingFoolsIt": "sticks with the selected opponent in spite of darkness, invisibility, polymorphing, or any other attempt at hiding or disguise",
+          "neverProvokesAttacksOfOpportunity": true,
+          "cannotPushThroughAWallOfForceOrEnterAnAntimagicField": true,
+          "suffersTheFullEffectOfAPrismaticWallOrSphere": true,
+          "savingThrowsAsItsCaster": true,
+          "disintegrateOrASuccessfulDispelMagicDestroysIt": true,
+          "directingToANewTarget": "a move action",
+          "pushPast": {
+            "creaturesWeighingAtMostPounds": 2000,
+            "slowedTo": "half normal speed",
+            "heavierCreatures": "speed unaffected, but attacks still affected"
+          },
+          "tier": "crushing",
+          "grapplesLikeBigbysGraspingHand": {
+            "grappleBonus": "caster level + Int, Wis, or Cha modifier (wizard, cleric, or sorcerer) +12 for Strength 35, +4 for being Large",
+            "damageOnEachSuccessfulGrapple": "2d6+12 (lethal, not nonlethal)"
+          },
+          "canAlsoInterpose": true,
+          "canAlsoBullRush": {
+            "asBigbysForcefulHand": true,
+            "strengthCheckBonus": 18
+          },
+          "id": "bigbys-crushing-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bigby’s Crushing Hand"
+          }
+        }
+      ],
+      "spiritual-weapon": [
+        {
+          "operation": "spiritual-weapon",
+          "applicationMode": "adjudicate",
+          "weapon": "a weapon of pure force shaped like your deity’s favored weapon or something spiritually significant to you",
+          "damage": {
+            "dice": "1d8",
+            "energy": "force",
+            "pointsPerThreeCasterLevels": 1,
+            "maximumPoints": 5,
+            "maximumAtLevel": 15,
+            "sameThreatRangeAndCriticalMultiplierAsARealWeaponOfItsForm": true
+          },
+          "attack": {
+            "bonus": "your base attack bonus (possibly allowing multiple attacks per round) + your Wisdom modifier",
+            "firstInTheRoundCast": true,
+            "thenEachRoundOnYourTurn": true,
+            "strikesAsASpell": "it can damage creatures with damage reduction",
+            "asAForceEffect": "it strikes incorporeal creatures without the normal miss chance",
+            "alwaysStrikesFromYourDirection": true,
+            "noFlankingBonusAndDoesNotHelpOne": true,
+            "yourFeatsOrCombatActionsDoNotAffectIt": true
+          },
+          "redirection": {
+            "eachRoundAfterTheFirst": "a move action",
+            "switchingTargetsRound": "one attack that round",
+            "rangedWeapons": "use the spell’s range, not the weapon’s range increment"
+          },
+          "returnsAndHovers": {
+            "ifBeyondRange": true,
+            "ifOutOfYourSight": true,
+            "ifYouAreNotDirectingIt": true
+          },
+          "cannotBeAttackedOrHarmedByPhysicalAttacks": true,
+          "affectedBy": [
+            "dispel magic",
+            "disintegrate",
+            "a sphere of annihilation",
+            "a rod of cancellation"
+          ],
+          "armorClassAgainstTouchAttacks": 12,
+          "spellResistance": {
+            "checkedTheFirstTimeItStrikes": true,
+            "ifResistedTheSpellIsDispelled": true
+          },
+          "id": "spiritual-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spiritual Weapon"
+          }
+        }
+      ],
+      "mordenkainens-sword": [
+        {
+          "operation": "mordenkainens-sword",
+          "applicationMode": "adjudicate",
+          "sword": "a shimmering, swordlike plane of force",
+          "attack": {
+            "onceEachRoundOnYourTurn": true,
+            "bonus": "your caster level + your Int or Cha bonus (wizard or sorcerer) +3 enhancement",
+            "strikesEtherealAndIncorporeal": true
+          },
+          "damage": {
+            "dice": "4d6",
+            "fixedBonus": 3,
+            "energy": "force",
+            "threatRange": "19-20",
+            "criticalMultiplier": "x2"
+          },
+          "redirection": {
+            "eachRoundAfterTheFirst": "a standard action",
+            "otherwise": "continues on the previous round’s target"
+          },
+          "returnsAndHovers": {
+            "ifBeyondRange": true,
+            "ifOutOfYourSight": true,
+            "ifYouAreNotDirectingIt": true
+          },
+          "cannotBeAttackedOrHarmedByPhysicalAttacks": true,
+          "affectedBy": [
+            "dispel magic",
+            "disintegrate",
+            "a sphere of annihilation",
+            "a rod of cancellation"
+          ],
+          "armorClass": 13,
+          "armorClassComponents": "10, +0 size (Medium), +3 deflection",
+          "spellResistance": {
+            "checkedTheFirstTimeItStrikes": true,
+            "ifResistedTheSpellIsDispelled": true
+          },
+          "focus": "a miniature platinum sword (250 gp to construct)",
+          "id": "mordenkainens-sword:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Sword"
+          }
+        }
+      ],
+      "tensers-floating-disk": [
+        {
+          "operation": "floating-disk",
+          "applicationMode": "adjudicate",
+          "disk": "a slightly concave, circular plane of force, 3 feet in diameter and 1 inch deep at its center",
+          "capacity": {
+            "poundsPerCasterLevel": 100,
+            "ifTransportingALiquidGallons": 2
+          },
+          "floats": {
+            "fourFeetAbove": "approximately 3 feet above the ground",
+            "remainsLevel": true,
+            "followsYou": "within spell range at no more than your normal speed each round",
+            "otherwiseMaintainsFtBetweenItselfAndYou": 5
+          },
+          "winksOut": {
+            "whenTheDurationExpires": true,
+            "ifYouMoveBeyondRange": true,
+            "ifYouTryToTakeItMoreThanFtFromTheSurfaceBeneath": 3
+          },
+          "whenItWinksOut": "whatever it was supporting falls to the surface beneath it",
+          "id": "tensers-floating-disk:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tenser’s Floating Disk"
+          }
+        }
+      ],
+      "otilukes-resilient-sphere": [
+        {
+          "operation": "resilient-sphere",
+          "applicationMode": "adjudicate",
+          "sphere": {
+            "diameterFtPerCasterLevel": 1,
+            "centeredAroundACreature": true,
+            "subjectMustBeSmallEnoughToFit": true
+          },
+          "containsItsSubjectForTheDuration": true,
+          "notSubjectToDamageOfAnySortExcept": {
+            "destroyers": [
+              "a rod of cancellation",
+              "a rod of negation",
+              "a disintegrate spell",
+              "a targeted dispel magic spell"
+            ],
+            "destroyTheSphereWithoutHarmToTheSubject": true
+          },
+          "nothingPassesThroughInsideOrOut": true,
+          "theSubjectCanBreatheNormally": true,
+          "cannotBePhysicallyMoved": {
+            "byPeopleOutside": true,
+            "byTheStrugglesOfThoseWithin": true
+          },
+          "save": {
+            "type": "reflex",
+            "negates": true
+          },
+          "id": "otilukes-resilient-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Otiluke’s Resilient Sphere"
+          }
+        }
+      ],
+      "otilukes-telekinetic-sphere": [
+        {
+          "operation": "resilient-sphere",
+          "applicationMode": "adjudicate",
+          "sphere": {
+            "diameterFtPerCasterLevel": 1,
+            "centeredAroundCreaturesOrObjects": true
+          },
+          "containsItsSubjectForTheDuration": true,
+          "notSubjectToDamageOfAnySortExcept": {
+            "destroyers": [
+              "a rod of cancellation",
+              "a rod of negation",
+              "a disintegrate spell",
+              "a targeted dispel magic spell"
+            ],
+            "destroyTheSphereWithoutHarmToTheSubject": true
+          },
+          "nothingPassesThroughInsideOrOut": true,
+          "theSubjectCanBreatheNormally": true,
+          "cannotBePhysicallyMoved": {
+            "byPeopleOutside": true,
+            "byTheStrugglesOfThoseWithin": true
+          },
+          "telekinesis": {
+            "contentsWeighOneSixteenthOfNormal": true,
+            "canLiftAnythingInTheSphereWeighingAtMostPounds": 5000,
+            "controlExtendsTo": "medium range (100 feet + 10 feet per caster level) after encapsulation",
+            "moveByConcentrating": {
+              "action": "standard",
+              "ftPerRound": 30,
+              "beginsTheRoundAfterCasting": true,
+              "ceased": "the sphere does not move (level surface) or descends at its falling rate (aloft) until it reaches a level surface, the duration expires, or you begin again",
+              "resumable": "your next turn or any later turn"
+            },
+            "fallRateFtPerRound": 60,
+            "tooSlowToDamageContents": true,
+            "youCanMoveItEvenIfYouAreInIt": true
+          },
+          "save": {
+            "type": "reflex",
+            "negates": true,
+            "object": true
+          },
+          "spellResistance": "yes (object)",
+          "id": "otilukes-telekinetic-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Otiluke’s Telekinetic Sphere"
+          }
+        }
+      ],
+      "otilukes-freezing-sphere": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "cold",
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "15d6"
+          },
+          "save": {
+            "type": "reflex",
+            "mode": "half"
+          },
+          "area": "10-ft.-radius burst",
+          "waterElementalCreatures": {
+            "dicePerCasterLevel": "1d8",
+            "maximumDice": "15d8"
+          },
+          "freezesWater": {
+            "depthInches": 6,
+            "area": "100 square feet (a 10-foot square) per caster level, maximum 1,500 square feet",
+            "iceLasts": "1 round per caster level",
+            "surfaceSwimmersTrapped": true,
+            "breakFree": "a full-round action; DC 25 Strength or DC 25 Escape Artist check"
+          },
+          "holdTheCharge": {
+            "asATouchSpellHeld": true,
+            "maximumRounds": "1 round per level",
+            "atExpiry": "the sphere bursts centered on you (no save to resist)",
+            "firingLaterIs": "a standard action"
+          },
+          "id": "otilukes-freezing-sphere:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Otiluke’s Freezing Sphere"
+          }
+        }
+      ],
+      "forcecage": [
+        {
+          "operation": "forcecage",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "barredCage": {
+              "cubeFt": 20,
+              "bars": "bands of force half an inch wide with half-inch gaps",
+              "creaturesCapableOfPassingSuchASmallSpaceCanEscape": true,
+              "weapons": "you can’t attack a creature inside with a weapon unless it fits between the gaps",
+              "cover": "a creature in the barred cage has cover even against weapons that fit",
+              "spellsAndBreathWeaponsPassThroughTheGaps": true
+            },
+            "windowlessCell": {
+              "cubeFt": 10,
+              "solidWallsOfForceOnAllSixSides": true,
+              "noWayInAndNoWayOut": true
+            }
+          },
+          "creaturesTooBigToFit": "the spell automatically fails",
+          "escape": {
+            "teleportationAndAstralTravelWork": true,
+            "theWallsExtendIntoTheEtherealPlaneBlockingEtherealTravel": true
+          },
+          "resistsDispelMagic": true,
+          "vulnerableTo": [
+            "a disintegrate spell",
+            "a sphere of annihilation",
+            "a rod of cancellation"
+          ],
+          "material": "ruby dust worth 1,500 gp",
+          "id": "forcecage:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Forcecage"
+          }
+        }
+      ],
+      "wall-of-force": [
+        {
+          "operation": "wall-of-force",
+          "applicationMode": "adjudicate",
+          "wall": "an invisible wall of force",
+          "cannotMove": true,
+          "immuneToDamageOfAllKinds": true,
+          "unaffectedByMostSpellsIncludingDispelMagic": true,
+          "destroyedImmediatelyBy": [
+            "disintegrate",
+            "a rod of cancellation",
+            "a sphere of annihilation",
+            "a mage’s disjunction spell"
+          ],
+          "breathWeaponsAndSpellsCannotPassInEitherDirection": true,
+          "bypassedBy": [
+            "dimension door",
+            "teleport",
+            "and similar effects"
+          ],
+          "blocksEtherealCreaturesAsWellAsMaterialOnes": true,
+          "gazeAttacksCanOperateThroughIt": true,
+          "shape": "a flat, vertical plane whose area is up to one 10-ft. square per level; continuous and unbroken when formed",
+          "ifItsSurfaceIsBrokenByAnyObjectOrCreatureTheSpellFails": true,
+          "permanency": true,
+          "id": "wall-of-force:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Force"
+          }
+        }
+      ],
+      "wall-of-ice": [
+        {
+          "operation": "wall-of-ice",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "icePlane": {
+              "thicknessInchesPerCasterLevel": 1,
+              "area": "up to a 10-ft. square per caster level",
+              "anchoring": "a vertical wall anchors on the floor; a horizontal or slanting wall on two opposite sides",
+              "perTenFootSquare": {
+                "hitPointsPerInchOfThickness": 3,
+                "breachedWhenHitPointsDropToZero": true
+              },
+              "creaturesHitItAutomatically": true,
+              "breakThroughStrengthDc": "15 + caster level",
+              "frigidAirAfterBreach": "1d6 cold +1 per caster level (no save) to any creature stepping through"
+            },
+            "hemisphere": {
+              "maximumRadius": "3 feet + 1 foot per caster level",
+              "asHardToBreakThroughAsThePlane": true,
+              "doesNotDealDamageToThoseWhoGoThroughABreach": true
+            }
+          },
+          "cannotFormInAnAreaOccupiedByPhysicalObjectsOrCreatures": true,
+          "surfaceMustBeSmoothAndUnbroken": true,
+          "adjacentCreatures": {
+            "save": {
+              "type": "reflex",
+              "negates": true,
+              "seeText": true
+            },
+            "aSuccessfulSaveDisruptsTheWallAndTheSpellFails": true
+          },
+          "fire": "deals full damage to the wall (instead of the normal half taken by objects)",
+          "suddenMelting": "creates a great cloud of steamy fog lasting 10 minutes",
+          "id": "wall-of-ice:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wall of Ice"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -236050,7 +236696,7 @@
                 "line": 150
               },
               "spellId": "wall-of-force",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "chain-lightning": {
               "name": "Chain lightning",
@@ -236152,7 +236798,7 @@
                 "line": 166
               },
               "spellId": "wall-of-ice",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "cone-of-cold": {
               "name": "Cone of cold",
@@ -369956,6 +370602,410 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/wall-of-fire/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bigbys-interposing-hand/bigbys-interposing-hand:1": {
+        "title": "Bigbys interposing hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-interposing-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bigbys-interposing-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/bigbys-interposing-hand/bigbys-interposing-hand:1/pushPast": {
+        "title": "Push past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-interposing-hand/0/pushPast"
+      },
+      "effects.spellEffectsBySpellId/bigbys-interposing-hand/bigbys-interposing-hand:1/providesCoverForYouAgainstThatOpponent": {
+        "title": "Provides cover for you against that opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-interposing-hand/0/providesCoverForYouAgainstThatOpponent"
+      },
+      "effects.spellEffectsBySpellId/bigbys-interposing-hand/bigbys-interposing-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-interposing-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bigbys-forceful-hand/bigbys-forceful-hand:1": {
+        "title": "Bigbys forceful hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-forceful-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bigbys-forceful-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/bigbys-forceful-hand/bigbys-forceful-hand:1/pushPast": {
+        "title": "Push past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-forceful-hand/0/pushPast"
+      },
+      "effects.spellEffectsBySpellId/bigbys-forceful-hand/bigbys-forceful-hand:1/pursuesAndPushesAwayTheDesignatedOpponent": {
+        "title": "Pursues and pushes away the designated opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-forceful-hand/0/pursuesAndPushesAwayTheDesignatedOpponent"
+      },
+      "effects.spellEffectsBySpellId/bigbys-forceful-hand/bigbys-forceful-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-forceful-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bigbys-grasping-hand/bigbys-grasping-hand:1": {
+        "title": "Bigbys grasping hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/bigbys-grasping-hand/bigbys-grasping-hand:1/pushPast": {
+        "title": "Push past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0/pushPast"
+      },
+      "effects.spellEffectsBySpellId/bigbys-grasping-hand/bigbys-grasping-hand:1/grapplesOneOpponent": {
+        "title": "Grapples one opponent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0/grapplesOneOpponent"
+      },
+      "effects.spellEffectsBySpellId/bigbys-grasping-hand/bigbys-grasping-hand:1/canAlsoBullRush": {
+        "title": "Can also bull rush",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0/canAlsoBullRush"
+      },
+      "effects.spellEffectsBySpellId/bigbys-grasping-hand/bigbys-grasping-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-grasping-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bigbys-clenched-fist/bigbys-clenched-fist:1": {
+        "title": "Bigbys clenched fist:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0/source"
+      },
+      "effects.spellEffectsBySpellId/bigbys-clenched-fist/bigbys-clenched-fist:1/pushPast": {
+        "title": "Push past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0/pushPast"
+      },
+      "effects.spellEffectsBySpellId/bigbys-clenched-fist/bigbys-clenched-fist:1/attack": {
+        "title": "Attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0/attack"
+      },
+      "effects.spellEffectsBySpellId/bigbys-clenched-fist/bigbys-clenched-fist:1/canAlsoBullRush": {
+        "title": "Can also bull rush",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0/canAlsoBullRush"
+      },
+      "effects.spellEffectsBySpellId/bigbys-clenched-fist/bigbys-clenched-fist:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-clenched-fist/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bigbys-crushing-hand/bigbys-crushing-hand:1": {
+        "title": "Bigbys crushing hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/bigbys-crushing-hand/bigbys-crushing-hand:1/pushPast": {
+        "title": "Push past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0/pushPast"
+      },
+      "effects.spellEffectsBySpellId/bigbys-crushing-hand/bigbys-crushing-hand:1/grapplesLikeBigbysGraspingHand": {
+        "title": "Grapples like bigbys grasping hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0/grapplesLikeBigbysGraspingHand"
+      },
+      "effects.spellEffectsBySpellId/bigbys-crushing-hand/bigbys-crushing-hand:1/canAlsoBullRush": {
+        "title": "Can also bull rush",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0/canAlsoBullRush"
+      },
+      "effects.spellEffectsBySpellId/bigbys-crushing-hand/bigbys-crushing-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bigbys-crushing-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1": {
+        "title": "Spiritual weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/damage"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/attack": {
+        "title": "Attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/attack"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/redirection": {
+        "title": "Redirection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/redirection"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/returnsAndHovers": {
+        "title": "Returns and hovers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/returnsAndHovers"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/spiritual-weapon/spiritual-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spiritual-weapon/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1": {
+        "title": "Mordenkainens sword:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/attack": {
+        "title": "Attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/attack"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/damage"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/redirection": {
+        "title": "Redirection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/redirection"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/returnsAndHovers": {
+        "title": "Returns and hovers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/returnsAndHovers"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-sword/mordenkainens-sword:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-sword/0/duration"
+      },
+      "effects.spellEffectsBySpellId/tensers-floating-disk/tensers-floating-disk:1": {
+        "title": "Tensers floating disk:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0/source"
+      },
+      "effects.spellEffectsBySpellId/tensers-floating-disk/tensers-floating-disk:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/tensers-floating-disk/tensers-floating-disk:1/floats": {
+        "title": "Floats",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0/floats"
+      },
+      "effects.spellEffectsBySpellId/tensers-floating-disk/tensers-floating-disk:1/winksOut": {
+        "title": "Winks out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0/winksOut"
+      },
+      "effects.spellEffectsBySpellId/tensers-floating-disk/tensers-floating-disk:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tensers-floating-disk/0/duration"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1": {
+        "title": "Otilukes resilient sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1/sphere": {
+        "title": "Sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/sphere"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1/notSubjectToDamageOfAnySortExcept": {
+        "title": "Not subject to damage of any sort except",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/notSubjectToDamageOfAnySortExcept"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1/cannotBePhysicallyMoved": {
+        "title": "Cannot be physically moved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/cannotBePhysicallyMoved"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/save"
+      },
+      "effects.spellEffectsBySpellId/otilukes-resilient-sphere/otilukes-resilient-sphere:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-resilient-sphere/0/duration"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1": {
+        "title": "Otilukes telekinetic sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/sphere": {
+        "title": "Sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/sphere"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/notSubjectToDamageOfAnySortExcept": {
+        "title": "Not subject to damage of any sort except",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/notSubjectToDamageOfAnySortExcept"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/cannotBePhysicallyMoved": {
+        "title": "Cannot be physically moved",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/cannotBePhysicallyMoved"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/telekinesis": {
+        "title": "Telekinesis",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/telekinesis"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/telekinesis/moveByConcentrating": {
+        "title": "Move by concentrating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/telekinesis/moveByConcentrating"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/save"
+      },
+      "effects.spellEffectsBySpellId/otilukes-telekinetic-sphere/otilukes-telekinetic-sphere:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-telekinetic-sphere/0/duration"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1": {
+        "title": "Otilukes freezing sphere:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/source"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/damage"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/save"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1/waterElementalCreatures": {
+        "title": "Water elemental creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/waterElementalCreatures"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1/freezesWater": {
+        "title": "Freezes water",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/freezesWater"
+      },
+      "effects.spellEffectsBySpellId/otilukes-freezing-sphere/otilukes-freezing-sphere:1/holdTheCharge": {
+        "title": "Hold the charge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/otilukes-freezing-sphere/0/holdTheCharge"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1": {
+        "title": "Forcecage:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/forcecage/0/source"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0/versions"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1/versions/barredCage": {
+        "title": "Barred cage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0/versions/barredCage"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1/versions/windowlessCell": {
+        "title": "Windowless cell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0/versions/windowlessCell"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0/escape"
+      },
+      "effects.spellEffectsBySpellId/forcecage/forcecage:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forcecage/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wall-of-force/wall-of-force:1": {
+        "title": "Wall of force:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-force/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-force/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-force/wall-of-force:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-force/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1": {
+        "title": "Wall of ice:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/source"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/versions"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/versions/icePlane": {
+        "title": "Ice plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/versions/icePlane"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/versions/icePlane/perTenFootSquare": {
+        "title": "Per ten foot square",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/versions/icePlane/perTenFootSquare"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/versions/hemisphere": {
+        "title": "Hemisphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/versions/hemisphere"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/adjacentCreatures": {
+        "title": "Adjacent creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/adjacentCreatures"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/adjacentCreatures/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/adjacentCreatures/save"
+      },
+      "effects.spellEffectsBySpellId/wall-of-ice/wall-of-ice:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",
