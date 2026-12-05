@@ -3354,3 +3354,26 @@ magic jar are kind=manual (See text) → duration=False with end conditions ridi
 undeath-to-death shares circle of death's prose and operation. Conjuration deliberately keeps
 its known summoning trio (drawmijs instant summons, Leomund's secret chest, trap the soul) —
 pinned as the exact remainder in the closure test.
+
+#### The Conjuration summoning trio lands — the school fully closes (2026-12-05)
+
+The three deliberate stays from the Summoning slice are lifted: drawmijs-instant-summons,
+leomunds-secret-chest, and trap-the-soul typed as adjudicate rows, with the machinery demands
+(item-custody transfer, ethereal relocation, soul-imprisonment semantics) staying recorded —
+the prose now rides the rows rather than waiting on engine machinery. Drawmij's instant
+summons: the arcane-marked item beaconed to your hand by speaking the word set at casting and
+crushing the inscribed sapphire (1,000 gp; invisible and unreadable except by read magic to
+anyone but you); possessed-by-another fails but names the possessor and rough location;
+cross-planar only if no other creature claimed ownership; permanent until discharged.
+Leomund's secret chest: ethereal storage for up to sixty days (kind=manual → duration=False),
+1 cubic foot per level, the 75% living-creatures failure, the 5,000 gp master-crafted chest and
+50 gp perfect replica (one pair only, even wish won't allow more), retrieval at will by
+concentrating, the cumulative 5%-per-day loss after sixty days, replica-lost = no recall (not
+even wish; an extraplanar expedition might find it), inhabitants eat/sleep/age normally.
+Trap the soul: life force and material body into the gem, held indefinitely until broken (the
+body reforms; freed extraplanar powers can owe a service); spell-completion version (standard
+action, SR + Will, name-spoken ignores SR and adds +2 DC, successful save or SR shatters the
+gem) and the insidious trigger-object version (name + trigger word inscribed at enspelling,
+sympathy optional, acceptance auto-transfers with no save and no SR); 1,000 gp per Hit Die
+gem, under-valued gems shatter. **The Conjuration school is fully closed** — and with it all
+six spell schools: Abjuration, Conjuration, Divination, Evocation, Necromancy, Transmutation.

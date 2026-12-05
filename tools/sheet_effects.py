@@ -7500,6 +7500,116 @@ def catalogs(spells, feats, skills):
       'saveType': 'will',
       'saveMode': 'negates',
       'spellResistance': True}])
+
+    spell('drawmijs-instant-summons',
+    [{'operation': 'prepared-summons',
+      'applicationMode': 'adjudicate',
+      'calls': {'someNonlivingItem': {'from': {'virtuallyAnyLocation': {'directly': {'toYourHand': True}}}}},
+      'setup': {'mustFirst': {'place': {'yourArcaneMark': {'on': {'theItem': True}}}},
+                'casting': {'magically': {'invisibly': {'inscribes': {'theItemsName': {'on': {'aSapphire': {'worthAtLeast': '1,000 '
+                                                                                                                            'gp'}}}}}}}},
+      'summoning': {'speak': {'aSpecialWord': {'setBy': {'you': {'whenTheSpellIsCast': True}}}},
+                    'andCrush': {'theGem': True},
+                    'theItem': {'appearsInstantly': {'inYourHand': True}},
+                    'onlyYou': {'canUse': {'theGem': {'thisWay': True}}}},
+      'possessedByAnother': {'theSpell': {'doesNotWork': True},
+                             'youStillKnow': {'whoThePossessor': {'is': True},
+                                              'roughlyWhere': {'thatCreature': {'isLocated': {'when': {'theSummons': {'occurs': True}}}}}}},
+      'inscription': {'invisible': True,
+                      'unreadable': {'exceptBy': {'readMagic': True},
+                                     'toAnyone': {'but': {'you': True}}}},
+      'crossPlanar': {'canBeSummoned': {'fromAnotherPlane': {'onlyIf': {'noOtherCreature': {'hasClaimed': {'ownership': True}}}}}},
+      'material': 'a sapphire worth at least 1,000 gp',
+      'targetRange': 'one object weighing 10 lb. or less whose longest dimension is 6 '
+                     'ft. or less',
+      'spellResistance': False}])
+    spell('leomunds-secret-chest',
+    [{'operation': 'ethereal-chest',
+      'applicationMode': 'adjudicate',
+      'hides': {'aChest': {'onTheEtherealPlane': {'forUpTo': 'sixty days',
+                                                  'retrieval': {'atWill': True}}}},
+      'capacity': {'cubicFeetOfMaterialPerCasterLevel': 1,
+                   'regardlessOf': {'theChestsActualSize': {'whichIs': 'about 3 feet '
+                                                                       'by 2 feet by 2 '
+                                                                       'feet'}}},
+      'livingCreaturesInside': {'chance': 75, 'outcome': 'the spell simply fails'},
+      'retrieval': {'by': {'concentrating': {'aStandardAction': True}},
+                    'theChest': {'appears': {'nextToYou': True}}},
+      'theChest': {'exceptionallyWellCrafted': True,
+                   'expensive': True,
+                   'constructedBy': {'masterCrafters': True},
+                   'costNeverLessThan': '5,000 gp',
+                   'nonmagical': True,
+                   'canBeFitted': {'with': ['locks',
+                                            'wards',
+                                            'and so on, just as any normal chest can '
+                                            'be']},
+                   'onlyOnePair': {'atAnyGivenTime': True,
+                                   'evenAWishSpell': {'doesNotAllow': {'more': True}}}},
+      'replica': {'tiny': True,
+                  'sameMaterials': True,
+                  'perfectInEveryDetail': True,
+                  'cost': '50 gp',
+                  'required': {'toRecall': {'theChest': True}}},
+      'casting': {'while': {'touching': {'both': {'theChest': {'andTheReplica': True}}}}},
+      'theChestVanishes': {'intoTheEtherealPlane': True},
+      'afterSixtyDays': {'cumulativeChance': {'percentagePerDay': 5,
+                                              'outcome': 'the chest is irretrievably '
+                                                         'lost'}},
+      'replicaLostOrDestroyed': {'noWay': {'toSummon': {'theLargeChest': {'back': True}}},
+                                 'notEvenWith': {'aWishSpell': True},
+                                 'although': {'anExtraplanarExpedition': {'mightBeMounted': {'toFind': {'it': True}}}}},
+      'inhabitants': {'livingThings': {'eatSleepAge': {'normally': True}},
+                      'theyDie': {'ifTheyRunOutOf': ['food',
+                                                     'air',
+                                                     'water',
+                                                     'whatever they need to survive']}},
+      'focus': 'the chest and its replica',
+      'targetRange': 'one chest and up to 1 cu. ft. of goods per caster level',
+      'spellResistance': False,
+      'durationNote': "kind=manual 'Sixty days or until discharged': sixty-day cap "
+                      'with the 5%-per-day cumulative loss after, retrieval at will by '
+                      'concentrating'}], duration=False)
+    spell('trap-the-soul',
+    [{'operation': 'soul-trap',
+      'applicationMode': 'adjudicate',
+      'forces': {'aCreatures': {'lifeForce': {'andMaterialBody': {'into': {'aGem': True}}}}},
+      'theGem': {'holds': {'theTrappedEntity': {'indefinitely': True,
+                                                'orUntil': {'theGemIsBroken': {'releasing': {'theLifeForce': {'whichAllows': {'theMaterialBody': {'toReform': True}}}}}}}}},
+      'freed': {'powerfulExtraplanarCreature': {'canBeRequired': {'toPerform': {'aService': {'immediately': {'uponBeingFreed': True}}}}},
+                'otherwise': {'theCreature': {'goesFree': {'once': {'theGemImprisoningIt': {'isBroken': True}}}}}},
+      'versions': {'spellCompletion': {'aStandardAction': {'speaking': {'itsFinalWord': {'asIf': {'castingARegularSpell': {'atTheSubject': True}}}}},
+                                       'grants': {'spellResistance': {'ifAny': True},
+                                                  'aWillSave': {'toAvoid': {'theEffect': True}}},
+                                       'nameSpoken': {'too': {'spellResistance': {'ignored': True},
+                                                              'saveDc': {'increasesBy': 2}}},
+                                       'saveOrSrSuccessful': {'theGem': {'shatters': True}}},
+                   'triggerObject': {'farMoreInsidious': True,
+                                     'inscribedWith': {'theFinalSpellWord': True,
+                                                       'theCreaturesName': True,
+                                                       'theTriggerWord': True,
+                                                       'when': {'theGem': {'isEnspelled': True}}},
+                                     'aSympathySpell': {'canAlsoBe': {'placed': {'onTheTriggerObject': True}}},
+                                     'acceptance': {'asSoonAs': {'theSubject': {'picksUpOrAccepts': {'theTriggerObject': {'itsLifeForce': {'automaticallyTransferred': {'toTheGem': True}}}}}},
+                                                    'without': {'spellResistance': True,
+                                                                'aSave': True}}}},
+      'material': 'a gem worth at least 1,000 gp for every Hit Die of the creature to '
+                  'be trapped; an under-valued gem shatters when the entrapment is '
+                  'attempted',
+      'focus': 'trigger object method only: a special trigger object prepared as '
+               'described above',
+      'targetRange': 'one creature',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'savingThrowSeeTextNote': 'see text: the Will save (and spell resistance) '
+                                'applies to the spell-completion method only; the '
+                                'trigger-object method transfers the soul with no save '
+                                'and no spell resistance',
+      'spellResistance': True,
+      'spellResistanceSeeTextNote': 'see text: spell resistance applies to the '
+                                    'spell-completion method (ignored if the '
+                                    "creature's name is spoken) and is bypassed "
+                                    'entirely by the trigger-object method'}])
     spell('control-undead', [dict(
         operation='undead-control', applicationMode='adjudicate',
         commandBy=dict(voice=True),

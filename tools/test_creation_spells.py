@@ -374,18 +374,16 @@ class CreationSchoolAccountingTest(unittest.TestCase):
             and 'Creation' in s['schoolFull'] and 'Calling' not in s['schoolFull'])
         self.assertEqual(untyped, [])
 
-    def test_the_conjuration_school_is_closed_except_the_recorded_stays(self):
+    def test_the_conjuration_school_is_fully_closed(self):
         # Every family has since closed: Creation here, Calling, Summoning
-        # (minus the three deliberate stays), Healing, and Teleportation.
-        # The school's only untyped spells remain the three Summoning stays
-        # whose reasons CANON-AUDIT.md records.
+        # (the three former deliberate stays were typed by the
+        # conjuration-summons slice as adjudicate rows), Healing, and
+        # Teleportation. Nothing untyped remains.
         untyped = sorted(
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Conjuration' in s['schoolFull'])
-        self.assertEqual(untyped,
-                         ['drawmijs-instant-summons', 'leomunds-secret-chest',
-                          'trap-the-soul'])
+        self.assertEqual(untyped, [])
 
 
 if __name__ == '__main__':

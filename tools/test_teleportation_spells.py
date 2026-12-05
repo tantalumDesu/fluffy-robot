@@ -215,16 +215,15 @@ class PlantNetworkTest(unittest.TestCase):
 
 
 class ConjurationSchoolClosedTest(unittest.TestCase):
-    """The whole school is typed except the three deliberate stays."""
+    """The whole school is typed — the three former deliberate stays
+    were typed by the conjuration-summons slice."""
 
-    def test_only_the_three_summoning_stays_remain(self):
+    def test_the_school_is_fully_closed(self):
         untyped = sorted(
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Conjuration' in s['schoolFull'])
-        self.assertEqual(untyped,
-                         ['drawmijs-instant-summons', 'leomunds-secret-chest',
-                          'trap-the-soul'])
+        self.assertEqual(untyped, [])
 
     def test_the_teleportation_family_is_fully_typed(self):
         untyped = sorted(

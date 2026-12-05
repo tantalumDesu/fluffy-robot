@@ -199638,6 +199638,436 @@
           }
         }
       ],
+      "drawmijs-instant-summons": [
+        {
+          "operation": "prepared-summons",
+          "applicationMode": "adjudicate",
+          "calls": {
+            "someNonlivingItem": {
+              "from": {
+                "virtuallyAnyLocation": {
+                  "directly": {
+                    "toYourHand": true
+                  }
+                }
+              }
+            }
+          },
+          "setup": {
+            "mustFirst": {
+              "place": {
+                "yourArcaneMark": {
+                  "on": {
+                    "theItem": true
+                  }
+                }
+              }
+            },
+            "casting": {
+              "magically": {
+                "invisibly": {
+                  "inscribes": {
+                    "theItemsName": {
+                      "on": {
+                        "aSapphire": {
+                          "worthAtLeast": "1,000 gp"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "summoning": {
+            "speak": {
+              "aSpecialWord": {
+                "setBy": {
+                  "you": {
+                    "whenTheSpellIsCast": true
+                  }
+                }
+              }
+            },
+            "andCrush": {
+              "theGem": true
+            },
+            "theItem": {
+              "appearsInstantly": {
+                "inYourHand": true
+              }
+            },
+            "onlyYou": {
+              "canUse": {
+                "theGem": {
+                  "thisWay": true
+                }
+              }
+            }
+          },
+          "possessedByAnother": {
+            "theSpell": {
+              "doesNotWork": true
+            },
+            "youStillKnow": {
+              "whoThePossessor": {
+                "is": true
+              },
+              "roughlyWhere": {
+                "thatCreature": {
+                  "isLocated": {
+                    "when": {
+                      "theSummons": {
+                        "occurs": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "inscription": {
+            "invisible": true,
+            "unreadable": {
+              "exceptBy": {
+                "readMagic": true
+              },
+              "toAnyone": {
+                "but": {
+                  "you": true
+                }
+              }
+            }
+          },
+          "crossPlanar": {
+            "canBeSummoned": {
+              "fromAnotherPlane": {
+                "onlyIf": {
+                  "noOtherCreature": {
+                    "hasClaimed": {
+                      "ownership": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "material": "a sapphire worth at least 1,000 gp",
+          "targetRange": "one object weighing 10 lb. or less whose longest dimension is 6 ft. or less",
+          "spellResistance": false,
+          "id": "drawmijs-instant-summons:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Drawmij’s Instant Summons"
+          }
+        }
+      ],
+      "leomunds-secret-chest": [
+        {
+          "operation": "ethereal-chest",
+          "applicationMode": "adjudicate",
+          "hides": {
+            "aChest": {
+              "onTheEtherealPlane": {
+                "forUpTo": "sixty days",
+                "retrieval": {
+                  "atWill": true
+                }
+              }
+            }
+          },
+          "capacity": {
+            "cubicFeetOfMaterialPerCasterLevel": 1,
+            "regardlessOf": {
+              "theChestsActualSize": {
+                "whichIs": "about 3 feet by 2 feet by 2 feet"
+              }
+            }
+          },
+          "livingCreaturesInside": {
+            "chance": 75,
+            "outcome": "the spell simply fails"
+          },
+          "retrieval": {
+            "by": {
+              "concentrating": {
+                "aStandardAction": true
+              }
+            },
+            "theChest": {
+              "appears": {
+                "nextToYou": true
+              }
+            }
+          },
+          "theChest": {
+            "exceptionallyWellCrafted": true,
+            "expensive": true,
+            "constructedBy": {
+              "masterCrafters": true
+            },
+            "costNeverLessThan": "5,000 gp",
+            "nonmagical": true,
+            "canBeFitted": {
+              "with": [
+                "locks",
+                "wards",
+                "and so on, just as any normal chest can be"
+              ]
+            },
+            "onlyOnePair": {
+              "atAnyGivenTime": true,
+              "evenAWishSpell": {
+                "doesNotAllow": {
+                  "more": true
+                }
+              }
+            }
+          },
+          "replica": {
+            "tiny": true,
+            "sameMaterials": true,
+            "perfectInEveryDetail": true,
+            "cost": "50 gp",
+            "required": {
+              "toRecall": {
+                "theChest": true
+              }
+            }
+          },
+          "casting": {
+            "while": {
+              "touching": {
+                "both": {
+                  "theChest": {
+                    "andTheReplica": true
+                  }
+                }
+              }
+            }
+          },
+          "theChestVanishes": {
+            "intoTheEtherealPlane": true
+          },
+          "afterSixtyDays": {
+            "cumulativeChance": {
+              "percentagePerDay": 5,
+              "outcome": "the chest is irretrievably lost"
+            }
+          },
+          "replicaLostOrDestroyed": {
+            "noWay": {
+              "toSummon": {
+                "theLargeChest": {
+                  "back": true
+                }
+              }
+            },
+            "notEvenWith": {
+              "aWishSpell": true
+            },
+            "although": {
+              "anExtraplanarExpedition": {
+                "mightBeMounted": {
+                  "toFind": {
+                    "it": true
+                  }
+                }
+              }
+            }
+          },
+          "inhabitants": {
+            "livingThings": {
+              "eatSleepAge": {
+                "normally": true
+              }
+            },
+            "theyDie": {
+              "ifTheyRunOutOf": [
+                "food",
+                "air",
+                "water",
+                "whatever they need to survive"
+              ]
+            }
+          },
+          "focus": "the chest and its replica",
+          "targetRange": "one chest and up to 1 cu. ft. of goods per caster level",
+          "spellResistance": false,
+          "durationNote": "kind=manual 'Sixty days or until discharged': sixty-day cap with the 5%-per-day cumulative loss after, retrieval at will by concentrating",
+          "id": "leomunds-secret-chest:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Leomund’s Secret Chest"
+          }
+        }
+      ],
+      "trap-the-soul": [
+        {
+          "operation": "soul-trap",
+          "applicationMode": "adjudicate",
+          "forces": {
+            "aCreatures": {
+              "lifeForce": {
+                "andMaterialBody": {
+                  "into": {
+                    "aGem": true
+                  }
+                }
+              }
+            }
+          },
+          "theGem": {
+            "holds": {
+              "theTrappedEntity": {
+                "indefinitely": true,
+                "orUntil": {
+                  "theGemIsBroken": {
+                    "releasing": {
+                      "theLifeForce": {
+                        "whichAllows": {
+                          "theMaterialBody": {
+                            "toReform": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "freed": {
+            "powerfulExtraplanarCreature": {
+              "canBeRequired": {
+                "toPerform": {
+                  "aService": {
+                    "immediately": {
+                      "uponBeingFreed": true
+                    }
+                  }
+                }
+              }
+            },
+            "otherwise": {
+              "theCreature": {
+                "goesFree": {
+                  "once": {
+                    "theGemImprisoningIt": {
+                      "isBroken": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "versions": {
+            "spellCompletion": {
+              "aStandardAction": {
+                "speaking": {
+                  "itsFinalWord": {
+                    "asIf": {
+                      "castingARegularSpell": {
+                        "atTheSubject": true
+                      }
+                    }
+                  }
+                }
+              },
+              "grants": {
+                "spellResistance": {
+                  "ifAny": true
+                },
+                "aWillSave": {
+                  "toAvoid": {
+                    "theEffect": true
+                  }
+                }
+              },
+              "nameSpoken": {
+                "too": {
+                  "spellResistance": {
+                    "ignored": true
+                  },
+                  "saveDc": {
+                    "increasesBy": 2
+                  }
+                }
+              },
+              "saveOrSrSuccessful": {
+                "theGem": {
+                  "shatters": true
+                }
+              }
+            },
+            "triggerObject": {
+              "farMoreInsidious": true,
+              "inscribedWith": {
+                "theFinalSpellWord": true,
+                "theCreaturesName": true,
+                "theTriggerWord": true,
+                "when": {
+                  "theGem": {
+                    "isEnspelled": true
+                  }
+                }
+              },
+              "aSympathySpell": {
+                "canAlsoBe": {
+                  "placed": {
+                    "onTheTriggerObject": true
+                  }
+                }
+              },
+              "acceptance": {
+                "asSoonAs": {
+                  "theSubject": {
+                    "picksUpOrAccepts": {
+                      "theTriggerObject": {
+                        "itsLifeForce": {
+                          "automaticallyTransferred": {
+                            "toTheGem": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "without": {
+                  "spellResistance": true,
+                  "aSave": true
+                }
+              }
+            }
+          },
+          "material": "a gem worth at least 1,000 gp for every Hit Die of the creature to be trapped; an under-valued gem shatters when the entrapment is attempted",
+          "focus": "trigger object method only: a special trigger object prepared as described above",
+          "targetRange": "one creature",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: the Will save (and spell resistance) applies to the spell-completion method only; the trigger-object method transfers the soul with no save and no spell resistance",
+          "spellResistance": true,
+          "spellResistanceSeeTextNote": "see text: spell resistance applies to the spell-completion method (ignored if the creature's name is spoken) and is bypassed entirely by the trigger-object method",
+          "id": "trap-the-soul:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Trap the Soul"
+          }
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -403880,6 +404310,774 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/undeath-to-death/0/duration"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1": {
+        "title": "Drawmijs instant summons:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/source"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/calls": {
+        "title": "Calls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/calls"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/calls/someNonlivingItem": {
+        "title": "Some nonliving item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/calls/someNonlivingItem"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/calls/someNonlivingItem/from": {
+        "title": "From",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/calls/someNonlivingItem/from"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/calls/someNonlivingItem/from/virtuallyAnyLocation": {
+        "title": "Virtually any location",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/calls/someNonlivingItem/from/virtuallyAnyLocation"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/calls/someNonlivingItem/from/virtuallyAnyLocation/directly": {
+        "title": "Directly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/calls/someNonlivingItem/from/virtuallyAnyLocation/directly"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup": {
+        "title": "Setup",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/mustFirst": {
+        "title": "Must first",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/mustFirst"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/mustFirst/place": {
+        "title": "Place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/mustFirst/place"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/mustFirst/place/yourArcaneMark": {
+        "title": "Your arcane mark",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/mustFirst/place/yourArcaneMark"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/mustFirst/place/yourArcaneMark/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/mustFirst/place/yourArcaneMark/on"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically": {
+        "title": "Magically",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically/invisibly": {
+        "title": "Invisibly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically/invisibly"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically/invisibly/inscribes": {
+        "title": "Inscribes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically/invisibly/inscribes"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically/invisibly/inscribes/theItemsName": {
+        "title": "The items name",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically/invisibly/inscribes/theItemsName"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically/invisibly/inscribes/theItemsName/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically/invisibly/inscribes/theItemsName/on"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/setup/casting/magically/invisibly/inscribes/theItemsName/on/aSapphire": {
+        "title": "A sapphire",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/setup/casting/magically/invisibly/inscribes/theItemsName/on/aSapphire"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning": {
+        "title": "Summoning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/speak": {
+        "title": "Speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/speak"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/speak/aSpecialWord": {
+        "title": "A special word",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/speak/aSpecialWord"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/speak/aSpecialWord/setBy": {
+        "title": "Set by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/speak/aSpecialWord/setBy"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/speak/aSpecialWord/setBy/you": {
+        "title": "You",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/speak/aSpecialWord/setBy/you"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/andCrush": {
+        "title": "And crush",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/andCrush"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/theItem": {
+        "title": "The item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/theItem"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/theItem/appearsInstantly": {
+        "title": "Appears instantly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/theItem/appearsInstantly"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/onlyYou": {
+        "title": "Only you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/onlyYou"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/onlyYou/canUse": {
+        "title": "Can use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/onlyYou/canUse"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/summoning/onlyYou/canUse/theGem": {
+        "title": "The gem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/summoning/onlyYou/canUse/theGem"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother": {
+        "title": "Possessed by another",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/theSpell"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow": {
+        "title": "You still know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/whoThePossessor": {
+        "title": "Who the possessor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/whoThePossessor"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/roughlyWhere": {
+        "title": "Roughly where",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/roughlyWhere"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/roughlyWhere/thatCreature": {
+        "title": "That creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/roughlyWhere/thatCreature"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated": {
+        "title": "Is located",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated/when"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated/when/theSummons": {
+        "title": "The summons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/possessedByAnother/youStillKnow/roughlyWhere/thatCreature/isLocated/when/theSummons"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/inscription": {
+        "title": "Inscription",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/inscription"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/inscription/unreadable": {
+        "title": "Unreadable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/inscription/unreadable"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/inscription/unreadable/exceptBy": {
+        "title": "Except by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/inscription/unreadable/exceptBy"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/inscription/unreadable/toAnyone": {
+        "title": "To anyone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/inscription/unreadable/toAnyone"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/inscription/unreadable/toAnyone/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/inscription/unreadable/toAnyone/but"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar": {
+        "title": "Cross planar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar/canBeSummoned": {
+        "title": "Can be summoned",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar/canBeSummoned"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar/canBeSummoned/fromAnotherPlane": {
+        "title": "From another plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar/canBeSummoned/fromAnotherPlane"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf": {
+        "title": "Only if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf/noOtherCreature": {
+        "title": "No other creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf/noOtherCreature"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf/noOtherCreature/hasClaimed": {
+        "title": "Has claimed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/crossPlanar/canBeSummoned/fromAnotherPlane/onlyIf/noOtherCreature/hasClaimed"
+      },
+      "effects.spellEffectsBySpellId/drawmijs-instant-summons/drawmijs-instant-summons:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/drawmijs-instant-summons/0/duration"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1": {
+        "title": "Leomunds secret chest:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/source"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/hides": {
+        "title": "Hides",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/hides"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/hides/aChest": {
+        "title": "A chest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/hides/aChest"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/hides/aChest/onTheEtherealPlane": {
+        "title": "On the ethereal plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/hides/aChest/onTheEtherealPlane"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/hides/aChest/onTheEtherealPlane/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/hides/aChest/onTheEtherealPlane/retrieval"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/capacity/regardlessOf": {
+        "title": "Regardless of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/capacity/regardlessOf"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/capacity/regardlessOf/theChestsActualSize": {
+        "title": "The chests actual size",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/capacity/regardlessOf/theChestsActualSize"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/livingCreaturesInside": {
+        "title": "Living creatures inside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/livingCreaturesInside"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/retrieval"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/retrieval/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/retrieval/by"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/retrieval/by/concentrating": {
+        "title": "Concentrating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/retrieval/by/concentrating"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/retrieval/theChest": {
+        "title": "The chest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/retrieval/theChest"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/retrieval/theChest/appears": {
+        "title": "Appears",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/retrieval/theChest/appears"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest": {
+        "title": "The chest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest/constructedBy": {
+        "title": "Constructed by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest/constructedBy"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest/canBeFitted": {
+        "title": "Can be fitted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest/canBeFitted"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest/onlyOnePair": {
+        "title": "Only one pair",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest/onlyOnePair"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest/onlyOnePair/evenAWishSpell": {
+        "title": "Even awish spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest/onlyOnePair/evenAWishSpell"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChest/onlyOnePair/evenAWishSpell/doesNotAllow": {
+        "title": "Does not allow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChest/onlyOnePair/evenAWishSpell/doesNotAllow"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replica": {
+        "title": "Replica",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replica"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replica/required": {
+        "title": "Required",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replica/required"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replica/required/toRecall": {
+        "title": "To recall",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replica/required/toRecall"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/casting"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/casting/while": {
+        "title": "While",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/casting/while"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/casting/while/touching": {
+        "title": "Touching",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/casting/while/touching"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/casting/while/touching/both": {
+        "title": "Both",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/casting/while/touching/both"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/casting/while/touching/both/theChest": {
+        "title": "The chest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/casting/while/touching/both/theChest"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/theChestVanishes": {
+        "title": "The chest vanishes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/theChestVanishes"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/afterSixtyDays": {
+        "title": "After sixty days",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/afterSixtyDays"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/afterSixtyDays/cumulativeChance": {
+        "title": "Cumulative chance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/afterSixtyDays/cumulativeChance"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed": {
+        "title": "Replica lost or destroyed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/noWay": {
+        "title": "No way",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/noWay"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/noWay/toSummon": {
+        "title": "To summon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/noWay/toSummon"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/noWay/toSummon/theLargeChest": {
+        "title": "The large chest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/noWay/toSummon/theLargeChest"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/notEvenWith": {
+        "title": "Not even with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/notEvenWith"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/although": {
+        "title": "Although",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/although"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/although/anExtraplanarExpedition": {
+        "title": "An extraplanar expedition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/although/anExtraplanarExpedition"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/although/anExtraplanarExpedition/mightBeMounted": {
+        "title": "Might be mounted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/although/anExtraplanarExpedition/mightBeMounted"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/replicaLostOrDestroyed/although/anExtraplanarExpedition/mightBeMounted/toFind": {
+        "title": "To find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/replicaLostOrDestroyed/although/anExtraplanarExpedition/mightBeMounted/toFind"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/inhabitants": {
+        "title": "Inhabitants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/inhabitants"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/inhabitants/livingThings": {
+        "title": "Living things",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/inhabitants/livingThings"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/inhabitants/livingThings/eatSleepAge": {
+        "title": "Eat sleep age",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/inhabitants/livingThings/eatSleepAge"
+      },
+      "effects.spellEffectsBySpellId/leomunds-secret-chest/leomunds-secret-chest:1/inhabitants/theyDie": {
+        "title": "They die",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-secret-chest/0/inhabitants/theyDie"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1": {
+        "title": "Trap the soul:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/source"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/forces": {
+        "title": "Forces",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/forces"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/forces/aCreatures": {
+        "title": "A creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/forces/aCreatures"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/forces/aCreatures/lifeForce": {
+        "title": "Life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/forces/aCreatures/lifeForce"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/forces/aCreatures/lifeForce/andMaterialBody": {
+        "title": "And material body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/forces/aCreatures/lifeForce/andMaterialBody"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/forces/aCreatures/lifeForce/andMaterialBody/into": {
+        "title": "Into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/forces/aCreatures/lifeForce/andMaterialBody/into"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem": {
+        "title": "The gem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds": {
+        "title": "Holds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity": {
+        "title": "The trapped entity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil": {
+        "title": "Or until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken": {
+        "title": "The gem is broken",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing": {
+        "title": "Releasing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce": {
+        "title": "The life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce/whichAllows": {
+        "title": "Which allows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce/whichAllows"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce/whichAllows/theMaterialBody": {
+        "title": "The material body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/theGem/holds/theTrappedEntity/orUntil/theGemIsBroken/releasing/theLifeForce/whichAllows/theMaterialBody"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed": {
+        "title": "Freed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/powerfulExtraplanarCreature": {
+        "title": "Powerful extraplanar creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/powerfulExtraplanarCreature"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/powerfulExtraplanarCreature/canBeRequired": {
+        "title": "Can be required",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/powerfulExtraplanarCreature/canBeRequired"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/powerfulExtraplanarCreature/canBeRequired/toPerform": {
+        "title": "To perform",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/powerfulExtraplanarCreature/canBeRequired/toPerform"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/powerfulExtraplanarCreature/canBeRequired/toPerform/aService": {
+        "title": "A service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/powerfulExtraplanarCreature/canBeRequired/toPerform/aService"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/powerfulExtraplanarCreature/canBeRequired/toPerform/aService/immediately": {
+        "title": "Immediately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/powerfulExtraplanarCreature/canBeRequired/toPerform/aService/immediately"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/otherwise"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/otherwise/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/otherwise/theCreature"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/otherwise/theCreature/goesFree": {
+        "title": "Goes free",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/otherwise/theCreature/goesFree"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/otherwise/theCreature/goesFree/once": {
+        "title": "Once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/otherwise/theCreature/goesFree/once"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/freed/otherwise/theCreature/goesFree/once/theGemImprisoningIt": {
+        "title": "The gem imprisoning it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/freed/otherwise/theCreature/goesFree/once/theGemImprisoningIt"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion": {
+        "title": "Spell completion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/aStandardAction": {
+        "title": "A standard action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/aStandardAction"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/aStandardAction/speaking": {
+        "title": "Speaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/aStandardAction/speaking"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/aStandardAction/speaking/itsFinalWord": {
+        "title": "Its final word",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/aStandardAction/speaking/itsFinalWord"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/aStandardAction/speaking/itsFinalWord/asIf": {
+        "title": "As if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/aStandardAction/speaking/itsFinalWord/asIf"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/aStandardAction/speaking/itsFinalWord/asIf/castingARegularSpell": {
+        "title": "Casting aregular spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/aStandardAction/speaking/itsFinalWord/asIf/castingARegularSpell"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/grants": {
+        "title": "Grants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/grants"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/grants/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/grants/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/grants/aWillSave": {
+        "title": "A will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/grants/aWillSave"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/grants/aWillSave/toAvoid": {
+        "title": "To avoid",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/grants/aWillSave/toAvoid"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/nameSpoken": {
+        "title": "Name spoken",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/nameSpoken"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/nameSpoken/too": {
+        "title": "Too",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/nameSpoken/too"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/nameSpoken/too/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/nameSpoken/too/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/nameSpoken/too/saveDc": {
+        "title": "Save dc",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/nameSpoken/too/saveDc"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/saveOrSrSuccessful": {
+        "title": "Save or sr successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/saveOrSrSuccessful"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/spellCompletion/saveOrSrSuccessful/theGem": {
+        "title": "The gem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/spellCompletion/saveOrSrSuccessful/theGem"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject": {
+        "title": "Trigger object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/inscribedWith": {
+        "title": "Inscribed with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/inscribedWith"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/inscribedWith/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/inscribedWith/when"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/inscribedWith/when/theGem": {
+        "title": "The gem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/inscribedWith/when/theGem"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/aSympathySpell": {
+        "title": "A sympathy spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/aSympathySpell"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/aSympathySpell/canAlsoBe": {
+        "title": "Can also be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/aSympathySpell/canAlsoBe"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/aSympathySpell/canAlsoBe/placed": {
+        "title": "Placed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/aSympathySpell/canAlsoBe/placed"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance": {
+        "title": "Acceptance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs": {
+        "title": "As soon as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs/theSubject"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts": {
+        "title": "Picks up or accepts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject": {
+        "title": "The trigger object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject/itsLifeForce": {
+        "title": "Its life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject/itsLifeForce"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject/itsLifeForce/automaticallyTransferred": {
+        "title": "Automatically transferred",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/asSoonAs/theSubject/picksUpOrAccepts/theTriggerObject/itsLifeForce/automaticallyTransferred"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/versions/triggerObject/acceptance/without": {
+        "title": "Without",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/versions/triggerObject/acceptance/without"
+      },
+      "effects.spellEffectsBySpellId/trap-the-soul/trap-the-soul:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/trap-the-soul/0/duration"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",

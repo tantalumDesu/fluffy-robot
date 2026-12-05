@@ -179,24 +179,24 @@ class FailClosedValidationTest(unittest.TestCase):
 
 
 class StayUntypedTest(unittest.TestCase):
-    """The Summoning-school spells whose machinery the engine deliberately
-    lacks stay untyped, with their reasons recorded in CANON-AUDIT.md."""
+    """The item-and-soul trio whose machinery the engine lacks was typed
+    by the conjuration-summons slice as adjudicate rows (the prose rides
+    the rows; the machinery demands stay recorded in CANON-AUDIT.md),
+    closing the Summoning family."""
 
-    def test_the_item_and_soul_spells_stay_untyped(self):
+    def test_the_item_and_soul_spells_are_now_typed(self):
         for spell_id in ('drawmijs-instant-summons', 'leomunds-secret-chest',
                          'trap-the-soul'):
-            self.assertNotIn(spell_id, EFFECTS, spell_id)
+            self.assertIn(spell_id, EFFECTS, spell_id)
 
     def test_the_whole_school_is_accounted_for(self):
-        # Every Conjuration (Summoning) spell is either typed here or carries
-        # a recorded stay reason — nothing silently untyped remains.
+        # Every Conjuration (Summoning) spell is typed — nothing silently
+        # untyped remains.
         untyped_summoning = sorted(
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS
             and s.get('schoolFull') and 'Summoning' in s['schoolFull'])
-        self.assertEqual(untyped_summoning,
-                         ['drawmijs-instant-summons', 'leomunds-secret-chest',
-                          'trap-the-soul'])
+        self.assertEqual(untyped_summoning, [])
 
 
 if __name__ == '__main__':

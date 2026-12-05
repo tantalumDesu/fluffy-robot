@@ -1161,3 +1161,16 @@ Astral projection and magic jar are kind=manual → duration=False emitted in th
 the test itself silently split into a no-op statement, and magic jar's "leaving your body
 lifeless" nests under youPlace). The closure test pins Conjuration's known summoning trio as
 the exact remaining untyped set. Suite 1677 OK. Gate 0.
+
+## The Conjuration summoning trio — full school closure (2026-12-05)
+
+Three spells; the recorded Summoning stays lifted as adjudicate rows and Conjuration seals,
+closing all six schools. Process notes: the slice-4 JSON-splice pattern worked first try
+(rows serialized → KWPRE-scanned → pformatted → spliced by line number after the
+undeath-to-death tail; drawmijs and trap-the-soul auto-derived kind=permanent, secret chest's
+kind=manual → duration=False). Four older closure pins that expected the trio to stay untyped
+(test_summon_spells StayUntypedTest, test_creation_spells, test_teleportation_spells
+ConjurationSchoolClosedTest) were updated to assert full closure; the stay reasons remain
+recorded in CANON-AUDIT.md with the lift noted. `tools/test_conjuration_summons.py` (8 tests,
+first run clean — the two-version trap-the-soul split into its own methods). Suite 1686 OK.
+Gate 0.

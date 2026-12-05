@@ -277,16 +277,12 @@ class NecromancyClosureTest(unittest.TestCase):
                        if s.get('schoolId', '').startswith(school)
                        and sid not in EFFECTS]
             self.assertEqual(untyped, [], f'{school} reopened: {untyped}')
-        # Conjuration keeps its known planned remainder: the summoning
-        # trio (drawmijs instant summons, Leomund's secret chest, trap
-        # the soul) — nothing else may reopen.
+        # Conjuration closed with the summoning trio (drawmijs instant
+        # summons, Leomund's secret chest, trap the soul) — nothing left.
         untyped = sorted(sid for sid, s in spells.items()
                          if s.get('schoolId', '').startswith('conjuration')
                          and sid not in EFFECTS)
-        self.assertEqual(untyped,
-                         ['drawmijs-instant-summons',
-                          'leomunds-secret-chest',
-                          'trap-the-soul'])
+        self.assertEqual(untyped, [])
 
 
 if __name__ == '__main__':
