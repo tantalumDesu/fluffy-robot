@@ -314,15 +314,9 @@ class EvocationBlastAccountingTest(unittest.TestCase):
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Evocation' in s['schoolFull'])
-        # The force-object family closed in its own slice (the five Bigby's
-        # hands, the floating weapons, Tenser's disk, the Otiluke's spheres,
-        # forcecage, wall of force, wall of ice); what remains is the light
-        # family and the odd fixtures.
-        self.assertEqual(untyped, [
-            'contingency', 'continual-flame', 'dancing-lights', 'darkness',
-            'daylight', 'deeper-darkness', 'earthquake', 'faerie-fire',
-            'helping-hand', 'imbue-with-spell-ability', 'invisibility-purge',
-            'leomunds-tiny-hut', 'miracle', 'sending'])
+        # The light family and the odd fixtures closed in the final slice:
+        # the Evocation school is fully typed.
+        self.assertEqual(untyped, [])
 
 
 if __name__ == '__main__':

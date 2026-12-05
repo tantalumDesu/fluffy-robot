@@ -185139,6 +185139,524 @@
           }
         }
       ],
+      "dancing-lights": [
+        {
+          "operation": "dancing-lights",
+          "applicationMode": "adjudicate",
+          "versions": [
+            "up to four lantern- or torch-like lights",
+            "up to four glowing spheres (like will-o’-wisps)",
+            "one faintly glowing, vaguely humanoid shape"
+          ],
+          "mustStayWithinFtRadiusAreaOfEachOther": 10,
+          "moveAsYouDesireNoConcentrationRequired": true,
+          "moveUpTo": "100 feet per round",
+          "winksOutIfDistanceFromYouExceedsTheRange": true,
+          "permanency": true,
+          "id": "dancing-lights:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "amount": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dancing Lights"
+          }
+        }
+      ],
+      "continual-flame": [
+        {
+          "operation": "continual-flame",
+          "applicationMode": "adjudicate",
+          "flame": "equivalent in brightness to a torch, but creating no heat and using no oxygen",
+          "canBeCoveredAndHiddenButNotSmotheredOrQuenched": true,
+          "material": "ruby dust worth 50 gp on the item to carry the flame",
+          "note": "light spells counter and dispel darkness spells of an equal or lower level",
+          "id": "continual-flame:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Continual Flame"
+          }
+        }
+      ],
+      "darkness": [
+        {
+          "operation": "light-and-darkness",
+          "applicationMode": "adjudicate",
+          "kind": "darkness",
+          "radiusFt": 20,
+          "allCreaturesGain": {
+            "concealment": "20% miss chance",
+            "evenDarkvisionAndLowLight": true
+          },
+          "normalLightsCannotBrightenTheArea": true,
+          "lowerLevelLightSpells": "incapable of brightening the area",
+          "higherLevelLightSpellsNotAffected": true,
+          "lightproofCoveringBlocksTheEffect": true,
+          "counters": {
+            "equalOrLowerLevelLightSpells": true
+          },
+          "id": "darkness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Darkness"
+          }
+        }
+      ],
+      "deeper-darkness": [
+        {
+          "operation": "light-and-darkness",
+          "applicationMode": "adjudicate",
+          "kind": "deeper-darkness",
+          "radiusFt": 60,
+          "allCreaturesGain": {
+            "concealment": "20% miss chance",
+            "evenDarkvisionAndLowLight": true
+          },
+          "normalLightsCannotBrightenTheArea": true,
+          "lowerLevelLightSpells": "incapable of brightening the area",
+          "higherLevelLightSpellsNotAffected": true,
+          "lightproofCoveringBlocksTheEffect": true,
+          "daylightBroughtIn": "temporarily negated (either direction), so the otherwise prevailing light conditions exist in the overlapping areas",
+          "counters": {
+            "equalOrLowerLevelLightSpells": true,
+            "including": [
+              "daylight",
+              "light"
+            ]
+          },
+          "id": "deeper-darkness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Deeper Darkness"
+          }
+        }
+      ],
+      "daylight": [
+        {
+          "operation": "light-and-darkness",
+          "applicationMode": "adjudicate",
+          "kind": "daylight",
+          "brightLightRadiusFt": 60,
+          "dimLightBeyondFt": 60,
+          "brightLightPenaltiesApply": true,
+          "notTrueDaylight": "creatures damaged or destroyed by bright light are not affected by this spell’s light",
+          "lightproofCoveringBlocksTheEffect": true,
+          "magicalDarknessBroughtIn": "temporarily negated (either direction), so the otherwise prevailing light conditions exist in the overlapping areas",
+          "counters": {
+            "equalOrLowerLevelDarknessSpells": true,
+            "suchAs": [
+              "darkness"
+            ]
+          },
+          "id": "daylight:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Daylight"
+          }
+        }
+      ],
+      "faerie-fire": [
+        {
+          "operation": "faerie-fire",
+          "applicationMode": "adjudicate",
+          "glow": "a pale glow surrounding and outlining the subjects",
+          "outlinedSubjectsShedLightAsCandles": true,
+          "negates": {
+            "concealment": [
+              "darkness (though a 2nd-level or higher magical darkness effect functions normally)",
+              "blur",
+              "displacement",
+              "invisibility",
+              "and similar effects"
+            ]
+          },
+          "tooDimFor": "special effect on undead or dark-dwelling creatures vulnerable to light",
+          "color": {
+            "choices": [
+              "blue",
+              "green",
+              "violet"
+            ],
+            "chosenAtCasting": true
+          },
+          "causesNoHarm": true,
+          "area": "creatures and objects within a 5-ft.-radius burst",
+          "id": "faerie-fire:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Faerie Fire"
+          }
+        }
+      ],
+      "invisibility-purge": [
+        {
+          "operation": "invisibility-purge",
+          "applicationMode": "adjudicate",
+          "sphere": {
+            "radiusFtPerCasterLevel": 5
+          },
+          "negatesAllFormsOfInvisibility": true,
+          "anythingInvisibleBecomesVisibleInTheArea": true,
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "invisibility-purge:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Invisibility Purge"
+          }
+        }
+      ],
+      "contingency": [
+        {
+          "operation": "contingency",
+          "applicationMode": "adjudicate",
+          "companionSpell": {
+            "mustAffectYourPerson": true,
+            "maximumLevel": "one-third your caster level (rounded down, maximum 6th)"
+          },
+          "castingTime": "the minimum total for both castings is 10 minutes; use the companion spell’s casting time if longer",
+          "trigger": {
+            "conditionsMustBeClearThoughTheyCanBeGeneral": true,
+            "bringsTheCompanionIntoEffectInstantaneously": true,
+            "complicatedOrConvolutedConditions": "the whole combination may fail when called on",
+            "occursRegardlessOfWhetherYouWantItTo": true
+          },
+          "oneAtATime": "casting a second dispels the first if still active",
+          "focus": "a statuette of you carved from elephant ivory and decorated with gems (at least 1,500 gp); you must carry it",
+          "material": "the companion spell’s, plus quicksilver and an eyelash of an ogre mage, rakshasa, or similar spell-using creature",
+          "id": "contingency:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Contingency"
+          }
+        }
+      ],
+      "earthquake": [
+        {
+          "operation": "earthquake",
+          "applicationMode": "adjudicate",
+          "lastsForRounds": 1,
+          "creaturesOnTheGround": {
+            "cantMoveOrAttack": true,
+            "spellcasters": {
+              "concentrationDc": "20 + spell level",
+              "orLoseTheSpell": true
+            }
+          },
+          "byTerrain": {
+            "caveCavernOrTunnel": {
+              "roofCollapses": "8d6 bludgeoning to creatures caught under the cave-in (Reflex DC 15 half)",
+              "pinnedBeneathTheRubble": true
+            },
+            "cliffs": {
+              "landslide": "travels horizontally as far as it fell vertically; creatures in the path take 8d6 bludgeoning (Reflex DC 15 half)",
+              "pinnedBeneathTheRubble": true
+            },
+            "openGround": {
+              "fall": {
+                "save": "DC 15 Reflex",
+                "orFallDown": true
+              },
+              "fissures": {
+                "groundCreatures25PercentToFallIn": true,
+                "reflexDc20ToAvoid": true,
+                "grindShutAtTheEnd": "killing any creatures still trapped within"
+              }
+            },
+            "structure": {
+              "damage": 100,
+              "hardnessDoesNotReduce": true,
+              "notHalvedAsObjectDamage": true,
+              "collapsesTypicalWoodOrMasonry": "but not stone or reinforced masonry",
+              "creaturesCaughtInside": "8d6 bludgeoning (Reflex DC 15 half), pinned"
+            },
+            "riverLakeOrMarsh": {
+              "fissuresDrainTheWater": true,
+              "marshBecomesQuicksand": true,
+              "sink": {
+                "save": "DC 15 Reflex",
+                "orSink": true
+              },
+              "atTheEnd": "the water rushes back in, possibly drowning those caught in the mud"
+            }
+          },
+          "pinnedBeneathRubble": {
+            "nonlethalPerMinute": "1d6",
+            "unconscious": "DC 15 Constitution check or take 1d6 lethal damage each minute thereafter until freed or dead"
+          },
+          "id": "earthquake:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Earthquake"
+          }
+        }
+      ],
+      "helping-hand": [
+        {
+          "operation": "helping-hand",
+          "applicationMode": "adjudicate",
+          "hand": "a ghostly image of a hand, invisible to anyone but you and a potential subject",
+          "finds": "a creature within 5 miles, specified by physical description only (race, gender, appearance - not level, alignment, or class)",
+          "locate": {
+            "findsTheClosestMatchingCreature": true,
+            "ifItRefuses": "the hand does not seek a second subject",
+            "noSubjectWithinFiveMilesAfterFourHours": "returns to you, displays an outstretched palm, and disappears",
+            "timeTable": [
+              {
+                "distance": "100 ft. or less",
+                "time": "1 round"
+              },
+              {
+                "distance": "1,000 ft.",
+                "time": "1 minute"
+              },
+              {
+                "distance": "1 mile",
+                "time": "10 minutes"
+              },
+              {
+                "distance": "2 miles",
+                "time": "1 hour"
+              },
+              {
+                "distance": "3 miles",
+                "time": "2 hours"
+              },
+              {
+                "distance": "4 miles",
+                "time": "3 hours"
+              },
+              {
+                "distance": "5 miles",
+                "time": "4 hours"
+              }
+            ]
+          },
+          "leads": {
+            "hovers10FtAhead": true,
+            "asMuchAs": "240 feet per round",
+            "subjectNotCompelledToFollow": true,
+            "ifTheSpellExpiresEnRoute": "the hand disappears and the subject must find her own way"
+          },
+          "cannotEngageInCombatOrAnyOtherTask": true,
+          "cantPassThroughSolidsBut": "can ooze through small cracks and slits",
+          "cannotTravelMoreThanMilesFromWhereItAppeared": 5,
+          "id": "helping-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Helping Hand"
+          }
+        }
+      ],
+      "imbue-with-spell-ability": [
+        {
+          "operation": "imbue-spell-ability",
+          "applicationMode": "adjudicate",
+          "recipient": {
+            "intelligenceAtLeast": 5,
+            "wisdomAtLeast": 9
+          },
+          "transferable": "only cleric spells from the schools of abjuration, divination, and conjuration (healing)",
+          "hdTable": [
+            {
+              "hitDice": "2 or lower",
+              "spells": "one 1st-level spell"
+            },
+            {
+              "hitDice": "3-4",
+              "spells": "one or two 1st-level spells"
+            },
+            {
+              "hitDice": "5 or higher",
+              "spells": "one or two 1st-level spells and one 2nd-level spell"
+            }
+          ],
+          "variableCharacteristicsUse": "your level, not the recipient’s",
+          "slotLock": "you cannot prepare a new 4th-level spell to replace it until the recipient uses the imbued spells, is slain, or you dismiss the imbue",
+          "ifYour4thLevelAllocationDropsBelow": "your active imbues, the more recently cast ones are dispelled",
+          "castingRequirements": {
+            "verbal": "the subject must be able to speak",
+            "somatic": "it must have humanlike hands",
+            "materialOrFocus": "it must have the materials or focus"
+          },
+          "lastsUntilDischarged": true,
+          "id": "imbue-with-spell-ability:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Imbue with Spell Ability"
+          }
+        }
+      ],
+      "leomunds-tiny-hut": [
+        {
+          "operation": "tiny-hut",
+          "applicationMode": "adjudicate",
+          "hut": "an unmoving, opaque sphere of force of any color, half above the ground, the lower hemisphere passing through it",
+          "occupants": {
+            "youPlusAsManyAsNineOtherMediumCreatures": true,
+            "mayFreelyPassInAndOut": true,
+            "cannotBeSeenFromOutside": "total concealment",
+            "missilesWeaponsAndMostSpellEffectsPass": "without affecting the hut"
+          },
+          "ifYouLeaveTheHutTheSpellEnds": true,
+          "temperature": {
+            "interiorDegreesF": 70,
+            "exteriorBetween": "0 and 100",
+            "beyond": "lowers or raises the interior on a 1-degree-for-1 basis"
+          },
+          "protectsAgainst": "the elements: rain, dust, sandstorms",
+          "wind": {
+            "withstands": "any wind of less than hurricane force",
+            "hurricaneOrGreater": "75+ mph destroys it"
+          },
+          "opaqueFromOutsideTransparentFromWithin": true,
+          "material": "a small crystal bead that shatters when the duration expires or the hut is dispelled",
+          "id": "leomunds-tiny-hut:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Leomund’s Tiny Hut"
+          }
+        }
+      ],
+      "miracle": [
+        {
+          "operation": "miracle",
+          "applicationMode": "adjudicate",
+          "standardRequests": {
+            "noXpCost": true,
+            "effects": [
+              "duplicate any cleric spell of 8th level or lower (including domain spells)",
+              "duplicate any other spell of 7th level or lower",
+              "undo the harmful effects of certain spells, such as feeblemind or insanity",
+              "have any effect whose power level is in line with the above"
+            ]
+          },
+          "powerfulRequests": {
+            "xpCost": 5000,
+            "examples": [
+              "raising fallen allies to swing the tide of battle",
+              "planar travel with all gear through barriers to a specific locale with no chance of error",
+              "protecting a city from an earthquake, volcanic eruption, flood, or other major natural disaster"
+            ]
+          },
+          "duplicated": {
+            "saveDcsAsFor": "a 9th-level spell",
+            "allowsSavesAndSpellResistanceAsNormal": true,
+            "xpCostPassThrough": true,
+            "componentsOverGp": "you must provide material components costing more than 100 gp"
+          },
+          "outOfLineWithTheDeitysNature": "the request is refused",
+          "id": "miracle:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Miracle"
+          }
+        }
+      ],
+      "sending": [
+        {
+          "operation": "sending",
+          "applicationMode": "adjudicate",
+          "message": "twenty-five words or less to a familiar creature",
+          "reply": "the subject can answer in like manner immediately",
+          "intelligenceScoreAsLowAs": 1,
+          "notObligatedToAct": true,
+          "crossPlane": {
+            "notSamePlane": "5% chance the sending does not arrive",
+            "localConditionsMayWorsenThis": true
+          },
+          "material": "a short piece of fine copper wire",
+          "id": "sending:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sending"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -236981,7 +237499,7 @@
                 "line": 193
               },
               "spellId": "dancing-lights",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "flare": {
               "name": "Flare",
@@ -237001,7 +237519,7 @@
                 "line": 195
               },
               "spellId": "daylight",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "sunburst": {
               "name": "Sunburst",
@@ -237257,7 +237775,7 @@
                 "line": 232
               },
               "spellId": "continual-flame",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "levitate": {
               "name": "Levitate",
@@ -371006,6 +371524,320 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/wall-of-ice/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dancing-lights/dancing-lights:1": {
+        "title": "Dancing lights:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dancing-lights/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dancing-lights/0/source"
+      },
+      "effects.spellEffectsBySpellId/dancing-lights/dancing-lights:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dancing-lights/0/duration"
+      },
+      "effects.spellEffectsBySpellId/continual-flame/continual-flame:1": {
+        "title": "Continual flame:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/continual-flame/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/continual-flame/0/source"
+      },
+      "effects.spellEffectsBySpellId/continual-flame/continual-flame:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/continual-flame/0/duration"
+      },
+      "effects.spellEffectsBySpellId/darkness/darkness:1": {
+        "title": "Darkness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/darkness/0/source"
+      },
+      "effects.spellEffectsBySpellId/darkness/darkness:1/allCreaturesGain": {
+        "title": "All creatures gain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkness/0/allCreaturesGain"
+      },
+      "effects.spellEffectsBySpellId/darkness/darkness:1/counters": {
+        "title": "Counters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkness/0/counters"
+      },
+      "effects.spellEffectsBySpellId/darkness/darkness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/deeper-darkness/deeper-darkness:1": {
+        "title": "Deeper darkness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deeper-darkness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/deeper-darkness/0/source"
+      },
+      "effects.spellEffectsBySpellId/deeper-darkness/deeper-darkness:1/allCreaturesGain": {
+        "title": "All creatures gain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deeper-darkness/0/allCreaturesGain"
+      },
+      "effects.spellEffectsBySpellId/deeper-darkness/deeper-darkness:1/counters": {
+        "title": "Counters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deeper-darkness/0/counters"
+      },
+      "effects.spellEffectsBySpellId/deeper-darkness/deeper-darkness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deeper-darkness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/daylight/daylight:1": {
+        "title": "Daylight:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daylight/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/daylight/0/source"
+      },
+      "effects.spellEffectsBySpellId/daylight/daylight:1/counters": {
+        "title": "Counters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daylight/0/counters"
+      },
+      "effects.spellEffectsBySpellId/daylight/daylight:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/daylight/0/duration"
+      },
+      "effects.spellEffectsBySpellId/faerie-fire/faerie-fire:1": {
+        "title": "Faerie fire:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/faerie-fire/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/faerie-fire/0/source"
+      },
+      "effects.spellEffectsBySpellId/faerie-fire/faerie-fire:1/negates": {
+        "title": "Negates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/faerie-fire/0/negates"
+      },
+      "effects.spellEffectsBySpellId/faerie-fire/faerie-fire:1/color": {
+        "title": "Color",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/faerie-fire/0/color"
+      },
+      "effects.spellEffectsBySpellId/faerie-fire/faerie-fire:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/faerie-fire/0/duration"
+      },
+      "effects.spellEffectsBySpellId/invisibility-purge/invisibility-purge:1": {
+        "title": "Invisibility purge:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-purge/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/invisibility-purge/0/source"
+      },
+      "effects.spellEffectsBySpellId/invisibility-purge/invisibility-purge:1/sphere": {
+        "title": "Sphere",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-purge/0/sphere"
+      },
+      "effects.spellEffectsBySpellId/invisibility-purge/invisibility-purge:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/invisibility-purge/0/duration"
+      },
+      "effects.spellEffectsBySpellId/contingency/contingency:1": {
+        "title": "Contingency:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contingency/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/contingency/0/source"
+      },
+      "effects.spellEffectsBySpellId/contingency/contingency:1/companionSpell": {
+        "title": "Companion spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contingency/0/companionSpell"
+      },
+      "effects.spellEffectsBySpellId/contingency/contingency:1/trigger": {
+        "title": "Trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contingency/0/trigger"
+      },
+      "effects.spellEffectsBySpellId/contingency/contingency:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/contingency/0/duration"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1": {
+        "title": "Earthquake:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/earthquake/0/source"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/creaturesOnTheGround": {
+        "title": "Creatures on the ground",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/creaturesOnTheGround"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/creaturesOnTheGround/spellcasters": {
+        "title": "Spellcasters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/creaturesOnTheGround/spellcasters"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain": {
+        "title": "By terrain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/caveCavernOrTunnel": {
+        "title": "Cave cavern or tunnel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/caveCavernOrTunnel"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/cliffs": {
+        "title": "Cliffs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/cliffs"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/openGround": {
+        "title": "Open ground",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/openGround"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/openGround/fall": {
+        "title": "Fall",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/openGround/fall"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/openGround/fissures": {
+        "title": "Fissures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/openGround/fissures"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/structure": {
+        "title": "Structure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/structure"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/riverLakeOrMarsh": {
+        "title": "River lake or marsh",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/riverLakeOrMarsh"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/byTerrain/riverLakeOrMarsh/sink": {
+        "title": "Sink",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/byTerrain/riverLakeOrMarsh/sink"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/pinnedBeneathRubble": {
+        "title": "Pinned beneath rubble",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/pinnedBeneathRubble"
+      },
+      "effects.spellEffectsBySpellId/earthquake/earthquake:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/earthquake/0/duration"
+      },
+      "effects.spellEffectsBySpellId/helping-hand/helping-hand:1": {
+        "title": "Helping hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/helping-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/helping-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/helping-hand/helping-hand:1/locate": {
+        "title": "Locate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/helping-hand/0/locate"
+      },
+      "effects.spellEffectsBySpellId/helping-hand/helping-hand:1/leads": {
+        "title": "Leads",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/helping-hand/0/leads"
+      },
+      "effects.spellEffectsBySpellId/helping-hand/helping-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/helping-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/imbue-with-spell-ability/imbue-with-spell-ability:1": {
+        "title": "Imbue with spell ability:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imbue-with-spell-ability/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/imbue-with-spell-ability/0/source"
+      },
+      "effects.spellEffectsBySpellId/imbue-with-spell-ability/imbue-with-spell-ability:1/recipient": {
+        "title": "Recipient",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imbue-with-spell-ability/0/recipient"
+      },
+      "effects.spellEffectsBySpellId/imbue-with-spell-ability/imbue-with-spell-ability:1/castingRequirements": {
+        "title": "Casting requirements",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imbue-with-spell-ability/0/castingRequirements"
+      },
+      "effects.spellEffectsBySpellId/imbue-with-spell-ability/imbue-with-spell-ability:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/imbue-with-spell-ability/0/duration"
+      },
+      "effects.spellEffectsBySpellId/leomunds-tiny-hut/leomunds-tiny-hut:1": {
+        "title": "Leomunds tiny hut:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0/source"
+      },
+      "effects.spellEffectsBySpellId/leomunds-tiny-hut/leomunds-tiny-hut:1/occupants": {
+        "title": "Occupants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0/occupants"
+      },
+      "effects.spellEffectsBySpellId/leomunds-tiny-hut/leomunds-tiny-hut:1/temperature": {
+        "title": "Temperature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0/temperature"
+      },
+      "effects.spellEffectsBySpellId/leomunds-tiny-hut/leomunds-tiny-hut:1/wind": {
+        "title": "Wind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0/wind"
+      },
+      "effects.spellEffectsBySpellId/leomunds-tiny-hut/leomunds-tiny-hut:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-tiny-hut/0/duration"
+      },
+      "effects.spellEffectsBySpellId/miracle/miracle:1": {
+        "title": "Miracle:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/miracle/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/miracle/0/source"
+      },
+      "effects.spellEffectsBySpellId/miracle/miracle:1/standardRequests": {
+        "title": "Standard requests",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/miracle/0/standardRequests"
+      },
+      "effects.spellEffectsBySpellId/miracle/miracle:1/powerfulRequests": {
+        "title": "Powerful requests",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/miracle/0/powerfulRequests"
+      },
+      "effects.spellEffectsBySpellId/miracle/miracle:1/duplicated": {
+        "title": "Duplicated",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/miracle/0/duplicated"
+      },
+      "effects.spellEffectsBySpellId/sending/sending:1": {
+        "title": "Sending:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sending/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sending/0/source"
+      },
+      "effects.spellEffectsBySpellId/sending/sending:1/crossPlane": {
+        "title": "Cross plane",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sending/0/crossPlane"
+      },
+      "effects.spellEffectsBySpellId/sending/sending:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sending/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

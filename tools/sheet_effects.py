@@ -3077,6 +3077,239 @@ def catalogs(spells, feats, skills):
         fire='deals full damage to the wall (instead of the normal half taken by '
              'objects)',
         suddenMelting='creates a great cloud of steamy fog lasting 10 minutes')])
+    # The Evocation light family and the odd fixtures close the school.
+    # The light/darkness aura spells share the light-and-darkness operation;
+    # the fixtures are their own operations. Canon: SPELLBOOK.txt.
+    spell('dancing-lights', [dict(
+        operation='dancing-lights', applicationMode='adjudicate',
+        versions=['up to four lantern- or torch-like lights',
+                  'up to four glowing spheres (like will-o\u2019-wisps)',
+                  'one faintly glowing, vaguely humanoid shape'],
+        mustStayWithinFtRadiusAreaOfEachOther=10,
+        moveAsYouDesireNoConcentrationRequired=True,
+        moveUpTo='100 feet per round',
+        winksOutIfDistanceFromYouExceedsTheRange=True,
+        permanency=True)])
+    spell('continual-flame', [dict(
+        operation='continual-flame', applicationMode='adjudicate',
+        flame='equivalent in brightness to a torch, but creating no heat and '
+              'using no oxygen',
+        canBeCoveredAndHiddenButNotSmotheredOrQuenched=True,
+        material='ruby dust worth 50 gp on the item to carry the flame',
+        note='light spells counter and dispel darkness spells of an equal or '
+             'lower level')])
+    spell('darkness', [dict(
+        operation='light-and-darkness', applicationMode='adjudicate',
+        kind='darkness',
+        radiusFt=20,
+        allCreaturesGain=dict(concealment='20% miss chance',
+                              evenDarkvisionAndLowLight=True),
+        normalLightsCannotBrightenTheArea=True,
+        lowerLevelLightSpells='incapable of brightening the area',
+        higherLevelLightSpellsNotAffected=True,
+        lightproofCoveringBlocksTheEffect=True,
+        counters=dict(equalOrLowerLevelLightSpells=True))])
+    spell('deeper-darkness', [dict(
+        operation='light-and-darkness', applicationMode='adjudicate',
+        kind='deeper-darkness',
+        radiusFt=60,
+        allCreaturesGain=dict(concealment='20% miss chance',
+                              evenDarkvisionAndLowLight=True),
+        normalLightsCannotBrightenTheArea=True,
+        lowerLevelLightSpells='incapable of brightening the area',
+        higherLevelLightSpellsNotAffected=True,
+        lightproofCoveringBlocksTheEffect=True,
+        daylightBroughtIn='temporarily negated (either direction), so the '
+                          'otherwise prevailing light conditions exist in the '
+                          'overlapping areas',
+        counters=dict(equalOrLowerLevelLightSpells=True,
+                      including=['daylight', 'light']))])
+    spell('daylight', [dict(
+        operation='light-and-darkness', applicationMode='adjudicate',
+        kind='daylight',
+        brightLightRadiusFt=60, dimLightBeyondFt=60,
+        brightLightPenaltiesApply=True,
+        notTrueDaylight='creatures damaged or destroyed by bright light are not '
+                        'affected by this spell\u2019s light',
+        lightproofCoveringBlocksTheEffect=True,
+        magicalDarknessBroughtIn='temporarily negated (either direction), so the '
+                                 'otherwise prevailing light conditions exist in '
+                                 'the overlapping areas',
+        counters=dict(equalOrLowerLevelDarknessSpells=True, suchAs=['darkness']))])
+    spell('faerie-fire', [dict(
+        operation='faerie-fire', applicationMode='adjudicate',
+        glow='a pale glow surrounding and outlining the subjects',
+        outlinedSubjectsShedLightAsCandles=True,
+        negates=dict(concealment=['darkness (though a 2nd-level or higher magical '
+                                  'darkness effect functions normally)', 'blur',
+                                  'displacement', 'invisibility', 'and similar '
+                                  'effects']),
+        tooDimFor='special effect on undead or dark-dwelling creatures vulnerable '
+                  'to light',
+        color=dict(choices=['blue', 'green', 'violet'], chosenAtCasting=True),
+        causesNoHarm=True,
+        area='creatures and objects within a 5-ft.-radius burst')])
+    spell('invisibility-purge', [dict(
+        operation='invisibility-purge', applicationMode='adjudicate',
+        sphere=dict(radiusFtPerCasterLevel=5),
+        negatesAllFormsOfInvisibility=True,
+        anythingInvisibleBecomesVisibleInTheArea=True,
+        sourceNote='saving throw and spell resistance are unstated in the source '
+                   '(review)')])
+    spell('contingency', [dict(
+        operation='contingency', applicationMode='adjudicate',
+        companionSpell=dict(mustAffectYourPerson=True,
+                            maximumLevel='one-third your caster level (rounded '
+                                         'down, maximum 6th)'),
+        castingTime='the minimum total for both castings is 10 minutes; use the '
+                    'companion spell\u2019s casting time if longer',
+        trigger=dict(conditionsMustBeClearThoughTheyCanBeGeneral=True,
+                     bringsTheCompanionIntoEffectInstantaneously=True,
+                     complicatedOrConvolutedConditions='the whole combination '
+                                                       'may fail when called on',
+                     occursRegardlessOfWhetherYouWantItTo=True),
+        oneAtATime='casting a second dispels the first if still active',
+        focus='a statuette of you carved from elephant ivory and decorated with '
+              'gems (at least 1,500 gp); you must carry it',
+        material='the companion spell\u2019s, plus quicksilver and an eyelash of an '
+                 'ogre mage, rakshasa, or similar spell-using creature')])
+    spell('earthquake', [dict(
+        operation='earthquake', applicationMode='adjudicate',
+        lastsForRounds=1,
+        creaturesOnTheGround=dict(cantMoveOrAttack=True,
+                                  spellcasters=dict(concentrationDc='20 + spell '
+                                                    'level',
+                                                    orLoseTheSpell=True)),
+        byTerrain=dict(
+            caveCavernOrTunnel=dict(roofCollapses='8d6 bludgeoning to creatures '
+                                                  'caught under the cave-in '
+                                                  '(Reflex DC 15 half)',
+                                    pinnedBeneathTheRubble=True),
+            cliffs=dict(landslide='travels horizontally as far as it fell '
+                                  'vertically; creatures in the path take 8d6 '
+                                  'bludgeoning (Reflex DC 15 half)',
+                        pinnedBeneathTheRubble=True),
+            openGround=dict(fall=dict(save='DC 15 Reflex', orFallDown=True),
+                            fissures=dict(groundCreatures25PercentToFallIn=True,
+                                          reflexDc20ToAvoid=True,
+                                          grindShutAtTheEnd='killing any '
+                                                            'creatures still '
+                                                            'trapped within')),
+            structure=dict(damage=100,
+                           hardnessDoesNotReduce=True,
+                           notHalvedAsObjectDamage=True,
+                           collapsesTypicalWoodOrMasonry='but not stone or '
+                                                         'reinforced masonry',
+                           creaturesCaughtInside='8d6 bludgeoning (Reflex DC 15 '
+                                                 'half), pinned'),
+            riverLakeOrMarsh=dict(fissuresDrainTheWater=True,
+                                  marshBecomesQuicksand=True,
+                                  sink=dict(save='DC 15 Reflex', orSink=True),
+                                  atTheEnd='the water rushes back in, possibly '
+                                           'drowning those caught in the mud')),
+        pinnedBeneathRubble=dict(nonlethalPerMinute='1d6',
+                                 unconscious='DC 15 Constitution check or take '
+                                             '1d6 lethal damage each minute '
+                                             'thereafter until freed or dead'))])
+    spell('helping-hand', [dict(
+        operation='helping-hand', applicationMode='adjudicate',
+        hand='a ghostly image of a hand, invisible to anyone but you and a '
+             'potential subject',
+        finds='a creature within 5 miles, specified by physical description only '
+              '(race, gender, appearance - not level, alignment, or class)',
+        locate=dict(findsTheClosestMatchingCreature=True,
+                    ifItRefuses='the hand does not seek a second subject',
+                    noSubjectWithinFiveMilesAfterFourHours='returns to you, '
+                                                           'displays an '
+                                                           'outstretched palm, '
+                                                           'and disappears',
+                    timeTable=[
+                        dict(distance='100 ft. or less', time='1 round'),
+                        dict(distance='1,000 ft.', time='1 minute'),
+                        dict(distance='1 mile', time='10 minutes'),
+                        dict(distance='2 miles', time='1 hour'),
+                        dict(distance='3 miles', time='2 hours'),
+                        dict(distance='4 miles', time='3 hours'),
+                        dict(distance='5 miles', time='4 hours')]),
+        leads=dict(hovers10FtAhead=True, asMuchAs='240 feet per round',
+                   subjectNotCompelledToFollow=True,
+                   ifTheSpellExpiresEnRoute='the hand disappears and the subject '
+                                            'must find her own way'),
+        cannotEngageInCombatOrAnyOtherTask=True,
+        cantPassThroughSolidsBut='can ooze through small cracks and slits',
+        cannotTravelMoreThanMilesFromWhereItAppeared=5)])
+    spell('imbue-with-spell-ability', [dict(
+        operation='imbue-spell-ability', applicationMode='adjudicate',
+        recipient=dict(intelligenceAtLeast=5, wisdomAtLeast=9),
+        transferable='only cleric spells from the schools of abjuration, '
+                     'divination, and conjuration (healing)',
+        hdTable=[
+            dict(hitDice='2 or lower', spells='one 1st-level spell'),
+            dict(hitDice='3-4', spells='one or two 1st-level spells'),
+            dict(hitDice='5 or higher', spells='one or two 1st-level spells and '
+                                              'one 2nd-level spell')],
+        variableCharacteristicsUse='your level, not the recipient\u2019s',
+        slotLock='you cannot prepare a new 4th-level spell to replace it until '
+                 'the recipient uses the imbued spells, is slain, or you dismiss '
+                 'the imbue',
+        ifYour4thLevelAllocationDropsBelow='your active imbues, the more '
+                                           'recently cast ones are dispelled',
+        castingRequirements=dict(verbal='the subject must be able to speak',
+                                 somatic='it must have humanlike hands',
+                                 materialOrFocus='it must have the materials or '
+                                                 'focus'),
+        lastsUntilDischarged=True)])
+    spell('leomunds-tiny-hut', [dict(
+        operation='tiny-hut', applicationMode='adjudicate',
+        hut='an unmoving, opaque sphere of force of any color, half above the '
+            'ground, the lower hemisphere passing through it',
+        occupants=dict(youPlusAsManyAsNineOtherMediumCreatures=True,
+                       mayFreelyPassInAndOut=True,
+                       cannotBeSeenFromOutside='total concealment',
+                       missilesWeaponsAndMostSpellEffectsPass='without affecting '
+                                                              'the hut'),
+        ifYouLeaveTheHutTheSpellEnds=True,
+        temperature=dict(interiorDegreesF=70,
+                         exteriorBetween='0 and 100',
+                         beyond='lowers or raises the interior on a '
+                                '1-degree-for-1 basis'),
+        protectsAgainst='the elements: rain, dust, sandstorms',
+        wind=dict(withstands='any wind of less than hurricane force',
+                  hurricaneOrGreater='75+ mph destroys it'),
+        opaqueFromOutsideTransparentFromWithin=True,
+        material='a small crystal bead that shatters when the duration expires '
+                 'or the hut is dispelled')])
+    spell('miracle', [dict(
+        operation='miracle', applicationMode='adjudicate',
+        standardRequests=dict(noXpCost=True, effects=[
+            'duplicate any cleric spell of 8th level or lower (including domain '
+            'spells)',
+            'duplicate any other spell of 7th level or lower',
+            'undo the harmful effects of certain spells, such as feeblemind or '
+            'insanity',
+            'have any effect whose power level is in line with the above']),
+        powerfulRequests=dict(xpCost=5000, examples=[
+            'raising fallen allies to swing the tide of battle',
+            'planar travel with all gear through barriers to a specific locale '
+            'with no chance of error',
+            'protecting a city from an earthquake, volcanic eruption, flood, or '
+            'other major natural disaster']),
+        duplicated=dict(saveDcsAsFor='a 9th-level spell',
+                        allowsSavesAndSpellResistanceAsNormal=True,
+                        xpCostPassThrough=True,
+                        componentsOverGp='you must provide material components '
+                                         'costing more than 100 gp'),
+        outOfLineWithTheDeitysNature='the request is refused')], duration=False)
+    spell('sending', [dict(
+        operation='sending', applicationMode='adjudicate',
+        message='twenty-five words or less to a familiar creature',
+        reply='the subject can answer in like manner immediately',
+        intelligenceScoreAsLowAs=1,
+        notObligatedToAct=True,
+        crossPlane=dict(notSamePlane='5% chance the sending does not arrive',
+                        localConditionsMayWorsenThis=True),
+        material='a short piece of fine copper wire')],
+        duration={'unit': 'round', 'amount': 1})
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

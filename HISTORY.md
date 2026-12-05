@@ -924,3 +924,16 @@ force, and wall of ice typed with their immunity, destroyers, and bypass lists. 
 manual timing needed the explicit 1-round/level dismissible duration. The Evocation remainder
 updated to the light family + odd fixtures. `tools/test_force_objects.py` (20 tests). Suite 1434 OK.
 Gate 0 diffs.
+
+## Evocation school closes: the light family and the odd fixtures (2026-12-05)
+
+The light/darkness auras share one operation (darkness 20 ft, deeper darkness 60 ft, daylight 60
+
+- 60 dim; the concealment-even-for-darkvision rule, the counters/dispels ladder, the mutual
+  negation). Dancing lights, continual flame, faerie fire, and invisibility purge (unstated save/SR
+  as a source note) type the rest of the family. The fixtures: contingency, earthquake (the full
+  terrain table with the grinding fissures and the pinned-rubble clock), helping hand (the seven-row
+  locate table), imbue with spell ability (the HD table + the slot lock), Leomund's tiny hut,
+  miracle (the XP tiers and the save-DC rule), and sending. The Evocation school is fully typed: 61
+  spells across three slices. `tools/test_evocation_lights_fixtures.py` (15 tests). Suite 1449 OK.
+  Gate 0 diffs.

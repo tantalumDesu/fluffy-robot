@@ -2855,3 +2855,27 @@ level, the no-save frigid air after a breach, the hemisphere without it, the dis
 fails the spell). Evocation's remainder is now exactly the light family (7) and the odd fixtures
 (contingency, earthquake, helping hand, imbue with spell ability, miracle, sending) plus Leomund's
 tiny hut.
+
+#### The Evocation school closes (2026-12-05)
+
+The final 14 spells: the light family shares the `light-and-darkness` operation — darkness (20-ft
+radius), deeper darkness (60-ft, counters including daylight and light), and daylight (60 bright +
+60 dim, and explicitly _not_ true daylight for light-vulnerable creatures), each carrying the
+20%-concealment-even-for-darkvision rule, the lightproof-covering block, the mutual temporary
+negation when brought together, and the counters/dispels ladder. Dancing lights (the three versions,
+the 10-foot mutual radius, permanency), continual flame (heatless, coverable not smotherable),
+faerie fire (the concealment-negation list including the 2nd-level-or-higher darkness carve-out),
+and invisibility purge (its unstated save/SR recorded as a review note) type the rest of the family.
+The fixtures are their own operations: contingency (the one-third-caster- level max-6th companion,
+the 10-minute minimum combined casting, the one-at-a-time dispel, the 1,500-gp statuette),
+earthquake (the full terrain table — cave collapse, cliffs, open ground with the 25% fissure roll
+and the grinding-shut kill, structures at 100 unhalved damage, the quicksand marsh, the
+pinned-rubble minute clock), helping hand (the seven-row locate table, the outstretched-palm
+failure, the closest-match-only rule), imbue with spell ability (the HD table, the caster-level
+variable characteristics, the 4th-level slot lock), Leomund's tiny hut (the 70° interior with its
+1-degree-for-1 rule, the hurricane threshold, the total-concealment occupants), miracle (the four
+XP-free standard requests, the 5,000-XP powerful requests, the 9th-level save DCs, the >100-gp
+component pass-through, the refusal clause), and sending (the 25-word limit, the 5% cross-plane
+failure). **The Evocation school is fully typed** — 61 spells typed across three slices (the
+energy-blast core, the force-object family, and the lights and fixtures). The spell-typing frontier
+now stands at 264 untyped spells, led by Transmutation (82), Divination (39+3), and Abjuration (37).
