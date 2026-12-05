@@ -188521,6 +188521,1132 @@
           }
         }
       ],
+      "bless-water": [
+        {
+          "operation": "bless-water",
+          "applicationMode": "adjudicate",
+          "imbues": "a flask (1 pint) of water with positive energy",
+          "turnsItIntoHolyWater": true,
+          "material": "5 pounds of powdered silver (worth 25 gp)",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "bless-water:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Bless Water"
+          }
+        }
+      ],
+      "control-water": [
+        {
+          "operation": "control-water",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "lowerWater": {
+              "reducesDepthBy": "as much as 2 feet per caster level (to a minimum depth of 1 inch)",
+              "depression": {
+                "sidesUpTo": "caster level x 10 feet long",
+                "squarish": true
+              },
+              "extremelyLargeDeepBodiesOfWater": {
+                "createsAWhirlpool": {
+                  "sweepsShipsAndSimilarCraftDownward": true,
+                  "putsThemAtRisk": true,
+                  "unableToLeaveByNormalMovement": {
+                    "forTheDuration": true
+                  }
+                }
+              },
+              "onWaterElementalsAndOtherWaterBasedCreatures": {
+                "actsAs": "slow",
+                "save": {
+                  "type": "will",
+                  "mode": "negates"
+                }
+              },
+              "noEffectOnOtherCreatures": true
+            },
+            "raiseWater": {
+              "risesInHeight": {
+                "justAsLowerWaterCausesItToLower": true
+              },
+              "boatsRaised": {
+                "slideDownTheSidesOfTheHump": true
+              },
+              "ifTheAreaIncludesRiverbanksBeachOrOtherLand": {
+                "waterCanSpillOverOntoDryLand": true
+              }
+            }
+          },
+          "eitherVersion": {
+            "reduceOneHorizontalDimensionByHalf": {
+              "doubleTheOtherHorizontalDimension": true
+            }
+          },
+          "material": {
+            "raiseWater": "a drop of water",
+            "lowerWater": "a pinch of dust"
+          },
+          "area": "water in a volume of 10 ft./level by 10 ft./level by 2 ft./level (S)",
+          "id": "control-water:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Control Water"
+          }
+        }
+      ],
+      "control-weather": [
+        {
+          "operation": "control-weather",
+          "applicationMode": "adjudicate",
+          "casting": {
+            "tenMinutesToCast": true,
+            "additionalTenMinutesForEffectsToManifest": true
+          },
+          "weatherAppropriateToTheClimateAndSeason": true,
+          "seasonTable": [
+            {
+              "season": "Spring",
+              "possible": [
+                "tornado",
+                "thunderstorm",
+                "sleet storm",
+                "hot weather"
+              ]
+            },
+            {
+              "season": "Summer",
+              "possible": [
+                "torrential rain",
+                "heat wave",
+                "hailstorm"
+              ]
+            },
+            {
+              "season": "Autumn",
+              "possible": [
+                "hot or cold weather",
+                "fog",
+                "sleet"
+              ]
+            },
+            {
+              "season": "Winter",
+              "possible": [
+                "frigid cold",
+                "blizzard",
+                "thaw"
+              ]
+            },
+            {
+              "season": "Late winter",
+              "possible": [
+                "hurricane-force winds",
+                "early spring (coastal area)"
+              ]
+            }
+          ],
+          "youControl": {
+            "generalTendencies": true,
+            "suchAsWindDirectionAndIntensity": true
+          },
+          "cannotControl": {
+            "specificApplications": {
+              "example": "where lightning strikes, or the exact path of a tornado"
+            }
+          },
+          "selectedCondition": {
+            "assumesIt": {
+              "minutesLater": 10,
+              "changingGraduallyNotAbruptly": true
+            }
+          },
+          "continuesAsYouLeftIt": {
+            "forTheDuration": true,
+            "orUntilAStandardActionDesignates": {
+              "newWeather": {
+                "fullyManifestsTenMinutesLater": true
+              }
+            }
+          },
+          "contradictoryConditionsNotPossibleSimultaneously": true,
+          "canDoAwayWithAtmosphericPhenomena": {
+            "naturallyOccurringOrOtherwise": true,
+            "asWellAsCreateThem": true
+          },
+          "druidCasting": {
+            "doublesTheDuration": true,
+            "affectsACircleWith": "a 3-mile radius"
+          },
+          "durationSeeTextNote": "4d12 hours; the see text covers the standard-action redesignation and the druid doubling",
+          "area": "2-mile-radius circle, centered on you; see text",
+          "id": "control-weather:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": "4d12"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Control Weather"
+          }
+        }
+      ],
+      "control-winds": [
+        {
+          "operation": "control-winds",
+          "applicationMode": "adjudicate",
+          "alterWindForce": {
+            "certainDirectionOrManner": true,
+            "increaseStrength": true,
+            "decreaseStrength": true
+          },
+          "newWindPersists": {
+            "untilTheSpellEnds": true,
+            "alteringYourHandiwork": {
+              "requiresConcentration": true
+            }
+          },
+          "eye": {
+            "calmsUpTo": "80 feet in diameter",
+            "atTheCenter": true
+          },
+          "mayLimitTheAreaTo": {
+            "anyCylindricalAreaLessThanTheFullLimit": true
+          },
+          "windPatterns": {
+            "downdraft": "blows from the center outward in equal strength in all directions",
+            "updraft": "blows from the outer edges in toward the center in equal strength from all directions, veering upward before impinging on the eye in the center",
+            "rotation": "causes the winds to circle the center in clockwise or counterclockwise fashion",
+            "blast": "simply causes the winds to blow in one direction across the entire area from one side to the other"
+          },
+          "windStrength": {
+            "increaseOrDecrease": {
+              "per": "every three caster levels",
+              "levels": 1
+            }
+          },
+          "eachRoundOnYourTurn": {
+            "creaturesInTheWind": {
+              "fortitude": {
+                "save": {
+                  "type": "fortitude",
+                  "mode": "negates"
+                }
+              },
+              "orSuffer": {
+                "theWindyAreaEffect": true
+              }
+            }
+          },
+          "windEffects": [
+            {
+              "wind": "strong",
+              "mph": "21+",
+              "effect": "makes sailing difficult"
+            },
+            {
+              "wind": "severe",
+              "mph": "31+",
+              "effect": "causes minor ship and building damage"
+            },
+            {
+              "wind": "windstorm",
+              "mph": "51+",
+              "effect": "drives most flying creatures from the skies, uproots small trees, knocks down light wooden structures, tears off roofs, and endangers ships"
+            },
+            {
+              "wind": "hurricane force",
+              "mph": "75+",
+              "effect": "destroys wooden buildings, sometimes uproots even large trees, and causes most ships to founder"
+            },
+            {
+              "wind": "tornado",
+              "mph": "175+",
+              "effect": "destroys all nonfortified buildings and often uproots large trees"
+            }
+          ],
+          "area": "40 ft./level radius cylinder 40 ft. high",
+          "id": "control-winds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Control Winds"
+          }
+        }
+      ],
+      "corrupt-weapon": [
+        {
+          "operation": "corrupt-weapon",
+          "applicationMode": "adjudicate",
+          "counterpartOf": "bless weapon (the paladin’s spell)",
+          "makesAWeaponStrikeTrueAgainstGoodFoes": true,
+          "treatedAs": {
+            "aPlus1EnhancementBonus": {
+              "forThePurposeOf": {
+                "bypassingGoodCreaturesDamageReduction": true,
+                "strikingGoodIncorporealCreatures": true
+              },
+              "doesntGrantAnActualEnhancementBonus": true
+            }
+          },
+          "weaponAlsoBecomesEvil": {
+            "bypassesTheDamageReductionOfCertainCreatures": {
+              "particularlyGoodOutsiders": true
+            },
+            "overridesAndSuppressesAnyOtherAlignmentTheWeaponMightHave": true
+          },
+          "projectiles": {
+            "individualArrowsOrBoltsCanBeTransmuted": true,
+            "affectedProjectileWeapons": {
+              "dontConferTheBenefitToTheProjectiles": true
+            }
+          },
+          "criticalHits": {
+            "allCriticalHitRollsAgainstGoodFoes": {
+              "automaticallySuccessful": true,
+              "everyThreatIsACriticalHit": true
+            },
+            "doesNotApplyTo": {
+              "weaponsWithAMagicalEffectRelatedToCriticalHits": {
+                "suchAs": [
+                  "a keen weapon",
+                  "a vorpal sword"
+                ]
+              }
+            }
+          },
+          "targetRange": "one weapon",
+          "saveType": null,
+          "saveMode": null,
+          "spellResistance": false,
+          "id": "corrupt-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Corrupt Weapon"
+          }
+        }
+      ],
+      "disintegrate": [
+        {
+          "operation": "disintegrate",
+          "applicationMode": "adjudicate",
+          "ray": "a thin, green ray from your pointing finger",
+          "requiresASuccessfulRangedTouchAttack": true,
+          "creatureStruck": {
+            "damagePerCasterLevel": "2d6",
+            "maximum": "40d6",
+            "reducedToZeroOrFewerHitPoints": {
+              "entirelyDisintegrated": true,
+              "leavingBehind": "a trace of fine dust",
+              "equipmentUnaffected": true
+            }
+          },
+          "againstAnObject": {
+            "disintegrates": "as much as one 10-ft. cube of nonliving matter",
+            "onlyPartOfAnyVeryLargeObjectOrStructure": true,
+            "affectsEvenObjectsConstructedEntirelyOfForce": {
+              "suchAs": [
+                "Bigby’s forceful hand",
+                "a wall of force"
+              ]
+            },
+            "doesNotAffectMagicalEffects": {
+              "suchAs": [
+                "a globe of invulnerability",
+                "an antimagic field"
+              ]
+            }
+          },
+          "successfulFortitudeSave": {
+            "save": {
+              "type": "fortitude",
+              "mode": "partial"
+            },
+            "partial": {
+              "damage": "5d6",
+              "ifThatReducesToZeroOrFewer": {
+                "entirelyDisintegrated": true
+              }
+            }
+          },
+          "onlyTheFirstCreatureOrObjectStruck": {
+            "oneTargetPerCasting": true
+          },
+          "material": "a lodestone and a pinch of dust",
+          "spellResistance": true,
+          "id": "disintegrate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Disintegrate"
+          }
+        }
+      ],
+      "disrupting-weapon": [
+        {
+          "operation": "disrupting-weapon",
+          "applicationMode": "adjudicate",
+          "makesAMeleeWeaponDeadlyToUndead": true,
+          "undeadWithHd": {
+            "equalOrLessThan": "your caster level",
+            "struckInCombatWithThisWeapon": {
+              "must": {
+                "save": {
+                  "type": "will",
+                  "mode": "negates"
+                }
+              },
+              "orBeDestroyedUtterly": true
+            }
+          },
+          "spellResistanceDoesNotApplyAgainstTheDestructionEffect": true,
+          "targetRange": "one melee weapon",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "disrupting-weapon:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Disrupting Weapon"
+          }
+        }
+      ],
+      "flame-arrow": [
+        {
+          "operation": "flame-arrow",
+          "applicationMode": "adjudicate",
+          "turnsAmmunitionIntoFieryProjectiles": {
+            "suchAs": [
+              "arrows",
+              "bolts",
+              "shuriken",
+              "stones"
+            ]
+          },
+          "eachPiece": {
+            "extraDamage": "1d6 fire",
+            "onAnyTargetItHits": true
+          },
+          "canEasilyIgnite": {
+            "aFlammableObjectOrStructure": true
+          },
+          "wontIgniteACreatureItStrikes": true,
+          "targetRange": "fifty projectiles, all of which must be in contact with each other at the time of casting",
+          "material": "a drop of oil and a small piece of flint",
+          "id": "flame-arrow:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flame Arrow"
+          }
+        }
+      ],
+      "magic-stone": [
+        {
+          "operation": "magic-stone",
+          "applicationMode": "adjudicate",
+          "transmutes": "as many as three pebbles, which can be no larger than sling bullets",
+          "strikeWithGreatForceWhenThrownOrSlung": true,
+          "range": {
+            "hurled": {
+              "incrementFt": 20
+            },
+            "slung": "treat as sling bullets (range increment 50 feet)"
+          },
+          "enhancementBonus": {
+            "attack": 1,
+            "damage": 1
+          },
+          "userMakesANormalRangedAttack": true,
+          "eachStoneThatHits": {
+            "damage": "1d6+1",
+            "includingTheSpellsEnhancementBonus": true,
+            "againstUndead": "2d6+2"
+          },
+          "targetRange": "up to three pebbles touched",
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "magic-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "amount": 30
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Stone"
+          }
+        }
+      ],
+      "mordenkainens-lucubration": [
+        {
+          "operation": "mordenkainens-lucubration",
+          "applicationMode": "adjudicate",
+          "instantlyRecalls": {
+            "anyOneSpellOfLevelOrLower": 5,
+            "usedDuring": "the past 24 hours",
+            "mustHaveBeenActuallyCastDuringThatPeriod": true
+          },
+          "recalledSpell": {
+            "storedInYourMind": {
+              "asIfPreparedInTheNormalFashion": true
+            }
+          },
+          "materialComponents": {
+            "mustBeProvided": {
+              "recoveredSpellNotUsableUntilAvailable": true
+            }
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "mordenkainens-lucubration:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Lucubration"
+          }
+        }
+      ],
+      "purify-food-and-drink": [
+        {
+          "operation": "purify-food-and-drink",
+          "applicationMode": "adjudicate",
+          "makesPure": {
+            "spoiled": true,
+            "rotten": true,
+            "poisonous": true,
+            "otherwiseContaminated": true
+          },
+          "suitableForEatingAndDrinking": true,
+          "doesNot": {
+            "preventSubsequentNaturalDecayOrSpoilage": true,
+            "affectCreaturesOfAnyType": true,
+            "affectMagicPotions": true
+          },
+          "unholyWaterAndSimilarFoodAndDrinkOfSignificance": {
+            "isSpoiledByThisSpell": true
+          },
+          "note": {
+            "waterWeighs": "about 8 pounds per gallon",
+            "oneCubicFootOfWater": {
+              "gallons": 8,
+              "weighs": "about 60 pounds"
+            }
+          },
+          "targetRange": "1 cu. ft./level of contaminated food and water",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "purify-food-and-drink:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Purify Food and Drink"
+          }
+        }
+      ],
+      "pyrotechnics": [
+        {
+          "operation": "pyrotechnics",
+          "applicationMode": "adjudicate",
+          "turnsOneFireSource": {
+            "upTo": "a 20-ft. cube",
+            "immediatelyExtinguished": true
+          },
+          "largerThanA20FtCube": {
+            "onlyPartlyExtinguished": true
+          },
+          "magicalFires": {
+            "notExtinguished": {
+              "fireBasedCreatureSourceTakes": "1 point of damage per caster level"
+            }
+          },
+          "fireworks": {
+            "creaturesWithinFt": 120,
+            "becomeBlindedFor": "1d4+1 rounds",
+            "save": {
+              "type": "will",
+              "mode": "negates"
+            },
+            "mustHaveLineOfSightToTheFire": true,
+            "spellResistanceCanPreventBlindness": true
+          },
+          "smokeCloud": {
+            "spreads": "20 feet in all directions",
+            "lasts": {
+              "unit": "round",
+              "perCasterLevel": 1
+            },
+            "allSightEvenDarkvision": {
+              "ineffectiveInOrThroughTheCloud": true
+            },
+            "allWithin": {
+              "penalties": {
+                "strength": -4,
+                "dexterity": -4
+              },
+              "save": {
+                "type": "fortitude",
+                "mode": "negates"
+              }
+            },
+            "effectsLast": "1d4+1 rounds after the cloud dissipates or after the creature leaves the area of the cloud",
+            "spellResistanceDoesNotApply": true
+          },
+          "id": "pyrotechnics:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Pyrotechnics"
+          }
+        }
+      ],
+      "rarys-mnemonic-enhancer": [
+        {
+          "operation": "rarys-mnemonic-enhancer",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "prepare": {
+              "upToThreeAdditionalLevelsOfSpells": true,
+              "aCantripCountsAs": "1/2 level",
+              "youPrepareAndCastTheseSpellsNormally": true
+            },
+            "retain": {
+              "anySpellOfLevelOrLower": 3,
+              "castUpTo": "1 round before you started casting the mnemonic enhancer",
+              "restoresThePreviouslyCastSpellToYourMind": true
+            }
+          },
+          "inEitherEvent": {
+            "spellsFadeAfterHours": 24,
+            "ifNotCast": true
+          },
+          "material": "a piece of string, and ink consisting of squid secretion with black dragon’s blood",
+          "focus": "an ivory plaque of at least 50 gp value",
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "rarys-mnemonic-enhancer:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rary’s Mnemonic Enhancer"
+          }
+        }
+      ],
+      "reincarnate": [
+        {
+          "operation": "reincarnate",
+          "applicationMode": "adjudicate",
+          "bringsBack": {
+            "aDeadCreatureInAnotherBody": true,
+            "deathNoMoreThan": "one week before the casting",
+            "soulMustBe": {
+              "free": true,
+              "willingToReturn": true
+            },
+            "unwillingSoul": {
+              "theSpellDoesNotWork": true
+            },
+            "willingSubject": {
+              "receivesNoSavingThrow": true
+            }
+          },
+          "newBody": {
+            "allPhysicalIllsAndAfflictionsRepaired": true,
+            "conditionOfTheRemainsNotAFactor": {
+              "soLongAsSomeSmallPortionStillExists": true,
+              "mustHaveBeenPartOfTheBodyAtDeath": true
+            },
+            "entirelyNewYoungAdultBody": true,
+            "fromNaturalElementsAtHand": true,
+            "processTakes": "1 hour"
+          },
+          "recalls": {
+            "theMajorityOfItsFormerLifeAndForm": true
+          },
+          "retains": {
+            "classAbilities": true,
+            "feats": true,
+            "skillRanks": true
+          },
+          "unchanged": {
+            "characterClass": true,
+            "baseAttackBonus": true,
+            "baseSaveBonuses": true,
+            "hitPoints": true
+          },
+          "abilityScores": {
+            "strDexConDependOnTheNewBody": true,
+            "first": {
+              "eliminateRacialAdjustments": {
+                "noLongerOfPreviousRace": true
+              }
+            },
+            "then": {
+              "applyTheTableBelow": true
+            }
+          },
+          "levelLoss": {
+            "levelOrHdReducedBy": 1,
+            "if1stLevel": {
+              "newConstitutionReducedBy": 2
+            },
+            "conAtZeroOrLower": {
+              "cantBeReincarnated": true
+            },
+            "cannotBeRepairedByAnyMeans": true
+          },
+          "multiclassAdvice": "if the new scores make the previous class difficult, the subject is well advised to become a multiclass character",
+          "humanoidTable": [
+            {
+              "dPercent": "1",
+              "incarnation": "Bugbear",
+              "str": "+4",
+              "dex": "+2",
+              "con": "+2"
+            },
+            {
+              "dPercent": "02–13",
+              "incarnation": "Dwarf",
+              "str": "+0",
+              "dex": "+0",
+              "con": "+2"
+            },
+            {
+              "dPercent": "14–25",
+              "incarnation": "Elf",
+              "str": "+0",
+              "dex": "+2",
+              "con": "–2"
+            },
+            {
+              "dPercent": "26",
+              "incarnation": "Gnoll",
+              "str": "+4",
+              "dex": "+0",
+              "con": "+2"
+            },
+            {
+              "dPercent": "27–38",
+              "incarnation": "Gnome",
+              "str": "–2",
+              "dex": "+0",
+              "con": "+2"
+            },
+            {
+              "dPercent": "39–42",
+              "incarnation": "Goblin",
+              "str": "–2",
+              "dex": "+2",
+              "con": "+0"
+            },
+            {
+              "dPercent": "43–52",
+              "incarnation": "Half-elf",
+              "str": "+0",
+              "dex": "+0",
+              "con": "+0"
+            },
+            {
+              "dPercent": "53–62",
+              "incarnation": "Half-orc",
+              "str": "+2",
+              "dex": "+0",
+              "con": "+0"
+            },
+            {
+              "dPercent": "63–74",
+              "incarnation": "Halfling",
+              "str": "–2",
+              "dex": "+2",
+              "con": "+0"
+            },
+            {
+              "dPercent": "75–89",
+              "incarnation": "Human",
+              "str": "+0",
+              "dex": "+0",
+              "con": "+0"
+            },
+            {
+              "dPercent": "90–93",
+              "incarnation": "Kobold",
+              "str": "–4",
+              "dex": "+2",
+              "con": "–2"
+            },
+            {
+              "dPercent": "94",
+              "incarnation": "Lizardfolk",
+              "str": "+2",
+              "dex": "+0",
+              "con": "+2"
+            },
+            {
+              "dPercent": "95–98",
+              "incarnation": "Orc",
+              "str": "+4",
+              "dex": "+0",
+              "con": "+0"
+            },
+            {
+              "dPercent": "99",
+              "incarnation": "Troglodyte",
+              "str": "+0",
+              "dex": "–2",
+              "con": "+4"
+            },
+            {
+              "dPercent": "100",
+              "incarnation": "Other",
+              "str": "?",
+              "dex": "?",
+              "con": "?"
+            }
+          ],
+          "anomalyNote": "the TXT table printed positive Con adjustments as bare digits (2, 4, 0); the + prefixes restored from d20srd.org (Elf –2, Kobold –2, Gnome –2, Halfling –2 carry their minus signs in the TXT)",
+          "nonhumanoid": {
+            "aSimilarTableOfCreaturesOfTheSameType": {
+              "shouldBeCreated": true
+            }
+          },
+          "gains": {
+            "allAbilitiesAssociatedWithTheNewForm": {
+              "including": [
+                "forms of movement and speeds",
+                "natural armor",
+                "natural attacks",
+                "extraordinary abilities"
+              ]
+            },
+            "doesntAutomaticallySpeak": {
+              "theLanguageOfTheNewForm": true
+            }
+          },
+          "restoration": "a wish or a miracle spell can restore the original form",
+          "cannot": {
+            "returnedToLife": {
+              "turnedIntoAnUndeadCreature": true,
+              "killedByADeathEffect": true
+            },
+            "reincarnated": {
+              "constructs": true,
+              "elementals": true,
+              "outsiders": true,
+              "undeadCreatures": true,
+              "diedOfOldAge": true
+            }
+          },
+          "material": "rare oils and unguents worth a total of at least 1,000 gp, spread over the remains",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "reincarnate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Reincarnate"
+          }
+        }
+      ],
+      "snare": [
+        {
+          "operation": "snare",
+          "applicationMode": "adjudicate",
+          "makesASnareFrom": {
+            "anySuppleVine": true,
+            "aThong": true,
+            "aRope": true
+          },
+          "functionsAsAMagicTrap": true,
+          "blendsWithItsSurroundings": {
+            "searchDc": 23,
+            "requiresTheTrapfindingAbility": true
+          },
+          "loop": {
+            "contrasts": {
+              "aroundOneOrMoreLimbs": {
+                "ofAnyCreatureSteppingInsideTheCircle": true
+              }
+            }
+          },
+          "ifAStrongSuppleTreeIsNearby": {
+            "fastenedToIt": true,
+            "treeBendsAndStraightensWhenTriggered": {
+              "damage": "1d6",
+              "liftsTheCreatureOffTheGroundBy": {
+                "theTrappedLimbOrLimbs": true
+              }
+            }
+          },
+          "ifNoTree": {
+            "tightensAroundTheCreature": {
+              "noDamage": true,
+              "entangled": true
+            }
+          },
+          "escape": {
+            "escapeArtistCheckDc": 23,
+            "strengthCheckDc": 23,
+            "action": "full-round",
+            "aSuccessfulEscape": {
+              "breaksTheLoop": true,
+              "endsTheSpell": true
+            }
+          },
+          "snare": {
+            "armorClass": 7,
+            "hitPoints": 5
+          },
+          "lasts": "until triggered or broken",
+          "targetRange": "a touched nonmagical circle of vine, rope, or thong with a 2-ft. diameter + 2 ft./level",
+          "id": "snare:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Snare"
+          }
+        }
+      ],
+      "telekinesis": [
+        {
+          "operation": "telekinesis",
+          "applicationMode": "adjudicate",
+          "sustainedForce": {
+            "weightLimit": "25 pounds per caster level (maximum 375 pounds at 15th level)",
+            "upToFtPerRound": 20,
+            "creatureCanNegate": {
+              "onAnObjectItPossesses": true,
+              "via": {
+                "willSave": true,
+                "spellResistance": true
+              },
+              "save": {
+                "type": "will",
+                "mode": "negates"
+              }
+            },
+            "lasts": {
+              "unit": "round",
+              "perCasterLevel": 1
+            },
+            "endsIf": {
+              "youCeaseConcentration": true,
+              "theObjectIsForcedBeyondRange": true
+            },
+            "movement": {
+              "vertical": true,
+              "horizontal": true,
+              "bothDirections": true
+            },
+            "manipulateAsIfWithOneHand": {
+              "examples": [
+                "a lever or rope can be pulled",
+                "a key can be turned",
+                "an object rotated"
+              ],
+              "ifTheForceRequiredIsWithinTheWeightLimitation": true,
+              "untyingSimpleKnots": {
+                "delicateActivities": {
+                  "requireIntelligenceChecks": true
+                }
+              }
+            }
+          },
+          "combatManeuver": {
+            "oncePerRound": {
+              "maneuvers": [
+                "bull rush",
+                "disarm",
+                "grapple (including pin)",
+                "trip"
+              ]
+            },
+            "resolveAsNormalExcept": {
+              "dontProvokeAttacksOfOpportunity": true,
+              "casterLevelInPlaceOf": {
+                "baseAttackBonus": {
+                  "forManeuvers": [
+                    "disarm",
+                    "grapple"
+                  ]
+                }
+              },
+              "abilityModifier": {
+                "wizard": "Intelligence modifier",
+                "sorcerer": "Charisma modifier",
+                "inPlaceOf": "Strength or Dexterity"
+              },
+              "aFailedAttempt": {
+                "doesntAllowAReactiveAttempt": true
+              }
+            },
+            "noSaveAllowed": true,
+            "spellResistanceAppliesNormally": true,
+            "lasts": {
+              "unit": "round",
+              "perCasterLevel": 1
+            },
+            "endsIfYouCeaseConcentration": true
+          },
+          "violentThrust": {
+            "spellEnergySpent": {
+              "inASingleRound": true
+            },
+            "hurl": {
+              "oneObjectOrCreaturePerCasterLevel": {
+                "maximum": 15
+              },
+              "withinRange": true,
+              "allWithinFt": 10,
+              "towardAnyTargetWithin": "10 feet per level of all the objects"
+            },
+            "totalWeight": "up to 25 pounds per caster level (maximum 375 pounds at 15th level)",
+            "attackRolls": {
+              "onePerCreatureOrObjectThrown": true,
+              "using": {
+                "baseAttackBonus": true,
+                "wizard": "Intelligence modifier",
+                "sorcerer": "Charisma modifier"
+              }
+            },
+            "damage": {
+              "weapons": "standard damage (with no Strength bonus; arrows or bolts deal damage as daggers of their size)",
+              "otherObjects": "1 point per 25 pounds (less dangerous objects) to 1d6 per 25 pounds (hard, dense objects)"
+            },
+            "creaturesHurled": {
+              "withinTheWeightCapacity": {
+                "save": {
+                  "type": "will",
+                  "mode": "negates"
+                },
+                "spellResistance": {
+                  "negateTheEffect": true
+                },
+                "heldPossessions": {
+                  "alsoCanBeTargeted": true
+                }
+              },
+              "hurledAgainstASolidSurface": {
+                "damageAsIfFell": "10 feet (1d6)"
+              }
+            }
+          },
+          "id": "telekinesis:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "concentration"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Telekinesis"
+          }
+        }
+      ],
+      "temporal-stasis": [
+        {
+          "operation": "temporal-stasis",
+          "applicationMode": "adjudicate",
+          "requiresASuccessfulMeleeTouchAttack": true,
+          "suspendedAnimation": {
+            "timeCeasesToFlow": {
+              "conditionBecomesFixed": true
+            },
+            "doesNotGrowOlder": true,
+            "bodyFunctionsVirtuallyCease": true,
+            "noForceOrEffectCanHarmIt": true
+          },
+          "persistsUntil": {
+            "theMagicIsRemoved": {
+              "suchAs": [
+                "a successful dispel magic spell",
+                "a freedom spell"
+              ]
+            }
+          },
+          "material": "a powder composed of diamond, emerald, ruby, and sapphire dust with a total value of at least 5,000 gp",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "temporal-stasis:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Temporal Stasis"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -240907,7 +242033,7 @@
                 "line": 275
               },
               "spellId": "disintegrate",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -376837,6 +377963,1028 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/duration"
+      },
+      "effects.spellEffectsBySpellId/bless-water/bless-water:1": {
+        "title": "Bless water:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-water/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/bless-water/0/source"
+      },
+      "effects.spellEffectsBySpellId/bless-water/bless-water:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/bless-water/0/duration"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1": {
+        "title": "Control water:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/control-water/0/source"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater": {
+        "title": "Lower water",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/depression": {
+        "title": "Depression",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/depression"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/extremelyLargeDeepBodiesOfWater": {
+        "title": "Extremely large deep bodies of water",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/extremelyLargeDeepBodiesOfWater"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/extremelyLargeDeepBodiesOfWater/createsAWhirlpool": {
+        "title": "Creates awhirlpool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/extremelyLargeDeepBodiesOfWater/createsAWhirlpool"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/extremelyLargeDeepBodiesOfWater/createsAWhirlpool/unableToLeaveByNormalMovement": {
+        "title": "Unable to leave by normal movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/extremelyLargeDeepBodiesOfWater/createsAWhirlpool/unableToLeaveByNormalMovement"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/onWaterElementalsAndOtherWaterBasedCreatures": {
+        "title": "On water elementals and other water based creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/onWaterElementalsAndOtherWaterBasedCreatures"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/lowerWater/onWaterElementalsAndOtherWaterBasedCreatures/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/lowerWater/onWaterElementalsAndOtherWaterBasedCreatures/save"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/raiseWater": {
+        "title": "Raise water",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/raiseWater"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/raiseWater/risesInHeight": {
+        "title": "Rises in height",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/raiseWater/risesInHeight"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/raiseWater/boatsRaised": {
+        "title": "Boats raised",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/raiseWater/boatsRaised"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/versions/raiseWater/ifTheAreaIncludesRiverbanksBeachOrOtherLand": {
+        "title": "If the area includes riverbanks beach or other land",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/versions/raiseWater/ifTheAreaIncludesRiverbanksBeachOrOtherLand"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/eitherVersion": {
+        "title": "Either version",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/eitherVersion"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/eitherVersion/reduceOneHorizontalDimensionByHalf": {
+        "title": "Reduce one horizontal dimension by half",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/eitherVersion/reduceOneHorizontalDimensionByHalf"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/material": {
+        "title": "Material",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/material"
+      },
+      "effects.spellEffectsBySpellId/control-water/control-water:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-water/0/duration"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1": {
+        "title": "Control weather:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/control-weather/0/source"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/casting"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/youControl": {
+        "title": "You control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/youControl"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/cannotControl": {
+        "title": "Cannot control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/cannotControl"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/cannotControl/specificApplications": {
+        "title": "Specific applications",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/cannotControl/specificApplications"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/selectedCondition": {
+        "title": "Selected condition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/selectedCondition"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/selectedCondition/assumesIt": {
+        "title": "Assumes it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/selectedCondition/assumesIt"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/continuesAsYouLeftIt": {
+        "title": "Continues as you left it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/continuesAsYouLeftIt"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/continuesAsYouLeftIt/orUntilAStandardActionDesignates": {
+        "title": "Or until astandard action designates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/continuesAsYouLeftIt/orUntilAStandardActionDesignates"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/continuesAsYouLeftIt/orUntilAStandardActionDesignates/newWeather": {
+        "title": "New weather",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/continuesAsYouLeftIt/orUntilAStandardActionDesignates/newWeather"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/canDoAwayWithAtmosphericPhenomena": {
+        "title": "Can do away with atmospheric phenomena",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/canDoAwayWithAtmosphericPhenomena"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/druidCasting": {
+        "title": "Druid casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/druidCasting"
+      },
+      "effects.spellEffectsBySpellId/control-weather/control-weather:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-weather/0/duration"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1": {
+        "title": "Control winds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/control-winds/0/source"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/alterWindForce": {
+        "title": "Alter wind force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/alterWindForce"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/newWindPersists": {
+        "title": "New wind persists",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/newWindPersists"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/newWindPersists/alteringYourHandiwork": {
+        "title": "Altering your handiwork",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/newWindPersists/alteringYourHandiwork"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eye": {
+        "title": "Eye",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eye"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/mayLimitTheAreaTo": {
+        "title": "May limit the area to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/mayLimitTheAreaTo"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/windPatterns": {
+        "title": "Wind patterns",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/windPatterns"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/windStrength": {
+        "title": "Wind strength",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/windStrength"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/windStrength/increaseOrDecrease": {
+        "title": "Increase or decrease",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/windStrength/increaseOrDecrease"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eachRoundOnYourTurn": {
+        "title": "Each round on your turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eachRoundOnYourTurn"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eachRoundOnYourTurn/creaturesInTheWind": {
+        "title": "Creatures in the wind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eachRoundOnYourTurn/creaturesInTheWind"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eachRoundOnYourTurn/creaturesInTheWind/fortitude": {
+        "title": "Fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eachRoundOnYourTurn/creaturesInTheWind/fortitude"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eachRoundOnYourTurn/creaturesInTheWind/fortitude/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eachRoundOnYourTurn/creaturesInTheWind/fortitude/save"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/eachRoundOnYourTurn/creaturesInTheWind/orSuffer": {
+        "title": "Or suffer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/eachRoundOnYourTurn/creaturesInTheWind/orSuffer"
+      },
+      "effects.spellEffectsBySpellId/control-winds/control-winds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-winds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1": {
+        "title": "Corrupt weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/treatedAs": {
+        "title": "Treated as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/treatedAs"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/treatedAs/aPlus1EnhancementBonus": {
+        "title": "A plus1enhancement bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/treatedAs/aPlus1EnhancementBonus"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/treatedAs/aPlus1EnhancementBonus/forThePurposeOf": {
+        "title": "For the purpose of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/treatedAs/aPlus1EnhancementBonus/forThePurposeOf"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/weaponAlsoBecomesEvil": {
+        "title": "Weapon also becomes evil",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/weaponAlsoBecomesEvil"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/weaponAlsoBecomesEvil/bypassesTheDamageReductionOfCertainCreatures": {
+        "title": "Bypasses the damage reduction of certain creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/weaponAlsoBecomesEvil/bypassesTheDamageReductionOfCertainCreatures"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/projectiles": {
+        "title": "Projectiles",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/projectiles"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/projectiles/affectedProjectileWeapons": {
+        "title": "Affected projectile weapons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/projectiles/affectedProjectileWeapons"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/criticalHits": {
+        "title": "Critical hits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/criticalHits"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/criticalHits/allCriticalHitRollsAgainstGoodFoes": {
+        "title": "All critical hit rolls against good foes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/criticalHits/allCriticalHitRollsAgainstGoodFoes"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/criticalHits/doesNotApplyTo": {
+        "title": "Does not apply to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/criticalHits/doesNotApplyTo"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/criticalHits/doesNotApplyTo/weaponsWithAMagicalEffectRelatedToCriticalHits": {
+        "title": "Weapons with amagical effect related to critical hits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/criticalHits/doesNotApplyTo/weaponsWithAMagicalEffectRelatedToCriticalHits"
+      },
+      "effects.spellEffectsBySpellId/corrupt-weapon/corrupt-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/corrupt-weapon/0/duration"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1": {
+        "title": "Disintegrate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/disintegrate/0/source"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/creatureStruck": {
+        "title": "Creature struck",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/creatureStruck"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/creatureStruck/reducedToZeroOrFewerHitPoints": {
+        "title": "Reduced to zero or fewer hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/creatureStruck/reducedToZeroOrFewerHitPoints"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/againstAnObject": {
+        "title": "Against an object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/againstAnObject"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/againstAnObject/affectsEvenObjectsConstructedEntirelyOfForce": {
+        "title": "Affects even objects constructed entirely of force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/againstAnObject/affectsEvenObjectsConstructedEntirelyOfForce"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/againstAnObject/doesNotAffectMagicalEffects": {
+        "title": "Does not affect magical effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/againstAnObject/doesNotAffectMagicalEffects"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/successfulFortitudeSave": {
+        "title": "Successful fortitude save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/successfulFortitudeSave"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/successfulFortitudeSave/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/successfulFortitudeSave/save"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/successfulFortitudeSave/partial": {
+        "title": "Partial",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/successfulFortitudeSave/partial"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/successfulFortitudeSave/partial/ifThatReducesToZeroOrFewer": {
+        "title": "If that reduces to zero or fewer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/successfulFortitudeSave/partial/ifThatReducesToZeroOrFewer"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/onlyTheFirstCreatureOrObjectStruck": {
+        "title": "Only the first creature or object struck",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/onlyTheFirstCreatureOrObjectStruck"
+      },
+      "effects.spellEffectsBySpellId/disintegrate/disintegrate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disintegrate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1": {
+        "title": "Disrupting weapon:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/source"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1/undeadWithHd": {
+        "title": "Undead with hd",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/undeadWithHd"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1/undeadWithHd/struckInCombatWithThisWeapon": {
+        "title": "Struck in combat with this weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/undeadWithHd/struckInCombatWithThisWeapon"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1/undeadWithHd/struckInCombatWithThisWeapon/must": {
+        "title": "Must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/undeadWithHd/struckInCombatWithThisWeapon/must"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1/undeadWithHd/struckInCombatWithThisWeapon/must/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/undeadWithHd/struckInCombatWithThisWeapon/must/save"
+      },
+      "effects.spellEffectsBySpellId/disrupting-weapon/disrupting-weapon:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupting-weapon/0/duration"
+      },
+      "effects.spellEffectsBySpellId/flame-arrow/flame-arrow:1": {
+        "title": "Flame arrow:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-arrow/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flame-arrow/0/source"
+      },
+      "effects.spellEffectsBySpellId/flame-arrow/flame-arrow:1/turnsAmmunitionIntoFieryProjectiles": {
+        "title": "Turns ammunition into fiery projectiles",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-arrow/0/turnsAmmunitionIntoFieryProjectiles"
+      },
+      "effects.spellEffectsBySpellId/flame-arrow/flame-arrow:1/eachPiece": {
+        "title": "Each piece",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-arrow/0/eachPiece"
+      },
+      "effects.spellEffectsBySpellId/flame-arrow/flame-arrow:1/canEasilyIgnite": {
+        "title": "Can easily ignite",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-arrow/0/canEasilyIgnite"
+      },
+      "effects.spellEffectsBySpellId/flame-arrow/flame-arrow:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flame-arrow/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1": {
+        "title": "Magic stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0/range"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1/range/hurled": {
+        "title": "Hurled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0/range/hurled"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1/enhancementBonus": {
+        "title": "Enhancement bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0/enhancementBonus"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1/eachStoneThatHits": {
+        "title": "Each stone that hits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0/eachStoneThatHits"
+      },
+      "effects.spellEffectsBySpellId/magic-stone/magic-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1": {
+        "title": "Mordenkainens lucubration:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/instantlyRecalls": {
+        "title": "Instantly recalls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/instantlyRecalls"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/recalledSpell": {
+        "title": "Recalled spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/recalledSpell"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/recalledSpell/storedInYourMind": {
+        "title": "Stored in your mind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/recalledSpell/storedInYourMind"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/materialComponents": {
+        "title": "Material components",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/materialComponents"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/materialComponents/mustBeProvided": {
+        "title": "Must be provided",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/materialComponents/mustBeProvided"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-lucubration/mordenkainens-lucubration:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-lucubration/0/duration"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1": {
+        "title": "Purify food and drink:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/source"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/makesPure": {
+        "title": "Makes pure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/makesPure"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/doesNot"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/unholyWaterAndSimilarFoodAndDrinkOfSignificance": {
+        "title": "Unholy water and similar food and drink of significance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/unholyWaterAndSimilarFoodAndDrinkOfSignificance"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/note": {
+        "title": "Note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/note"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/note/oneCubicFootOfWater": {
+        "title": "One cubic foot of water",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/note/oneCubicFootOfWater"
+      },
+      "effects.spellEffectsBySpellId/purify-food-and-drink/purify-food-and-drink:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/purify-food-and-drink/0/duration"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1": {
+        "title": "Pyrotechnics:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/source"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/turnsOneFireSource": {
+        "title": "Turns one fire source",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/turnsOneFireSource"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/largerThanA20FtCube": {
+        "title": "Larger than a20ft cube",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/largerThanA20FtCube"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/magicalFires": {
+        "title": "Magical fires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/magicalFires"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/magicalFires/notExtinguished": {
+        "title": "Not extinguished",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/magicalFires/notExtinguished"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/fireworks": {
+        "title": "Fireworks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/fireworks"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/fireworks/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/fireworks/save"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud": {
+        "title": "Smoke cloud",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud/lasts": {
+        "title": "Lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud/lasts"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud/allSightEvenDarkvision": {
+        "title": "All sight even darkvision",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud/allSightEvenDarkvision"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud/allWithin": {
+        "title": "All within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud/allWithin"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud/allWithin/penalties": {
+        "title": "Penalties",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud/allWithin/penalties"
+      },
+      "effects.spellEffectsBySpellId/pyrotechnics/pyrotechnics:1/smokeCloud/allWithin/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pyrotechnics/0/smokeCloud/allWithin/save"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1": {
+        "title": "Rarys mnemonic enhancer:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/source"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/versions"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1/versions/prepare": {
+        "title": "Prepare",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/versions/prepare"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1/versions/retain": {
+        "title": "Retain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/versions/retain"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1/inEitherEvent": {
+        "title": "In either event",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/inEitherEvent"
+      },
+      "effects.spellEffectsBySpellId/rarys-mnemonic-enhancer/rarys-mnemonic-enhancer:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rarys-mnemonic-enhancer/0/duration"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1": {
+        "title": "Reincarnate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/reincarnate/0/source"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/bringsBack": {
+        "title": "Brings back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/bringsBack"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/bringsBack/soulMustBe": {
+        "title": "Soul must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/bringsBack/soulMustBe"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/bringsBack/unwillingSoul": {
+        "title": "Unwilling soul",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/bringsBack/unwillingSoul"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/bringsBack/willingSubject": {
+        "title": "Willing subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/bringsBack/willingSubject"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/newBody": {
+        "title": "New body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/newBody"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/newBody/conditionOfTheRemainsNotAFactor": {
+        "title": "Condition of the remains not afactor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/newBody/conditionOfTheRemainsNotAFactor"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/recalls": {
+        "title": "Recalls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/recalls"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/retains": {
+        "title": "Retains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/retains"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/unchanged": {
+        "title": "Unchanged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/unchanged"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/abilityScores"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/abilityScores/first": {
+        "title": "First",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/abilityScores/first"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/abilityScores/first/eliminateRacialAdjustments": {
+        "title": "Eliminate racial adjustments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/abilityScores/first/eliminateRacialAdjustments"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/abilityScores/then": {
+        "title": "Then",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/abilityScores/then"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/levelLoss": {
+        "title": "Level loss",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/levelLoss"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/levelLoss/if1stLevel": {
+        "title": "If1st level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/levelLoss/if1stLevel"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/levelLoss/conAtZeroOrLower": {
+        "title": "Con at zero or lower",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/levelLoss/conAtZeroOrLower"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/nonhumanoid": {
+        "title": "Nonhumanoid",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/nonhumanoid"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/nonhumanoid/aSimilarTableOfCreaturesOfTheSameType": {
+        "title": "A similar table of creatures of the same type",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/nonhumanoid/aSimilarTableOfCreaturesOfTheSameType"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/gains": {
+        "title": "Gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/gains"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/gains/allAbilitiesAssociatedWithTheNewForm": {
+        "title": "All abilities associated with the new form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/gains/allAbilitiesAssociatedWithTheNewForm"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/gains/doesntAutomaticallySpeak": {
+        "title": "Doesnt automatically speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/gains/doesntAutomaticallySpeak"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/cannot/returnedToLife": {
+        "title": "Returned to life",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/cannot/returnedToLife"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/cannot/reincarnated": {
+        "title": "Reincarnated",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/cannot/reincarnated"
+      },
+      "effects.spellEffectsBySpellId/reincarnate/reincarnate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reincarnate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1": {
+        "title": "Snare:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/snare/0/source"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/makesASnareFrom": {
+        "title": "Makes asnare from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/makesASnareFrom"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/blendsWithItsSurroundings": {
+        "title": "Blends with its surroundings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/blendsWithItsSurroundings"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/loop": {
+        "title": "Loop",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/loop"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/loop/contrasts": {
+        "title": "Contrasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/loop/contrasts"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/loop/contrasts/aroundOneOrMoreLimbs": {
+        "title": "Around one or more limbs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/loop/contrasts/aroundOneOrMoreLimbs"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/ifAStrongSuppleTreeIsNearby": {
+        "title": "If astrong supple tree is nearby",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/ifAStrongSuppleTreeIsNearby"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/ifAStrongSuppleTreeIsNearby/treeBendsAndStraightensWhenTriggered": {
+        "title": "Tree bends and straightens when triggered",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/ifAStrongSuppleTreeIsNearby/treeBendsAndStraightensWhenTriggered"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/ifAStrongSuppleTreeIsNearby/treeBendsAndStraightensWhenTriggered/liftsTheCreatureOffTheGroundBy": {
+        "title": "Lifts the creature off the ground by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/ifAStrongSuppleTreeIsNearby/treeBendsAndStraightensWhenTriggered/liftsTheCreatureOffTheGroundBy"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/ifNoTree": {
+        "title": "If no tree",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/ifNoTree"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/ifNoTree/tightensAroundTheCreature": {
+        "title": "Tightens around the creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/ifNoTree/tightensAroundTheCreature"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/escape"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/escape/aSuccessfulEscape": {
+        "title": "A successful escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/escape/aSuccessfulEscape"
+      },
+      "effects.spellEffectsBySpellId/snare/snare:1/snare": {
+        "title": "Snare",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/snare/0/snare"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1": {
+        "title": "Telekinesis:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/telekinesis/0/source"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce": {
+        "title": "Sustained force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/creatureCanNegate": {
+        "title": "Creature can negate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/creatureCanNegate"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/creatureCanNegate/via": {
+        "title": "Via",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/creatureCanNegate/via"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/creatureCanNegate/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/creatureCanNegate/save"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/lasts": {
+        "title": "Lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/lasts"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/endsIf": {
+        "title": "Ends if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/endsIf"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/movement": {
+        "title": "Movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/movement"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/manipulateAsIfWithOneHand": {
+        "title": "Manipulate as if with one hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/manipulateAsIfWithOneHand"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/manipulateAsIfWithOneHand/untyingSimpleKnots": {
+        "title": "Untying simple knots",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/manipulateAsIfWithOneHand/untyingSimpleKnots"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/sustainedForce/manipulateAsIfWithOneHand/untyingSimpleKnots/delicateActivities": {
+        "title": "Delicate activities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/sustainedForce/manipulateAsIfWithOneHand/untyingSimpleKnots/delicateActivities"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver": {
+        "title": "Combat maneuver",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/oncePerRound": {
+        "title": "Once per round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/oncePerRound"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/resolveAsNormalExcept": {
+        "title": "Resolve as normal except",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/resolveAsNormalExcept"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/resolveAsNormalExcept/casterLevelInPlaceOf": {
+        "title": "Caster level in place of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/resolveAsNormalExcept/casterLevelInPlaceOf"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/resolveAsNormalExcept/casterLevelInPlaceOf/baseAttackBonus": {
+        "title": "Base attack bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/resolveAsNormalExcept/casterLevelInPlaceOf/baseAttackBonus"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/resolveAsNormalExcept/abilityModifier": {
+        "title": "Ability modifier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/resolveAsNormalExcept/abilityModifier"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/resolveAsNormalExcept/aFailedAttempt": {
+        "title": "A failed attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/resolveAsNormalExcept/aFailedAttempt"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/combatManeuver/lasts": {
+        "title": "Lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/combatManeuver/lasts"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust": {
+        "title": "Violent thrust",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/spellEnergySpent": {
+        "title": "Spell energy spent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/spellEnergySpent"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/hurl": {
+        "title": "Hurl",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/hurl"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/hurl/oneObjectOrCreaturePerCasterLevel": {
+        "title": "One object or creature per caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/hurl/oneObjectOrCreaturePerCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/attackRolls": {
+        "title": "Attack rolls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/attackRolls"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/attackRolls/using": {
+        "title": "Using",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/attackRolls/using"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/damage"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled": {
+        "title": "Creatures hurled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled/withinTheWeightCapacity": {
+        "title": "Within the weight capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled/withinTheWeightCapacity"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled/withinTheWeightCapacity/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled/withinTheWeightCapacity/save"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled/withinTheWeightCapacity/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled/withinTheWeightCapacity/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled/withinTheWeightCapacity/heldPossessions": {
+        "title": "Held possessions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled/withinTheWeightCapacity/heldPossessions"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/violentThrust/creaturesHurled/hurledAgainstASolidSurface": {
+        "title": "Hurled against asolid surface",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/violentThrust/creaturesHurled/hurledAgainstASolidSurface"
+      },
+      "effects.spellEffectsBySpellId/telekinesis/telekinesis:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/telekinesis/0/duration"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1": {
+        "title": "Temporal stasis:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/source"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1/suspendedAnimation": {
+        "title": "Suspended animation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/suspendedAnimation"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1/suspendedAnimation/timeCeasesToFlow": {
+        "title": "Time ceases to flow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/suspendedAnimation/timeCeasesToFlow"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1/persistsUntil": {
+        "title": "Persists until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/persistsUntil"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1/persistsUntil/theMagicIsRemoved": {
+        "title": "The magic is removed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/persistsUntil/theMagicIsRemoved"
+      },
+      "effects.spellEffectsBySpellId/temporal-stasis/temporal-stasis:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/temporal-stasis/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

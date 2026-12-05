@@ -3014,3 +3014,44 @@ Fortitude survival save, the inert-flesh rule with the stone-golem-to-flesh-gole
 to succeed, the animated-object tree with 3d6 ability scores and the plant type, the animal's
 3d6 Int/+1d3 Cha/+2 HD becoming magical beast (augmented animal) barred from companion roles,
 the language grant, and the 250 XP cost). Transmutation's remainder: the misc tail.
+
+#### Transmutation school closes: the misc tail (2026-12-05)
+
+Seventeen spells close the school. The creation/consumption pair: bless water (the 25-gp
+powdered-silver component, Will-negates-object) and purify food and drink (the spoils-unholy-water
+clause, the no-subsequent-decay bar, the 8-pounds-per-gallon note). The elemental-control quartet:
+control water (lower's whirlpool-on-the-deep-ocean rule and its slow-on-water-creatures effect,
+raise's spill-over-onto-land, the reshape-a-dimension rule), control weather (the season table
+Spring through Late winter, the 10-minute manifestation cadence, the standard-action
+redesignation, the druid's doubled duration and 3-mile radius, 4d12 hours), and control winds
+(the four wind patterns, the eye of calm, the per-three-levels strength step, the
+Fortitude-each-round exposure, and the five-step wind ladder from strong-sailing to
+tornado-destroys-nonfortified). The weapon rites: corrupt weapon (bless weapon's evil
+counterpart — the not-actual-enhancement bypass rule, the alignment-override, the
+projectiles-don't-confer clause, every threat against good a critical, keen/vorpal exempt),
+disrupting weapon (the HD-capped destruction on a Will save with SR not applying to it), flame
+arrow (fifty touching projectiles, +1d6 fire, ignites objects not creatures), and magic stone
+(hurled-20/slung-50 range increments, 1d6+1 or 2d6+2 against undead, the 30-minute-or-discharged
+life). The death machinery: disintegrate (the 2d6/CL ray capped at 40d6, the fine-dust
+disintegration with equipment unaffected, the force-object interaction vs globes and antimagic,
+the 5d6 partial-save path, one target per casting), temporal stasis (the untouchable suspended
+animation until dispel or freedom, the 5,000-gp dust), and reincarnate (the willing-soul gate,
+the 1-hour new young adult body, the unchanged class/BAB/saves/HP, the level-or-Con loss that
+cannot be repaired, the fifteen-row humanoid d% table — whose TXT print dropped the + prefixes
+on positive Con entries, restored from d20srd.org with the anomaly recorded in the row, and the
+other-race, unreturnable-type, and no-old-age bars). The slot utilities: mordenkainen's
+lucubration (recall one ≤5th-level spell cast within 24 hours, components must be re-provided)
+and rary's mnemonic enhancer (prepare three levels with cantrips as halves, or retain a
+just-cast ≤3rd, both fading after 24 hours uncast). The snare (Search DC 23 with trapfinding,
+the tree-snap 1d6 lift vs the entangling fallback, DC 23 Escape Artist or Strength as a
+full-round action, AC 7 / 5 hp, until-triggered-or-broken riding as adjudicate-only).
+Pyrotechnics (fireworks' 120-foot Will-negated blindness vs smoke's darkvision-defeating cloud
+with the −4 Str/Dex and the after-leaving persistence, SR split between the versions, the
+magical-fire source damage). Telekinesis's three modes: sustained force (25 lb/CL at 20
+ft/round, the one-hand manipulation with Intelligence-check delicate work, ends on dropped
+concentration or range-forcing), the combat maneuver (bull rush/disarm/grapple/trip without AoOs,
+CL for BAB, Int or Cha for Str/Dex, no reactive attempts, no save but SR applies), and the
+violent thrust (one object or creature per CL hurled by attack rolls, weapons as standard damage
+with arrows as daggers, creatures negating by Will, the fall-as-10-feet impact). Transmutation
+is closed: all 82 spells typed, the largest school in the book, following Evocation and
+Conjuration.

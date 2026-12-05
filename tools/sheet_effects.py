@@ -4491,6 +4491,444 @@ def catalogs(spells, feats, skills):
             dependsOnExposureToSunWindAndNormalDrainage=True),
         area='up to two 10-ft. cubes/level (S)',
         material='clay and water')])
+    # The Transmutation misc tail: the creation/consumption pair (bless
+    # water, purify food and drink), the elemental-control quartet (water,
+    # weather, winds), the weapon rites (corrupt, disrupting, flame arrow,
+    # magic stone), the death-and-undeath pair (disintegrate, temporal
+    # stasis, reincarnate), the wizard\u2019s spell-slot utilities (mordenkainen\u2019s
+    # lucubration, rary\u2019s mnemonic enhancer), the trap (snare), and the
+    # force-trio workhorse (telekinesis). Canon: SPELLBOOK.txt.
+    spell('bless-water', [dict(
+        operation='bless-water', applicationMode='adjudicate',
+        imbues='a flask (1 pint) of water with positive energy',
+        turnsItIntoHolyWater=True,
+        material='5 pounds of powdered silver (worth 25 gp)',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('control-water', [dict(
+        operation='control-water', applicationMode='adjudicate',
+        versions=dict(
+            lowerWater=dict(
+                reducesDepthBy='as much as 2 feet per caster level (to a '
+                               'minimum depth of 1 inch)',
+                depression=dict(sidesUpTo='caster level x 10 feet long',
+                                squarish=True),
+                extremelyLargeDeepBodiesOfWater=dict(
+                    createsAWhirlpool=dict(sweepsShipsAndSimilarCraftDownward=True,
+                                           putsThemAtRisk=True,
+                                           unableToLeaveByNormalMovement=dict(
+                                               forTheDuration=True))),
+                onWaterElementalsAndOtherWaterBasedCreatures=dict(
+                    actsAs='slow', save=dict(type='will', mode='negates')),
+                noEffectOnOtherCreatures=True),
+            raiseWater=dict(
+                risesInHeight=dict(justAsLowerWaterCausesItToLower=True),
+                boatsRaised=dict(slideDownTheSidesOfTheHump=True),
+                ifTheAreaIncludesRiverbanksBeachOrOtherLand=dict(
+                    waterCanSpillOverOntoDryLand=True))),
+        eitherVersion=dict(reduceOneHorizontalDimensionByHalf=dict(
+            doubleTheOtherHorizontalDimension=True)),
+        material=dict(raiseWater='a drop of water', lowerWater='a pinch of dust'),
+        area='water in a volume of 10 ft./level by 10 ft./level by 2 '
+             'ft./level (S)')])
+    spell('control-weather', [dict(
+        operation='control-weather', applicationMode='adjudicate',
+        casting=dict(tenMinutesToCast=True,
+                     additionalTenMinutesForEffectsToManifest=True),
+        weatherAppropriateToTheClimateAndSeason=True,
+        seasonTable=[
+            dict(season='Spring',
+                 possible=['tornado', 'thunderstorm', 'sleet storm',
+                           'hot weather']),
+            dict(season='Summer',
+                 possible=['torrential rain', 'heat wave', 'hailstorm']),
+            dict(season='Autumn',
+                 possible=['hot or cold weather', 'fog', 'sleet']),
+            dict(season='Winter',
+                 possible=['frigid cold', 'blizzard', 'thaw']),
+            dict(season='Late winter',
+                 possible=['hurricane-force winds',
+                           'early spring (coastal area)'])],
+        youControl=dict(generalTendencies=True,
+                        suchAsWindDirectionAndIntensity=True),
+        cannotControl=dict(specificApplications=dict(
+            example='where lightning strikes, or the exact path of a '
+                    'tornado')),
+        selectedCondition=dict(assumesIt=dict(minutesLater=10,
+                                              changingGraduallyNotAbruptly=True)),
+        continuesAsYouLeftIt=dict(forTheDuration=True,
+                                  orUntilAStandardActionDesignates=dict(
+                                      newWeather=dict(fullyManifestsTenMinutesLater=True))),
+        contradictoryConditionsNotPossibleSimultaneously=True,
+        canDoAwayWithAtmosphericPhenomena=dict(naturallyOccurringOrOtherwise=True,
+                                               asWellAsCreateThem=True),
+        druidCasting=dict(doublesTheDuration=True,
+                          affectsACircleWith='a 3-mile radius'),
+        durationSeeTextNote='4d12 hours; the see text covers the standard-'
+                            'action redesignation and the druid doubling',
+        area='2-mile-radius circle, centered on you; see text')],
+        duration={'unit': 'hour', 'amount': '4d12'})
+    spell('control-winds', [dict(
+        operation='control-winds', applicationMode='adjudicate',
+        alterWindForce=dict(certainDirectionOrManner=True,
+                            increaseStrength=True, decreaseStrength=True),
+        newWindPersists=dict(untilTheSpellEnds=True,
+                             alteringYourHandiwork=dict(requiresConcentration=True)),
+        eye=dict(calmsUpTo='80 feet in diameter', atTheCenter=True),
+        mayLimitTheAreaTo=dict(anyCylindricalAreaLessThanTheFullLimit=True),
+        windPatterns=dict(
+            downdraft='blows from the center outward in equal strength in '
+                      'all directions',
+            updraft='blows from the outer edges in toward the center in '
+                    'equal strength from all directions, veering upward '
+                    'before impinging on the eye in the center',
+            rotation='causes the winds to circle the center in clockwise or '
+                     'counterclockwise fashion',
+            blast='simply causes the winds to blow in one direction across '
+                  'the entire area from one side to the other'),
+        windStrength=dict(increaseOrDecrease=dict(
+            per='every three caster levels', levels=1)),
+        eachRoundOnYourTurn=dict(
+            creaturesInTheWind=dict(fortitude=dict(save=dict(type='fortitude',
+                                                             mode='negates')),
+                                    orSuffer=dict(theWindyAreaEffect=True))),
+        windEffects=[
+            dict(wind='strong', mph='21+', effect='makes sailing difficult'),
+            dict(wind='severe', mph='31+',
+                 effect='causes minor ship and building damage'),
+            dict(wind='windstorm', mph='51+',
+                 effect='drives most flying creatures from the skies, '
+                        'uproots small trees, knocks down light wooden '
+                        'structures, tears off roofs, and endangers ships'),
+            dict(wind='hurricane force', mph='75+',
+                 effect='destroys wooden buildings, sometimes uproots even '
+                        'large trees, and causes most ships to founder'),
+            dict(wind='tornado', mph='175+',
+                 effect='destroys all nonfortified buildings and often '
+                        'uproots large trees')],
+        area='40 ft./level radius cylinder 40 ft. high')])
+    spell('corrupt-weapon', [dict(
+        operation='corrupt-weapon', applicationMode='adjudicate',
+        counterpartOf='bless weapon (the paladin\u2019s spell)',
+        makesAWeaponStrikeTrueAgainstGoodFoes=True,
+        treatedAs=dict(aPlus1EnhancementBonus=dict(
+            forThePurposeOf=dict(bypassingGoodCreaturesDamageReduction=True,
+                                 strikingGoodIncorporealCreatures=True),
+            doesntGrantAnActualEnhancementBonus=True)),
+        weaponAlsoBecomesEvil=dict(
+            bypassesTheDamageReductionOfCertainCreatures=dict(
+                particularlyGoodOutsiders=True),
+            overridesAndSuppressesAnyOtherAlignmentTheWeaponMightHave=True),
+        projectiles=dict(individualArrowsOrBoltsCanBeTransmuted=True,
+                         affectedProjectileWeapons=dict(
+                             dontConferTheBenefitToTheProjectiles=True)),
+        criticalHits=dict(allCriticalHitRollsAgainstGoodFoes=dict(
+            automaticallySuccessful=True, everyThreatIsACriticalHit=True),
+            doesNotApplyTo=dict(weaponsWithAMagicalEffectRelatedToCriticalHits=dict(
+                suchAs=['a keen weapon', 'a vorpal sword']))),
+        targetRange='one weapon', saveType=None, saveMode=None,
+        spellResistance=False)])
+    spell('disintegrate', [dict(
+        operation='disintegrate', applicationMode='adjudicate',
+        ray='a thin, green ray from your pointing finger',
+        requiresASuccessfulRangedTouchAttack=True,
+        creatureStruck=dict(damagePerCasterLevel='2d6', maximum='40d6',
+                            reducedToZeroOrFewerHitPoints=dict(
+                                entirelyDisintegrated=True,
+                                leavingBehind='a trace of fine dust',
+                                equipmentUnaffected=True)),
+        againstAnObject=dict(disintegrates='as much as one 10-ft. cube of '
+                                           'nonliving matter',
+                             onlyPartOfAnyVeryLargeObjectOrStructure=True,
+                             affectsEvenObjectsConstructedEntirelyOfForce=dict(
+                                 suchAs=['Bigby\u2019s forceful hand',
+                                         'a wall of force']),
+                             doesNotAffectMagicalEffects=dict(
+                                 suchAs=['a globe of invulnerability',
+                                         'an antimagic field'])),
+        successfulFortitudeSave=dict(save=dict(type='fortitude',
+                                               mode='partial'),
+                                     partial=dict(damage='5d6',
+                                                  ifThatReducesToZeroOrFewer=dict(
+                                                      entirelyDisintegrated=True))),
+        onlyTheFirstCreatureOrObjectStruck=dict(oneTargetPerCasting=True),
+        material='a lodestone and a pinch of dust', spellResistance=True)])
+    spell('disrupting-weapon', [dict(
+        operation='disrupting-weapon', applicationMode='adjudicate',
+        makesAMeleeWeaponDeadlyToUndead=True,
+        undeadWithHd=dict(equalOrLessThan='your caster level',
+                          struckInCombatWithThisWeapon=dict(
+                              must=dict(save=dict(type='will', mode='negates')),
+                              orBeDestroyedUtterly=True)),
+        spellResistanceDoesNotApplyAgainstTheDestructionEffect=True,
+        targetRange='one melee weapon', saveType='will', saveMode='negates',
+        harmless=True, saveAppliesToObjects=True, spellResistance=True)])
+    spell('flame-arrow', [dict(
+        operation='flame-arrow', applicationMode='adjudicate',
+        turnsAmmunitionIntoFieryProjectiles=dict(
+            suchAs=['arrows', 'bolts', 'shuriken', 'stones']),
+        eachPiece=dict(extraDamage='1d6 fire', onAnyTargetItHits=True),
+        canEasilyIgnite=dict(aFlammableObjectOrStructure=True),
+        wontIgniteACreatureItStrikes=True,
+        targetRange='fifty projectiles, all of which must be in contact with '
+                    'each other at the time of casting',
+        material='a drop of oil and a small piece of flint')])
+    spell('magic-stone', [dict(
+        operation='magic-stone', applicationMode='adjudicate',
+        transmutes='as many as three pebbles, which can be no larger than '
+                   'sling bullets',
+        strikeWithGreatForceWhenThrownOrSlung=True,
+        range=dict(hurled=dict(incrementFt=20),
+                   slung='treat as sling bullets (range increment 50 feet)'),
+        enhancementBonus=dict(attack=1, damage=1),
+        userMakesANormalRangedAttack=True,
+        eachStoneThatHits=dict(damage='1d6+1',
+                               includingTheSpellsEnhancementBonus=True,
+                               againstUndead='2d6+2'),
+        targetRange='up to three pebbles touched', saveType='will',
+        saveMode='negates', harmless=True, saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('mordenkainens-lucubration', [dict(
+        operation='mordenkainens-lucubration', applicationMode='adjudicate',
+        instantlyRecalls=dict(anyOneSpellOfLevelOrLower=5,
+                              usedDuring='the past 24 hours',
+                              mustHaveBeenActuallyCastDuringThatPeriod=True),
+        recalledSpell=dict(storedInYourMind=dict(
+            asIfPreparedInTheNormalFashion=True)),
+        materialComponents=dict(mustBeProvided=dict(
+            recoveredSpellNotUsableUntilAvailable=True)),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
+    spell('purify-food-and-drink', [dict(
+        operation='purify-food-and-drink', applicationMode='adjudicate',
+        makesPure=dict(spoiled=True, rotten=True, poisonous=True,
+                       otherwiseContaminated=True),
+        suitableForEatingAndDrinking=True,
+        doesNot=dict(preventSubsequentNaturalDecayOrSpoilage=True,
+                     affectCreaturesOfAnyType=True,
+                     affectMagicPotions=True),
+        unholyWaterAndSimilarFoodAndDrinkOfSignificance=dict(
+            isSpoiledByThisSpell=True),
+        note=dict(waterWeighs='about 8 pounds per gallon',
+                  oneCubicFootOfWater=dict(gallons=8, weighs='about 60 pounds')),
+        targetRange='1 cu. ft./level of contaminated food and water',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('pyrotechnics', [dict(
+        operation='pyrotechnics', applicationMode='adjudicate',
+        turnsOneFireSource=dict(upTo='a 20-ft. cube',
+                                immediatelyExtinguished=True),
+        largerThanA20FtCube=dict(onlyPartlyExtinguished=True),
+        magicalFires=dict(notExtinguished=dict(
+            fireBasedCreatureSourceTakes='1 point of damage per caster level')),
+        fireworks=dict(
+            creaturesWithinFt=120, becomeBlindedFor='1d4+1 rounds',
+            save=dict(type='will', mode='negates'),
+            mustHaveLineOfSightToTheFire=True,
+            spellResistanceCanPreventBlindness=True),
+        smokeCloud=dict(
+            spreads='20 feet in all directions',
+            lasts=dict(unit='round', perCasterLevel=1),
+            allSightEvenDarkvision=dict(ineffectiveInOrThroughTheCloud=True),
+            allWithin=dict(penalties=dict(strength=-4, dexterity=-4),
+                           save=dict(type='fortitude', mode='negates')),
+            effectsLast='1d4+1 rounds after the cloud dissipates or after '
+                        'the creature leaves the area of the cloud',
+            spellResistanceDoesNotApply=True))],
+        duration=False)
+    spell('rarys-mnemonic-enhancer', [dict(
+        operation='rarys-mnemonic-enhancer', applicationMode='adjudicate',
+        versions=dict(
+            prepare=dict(upToThreeAdditionalLevelsOfSpells=True,
+                         aCantripCountsAs='1/2 level',
+                         youPrepareAndCastTheseSpellsNormally=True),
+            retain=dict(anySpellOfLevelOrLower=3,
+                        castUpTo='1 round before you started casting the '
+                                'mnemonic enhancer',
+                        restoresThePreviouslyCastSpellToYourMind=True)),
+        inEitherEvent=dict(spellsFadeAfterHours=24, ifNotCast=True),
+        material='a piece of string, and ink consisting of squid secretion '
+                 'with black dragon\u2019s blood',
+        focus='an ivory plaque of at least 50 gp value',
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
+    spell('reincarnate', [dict(
+        operation='reincarnate', applicationMode='adjudicate',
+        bringsBack=dict(aDeadCreatureInAnotherBody=True,
+                        deathNoMoreThan='one week before the casting',
+                        soulMustBe=dict(free=True, willingToReturn=True),
+                        unwillingSoul=dict(theSpellDoesNotWork=True),
+                        willingSubject=dict(receivesNoSavingThrow=True)),
+        newBody=dict(allPhysicalIllsAndAfflictionsRepaired=True,
+                     conditionOfTheRemainsNotAFactor=dict(
+                         soLongAsSomeSmallPortionStillExists=True,
+                         mustHaveBeenPartOfTheBodyAtDeath=True),
+                     entirelyNewYoungAdultBody=True,
+                     fromNaturalElementsAtHand=True,
+                     processTakes='1 hour'),
+        recalls=dict(theMajorityOfItsFormerLifeAndForm=True),
+        retains=dict(classAbilities=True, feats=True, skillRanks=True),
+        unchanged=dict(characterClass=True, baseAttackBonus=True,
+                       baseSaveBonuses=True, hitPoints=True),
+        abilityScores=dict(strDexConDependOnTheNewBody=True,
+                           first=dict(eliminateRacialAdjustments=dict(
+                               noLongerOfPreviousRace=True)),
+                           then=dict(applyTheTableBelow=True)),
+        levelLoss=dict(levelOrHdReducedBy=1,
+                       if1stLevel=dict(newConstitutionReducedBy=2),
+                       conAtZeroOrLower=dict(cantBeReincarnated=True),
+                       cannotBeRepairedByAnyMeans=True),
+        multiclassAdvice='if the new scores make the previous class '
+                         'difficult, the subject is well advised to become '
+                         'a multiclass character',
+        humanoidTable=[
+            dict(dPercent='1', incarnation='Bugbear', str='+4', dex='+2',
+                 con='+2'),
+            dict(dPercent='02–13', incarnation='Dwarf', str='+0', dex='+0',
+                 con='+2'),
+            dict(dPercent='14–25', incarnation='Elf', str='+0', dex='+2',
+                 con='–2'),
+            dict(dPercent='26', incarnation='Gnoll', str='+4', dex='+0',
+                 con='+2'),
+            dict(dPercent='27–38', incarnation='Gnome', str='–2', dex='+0',
+                 con='+2'),
+            dict(dPercent='39–42', incarnation='Goblin', str='–2', dex='+2',
+                 con='+0'),
+            dict(dPercent='43–52', incarnation='Half-elf', str='+0',
+                 dex='+0', con='+0'),
+            dict(dPercent='53–62', incarnation='Half-orc', str='+2',
+                 dex='+0', con='+0'),
+            dict(dPercent='63–74', incarnation='Halfling', str='–2',
+                 dex='+2', con='+0'),
+            dict(dPercent='75–89', incarnation='Human', str='+0', dex='+0',
+                 con='+0'),
+            dict(dPercent='90–93', incarnation='Kobold', str='–4', dex='+2',
+                 con='–2'),
+            dict(dPercent='94', incarnation='Lizardfolk', str='+2',
+                 dex='+0', con='+2'),
+            dict(dPercent='95–98', incarnation='Orc', str='+4', dex='+0',
+                 con='+0'),
+            dict(dPercent='99', incarnation='Troglodyte', str='+0',
+                 dex='–2', con='+4'),
+            dict(dPercent='100', incarnation='Other', str='?', dex='?',
+                 con='?')],
+        anomalyNote='the TXT table printed positive Con adjustments as bare '
+                    'digits (2, 4, 0); the + prefixes restored from '
+                    'd20srd.org (Elf \u20132, Kobold \u20132, Gnome \u20132, '
+                    'Halfling \u20132 carry their minus signs in the TXT)',
+        nonhumanoid=dict(aSimilarTableOfCreaturesOfTheSameType=dict(
+            shouldBeCreated=True)),
+        gains=dict(allAbilitiesAssociatedWithTheNewForm=dict(
+            including=['forms of movement and speeds', 'natural armor',
+                       'natural attacks', 'extraordinary abilities']),
+            doesntAutomaticallySpeak=dict(theLanguageOfTheNewForm=True)),
+        restoration='a wish or a miracle spell can restore the original form',
+        cannot=dict(returnedToLife=dict(turnedIntoAnUndeadCreature=True,
+                                        killedByADeathEffect=True),
+                   reincarnated=dict(constructs=True, elementals=True,
+                                     outsiders=True, undeadCreatures=True,
+                                     diedOfOldAge=True)),
+        material='rare oils and unguents worth a total of at least 1,000 gp, '
+                 'spread over the remains',
+        harmless=True, spellResistance=True)])
+    spell('snare', [dict(
+        operation='snare', applicationMode='adjudicate',
+        makesASnareFrom=dict(anySuppleVine=True, aThong=True, aRope=True),
+        functionsAsAMagicTrap=True,
+        blendsWithItsSurroundings=dict(
+            searchDc=23, requiresTheTrapfindingAbility=True),
+        loop=dict(contrasts=dict(aroundOneOrMoreLimbs=dict(
+            ofAnyCreatureSteppingInsideTheCircle=True))),
+        ifAStrongSuppleTreeIsNearby=dict(
+            fastenedToIt=True,
+            treeBendsAndStraightensWhenTriggered=dict(
+                damage='1d6', liftsTheCreatureOffTheGroundBy=dict(
+                    theTrappedLimbOrLimbs=True))),
+        ifNoTree=dict(tightensAroundTheCreature=dict(noDamage=True,
+                                                     entangled=True)),
+        escape=dict(escapeArtistCheckDc=23, strengthCheckDc=23,
+                    action='full-round',
+                    aSuccessfulEscape=dict(breaksTheLoop=True,
+                                           endsTheSpell=True)),
+        snare=dict(armorClass=7, hitPoints=5),
+        lasts='until triggered or broken',
+        targetRange='a touched nonmagical circle of vine, rope, or thong '
+                    'with a 2-ft. diameter + 2 ft./level')],
+        duration=False)
+    spell('telekinesis', [dict(
+        operation='telekinesis', applicationMode='adjudicate',
+        sustainedForce=dict(
+            weightLimit='25 pounds per caster level (maximum 375 pounds at '
+                        '15th level)',
+            upToFtPerRound=20,
+            creatureCanNegate=dict(
+                onAnObjectItPossesses=True,
+                via=dict(willSave=True, spellResistance=True),
+                save=dict(type='will', mode='negates')),
+            lasts=dict(unit='round', perCasterLevel=1),
+            endsIf=dict(youCeaseConcentration=True,
+                        theObjectIsForcedBeyondRange=True),
+            movement=dict(vertical=True, horizontal=True,
+                         bothDirections=True),
+            manipulateAsIfWithOneHand=dict(
+                examples=['a lever or rope can be pulled',
+                          'a key can be turned', 'an object rotated'],
+                ifTheForceRequiredIsWithinTheWeightLimitation=True,
+                untyingSimpleKnots=dict(
+                    delicateActivities=dict(requireIntelligenceChecks=True)))),
+        combatManeuver=dict(
+            oncePerRound=dict(maneuvers=['bull rush', 'disarm',
+                                         'grapple (including pin)', 'trip']),
+            resolveAsNormalExcept=dict(
+                dontProvokeAttacksOfOpportunity=True,
+                casterLevelInPlaceOf=dict(
+                    baseAttackBonus=dict(
+                        forManeuvers=['disarm', 'grapple'])),
+                abilityModifier=dict(wizard='Intelligence modifier',
+                                     sorcerer='Charisma modifier',
+                                     inPlaceOf='Strength or Dexterity'),
+                aFailedAttempt=dict(doesntAllowAReactiveAttempt=True)),
+            noSaveAllowed=True, spellResistanceAppliesNormally=True,
+            lasts=dict(unit='round', perCasterLevel=1),
+            endsIfYouCeaseConcentration=True),
+        violentThrust=dict(
+            spellEnergySpent=dict(inASingleRound=True),
+            hurl=dict(oneObjectOrCreaturePerCasterLevel=dict(maximum=15),
+                      withinRange=True, allWithinFt=10,
+                      towardAnyTargetWithin='10 feet per level of all the '
+                                           'objects'),
+            totalWeight='up to 25 pounds per caster level (maximum 375 '
+                        'pounds at 15th level)',
+            attackRolls=dict(onePerCreatureOrObjectThrown=True,
+                             using=dict(baseAttackBonus=True,
+                                        wizard='Intelligence modifier',
+                                        sorcerer='Charisma modifier')),
+            damage=dict(weapons='standard damage (with no Strength bonus; '
+                                'arrows or bolts deal damage as daggers of '
+                                'their size)',
+                        otherObjects='1 point per 25 pounds (less dangerous '
+                                     'objects) to 1d6 per 25 pounds (hard, '
+                                     'dense objects)'),
+            creaturesHurled=dict(withinTheWeightCapacity=dict(
+                save=dict(type='will', mode='negates'),
+                spellResistance=dict(negateTheEffect=True),
+                heldPossessions=dict(alsoCanBeTargeted=True)),
+                hurledAgainstASolidSurface=dict(
+                    damageAsIfFell='10 feet (1d6)'))))],
+        duration={'kind': 'concentration'})
+    spell('temporal-stasis', [dict(
+        operation='temporal-stasis', applicationMode='adjudicate',
+        requiresASuccessfulMeleeTouchAttack=True,
+        suspendedAnimation=dict(
+            timeCeasesToFlow=dict(conditionBecomesFixed=True),
+            doesNotGrowOlder=True,
+            bodyFunctionsVirtuallyCease=True,
+            noForceOrEffectCanHarmIt=True),
+        persistsUntil=dict(theMagicIsRemoved=dict(
+            suchAs=['a successful dispel magic spell', 'a freedom spell'])),
+        material='a powder composed of diamond, emerald, ruby, and sapphire '
+                 'dust with a total value of at least 5,000 gp',
+        saveType='fortitude', saveMode='negates', spellResistance=True)])
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

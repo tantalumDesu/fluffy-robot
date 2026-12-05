@@ -986,3 +986,19 @@ survival save), and awaken (caster-side Will save to succeed, 24-hour casting, 2
 re-hit: a row with a trailing duration kwarg closes `)])` — repel-wood's heredoc insert needed
 the same closer repair as feather-fall in slice 1. `tools/test_transmutation_stone_family.py`
 (16 tests). Suite 1518 OK. Gate 0 diffs.
+
+## Transmutation school closes: misc tail (2026-12-05)
+
+Seventeen spells close the school — all 82 Transmutation spells typed, the third closed school
+(after Evocation and Conjuration). The tail: bless-water + purify-food-and-drink, control-water +
+control-weather + control-winds, corrupt-weapon + disrupting-weapon + flame-arrow + magic-stone,
+disintegrate + temporal-stasis + reincarnate (the d% table's TXT-print lost + prefixes on
+positive Con entries — restored from d20srd.org, anomalyNote on the row), the slot utilities,
+snare + pyrotechnics (both duration=False — until-triggered and two-version effects live in the
+rows), telekinesis (three usage dicts on one concentration-kind row), and temporal-stasis
+(permanent-kind bake). Two new contract lessons: **Python reserved words can't be keyword-argument
+names** — `class=True` and `for=[...]` in the reincarnate/telekinesis rows had to become
+`characterClass=`/`forManeuvers=`; and deep dict-nesting closers in one row (telekinesis's
+three-usage block) warranted a rebuild — the tokenize-based per-row depth scan locates imbalances
+fast. `tools/test_transmutation_tail.py` (20 tests, including the school-closure accounting test
+asserting zero untyped Transmutation spells). Suite 1538 OK. Gate 0 diffs.
