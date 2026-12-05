@@ -13,7 +13,7 @@ if __package__:
     from .item_skill_tools import catalog as skill_tool_catalog
     from .item_weapon_rules import catalog as item_weapon_catalog
     from .magic_item_catalog import catalog as magic_item_creation_catalog
-    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers
+    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from .magic_item_prices import _coins as magic_price_coins
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
@@ -61,7 +61,7 @@ else:
     from item_skill_tools import catalog as skill_tool_catalog
     from item_weapon_rules import catalog as item_weapon_catalog
     from magic_item_catalog import catalog as magic_item_creation_catalog
-    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers
+    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from magic_item_prices import _coins as magic_price_coins
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
@@ -1978,6 +1978,7 @@ def build(old):
     link_reference_accessories(accessory_tables, items, lines, source, slug)
     link_ring_powers(items, lines, source,
                       [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
+    link_rod_powers(items, lines, source)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']
     gauntlet['arcaneSpellFailurePercent'] = None  # Hand restriction, not a blanket caster penalty.

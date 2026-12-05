@@ -1267,3 +1267,17 @@ window-based (the TXT entries span the heading line plus the construction line).
 in `test_untyped_entries.py` updated (254→242, Rings 35→23) — the standing flip-stale-pin
 pattern. tools/test_ring_powers.py (11 tests, first run clean). Suite 1808 OK. Gate 0.
 UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Item slice: rod powers (2026-12-05)
+
+Seven of the 18 reference-only rods typed on a new transcribed 'rod' family policy (the
+command-word engine's caller-confirmed mode, extended from wondrous). Two possessed grants
+(splendor's Charisma, alertness's initiative) and five commandWordPowers payload sets with
+verbatim prose guards; wonder's 22-row random table transcribes verbatim for caller
+adjudication; the immovable rod uses the existing toggle counters. Week-window powers stay
+unwired in place with review text (the pending pending-rules decision now blocks three
+more powers). Row-anchoring lesson: the wonder table's 1-based line numbers needed an
+explicit 0-based slice (the +1 slice silently shifted the window and leaked the
+construction line; the verbatim first/last row assertions caught it). Stale counts flipped
+(242→235, Rods 18→11). tools/test_rod_powers.py (13 tests). Suite 1821 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.

@@ -2150,7 +2150,7 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > of common metal, or up to 3 feet of wood or dirt. Thicker substances or a thin sheet of lead
 > blocks the vision.
 
-## Rods (18)
+## Rods (11)
 
 ### Absorption
 
@@ -2163,15 +2163,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > level as the rod absorbs that spell’s energy. Absorption requires no action on the part of the
 > user if the rod is in hand at the time.
 
-### Alertness
-
-`magic:rods:alertness` — POTIONS RINGS AND RODS.txt line 310.
-
-> Alertness: This rod is indistinguishable from a +1 light mace. It has eight flanges on its
-> macelike head. The rod bestows a +1 insight bonus on initiative checks. If grasped firmly, the rod
-> enables the holder to use detect evil, detect good, detect chaos, detect law, detect magic,
-> discern lies, light, or see invisibility. Each different use is a standard action.
-
 ### Cancellation
 
 `magic:rods:cancellation` — POTIONS RINGS AND RODS.txt line 318.
@@ -2183,17 +2174,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > attack roll. Upon draining an item, the rod itself becomes brittle and cannot be used again.
 > Drained items are only restorable by wish or miracle. (If a sphere of annihilation and a rod of
 > cancellation negate each other, nothing can restore either of them.)
-
-### Enemy detection
-
-`magic:rods:enemy-detection` — POTIONS RINGS AND RODS.txt line 322.
-
-> Enemy Detection: This device pulses in the wielder’s hand and points in the direction of any
-> creature or creatures hostile to the bearer of the device (nearest ones first). These creatures
-> can be invisible, ethereal, hidden, disguised, or in plain sight. Detection range is 60 feet. If
-> the bearer of the rod concentrates for a full round, the rod pinpoints the location of the nearest
-> enemy and indicates how many enemies are within range. The rod can be used three times each day,
-> each use lasting up to 10 minutes. Activating the rod is a standard action.
 
 ### Flailing
 
@@ -2212,16 +2192,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > touch (a standard action). For the rod to be effective against other sorts of fires, the wielder
 > must expend 1 or more of the rod’s charges.
 
-### Immovable
-
-`magic:rods:immovable` — POTIONS RINGS AND RODS TABLES.txt line 145.
-
-> Table: RODS
-
-> Rod — Market Price
-
-> Immovable — 5,000 gp
-
 ### Lordly might
 
 `magic:rods:lordly-might` — POTIONS RINGS AND RODS.txt line 348.
@@ -2230,17 +2200,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > weapon of various sorts. It also has several more mundane uses. The rod of lordly might is metal,
 > thicker than other rods, with a flanged ball at one end and six studlike buttons along its length.
 > (Pushing any of the rod’s buttons is equivalent to drawing a weapon.) It weighs 10 pounds.
-
-### Metal and mineral detection
-
-`magic:rods:metal-and-mineral-detection` — POTIONS RINGS AND RODS.txt line 378.
-
-> Metal and Mineral Detection: This rod pulses in the wielder’s hand and points to the largest mass
-> of metal within 30 feet. However, the wielder can concentrate on a specific metal or mineral. If
-> the specific mineral is within 30 feet, the rod points to any places it is located, and the rod
-> wielder knows the approximate quantity as well. If more than one deposit of the specified metal or
-> mineral is within range, the rod points to the largest cache first. Each operation requires a
-> full-round action.
 
 ### Negation
 
@@ -2288,24 +2247,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > and as many as 199 other creatures can stay in complete safety for a period of time, up to 200
 > days divided by the number of creatures affected. All fractions are rounded down.
 
-### Splendor
-
-`magic:rods:splendor` — POTIONS RINGS AND RODS.txt line 434.
-
-> Splendor: The possessor of this rod gains a +4 enhancement bonus to her Charisma score for as long
-> as she holds or carries the item. Once per day, the rod creates and garbs her in clothing of the
-> finest fabrics, plus adornments of furs and jewels.
-
-### Thunder and lightning
-
-`magic:rods:thunder-and-lightning` — POTIONS RINGS AND RODS.txt line 454.
-
-> Thunder and Lightning: Once per week as a standard action, the wielder of the rod can combine the
-> thunderclap described above with a lightning bolt, as in the lightning stroke. The thunderclap
-> affects all within 10 feet of the bolt. The lightning stroke deals 9d6 points of electricity
-> damage (count rolls of 1 or 2 as rolls of 3, for a range of 27 to 54 points), and the thunderclap
-> deals 2d6 points of sonic damage. A single DC 16 Reflex save applies for both effects.
-
 ### Viper
 
 `magic:rods:viper` — POTIONS RINGS AND RODS.txt line 458.
@@ -2325,35 +2266,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > she touches with the rod (by making a melee touch attack). If she scores a critical hit, the
 > damage from that hit is permanent ability drain. In either case, the defender negates the effect
 > with a DC 17 Fortitude save.
-
-### Wonder
-
-`magic:rods:wonder` — POTIONS RINGS AND RODS.txt line 466.
-
-> Wonder: A rod of wonder is a strange and unpredictable device that randomly generates any number
-> of weird effects each time it is used. (Activating the rod is a standard action.) Typical powers
-> of the rod include the following. Wondrous Effect Slow creature pointed at for 10 rounds (Will DC
-> 15 negates). Faerie fire surrounds the target. Deludes wielder for 1 round into believing the rod
-> functions as indicated by a second die roll (no save). Gust of wind, but at windstorm force
-> (Fortitude DC 14 negates). Wielder learns target’s surface thoughts (as with detect thoughts) for
-> 1d4 rounds (no save). Stinking cloud at 30-ft. range (Fortitude DC 15 negates). Heavy rain falls
-> for 1 round in 60-ft. radius centered on rod wielder. Summon an animal—a rhino (01–25 on d%),
-> elephant (26–50), or mouse (51–100). Lightning bolt (70 ft. long, 5 ft. wide), 6d6 damage (Reflex
-> DC 15 half). Stream of 600 large butterflies pours forth and flutters around for 2 rounds,
-> blinding everyone (including wielder) within 25 ft. (Reflex DC 14 negates). Enlarge person if
-> within 60 ft. of rod (Fortitude DC 13 negates). Darkness, 30-ft.-diameter hemisphere, centered 30
-> ft. away from rod. Grass grows in 160-sq.-ft. area before the rod, or grass existing there grows
-> to ten times normal size. Turn ethereal any nonliving object of up to 1,000 lb. mass and up to 30
-> cu. ft. in size. Reduce wielder to 1/12 height (no save). Fireball at target or 100 ft. straight
-> ahead, 6d6 damage (Reflex DC 15 half). Invisibility covers rod wielder. Leaves grow from target if
-> within 60 ft. of rod. These last 24 hours. 10–40 gems, value 1 gp each, shoot forth in a
-> 30-ft.-long stream. Each gem deals 1 point of damage to any creature in its path: Roll 5d4 for the
-> number of hits and divide them among the available targets. Shimmering colors dance and play over
-> a 40-ft.-by-30-ft. area in front of rod. Creatures therein are blinded for 1d6 rounds (Fortitude
-> DC 15 negates). Wielder (50% chance) or target (50% chance) turns permanently blue, green, or
-> purple (no save). Flesh to stone (or stone to flesh if target is stone already) if target is
-> within 60 ft. (Fortitude DC 18 negates). Moderate enchantment; CL 10th; Craft Rod, confusion,
-> creator must be chaotic; Price 12,000 gp.
 
 ## Specific cursed items (30)
 

@@ -114,8 +114,8 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
 
     The timing policy comes from the transcribed family rules; the caller's
     `caller_action`/`caller_provokes` are prose-confirmed exceptions and are
-    mandatory for wondrous items, whose details vary from item to item. A
-    wondrous item activates in the actor's presence (carried, worn, or
+    mandatory for wondrous items and rods, whose details vary from item to
+    item. Such an item activates in the actor's presence (carried, worn, or
     equipped) — voice-range devices named in their own prose require
     `proximity_exception_confirmed`. `daily_limit` is a caller-confirmed
     prose fact for once-per-day style powers.
@@ -139,14 +139,14 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
             action = caller_action
         if isinstance(caller_provokes, bool):
             provokes = caller_provokes
-    if family == 'wondrous' and (action is None or not isinstance(provokes, bool)):
+    if family in ('wondrous', 'rod') and (action is None or not isinstance(provokes, bool)):
         blockers.append('confirm-action-and-provocation-from-the-item-prose')
     if daily_limit is not None and (type(daily_limit) is not int or daily_limit < 1):
         raise ValueError('A daily use limit must be a positive whole number from the item prose')
     in_position = True
     if not _in_use_position(inventory, actor_id, instance_id, family):
         in_position = False
-        if family == 'wondrous' and proximity_exception_confirmed:
+        if family in ('wondrous', 'rod') and proximity_exception_confirmed:
             root = _root(inventory['itemsByInstanceId'], instance_id)
             if not (root.get('kind') == 'carrier'
                     or any(e['instanceId'] == instance_id for e in equipment_for(inventory, actor_id))):
@@ -155,7 +155,7 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
             blockers.append('item-not-in-use-position')
     if _rage_blocks_activation(core, rage_state):
         blockers.append('activation-blocked-while-raging')
-    if in_position and provokes is None and family != 'wondrous':
+    if in_position and provokes is None and family not in ('wondrous', 'rod'):
         # The family prose states the action but never provocation (armor,
         # shield, weapon); wondrous already carries its combined blocker and
         # the corpus's AoO rules point at an Actions-in-Combat table it never

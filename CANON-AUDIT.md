@@ -3694,3 +3694,42 @@ command ×4), spell-slot doubling (wizardry I–IV), linked pairs (friend shield
 missing-vocabulary stays (evasion — companion-side only, regeneration rate, sustenance,
 x-ray sense + exhaustion cost). UNTYPED-ENTRIES.md regenerated: 242 reference-only entries,
 rings section 23.
+
+#### Item slice: rod powers — 7 rods typed (2026-12-05)
+
+Rods activate under a new transcribed family policy in
+`activationTimingByMethodId.command-word.familyPoliciesById['rod']` — "Activation: Details
+relating to rod use vary from item to item. See the individual descriptions for specifics"
+(POTIONS RINGS AND RODS.txt line 290) — so like wondrous items, each rod activation's action
+and provocation are caller-confirmed prose facts, never defaults; the command-word engine's
+combined confirm blocker and proximity rules now cover rods. Seven of the 18 reference-only
+rods type (`resolution supported-workflow`, `family='rod'`):
+
+- **Possessed grants**: splendor (+4 Charisma enhancement for as long as the rod is held or
+  carried) and alertness (+1 insight initiative bonus).
+- **commandWordPowers payloads** (activation transaction + caller-side world resolution, the
+  blastProfile/hurl_bead precedent): alertness's eight held detection powers (standard each),
+  its planted prayer-alertness (1/day, 120-ft hostile-intent sensing, 20-ft prayer, 10
+  minutes) and planted animate objects (1/day, ≤11 Small objects, 11 rounds); enemy
+  detection's 3/day sweep (60 ft, direction-only, invisible/ethereal/hidden/disguised,
+  full-round pinpoint, 10-minute window); metal and mineral detection's unlimited full-round
+  sweeps (largest mass first, quantity known); the immovable rod's move-action anchor toggle
+  (defies gravity, 8,000 lb, DC 30 Strength to shove 10 feet); and thunder-and-lightning's
+  four daily powers — thunder strike (free, +3 mace, Fort DC 16 stun, 1-round window),
+  lightning spark (free, +2d6 electricity with the touch-attack rule), thunderclap (standard,
+  as shout, Fort DC 16 partial, 2d6 sonic, deafened 2d6 rounds), lightning stroke (standard,
+  9d6 electricity, Reflex DC 16 half, 200 ft, 5-ft line).
+- **Wonder**: the activation is a standard action and the full 22-row effect table
+  transcribes verbatim into the payload (caller rolls and adjudicates — the sheet has no
+  random-effect vocabulary).
+- **Week-window stays recorded in place**: splendor's once-per-week palatial tent and the
+  thunder-and-lightning once-per-week combo remain unwired pending the week-window decision
+  (pending-rules.md), alongside splendor's daily garb (creation transaction) and the
+  weapon-form relations.
+
+The other eleven rods stay reference-only with recorded family needs: spell-level bank
+(absorption), item drain (cancellation), weapon-form machines (flailing, lordly might, viper,
+withering — transform/toggle + on-hit riders), charge pool (flame extinguishing — charges ≠
+daily uses), item-dispel ray (negation), summon state machine (python), mass-charm consumable
+budget (rulership), and the demiplane (security). UNTYPED-ENTRIES.md regenerated: 235
+reference-only entries, rods section 11.

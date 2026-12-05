@@ -20,11 +20,11 @@ class UntypedEntriesDocTest(unittest.TestCase):
 
     def test_document_covers_every_reference_only_entry(self):
         document, reference = build_document(CORE)
-        self.assertEqual(len(reference), 242)
+        self.assertEqual(len(reference), 235)
         for item_id in reference:
             self.assertIn(f'`{item_id}`', document, item_id)
         for section, count in (('Wondrous items (171)', 171), ('Rings (23)', 23),
-                               ('Rods (18)', 18), ('Specific cursed items (30)', 30)):
+                               ('Rods (11)', 11), ('Specific cursed items (30)', 30)):
             self.assertIn(f'## {section}', document)
         self.assertIn('with its canon text, for adjudication outside the engine.',
                       ' '.join(document.split()))

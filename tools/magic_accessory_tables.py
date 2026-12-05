@@ -321,6 +321,8 @@ def link_reference_accessories(catalogue, items, lines, source, slug):
             key = row['itemId'] = f'magic:{table_id}:{row_id}'
             item = dict(id=key, kind='magic-accessory', name=row['name'], weightLb=weight,
                         source=anchor or row['source'], resolution='reference-only')
+            if table_id == 'rods':
+                item['family'] = 'rod'
             if not anchor:
                 item['reviewId'] = 'description-link-required'
             if row_id == 'friend-shield-pair':
@@ -372,6 +374,11 @@ def activation_timing_catalog(lines, source):
             # and provocation are caller-confirmed prose facts, never defaults.
             'wondrous': dict(defaultAction=None, provokes=None, requiresItemProse=True,
                              source=anchor(wondrous_file, 'Activation: Usually use activated')),
+            # Rod activation "details ... vary from item to item" the same
+            # way: the action and provocation are caller-confirmed from each
+            # rod's own description, never defaults.
+            'rod': dict(defaultAction=None, provokes=None, requiresItemProse=True,
+                        source=anchor(dose_file, 'Activation: Details relating to rod use')),
         }, source=ring_activation),
         'use-activated': dict(activation='works-while-used-in-its-intended-manner',
                               requiresItemProse=True, source=anchor(wondrous_file, 'Activation: Usually use activated'),
@@ -563,3 +570,189 @@ def link_ring_powers(items, lines, source, ring_slots):
     item['timedPower'] = dict(spellId='spell-turning', action='standard', usesPerDay=3,
                               unit='minute', maxDurationPerUse=130, spellLevelOverride=9,
                               source=source(file, line=line))
+
+
+def link_rod_powers(items, lines, source):
+    """Type the rod powers the engine vocabulary supports (audit gap 5).
+
+    Rods activate under the transcribed 'rod' family policy ("details ...
+    vary from item to item"), so each activation's action and provocation
+    are caller-confirmed prose facts via the command-word transaction, and
+    the world effect resolves caller-side from the payload exactly like the
+    circlet blastProfile and hurl_bead precedents. Seven rods type:
+    splendor and alertness carry possessed grants, enemy detection, metal
+    and mineral detection, the immovable rod's anchor toggle, the wonder
+    table, and thunder-and-lightning's four daily powers ride
+    commandWordPowers payloads with verbatim prose guards. Week-window
+    powers (splendor's palatial tent, the thunder-and-lightning combo) stay
+    unwired pending the recorded week-window decision. The other eleven
+    rods stay reference-only with recorded family needs; UNTYPED-ENTRIES.md
+    remains the adjudication list.
+    """
+    file = 'POTIONS RINGS AND RODS.txt'
+    text = lines(file)
+
+    def window(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(text, 1) if row.startswith(prefix))
+        return line, ' '.join(text[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Rod already typed: {key}')
+        line, prose = window(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        item['family'] = 'rod'
+        return item, line, prose
+
+    def power(power_id, action, *, daily=None, **payload):
+        return dict(id=power_id, action=action, dailyLimit=daily,
+                    activation='command-word', payload=payload)
+
+    # Splendor: the +4 Charisma enhancement applies for as long as the rod
+    # is held or carried (possessed grant); the daily garb power and the
+    # once-per-week palatial tent (week-window pending) stay unwired.
+    item, line, prose = typed('magic:rods:splendor', 'Splendor',
+                              'gains a +4 enhancement bonus to her Charisma score for as long '
+                              'as she holds or carries the item', 'CL 12th', span=8)
+    item.setdefault('itemGrants', []).append(dict(
+        scope='possessed', modifier=dict(operation='modifier', statId='ability:cha',
+                                         amount=4, bonusType='enhancement',
+                                         stacking='highest-same-type',
+                                         id='magic:rods:splendor:ability:cha')))
+    item['unwiredAbilityText'] = ('Once per day the rod creates noble garb worth 1d4+6 x 1,000 '
+                                  'gp that lasts 12 hours (and vanishes if sold, given away, '
+                                  'used as a component, or taken); once per week it creates a '
+                                  '60-foot palatial tent with furnishings for one hundred '
+                                  'persons that lasts one day — the tent waits on the '
+                                  'week-window decision, the garb on a creation transaction.')
+    item['commandWordPowers'] = [power(
+        'noble-garb', 'standard', daily=1, comparableTo='major-creation',
+        fabricValue=dict(roll='1d4+6 x 1,000 gp', minGp=7000, maxGp=10000, fabricGp=1000,
+                         fursGp=5000, gemTrim=dict(maxGems=20, maxGpEach=200)),
+        lasts=dict(unit='hour', amount=12), creationResolution='caller-adjudicated')]
+
+    # Alertness: the +1 insight initiative bonus rides on possession; the
+    # eight held detection powers, the planted prayer-alertness, and the
+    # planted animate objects are command-word powers.
+    item, line, prose = typed('magic:rods:alertness', 'Alertness',
+                              '+1 insight bonus on initiative checks',
+                              'Each different use is a standard action', 'CL 11th', span=8)
+    item.setdefault('itemGrants', []).append(dict(
+        scope='possessed', modifier=dict(operation='modifier', statId='initiative',
+                                         amount=1, bonusType='insight',
+                                         stacking='highest-same-type',
+                                         id='magic:rods:alertness:initiative')))
+    item['commandWordPowers'] = [
+        power('held-detection', 'standard',
+              choices=['detect-evil', 'detect-good', 'detect-chaos', 'detect-law',
+                       'detect-magic', 'discern-lies', 'light', 'see-invisibility'],
+              comparableTo='typed-spell-powers', note='each different use is a standard action'),
+        power('planted-alertness', 'standard', daily=1,
+              senses=dict(hostileIntentRadiusFt=120, targeting='possessor'),
+              comparableTo='prayer', prayerRadiusFt=20, alertDuration=dict(unit='minute',
+              amount=10), recipientIds='friendly-creatures-in-radius'),
+        power('planted-animate', 'standard', daily=1,
+              comparableTo='animate-objects', maxObjects=11, objectSize='Small',
+              arrangement='perimeter of a 5-ft.-radius circle centered on the rod',
+              durationRounds=11)]
+
+    # Enemy detection: a 3/day sweep with a 10-minute window per use.
+    item, line, prose = typed('magic:rods:enemy-detection', 'Enemy Detection',
+                              'points in the direction of any creature or creatures hostile '
+                              'to the bearer', 'Detection range is 60 feet',
+                              'The rod can be used three times each day, each use lasting up '
+                              'to 10 minutes', 'Activating the rod is a standard action',
+                              span=4)
+    item['commandWordPowers'] = [power(
+        'enemy-sweep', 'standard', daily=3, rangeFt=60, directionOnly=True,
+        detectsThrough=['invisibility', 'etherealness', 'hiding', 'disguise'],
+        fullRoundPinpoint=dict(nearestEnemyLocation=True, enemiesInRangeCount=True),
+        useDurationCap=dict(unit='minute', amount=10))]
+
+    # Metal and mineral detection: unlimited full-round operations.
+    item, line, prose = typed('magic:rods:metal-and-mineral-detection',
+                              'Metal and Mineral Detection',
+                              'points to the largest mass of metal within 30 feet',
+                              'Each operation requires a full-round action', span=4)
+    item['commandWordPowers'] = [power(
+        'metal-sweep', 'full-round', rangeFt=30, largestMassFirst=True,
+        specificTargeting=dict(concentrateOnOneMetalOrMineral=True,
+                               approximateQuantityKnown=True))]
+
+    # Immovable rod: the button is a move-action toggle; staying put defies
+    # gravity up to 8,000 pounds, DC 30 Strength to shove 10 feet.
+    item, line, prose = typed('magic:rods:immovable', 'Immovable Rod',
+                              'the rod does not move from where it is, even if staying in '
+                              'place defies gravity',
+                              'An immovable rod can support up to 8,000 pounds before falling '
+                              'to the ground',
+                              'it must make a DC 30 Strength check to move the rod up to 10 '
+                              'feet in a single round', span=4)
+    item['commandWordPowers'] = [power(
+        'anchor-toggle', 'move', toggle=True, immovableWhileActive=True,
+        supportsLbMax=8000, pushStrengthCheck=dict(dc=30, movesFtMax=10, per='round'),
+        note='several rods can make a ladder (only two are needed)')]
+
+    # Wonder: the activation is a standard action and the full 22-row effect
+    # table transcribes verbatim; the caller rolls and adjudicates.
+    item, line, prose = typed('magic:rods:wonder', 'Wonder',
+                              'randomly generates any number of weird effects each time it '
+                              'is used', 'Activating the rod is a standard action', span=8)
+    start = next(i for i, row in enumerate(text, 1)
+                 if row.startswith('Wondrous Effect')
+                 and i > next(j for j, r in enumerate(text, 1)
+                              if r.startswith('Wonder:')))
+    end = next(i for i, row in enumerate(text, 1) if row.startswith('Moderate enchantment')
+               and i > start)
+    # start/end are 1-based line numbers; slice 0-based so the rows run
+    # from the line after the header to the line before construction.
+    table_rows = [row.strip() for row in text[start:end - 1] if row.strip()]
+    if len(table_rows) != 22:
+        raise ValueError(f'Wonder table row count changed: {len(table_rows)}')
+    item['commandWordPowers'] = [power(
+        'wondrous-effect', 'standard', effectTable=table_rows,
+        tableRows=len(table_rows), effectResolution='caller-adjudicated-random')]
+
+    # Thunder and lightning: the rod form is a +2 light mace (weapon-form
+    # relation stays unwired); the four daily powers ride payloads with the
+    # exact transcribed numbers, and the once-per-week combo stays unwired
+    # pending the week-window decision.
+    item, line, prose = typed('magic:rods:thunder-and-lightning',
+                              'Thunder and Lightning',
+                              'this rod has the properties of a +2 light mace',
+                              'Once per day, the rod can strike as a +3 light mace',
+                              'Fortitude DC 16 negates', 'Activating this power counts as a '
+                              'free action',
+                              'an extra 2d6 points of electricity damage',
+                              'just as a shout spell (Fortitude DC 16 partial, 2d6 points of '
+                              'sonic damage, target deafened for 2d6 rounds)',
+                              'a 5-foot-wide lightning bolt (9d6 points of electricity '
+                              'damage, Reflex DC 16 half ) to a range of 200 feet',
+                              'Once per week as a standard action', span=16)
+    item['unwiredAbilityText'] = ('Once per week as a standard action the wielder can combine '
+                                  'the thunderclap with a lightning bolt (thunderclap within '
+                                  '10 feet of the bolt, 9d6 electricity counting 1s and 2s as '
+                                  '3s, 2d6 sonic, single DC 16 Reflex save for both) — this '
+                                  'power waits on the week-window decision, like the '
+                                  'figurine family. The rod form is a +2 light mace, pending '
+                                  'the weapon-form relation.')
+    item['commandWordPowers'] = [
+        power('thunder-strike', 'free', daily=1, strikeAs='+3 light mace',
+              stun=dict(fortDc=16, mode='negates'), activationWindow=dict(unit='round',
+              amount=1, rider='works if the wielder strikes an opponent within 1 round')),
+        power('lightning-spark', 'free', daily=1, extraDamage=dict(dice='2d6',
+              damageType='electricity'),
+              evenWithoutNormalHit=dict(meleeTouchAttackRule=True),
+              activationWindow=dict(unit='round', amount=1, rider='works if he strikes an '
+              'opponent within 1 round')),
+        power('thunderclap', 'standard', daily=1, comparableTo='shout',
+              fort=dict(dc=16, mode='partial'), damage=dict(dice='2d6',
+              damageType='sonic'), deafened=dict(unit='round', dice='2d6')),
+        power('lightning-stroke', 'standard', daily=1, damage=dict(dice='9d6',
+              damageType='electricity'), reflex=dict(dc=16, mode='half'),
+              rangeFt=200, lineFtWide=5)]
