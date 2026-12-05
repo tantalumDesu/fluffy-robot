@@ -2689,3 +2689,24 @@ trap the soul (soul-imprisonment semantics: the HD-priced gem vessel and the tri
 auto-capture) — with this paragraph as their recorded stay reason. The Conjuration (Calling) family
 (gate, the planar binding and planar ally trios) and the Creation neighbors (phantom steed,
 shambler, unseen servant) remain the summon-system's next slices.
+
+#### The Conjuration (Calling) family closes; the Creation neighbors land (2026-12-05)
+
+The DM supplied the Shambling Mound stat block (Large Plant, 8d8+24, BAB +6 grapple +15
+formula-exact, AC 20 touch 9 flat-footed 20, electricity immunity, fire resistance 10, CR 6, LA +6),
+transcribed into ANIMALS.txt — the plant the shambler spell summons at 11 Hit Dice (the block
+advances 9–12 HD with Constitution +3 per HD, so the spell row records the 11-HD override and its
+11d8+33 derivation). The first animal-file creature with a typed defense line: the no-typed-defenses
+census now carves out the mound explicitly. The Conjuration (Calling) family is fully typed and
+closed — gate (the two-mode portal: planar travel and the 1,000-XP calling with the HD control
+rules), the planar binding trio (one trap-and-service machinery pinned identical across tiers, Hit
+Dice maxima 6/12/18; Will save, SR does not prevent the call, three escape methods once per day
+each, the opposed-Charisma bargain with its natural-1 break-free), and the planar ally trio (the
+deity's vassals: Hit Dice maxima 6/12/18, up to one/two/three same-kind creatures, the 100/500/1,000
+gp-per-HD payment schedule, XP 100/250/500) — all adjudicate-only rows. The Creation neighbors:
+phantom steed (quasi-real mount, AC 18, 7 hp +1/level, speed 20 ft/level to 240, the CL 8/10/12/14
+power ladder), shambler (the summon-creature row against `animalsById['shambling-mound']`, 1d4+2
+mounds at 11 HD, seven days or seven months guard duty), and unseen servant (Str 2 force, the
+20/100-pound limits, DC-10 untrained-skill ceiling, no attack rolls ever, dissipates on 6 points of
+area damage). The Creation school's remainder (the fog walls, the object-creation pair,
+Mordenkainen's faithful hound and mansion, phase door, and friends) is the next slice.

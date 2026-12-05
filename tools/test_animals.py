@@ -36,7 +36,8 @@ IDS = ['ape', 'baboon', 'baleen-whale', 'bear-black', 'bear-brown', 'bear-polar'
        'crocodile-giant', 'deinonychus', 'elasmosaurus', 'girallon', 'huge-shark',
        'large-shark', 'lion', 'lizard', 'manta-ray', 'medium-shark', 'megaraptor',
        'monkey', 'octopus', 'octopus-giant', 'porpoise', 'rhinoceros', 'roc',
-       'sea-cat', 'squid', 'squid-giant', 'triceratops', 'tyrannosaurus', 'whale-orca']
+       'sea-cat', 'shambling-mound', 'squid', 'squid-giant', 'triceratops',
+       'tyrannosaurus', 'whale-orca']
 
 # The grapple lines the SRD prints with the Improved Grab +4 already folded
 # in (the bears, crocodiles, constrictor, and lion do not fold it in).
@@ -51,9 +52,9 @@ GRAPPLE_SIZE = {'fine': -16, 'diminutive': -12, 'tiny': -8, 'small': -4, 'medium
 
 
 class CatalogShapeTest(unittest.TestCase):
-    """The 35 blocks and the three family intros, with their source lines."""
+    """The 36 blocks and the three family intros, with their source lines."""
 
-    def test_thirty_five_creatures_and_three_sections(self):
+    def test_thirty_six_creatures_and_three_sections(self):
         self.assertEqual(sorted(ANIMALS), IDS)
         self.assertEqual(sorted(SECTIONS), ['dinosaur', 'shark', 'whale'])
         self.assertEqual([SECTIONS[key]['line'] for key in ('dinosaur', 'whale', 'shark')],
@@ -211,6 +212,27 @@ class CensusTest(unittest.TestCase):
                       girallon['statBlockText'])
         self.assertIn('COMBAT', girallon['statBlockText'])
 
+    def test_the_shambling_mound_block(self):
+        """The DM's 2026-12-05 shambling mound transcription (the plant the
+        shambler spell summons at 11 HD)."""
+        mound = ANIMALS['shambling-mound']
+        self.assertEqual(mound['classification'], 'Large Plant')
+        self.assertEqual(mound['hitDiceText'], '8d8+24 (60 hp)')
+        self.assertEqual(mound['averageHitPoints'], 60)
+        self.assertEqual((mound['baseAttackBonus'], mound['grappleBonus']), (6, 15))
+        self.assertEqual((mound['armorClass'], mound['touchAc'], mound['flatFootedAc']),
+                         (20, 9, 20))
+        self.assertEqual(mound['challengeRating'], 6)
+        self.assertEqual(mound['immunities'], ['electricity'])
+        self.assertEqual(mound['typeAfterTemplate'], 'plant')
+        self.assertEqual(mound['levelAdjustment'], '+6')
+        self.assertEqual(mound['specialAttackNames'], ['Improved grab', 'constrict 2d6+7'])
+        self.assertEqual(mound['energyResistance'], {'fire': 10})
+        self.assertIn('Immunity to Electricity (Ex): Shamblers take no damage',
+                      mound['statBlockText'])
+        self.assertIn('+12 racial bonus on Hide checks when in a swampy or forested area',
+                      mound['statBlockText'])
+
     def test_every_grapple_bonus_follows_the_formula_but_the_srd_folds(self):
         for creature_id, record in ANIMALS.items():
             if creature_id in GRAPPLE_EXCEPTIONS:
@@ -228,10 +250,15 @@ class CensusTest(unittest.TestCase):
                        + GRAPPLE_SIZE[record['sizeId']])
             self.assertEqual(record['grappleBonus'], formula + 4, creature_id)
 
-    def test_the_animals_carry_no_typed_defenses(self):
-        """No transcribed animal SQ line states a defense; the typed fields
-        stay empty rather than inventing one."""
+    def test_the_animals_carry_no_typed_defenses_except_the_mound(self):
+        """Only the shambling mound's SQ line states a defense (electricity
+        immunity, fire resistance 10); every other transcribed animal's typed
+        fields stay empty rather than inventing one."""
         for creature_id, record in ANIMALS.items():
+            if creature_id == 'shambling-mound':
+                self.assertEqual(record['immunities'], ['electricity'])
+                self.assertEqual(record['energyResistance'], {'fire': 10})
+                continue
             self.assertIsNone(record['spellResistance'], creature_id)
             self.assertIsNone(record['damageReduction'], creature_id)
             self.assertEqual(record['immunities'], [], creature_id)

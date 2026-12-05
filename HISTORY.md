@@ -829,3 +829,24 @@ soul-imprisonment semantics), pinned by a school-accounting test: every Conjurat
 spell is either typed or carries its stay reason. The Conjuration (Calling) family and the Creation
 neighbors (phantom steed, shambler, unseen servant) remain the summon-system's next slices.
 `tools/test_summon_spells.py` (16 tests). Suite 1308 OK.
+
+## Calling family closed; Creation neighbors landed; shambling mound transcribed (2026-12-05)
+
+The DM supplied the Shambling Mound stat block, transcribed verbatim into ANIMALS.txt (the file's
+first typed-defense creature: electricity immunity + fire resistance 10; the census test carves it
+out). `animalsById['shambling-mound']`: Large Plant, 8d8+24 (60 hp), BAB +6 / grapple +15
+formula-exact, AC 20 (touch 9, flat-footed 20), CR 6, LA +6.
+
+Ten more spells typed. The Conjuration (Calling) family is closed: gate (two modes — planar travel,
+and the 1,000-XP calling whose HD control rules pin the caster-level thresholds), the planar binding
+trio (shared trap/escape/service machinery pinned identical across tiers except the Hit Dice maxima
+6/12/18; SR does not prevent the call; three escape methods once per day; the opposed-Charisma
+bargain; natural 1 breaks the binding; open-ended tasks cap at 1 day/level), and the planar ally
+trio (deity-sent vassals, 100/500/1,000 gp per HD by task length, XP 100/250/500, up to
+one/two/three same-kind creatures). The planar binding/ally helpers
+(`_planar_binding_rules`/`_planar_ally_rules`) keep the shared machinery in one place. The Creation
+neighbors: phantom steed (the CL 8/10/12/14 power ladder), shambler (the first summon-creature row
+against an ANIMALS.txt plant — the spell's 11-HD override recorded with its 11d8+33 advancement
+derivation, fail-closed through the bake's registry validator), and unseen servant. Adjudicate-only
+rows carry `duration=False`; phantom steed and unseen servant derive their 1 hour/level.
+`tools/test_calling_creation_spells.py` (20 tests). Suite 1329 OK.

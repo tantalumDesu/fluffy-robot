@@ -181252,6 +181252,489 @@
           }
         }
       ],
+      "gate": [
+        {
+          "operation": "gate",
+          "applicationMode": "adjudicate",
+          "modes": [
+            {
+              "mode": "planar-travel",
+              "isCreationEffect": true,
+              "openingDiameterFt": {
+                "minimum": 5,
+                "maximum": 20,
+                "casterChooses": true
+              },
+              "twoDimensionalWindowWithFrontAndBack": true,
+              "travelInEitherDirection": true,
+              "opensPreciselyWhereDesired": true,
+              "likePlaneShiftExceptTheOpeningPoint": true,
+              "cannotOpenToTheSamePlane": true,
+              "planarRulersCanPreventOpeningInTheirPresenceOrDemesne": true,
+              "heldOpenOnlyWhileConcentrating": true
+            },
+            {
+              "mode": "calling",
+              "isCallingEffect": true,
+              "xpCost": 1000,
+              "pullsNamedBeingOrKindThroughWillingOrUnwilling": true,
+              "deitiesAndUniqueBeingsNotCompelled": true,
+              "severalCreaturesControlledWhileHdTotalAtMostCasterLevel": true,
+              "singleCreatureControlledWhileHdAtMostTwiceCasterLevel": true,
+              "deitiesAndUniqueBeingsNeverControlled": true,
+              "uncontrolledBeingActsAsItPleasesAndMayReturnHomeAnytime": true,
+              "immediateTasksWithinOneRoundPerCasterLevelCostNothing": true,
+              "longerServicesRequireAFairTrade": {
+                "seeLesserPlanarAllyForAppropriateRewards": true,
+                "failureToFulfillThePromiseSubjectsYouToTheCreatureOrItsLiege": true
+              }
+            }
+          ],
+          "spellTakesTheCalledCreaturesAlignmentType": true,
+          "id": "gate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Gate"
+          }
+        }
+      ],
+      "planar-binding-lesser": [
+        {
+          "operation": "planar-binding",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 6,
+          "trap": {
+            "requiresAMagicCircleSpellFocusedInwardWithinRange": true,
+            "creatureKindMustBeKnownAndStated": true,
+            "specificIndividualRequiresItsProperName": true
+          },
+          "call": {
+            "save": {
+              "type": "will",
+              "negates": true,
+              "onSaved": "the creature resists the spell"
+            },
+            "spellResistanceDoesNotPreventTheCall": true,
+            "drawnToTheTrapOnFailedSave": true
+          },
+          "escape": {
+            "eachMethodOncePerDay": true,
+            "spellResistancePittedAgainstCasterLevelCheck": true,
+            "dimensionalTravel": true,
+            "charismaCheckDc": "15 + 1/2 caster level + Cha modifier",
+            "dimensionalAnchorPreventsDimensionalTravelEscape": true,
+            "aCallingDiagramMakesTheTrapMoreSecure": true,
+            "ifItBreaksLooseItCanFleeOrAttack": true
+          },
+          "service": {
+            "compelByDescribingServiceAndOfferingReward": true,
+            "opposedCharismaChecks": true,
+            "casterCheckBonus": {
+              "minimum": 0,
+              "maximum": 6,
+              "note": "assigned by the nature of the service and the reward"
+            },
+            "creatureWinsAndRefusesOnWinningTheOpposedCheck": true,
+            "newOffersAndBribesCanBeMadeOrReofferedEveryHours": 24,
+            "impossibleDemandsAreNeverAgreedTo": true,
+            "natural1OnTheCharismaCheckBreaksFree": true,
+            "completedServiceSendsTheCreatureBackInstantly": true,
+            "theCreatureMightLaterSeekRevenge": true,
+            "openEndedTask": {
+              "maximumDurationDaysPerCasterLevel": 1,
+              "creatureGainsAnImmediateChanceToBreakFree": true
+            }
+          },
+          "id": "planar-binding-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Binding, Lesser"
+          }
+        }
+      ],
+      "planar-binding": [
+        {
+          "operation": "planar-binding",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 12,
+          "trap": {
+            "requiresAMagicCircleSpellFocusedInwardWithinRange": true,
+            "creatureKindMustBeKnownAndStated": true,
+            "specificIndividualRequiresItsProperName": true
+          },
+          "call": {
+            "save": {
+              "type": "will",
+              "negates": true,
+              "onSaved": "the creature resists the spell"
+            },
+            "spellResistanceDoesNotPreventTheCall": true,
+            "drawnToTheTrapOnFailedSave": true
+          },
+          "escape": {
+            "eachMethodOncePerDay": true,
+            "spellResistancePittedAgainstCasterLevelCheck": true,
+            "dimensionalTravel": true,
+            "charismaCheckDc": "15 + 1/2 caster level + Cha modifier",
+            "dimensionalAnchorPreventsDimensionalTravelEscape": true,
+            "aCallingDiagramMakesTheTrapMoreSecure": true,
+            "ifItBreaksLooseItCanFleeOrAttack": true
+          },
+          "service": {
+            "compelByDescribingServiceAndOfferingReward": true,
+            "opposedCharismaChecks": true,
+            "casterCheckBonus": {
+              "minimum": 0,
+              "maximum": 6,
+              "note": "assigned by the nature of the service and the reward"
+            },
+            "creatureWinsAndRefusesOnWinningTheOpposedCheck": true,
+            "newOffersAndBribesCanBeMadeOrReofferedEveryHours": 24,
+            "impossibleDemandsAreNeverAgreedTo": true,
+            "natural1OnTheCharismaCheckBreaksFree": true,
+            "completedServiceSendsTheCreatureBackInstantly": true,
+            "theCreatureMightLaterSeekRevenge": true,
+            "openEndedTask": {
+              "maximumDurationDaysPerCasterLevel": 1,
+              "creatureGainsAnImmediateChanceToBreakFree": true
+            }
+          },
+          "id": "planar-binding:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Binding"
+          }
+        }
+      ],
+      "planar-binding-greater": [
+        {
+          "operation": "planar-binding",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 18,
+          "trap": {
+            "requiresAMagicCircleSpellFocusedInwardWithinRange": true,
+            "creatureKindMustBeKnownAndStated": true,
+            "specificIndividualRequiresItsProperName": true
+          },
+          "call": {
+            "save": {
+              "type": "will",
+              "negates": true,
+              "onSaved": "the creature resists the spell"
+            },
+            "spellResistanceDoesNotPreventTheCall": true,
+            "drawnToTheTrapOnFailedSave": true
+          },
+          "escape": {
+            "eachMethodOncePerDay": true,
+            "spellResistancePittedAgainstCasterLevelCheck": true,
+            "dimensionalTravel": true,
+            "charismaCheckDc": "15 + 1/2 caster level + Cha modifier",
+            "dimensionalAnchorPreventsDimensionalTravelEscape": true,
+            "aCallingDiagramMakesTheTrapMoreSecure": true,
+            "ifItBreaksLooseItCanFleeOrAttack": true
+          },
+          "service": {
+            "compelByDescribingServiceAndOfferingReward": true,
+            "opposedCharismaChecks": true,
+            "casterCheckBonus": {
+              "minimum": 0,
+              "maximum": 6,
+              "note": "assigned by the nature of the service and the reward"
+            },
+            "creatureWinsAndRefusesOnWinningTheOpposedCheck": true,
+            "newOffersAndBribesCanBeMadeOrReofferedEveryHours": 24,
+            "impossibleDemandsAreNeverAgreedTo": true,
+            "natural1OnTheCharismaCheckBreaksFree": true,
+            "completedServiceSendsTheCreatureBackInstantly": true,
+            "theCreatureMightLaterSeekRevenge": true,
+            "openEndedTask": {
+              "maximumDurationDaysPerCasterLevel": 1,
+              "creatureGainsAnImmediateChanceToBreakFree": true
+            }
+          },
+          "id": "planar-binding-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Binding, Greater"
+          }
+        }
+      ],
+      "planar-ally-lesser": [
+        {
+          "operation": "planar-ally",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 6,
+          "calledCreatures": {
+            "singleCreatureOnly": true
+          },
+          "xpCost": 100,
+          "deitySendsAnElementalOrOutsiderOfTheDeitysChoice": true,
+          "paymentSchedule": [
+            {
+              "taskUpTo": "1 minute per caster level",
+              "paymentPerHitDiceGp": 100
+            },
+            {
+              "taskUpTo": "1 hour per caster level",
+              "paymentPerHitDiceGp": 500
+            },
+            {
+              "taskUpTo": "one day per caster level",
+              "paymentPerHitDiceGp": 1000
+            }
+          ],
+          "payment": {
+            "mustBeMadeBeforeTheCreatureAgreesToServe": true,
+            "nonhazardousTaskRequiresHalf": true,
+            "especiallyHazardousTaskMayRequireAGreaterGift": true,
+            "suicidalTasksAreGenerallyRefused": true,
+            "ethosAlignedTasksMayHalveOrWaivePayment": true
+          },
+          "bargainingTakesAtLeastOneRoundActionsBeginTheRoundAfterArrival": true,
+          "mustBeAbleToCommunicateToBargain": true,
+          "calledCreatureActuallyDiesWhenKilledUnlikeASummonedCreature": true,
+          "atTaskEndTheCreatureReturnsHomeAfterReportingBack": true,
+          "spellTakesTheCalledCreaturesAlignmentType": true,
+          "id": "planar-ally-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Ally, Lesser"
+          }
+        }
+      ],
+      "planar-ally": [
+        {
+          "operation": "planar-ally",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 12,
+          "calledCreatures": {
+            "singleCreatureOnly": false,
+            "upToTwoCreaturesOfTheSameKindWhileHdTotalAtMostHitDiceMaximum": true
+          },
+          "xpCost": 250,
+          "deitySendsAnElementalOrOutsiderOfTheDeitysChoice": true,
+          "paymentSchedule": [
+            {
+              "taskUpTo": "1 minute per caster level",
+              "paymentPerHitDiceGp": 100
+            },
+            {
+              "taskUpTo": "1 hour per caster level",
+              "paymentPerHitDiceGp": 500
+            },
+            {
+              "taskUpTo": "one day per caster level",
+              "paymentPerHitDiceGp": 1000
+            }
+          ],
+          "payment": {
+            "mustBeMadeBeforeTheCreatureAgreesToServe": true,
+            "nonhazardousTaskRequiresHalf": true,
+            "especiallyHazardousTaskMayRequireAGreaterGift": true,
+            "suicidalTasksAreGenerallyRefused": true,
+            "ethosAlignedTasksMayHalveOrWaivePayment": true
+          },
+          "bargainingTakesAtLeastOneRoundActionsBeginTheRoundAfterArrival": true,
+          "mustBeAbleToCommunicateToBargain": true,
+          "calledCreatureActuallyDiesWhenKilledUnlikeASummonedCreature": true,
+          "atTaskEndTheCreatureReturnsHomeAfterReportingBack": true,
+          "spellTakesTheCalledCreaturesAlignmentType": true,
+          "id": "planar-ally:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Ally"
+          }
+        }
+      ],
+      "planar-ally-greater": [
+        {
+          "operation": "planar-ally",
+          "applicationMode": "adjudicate",
+          "hitDiceMaximum": 18,
+          "calledCreatures": {
+            "singleCreatureOnly": false,
+            "upToThreeCreaturesOfTheSameKindWhileHdTotalAtMostHitDiceMaximum": true
+          },
+          "xpCost": 500,
+          "deitySendsAnElementalOrOutsiderOfTheDeitysChoice": true,
+          "paymentSchedule": [
+            {
+              "taskUpTo": "1 minute per caster level",
+              "paymentPerHitDiceGp": 100
+            },
+            {
+              "taskUpTo": "1 hour per caster level",
+              "paymentPerHitDiceGp": 500
+            },
+            {
+              "taskUpTo": "one day per caster level",
+              "paymentPerHitDiceGp": 1000
+            }
+          ],
+          "payment": {
+            "mustBeMadeBeforeTheCreatureAgreesToServe": true,
+            "nonhazardousTaskRequiresHalf": true,
+            "especiallyHazardousTaskMayRequireAGreaterGift": true,
+            "suicidalTasksAreGenerallyRefused": true,
+            "ethosAlignedTasksMayHalveOrWaivePayment": true
+          },
+          "bargainingTakesAtLeastOneRoundActionsBeginTheRoundAfterArrival": true,
+          "mustBeAbleToCommunicateToBargain": true,
+          "calledCreatureActuallyDiesWhenKilledUnlikeASummonedCreature": true,
+          "atTaskEndTheCreatureReturnsHomeAfterReportingBack": true,
+          "spellTakesTheCalledCreaturesAlignmentType": true,
+          "id": "planar-ally-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Planar Ally, Greater"
+          }
+        }
+      ],
+      "phantom-steed": [
+        {
+          "operation": "phantom-steed",
+          "applicationMode": "adjudicate",
+          "creature": "one Large, quasi-real, horselike creature",
+          "rideableOnlyByCreatorOrTheNamedRider": true,
+          "doesNotFight": true,
+          "animalsShunItAndRefuseToAttackIt": true,
+          "armorClass": 18,
+          "armorClassComponents": "-1 size, +4 natural armor, +5 Dex",
+          "hitPoints": {
+            "base": 7,
+            "perCasterLevel": 1,
+            "disappearsAtZero": true
+          },
+          "speedFtPerCasterLevel": 20,
+          "maximumSpeedFt": 240,
+          "carriesRidersWeightPlus": {
+            "perCasterLevelPounds": 10
+          },
+          "powersByCasterLevel": [
+            {
+              "atCasterLevel": 8,
+              "power": "rides over sandy, muddy, or swampy ground without difficulty or decrease in speed"
+            },
+            {
+              "atCasterLevel": 10,
+              "power": "water walk at will (as the spell, no action required to activate)"
+            },
+            {
+              "atCasterLevel": 12,
+              "power": "air walk at will (as the spell, no action required to activate) for up to 1 round at a time, after which it falls to the ground"
+            },
+            {
+              "atCasterLevel": 14,
+              "power": "flies at its speed (average maneuverability)"
+            }
+          ],
+          "powersIncludeLowerCasterLevelsAbilities": true,
+          "id": "phantom-steed:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Phantom Steed"
+          }
+        }
+      ],
+      "shambler": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoices": [
+            {
+              "registry": "animalsById",
+              "creatureId": "shambling-mound"
+            }
+          ],
+          "countDice": "1d4+2",
+          "hitDiceOverride": {
+            "hitDice": 11,
+            "hitPointsFormula": "11d8+33",
+            "derivation": "the spell summons 11-HD mounds; the block advances 9-12 HD (Large) with Constitution +3 per HD"
+          },
+          "placement": {
+            "noTwoMoreThanFtApart": 30
+          },
+          "willinglyAidInCombatMissionOrAsBodyguards": true,
+          "dismissible": true,
+          "durations": {
+            "combatMissionOrBodyguardDays": 7,
+            "guardDutyOnlyMonths": 7,
+            "guardDutyRestriction": "can only be ordered to guard a specific site or location, and cannot move outside the spell’s range measured from the point where each first appeared"
+          },
+          "fireResistanceOnlyIfTerrainIsRainyMarshyOrDamp": true,
+          "id": "shambler:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shambler"
+          }
+        }
+      ],
+      "unseen-servant": [
+        {
+          "operation": "unseen-servant",
+          "applicationMode": "adjudicate",
+          "creature": "an invisible, mindless, shapeless force",
+          "oneActivityAtATimeRepeatingWhileYouRemainInRange": true,
+          "opensOnlyNormalDoorsDrawersLids": true,
+          "effectiveStrength": 2,
+          "canLiftPounds": 20,
+          "canDragPounds": 100,
+          "canTriggerTrapsButOnlyTwentyPoundsOfForce": true,
+          "noTaskRequiringSkillCheckDcAbove": 10,
+          "noTaskRequiringChecksOnSkillsUnusableUntrained": true,
+          "speedFt": 15,
+          "cannotAttackInAnyWayNeverAllowedAnAttackRoll": true,
+          "dissipatesIfItTakesDamage": {
+            "pointsFromAreaAttacks": 6,
+            "getsNoSaves": true
+          },
+          "ceasesToExistIfSentBeyondRangeMeasuredFromCurrentPosition": true,
+          "id": "unseen-servant:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Unseen Servant"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -232424,7 +232907,7 @@
                 "line": 97
               },
               "spellId": "unseen-servant",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "summon-swarm": {
               "name": "Summon swarm",
@@ -298829,6 +299312,99 @@
         "energyResistance": {},
         "immunities": [],
         "vulnerabilities": []
+      },
+      "shambling-mound": {
+        "id": "shambling-mound",
+        "name": "Shambling Mound",
+        "alternateName": null,
+        "sizeId": "large",
+        "sizeRank": null,
+        "classification": "Large Plant",
+        "statBlockText": "SHAMBLING MOUND\nSize/Type:\tLarge Plant\nHit Dice:\t8d8+24 (60 hp)\nInitiative:\t+0\nSpeed:\t20 ft. (4 squares), swim 20 ft.\nArmor Class:\t20 (–1 size, +11 natural), touch 9, flat-footed 20\nBase Attack/Grapple:\t+6/+15\nAttack:\tSlam +11 melee (2d6+5)\nFull Attack:\t2 slams +11 melee (2d6+5)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\tImproved grab, constrict 2d6+7\nSpecial Qualities:\tDarkvision 60 ft., immunity to electricity, low-light vision, plant traits, resistance to fire 10\nSaves:\tFort +9, Ref +2, Will +4\nAbilities:\tStr 21, Dex 10, Con 17, Int 7, Wis 10, Cha 9\nSkills:\tHide +3*, Listen +8, Move Silently +8\nFeats:\tIron Will, Power Attack, Weapon Focus (slam)\nEnvironment:\tTemperate marshes\nOrganization:\tSolitary\nChallenge Rating:\t6\nTreasure:\t1/10th coins; 50% goods; 50% items\nAlignment:\tUsually neutral\nAdvancement:\t9–12 HD (Large); 13–24 HD (Huge)\nLevel Adjustment:\t+6\n\nShambling mounds, also called shamblers, appear to be heaps of rotting vegetation. They are actually intelligent, carnivorous plants.\n\nA shambler’s brain and sensory organs are located in its upper body.\n\nA shambler’s body has an 8-foot girth and is about 6 feet tall when the creature stands erect. It weighs about 3,800 pounds.\n\nCOMBAT\n\nA shambling mound batters or constricts its opponents with two huge, armlike appendages.\n\nImproved Grab (Ex): To use this ability, a shambler must hit with both slam attacks. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.\n\nConstrict (Ex): A shambler deals 2d6+7 points of damage with a successful grapple check.\n\nImmunity to Electricity (Ex): Shamblers take no damage from electricity. Instead, any electricity attack used against a shambler temporarily grants it 1d4 points of Constitution. The shambler loses these points at the rate of 1 per hour.\n\nSkills: Shamblers have a +4 racial bonus on Hide, Listen, and Move Silently checks. *They have a +12 racial bonus on Hide checks when in a swampy or forested area.",
+        "source": {
+          "file": "ANIMALS.txt",
+          "line": 1243
+        },
+        "typeAfterTemplate": "plant",
+        "subtypes": [],
+        "hitDiceText": "8d8+24 (60 hp)",
+        "hitDice": 8,
+        "hitDieSize": 8,
+        "hitDiceBonus": "+24",
+        "averageHitPoints": 60,
+        "hitDiceFraction": null,
+        "initiative": 0,
+        "initiativeText": "+0",
+        "swimSpeedFt": 20,
+        "landSpeedFt": 20,
+        "armorClass": 20,
+        "armorClassComponents": "–1 size, +11 natural",
+        "touchAc": 9,
+        "flatFootedAc": 20,
+        "armorClassText": "20 (–1 size, +11 natural), touch 9, flat-footed 20",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 6,
+        "grappleBonus": 15,
+        "attackText": "Slam +11 melee (2d6+5)",
+        "fullAttackText": "2 slams +11 melee (2d6+5)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "slam",
+          "attackBonus": 11,
+          "damageText": "2d6+5"
+        },
+        "fullAttack": {
+          "count": 2,
+          "name": "slams",
+          "attackBonus": 11,
+          "damageText": "2d6+5"
+        },
+        "attackAlternatives": false,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 10,
+        "reachFt": 10,
+        "spaceReachNote": null,
+        "specialAttackNames": [
+          "Improved grab",
+          "constrict 2d6+7"
+        ],
+        "specialQualityNames": [
+          "Darkvision 60 ft.",
+          "immunity to electricity",
+          "low-light vision",
+          "plant traits",
+          "resistance to fire 10"
+        ],
+        "fort": 9,
+        "ref": 2,
+        "will": 4,
+        "abilityScores": {
+          "str": 21,
+          "dex": 10,
+          "con": 17,
+          "int": 7,
+          "wis": 10,
+          "cha": 9
+        },
+        "skillsText": "Hide +3*, Listen +8, Move Silently +8",
+        "featsText": "Iron Will, Power Attack, Weapon Focus (slam)",
+        "environment": "Temperate marshes",
+        "organization": "Solitary",
+        "challengeRating": 6,
+        "challengeRatingText": "6",
+        "treasure": "1/10th coins; 50% goods; 50% items",
+        "alignmentText": "Usually neutral",
+        "advancementText": "9–12 HD (Large); 13–24 HD (Huge)",
+        "levelAdjustment": "+6",
+        "spellResistance": null,
+        "damageReduction": null,
+        "energyResistance": {
+          "fire": 10
+        },
+        "immunities": [
+          "electricity"
+        ],
+        "vulnerabilities": []
       }
     },
     "feySharedTraits": {
@@ -364594,6 +365170,241 @@
         "corePath": "/effects/spellEffectsBySpellId/storm-of-vengeance/0",
         "sourcePath": "/effects/spellEffectsBySpellId/storm-of-vengeance/0/source"
       },
+      "effects.spellEffectsBySpellId/gate/gate:1": {
+        "title": "Gate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/gate/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1": {
+        "title": "Planar binding lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/trap": {
+        "title": "Trap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/trap"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/call": {
+        "title": "Call",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/call"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/call/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/call/save"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/escape"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/service": {
+        "title": "Service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/service"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/service/casterCheckBonus": {
+        "title": "Caster check bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/service/casterCheckBonus"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-lesser/planar-binding-lesser:1/service/openEndedTask": {
+        "title": "Open ended task",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-lesser/0/service/openEndedTask"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1": {
+        "title": "Planar binding:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-binding/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/trap": {
+        "title": "Trap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/trap"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/call": {
+        "title": "Call",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/call"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/call/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/call/save"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/escape"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/service": {
+        "title": "Service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/service"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/service/casterCheckBonus": {
+        "title": "Caster check bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/service/casterCheckBonus"
+      },
+      "effects.spellEffectsBySpellId/planar-binding/planar-binding:1/service/openEndedTask": {
+        "title": "Open ended task",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding/0/service/openEndedTask"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1": {
+        "title": "Planar binding greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/trap": {
+        "title": "Trap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/trap"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/call": {
+        "title": "Call",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/call"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/call/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/call/save"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/escape"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/service": {
+        "title": "Service",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/service"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/service/casterCheckBonus": {
+        "title": "Caster check bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/service/casterCheckBonus"
+      },
+      "effects.spellEffectsBySpellId/planar-binding-greater/planar-binding-greater:1/service/openEndedTask": {
+        "title": "Open ended task",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-binding-greater/0/service/openEndedTask"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-lesser/planar-ally-lesser:1": {
+        "title": "Planar ally lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-ally-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-lesser/planar-ally-lesser:1/calledCreatures": {
+        "title": "Called creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-lesser/0/calledCreatures"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-lesser/planar-ally-lesser:1/payment": {
+        "title": "Payment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-lesser/0/payment"
+      },
+      "effects.spellEffectsBySpellId/planar-ally/planar-ally:1": {
+        "title": "Planar ally:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-ally/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-ally/planar-ally:1/calledCreatures": {
+        "title": "Called creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally/0/calledCreatures"
+      },
+      "effects.spellEffectsBySpellId/planar-ally/planar-ally:1/payment": {
+        "title": "Payment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally/0/payment"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-greater/planar-ally-greater:1": {
+        "title": "Planar ally greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/planar-ally-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-greater/planar-ally-greater:1/calledCreatures": {
+        "title": "Called creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-greater/0/calledCreatures"
+      },
+      "effects.spellEffectsBySpellId/planar-ally-greater/planar-ally-greater:1/payment": {
+        "title": "Payment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/planar-ally-greater/0/payment"
+      },
+      "effects.spellEffectsBySpellId/phantom-steed/phantom-steed:1": {
+        "title": "Phantom steed:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phantom-steed/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/phantom-steed/0/source"
+      },
+      "effects.spellEffectsBySpellId/phantom-steed/phantom-steed:1/hitPoints": {
+        "title": "Hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phantom-steed/0/hitPoints"
+      },
+      "effects.spellEffectsBySpellId/phantom-steed/phantom-steed:1/carriesRidersWeightPlus": {
+        "title": "Carries riders weight plus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phantom-steed/0/carriesRidersWeightPlus"
+      },
+      "effects.spellEffectsBySpellId/phantom-steed/phantom-steed:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/phantom-steed/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shambler/shambler:1": {
+        "title": "Shambler:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shambler/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shambler/0/source"
+      },
+      "effects.spellEffectsBySpellId/shambler/shambler:1/hitDiceOverride": {
+        "title": "Hit dice override",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shambler/0/hitDiceOverride"
+      },
+      "effects.spellEffectsBySpellId/shambler/shambler:1/placement": {
+        "title": "Placement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shambler/0/placement"
+      },
+      "effects.spellEffectsBySpellId/shambler/shambler:1/durations": {
+        "title": "Durations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shambler/0/durations"
+      },
+      "effects.spellEffectsBySpellId/unseen-servant/unseen-servant:1": {
+        "title": "Unseen servant:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unseen-servant/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/unseen-servant/0/source"
+      },
+      "effects.spellEffectsBySpellId/unseen-servant/unseen-servant:1/dissipatesIfItTakesDamage": {
+        "title": "Dissipates if it takes damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unseen-servant/0/dissipatesIfItTakesDamage"
+      },
+      "effects.spellEffectsBySpellId/unseen-servant/unseen-servant:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/unseen-servant/0/duration"
+      },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",
         "kind": "reference",
@@ -417136,6 +417947,32 @@
         "title": "Energy resistance",
         "kind": "reference",
         "corePath": "/companions/animalsById/huge-shark/energyResistance"
+      },
+      "companions.animalsById/shambling-mound": {
+        "title": "Shambling Mound",
+        "kind": "reference",
+        "corePath": "/companions/animalsById/shambling-mound",
+        "sourcePath": "/companions/animalsById/shambling-mound/source"
+      },
+      "companions.animalsById/shambling-mound/meleeAttack": {
+        "title": "slam",
+        "kind": "reference",
+        "corePath": "/companions/animalsById/shambling-mound/meleeAttack"
+      },
+      "companions.animalsById/shambling-mound/fullAttack": {
+        "title": "slams",
+        "kind": "reference",
+        "corePath": "/companions/animalsById/shambling-mound/fullAttack"
+      },
+      "companions.animalsById/shambling-mound/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/animalsById/shambling-mound/abilityScores"
+      },
+      "companions.animalsById/shambling-mound/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/animalsById/shambling-mound/energyResistance"
       },
       "companions.feySharedTraits": {
         "title": "Companions.fey shared traits",

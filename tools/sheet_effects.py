@@ -307,6 +307,59 @@ def equipment_enhancement_total(effects, instance_id, kinds):
     return best
 
 
+
+def _planar_binding_rules():
+    """The shared trap-and-service machinery of the planar binding family
+    (the tiers differ only in their Hit Dice maximum). Canon: SPELLBOOK.txt."""
+    return dict(
+        trap=dict(requiresAMagicCircleSpellFocusedInwardWithinRange=True,
+                  creatureKindMustBeKnownAndStated=True,
+                  specificIndividualRequiresItsProperName=True),
+        call=dict(save=dict(type='will', negates=True, onSaved='the creature resists the spell'),
+                 spellResistanceDoesNotPreventTheCall=True,
+                 drawnToTheTrapOnFailedSave=True),
+        escape=dict(eachMethodOncePerDay=True,
+                    spellResistancePittedAgainstCasterLevelCheck=True,
+                    dimensionalTravel=True,
+                    charismaCheckDc='15 + 1/2 caster level + Cha modifier',
+                    dimensionalAnchorPreventsDimensionalTravelEscape=True,
+                    aCallingDiagramMakesTheTrapMoreSecure=True,
+                    ifItBreaksLooseItCanFleeOrAttack=True),
+        service=dict(compelByDescribingServiceAndOfferingReward=True,
+                     opposedCharismaChecks=True,
+                     casterCheckBonus=dict(minimum=0, maximum=6,
+                                           note='assigned by the nature of the service and the reward'),
+                     creatureWinsAndRefusesOnWinningTheOpposedCheck=True,
+                     newOffersAndBribesCanBeMadeOrReofferedEveryHours=24,
+                     impossibleDemandsAreNeverAgreedTo=True,
+                     natural1OnTheCharismaCheckBreaksFree=True,
+                     completedServiceSendsTheCreatureBackInstantly=True,
+                     theCreatureMightLaterSeekRevenge=True,
+                     openEndedTask=dict(maximumDurationDaysPerCasterLevel=1,
+                                        creatureGainsAnImmediateChanceToBreakFree=True)))
+
+
+def _planar_ally_rules():
+    """The shared deity-sent bargain machinery of the planar ally family.
+    Canon: SPELLBOOK.txt."""
+    return dict(
+        deitySendsAnElementalOrOutsiderOfTheDeitysChoice=True,
+        paymentSchedule=[
+            dict(taskUpTo='1 minute per caster level', paymentPerHitDiceGp=100),
+            dict(taskUpTo='1 hour per caster level', paymentPerHitDiceGp=500),
+            dict(taskUpTo='one day per caster level', paymentPerHitDiceGp=1000)],
+        payment=dict(mustBeMadeBeforeTheCreatureAgreesToServe=True,
+                     nonhazardousTaskRequiresHalf=True,
+                     especiallyHazardousTaskMayRequireAGreaterGift=True,
+                     suicidalTasksAreGenerallyRefused=True,
+                     ethosAlignedTasksMayHalveOrWaivePayment=True),
+        bargainingTakesAtLeastOneRoundActionsBeginTheRoundAfterArrival=True,
+        mustBeAbleToCommunicateToBargain=True,
+        calledCreatureActuallyDiesWhenKilledUnlikeASummonedCreature=True,
+        atTaskEndTheCreatureReturnsHomeAfterReportingBack=True,
+        spellTakesTheCalledCreaturesAlignmentType=True)
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -1574,6 +1627,119 @@ def catalogs(spells, feats, skills):
                 spellDisruptionDc='the storm\u2019s save DC + the level of the spell '
                                   'the caster is trying to cast'))])],
         duration=False)
+    # The Conjuration (Calling) family: extraplanar beings arrive for real
+    # (a called creature dies when killed), on bargains the prose prices
+    # itself. Gate works two modes; the binding trio traps for service; the
+    # ally trio buys the deity's own vassals. None of them summon from a
+    # registry list — the called being is named, sent, or bargained for — so
+    # they are their own operations, not summon-creature rows.
+    # Canon: SPELLBOOK.txt.
+    spell('gate', [dict(
+        operation='gate', applicationMode='adjudicate',
+        modes=[
+            dict(mode='planar-travel', isCreationEffect=True,
+                 openingDiameterFt=dict(minimum=5, maximum=20, casterChooses=True),
+                 twoDimensionalWindowWithFrontAndBack=True,
+                 travelInEitherDirection=True,
+                 opensPreciselyWhereDesired=True,
+                 likePlaneShiftExceptTheOpeningPoint=True,
+                 cannotOpenToTheSamePlane=True,
+                 planarRulersCanPreventOpeningInTheirPresenceOrDemesne=True,
+                 heldOpenOnlyWhileConcentrating=True),
+            dict(mode='calling', isCallingEffect=True, xpCost=1000,
+                 pullsNamedBeingOrKindThroughWillingOrUnwilling=True,
+                 deitiesAndUniqueBeingsNotCompelled=True,
+                 severalCreaturesControlledWhileHdTotalAtMostCasterLevel=True,
+                 singleCreatureControlledWhileHdAtMostTwiceCasterLevel=True,
+                 deitiesAndUniqueBeingsNeverControlled=True,
+                 uncontrolledBeingActsAsItPleasesAndMayReturnHomeAnytime=True,
+                 immediateTasksWithinOneRoundPerCasterLevelCostNothing=True,
+                 longerServicesRequireAFairTrade=dict(
+                     seeLesserPlanarAllyForAppropriateRewards=True,
+                     failureToFulfillThePromiseSubjectsYouToTheCreatureOrItsLiege=True))],
+        spellTakesTheCalledCreaturesAlignmentType=True)], duration=False)
+    spell('planar-binding-lesser', [dict(
+        operation='planar-binding', applicationMode='adjudicate',
+        hitDiceMaximum=6, **_planar_binding_rules())], duration=False)
+    spell('planar-binding', [dict(
+        operation='planar-binding', applicationMode='adjudicate',
+        hitDiceMaximum=12, **_planar_binding_rules())], duration=False)
+    spell('planar-binding-greater', [dict(
+        operation='planar-binding', applicationMode='adjudicate',
+        hitDiceMaximum=18, **_planar_binding_rules())], duration=False)
+    spell('planar-ally-lesser', [dict(
+        operation='planar-ally', applicationMode='adjudicate',
+        hitDiceMaximum=6, calledCreatures=dict(singleCreatureOnly=True),
+        xpCost=100, **_planar_ally_rules())], duration=False)
+    spell('planar-ally', [dict(
+        operation='planar-ally', applicationMode='adjudicate',
+        hitDiceMaximum=12, calledCreatures=dict(
+            singleCreatureOnly=False,
+            upToTwoCreaturesOfTheSameKindWhileHdTotalAtMostHitDiceMaximum=True),
+        xpCost=250, **_planar_ally_rules())], duration=False)
+    spell('planar-ally-greater', [dict(
+        operation='planar-ally', applicationMode='adjudicate',
+        hitDiceMaximum=18, calledCreatures=dict(
+            singleCreatureOnly=False,
+            upToThreeCreaturesOfTheSameKindWhileHdTotalAtMostHitDiceMaximum=True),
+        xpCost=500, **_planar_ally_rules())], duration=False)
+    # The Creation neighbors: the quasi-real mount, the plant summons of the
+    # freshly transcribed mound, and the mindless force servant. Phantom
+    # steed keeps its derived duration (1 hour/level); shambler rides the
+    # summon-creature operation against animalsById with the spell's own
+    # 11-HD override recorded; unseen servant is its own force-object
+    # operation. Canon: SPELLBOOK.txt.
+    spell('phantom-steed', [dict(
+        operation='phantom-steed', applicationMode='adjudicate',
+        creature='one Large, quasi-real, horselike creature',
+        rideableOnlyByCreatorOrTheNamedRider=True,
+        doesNotFight=True,
+        animalsShunItAndRefuseToAttackIt=True,
+        armorClass=18, armorClassComponents='-1 size, +4 natural armor, +5 Dex',
+        hitPoints=dict(base=7, perCasterLevel=1, disappearsAtZero=True),
+        speedFtPerCasterLevel=20, maximumSpeedFt=240,
+        carriesRidersWeightPlus=dict(perCasterLevelPounds=10),
+        powersByCasterLevel=[
+            dict(atCasterLevel=8, power='rides over sandy, muddy, or swampy ground '
+                                       'without difficulty or decrease in speed'),
+            dict(atCasterLevel=10, power='water walk at will (as the spell, no action '
+                                         'required to activate)'),
+            dict(atCasterLevel=12, power='air walk at will (as the spell, no action '
+                                         'required to activate) for up to 1 round at a '
+                                         'time, after which it falls to the ground'),
+            dict(atCasterLevel=14, power='flies at its speed (average maneuverability)')],
+        powersIncludeLowerCasterLevelsAbilities=True)])
+    spell('shambler', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoices=[dict(registry='animalsById', creatureId='shambling-mound')],
+        countDice='1d4+2',
+        hitDiceOverride=dict(hitDice=11,
+                             hitPointsFormula='11d8+33',
+                             derivation='the spell summons 11-HD mounds; the block advances '
+                                        '9-12 HD (Large) with Constitution +3 per HD'),
+        placement=dict(noTwoMoreThanFtApart=30),
+        willinglyAidInCombatMissionOrAsBodyguards=True,
+        dismissible=True,
+        durations=dict(combatMissionOrBodyguardDays=7,
+                       guardDutyOnlyMonths=7,
+                       guardDutyRestriction='can only be ordered to guard a specific site or '
+                                            'location, and cannot move outside the spell\u2019s '
+                                            'range measured from the point where each first appeared'),
+        fireResistanceOnlyIfTerrainIsRainyMarshyOrDamp=True)], duration=False)
+    spell('unseen-servant', [dict(
+        operation='unseen-servant', applicationMode='adjudicate',
+        creature='an invisible, mindless, shapeless force',
+        oneActivityAtATimeRepeatingWhileYouRemainInRange=True,
+        opensOnlyNormalDoorsDrawersLids=True,
+        effectiveStrength=2,
+        canLiftPounds=20, canDragPounds=100,
+        canTriggerTrapsButOnlyTwentyPoundsOfForce=True,
+        noTaskRequiringSkillCheckDcAbove=10,
+        noTaskRequiringChecksOnSkillsUnusableUntrained=True,
+        speedFt=15,
+        cannotAttackInAnyWayNeverAllowedAnAttackRoll=True,
+        dissipatesIfItTakesDamage=dict(pointsFromAreaAttacks=6, getsNoSaves=True),
+        ceasesToExistIfSentBeyondRangeMeasuredFromCurrentPosition=True)])
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor
