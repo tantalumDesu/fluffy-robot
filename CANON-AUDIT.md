@@ -3264,3 +3264,23 @@ dispelled, lost if the hand is destroyed), 4th-level-or-lower touch delivery at 
 from your direction and cannot flank, incorporeal with improved evasion, your save bonuses, AC
 22+ with Int-as-Dex, 1-4 hp. Vampiric touch: 1d6 per two caster levels (max 10d6), temporary
 hit points equal to damage dealt, capped at the subject's current hp +10, gone after 1 hour.
+
+#### Necromancy slice 2: the death-dealers (2026-12-05)
+
+Ten spells. Blight: the single-plant wither with the creature/non-creature split (1d6/level max
+15d6 with Fort half against plant creatures; a non-creature plant gets no save and dies, and
+the soil is untouched). Circle of death: the HD-budget instant kill — 1d4 HD per caster level
+(max 20d4), fewest-HD first then closest, the 9-HD ceiling, and wasted Hit Dice (crushed black
+pearl, 500 gp). Death knell: the dying creature's life force harvested for 1d8 temporary hit
+points, +2 Strength, and +1 effective caster level (no additional spell access) for 10 minutes
+per HD of the subject. Destruction: the slay-and-consume (equipment spared) whose failed save
+can only be reversed by true resurrection, a carefully worded wish followed by resurrection, or
+miracle; the successful save's 10d6 fallback. The negative-level ray pair on one helper:
+enervation's 1d4 short-lived levels (no save, they never last long enough to drain
+permanently) versus energy drain's 2d4 (they last longer — no save to gain, but 24 hours later
+a Fort save per level whose failure permanently drains a character level; both rays pay
+undead-struck temporary hit points, 1d4×5 and 2d4×5 for 1 hour). Finger of death and slay
+living: the death-touch pair whose successful saves deal 3d6 +1/level (finger caps the bonus
+at +25). Horrid wilting: 1d6/level (max 20d6), upgraded to 1d8/level (max 20d8) against water
+elementals and plant creatures. Wail of the banshee: the scream that kills one living creature
+per level in a 40-foot spread, closest first, yourself excepted.

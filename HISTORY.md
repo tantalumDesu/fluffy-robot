@@ -1122,3 +1122,15 @@ flat or programmatically (pformat body already closes `}]`, so the spell-call ta
 now the standard for wide rows: build the dict in Python, format, append `)`.
 `tools/test_necromancy_command.py` (10 tests, one first-run fix — `corpseOrSkeleton` typo read
 from baked JSON). Suite 1642 OK. Gate 0.
+
+## Necromancy slice 2: death-dealers (2026-12-05)
+
+Ten spells, built entirely by generator (dicts in Python → pformat into sheet_effects.py) —
+enervation/energy-drain share a `negative_level_ray(levels_dice, undead_temp_multiplier)`
+helper. Process notes: the generator itself needed the full discipline loop (KWPRE scan
+caught `if=`, `as=`, `from=`, `for=`, `with=`, `except=` in the generator source; the
+depth-scan-over-each-append diagnostic caught three chain imbalances at once), and the
+first-run test caught finger-of-death's `target=` field being overwritten by spell() →
+renamed `theTarget=` (the standing caveat, now with a pformatted-source wrinkle: the
+replacement string is `'target': {...}` not `target=dict(...)`). All 10 rows instantaneous →
+registry auto-derivation. `tools/test_necromancy_death.py` (12 tests). Suite 1654 OK. Gate 0.

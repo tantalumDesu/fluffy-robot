@@ -196134,6 +196134,624 @@
           }
         }
       ],
+      "blight": [
+        {
+          "operation": "blight",
+          "applicationMode": "adjudicate",
+          "withers": {
+            "aSinglePlant": {
+              "ofAnySize": true
+            }
+          },
+          "affectedPlantCreature": {
+            "damage": {
+              "dicePerCasterLevel": "1d6",
+              "maximumDice": "15d6"
+            },
+            "may": {
+              "attempt": {
+                "aFortitude": {
+                  "savingThrow": {
+                    "forHalfDamage": true
+                  }
+                }
+              }
+            }
+          },
+          "plantThatIsntACreature": {
+            "receives": {
+              "noSave": true
+            },
+            "immediately": {
+              "withersAndDies": true
+            }
+          },
+          "noEffectOn": {
+            "theSoil": true,
+            "surroundingPlantLife": true
+          },
+          "saveType": "fortitude",
+          "saveMode": "half",
+          "savingThrowSeeTextNote": "see text: a plant that is not a creature gets no save and dies",
+          "spellResistance": true,
+          "id": "blight:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blight"
+          }
+        }
+      ],
+      "circle-of-death": [
+        {
+          "operation": "circle-of-death",
+          "applicationMode": "adjudicate",
+          "snuffsOut": {
+            "theLifeForce": {
+              "ofLivingCreatures": {
+                "killingThemInstantly": true
+              }
+            }
+          },
+          "slays": {
+            "hdWorth": "1d4 per caster level",
+            "maximumDice": "20d4",
+            "of": "living creatures"
+          },
+          "affectedFirst": {
+            "fewestHD": true,
+            "amongEqual": {
+              "closestTo": {
+                "theBursts": {
+                  "pointOfOrigin": true
+                }
+              }
+            }
+          },
+          "noCreatureOf": {
+            "hdOrMore": 9,
+            "canBeAffected": true
+          },
+          "insufficientHD": {
+            "areWasted": true
+          },
+          "material": "the powder of a crushed black pearl with a minimum value of 500 gp",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "circle-of-death:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Circle of Death"
+          }
+        }
+      ],
+      "death-knell": [
+        {
+          "operation": "death-knell",
+          "applicationMode": "adjudicate",
+          "drawsForth": {
+            "theEbbing": {
+              "lifeForce": {
+                "of": {
+                  "aCreature": true
+                }
+              }
+            },
+            "to": {
+              "fuel": {
+                "yourOwnPower": true
+              }
+            }
+          },
+          "touch": {
+            "aLivingCreature": {
+              "thatHas": {
+                "fewerHpThan": -1
+              }
+            }
+          },
+          "onFailedSave": {
+            "theSubject": {
+              "dies": true
+            },
+            "youGain": {
+              "temporaryHitPoints": {
+                "dice": "1d8"
+              },
+              "strengthBonus": 2,
+              "effectiveCasterLevel": {
+                "increase": 1,
+                "improves": {
+                  "spellEffects": {
+                    "dependentOn": {
+                      "casterLevel": true
+                    }
+                  }
+                }
+              },
+              "doesNot": {
+                "grantAccess": {
+                  "toMoreSpells": true
+                }
+              }
+            },
+            "lastFor": "10 minutes per HD of the subject creature"
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "death-knell:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Death Knell"
+          }
+        }
+      ],
+      "destruction": [
+        {
+          "operation": "destruction",
+          "applicationMode": "adjudicate",
+          "instantlySlays": {
+            "theSubject": true
+          },
+          "consumes": {
+            "itsRemains": {
+              "utterly": true
+            },
+            "butNot": {
+              "itsEquipmentAndPossessions": true
+            }
+          },
+          "onSuccessfulSave": {
+            "insteadTakes": {
+              "damage": {
+                "dice": "10d6"
+              }
+            }
+          },
+          "lifeRestorableOnlyBy": [
+            "true resurrection",
+            "a carefully worded wish spell followed by resurrection",
+            "miracle"
+          ],
+          "focus": "a special holy (or unholy) symbol of silver marked with verses of anathema (cost 500 gp)",
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "spellResistance": true,
+          "id": "destruction:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Destruction"
+          }
+        }
+      ],
+      "enervation": [
+        {
+          "operation": "negative-level-ray",
+          "applicationMode": "adjudicate",
+          "releases": {
+            "aBlackRay": {
+              "ofCrackling": {
+                "negativeEnergy": {
+                  "suppresses": {
+                    "theLifeForce": {
+                      "ofAnyLivingCreature": {
+                        "itStrikes": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "requires": {
+            "aSuccessful": {
+              "ranged": {
+                "touchAttack": true
+              }
+            }
+          },
+          "subjectGains": {
+            "negativeLevels": "1d4"
+          },
+          "dies": {
+            "when": {
+              "theSubject": {
+                "hasAtLeastAsManyNegativeLevels": {
+                  "versus": {
+                    "itsHD": true
+                  }
+                }
+              }
+            }
+          },
+          "eachNegativeLevel": {
+            "penalty": -1,
+            "on": [
+              "attack rolls",
+              "saving throws",
+              "skill checks",
+              "ability checks",
+              "effective level"
+            ],
+            "spellcaster": {
+              "losesOneSpellOrSlot": {
+                "off": {
+                  "theirHighest": {
+                    "availableLevel": true
+                  }
+                }
+              }
+            },
+            "stack": true
+          },
+          "subjectSurvives": {
+            "regainsLostLevels": {
+              "after": {
+                "hoursEqual": {
+                  "yourCasterLevel": {
+                    "maximum": 15
+                  }
+                }
+              }
+            }
+          },
+          "undeadStruck": {
+            "gains": {
+              "temporaryHitPoints": "1d4x5",
+              "duration": "1 hour"
+            }
+          },
+          "negativeLevelsDontLastLongEnough": {
+            "toPermanentlyDrain": {
+              "theVictimsLevels": true
+            }
+          },
+          "noSavingThrow": true,
+          "id": "enervation:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Enervation"
+          }
+        }
+      ],
+      "energy-drain": [
+        {
+          "operation": "negative-level-ray",
+          "applicationMode": "adjudicate",
+          "releases": {
+            "aBlackRay": {
+              "ofCrackling": {
+                "negativeEnergy": {
+                  "suppresses": {
+                    "theLifeForce": {
+                      "ofAnyLivingCreature": {
+                        "itStrikes": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "requires": {
+            "aSuccessful": {
+              "ranged": {
+                "touchAttack": true
+              }
+            }
+          },
+          "subjectGains": {
+            "negativeLevels": "2d4"
+          },
+          "dies": {
+            "when": {
+              "theSubject": {
+                "hasAtLeastAsManyNegativeLevels": {
+                  "versus": {
+                    "itsHD": true
+                  }
+                }
+              }
+            }
+          },
+          "eachNegativeLevel": {
+            "penalty": -1,
+            "on": [
+              "attack rolls",
+              "saving throws",
+              "skill checks",
+              "ability checks",
+              "effective level"
+            ],
+            "spellcaster": {
+              "losesOneSpellOrSlot": {
+                "off": {
+                  "theirHighest": {
+                    "availableLevel": true
+                  }
+                }
+              }
+            },
+            "stack": true
+          },
+          "subjectSurvives": {
+            "regainsLostLevels": {
+              "after": {
+                "hoursEqual": {
+                  "yourCasterLevel": {
+                    "maximum": 15
+                  }
+                }
+              }
+            }
+          },
+          "undeadStruck": {
+            "gains": {
+              "temporaryHitPoints": "2d4x5",
+              "duration": "1 hour"
+            }
+          },
+          "negativeLevels": {
+            "lastLonger": true
+          },
+          "savingThrow": {
+            "noneToAvoidGaining": {
+              "theNegativeLevels": true
+            },
+            "each": {
+              "after": "24 hours",
+              "aFortitude": {
+                "save": {
+                  "dcEquals": {
+                    "theEnergyDrain": {
+                      "spellsSaveDc": true
+                    }
+                  }
+                }
+              },
+              "success": {
+                "thatNegativeLevel": {
+                  "isRemoved": true
+                }
+              },
+              "fail": {
+                "theNegativeLevel": {
+                  "alsoGoesAway": true
+                },
+                "oneOfTheSubjects": {
+                  "characterLevels": {
+                    "permanentlyDrained": true
+                  }
+                }
+              }
+            }
+          },
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "savingThrowSeeTextNote": "see text: no save to gain the levels; 24 hours later a Fort save per negative level",
+          "id": "energy-drain:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Energy Drain"
+          }
+        }
+      ],
+      "finger-of-death": [
+        {
+          "operation": "finger-of-death",
+          "applicationMode": "adjudicate",
+          "slays": {
+            "anyOneLivingCreature": {
+              "withinRange": true
+            }
+          },
+          "theTarget": {
+            "entitledTo": {
+              "aFortitude": {
+                "savingThrow": {
+                  "toSurvive": {
+                    "theAttack": true
+                  }
+                }
+              }
+            }
+          },
+          "onSuccessfulSave": {
+            "insteadTakes": {
+              "damage": {
+                "dice": "3d6",
+                "plusPerCasterLevel": 1,
+                "maximumPlus": 25
+              }
+            }
+          },
+          "subjectMight": {
+            "dieFromDamage": {
+              "evenIf": {
+                "itSucceeds": {
+                  "onItsSavingThrow": true
+                }
+              }
+            }
+          },
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "spellResistance": true,
+          "id": "finger-of-death:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Finger of Death"
+          }
+        }
+      ],
+      "horrid-wilting": [
+        {
+          "operation": "horrid-wilting",
+          "applicationMode": "adjudicate",
+          "evaporates": {
+            "moisture": {
+              "outOf": {
+                "theBodyOf": {
+                  "eachSubjectLivingCreature": true
+                }
+              }
+            }
+          },
+          "damage": {
+            "dicePerCasterLevel": "1d6",
+            "maximumDice": "20d6"
+          },
+          "especiallyDevastatingTo": {
+            "take": {
+              "dicePerCasterLevel": "1d8",
+              "maximumDice": "20d8"
+            },
+            "creatures": [
+              "water elementals",
+              "plant creatures"
+            ]
+          },
+          "arcaneMaterial": "a bit of sponge",
+          "targetRange": "living creatures, no two of which can be more than 60 ft. apart",
+          "saveType": "fortitude",
+          "saveMode": "half",
+          "spellResistance": true,
+          "id": "horrid-wilting:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Horrid Wilting"
+          }
+        }
+      ],
+      "slay-living": [
+        {
+          "operation": "slay-living",
+          "applicationMode": "adjudicate",
+          "slays": {
+            "anyOneLivingCreature": true
+          },
+          "requires": {
+            "aSuccessful": {
+              "melee": {
+                "touchAttack": {
+                  "toTouch": {
+                    "theSubject": true
+                  }
+                }
+              }
+            }
+          },
+          "avoidsDeath": {
+            "via": {
+              "aSuccessful": {
+                "fortitude": {
+                  "save": true
+                }
+              }
+            }
+          },
+          "onSuccessfulSave": {
+            "insteadTakes": {
+              "damage": {
+                "dice": "3d6",
+                "plusPerCasterLevel": 1
+              }
+            }
+          },
+          "saveType": "fortitude",
+          "saveMode": "partial",
+          "spellResistance": true,
+          "id": "slay-living:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Slay Living"
+          }
+        }
+      ],
+      "wail-of-the-banshee": [
+        {
+          "operation": "wail-of-the-banshee",
+          "applicationMode": "adjudicate",
+          "emit": {
+            "aTerribleScream": {
+              "kills": {
+                "creaturesThatHear": {
+                  "it": {
+                    "excluding": {
+                      "forYourself": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "affectedFirst": {
+            "closestTo": {
+              "thePointOfOrigin": true
+            }
+          },
+          "targetRange": "one living creature/level within a 40-ft.-radius spread",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "wail-of-the-banshee:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wail of the Banshee"
+          }
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -248520,7 +249138,7 @@
                 "line": 212
               },
               "spellId": "enervation",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "waves-of-fatigue": {
               "name": "Waves of fatigue",
@@ -248540,7 +249158,7 @@
                 "line": 214
               },
               "spellId": "circle-of-death",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -394115,6 +394733,926 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/command-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1": {
+        "title": "Blight:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blight/0/source"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/withers": {
+        "title": "Withers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/withers"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/withers/aSinglePlant": {
+        "title": "A single plant",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/withers/aSinglePlant"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature": {
+        "title": "Affected plant creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature/damage"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature/may": {
+        "title": "May",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature/may"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature/may/attempt": {
+        "title": "Attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature/may/attempt"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature/may/attempt/aFortitude": {
+        "title": "A fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature/may/attempt/aFortitude"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/affectedPlantCreature/may/attempt/aFortitude/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/affectedPlantCreature/may/attempt/aFortitude/savingThrow"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/plantThatIsntACreature": {
+        "title": "Plant that isnt acreature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/plantThatIsntACreature"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/plantThatIsntACreature/receives": {
+        "title": "Receives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/plantThatIsntACreature/receives"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/plantThatIsntACreature/immediately": {
+        "title": "Immediately",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/plantThatIsntACreature/immediately"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/noEffectOn": {
+        "title": "No effect on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/noEffectOn"
+      },
+      "effects.spellEffectsBySpellId/blight/blight:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blight/0/duration"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1": {
+        "title": "Circle of death:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/circle-of-death/0/source"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/snuffsOut": {
+        "title": "Snuffs out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/snuffsOut"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/snuffsOut/theLifeForce": {
+        "title": "The life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/snuffsOut/theLifeForce"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/snuffsOut/theLifeForce/ofLivingCreatures": {
+        "title": "Of living creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/snuffsOut/theLifeForce/ofLivingCreatures"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/slays": {
+        "title": "Slays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/slays"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/affectedFirst": {
+        "title": "Affected first",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/affectedFirst"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/affectedFirst/amongEqual": {
+        "title": "Among equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/affectedFirst/amongEqual"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/affectedFirst/amongEqual/closestTo": {
+        "title": "Closest to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/affectedFirst/amongEqual/closestTo"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/affectedFirst/amongEqual/closestTo/theBursts": {
+        "title": "The bursts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/affectedFirst/amongEqual/closestTo/theBursts"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/noCreatureOf": {
+        "title": "No creature of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/noCreatureOf"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/insufficientHD": {
+        "title": "Insufficient hd",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/insufficientHD"
+      },
+      "effects.spellEffectsBySpellId/circle-of-death/circle-of-death:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/circle-of-death/0/duration"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1": {
+        "title": "Death knell:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/death-knell/0/source"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth": {
+        "title": "Draws forth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth/theEbbing": {
+        "title": "The ebbing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth/theEbbing"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth/theEbbing/lifeForce": {
+        "title": "Life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth/theEbbing/lifeForce"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth/theEbbing/lifeForce/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth/theEbbing/lifeForce/of"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth/to"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/drawsForth/to/fuel": {
+        "title": "Fuel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/drawsForth/to/fuel"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/touch": {
+        "title": "Touch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/touch"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/touch/aLivingCreature": {
+        "title": "A living creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/touch/aLivingCreature"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/touch/aLivingCreature/thatHas": {
+        "title": "That has",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/touch/aLivingCreature/thatHas"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave": {
+        "title": "On failed save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/theSubject"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain": {
+        "title": "You gain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/temporaryHitPoints": {
+        "title": "Temporary hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/temporaryHitPoints"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/effectiveCasterLevel": {
+        "title": "Effective caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/effectiveCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/effectiveCasterLevel/improves": {
+        "title": "Improves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/effectiveCasterLevel/improves"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/effectiveCasterLevel/improves/spellEffects": {
+        "title": "Spell effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/effectiveCasterLevel/improves/spellEffects"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/effectiveCasterLevel/improves/spellEffects/dependentOn": {
+        "title": "Dependent on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/effectiveCasterLevel/improves/spellEffects/dependentOn"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/doesNot": {
+        "title": "Does not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/doesNot"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/onFailedSave/youGain/doesNot/grantAccess": {
+        "title": "Grant access",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/onFailedSave/youGain/doesNot/grantAccess"
+      },
+      "effects.spellEffectsBySpellId/death-knell/death-knell:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/death-knell/0/duration"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1": {
+        "title": "Destruction:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/destruction/0/source"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/instantlySlays": {
+        "title": "Instantly slays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/instantlySlays"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/consumes": {
+        "title": "Consumes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/consumes"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/consumes/itsRemains": {
+        "title": "Its remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/consumes/itsRemains"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/consumes/butNot": {
+        "title": "But not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/consumes/butNot"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/onSuccessfulSave": {
+        "title": "On successful save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/onSuccessfulSave"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/onSuccessfulSave/insteadTakes": {
+        "title": "Instead takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/onSuccessfulSave/insteadTakes"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/onSuccessfulSave/insteadTakes/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/onSuccessfulSave/insteadTakes/damage"
+      },
+      "effects.spellEffectsBySpellId/destruction/destruction:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/destruction/0/duration"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1": {
+        "title": "Enervation:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/enervation/0/source"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases": {
+        "title": "Releases",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay": {
+        "title": "A black ray",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay/ofCrackling": {
+        "title": "Of crackling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay/ofCrackling"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay/ofCrackling/negativeEnergy": {
+        "title": "Negative energy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay/ofCrackling/negativeEnergy"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses": {
+        "title": "Suppresses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce": {
+        "title": "The life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce/ofAnyLivingCreature": {
+        "title": "Of any living creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce/ofAnyLivingCreature"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/requires"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/requires/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/requires/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/requires/aSuccessful/ranged": {
+        "title": "Ranged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/requires/aSuccessful/ranged"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectGains": {
+        "title": "Subject gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectGains"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/dies": {
+        "title": "Dies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/dies"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/dies/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/dies/when"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/dies/when/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/dies/when/theSubject"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/dies/when/theSubject/hasAtLeastAsManyNegativeLevels": {
+        "title": "Has at least as many negative levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/dies/when/theSubject/hasAtLeastAsManyNegativeLevels"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/dies/when/theSubject/hasAtLeastAsManyNegativeLevels/versus": {
+        "title": "Versus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/dies/when/theSubject/hasAtLeastAsManyNegativeLevels/versus"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/eachNegativeLevel": {
+        "title": "Each negative level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/eachNegativeLevel"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/eachNegativeLevel/spellcaster": {
+        "title": "Spellcaster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/eachNegativeLevel/spellcaster"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot": {
+        "title": "Loses one spell or slot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off": {
+        "title": "Off",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off/theirHighest": {
+        "title": "Their highest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off/theirHighest"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectSurvives": {
+        "title": "Subject survives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectSurvives"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectSurvives/regainsLostLevels": {
+        "title": "Regains lost levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectSurvives/regainsLostLevels"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectSurvives/regainsLostLevels/after": {
+        "title": "After",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectSurvives/regainsLostLevels/after"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectSurvives/regainsLostLevels/after/hoursEqual": {
+        "title": "Hours equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectSurvives/regainsLostLevels/after/hoursEqual"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/subjectSurvives/regainsLostLevels/after/hoursEqual/yourCasterLevel": {
+        "title": "Your caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/subjectSurvives/regainsLostLevels/after/hoursEqual/yourCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/undeadStruck": {
+        "title": "Undead struck",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/undeadStruck"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/undeadStruck/gains": {
+        "title": "Gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/undeadStruck/gains"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/negativeLevelsDontLastLongEnough": {
+        "title": "Negative levels dont last long enough",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/negativeLevelsDontLastLongEnough"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/negativeLevelsDontLastLongEnough/toPermanentlyDrain": {
+        "title": "To permanently drain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/negativeLevelsDontLastLongEnough/toPermanentlyDrain"
+      },
+      "effects.spellEffectsBySpellId/enervation/enervation:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/enervation/0/duration"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1": {
+        "title": "Energy drain:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/energy-drain/0/source"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases": {
+        "title": "Releases",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay": {
+        "title": "A black ray",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay/ofCrackling": {
+        "title": "Of crackling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay/ofCrackling"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay/ofCrackling/negativeEnergy": {
+        "title": "Negative energy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay/ofCrackling/negativeEnergy"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses": {
+        "title": "Suppresses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce": {
+        "title": "The life force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce/ofAnyLivingCreature": {
+        "title": "Of any living creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/releases/aBlackRay/ofCrackling/negativeEnergy/suppresses/theLifeForce/ofAnyLivingCreature"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/requires"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/requires/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/requires/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/requires/aSuccessful/ranged": {
+        "title": "Ranged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/requires/aSuccessful/ranged"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectGains": {
+        "title": "Subject gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectGains"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/dies": {
+        "title": "Dies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/dies"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/dies/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/dies/when"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/dies/when/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/dies/when/theSubject"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/dies/when/theSubject/hasAtLeastAsManyNegativeLevels": {
+        "title": "Has at least as many negative levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/dies/when/theSubject/hasAtLeastAsManyNegativeLevels"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/dies/when/theSubject/hasAtLeastAsManyNegativeLevels/versus": {
+        "title": "Versus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/dies/when/theSubject/hasAtLeastAsManyNegativeLevels/versus"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/eachNegativeLevel": {
+        "title": "Each negative level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/eachNegativeLevel"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/eachNegativeLevel/spellcaster": {
+        "title": "Spellcaster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/eachNegativeLevel/spellcaster"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot": {
+        "title": "Loses one spell or slot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off": {
+        "title": "Off",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off/theirHighest": {
+        "title": "Their highest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/eachNegativeLevel/spellcaster/losesOneSpellOrSlot/off/theirHighest"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectSurvives": {
+        "title": "Subject survives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectSurvives"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectSurvives/regainsLostLevels": {
+        "title": "Regains lost levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectSurvives/regainsLostLevels"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectSurvives/regainsLostLevels/after": {
+        "title": "After",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectSurvives/regainsLostLevels/after"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectSurvives/regainsLostLevels/after/hoursEqual": {
+        "title": "Hours equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectSurvives/regainsLostLevels/after/hoursEqual"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/subjectSurvives/regainsLostLevels/after/hoursEqual/yourCasterLevel": {
+        "title": "Your caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/subjectSurvives/regainsLostLevels/after/hoursEqual/yourCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/undeadStruck": {
+        "title": "Undead struck",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/undeadStruck"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/undeadStruck/gains": {
+        "title": "Gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/undeadStruck/gains"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/negativeLevels": {
+        "title": "Negative levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/negativeLevels"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/noneToAvoidGaining": {
+        "title": "None to avoid gaining",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/noneToAvoidGaining"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each": {
+        "title": "Each",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/aFortitude": {
+        "title": "A fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/aFortitude"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/aFortitude/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/aFortitude/save"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/aFortitude/save/dcEquals": {
+        "title": "Dc equals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/aFortitude/save/dcEquals"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/aFortitude/save/dcEquals/theEnergyDrain": {
+        "title": "The energy drain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/aFortitude/save/dcEquals/theEnergyDrain"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/success": {
+        "title": "Success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/success"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/success/thatNegativeLevel": {
+        "title": "That negative level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/success/thatNegativeLevel"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/fail": {
+        "title": "Fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/fail"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/fail/theNegativeLevel": {
+        "title": "The negative level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/fail/theNegativeLevel"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/fail/oneOfTheSubjects": {
+        "title": "One of the subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/fail/oneOfTheSubjects"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/savingThrow/each/fail/oneOfTheSubjects/characterLevels": {
+        "title": "Character levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/savingThrow/each/fail/oneOfTheSubjects/characterLevels"
+      },
+      "effects.spellEffectsBySpellId/energy-drain/energy-drain:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/energy-drain/0/duration"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1": {
+        "title": "Finger of death:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/finger-of-death/0/source"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/slays": {
+        "title": "Slays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/slays"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/slays/anyOneLivingCreature": {
+        "title": "Any one living creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/slays/anyOneLivingCreature"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/theTarget": {
+        "title": "The target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/theTarget"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/theTarget/entitledTo": {
+        "title": "Entitled to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/theTarget/entitledTo"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/theTarget/entitledTo/aFortitude": {
+        "title": "A fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/theTarget/entitledTo/aFortitude"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/theTarget/entitledTo/aFortitude/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/theTarget/entitledTo/aFortitude/savingThrow"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/theTarget/entitledTo/aFortitude/savingThrow/toSurvive": {
+        "title": "To survive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/theTarget/entitledTo/aFortitude/savingThrow/toSurvive"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/onSuccessfulSave": {
+        "title": "On successful save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/onSuccessfulSave"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/onSuccessfulSave/insteadTakes": {
+        "title": "Instead takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/onSuccessfulSave/insteadTakes"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/onSuccessfulSave/insteadTakes/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/onSuccessfulSave/insteadTakes/damage"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/subjectMight": {
+        "title": "Subject might",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/subjectMight"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/subjectMight/dieFromDamage": {
+        "title": "Die from damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/subjectMight/dieFromDamage"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/subjectMight/dieFromDamage/evenIf": {
+        "title": "Even if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/subjectMight/dieFromDamage/evenIf"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/subjectMight/dieFromDamage/evenIf/itSucceeds": {
+        "title": "It succeeds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/subjectMight/dieFromDamage/evenIf/itSucceeds"
+      },
+      "effects.spellEffectsBySpellId/finger-of-death/finger-of-death:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/finger-of-death/0/duration"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1": {
+        "title": "Horrid wilting:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/source"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/evaporates": {
+        "title": "Evaporates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/evaporates"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/evaporates/moisture": {
+        "title": "Moisture",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/evaporates/moisture"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/evaporates/moisture/outOf": {
+        "title": "Out of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/evaporates/moisture/outOf"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/evaporates/moisture/outOf/theBodyOf": {
+        "title": "The body of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/evaporates/moisture/outOf/theBodyOf"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/damage"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/especiallyDevastatingTo": {
+        "title": "Especially devastating to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/especiallyDevastatingTo"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/especiallyDevastatingTo/take": {
+        "title": "Take",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/especiallyDevastatingTo/take"
+      },
+      "effects.spellEffectsBySpellId/horrid-wilting/horrid-wilting:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/horrid-wilting/0/duration"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1": {
+        "title": "Slay living:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/slay-living/0/source"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/slays": {
+        "title": "Slays",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/slays"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/requires"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/requires/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/requires/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/requires/aSuccessful/melee": {
+        "title": "Melee",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/requires/aSuccessful/melee"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/requires/aSuccessful/melee/touchAttack": {
+        "title": "Touch attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/requires/aSuccessful/melee/touchAttack"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/requires/aSuccessful/melee/touchAttack/toTouch": {
+        "title": "To touch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/requires/aSuccessful/melee/touchAttack/toTouch"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/avoidsDeath": {
+        "title": "Avoids death",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/avoidsDeath"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/avoidsDeath/via": {
+        "title": "Via",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/avoidsDeath/via"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/avoidsDeath/via/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/avoidsDeath/via/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/avoidsDeath/via/aSuccessful/fortitude": {
+        "title": "Fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/avoidsDeath/via/aSuccessful/fortitude"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/onSuccessfulSave": {
+        "title": "On successful save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/onSuccessfulSave"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/onSuccessfulSave/insteadTakes": {
+        "title": "Instead takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/onSuccessfulSave/insteadTakes"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/onSuccessfulSave/insteadTakes/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/onSuccessfulSave/insteadTakes/damage"
+      },
+      "effects.spellEffectsBySpellId/slay-living/slay-living:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slay-living/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1": {
+        "title": "Wail of the banshee:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/source"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit": {
+        "title": "Emit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit/aTerribleScream": {
+        "title": "A terrible scream",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit/aTerribleScream"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit/aTerribleScream/kills": {
+        "title": "Kills",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit/aTerribleScream/kills"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit/aTerribleScream/kills/creaturesThatHear": {
+        "title": "Creatures that hear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit/aTerribleScream/kills/creaturesThatHear"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit/aTerribleScream/kills/creaturesThatHear/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit/aTerribleScream/kills/creaturesThatHear/it"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/emit/aTerribleScream/kills/creaturesThatHear/it/excluding": {
+        "title": "Excluding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/emit/aTerribleScream/kills/creaturesThatHear/it/excluding"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/affectedFirst": {
+        "title": "Affected first",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/affectedFirst"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/affectedFirst/closestTo": {
+        "title": "Closest to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/affectedFirst/closestTo"
+      },
+      "effects.spellEffectsBySpellId/wail-of-the-banshee/wail-of-the-banshee:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wail-of-the-banshee/0/duration"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",
