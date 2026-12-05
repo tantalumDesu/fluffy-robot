@@ -3671,6 +3671,284 @@ def catalogs(spells, feats, skills):
         sourceNote='saving throw and spell resistance are unstated in the '
                    'source (review)')])
 
+    # The plant/wood family: the area-denial ground effects (entangle and the
+    # spike pair, the latter two magic traps), the growth pair with their
+    # mutual counters, the plant-creature control pair, the treant-makers
+    # (liveoak, changestaff), the spell-storage and substance utilities, and
+    # the vermin/fire oddballs. Canon: SPELLBOOK.txt.
+    spell('animate-plants', [dict(
+        operation='animate-plants', applicationMode='adjudicate',
+        animatedPlants=dict(
+            immediatelyAttackYourInitialDesignation=True,
+            fightAsAnAnimatedObjectOfTheAppropriateSizeCategory=True,
+            useTheAnimatedObjectStatistics=True,
+            plantsSmallerThanLargeUsuallyDontHaveHardness=True),
+        capacity=dict(oneLargeOrSmallerPlantPerThreeCasterLevels=True,
+                      hugePlantCountsAsTwo=True,
+                      gargantuanPlantCountsAsFour=True,
+                      colossalPlantCountsAsEight=True),
+        retarget=dict(action='move action', asIfDirectingAnActiveSpell=True),
+        cannot=dict(affectPlantCreatures=True,
+                    affectNonlivingVegetableMaterial=True),
+        entangleUsage=dict(duplicates='entangle',
+                           imbuesAllPlantsInRangeWithMobility=True,
+                           entwineAroundCreaturesInTheArea=True,
+                           spellResistanceDoesNotPreventEntanglement=True,
+                           duration=dict(unit='hour', perCasterLevel=1)))],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('changestaff', [dict(
+        operation='changestaff', applicationMode='adjudicate',
+        staffBecomes=dict(form='a Huge treantlike creature, about 24 feet tall',
+                          looksAndFightsJustLikeATreant=True,
+                          defendsYouAndObeysAnySpokenCommands=True),
+        activation='plant the end of the staff in the ground and speak a '
+                   'special command to conclude the casting of the spell',
+        notATrueTreant=dict(cannotConverseWithActualTreants=True,
+                            cannotControlTrees=True),
+        ifReducedToZeroOrFewerHitPoints=dict(crumblesToPowder=True,
+                                             staffIsDestroyed=True),
+        otherwise=dict(returnsToNormalFormWhenTheDurationExpiresOrIsDismissed=True,
+                       canBeUsedAsTheFocusForAnotherCasting=True,
+                       alwaysAtFullStrengthWhenCreatedDespitePastWounds=True),
+        focus=dict(staffMustBeASoundLimbCutFrom=['ash', 'oak', 'yew'],
+                   preparation='cured, shaped, carved, and polished (a process '
+                               'requiring twenty-eight days)',
+                   noAdventuringOrStrenuousActivityDuringShaping=True))])
+    spell('command-plants', [dict(
+        operation='command-plants', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', spellResistance=True,
+        targetRange='up to 2 HD/level of plant creatures, no two of which can '
+                    'be more than 30 ft. apart',
+        capacity=dict(combinedLevelOrHdDoNotExceedTwiceYourLevel=True),
+        affected=dict(understandYou=True,
+                      perceiveYourWordsAndActionsInTheMostFavorableWay=True,
+                      attitude='friendly',
+                      willNotAttackYouWhileTheSpellLasts=True),
+        orders=dict(anythingItWouldntOrdinarilyDo=dict(
+                        requiresWinningAnOpposedCharismaCheck=True,
+                        retriesAreNotAllowed=True),
+                    neverObeysSuicidalOrObviouslyHarmfulOrders=True,
+                    butMightBeConvincedSomethingVeryDangerousIsWorthDoing=True))])
+    spell('control-plants', [dict(
+        operation='control-plants', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', spellResistance=False,
+        targetRange='up to 2 HD/level of plant creatures, no two of which can '
+                    'be more than 30 ft. apart',
+        youCommandTheCreaturesByVoice=True,
+        theyUnderstandYouNoMatterWhatLanguageYouSpeak=True,
+        evenIfVocalCommunicationIsImpossible=dict(
+            theControlledPlantsDoNotAttackYou=True),
+        atTheEndOfTheSpellTheSubjectsRevertToTheirNormalBehavior=True,
+        suicidalOrSelfDestructiveCommandsAreSimplyIgnored=True)])
+    spell('diminish-plants', [dict(
+        operation='diminish-plants', applicationMode='adjudicate',
+        versions=dict(
+            pruneGrowth=dict(
+                normalVegetationShrinksToAboutOneThirdNormalSize=True,
+                becomesUntangledAndLessBushy=True,
+                appearsToHaveBeenCarefullyPrunedAndTrimmed=True,
+                areaOptions=dict(oneHundredFtRadiusCircle=True,
+                                 oneHundredFiftyFtRadiusSemicircle=True,
+                                 twoHundredFtRadiusQuarterCircle=True),
+                mayDesignatePortionsOfTheAreaNotAffected=True),
+            stuntGrowth=dict(
+                targetsNormalPlantsWithin='a range of one-half mile',
+                productivityOverTheFollowingYear=dict(
+                    reducedToOneThirdBelowNormal=True))),
+        counters='plant-growth',
+        noEffectOnPlantCreatures=True)])
+    spell('entangle', [dict(
+        operation='entangle', applicationMode='adjudicate',
+        area='plants in a 40-ft.-radius spread',
+        grassesWeedsBushesAndEvenTrees=dict(
+            wrapTwistAndEntwineAboutCreaturesInTheAreaOrThoseThatEnter=True,
+            holdingThemFast=True, causingThemToBecomeEntangled=True),
+        breakFree=dict(action='full-round',
+                       strengthCheckDc=20, escapeArtistCheckDc=20,
+                       thenMoveHalfNormalSpeed=True),
+        savingThrow=dict(type='reflex', mode='partial',
+                         onSuccess=dict(notEntangled=True,
+                                        canStillMoveOnlyHalfSpeed=True)),
+        eachRoundOnYourTurn=dict(
+            thePlantsAttemptToEntangleAllCreaturesThatHaveAvoidedOrEscaped=True),
+        note='the effects of the spell may be altered somewhat, based on the '
+             'nature of the entangling plants',
+        spellResistance=False)])
+    spell('giant-vermin', [dict(
+        operation='giant-vermin', applicationMode='adjudicate',
+        transmutes=dict(threeNormalCentipedes=True, twoNormalSpiders=True,
+                        aSingleNormalScorpion=True),
+        onlyOneTypeOfVerminCanBeTransmuted=True,
+        allMustBeGrownToTheSameSize=True,
+        sizeByCasterLevel=[
+            dict(casterLevel='9th or lower', size='Medium'),
+            dict(casterLevel='10th–13th', size='Large'),
+            dict(casterLevel='14th–17th', size='Huge'),
+            dict(casterLevel='18th–19th', size='Gargantuan'),
+            dict(casterLevel='20th or higher', size='Colossal')],
+        control=dict(doNotAttemptToHarmYou=True,
+                     limitedToSimpleCommands=['Attack', 'Defend', 'Stop'],
+                     ordersToAttackWhenItAppearsOrGuardAgainstOccurrenceAreTooComplex=True,
+                     unlessCommandedOtherwiseAttackWhoeverOrWhateverIsNear=True),
+        targetRange='up to three vermin, no two of which can be more than '
+                    '30 ft. apart',
+        spellResistance=True)])
+    spell('goodberry', [dict(
+        operation='goodberry', applicationMode='adjudicate',
+        targetRange='2d4 fresh berries touched',
+        berriesTransmuted='2d4',
+        discernibleByYouAndAnyOtherDruidOf3rdOrHigherLevelImmediately=True,
+        eachBerry=dict(
+            providesNourishmentAsIfANormalMealForAMediumCreature=True,
+            cures1PointOfDamageWhenEaten=True,
+            maximum8PointsOfSuchCuringInAny24HourPeriod=True))])
+    spell('ironwood', [dict(
+        operation='ironwood', applicationMode='adjudicate',
+        woodRemainsNaturalInAlmostEveryWay=True,
+        asStrongHeavyAndResistantToFireAsSteel=True,
+        spellsThatAffectMetalOrIronDoNotFunctionOnIronwood=True,
+        spellsThatAffectWoodDoAffectIronwood=True,
+        ironwoodDoesNotBurn=True,
+        withWoodShapeOrAWoodRelatedCraftCheck=dict(
+            fashionWoodenItemsThatFunctionAsSteelItems=True,
+            examples=['wooden plate armor', 'wooden swords'],
+            asDurableAsTheirNormalSteelCounterparts=True,
+            freelyUsableByDruids=True),
+        makingOnlyHalfAsMuchIronwood=dict(
+            weaponShieldOrArmorTreatedAsAMagicItemWithA1EnhancementBonus=True),
+        material='wood shaped into the form of the intended ironwood object',
+        effect='an ironwood object weighing up to 5 lb./level')])
+    spell('liveoak', [dict(
+        operation='liveoak', applicationMode='adjudicate',
+        turnsAnOakTreeIntoAProtectorOrGuardian=True,
+        castOnOnlyASingleTreeAtATime=True,
+        cantCastItAgainOnAnotherTreeWhileLiveoakIsInEffect=True,
+        treeMustBe=dict(healthy=True, huge=True, oak=True,
+                        within10FtOfYourDwellingPlace=True,
+                        orWithinAPlaceSacredToYou=True,
+                        orWithin300FtOfSomethingYouWishToGuardOrProtect=True),
+        triggeringPhrase=dict(upToOneWordPerCasterLevel=True,
+                              placedOnTheTargetedOak=True),
+        triggersTheTreeIntoAnimatingAsATreant=True,
+        ifDispelled=dict(treeTakesRootImmediatelyWhereverItHappensToBe=True),
+        ifReleasedByYou=dict(
+            triesToReturnToItsOriginalLocationBeforeTakingRoot=True))])
+    spell('plant-growth', [dict(
+        operation='plant-growth', applicationMode='adjudicate',
+        versions=dict(
+            overgrowth=dict(
+                normalVegetationBecomesThickAndOvergrown=True,
+                plantsEntwineToFormAThicketOrJungle=True,
+                speedDropsToFt=5, speedFtForLargeOrLargerCreatures=10,
+                areaMustHaveBrushAndTrees=True,
+                areaOptions=dict(oneHundredFtRadiusCircle=True,
+                                 oneHundredFiftyFtRadiusSemicircle=True,
+                                 twoHundredFtRadiusQuarterCircle=True),
+                mayDesignatePlacesWithinTheAreaNotAffected=True),
+            enrichment=dict(
+                targetsPlantsWithin='a range of one-half mile',
+                productivityOverTheCourseOfTheNextYear=dict(
+                    raisedToOneThirdAboveNormal=True))),
+        counters='diminish-plants',
+        noEffectOnPlantCreatures=True)])
+    spell('quench', [dict(
+        operation='quench', applicationMode='adjudicate',
+        extinguishesAllNonmagicalFiresInItsArea=True,
+        dispelsFireSpellsInItsArea=dict(
+            dispelCheck='1d20 +1 per caster level, maximum +15',
+            dc='11 + the caster level of the fire spell'),
+        fireElementalCreaturesInTheArea=dict(
+            damagePerCasterLevel='1d6', maximum='15d6', noSaveAllowed=True),
+        alternativeTarget=dict(oneMagicItemThatCreatesOrControlsFlame=True,
+                               losesAllFireBasedMagicalAbilitiesFor='1d4 hours',
+                               unlessItSucceedsOnAWillSave=True,
+                               artifactsAreImmune=True),
+        areaOrTarget='one 20-ft. cube/level (S) or one fire-based magic item',
+        savingThrow='None or Will negates (object)',
+        spellResistance=False,
+        spellResistanceNote='Yes (object) for the targeted magic item')])
+    spell('spellstaff', [dict(
+        operation='spellstaff', applicationMode='adjudicate',
+        storesOneSpellYouCanNormallyCast=True,
+        onlyOneSuchSpellCanBeStoredInAStaffAtAGivenTime=True,
+        youCannotHaveMoreThanOneSpellstaffAtAnyGivenTime=True,
+        castAStoredSpell=dict(justAsThoughItWereAmongThoseYouHadPrepared=True,
+                              doesNotCountAgainstYourNormalAllotment=True),
+        youUseUpApplicableMaterialComponentsWhenYouStoreTheSpell=True,
+        focus='the staff that stores the spell')])
+    spell('spike-growth', [dict(
+        operation='spike-growth', applicationMode='adjudicate',
+        groundCoveringVegetation='becomes very hard and sharply pointed '
+                                 'without changing its appearance',
+        inAreasOfBareEarth=dict(rootsAndRootletsActInTheSameWay=True),
+        castInAnyOutdoorSettingExcept=['open water', 'ice', 'heavy snow',
+                                      'sandy desert', 'bare stone'],
+        damagePer5FtOfMovementOnFoot='1d4 piercing',
+        saveOnDamage=dict(type='reflex', mode='partial',
+                          onFailure=dict(injuriesToItsFeetAndLegs=dict(
+                              slowLandSpeedByOneHalf=True,
+                              lastsFor='24 hours or until the injured creature '
+                                       'receives a cure spell (which also '
+                                       'restores lost hit points)',
+                              anotherCharacter=dict(
+                                  removeByTakingTenMinutesToDress=True,
+                                  healCheckVsTheSpellsSaveDc=True)))),
+        cantBeDisabledWithTheDisableDeviceSkill=True,
+        magicTrapSearch=dict(rogueOnly=True, dc='25 + spell level',
+                             thisSpell=dict(druid=28, ranger=27)),
+        area='one 20-ft. square/level', spellResistance=True)])
+    spell('spike-stones', [dict(
+        operation='spike-stones', applicationMode='adjudicate',
+        rockyGroundStoneFloorsAndSimilarSurfaces='shape themselves into long, '
+                                                 'sharp points that blend '
+                                                 'into the background',
+        impedesProgressThroughAnArea=True,
+        movesAtHalfSpeedThroughTheArea=True,
+        damagePer5FtOfMovementThroughTheArea='1d8 piercing',
+        saveOnDamage=dict(type='reflex', mode='partial',
+                          onFailure=dict(injuriesToItsFeetAndLegs=dict(
+                              speedReducedToHalfNormalFor='24 hours or until '
+                                                          'the injured creature '
+                                                          'receives a cure '
+                                                          'spell (which also '
+                                                          'restores lost hit '
+                                                          'points)',
+                              anotherCharacter=dict(
+                                  removeByTakingTenMinutesToDress=True,
+                                  healCheckVsTheSpellsSaveDc=True)))),
+        aMagicTrapThatCantBeDisabledWithTheDisableDeviceSkill=True,
+        magicTrapSearch=dict(rogueOnly=True, dc='25 + spell level',
+                             thisSpell=29),
+        area='one 20-ft. square/level', spellResistance=True)])
+    spell('warp-wood', [dict(
+        operation='warp-wood', applicationMode='adjudicate',
+        woodBendsAndWarps=dict(permanentlyDestroysItsStraightness=True,
+                               form=True, strength=True),
+        aWarpedDoor=dict(springsOpenOrBecomesStuckAtYourOption=True,
+                         stuckRequiresAStrengthCheckToOpen=True),
+        aBoatOrShip=dict(springsALeak=True),
+        warpedRangedWeaponsAreUseless=True,
+        warpedMeleeWeapon=dict(attackRollPenalty=-4),
+        capacity=dict(oneSmallOrSmallerObjectOrItsEquivalentPerCasterLevel=True,
+                      mediumCountsAsTwo=True, largeCountsAsFour=True,
+                      hugeCountsAsEight=True, gargantuanCountsAsSixteen=True,
+                      colossalCountsAsThirtyTwo=True),
+        unwarp=dict(straightenWoodWarpedByThisSpellOrOtherMeans=True),
+        makeWholeDoesNoGoodInRepairingAWarpedItem=True,
+        canCombineMultipleConsecutiveCastings=True,
+        untilTheObjectIsCompletelyWarpedItSuffersNoIllEffects=True,
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+    spell('wood-shape', [dict(
+        operation='wood-shape', applicationMode='adjudicate',
+        formOneExistingPieceOfWoodIntoAnyShapeThatSuitsYourPurpose=True,
+        crudeCoffersDoorsAndSoForthPossible=dict(fineDetailIsntPossible=True),
+        chanceAnyShapeIncludingMovingPartsSimplyDoesntWork='30%',
+        targetRange='one touched piece of wood no larger than 10 cu. ft. + '
+                    '1 cu. ft./level',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)])
+
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor

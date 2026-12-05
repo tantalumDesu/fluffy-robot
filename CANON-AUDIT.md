@@ -2909,3 +2909,35 @@ expulsion, passwall without damage), statue (hardness 8, the free-action flicker
 (+10 natural armor, Dex and speed 0, critical immunity). Transmutation's remainder: the plant
 family, the object-transformation utilities, the telekinesis family, and the rest of the
 buffs.
+
+#### Transmutation continues: the plant/wood family (2026-12-05)
+
+Seventeen spells. The ground effects: entangle (40-ft.-radius spread, the full-round DC 20
+Strength/Escape Artist break-free, the Reflex-partial not-entangled-but-half-speed outcome, the
+each-round re-entangle attempts, and the plants'-nature note) and the spike pair typed as magic
+traps — spike growth (1d4 piercing per 5 feet on foot, appearance unchanged, the outdoor-setting
+exclusion list, the Reflex-partial foot/leg injuries that halve land speed for 24 hours or until
+a cure spell with the 10-minute Heal-check dressing alternative, rogue-only Search DC 28 or 27
+for a ranger) and spike stones (half speed through the area as the base impediment, 1d8 piercing
+per 5 feet, the same injury machinery, Search DC 29). The plant-creature control pair: command
+plants sways (attitude friendly, opposed-Charisma check for anything the plant wouldn't
+ordinarily do, retries not allowed, no suicidal orders) while control plants commands outright
+by voice in any language, ignores suicidal commands — and drops spell resistance to No where
+command plants carries Yes; transcribed as printed. Animate plants rides the animated-object
+statistics (one Large or smaller plant per three caster levels with the Huge/Gargantuan/Colossal
+equivalences, move-action retargeting, no plant creatures or nonliving vegetable matter) with
+its alternative usage duplicating entangle at spell-resistance-bypassing strength for 1
+hour/level. The growth pair carry their two versions (overgrowth 5-ft speed — 10 for Large+
+against enrich-one-third-above; prune to one-third size against stunt one-third-below) and
+counter each other by name. The treant-makers: liveoak (healthy Huge oak, placement limits,
+one-word-per-level trigger phrase, dispel vs release rooting) and changestaff (the 28-day
+ash/oak/yew preparation, crumbles-to-powder staff destruction, always-at-full-strength
+respawning). The utilities: spellstaff (permanent until discharged, one spell, stored
+components), ironwood (steel equivalence, metal-spells-blanket with the wood-spells carve-out
+and the does-not-burn clause, the half-amount +1 enhancement path), warp wood (the size
+equivalences, the unwarp mode, make-whole's uselessness against it), wood shape (the 30%
+moving-parts failure), goodberry (2d4 berries, the 8-hp/24-hour cap), quench (nonmagical fire
+extinguishing, the +15-capped dispel check, 15d6-capped fire-elemental damage, the artifact-
+immune magic-item targeting), and giant vermin (the CL-to-size ladder Medium through Colossal,
+simple commands only). Transmutation's remainder: the object-transmutation utilities, the
+telekinesis family, and the rest of the buffs.

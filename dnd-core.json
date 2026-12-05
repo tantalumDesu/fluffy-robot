@@ -186523,6 +186523,680 @@
           }
         }
       ],
+      "animate-plants": [
+        {
+          "operation": "animate-plants",
+          "applicationMode": "adjudicate",
+          "animatedPlants": {
+            "immediatelyAttackYourInitialDesignation": true,
+            "fightAsAnAnimatedObjectOfTheAppropriateSizeCategory": true,
+            "useTheAnimatedObjectStatistics": true,
+            "plantsSmallerThanLargeUsuallyDontHaveHardness": true
+          },
+          "capacity": {
+            "oneLargeOrSmallerPlantPerThreeCasterLevels": true,
+            "hugePlantCountsAsTwo": true,
+            "gargantuanPlantCountsAsFour": true,
+            "colossalPlantCountsAsEight": true
+          },
+          "retarget": {
+            "action": "move action",
+            "asIfDirectingAnActiveSpell": true
+          },
+          "cannot": {
+            "affectPlantCreatures": true,
+            "affectNonlivingVegetableMaterial": true
+          },
+          "entangleUsage": {
+            "duplicates": "entangle",
+            "imbuesAllPlantsInRangeWithMobility": true,
+            "entwineAroundCreaturesInTheArea": true,
+            "spellResistanceDoesNotPreventEntanglement": true,
+            "duration": {
+              "unit": "hour",
+              "perCasterLevel": 1
+            }
+          },
+          "id": "animate-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animate Plants"
+          }
+        }
+      ],
+      "changestaff": [
+        {
+          "operation": "changestaff",
+          "applicationMode": "adjudicate",
+          "staffBecomes": {
+            "form": "a Huge treantlike creature, about 24 feet tall",
+            "looksAndFightsJustLikeATreant": true,
+            "defendsYouAndObeysAnySpokenCommands": true
+          },
+          "activation": "plant the end of the staff in the ground and speak a special command to conclude the casting of the spell",
+          "notATrueTreant": {
+            "cannotConverseWithActualTreants": true,
+            "cannotControlTrees": true
+          },
+          "ifReducedToZeroOrFewerHitPoints": {
+            "crumblesToPowder": true,
+            "staffIsDestroyed": true
+          },
+          "otherwise": {
+            "returnsToNormalFormWhenTheDurationExpiresOrIsDismissed": true,
+            "canBeUsedAsTheFocusForAnotherCasting": true,
+            "alwaysAtFullStrengthWhenCreatedDespitePastWounds": true
+          },
+          "focus": {
+            "staffMustBeASoundLimbCutFrom": [
+              "ash",
+              "oak",
+              "yew"
+            ],
+            "preparation": "cured, shaped, carved, and polished (a process requiring twenty-eight days)",
+            "noAdventuringOrStrenuousActivityDuringShaping": true
+          },
+          "id": "changestaff:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Changestaff"
+          }
+        }
+      ],
+      "command-plants": [
+        {
+          "operation": "command-plants",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "targetRange": "up to 2 HD/level of plant creatures, no two of which can be more than 30 ft. apart",
+          "capacity": {
+            "combinedLevelOrHdDoNotExceedTwiceYourLevel": true
+          },
+          "affected": {
+            "understandYou": true,
+            "perceiveYourWordsAndActionsInTheMostFavorableWay": true,
+            "attitude": "friendly",
+            "willNotAttackYouWhileTheSpellLasts": true
+          },
+          "orders": {
+            "anythingItWouldntOrdinarilyDo": {
+              "requiresWinningAnOpposedCharismaCheck": true,
+              "retriesAreNotAllowed": true
+            },
+            "neverObeysSuicidalOrObviouslyHarmfulOrders": true,
+            "butMightBeConvincedSomethingVeryDangerousIsWorthDoing": true
+          },
+          "id": "command-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Command Plants"
+          }
+        }
+      ],
+      "control-plants": [
+        {
+          "operation": "control-plants",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": false,
+          "targetRange": "up to 2 HD/level of plant creatures, no two of which can be more than 30 ft. apart",
+          "youCommandTheCreaturesByVoice": true,
+          "theyUnderstandYouNoMatterWhatLanguageYouSpeak": true,
+          "evenIfVocalCommunicationIsImpossible": {
+            "theControlledPlantsDoNotAttackYou": true
+          },
+          "atTheEndOfTheSpellTheSubjectsRevertToTheirNormalBehavior": true,
+          "suicidalOrSelfDestructiveCommandsAreSimplyIgnored": true,
+          "id": "control-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Control Plants"
+          }
+        }
+      ],
+      "diminish-plants": [
+        {
+          "operation": "diminish-plants",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "pruneGrowth": {
+              "normalVegetationShrinksToAboutOneThirdNormalSize": true,
+              "becomesUntangledAndLessBushy": true,
+              "appearsToHaveBeenCarefullyPrunedAndTrimmed": true,
+              "areaOptions": {
+                "oneHundredFtRadiusCircle": true,
+                "oneHundredFiftyFtRadiusSemicircle": true,
+                "twoHundredFtRadiusQuarterCircle": true
+              },
+              "mayDesignatePortionsOfTheAreaNotAffected": true
+            },
+            "stuntGrowth": {
+              "targetsNormalPlantsWithin": "a range of one-half mile",
+              "productivityOverTheFollowingYear": {
+                "reducedToOneThirdBelowNormal": true
+              }
+            }
+          },
+          "counters": "plant-growth",
+          "noEffectOnPlantCreatures": true,
+          "id": "diminish-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Diminish Plants"
+          }
+        }
+      ],
+      "entangle": [
+        {
+          "operation": "entangle",
+          "applicationMode": "adjudicate",
+          "area": "plants in a 40-ft.-radius spread",
+          "grassesWeedsBushesAndEvenTrees": {
+            "wrapTwistAndEntwineAboutCreaturesInTheAreaOrThoseThatEnter": true,
+            "holdingThemFast": true,
+            "causingThemToBecomeEntangled": true
+          },
+          "breakFree": {
+            "action": "full-round",
+            "strengthCheckDc": 20,
+            "escapeArtistCheckDc": 20,
+            "thenMoveHalfNormalSpeed": true
+          },
+          "savingThrow": {
+            "type": "reflex",
+            "mode": "partial",
+            "onSuccess": {
+              "notEntangled": true,
+              "canStillMoveOnlyHalfSpeed": true
+            }
+          },
+          "eachRoundOnYourTurn": {
+            "thePlantsAttemptToEntangleAllCreaturesThatHaveAvoidedOrEscaped": true
+          },
+          "note": "the effects of the spell may be altered somewhat, based on the nature of the entangling plants",
+          "spellResistance": false,
+          "id": "entangle:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Entangle"
+          }
+        }
+      ],
+      "giant-vermin": [
+        {
+          "operation": "giant-vermin",
+          "applicationMode": "adjudicate",
+          "transmutes": {
+            "threeNormalCentipedes": true,
+            "twoNormalSpiders": true,
+            "aSingleNormalScorpion": true
+          },
+          "onlyOneTypeOfVerminCanBeTransmuted": true,
+          "allMustBeGrownToTheSameSize": true,
+          "sizeByCasterLevel": [
+            {
+              "casterLevel": "9th or lower",
+              "size": "Medium"
+            },
+            {
+              "casterLevel": "10th–13th",
+              "size": "Large"
+            },
+            {
+              "casterLevel": "14th–17th",
+              "size": "Huge"
+            },
+            {
+              "casterLevel": "18th–19th",
+              "size": "Gargantuan"
+            },
+            {
+              "casterLevel": "20th or higher",
+              "size": "Colossal"
+            }
+          ],
+          "control": {
+            "doNotAttemptToHarmYou": true,
+            "limitedToSimpleCommands": [
+              "Attack",
+              "Defend",
+              "Stop"
+            ],
+            "ordersToAttackWhenItAppearsOrGuardAgainstOccurrenceAreTooComplex": true,
+            "unlessCommandedOtherwiseAttackWhoeverOrWhateverIsNear": true
+          },
+          "targetRange": "up to three vermin, no two of which can be more than 30 ft. apart",
+          "spellResistance": true,
+          "id": "giant-vermin:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Giant Vermin"
+          }
+        }
+      ],
+      "goodberry": [
+        {
+          "operation": "goodberry",
+          "applicationMode": "adjudicate",
+          "targetRange": "2d4 fresh berries touched",
+          "berriesTransmuted": "2d4",
+          "discernibleByYouAndAnyOtherDruidOf3rdOrHigherLevelImmediately": true,
+          "eachBerry": {
+            "providesNourishmentAsIfANormalMealForAMediumCreature": true,
+            "cures1PointOfDamageWhenEaten": true,
+            "maximum8PointsOfSuchCuringInAny24HourPeriod": true
+          },
+          "id": "goodberry:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Goodberry"
+          }
+        }
+      ],
+      "ironwood": [
+        {
+          "operation": "ironwood",
+          "applicationMode": "adjudicate",
+          "woodRemainsNaturalInAlmostEveryWay": true,
+          "asStrongHeavyAndResistantToFireAsSteel": true,
+          "spellsThatAffectMetalOrIronDoNotFunctionOnIronwood": true,
+          "spellsThatAffectWoodDoAffectIronwood": true,
+          "ironwoodDoesNotBurn": true,
+          "withWoodShapeOrAWoodRelatedCraftCheck": {
+            "fashionWoodenItemsThatFunctionAsSteelItems": true,
+            "examples": [
+              "wooden plate armor",
+              "wooden swords"
+            ],
+            "asDurableAsTheirNormalSteelCounterparts": true,
+            "freelyUsableByDruids": true
+          },
+          "makingOnlyHalfAsMuchIronwood": {
+            "weaponShieldOrArmorTreatedAsAMagicItemWithA1EnhancementBonus": true
+          },
+          "material": "wood shaped into the form of the intended ironwood object",
+          "effect": "an ironwood object weighing up to 5 lb./level",
+          "id": "ironwood:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ironwood"
+          }
+        }
+      ],
+      "liveoak": [
+        {
+          "operation": "liveoak",
+          "applicationMode": "adjudicate",
+          "turnsAnOakTreeIntoAProtectorOrGuardian": true,
+          "castOnOnlyASingleTreeAtATime": true,
+          "cantCastItAgainOnAnotherTreeWhileLiveoakIsInEffect": true,
+          "treeMustBe": {
+            "healthy": true,
+            "huge": true,
+            "oak": true,
+            "within10FtOfYourDwellingPlace": true,
+            "orWithinAPlaceSacredToYou": true,
+            "orWithin300FtOfSomethingYouWishToGuardOrProtect": true
+          },
+          "triggeringPhrase": {
+            "upToOneWordPerCasterLevel": true,
+            "placedOnTheTargetedOak": true
+          },
+          "triggersTheTreeIntoAnimatingAsATreant": true,
+          "ifDispelled": {
+            "treeTakesRootImmediatelyWhereverItHappensToBe": true
+          },
+          "ifReleasedByYou": {
+            "triesToReturnToItsOriginalLocationBeforeTakingRoot": true
+          },
+          "id": "liveoak:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Liveoak"
+          }
+        }
+      ],
+      "plant-growth": [
+        {
+          "operation": "plant-growth",
+          "applicationMode": "adjudicate",
+          "versions": {
+            "overgrowth": {
+              "normalVegetationBecomesThickAndOvergrown": true,
+              "plantsEntwineToFormAThicketOrJungle": true,
+              "speedDropsToFt": 5,
+              "speedFtForLargeOrLargerCreatures": 10,
+              "areaMustHaveBrushAndTrees": true,
+              "areaOptions": {
+                "oneHundredFtRadiusCircle": true,
+                "oneHundredFiftyFtRadiusSemicircle": true,
+                "twoHundredFtRadiusQuarterCircle": true
+              },
+              "mayDesignatePlacesWithinTheAreaNotAffected": true
+            },
+            "enrichment": {
+              "targetsPlantsWithin": "a range of one-half mile",
+              "productivityOverTheCourseOfTheNextYear": {
+                "raisedToOneThirdAboveNormal": true
+              }
+            }
+          },
+          "counters": "diminish-plants",
+          "noEffectOnPlantCreatures": true,
+          "id": "plant-growth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Plant Growth"
+          }
+        }
+      ],
+      "quench": [
+        {
+          "operation": "quench",
+          "applicationMode": "adjudicate",
+          "extinguishesAllNonmagicalFiresInItsArea": true,
+          "dispelsFireSpellsInItsArea": {
+            "dispelCheck": "1d20 +1 per caster level, maximum +15",
+            "dc": "11 + the caster level of the fire spell"
+          },
+          "fireElementalCreaturesInTheArea": {
+            "damagePerCasterLevel": "1d6",
+            "maximum": "15d6",
+            "noSaveAllowed": true
+          },
+          "alternativeTarget": {
+            "oneMagicItemThatCreatesOrControlsFlame": true,
+            "losesAllFireBasedMagicalAbilitiesFor": "1d4 hours",
+            "unlessItSucceedsOnAWillSave": true,
+            "artifactsAreImmune": true
+          },
+          "areaOrTarget": "one 20-ft. cube/level (S) or one fire-based magic item",
+          "savingThrow": "None or Will negates (object)",
+          "spellResistance": false,
+          "spellResistanceNote": "Yes (object) for the targeted magic item",
+          "id": "quench:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Quench"
+          }
+        }
+      ],
+      "spellstaff": [
+        {
+          "operation": "spellstaff",
+          "applicationMode": "adjudicate",
+          "storesOneSpellYouCanNormallyCast": true,
+          "onlyOneSuchSpellCanBeStoredInAStaffAtAGivenTime": true,
+          "youCannotHaveMoreThanOneSpellstaffAtAnyGivenTime": true,
+          "castAStoredSpell": {
+            "justAsThoughItWereAmongThoseYouHadPrepared": true,
+            "doesNotCountAgainstYourNormalAllotment": true
+          },
+          "youUseUpApplicableMaterialComponentsWhenYouStoreTheSpell": true,
+          "focus": "the staff that stores the spell",
+          "id": "spellstaff:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spellstaff"
+          }
+        }
+      ],
+      "spike-growth": [
+        {
+          "operation": "spike-growth",
+          "applicationMode": "adjudicate",
+          "groundCoveringVegetation": "becomes very hard and sharply pointed without changing its appearance",
+          "inAreasOfBareEarth": {
+            "rootsAndRootletsActInTheSameWay": true
+          },
+          "castInAnyOutdoorSettingExcept": [
+            "open water",
+            "ice",
+            "heavy snow",
+            "sandy desert",
+            "bare stone"
+          ],
+          "damagePer5FtOfMovementOnFoot": "1d4 piercing",
+          "saveOnDamage": {
+            "type": "reflex",
+            "mode": "partial",
+            "onFailure": {
+              "injuriesToItsFeetAndLegs": {
+                "slowLandSpeedByOneHalf": true,
+                "lastsFor": "24 hours or until the injured creature receives a cure spell (which also restores lost hit points)",
+                "anotherCharacter": {
+                  "removeByTakingTenMinutesToDress": true,
+                  "healCheckVsTheSpellsSaveDc": true
+                }
+              }
+            }
+          },
+          "cantBeDisabledWithTheDisableDeviceSkill": true,
+          "magicTrapSearch": {
+            "rogueOnly": true,
+            "dc": "25 + spell level",
+            "thisSpell": {
+              "druid": 28,
+              "ranger": 27
+            }
+          },
+          "area": "one 20-ft. square/level",
+          "spellResistance": true,
+          "id": "spike-growth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spike Growth"
+          }
+        }
+      ],
+      "spike-stones": [
+        {
+          "operation": "spike-stones",
+          "applicationMode": "adjudicate",
+          "rockyGroundStoneFloorsAndSimilarSurfaces": "shape themselves into long, sharp points that blend into the background",
+          "impedesProgressThroughAnArea": true,
+          "movesAtHalfSpeedThroughTheArea": true,
+          "damagePer5FtOfMovementThroughTheArea": "1d8 piercing",
+          "saveOnDamage": {
+            "type": "reflex",
+            "mode": "partial",
+            "onFailure": {
+              "injuriesToItsFeetAndLegs": {
+                "speedReducedToHalfNormalFor": "24 hours or until the injured creature receives a cure spell (which also restores lost hit points)",
+                "anotherCharacter": {
+                  "removeByTakingTenMinutesToDress": true,
+                  "healCheckVsTheSpellsSaveDc": true
+                }
+              }
+            }
+          },
+          "aMagicTrapThatCantBeDisabledWithTheDisableDeviceSkill": true,
+          "magicTrapSearch": {
+            "rogueOnly": true,
+            "dc": "25 + spell level",
+            "thisSpell": 29
+          },
+          "area": "one 20-ft. square/level",
+          "spellResistance": true,
+          "id": "spike-stones:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spike Stones"
+          }
+        }
+      ],
+      "warp-wood": [
+        {
+          "operation": "warp-wood",
+          "applicationMode": "adjudicate",
+          "woodBendsAndWarps": {
+            "permanentlyDestroysItsStraightness": true,
+            "form": true,
+            "strength": true
+          },
+          "aWarpedDoor": {
+            "springsOpenOrBecomesStuckAtYourOption": true,
+            "stuckRequiresAStrengthCheckToOpen": true
+          },
+          "aBoatOrShip": {
+            "springsALeak": true
+          },
+          "warpedRangedWeaponsAreUseless": true,
+          "warpedMeleeWeapon": {
+            "attackRollPenalty": -4
+          },
+          "capacity": {
+            "oneSmallOrSmallerObjectOrItsEquivalentPerCasterLevel": true,
+            "mediumCountsAsTwo": true,
+            "largeCountsAsFour": true,
+            "hugeCountsAsEight": true,
+            "gargantuanCountsAsSixteen": true,
+            "colossalCountsAsThirtyTwo": true
+          },
+          "unwarp": {
+            "straightenWoodWarpedByThisSpellOrOtherMeans": true
+          },
+          "makeWholeDoesNoGoodInRepairingAWarpedItem": true,
+          "canCombineMultipleConsecutiveCastings": true,
+          "untilTheObjectIsCompletelyWarpedItSuffersNoIllEffects": true,
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "warp-wood:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Warp Wood"
+          }
+        }
+      ],
+      "wood-shape": [
+        {
+          "operation": "wood-shape",
+          "applicationMode": "adjudicate",
+          "formOneExistingPieceOfWoodIntoAnyShapeThatSuitsYourPurpose": true,
+          "crudeCoffersDoorsAndSoForthPossible": {
+            "fineDetailIsntPossible": true
+          },
+          "chanceAnyShapeIncludingMovingPartsSimplyDoesntWork": "30%",
+          "targetRange": "one touched piece of wood no larger than 10 cu. ft. + 1 cu. ft./level",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "wood-shape:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wood Shape"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -238990,7 +239664,7 @@
                 "line": 286
               },
               "spellId": "animate-plants",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -373283,6 +373957,508 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/tree-shape/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1": {
+        "title": "Animate plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animate-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/animatedPlants": {
+        "title": "Animated plants",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/animatedPlants"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/retarget": {
+        "title": "Retarget",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/retarget"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/entangleUsage": {
+        "title": "Entangle usage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/entangleUsage"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/entangleUsage/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/entangleUsage/duration"
+      },
+      "effects.spellEffectsBySpellId/animate-plants/animate-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1": {
+        "title": "Changestaff:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/changestaff/0/source"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/staffBecomes": {
+        "title": "Staff becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/staffBecomes"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/notATrueTreant": {
+        "title": "Not atrue treant",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/notATrueTreant"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/ifReducedToZeroOrFewerHitPoints": {
+        "title": "If reduced to zero or fewer hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/ifReducedToZeroOrFewerHitPoints"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/otherwise": {
+        "title": "Otherwise",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/otherwise"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/focus": {
+        "title": "Focus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/focus"
+      },
+      "effects.spellEffectsBySpellId/changestaff/changestaff:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/changestaff/0/duration"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1": {
+        "title": "Command plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/command-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1/affected": {
+        "title": "Affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0/affected"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1/orders": {
+        "title": "Orders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0/orders"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1/orders/anythingItWouldntOrdinarilyDo": {
+        "title": "Anything it wouldnt ordinarily do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0/orders/anythingItWouldntOrdinarilyDo"
+      },
+      "effects.spellEffectsBySpellId/command-plants/command-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/control-plants/control-plants:1": {
+        "title": "Control plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/control-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/control-plants/control-plants:1/evenIfVocalCommunicationIsImpossible": {
+        "title": "Even if vocal communication is impossible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-plants/0/evenIfVocalCommunicationIsImpossible"
+      },
+      "effects.spellEffectsBySpellId/control-plants/control-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1": {
+        "title": "Diminish plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/diminish-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/versions"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/versions/pruneGrowth": {
+        "title": "Prune growth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/versions/pruneGrowth"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/versions/pruneGrowth/areaOptions": {
+        "title": "Area options",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/versions/pruneGrowth/areaOptions"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/versions/stuntGrowth": {
+        "title": "Stunt growth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/versions/stuntGrowth"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/versions/stuntGrowth/productivityOverTheFollowingYear": {
+        "title": "Productivity over the following year",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/versions/stuntGrowth/productivityOverTheFollowingYear"
+      },
+      "effects.spellEffectsBySpellId/diminish-plants/diminish-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/diminish-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1": {
+        "title": "Entangle:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/entangle/0/source"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/grassesWeedsBushesAndEvenTrees": {
+        "title": "Grasses weeds bushes and even trees",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/grassesWeedsBushesAndEvenTrees"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/breakFree": {
+        "title": "Break free",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/breakFree"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/savingThrow"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/savingThrow/onSuccess": {
+        "title": "On success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/savingThrow/onSuccess"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/eachRoundOnYourTurn": {
+        "title": "Each round on your turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/eachRoundOnYourTurn"
+      },
+      "effects.spellEffectsBySpellId/entangle/entangle:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/entangle/0/duration"
+      },
+      "effects.spellEffectsBySpellId/giant-vermin/giant-vermin:1": {
+        "title": "Giant vermin:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/giant-vermin/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/giant-vermin/0/source"
+      },
+      "effects.spellEffectsBySpellId/giant-vermin/giant-vermin:1/transmutes": {
+        "title": "Transmutes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/giant-vermin/0/transmutes"
+      },
+      "effects.spellEffectsBySpellId/giant-vermin/giant-vermin:1/control": {
+        "title": "Control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/giant-vermin/0/control"
+      },
+      "effects.spellEffectsBySpellId/giant-vermin/giant-vermin:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/giant-vermin/0/duration"
+      },
+      "effects.spellEffectsBySpellId/goodberry/goodberry:1": {
+        "title": "Goodberry:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/goodberry/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/goodberry/0/source"
+      },
+      "effects.spellEffectsBySpellId/goodberry/goodberry:1/eachBerry": {
+        "title": "Each berry",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/goodberry/0/eachBerry"
+      },
+      "effects.spellEffectsBySpellId/goodberry/goodberry:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/goodberry/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ironwood/ironwood:1": {
+        "title": "Ironwood:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ironwood/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ironwood/0/source"
+      },
+      "effects.spellEffectsBySpellId/ironwood/ironwood:1/withWoodShapeOrAWoodRelatedCraftCheck": {
+        "title": "With wood shape or awood related craft check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ironwood/0/withWoodShapeOrAWoodRelatedCraftCheck"
+      },
+      "effects.spellEffectsBySpellId/ironwood/ironwood:1/makingOnlyHalfAsMuchIronwood": {
+        "title": "Making only half as much ironwood",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ironwood/0/makingOnlyHalfAsMuchIronwood"
+      },
+      "effects.spellEffectsBySpellId/ironwood/ironwood:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ironwood/0/duration"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1": {
+        "title": "Liveoak:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/liveoak/0/source"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1/treeMustBe": {
+        "title": "Tree must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0/treeMustBe"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1/triggeringPhrase": {
+        "title": "Triggering phrase",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0/triggeringPhrase"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1/ifDispelled": {
+        "title": "If dispelled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0/ifDispelled"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1/ifReleasedByYou": {
+        "title": "If released by you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0/ifReleasedByYou"
+      },
+      "effects.spellEffectsBySpellId/liveoak/liveoak:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/liveoak/0/duration"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1": {
+        "title": "Plant growth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/plant-growth/0/source"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/versions"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/versions/overgrowth": {
+        "title": "Overgrowth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/versions/overgrowth"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/versions/overgrowth/areaOptions": {
+        "title": "Area options",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/versions/overgrowth/areaOptions"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/versions/enrichment": {
+        "title": "Enrichment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/versions/enrichment"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/versions/enrichment/productivityOverTheCourseOfTheNextYear": {
+        "title": "Productivity over the course of the next year",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/versions/enrichment/productivityOverTheCourseOfTheNextYear"
+      },
+      "effects.spellEffectsBySpellId/plant-growth/plant-growth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plant-growth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/quench/quench:1": {
+        "title": "Quench:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/quench/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/quench/0/source"
+      },
+      "effects.spellEffectsBySpellId/quench/quench:1/dispelsFireSpellsInItsArea": {
+        "title": "Dispels fire spells in its area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/quench/0/dispelsFireSpellsInItsArea"
+      },
+      "effects.spellEffectsBySpellId/quench/quench:1/fireElementalCreaturesInTheArea": {
+        "title": "Fire elemental creatures in the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/quench/0/fireElementalCreaturesInTheArea"
+      },
+      "effects.spellEffectsBySpellId/quench/quench:1/alternativeTarget": {
+        "title": "Alternative target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/quench/0/alternativeTarget"
+      },
+      "effects.spellEffectsBySpellId/quench/quench:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/quench/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spellstaff/spellstaff:1": {
+        "title": "Spellstaff:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spellstaff/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spellstaff/0/source"
+      },
+      "effects.spellEffectsBySpellId/spellstaff/spellstaff:1/castAStoredSpell": {
+        "title": "Cast astored spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spellstaff/0/castAStoredSpell"
+      },
+      "effects.spellEffectsBySpellId/spellstaff/spellstaff:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spellstaff/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1": {
+        "title": "Spike growth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spike-growth/0/source"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/inAreasOfBareEarth": {
+        "title": "In areas of bare earth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/inAreasOfBareEarth"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/saveOnDamage": {
+        "title": "Save on damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/saveOnDamage"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/saveOnDamage/onFailure": {
+        "title": "On failure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/saveOnDamage/onFailure"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/saveOnDamage/onFailure/injuriesToItsFeetAndLegs": {
+        "title": "Injuries to its feet and legs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/saveOnDamage/onFailure/injuriesToItsFeetAndLegs"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/saveOnDamage/onFailure/injuriesToItsFeetAndLegs/anotherCharacter": {
+        "title": "Another character",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/saveOnDamage/onFailure/injuriesToItsFeetAndLegs/anotherCharacter"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/magicTrapSearch": {
+        "title": "Magic trap search",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/magicTrapSearch"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/magicTrapSearch/thisSpell": {
+        "title": "This spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/magicTrapSearch/thisSpell"
+      },
+      "effects.spellEffectsBySpellId/spike-growth/spike-growth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-growth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1": {
+        "title": "Spike stones:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spike-stones/0/source"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/saveOnDamage": {
+        "title": "Save on damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/saveOnDamage"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/saveOnDamage/onFailure": {
+        "title": "On failure",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/saveOnDamage/onFailure"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/saveOnDamage/onFailure/injuriesToItsFeetAndLegs": {
+        "title": "Injuries to its feet and legs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/saveOnDamage/onFailure/injuriesToItsFeetAndLegs"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/saveOnDamage/onFailure/injuriesToItsFeetAndLegs/anotherCharacter": {
+        "title": "Another character",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/saveOnDamage/onFailure/injuriesToItsFeetAndLegs/anotherCharacter"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/magicTrapSearch": {
+        "title": "Magic trap search",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/magicTrapSearch"
+      },
+      "effects.spellEffectsBySpellId/spike-stones/spike-stones:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spike-stones/0/duration"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1": {
+        "title": "Warp wood:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/warp-wood/0/source"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/woodBendsAndWarps": {
+        "title": "Wood bends and warps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/woodBendsAndWarps"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/aWarpedDoor": {
+        "title": "A warped door",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/aWarpedDoor"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/aBoatOrShip": {
+        "title": "A boat or ship",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/aBoatOrShip"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/warpedMeleeWeapon": {
+        "title": "Warped melee weapon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/warpedMeleeWeapon"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/unwarp": {
+        "title": "Unwarp",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/unwarp"
+      },
+      "effects.spellEffectsBySpellId/warp-wood/warp-wood:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/warp-wood/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wood-shape/wood-shape:1": {
+        "title": "Wood shape:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wood-shape/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wood-shape/0/source"
+      },
+      "effects.spellEffectsBySpellId/wood-shape/wood-shape:1/crudeCoffersDoorsAndSoForthPossible": {
+        "title": "Crude coffers doors and so forth possible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wood-shape/0/crudeCoffersDoorsAndSoForthPossible"
+      },
+      "effects.spellEffectsBySpellId/wood-shape/wood-shape:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wood-shape/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

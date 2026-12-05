@@ -948,3 +948,17 @@ pair, time-stop, meld-into-stone, statue, tree-shape). Lesson: the spell() wrapp
 row's `target` key with 'recipient' — custom target text must use another field name (the PAO
 row uses `targetLimit`). `tools/test_transmutation_forms.py` (21 tests). Suite 1468 OK. Gate 0
 diffs.
+
+## Transmutation continues: plant/wood family (2026-12-05)
+
+Seventeen spells: the entangle/spike ground effects (the spike pair typed as magic traps with
+rogue-only Search DCs), the command/control plant pair (control plants drops SR to No as
+printed), animate plants with its entangle-duplicating alternative usage, the growth pair with
+their mutual counters, liveoak + changestaff, spellstaff (the first kind=permanent row — the
+wrapper bakes {'kind': 'permanent'} from the registry when the row passes no duration kwarg),
+ironwood, warp wood, wood shape, goodberry, quench, and giant vermin. Registry timing kinds
+drove the duration kwarg decisions: elapsed rows take the registry's derived duration (with the
+registry's own dismissible flag where the raw carries (D)), only animate-plants' manual
+"1 round/level or 1 hour/level; see text" needed an explicit dict (animated usage rides the row
+duration; the entangle usage carries its own hour/level). `tools/test_transmutation_plant_family.py`
+(18 tests). Suite 1486 OK. Gate 0 diffs.
