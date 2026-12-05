@@ -608,3 +608,20 @@ verification of the present.
   Constitution math, carried on every option including elementals and mephits, composing with the
   celestial/fiendish templates.
 - Summon-relevant untyped frontier 41 → 36. 1177 tests OK.
+
+## SRD cross-audit tool: every monster file vs the SRD mirror (2026-12-05)
+
+- `tools/srd_audit.py` committed: every transcribed monster block (ELEMENTALS/OUTSIDERS/ANIMALS/ FEY
+  — new Monster Manual files join FILES on landing) diffs field-by-field against the cloned Obsidian
+  SRD 3.5 markdown mirror; `--check` exits 1 on any unadjudicated diff or unmatchable block, 2
+  without a mirror. The standing intake gate for the rest of the Monster Manual.
+- Parser hardening over the session-local prototype: RST last column open-ended (no clipping),
+  compendium pipe name row carries Size/Type, escaped pipes inside wiki links survive the cell
+  split, wiki links reduce to display text, `---`→em dash / `--`→en dash placeholders, footnote
+  asterisk unescape (`\*`→`*`), Skills/Feats token sets ignore mirror semicolons.
+- Adjudication protocol in the module docstring: a pending diff is a question, never an error; fix
+  only genuine transcription errors, record mirror artifacts in EXPECTED_DIFFS with reasons; the two
+  committed adjudications (post-errata dinosaurs) are honored and pinned by tests.
+- Coverage at commit: 68 of 127 blocks matched (all FEY); the elemental/devil/angel/salamander/
+  xorn/tojanida/arrowhawk family sub-cells and the comma-inverted animals await matcher probes;
+  pending diffs on matched blocks are the adjudication work list. 1199 tests OK (22 new).

@@ -2503,3 +2503,22 @@ creature baselines require caller confirmation when a movement effect is active;
 speed overlays remain pending. Mounted movement consumes confirmed mount condition flags and the
 per-turn mount-control failure lock survives condition refresh. Grid paths, tactical terrain, aerial
 maneuvering, rider restrictions and many encounter condition operations remain manual.
+
+### SRD cross-audit tool: the standing Monster Manual intake gate (2026-12-05)
+
+The ANIMALS/FEY audit harness (previously session-local) is now a committed tool,
+`tools/srd_audit.py`, pointed at every transcribed monster file: each block is diffed field by field
+against the cloned Obsidian SRD 3.5 markdown mirror, and `python -m tools.srd_audit --check` fails
+on any unadjudicated difference or block the SRD side cannot be found for (exit 2 without a mirror —
+clone it, never vendor it). The protocol is in the module docstring and it is binding: a pending
+diff is a question, not an error — fix only genuine transcription errors in the TXT, record every
+mirror artifact in EXPECTED_DIFFS with its reason, and never bulk-edit a monster file from the
+report. A new Monster Manual file joins FILES the moment it lands, and its `--check` failures become
+the intake work list.
+
+At commit: 68 of 127 blocks matched (FEY complete, 22 parser/diff tests green in
+`tools/test_srd_audit.py`); the family matcher probes for the nested SRD sections (elementals,
+devils, angels, salamander, tojanida, xorn, arrowhawk), the comma-inverted animals, and Hellcat's
+parenthetical alias are the next step, after which the pending diffs on the elementals and outsiders
+are the adjudication queue. The two dinosaur adjudications are committed in EXPECTED_DIFFS and
+pinned by test.
