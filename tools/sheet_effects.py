@@ -4206,6 +4206,291 @@ def catalogs(spells, feats, skills):
         area='a 10-ft.-radius spread')],
         duration={'unit': 'hour', 'perCasterLevel': 1, 'noMoreThan': True,
                   'untilDischarged': 'the destination is reached'})
+    # The stone/earth/metal family: the terrain reshapers (soften earth and
+    # stone, move earth), the transmute trio with its mud-to-rock /
+    # rock-to-mud counters, the metal-bane pair (chill metal / heat metal
+    # with their seven-round ladders), the wood-shaping stone twin, and the
+    # targeted destroyers (rusting grasp, repel wood's wave, passwall,
+    # reverse gravity, stone to flesh's petrification cure, awaken).
+    # Canon: SPELLBOOK.txt.
+    spell('awaken', [dict(
+        operation='awaken', applicationMode='adjudicate',
+        cast=dict(castingTime='24 hours',
+                  willSaveToSucceed=dict(dcFormula='10 + HD',
+                                         animalUsesCurrentHd=True,
+                                         treeUsesAwakenedHd=True,
+                                         target='Will negates (object)')),
+        awakenedIsFriendlyTowardYou=True,
+        noSpecialEmpathyOrConnection=dict(
+            servesYouInSpecificTasksIfYouCommunicateYourDesires=True),
+        awakenedTree=dict(characteristicsAsIfAnAnimatedObject=True,
+                          gainsThePlantType=True,
+                          intWisCha='each 3d6',
+                          gainsAbilityToMoveLimbsRootsVinesCreepers=True,
+                          sensesSimilarToAHumans=True),
+        awakenedAnimal=dict(int='3d6', cha='+1d3', hd='+2',
+                            typeBecomes='magical beast (augmented animal)',
+                            cantServeAs=dict(animalCompanion=True,
+                                             familiar=True,
+                                             specialMount=True)),
+        languages=dict(oneLanguageYouKnow=True,
+                       plusOneAdditionalLanguagePerPointOfIntelligenceBonus=True),
+        xpCost=250)])
+    spell('chill-metal', [dict(
+        operation='temperature-metal', applicationMode='adjudicate',
+        damageType='cold', metal='extremely cold',
+        saves=dict(unattendedNonmagicalMetal=None,
+                   magicalMetal=dict(allowedASave=True),
+                   itemInACreaturesPossession=dict(
+                       usesTheCreaturesSaveBonusUnlessItsOwnIsHigher=True)),
+        creatureDamage=dict(full=dict(ifItsArmorIsAffected=True,
+                                      orMetalWeighingOneFifthOfItsWeight=True),
+                            minimum='1 or 2 points',
+                            minimumWhen=dict(notWearingMetalArmor=True,
+                                             carriedMetalUnderOneFifthWeight=True)),
+        roundLadder=[
+            dict(round=1, temperature='cold', damage=None),
+            dict(round=2, temperature='icy', damage='1d4'),
+            dict(round='3–5', temperature='freezing', damage='2d4'),
+            dict(round=6, temperature='icy', damage='1d4'),
+            dict(round=7, temperature='cold', damage=None)],
+        heatNegatesOnAPointForPointBasis=dict(viceVersa=True),
+        underwater=dict(dealsNoDamage=True,
+                        iceImmediatelyForms=dict(moreBuoyant=True)),
+        countersAndDispels=['heat-metal'],
+        targetRange='metal equipment of one creature per two levels, no two '
+                    'of which can be more than 30 ft. apart; or 25 lb. of '
+                    'metal/level, none of which can be more than 30 ft. away '
+                    'from any of the rest',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)],
+        duration={'unit': 'round', 'amount': 7})
+    spell('heat-metal', [dict(
+        operation='temperature-metal', applicationMode='adjudicate',
+        damageType='fire', metal='extremely warm',
+        saves=dict(unattendedNonmagicalMetal=None,
+                   magicalMetal=dict(allowedASave=True),
+                   itemInACreaturesPossession=dict(
+                       usesTheCreaturesSaveBonusUnlessItsOwnIsHigher=True)),
+        creatureDamage=dict(full=dict(ifItsArmorIsAffected=True,
+                                      orMetalWeighingOneFifthOfItsWeight=True),
+                            minimum='1 or 2 points',
+                            minimumWhen=dict(notWearingMetalArmor=True,
+                                             carriedMetalUnderOneFifthWeight=True)),
+        roundLadder=[
+            dict(round=1, temperature='warm', damage=None),
+            dict(round=2, temperature='hot', damage='1d4'),
+            dict(round='3–5', temperature='searing', damage='2d4'),
+            dict(round=6, temperature='hot', damage='1d4'),
+            dict(round=7, temperature='warm', damage=None)],
+        coldNegatesOnAPointForPointBasis=dict(viceVersa=True),
+        underwater=dict(dealsHalfDamage=True,
+                        boilsTheSurroundingWater=True),
+        countersAndDispels=['chill-metal'],
+        targetRange='metal equipment of one creature per two levels, no two '
+                    'of which can be more than 30 ft. apart; or 25 lb. of '
+                    'metal/level, all of which must be within a 30-ft. circle',
+        saveType='will', saveMode='negates', saveAppliesToObjects=True,
+        spellResistance=True)],
+        duration={'unit': 'round', 'amount': 7})
+    spell('move-earth', [dict(
+        operation='move-earth', applicationMode='adjudicate',
+        moves='dirt (clay, loam, sand)',
+        effects=dict(collapsingEmbankments=True, movingHillocks=True,
+                     shiftingDunes=True),
+        rockFormationsCanBeCollapsedOrMoved=False,
+        castingTime=dict(per='every 150-foot square up to 10 feet deep',
+                         minutes=10, maximum=dict(area='750 ft. by 750 ft.',
+                                                  takes='4 hours and 10 minutes')),
+        doesNotViolentlyBreakTheSurface=dict(
+            wavelikeCrestsAndTroughs=True,
+            earthReactsWithGlacierlikeFluidity=True,
+            treesStructuresRockFormationsMostlyUnaffectedExceptElevation=True),
+        cannotBeUsedForTunneling=True,
+        generallyTooSlowToTrapOrBuryCreatures=True,
+        primaryUse='digging or filling moats or adjusting terrain contours '
+                   'before a battle',
+        noEffectOnEarthCreatures=True,
+        material='a mixture of soils (clay, loam, and sand) in a small bag, '
+                 'and an iron blade')])
+    spell('passwall', [dict(
+        operation='passwall', applicationMode='adjudicate',
+        passageThrough=['wooden', 'plaster', 'stone walls'],
+        notThrough=['metal or other harder materials'],
+        depth=dict(baseFt=10,
+                   plusPerThreeLevelsAbove9thFt=5,
+                   examples=['15 feet at 12th', '20 feet at 15th'],
+                   maximumFt=25),
+        thickerThanThePassage=dict(aNicheOrShortTunnelOnly=True,
+                                   severalCastingsFormAContinuingPassage=True),
+        whenItEnds=dict(creaturesEjected=dict(
+            naturalExpiry='out the nearest exit',
+            dispelledOrDismissed='out the far exit if there is one, or out '
+                                 'the sole exit if there is only one')),
+        effect='a 5-ft. by 8-ft. opening, 10 ft. deep plus 5 ft. deep per '
+               'three additional levels',
+        material='a pinch of sesame seeds')])
+    spell('repel-wood', [dict(
+        operation='repel-wood', applicationMode='adjudicate',
+        wavesPushAllWoodenObjectsInThePathAwayFromYou=True,
+        fixed=dict(largerThan3InchesDiameterNotAffected=True,
+                   threeInchesOrSmaller=dict(splinterAndBreak=True,
+                                             piecesMoveWithTheWave=True)),
+        looseObjectsAreAffected=True,
+        repelledRate='40 feet per round',
+        dragged=dict(shieldsSpearsShaftsHaftsArrowsBolts=True,
+                     carryingCreatureCanLetGo=True,
+                     shieldCanBeLoosed=dict(action='move action',
+                                            drop='free action')),
+        plantedSpearSplinters=True,
+        evenMagicItemsWithWoodenSectionsAreRepelled=dict(
+            antimagicFieldBlocksTheEffects=True),
+        pathSetAtCasting=dict(youMayThenDoOtherThingsOrGoElsewhere=True))],
+        duration={'unit': 'minute', 'perCasterLevel': 1})
+    spell('reverse-gravity', [dict(
+        operation='reverse-gravity', applicationMode='adjudicate',
+        reversesGravityInAnArea=True,
+        allUnattachedObjectsAndCreatures=dict(
+            fallUpward=True, reachTheTopIn='1 round'),
+        strikingSomethingSolid=dict(
+            strikeItAsDuringANormalDownwardFall=True),
+        reachingTheTopWithoutStriking=dict(
+            remainsThereOscillatingSlightlyUntilTheSpellEnds=True),
+        atTheEndOfTheDuration=dict(fallDownward=True),
+        reflex=dict(save=dict(type='reflex'),
+                    toSecureItselfWhenTheSpellStrikes=True,
+                    requiresSomethingToHoldOnto=True),
+        creaturesWhoCanFlyOrLevitate=dict(keepThemselvesFromFalling=True),
+        area='up to one 10-ft. cube per two levels (S)',
+        material='a lodestone and iron filings')])
+    spell('rusting-grasp', [dict(
+        operation='rusting-grasp', applicationMode='adjudicate',
+        touchDestroys=dict(anyIronOrIronAlloyItem=True,
+                           becomesRustedPittedAndWorthless=True),
+        oversizedItems=dict(aThreeFtRadiusVolumeOfTheMetalIsRusted=True),
+        magicItemsMadeOfMetalAreImmune=True,
+        inCombat=dict(viaASuccessfulMeleeTouchAttack=True,
+                      destroys='1d6 points of Armor Class gained from metal '
+                               'armor (to the maximum amount of protection '
+                               'the armor offered)'),
+        opponentsWeapons=dict(moreDifficultToGrasp=True,
+                              requiresAMeleeTouchAttackAgainstTheWeapon=True,
+                              aMetalWeaponThatIsHitIsDestroyed=True,
+                              provokesAnAttackOfOpportunity=True,
+                              youMustTouchTheWeaponNotTheOtherWayAround=True),
+        ferrousCreature=dict(damage='3d6 +1 per caster level (maximum +15)',
+                             per='successful attack'),
+        durationSeeTextNote='the spell lasts 1 round per level with one '
+                            'melee touch attack per round; the touch-based '
+                            'item destruction is instantaneous',
+        targetRange='one nonmagical ferrous object (or the volume of the '
+                    'object within 3 ft. of the touched point) or one '
+                    'ferrous creature')],
+        duration=False)
+    spell('soften-earth-and-stone', [dict(
+        operation='soften-earth-and-stone', applicationMode='adjudicate',
+        softens='all natural, undressed earth or stone in the spell\u2019s area',
+        wetEarthBecomesThickMud=True, dryEarthBecomesLooseSandOrDirt=True,
+        stoneBecomesSoftClay=dict(easilyMoldedOrChopped=True),
+        depthFt='1 to 4, depending on the toughness or resilience of the '
+                'ground at that spot',
+        cannot=dict(affectMagicalEnchantedDressedOrWorkedStone=True,
+                    affectEarthOrStoneCreatures=True),
+        creatureInMud=dict(
+            reflex=dict(save=dict(type='reflex')),
+            onFail=dict(caughtFor='1d2 rounds', unableTo=dict(move=True,
+                                                             attack=True,
+                                                             castSpells=True)),
+            onSuccess=dict(moveThroughAtHalfSpeed=True,
+                           cantRunOrCharge=True)),
+        looseDirt=dict(allCreaturesMoveAtOnlyHalfSpeed=True,
+                       cantRunOrCharge=True),
+        stoneIntoClay=dict(doesNotHinderMovement=True,
+                           allowsCuttingShapingExcavation=True),
+        cavernCeilingsAndVerticalSurfaces=dict(
+           CanBeAffected=True,
+            usuallyCausesAModerateCollapseOrLandslide=True),
+        manufacturedStructures=dict(
+            moderateDamageBySofteningTheGroundBeneath=True,
+            mostWellBuiltStructuresOnlyDamagedNotDestroyed=True),
+        area='10-ft. square/level; see text')])
+    spell('stone-shape', [dict(
+        operation='stone-shape', applicationMode='adjudicate',
+        formOneExistingPieceOfStoneIntoAnyShape=True,
+        crudeCoffersDoorsAndSoForthPossible=dict(fineDetailIsntPossible=True),
+        chanceAnyShapeIncludingMovingPartsSimplyDoesntWork='30%',
+        targetRange='stone or stone object touched, up to 10 cu. ft. + '
+                    '1 cu. ft./level',
+        material='soft clay, worked into roughly the desired shape and '
+                 'touched to the stone while the verbal component is uttered')])
+    spell('stone-to-flesh', [dict(
+        operation='stone-to-flesh', applicationMode='adjudicate',
+        restores=dict(aPetrifiedCreatureToItsNormalState=True,
+                      lifeAndGoods=True,
+                      anyPetrifiedCreatureRegardlessOfSize=True),
+        survival=dict(save=dict(type='fortitude', dc=15)),
+        alsoConverts=dict(aMassOfStoneIntoAFleshySubstance=True,
+                          fleshIsInertAndLackingLife=dict(
+                              unlessALifeForceOrMagicalEnergyIsAvailable=True),
+                          example='a stone golem becomes a flesh golem; an '
+                                  'ordinary statue becomes a corpse'),
+        affectedVolume=dict(cylinder='1 foot to 3 feet in diameter, up to '
+                                     '10 feet long',
+                            orThatCylinderWithinALargerMassOfStone=True),
+        material='a pinch of earth and a drop of blood',
+        saveType='fortitude', saveMode='negates',
+        saveAppliesToObjects=True, spellResistance=True)])
+    spell('transmute-metal-to-wood', [dict(
+        operation='transmute-metal-to-wood', applicationMode='adjudicate',
+        changesAllMetalObjectsWithinItsAreaToWood=True,
+        carriedObjectsAffected=dict(weapons=True, armor=True, other=True),
+        magicObjects=dict(spellResistance='20 + its caster level'),
+        artifactsCannotBeTransmuted=True,
+        convertedWeapons=dict(attackAndDamagePenalty=-2,
+                              splinterAndBreakOnNaturalRoll=[1, 2]),
+        convertedArmor=dict(armorBonusReducedBy=2,
+                            losesAnotherPointWhenStruckWithNaturalRoll=[19, 20]),
+        restoration='only limited wish, miracle, wish, or similar magic',
+        area='all metal objects within a 40-ft.-radius burst',
+        spellResistance=True)])
+    spell('transmute-mud-to-rock', [dict(
+        operation='transmute-mud-to-rock', applicationMode='adjudicate',
+        transforms='normal mud or quicksand of any depth into soft stone '
+                   '(sandstone or a similar mineral)',
+        durationNote='permanent',
+        creaturesInMud=dict(reflex=dict(save=dict(type='reflex'),
+                                        toEscapeBeforeTheAreaIsHardened=True)),
+        countersAndDispels=['transmute-rock-to-mud'],
+        area='up to two 10-ft. cubes/level (S)',
+        material='sand, lime, and water')])
+    spell('transmute-rock-to-mud', [dict(
+        operation='transmute-rock-to-mud', applicationMode='adjudicate',
+        turns='natural, uncut or unworked rock of any sort into an equal '
+              'volume of mud',
+        magicalStoneNotAffected=True,
+        mudDepthLimitFt=10,
+        creatureSinking=dict(unableToLevitateFlyOrFreeItself=dict(
+            sinksUntil='hip- or chest-deep',
+            speedReducedToFt=5,
+            attackRollAndAcPenalty=-2)),
+        brushThrownAtop=dict(supportsCreaturesAbleToClimOnTop=True),
+        bottomWalkers=dict(wadeAtSpeedFt=5),
+        castOnACavernOrTunnelCeiling=dict(
+            mudFallsToTheFloorInAPool=dict(depthFt=5),
+            fallingMudAndCaveIn=dict(damage='8d6 bludgeoning',
+                                     halfOnReflex=dict(
+                                         save=dict(type='reflex',
+                                                   mode='half')))),
+        workedStone=dict(generallyImmune=dict(castlesAndLargeStoneBuildings=True,
+                                              cantAffectWorkedStone=True,
+                                              doesntReachFoundations=True),
+                         smallBuildings=dict(foundationsShallowEnoughToBeDamagedOrPartiallyToppled=True)),
+        mudRemainsUntil=dict(dispelMagic=True, transmuteMudToRock=True,
+                             notNecessarilyItsForm=True),
+        evaporationTurnsTheMudToNormalDirtOverDays=dict(
+            dependsOnExposureToSunWindAndNormalDrainage=True),
+        area='up to two 10-ft. cubes/level (S)',
+        material='clay and water')])
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

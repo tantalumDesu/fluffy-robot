@@ -187822,6 +187822,705 @@
           }
         }
       ],
+      "awaken": [
+        {
+          "operation": "awaken",
+          "applicationMode": "adjudicate",
+          "cast": {
+            "castingTime": "24 hours",
+            "willSaveToSucceed": {
+              "dcFormula": "10 + HD",
+              "animalUsesCurrentHd": true,
+              "treeUsesAwakenedHd": true,
+              "target": "Will negates (object)"
+            }
+          },
+          "awakenedIsFriendlyTowardYou": true,
+          "noSpecialEmpathyOrConnection": {
+            "servesYouInSpecificTasksIfYouCommunicateYourDesires": true
+          },
+          "awakenedTree": {
+            "characteristicsAsIfAnAnimatedObject": true,
+            "gainsThePlantType": true,
+            "intWisCha": "each 3d6",
+            "gainsAbilityToMoveLimbsRootsVinesCreepers": true,
+            "sensesSimilarToAHumans": true
+          },
+          "awakenedAnimal": {
+            "int": "3d6",
+            "cha": "+1d3",
+            "hd": "+2",
+            "typeBecomes": "magical beast (augmented animal)",
+            "cantServeAs": {
+              "animalCompanion": true,
+              "familiar": true,
+              "specialMount": true
+            }
+          },
+          "languages": {
+            "oneLanguageYouKnow": true,
+            "plusOneAdditionalLanguagePerPointOfIntelligenceBonus": true
+          },
+          "xpCost": 250,
+          "id": "awaken:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Awaken"
+          }
+        }
+      ],
+      "chill-metal": [
+        {
+          "operation": "temperature-metal",
+          "applicationMode": "adjudicate",
+          "damageType": "cold",
+          "metal": "extremely cold",
+          "saves": {
+            "unattendedNonmagicalMetal": null,
+            "magicalMetal": {
+              "allowedASave": true
+            },
+            "itemInACreaturesPossession": {
+              "usesTheCreaturesSaveBonusUnlessItsOwnIsHigher": true
+            }
+          },
+          "creatureDamage": {
+            "full": {
+              "ifItsArmorIsAffected": true,
+              "orMetalWeighingOneFifthOfItsWeight": true
+            },
+            "minimum": "1 or 2 points",
+            "minimumWhen": {
+              "notWearingMetalArmor": true,
+              "carriedMetalUnderOneFifthWeight": true
+            }
+          },
+          "roundLadder": [
+            {
+              "round": 1,
+              "temperature": "cold",
+              "damage": null
+            },
+            {
+              "round": 2,
+              "temperature": "icy",
+              "damage": "1d4"
+            },
+            {
+              "round": "3–5",
+              "temperature": "freezing",
+              "damage": "2d4"
+            },
+            {
+              "round": 6,
+              "temperature": "icy",
+              "damage": "1d4"
+            },
+            {
+              "round": 7,
+              "temperature": "cold",
+              "damage": null
+            }
+          ],
+          "heatNegatesOnAPointForPointBasis": {
+            "viceVersa": true
+          },
+          "underwater": {
+            "dealsNoDamage": true,
+            "iceImmediatelyForms": {
+              "moreBuoyant": true
+            }
+          },
+          "countersAndDispels": [
+            "heat-metal"
+          ],
+          "targetRange": "metal equipment of one creature per two levels, no two of which can be more than 30 ft. apart; or 25 lb. of metal/level, none of which can be more than 30 ft. away from any of the rest",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "chill-metal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 7
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Chill Metal"
+          }
+        }
+      ],
+      "heat-metal": [
+        {
+          "operation": "temperature-metal",
+          "applicationMode": "adjudicate",
+          "damageType": "fire",
+          "metal": "extremely warm",
+          "saves": {
+            "unattendedNonmagicalMetal": null,
+            "magicalMetal": {
+              "allowedASave": true
+            },
+            "itemInACreaturesPossession": {
+              "usesTheCreaturesSaveBonusUnlessItsOwnIsHigher": true
+            }
+          },
+          "creatureDamage": {
+            "full": {
+              "ifItsArmorIsAffected": true,
+              "orMetalWeighingOneFifthOfItsWeight": true
+            },
+            "minimum": "1 or 2 points",
+            "minimumWhen": {
+              "notWearingMetalArmor": true,
+              "carriedMetalUnderOneFifthWeight": true
+            }
+          },
+          "roundLadder": [
+            {
+              "round": 1,
+              "temperature": "warm",
+              "damage": null
+            },
+            {
+              "round": 2,
+              "temperature": "hot",
+              "damage": "1d4"
+            },
+            {
+              "round": "3–5",
+              "temperature": "searing",
+              "damage": "2d4"
+            },
+            {
+              "round": 6,
+              "temperature": "hot",
+              "damage": "1d4"
+            },
+            {
+              "round": 7,
+              "temperature": "warm",
+              "damage": null
+            }
+          ],
+          "coldNegatesOnAPointForPointBasis": {
+            "viceVersa": true
+          },
+          "underwater": {
+            "dealsHalfDamage": true,
+            "boilsTheSurroundingWater": true
+          },
+          "countersAndDispels": [
+            "chill-metal"
+          ],
+          "targetRange": "metal equipment of one creature per two levels, no two of which can be more than 30 ft. apart; or 25 lb. of metal/level, all of which must be within a 30-ft. circle",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "heat-metal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 7
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heat Metal"
+          }
+        }
+      ],
+      "move-earth": [
+        {
+          "operation": "move-earth",
+          "applicationMode": "adjudicate",
+          "moves": "dirt (clay, loam, sand)",
+          "effects": {
+            "collapsingEmbankments": true,
+            "movingHillocks": true,
+            "shiftingDunes": true
+          },
+          "rockFormationsCanBeCollapsedOrMoved": false,
+          "castingTime": {
+            "per": "every 150-foot square up to 10 feet deep",
+            "minutes": 10,
+            "maximum": {
+              "area": "750 ft. by 750 ft.",
+              "takes": "4 hours and 10 minutes"
+            }
+          },
+          "doesNotViolentlyBreakTheSurface": {
+            "wavelikeCrestsAndTroughs": true,
+            "earthReactsWithGlacierlikeFluidity": true,
+            "treesStructuresRockFormationsMostlyUnaffectedExceptElevation": true
+          },
+          "cannotBeUsedForTunneling": true,
+          "generallyTooSlowToTrapOrBuryCreatures": true,
+          "primaryUse": "digging or filling moats or adjusting terrain contours before a battle",
+          "noEffectOnEarthCreatures": true,
+          "material": "a mixture of soils (clay, loam, and sand) in a small bag, and an iron blade",
+          "id": "move-earth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Move Earth"
+          }
+        }
+      ],
+      "passwall": [
+        {
+          "operation": "passwall",
+          "applicationMode": "adjudicate",
+          "passageThrough": [
+            "wooden",
+            "plaster",
+            "stone walls"
+          ],
+          "notThrough": [
+            "metal or other harder materials"
+          ],
+          "depth": {
+            "baseFt": 10,
+            "plusPerThreeLevelsAbove9thFt": 5,
+            "examples": [
+              "15 feet at 12th",
+              "20 feet at 15th"
+            ],
+            "maximumFt": 25
+          },
+          "thickerThanThePassage": {
+            "aNicheOrShortTunnelOnly": true,
+            "severalCastingsFormAContinuingPassage": true
+          },
+          "whenItEnds": {
+            "creaturesEjected": {
+              "naturalExpiry": "out the nearest exit",
+              "dispelledOrDismissed": "out the far exit if there is one, or out the sole exit if there is only one"
+            }
+          },
+          "effect": "a 5-ft. by 8-ft. opening, 10 ft. deep plus 5 ft. deep per three additional levels",
+          "material": "a pinch of sesame seeds",
+          "id": "passwall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Passwall"
+          }
+        }
+      ],
+      "repel-wood": [
+        {
+          "operation": "repel-wood",
+          "applicationMode": "adjudicate",
+          "wavesPushAllWoodenObjectsInThePathAwayFromYou": true,
+          "fixed": {
+            "largerThan3InchesDiameterNotAffected": true,
+            "threeInchesOrSmaller": {
+              "splinterAndBreak": true,
+              "piecesMoveWithTheWave": true
+            }
+          },
+          "looseObjectsAreAffected": true,
+          "repelledRate": "40 feet per round",
+          "dragged": {
+            "shieldsSpearsShaftsHaftsArrowsBolts": true,
+            "carryingCreatureCanLetGo": true,
+            "shieldCanBeLoosed": {
+              "action": "move action",
+              "drop": "free action"
+            }
+          },
+          "plantedSpearSplinters": true,
+          "evenMagicItemsWithWoodenSectionsAreRepelled": {
+            "antimagicFieldBlocksTheEffects": true
+          },
+          "pathSetAtCasting": {
+            "youMayThenDoOtherThingsOrGoElsewhere": true
+          },
+          "id": "repel-wood:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Repel Wood"
+          }
+        }
+      ],
+      "reverse-gravity": [
+        {
+          "operation": "reverse-gravity",
+          "applicationMode": "adjudicate",
+          "reversesGravityInAnArea": true,
+          "allUnattachedObjectsAndCreatures": {
+            "fallUpward": true,
+            "reachTheTopIn": "1 round"
+          },
+          "strikingSomethingSolid": {
+            "strikeItAsDuringANormalDownwardFall": true
+          },
+          "reachingTheTopWithoutStriking": {
+            "remainsThereOscillatingSlightlyUntilTheSpellEnds": true
+          },
+          "atTheEndOfTheDuration": {
+            "fallDownward": true
+          },
+          "reflex": {
+            "save": {
+              "type": "reflex"
+            },
+            "toSecureItselfWhenTheSpellStrikes": true,
+            "requiresSomethingToHoldOnto": true
+          },
+          "creaturesWhoCanFlyOrLevitate": {
+            "keepThemselvesFromFalling": true
+          },
+          "area": "up to one 10-ft. cube per two levels (S)",
+          "material": "a lodestone and iron filings",
+          "id": "reverse-gravity:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Reverse Gravity"
+          }
+        }
+      ],
+      "rusting-grasp": [
+        {
+          "operation": "rusting-grasp",
+          "applicationMode": "adjudicate",
+          "touchDestroys": {
+            "anyIronOrIronAlloyItem": true,
+            "becomesRustedPittedAndWorthless": true
+          },
+          "oversizedItems": {
+            "aThreeFtRadiusVolumeOfTheMetalIsRusted": true
+          },
+          "magicItemsMadeOfMetalAreImmune": true,
+          "inCombat": {
+            "viaASuccessfulMeleeTouchAttack": true,
+            "destroys": "1d6 points of Armor Class gained from metal armor (to the maximum amount of protection the armor offered)"
+          },
+          "opponentsWeapons": {
+            "moreDifficultToGrasp": true,
+            "requiresAMeleeTouchAttackAgainstTheWeapon": true,
+            "aMetalWeaponThatIsHitIsDestroyed": true,
+            "provokesAnAttackOfOpportunity": true,
+            "youMustTouchTheWeaponNotTheOtherWayAround": true
+          },
+          "ferrousCreature": {
+            "damage": "3d6 +1 per caster level (maximum +15)",
+            "per": "successful attack"
+          },
+          "durationSeeTextNote": "the spell lasts 1 round per level with one melee touch attack per round; the touch-based item destruction is instantaneous",
+          "targetRange": "one nonmagical ferrous object (or the volume of the object within 3 ft. of the touched point) or one ferrous creature",
+          "id": "rusting-grasp:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Rusting Grasp"
+          }
+        }
+      ],
+      "soften-earth-and-stone": [
+        {
+          "operation": "soften-earth-and-stone",
+          "applicationMode": "adjudicate",
+          "softens": "all natural, undressed earth or stone in the spell’s area",
+          "wetEarthBecomesThickMud": true,
+          "dryEarthBecomesLooseSandOrDirt": true,
+          "stoneBecomesSoftClay": {
+            "easilyMoldedOrChopped": true
+          },
+          "depthFt": "1 to 4, depending on the toughness or resilience of the ground at that spot",
+          "cannot": {
+            "affectMagicalEnchantedDressedOrWorkedStone": true,
+            "affectEarthOrStoneCreatures": true
+          },
+          "creatureInMud": {
+            "reflex": {
+              "save": {
+                "type": "reflex"
+              }
+            },
+            "onFail": {
+              "caughtFor": "1d2 rounds",
+              "unableTo": {
+                "move": true,
+                "attack": true,
+                "castSpells": true
+              }
+            },
+            "onSuccess": {
+              "moveThroughAtHalfSpeed": true,
+              "cantRunOrCharge": true
+            }
+          },
+          "looseDirt": {
+            "allCreaturesMoveAtOnlyHalfSpeed": true,
+            "cantRunOrCharge": true
+          },
+          "stoneIntoClay": {
+            "doesNotHinderMovement": true,
+            "allowsCuttingShapingExcavation": true
+          },
+          "cavernCeilingsAndVerticalSurfaces": {
+            "CanBeAffected": true,
+            "usuallyCausesAModerateCollapseOrLandslide": true
+          },
+          "manufacturedStructures": {
+            "moderateDamageBySofteningTheGroundBeneath": true,
+            "mostWellBuiltStructuresOnlyDamagedNotDestroyed": true
+          },
+          "area": "10-ft. square/level; see text",
+          "id": "soften-earth-and-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Soften Earth and Stone"
+          }
+        }
+      ],
+      "stone-shape": [
+        {
+          "operation": "stone-shape",
+          "applicationMode": "adjudicate",
+          "formOneExistingPieceOfStoneIntoAnyShape": true,
+          "crudeCoffersDoorsAndSoForthPossible": {
+            "fineDetailIsntPossible": true
+          },
+          "chanceAnyShapeIncludingMovingPartsSimplyDoesntWork": "30%",
+          "targetRange": "stone or stone object touched, up to 10 cu. ft. + 1 cu. ft./level",
+          "material": "soft clay, worked into roughly the desired shape and touched to the stone while the verbal component is uttered",
+          "id": "stone-shape:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Stone Shape"
+          }
+        }
+      ],
+      "stone-to-flesh": [
+        {
+          "operation": "stone-to-flesh",
+          "applicationMode": "adjudicate",
+          "restores": {
+            "aPetrifiedCreatureToItsNormalState": true,
+            "lifeAndGoods": true,
+            "anyPetrifiedCreatureRegardlessOfSize": true
+          },
+          "survival": {
+            "save": {
+              "type": "fortitude",
+              "dc": 15
+            }
+          },
+          "alsoConverts": {
+            "aMassOfStoneIntoAFleshySubstance": true,
+            "fleshIsInertAndLackingLife": {
+              "unlessALifeForceOrMagicalEnergyIsAvailable": true
+            },
+            "example": "a stone golem becomes a flesh golem; an ordinary statue becomes a corpse"
+          },
+          "affectedVolume": {
+            "cylinder": "1 foot to 3 feet in diameter, up to 10 feet long",
+            "orThatCylinderWithinALargerMassOfStone": true
+          },
+          "material": "a pinch of earth and a drop of blood",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "saveAppliesToObjects": true,
+          "spellResistance": true,
+          "id": "stone-to-flesh:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Stone to Flesh"
+          }
+        }
+      ],
+      "transmute-metal-to-wood": [
+        {
+          "operation": "transmute-metal-to-wood",
+          "applicationMode": "adjudicate",
+          "changesAllMetalObjectsWithinItsAreaToWood": true,
+          "carriedObjectsAffected": {
+            "weapons": true,
+            "armor": true,
+            "other": true
+          },
+          "magicObjects": {
+            "spellResistance": "20 + its caster level"
+          },
+          "artifactsCannotBeTransmuted": true,
+          "convertedWeapons": {
+            "attackAndDamagePenalty": -2,
+            "splinterAndBreakOnNaturalRoll": [
+              1,
+              2
+            ]
+          },
+          "convertedArmor": {
+            "armorBonusReducedBy": 2,
+            "losesAnotherPointWhenStruckWithNaturalRoll": [
+              19,
+              20
+            ]
+          },
+          "restoration": "only limited wish, miracle, wish, or similar magic",
+          "area": "all metal objects within a 40-ft.-radius burst",
+          "spellResistance": true,
+          "id": "transmute-metal-to-wood:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Transmute Metal to Wood"
+          }
+        }
+      ],
+      "transmute-mud-to-rock": [
+        {
+          "operation": "transmute-mud-to-rock",
+          "applicationMode": "adjudicate",
+          "transforms": "normal mud or quicksand of any depth into soft stone (sandstone or a similar mineral)",
+          "durationNote": "permanent",
+          "creaturesInMud": {
+            "reflex": {
+              "save": {
+                "type": "reflex"
+              },
+              "toEscapeBeforeTheAreaIsHardened": true
+            }
+          },
+          "countersAndDispels": [
+            "transmute-rock-to-mud"
+          ],
+          "area": "up to two 10-ft. cubes/level (S)",
+          "material": "sand, lime, and water",
+          "id": "transmute-mud-to-rock:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Transmute Mud to Rock"
+          }
+        }
+      ],
+      "transmute-rock-to-mud": [
+        {
+          "operation": "transmute-rock-to-mud",
+          "applicationMode": "adjudicate",
+          "turns": "natural, uncut or unworked rock of any sort into an equal volume of mud",
+          "magicalStoneNotAffected": true,
+          "mudDepthLimitFt": 10,
+          "creatureSinking": {
+            "unableToLevitateFlyOrFreeItself": {
+              "sinksUntil": "hip- or chest-deep",
+              "speedReducedToFt": 5,
+              "attackRollAndAcPenalty": -2
+            }
+          },
+          "brushThrownAtop": {
+            "supportsCreaturesAbleToClimOnTop": true
+          },
+          "bottomWalkers": {
+            "wadeAtSpeedFt": 5
+          },
+          "castOnACavernOrTunnelCeiling": {
+            "mudFallsToTheFloorInAPool": {
+              "depthFt": 5
+            },
+            "fallingMudAndCaveIn": {
+              "damage": "8d6 bludgeoning",
+              "halfOnReflex": {
+                "save": {
+                  "type": "reflex",
+                  "mode": "half"
+                }
+              }
+            }
+          },
+          "workedStone": {
+            "generallyImmune": {
+              "castlesAndLargeStoneBuildings": true,
+              "cantAffectWorkedStone": true,
+              "doesntReachFoundations": true
+            },
+            "smallBuildings": {
+              "foundationsShallowEnoughToBeDamagedOrPartiallyToppled": true
+            }
+          },
+          "mudRemainsUntil": {
+            "dispelMagic": true,
+            "transmuteMudToRock": true,
+            "notNecessarilyItsForm": true
+          },
+          "evaporationTurnsTheMudToNormalDirtOverDays": {
+            "dependsOnExposureToSunWindAndNormalDrainage": true
+          },
+          "area": "up to two 10-ft. cubes/level (S)",
+          "material": "clay and water",
+          "id": "transmute-rock-to-mud:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Transmute Rock to Mud"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -239217,7 +239916,7 @@
                 "line": 128
               },
               "spellId": "passwall",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "move-earth": {
               "name": "Move earth",
@@ -239227,7 +239926,7 @@
                 "line": 129
               },
               "spellId": "move-earth",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 11,
@@ -239857,7 +240556,7 @@
                 "line": 221
               },
               "spellId": "passwall",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "phase-door": {
               "name": "Phase door",
@@ -375539,6 +376238,605 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/whispering-wind/0/duration"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1": {
+        "title": "Awaken:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/awaken/0/source"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/cast": {
+        "title": "Cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/cast"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/cast/willSaveToSucceed": {
+        "title": "Will save to succeed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/cast/willSaveToSucceed"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/noSpecialEmpathyOrConnection": {
+        "title": "No special empathy or connection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/noSpecialEmpathyOrConnection"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/awakenedTree": {
+        "title": "Awakened tree",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/awakenedTree"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/awakenedAnimal": {
+        "title": "Awakened animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/awakenedAnimal"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/awakenedAnimal/cantServeAs": {
+        "title": "Cant serve as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/awakenedAnimal/cantServeAs"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/languages": {
+        "title": "Languages",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/languages"
+      },
+      "effects.spellEffectsBySpellId/awaken/awaken:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/awaken/0/duration"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1": {
+        "title": "Chill metal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/chill-metal/0/source"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/saves"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/saves/magicalMetal": {
+        "title": "Magical metal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/saves/magicalMetal"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/saves/itemInACreaturesPossession": {
+        "title": "Item in acreatures possession",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/saves/itemInACreaturesPossession"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/creatureDamage": {
+        "title": "Creature damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/creatureDamage"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/creatureDamage/full": {
+        "title": "Full",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/creatureDamage/full"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/creatureDamage/minimumWhen": {
+        "title": "Minimum when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/creatureDamage/minimumWhen"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/heatNegatesOnAPointForPointBasis": {
+        "title": "Heat negates on apoint for point basis",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/heatNegatesOnAPointForPointBasis"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/underwater": {
+        "title": "Underwater",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/underwater"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/underwater/iceImmediatelyForms": {
+        "title": "Ice immediately forms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/underwater/iceImmediatelyForms"
+      },
+      "effects.spellEffectsBySpellId/chill-metal/chill-metal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-metal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1": {
+        "title": "Heat metal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/heat-metal/0/source"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/saves"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/saves/magicalMetal": {
+        "title": "Magical metal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/saves/magicalMetal"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/saves/itemInACreaturesPossession": {
+        "title": "Item in acreatures possession",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/saves/itemInACreaturesPossession"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/creatureDamage": {
+        "title": "Creature damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/creatureDamage"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/creatureDamage/full": {
+        "title": "Full",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/creatureDamage/full"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/creatureDamage/minimumWhen": {
+        "title": "Minimum when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/creatureDamage/minimumWhen"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/coldNegatesOnAPointForPointBasis": {
+        "title": "Cold negates on apoint for point basis",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/coldNegatesOnAPointForPointBasis"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/underwater": {
+        "title": "Underwater",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/underwater"
+      },
+      "effects.spellEffectsBySpellId/heat-metal/heat-metal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heat-metal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1": {
+        "title": "Move earth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/move-earth/0/source"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1/effects": {
+        "title": "Effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0/effects"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0/castingTime"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1/castingTime/maximum": {
+        "title": "Maximum",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0/castingTime/maximum"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1/doesNotViolentlyBreakTheSurface": {
+        "title": "Does not violently break the surface",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0/doesNotViolentlyBreakTheSurface"
+      },
+      "effects.spellEffectsBySpellId/move-earth/move-earth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/move-earth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1": {
+        "title": "Passwall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/passwall/0/source"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1/depth": {
+        "title": "Depth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0/depth"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1/thickerThanThePassage": {
+        "title": "Thicker than the passage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0/thickerThanThePassage"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1/whenItEnds": {
+        "title": "When it ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0/whenItEnds"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1/whenItEnds/creaturesEjected": {
+        "title": "Creatures ejected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0/whenItEnds/creaturesEjected"
+      },
+      "effects.spellEffectsBySpellId/passwall/passwall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/passwall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1": {
+        "title": "Repel wood:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/repel-wood/0/source"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/fixed": {
+        "title": "Fixed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/fixed"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/fixed/threeInchesOrSmaller": {
+        "title": "Three inches or smaller",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/fixed/threeInchesOrSmaller"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/dragged": {
+        "title": "Dragged",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/dragged"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/dragged/shieldCanBeLoosed": {
+        "title": "Shield can be loosed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/dragged/shieldCanBeLoosed"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/evenMagicItemsWithWoodenSectionsAreRepelled": {
+        "title": "Even magic items with wooden sections are repelled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/evenMagicItemsWithWoodenSectionsAreRepelled"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/pathSetAtCasting": {
+        "title": "Path set at casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/pathSetAtCasting"
+      },
+      "effects.spellEffectsBySpellId/repel-wood/repel-wood:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-wood/0/duration"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1": {
+        "title": "Reverse gravity:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/source"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/allUnattachedObjectsAndCreatures": {
+        "title": "All unattached objects and creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/allUnattachedObjectsAndCreatures"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/strikingSomethingSolid": {
+        "title": "Striking something solid",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/strikingSomethingSolid"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/reachingTheTopWithoutStriking": {
+        "title": "Reaching the top without striking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/reachingTheTopWithoutStriking"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/atTheEndOfTheDuration": {
+        "title": "At the end of the duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/atTheEndOfTheDuration"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/reflex"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/reflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/reflex/save"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/creaturesWhoCanFlyOrLevitate": {
+        "title": "Creatures who can fly or levitate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/creaturesWhoCanFlyOrLevitate"
+      },
+      "effects.spellEffectsBySpellId/reverse-gravity/reverse-gravity:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reverse-gravity/0/duration"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1": {
+        "title": "Rusting grasp:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/source"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1/touchDestroys": {
+        "title": "Touch destroys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/touchDestroys"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1/oversizedItems": {
+        "title": "Oversized items",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/oversizedItems"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1/inCombat": {
+        "title": "In combat",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/inCombat"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1/opponentsWeapons": {
+        "title": "Opponents weapons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/opponentsWeapons"
+      },
+      "effects.spellEffectsBySpellId/rusting-grasp/rusting-grasp:1/ferrousCreature": {
+        "title": "Ferrous creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/rusting-grasp/0/ferrousCreature"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1": {
+        "title": "Soften earth and stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/stoneBecomesSoftClay": {
+        "title": "Stone becomes soft clay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/stoneBecomesSoftClay"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud": {
+        "title": "Creature in mud",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud/reflex"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud/reflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud/reflex/save"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud/onFail"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud/onFail/unableTo": {
+        "title": "Unable to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud/onFail/unableTo"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/creatureInMud/onSuccess": {
+        "title": "On success",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/creatureInMud/onSuccess"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/looseDirt": {
+        "title": "Loose dirt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/looseDirt"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/stoneIntoClay": {
+        "title": "Stone into clay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/stoneIntoClay"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/cavernCeilingsAndVerticalSurfaces": {
+        "title": "Cavern ceilings and vertical surfaces",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/cavernCeilingsAndVerticalSurfaces"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/manufacturedStructures": {
+        "title": "Manufactured structures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/manufacturedStructures"
+      },
+      "effects.spellEffectsBySpellId/soften-earth-and-stone/soften-earth-and-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/soften-earth-and-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/stone-shape/stone-shape:1": {
+        "title": "Stone shape:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-shape/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/stone-shape/0/source"
+      },
+      "effects.spellEffectsBySpellId/stone-shape/stone-shape:1/crudeCoffersDoorsAndSoForthPossible": {
+        "title": "Crude coffers doors and so forth possible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-shape/0/crudeCoffersDoorsAndSoForthPossible"
+      },
+      "effects.spellEffectsBySpellId/stone-shape/stone-shape:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-shape/0/duration"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1": {
+        "title": "Stone to flesh:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/source"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/restores": {
+        "title": "Restores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/restores"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/survival": {
+        "title": "Survival",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/survival"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/survival/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/survival/save"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/alsoConverts": {
+        "title": "Also converts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/alsoConverts"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/alsoConverts/fleshIsInertAndLackingLife": {
+        "title": "Flesh is inert and lacking life",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/alsoConverts/fleshIsInertAndLackingLife"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/affectedVolume": {
+        "title": "Affected volume",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/affectedVolume"
+      },
+      "effects.spellEffectsBySpellId/stone-to-flesh/stone-to-flesh:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/stone-to-flesh/0/duration"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1": {
+        "title": "Transmute metal to wood:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/source"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1/carriedObjectsAffected": {
+        "title": "Carried objects affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/carriedObjectsAffected"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1/magicObjects": {
+        "title": "Magic objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/magicObjects"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1/convertedWeapons": {
+        "title": "Converted weapons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/convertedWeapons"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1/convertedArmor": {
+        "title": "Converted armor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/convertedArmor"
+      },
+      "effects.spellEffectsBySpellId/transmute-metal-to-wood/transmute-metal-to-wood:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-metal-to-wood/0/duration"
+      },
+      "effects.spellEffectsBySpellId/transmute-mud-to-rock/transmute-mud-to-rock:1": {
+        "title": "Transmute mud to rock:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0/source"
+      },
+      "effects.spellEffectsBySpellId/transmute-mud-to-rock/transmute-mud-to-rock:1/creaturesInMud": {
+        "title": "Creatures in mud",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0/creaturesInMud"
+      },
+      "effects.spellEffectsBySpellId/transmute-mud-to-rock/transmute-mud-to-rock:1/creaturesInMud/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0/creaturesInMud/reflex"
+      },
+      "effects.spellEffectsBySpellId/transmute-mud-to-rock/transmute-mud-to-rock:1/creaturesInMud/reflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0/creaturesInMud/reflex/save"
+      },
+      "effects.spellEffectsBySpellId/transmute-mud-to-rock/transmute-mud-to-rock:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-mud-to-rock/0/duration"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1": {
+        "title": "Transmute rock to mud:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/source"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/creatureSinking": {
+        "title": "Creature sinking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/creatureSinking"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/creatureSinking/unableToLevitateFlyOrFreeItself": {
+        "title": "Unable to levitate fly or free itself",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/creatureSinking/unableToLevitateFlyOrFreeItself"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/brushThrownAtop": {
+        "title": "Brush thrown atop",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/brushThrownAtop"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/bottomWalkers": {
+        "title": "Bottom walkers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/bottomWalkers"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/castOnACavernOrTunnelCeiling": {
+        "title": "Cast on acavern or tunnel ceiling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/castOnACavernOrTunnelCeiling"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/castOnACavernOrTunnelCeiling/mudFallsToTheFloorInAPool": {
+        "title": "Mud falls to the floor in apool",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/castOnACavernOrTunnelCeiling/mudFallsToTheFloorInAPool"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn": {
+        "title": "Falling mud and cave in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn/halfOnReflex": {
+        "title": "Half on reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn/halfOnReflex"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn/halfOnReflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/castOnACavernOrTunnelCeiling/fallingMudAndCaveIn/halfOnReflex/save"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/workedStone": {
+        "title": "Worked stone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/workedStone"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/workedStone/generallyImmune": {
+        "title": "Generally immune",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/workedStone/generallyImmune"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/workedStone/smallBuildings": {
+        "title": "Small buildings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/workedStone/smallBuildings"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/mudRemainsUntil": {
+        "title": "Mud remains until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/mudRemainsUntil"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/evaporationTurnsTheMudToNormalDirtOverDays": {
+        "title": "Evaporation turns the mud to normal dirt over days",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/evaporationTurnsTheMudToNormalDirtOverDays"
+      },
+      "effects.spellEffectsBySpellId/transmute-rock-to-mud/transmute-rock-to-mud:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transmute-rock-to-mud/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

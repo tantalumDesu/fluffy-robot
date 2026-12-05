@@ -2979,3 +2979,38 @@ no-verbal-components rule shared with magic mouth; the registry's manual "No mor
 hour/level or until discharged" rode as an explicit hour/level dict with noMoreThan and
 untilDischarged flags). Transmutation's remainder: the stone/earth/metal family and the misc
 tail.
+
+#### Transmutation continues: the stone/earth/metal family (2026-12-05)
+
+Fourteen spells. The terrain reshapers: soften earth and stone (the mud/sand/clay triad, the
+1-to-4-foot depth by ground toughness, the Reflex-caught 1d2-rounds mud trap vs the half-speed
+success, the loose-dirt floor rules, cavern ceilings and cliff faces with their moderate
+collapses, and the settle-damage clause for manufactured structures) and move earth (dirt only —
+the no-rock-formations bar, the 10-minutes-per-150-foot-square casting scale peaking at 4 hours
+10 minutes for the 750-foot maximum, the glacierlike fluidity, the no-tunneling and no-burying
+bars). The transmute trio: transmute mud to rock (the escape-before-hardening Reflex, countering
+rock to mud) and transmute rock to mud (magical stone untouched, the 10-foot mud depth, the
+hip/chest-deep sink with 5-foot speed and the −2 attack/AC, the brush bridge, the ceiling
+casting's 8d6 cave-in halved on Reflex, the worked-stone immunity gradient from castles to small
+buildings, the dispel/mud-to-rock restore and the days-long evaporation) — plus transmute metal
+to wood (the area burst, the 20+CL magic-object SR, artifact immunity, the −2 weapons and the
+splinter-on-natural-1-or-2 rule, the armor's strike-driven decay on natural 19–20, and
+wish-class restoration only). The metal-bane pair share a temperature-metal operation: chill
+metal and heat metal (the no-save unattended nonmagical metal vs magical saves, the one-fifth-
+weight full-damage rule with the 1–2-point minimum, the seven-round warm/hot/searing ladder,
+the point-for-point cold/fire negation, and the underwater asymmetry — chill freezes and floats,
+heat half-damages and boils). Stone shape transcribes as wood shape's stone twin (the 30%
+moving-parts failure, soft-clay material). The targeted destroyers: rusting grasp (touch
+destruction of iron, the 3-foot-radius oversized rule, metal magic-item immunity, the 1d6-AC
+combat corrosion, the AoO-provoking weapon strikes, 3d6+CL against ferrous creatures, the
+manual see-text duration riding as 1 round/level touch attacks), repel wood (the set-path wave,
+the 3-inch fixed/loose split, the 40-feet-per-round repulsion, the shield loosed as a move
+action, magic items repelled but antimagic blocks), passwall (10 + 5-per-three-levels depth to
+the 25-foot cap, the niche rule for thick walls, the nearest-vs-far-exit ejection split between
+natural expiry and dispel), reverse gravity (the upward fall, the top-of-area oscillation, the
+Reflex secure-itself needing a hold), stone to flesh (the petrification cure with the DC 15
+Fortitude survival save, the inert-flesh rule with the stone-golem-to-flesh-golem example, the
+1-to-3-foot cylinder), and awaken (the 24-hour casting with the caster's Will save at 10 + HD
+to succeed, the animated-object tree with 3d6 ability scores and the plant type, the animal's
+3d6 Int/+1d3 Cha/+2 HD becoming magical beast (augmented animal) barred from companion roles,
+the language grant, and the 250 XP cost). Transmutation's remainder: the misc tail.

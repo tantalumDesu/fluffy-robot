@@ -973,3 +973,16 @@ message + whispering-wind (the two manual-kind registry durations rode as explic
 shrink-item day/level, whispering-wind hour/level with noMoreThan + untilDischarged flags). The
 spell() 'target' overwrite bit again (mage-hand) — custom target text stays on 'targetRange'.
 `tools/test_transmutation_utilities.py` (16 tests). Suite 1502 OK. Gate 0 diffs.
+
+## Transmutation continues: stone/earth/metal family (2026-12-05)
+
+Fourteen spells: soften-earth-and-stone + move-earth, the transmute trio (mud-to-rock and
+rock-to-mud countering each other; metal-to-wood with its decay rules), the chill-metal /
+heat-metal pair sharing one temperature-metal operation (the seven-round ladders, the
+point-for-point negation, the underwater asymmetry), stone-shape, rusting-grasp (manual see-text
+duration → duration=False with the 1-round/level attack cadence captured in the row), repel-wood,
+passwall (nearest-vs-far-exit ejection split), reverse-gravity, stone-to-flesh (DC 15 Fortitude
+survival save), and awaken (caster-side Will save to succeed, 24-hour casting, 250 XP). Lesson
+re-hit: a row with a trailing duration kwarg closes `)])` — repel-wood's heredoc insert needed
+the same closer repair as feather-fall in slice 1. `tools/test_transmutation_stone_family.py`
+(16 tests). Suite 1518 OK. Gate 0 diffs.
