@@ -3733,3 +3733,34 @@ withering — transform/toggle + on-hit riders), charge pool (flame extinguishin
 daily uses), item-dispel ray (negation), summon state machine (python), mass-charm consumable
 budget (rulership), and the demiplane (security). UNTYPED-ENTRIES.md regenerated: 235
 reference-only entries, rods section 11.
+
+#### Item slice: wondrous powers II — 11 items typed, 4 stays recorded (2026-12-05)
+
+Second slice over the wondrous adjudication tail. Eleven items type (resolution
+supported-workflow):
+
+- **timedPower transaction**: boots of levitation (on command, at-will levitate with the
+  spell's duration cap at CL 3rd — 3 minutes per activation) and slippers of spider climbing
+  (a pooled 10-minute daily budget, split as the wearer chooses; the spider-climb
+  climb-movement effect — 20-ft climb speed, hands free — rides the sheet input through
+  active_wondrous_effects; severely slippery surfaces defeat recorded).
+- **command-word payloads** (activation transaction + caller-side resolution): cape of the
+  mountebank (dimension door 1/day, smoke cloud), boots of teleportation and helm of
+  teleportation (teleport 3/day each), amulet of the planes (plane shift, no use cap, DC 15
+  Intelligence activation check with the 01–60/61–100 random-location/random-plane failure
+  table verbatim), lantern of revealing (a lit toggle that reveals invisibility as
+  invisibility purge within 25 feet), stone of alarm (affixes to an object; the screech
+  trigger — one hour, quarter-mile — rides the typed alarm operation), wind fan (gust of wind
+  1/day with no risk; the transcribed 20%-per-extra-use cumulative tear risk is a recorded
+  riskProfile for caller adjudication).
+- **immunity grants** (throat slot, worn): periapt of health (disease, including
+  supernatural) and periapt of proof against poison (poison, with the transcribed note that
+  poisons active when donned still run their course). The effect tags mirror the typed
+  condition families, so the block activates through effect_state once divination/condition
+  paths carry the tags.
+- **Recorded stays** (stayReason + source line): hat of disguise (no transcribed activation
+  cadence or duration cap), wings of flying (speed and maneuverability stated, no duration
+  cap or use limit), horseshoes of speed and horseshoes of a zephyr (mount footwear with no
+  hooves slot; the +30-ft enhancement and no-touch flight need a mount-equipment relation).
+
+UNTYPED-ENTRIES.md regenerated: 224 reference-only entries, wondrous section 160.

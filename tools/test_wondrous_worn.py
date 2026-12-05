@@ -109,7 +109,7 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # Six worn items, ten pearls, five amulets, and the gap-5 family
         # slice (gauntlets, circlet, lens, robe of eyes, mantle, pale green
         # prism; the haversack keeps reference-only with its profile).
-        self.assertEqual(len(reference), 171)
+        self.assertEqual(len(reference), 160)
         self.assertGreater(len(reference), 150, 'most wondrous items remain prose-only by design')
 
 

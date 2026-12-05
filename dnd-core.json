@@ -253382,7 +253382,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 652
         },
-        "descriptionFamilyId": "hat-of-disguise"
+        "descriptionFamilyId": "hat-of-disguise",
+        "stayReason": "the prose states no activation cadence and no duration cap for the disguise self equivalence"
       },
       "magic:wondrous:pipes-of-sounding": {
         "id": "magic:wondrous:pipes-of-sounding",
@@ -253762,12 +253763,34 @@
         "name": "Stone of alarm",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1129
         },
-        "descriptionFamilyId": "stone-of-alarm"
+        "descriptionFamilyId": "stone-of-alarm",
+        "commandWordPowers": [
+          {
+            "id": "affix",
+            "action": "standard",
+            "dailyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "alarm",
+              "affixesToObject": true,
+              "trigger": {
+                "anyoneTouchesExceptCommandWordSpeaker": true
+              },
+              "screech": {
+                "duration": {
+                  "unit": "hour",
+                  "amount": 1
+                },
+                "audibleRadius": "quarter-mile"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:bag-of-tricks-rust": {
         "id": "magic:wondrous:bag-of-tricks-rust",
@@ -253836,7 +253859,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 740
         },
-        "descriptionFamilyId": "horseshoes-of-speed"
+        "descriptionFamilyId": "horseshoes-of-speed",
+        "stayReason": "mount footwear: no hooves slot exists; the +30 ft enhancement needs a mount-equipment relation"
       },
       "magic:wondrous:rope-of-climbing": {
         "id": "magic:wondrous:rope-of-climbing",
@@ -254325,12 +254349,30 @@
         "name": "Slippers of spider climbing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1119
         },
-        "descriptionFamilyId": "slippers-of-spider-climbing"
+        "descriptionFamilyId": "slippers-of-spider-climbing",
+        "allowedSlotIds": [
+          "feet"
+        ],
+        "timedPower": {
+          "spellId": "spider-climb",
+          "action": "free",
+          "budget": {
+            "unit": "minute",
+            "amount": 10,
+            "per": "day"
+          },
+          "consecutiveRequired": false,
+          "slipperySurfacesDefeat": true,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1119
+          }
+        }
       },
       "magic:wondrous:incense-of-meditation": {
         "id": "magic:wondrous:incense-of-meditation",
@@ -254593,12 +254635,28 @@
         "name": "Wind fan",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1218
         },
-        "descriptionFamilyId": "wind-fan"
+        "descriptionFamilyId": "wind-fan",
+        "commandWordPowers": [
+          {
+            "id": "gust",
+            "action": "standard",
+            "dailyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "gust-of-wind",
+              "riskProfile": {
+                "extraUseTearChancePercentPerUse": 20,
+                "outcome": "tears into useless, nonmagical tatters"
+              },
+              "riskResolution": "caller-adjudicated"
+            }
+          }
+        ]
       },
       "magic:wondrous:necklace-of-fireballs-type-v": {
         "id": "magic:wondrous:necklace-of-fireballs-type-v",
@@ -254707,7 +254765,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 744
         },
-        "descriptionFamilyId": "horseshoes-of-a-zephyr"
+        "descriptionFamilyId": "horseshoes-of-a-zephyr",
+        "stayReason": "mount footwear: no hooves slot exists; the no-touch flight needs a mount-equipment relation"
       },
       "magic:wondrous:pipes-of-haunting": {
         "id": "magic:wondrous:pipes-of-haunting",
@@ -254967,24 +255026,51 @@
         "name": "Periapt of health",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 938
         },
-        "descriptionFamilyId": "periapt-of-health"
+        "descriptionFamilyId": "periapt-of-health",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "effectTag": "disease",
+              "includesSupernatural": true,
+              "id": "magic:wondrous:periapt-of-health:immunity"
+            }
+          }
+        ]
       },
       "magic:wondrous:boots-of-levitation": {
         "id": "magic:wondrous:boots-of-levitation",
         "name": "Boots of levitation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 125
         },
-        "descriptionFamilyId": "boots-of-levitation"
+        "descriptionFamilyId": "boots-of-levitation",
+        "allowedSlotIds": [
+          "feet"
+        ],
+        "timedPower": {
+          "spellId": "levitate",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 3,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 125
+          }
+        }
       },
       "magic:wondrous:harp-of-charming": {
         "id": "magic:wondrous:harp-of-charming",
@@ -255639,12 +255725,28 @@
         "name": "Cape of the mountebank",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 199
         },
-        "descriptionFamilyId": "cape-of-the-mountebank"
+        "descriptionFamilyId": "cape-of-the-mountebank",
+        "allowedSlotIds": [
+          "shoulders"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "dimension-door",
+            "action": "standard",
+            "dailyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "dimension-door",
+              "smokeCloud": true,
+              "travelResolution": "caller-adjudicated"
+            }
+          }
+        ]
       },
       "magic:wondrous:phylactery-of-undead-turning": {
         "id": "magic:wondrous:phylactery-of-undead-turning",
@@ -256746,12 +256848,26 @@
         "name": "Periapt of proof against poison",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 942
         },
-        "descriptionFamilyId": "periapt-of-proof-against-poison"
+        "descriptionFamilyId": "periapt-of-proof-against-poison",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "effectTag": "poison",
+              "note": "poisons already in the wearer’s system when donned still run their course",
+              "id": "magic:wondrous:periapt-of-proof-against-poison:immunity"
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-scintillating-colors": {
         "id": "magic:wondrous:robe-of-scintillating-colors",
@@ -257080,12 +257196,26 @@
         "name": "Lantern of revealing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 820
         },
-        "descriptionFamilyId": "lantern-of-revealing"
+        "descriptionFamilyId": "lantern-of-revealing",
+        "commandWordPowers": [
+          {
+            "id": "lit",
+            "action": "standard",
+            "dailyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "comparableTo": "invisibility-purge",
+              "revealInvisibleRadiusFt": 25,
+              "requiresLit": true
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-blending": {
         "id": "magic:wondrous:robe-of-blending",
@@ -257509,12 +257639,27 @@
         "name": "Boots of teleportation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 137
         },
-        "descriptionFamilyId": "boots-of-teleportation"
+        "descriptionFamilyId": "boots-of-teleportation",
+        "allowedSlotIds": [
+          "feet"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "teleport",
+            "action": "standard",
+            "dailyLimit": 3,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "teleport",
+              "travelResolution": "caller-adjudicated"
+            }
+          }
+        ]
       },
       "magic:wondrous:bracers-of-armor-7": {
         "id": "magic:wondrous:bracers-of-armor-7",
@@ -257714,7 +257859,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 1222
         },
-        "descriptionFamilyId": "wings-of-flying"
+        "descriptionFamilyId": "wings-of-flying",
+        "stayReason": "the prose states the fly speed and maneuverability but no duration cap or use limit"
       },
       "magic:wondrous:cloak-of-etherealness": {
         "id": "magic:wondrous:cloak-of-etherealness",
@@ -258081,12 +258227,27 @@
         "name": "Helm of teleportation",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 689
         },
-        "descriptionFamilyId": "helm-of-teleportation"
+        "descriptionFamilyId": "helm-of-teleportation",
+        "allowedSlotIds": [
+          "head"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "teleport",
+            "action": "standard",
+            "dailyLimit": 3,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "teleport",
+              "travelResolution": "caller-adjudicated"
+            }
+          }
+        ]
       },
       "magic:wondrous:gem-of-seeing": {
         "id": "magic:wondrous:gem-of-seeing",
@@ -258735,12 +258896,36 @@
         "name": "Amulet of the planes",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 27
         },
-        "descriptionFamilyId": "amulet-of-the-planes"
+        "descriptionFamilyId": "amulet-of-the-planes",
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "plane-shift",
+            "action": "standard",
+            "dailyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "plane-shift",
+              "activationCheck": {
+                "ability": "int",
+                "dc": 15
+              },
+              "onFailure": {
+                "roll": "d%",
+                "randomLocationOnIntendedPlane": "01–60",
+                "randomPlane": "61–100"
+              },
+              "travelResolution": "caller-adjudicated"
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-eyes": {
         "id": "magic:wondrous:robe-of-eyes",
@@ -440011,6 +440196,31 @@
         "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm",
         "sourcePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/source"
       },
+      "inventory.itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/affix": {
+        "title": "Affix",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/affix/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/affix/payload/trigger": {
+        "title": "Trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/0/payload/trigger"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/affix/payload/screech": {
+        "title": "Screech",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/0/payload/screech"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/affix/payload/screech/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-alarm/commandWordPowers/0/payload/screech/duration"
+      },
       "inventory.itemsById/magic:wondrous:bag-of-tricks-rust": {
         "title": "Bag of tricks, rust",
         "kind": "reference",
@@ -440211,6 +440421,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:slippers-of-spider-climbing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:slippers-of-spider-climbing/source"
       },
+      "inventory.itemsById/magic:wondrous:slippers-of-spider-climbing/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:slippers-of-spider-climbing/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:slippers-of-spider-climbing/timedPower/source"
+      },
+      "inventory.itemsById/magic:wondrous:slippers-of-spider-climbing/timedPower/budget": {
+        "title": "Budget",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:slippers-of-spider-climbing/timedPower/budget"
+      },
       "inventory.itemsById/magic:wondrous:incense-of-meditation": {
         "title": "Incense of meditation",
         "kind": "reference",
@@ -440298,6 +440519,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:wind-fan",
         "sourcePath": "/inventory/itemsById/magic:wondrous:wind-fan/source"
+      },
+      "inventory.itemsById/magic:wondrous:wind-fan/commandWordPowers/gust": {
+        "title": "Gust",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:wind-fan/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:wind-fan/commandWordPowers/gust/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:wind-fan/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:wind-fan/commandWordPowers/gust/payload/riskProfile": {
+        "title": "Risk profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:wind-fan/commandWordPowers/0/payload/riskProfile"
       },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-v": {
         "title": "Necklace of fireballs type V",
@@ -440417,6 +440653,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:boots-of-levitation",
         "sourcePath": "/inventory/itemsById/magic:wondrous:boots-of-levitation/source"
+      },
+      "inventory.itemsById/magic:wondrous:boots-of-levitation/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:boots-of-levitation/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:boots-of-levitation/timedPower/source"
       },
       "inventory.itemsById/magic:wondrous:harp-of-charming": {
         "title": "Harp of charming",
@@ -440685,6 +440927,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:cape-of-the-mountebank",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cape-of-the-mountebank/source"
+      },
+      "inventory.itemsById/magic:wondrous:cape-of-the-mountebank/commandWordPowers/dimension-door": {
+        "title": "Dimension door",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cape-of-the-mountebank/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:cape-of-the-mountebank/commandWordPowers/dimension-door/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cape-of-the-mountebank/commandWordPowers/0/payload"
       },
       "inventory.itemsById/magic:wondrous:phylactery-of-undead-turning": {
         "title": "Phylactery of undead turning",
@@ -441304,6 +441556,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:lantern-of-revealing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:lantern-of-revealing/source"
       },
+      "inventory.itemsById/magic:wondrous:lantern-of-revealing/commandWordPowers/lit": {
+        "title": "Lit",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lantern-of-revealing/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:lantern-of-revealing/commandWordPowers/lit/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lantern-of-revealing/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:robe-of-blending": {
         "title": "Robe of blending",
         "kind": "reference",
@@ -441440,6 +441702,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:boots-of-teleportation",
         "sourcePath": "/inventory/itemsById/magic:wondrous:boots-of-teleportation/source"
+      },
+      "inventory.itemsById/magic:wondrous:boots-of-teleportation/commandWordPowers/teleport": {
+        "title": "Teleport",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:boots-of-teleportation/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:boots-of-teleportation/commandWordPowers/teleport/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:boots-of-teleportation/commandWordPowers/0/payload"
       },
       "inventory.itemsById/magic:wondrous:bracers-of-armor-7": {
         "title": "Bracers of armor +7",
@@ -441749,6 +442021,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:helm-of-teleportation",
         "sourcePath": "/inventory/itemsById/magic:wondrous:helm-of-teleportation/source"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-teleportation/commandWordPowers/teleport": {
+        "title": "Teleport",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-teleportation/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-teleportation/commandWordPowers/teleport/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-teleportation/commandWordPowers/0/payload"
       },
       "inventory.itemsById/magic:wondrous:gem-of-seeing": {
         "title": "Gem of seeing",
@@ -442168,6 +442450,26 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes",
         "sourcePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes/source"
+      },
+      "inventory.itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/plane-shift": {
+        "title": "Plane shift",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/plane-shift/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/plane-shift/payload/activationCheck": {
+        "title": "Activation check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/0/payload/activationCheck"
+      },
+      "inventory.itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/plane-shift/payload/onFailure": {
+        "title": "On failure",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:amulet-of-the-planes/commandWordPowers/0/payload/onFailure"
       },
       "inventory.itemsById/magic:wondrous:robe-of-eyes": {
         "title": "Robe of eyes",

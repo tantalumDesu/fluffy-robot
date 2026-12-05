@@ -1281,3 +1281,15 @@ explicit 0-based slice (the +1 slice silently shifted the window and leaked the
 construction line; the verbatim first/last row assertions caught it). Stale counts flipped
 (242→235, Rods 18→11). tools/test_rod_powers.py (13 tests). Suite 1821 OK. Gate 0.
 UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Item slice: wondrous powers II (2026-12-05)
+
+Eleven items typed across the three existing engines (at-will and pooled-budget timed powers,
+command-word payloads, immunity grants) with verbatim prose guards; the amulet of the planes'
+mishap table and the wind fan's tear risk ride payloads for caller adjudication. Four stays
+recorded with reasons — the discipline held on hat of disguise and wings of flying, whose
+prose states no cadence or cap (a second entry-name case slip — 'against' lowercase in
+'Periapt of Proof against Poison' — was caught by the not-enough-values unpack, the standing
+guard). Stale counts flipped (171→160 wondrous, 235→224 total).
+tools/test_wondrous_powers_2.py (10 tests, first run clean). Suite 1831 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.

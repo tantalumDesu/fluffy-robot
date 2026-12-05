@@ -637,3 +637,186 @@ def link_wondrous(catalogue, items, lines, source, slug):
             item.update(weightLb=weight, containerProfile=dict(contentsWeightLimitLb=limit,
                         contentsVolumeLimitCuFt=volume, contentsCountTowardCarriedWeight=False,
                         source=source(PROSE, line=i), resolution='reference-only'))
+
+
+def link_wondrous_powers(items, lines, source):
+    """Type the wondrous powers the engine vocabulary supports (audit gap 5).
+
+    Second slice over the 171-item adjudication tail: twelve items whose
+    prose maps onto the timed-power transaction, command-word payloads, or
+    immunity grants. Items without a transcribed activation cadence or
+    duration cap (hat of disguise, wings of flying) and mount equipment
+    without a hooves slot (horseshoes of speed/zephyr) stay reference-only
+    with the reason recorded; UNTYPED-ENTRIES.md remains the adjudication
+    list. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=4):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=4):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        return item, line
+
+    def power(power_id, action, *, daily=None, **payload):
+        return dict(id=power_id, action=action, dailyLimit=daily,
+                    activation='command-word', payload=payload)
+
+    # At-will command: boots of levitation — on command, levitate as the
+    # spell; the per-activation cap is the spell's duration cap at CL 3rd
+    # (3 minutes).
+    item, line = typed('magic:wondrous:boots-of-levitation', 'Boots of Levitation',
+                       'On command, these leather boots allow the wearer to levitate as if '
+                       'she had cast levitate on herself', 'CL 3rd')
+    item['allowedSlotIds'] = ['feet']
+    item['timedPower'] = dict(spellId='levitate', atWill=True, unit='minute',
+                              maxDurationPerUse=3, source=source(file, line=line))
+
+    # Pooled daily budget: slippers of spider climbing — spider climb
+    # equivalence for 10 minutes per day, split as the wearer chooses.
+    item, line = typed('magic:wondrous:slippers-of-spider-climbing',
+                       'Slippers of Spider Climbing',
+                       'enable movement on vertical surfaces or even upside down along '
+                       'ceilings, leaving the wearer’s hands free', 'Her speed is 20 feet',
+                       'Severely slippery surfaces', 'The slippers can be used for 10 '
+                       'minutes per day, split up as the wearer chooses', 'CL 4th')
+    item['allowedSlotIds'] = ['feet']
+    item['timedPower'] = dict(spellId='spider-climb', action='free',
+                              budget=dict(unit='minute', amount=10, per='day'),
+                              consecutiveRequired=False,
+                              slipperySurfacesDefeat=True,
+                              source=source(file, line=line))
+
+    # Daily command powers with instantaneous world effects: the activation
+    # transaction records the use and the caller resolves the travel/blast
+    # through the typed travel and damage paths (the thunderclap precedent).
+    item, line = typed('magic:wondrous:cape-of-the-mountebank', 'Cape of the Mountebank',
+                       'allows the wearer to use the magic of the dimension door spell once '
+                       'per day', 'he leaves behind a cloud of smoke', 'CL 9th')
+    item['allowedSlotIds'] = ['shoulders']
+    item['commandWordPowers'] = [power(
+        'dimension-door', 'standard', daily=1, comparableTo='dimension-door',
+        smokeCloud=True, travelResolution='caller-adjudicated')]
+
+    item, line = typed('magic:wondrous:boots-of-teleportation', 'Boots of Teleportation',
+                       'may teleport three times per day, exactly as if he had cast the '
+                       'spell of the same name', 'CL 9th')
+    item['allowedSlotIds'] = ['feet']
+    item['commandWordPowers'] = [power(
+        'teleport', 'standard', daily=3, comparableTo='teleport',
+        travelResolution='caller-adjudicated')]
+
+    item, line = typed('magic:wondrous:helm-of-teleportation', 'Helm of Teleportation',
+                       'may teleport three times per day, exactly as if he had cast the '
+                       'spell of the same name', 'CL 9th')
+    item['allowedSlotIds'] = ['head']
+    item['commandWordPowers'] = [power(
+        'teleport', 'standard', daily=3, comparableTo='teleport',
+        travelResolution='caller-adjudicated')]
+
+    # Amulet of the planes: no use cap; the DC 15 Intelligence check is the
+    # activation gate and the failure table rides the payload.
+    item, line = typed('magic:wondrous:amulet-of-the-planes', 'Amulet of the Planes',
+                       'The amulet allows its wearer to utilize plane shift',
+                       'The user must make a DC 15 Intelligence check',
+                       'the amulet transports her and all those traveling with her to a '
+                       'random location on that plane (01–60 on d%) or to a random plane '
+                       '(61–100)', 'CL 15th', span=6)
+    item['allowedSlotIds'] = ['throat']
+    item['commandWordPowers'] = [power(
+        'plane-shift', 'standard', comparableTo='plane-shift',
+        activationCheck=dict(ability='int', dc=15),
+        onFailure=dict(roll='d%', randomLocationOnIntendedPlane='01–60',
+                       randomPlane='61–100'),
+        travelResolution='caller-adjudicated')]
+
+    # Lantern of revealing: while lit (a toggle), the area reveals
+    # invisibility as the purge spell within 25 feet.
+    item, line = typed('magic:wondrous:lantern-of-revealing', 'Lantern of Revealing',
+                       'operates as a normal hooded lantern', 'While it is lit, it also '
+                       'reveals all invisible creatures and objects within 25 feet of it, '
+                       'just like the spell invisibility purge', 'CL 5th')
+    item['commandWordPowers'] = [power(
+        'lit', 'standard', toggle=True, comparableTo='invisibility-purge',
+        revealInvisibleRadiusFt=25, requiresLit=True)]
+
+    # Stone of alarm: affixes to an object and screeches when a stranger
+    # touches it — the typed alarm operation, custom trigger.
+    item, line = typed('magic:wondrous:stone-of-alarm', 'Stone of Alarm',
+                       'when given the command word, affixes itself to any object',
+                       'If that object is touched thereafter by anyone who does not first '
+                       'speak that same command word, the stone emits a piercing screech '
+                       'for 1 hour that can be heard up to a quarter-mile away',
+                       'CL 3rd')
+    item['commandWordPowers'] = [power(
+        'affix', 'standard', comparableTo='alarm', affixesToObject=True,
+        trigger=dict(anyoneTouchesExceptCommandWordSpeaker=True),
+        screech=dict(duration=dict(unit='hour', amount=1), audibleRadius='quarter-mile'))]
+
+    # Wind fan: gust of wind once per day safely; extra uses carry the
+    # transcribed cumulative tear risk, which stays caller-adjudicated.
+    item, line = typed('magic:wondrous:wind-fan', 'Wind Fan',
+                       'causes the fan to generate air movement duplicating a gust of wind '
+                       'spell', 'The fan can be used once per day with no risk',
+                       'there is a 20% cumulative chance per usage during that day that '
+                       'the device tears into useless, nonmagical tatters', 'CL 5th')
+    item['commandWordPowers'] = [power(
+        'gust', 'standard', daily=1, comparableTo='gust-of-wind',
+        riskProfile=dict(extraUseTearChancePercentPerUse=20,
+                         outcome='tears into useless, nonmagical tatters'),
+        riskResolution='caller-adjudicated')]
+
+    # Immunity grants: the two periapts on the throat slot; the effect tags
+    # mirror the typed condition families.
+    item, line = typed('magic:wondrous:periapt-of-health', 'Periapt of Health',
+                       'immune to disease, including supernatural diseases', 'CL 5th')
+    item['allowedSlotIds'] = ['throat']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='immunity', effectTag='disease',
+                                    includesSupernatural=True,
+                                    id='magic:wondrous:periapt-of-health:immunity')))
+
+    item, line = typed('magic:wondrous:periapt-of-proof-against-poison',
+                       'Periapt of Proof against Poison',
+                       'The wearer is immune to poison, although poisons still active when '
+                       'the periapt is first donned still run their course', 'CL 5th')
+    item['allowedSlotIds'] = ['throat']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='immunity', effectTag='poison',
+                                    note='poisons already in the wearer’s system when '
+                                         'donned still run their course',
+                                    id='magic:wondrous:periapt-of-proof-against-poison:'
+                                       'immunity')))
+
+    # Recorded stays: no transcribed cadence or cap (hat of disguise, wings
+    # of flying) and no hooves slot for mount footwear.
+    for key, name, reason in (
+            ('magic:wondrous:hat-of-disguise', 'Hat of Disguise',
+             'the prose states no activation cadence and no duration cap for the '
+             'disguise self equivalence'),
+            ('magic:wondrous:wings-of-flying', 'Wings of Flying',
+             'the prose states the fly speed and maneuverability but no duration '
+             'cap or use limit'),
+            ('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
+             'mount footwear: no hooves slot exists; the +30 ft enhancement '
+             'needs a mount-equipment relation'),
+            ('magic:wondrous:horseshoes-of-a-zephyr', 'Horseshoes of a Zephyr',
+             'mount footwear: no hooves slot exists; the no-touch flight needs '
+             'a mount-equipment relation')):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Stay already typed: {key}')
+        item['stayReason'] = reason
+        if item.get('descriptionFamilyId') is None:
+            line, prose = entry(name, span=4)
+            item['stayReasonSource'] = source(file, line=line)
