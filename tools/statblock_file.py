@@ -26,6 +26,11 @@ except ImportError:  # bare-import fallback
 
 _CAPS_TITLE = re.compile(r"^[A-Z][A-Z '()0-9,-]*$")
 _HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS)$')
+_LABELED_TRAITS = re.compile(r'^[A-Z][a-z]+ Traits:')
+
+
+def _labeled_traits(line):
+    return _LABELED_TRAITS.match(line) is not None
 
 
 def catalog(file_name, lines):
@@ -38,7 +43,13 @@ def catalog(file_name, lines):
     block_starts = _absorb_title_lines(text, block_starts)
     first_block = block_starts[0]
     features_line = next(i for i, line in enumerate(text, 1) if line == 'Features')
-    traits_line = next(i for i, line in enumerate(text, 1) if line == 'Traits')
+    # The traits list is headed either by a bare 'Traits' line (ANIMALS, FEY,
+    # OUTSIDERS, ELEMENTALS) or by the type's labeled prose heading ('Vermin
+    # Traits: Vermin possess the following traits ...' in VERMIN).
+    traits_line = next((i for i, line in enumerate(text, 1)
+                        if line == 'Traits' or _labeled_traits(line)), None)
+    if traits_line is None:
+        raise ValueError(f'No traits heading found in {file_name}')
     shared = dict(
         file=file_name,
         introText='\n'.join(text[0:features_line - 1]).strip(),
@@ -185,8 +196,10 @@ def _block(file_name, block_lines, offset):
                         else int(cr_match.group(1)) / int(cr_match.group(2)))
     if not initiative_match:
         raise ValueError(f'Unreadable Initiative: {fields["Initiative"]!r}')
-    bab, grapple = (int(value.rstrip('*')) for value in
-                    fields['Base Attack/Grapple'].replace('–', '-').split('/'))
+    bab_text, grapple_text = (value.rstrip('*') for value in
+                              fields['Base Attack/Grapple'].replace('–', '-').split('/'))
+    # The swarms write 'no grapple' as an em dash; the record keeps None.
+    bab, grapple = int(bab_text), None if grapple_text == '—' else int(grapple_text)
     attack_text, full_attack_text = fields['Attack'], fields['Full Attack']
     record.update(
         hitDiceText=fields['Hit Dice'], hitDice=count, hitDieSize=sides,

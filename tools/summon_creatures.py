@@ -53,6 +53,20 @@ ALIASES = {
     'xorn, average': 'Average Xorn', 'xorn, minor': 'Minor Xorn',
     'xorn, elder': 'Elder Xorn',
     'giant squid': 'Squid, Giant',
+    # The summon lists invert the VERMIN.txt size ladders.
+    'monstrous centipede, medium': 'Medium Monstrous Centipede',
+    'monstrous centipede, large': 'Large Monstrous Centipede',
+    'monstrous centipede, huge': 'Huge Monstrous Centipede',
+    'monstrous centipede, gargantuan': 'Gargantuan Monstrous Centipede',
+    'monstrous centipede, colossal': 'Colossal Monstrous Centipede',
+    'monstrous scorpion, medium': 'Medium Monstrous Scorpion',
+    'monstrous scorpion, large': 'Large Monstrous Scorpion',
+    'monstrous scorpion, huge': 'Huge Monstrous Scorpion',
+    'monstrous scorpion, gargantuan': 'Gargantuan Monstrous Scorpion',
+    'monstrous spider, medium': 'Medium Monstrous Spider',
+    'monstrous spider, huge': 'Huge Monstrous Spider',
+    'monstrous spider, gargantuan': 'Gargantuan Monstrous Spider',
+    'monstrous spider, colossal': 'Colossal Monstrous Spider',
 }
 
 
@@ -203,6 +217,7 @@ def resolve_summon_entry(core, name, *, augment_summoning=False):
                   ('creaturesById', core['companions']['creaturesById']),
                   ('animalsById', core['companions']['animalsById']),
                   ('feyById', core['companions']['feyById']),
+                  ('verminById', core['companions']['verminById']),
                   ('improvedFamiliarOptionsById', core['companions']['improvedFamiliarOptionsById']))
     for registry_name, registry in registries:
         record = _match(registry, lookup)

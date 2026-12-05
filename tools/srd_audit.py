@@ -61,7 +61,7 @@ DEFAULT_MIRROR = os.environ.get('SRD_MIRROR', '/tmp/srd35')
 
 # The transcribed monster files the audit covers, in intake order. A new
 # Monster Manual file joins this list the moment it lands.
-FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt',
+FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt', 'VERMIN.txt',
          'BEASTS OF BURDEN.txt', 'WAR MOUNTS.txt', 'UNUSUAL MOUNTS.txt')
 
 # Mirror paths whose headings feed the SRD block index.
@@ -218,6 +218,46 @@ for _block, _labels in (
         ('warhorse-heavy', ('Skills', 'Space/Reach'))):
     for _label in _labels:
         EXPECTED_DIFFS[(_block, _label)] = _SHEET_ROWS
+
+# The MM bonus-feat footnote letter the mirror carries on mindless vermin
+# ('TrackB', 'Weapon Finesse (B);'): an annotation meaning 'bonus feat for
+# this creature', not part of the feat name — the sheet records the plain
+# feat (verified: d20srd.org giant ant 'Feats: TrackB', monster centipede
+# 'Weapon Finesse (B)').
+_FEAT_BONUS_MARKER = ('the mirror carries the MM bonus-feat footnote letter '
+                      "('TrackB'/'Weapon Finesse (B)'); the marker annotates "
+                      'the feat as a bonus feat rather than naming a '
+                      'different feat — the sheet records the plain feat name')
+_EPIC_ATTACK_ROWS = ('the mirror renders the epic devastation entries with '
+                     'separate Attacks:/Damage: rows; the sheet uses the '
+                     'standard Attack:/Full Attack: format with the damage '
+                     'embedded — d20srd.org\'s own Full Attack rows carry '
+                     'the same bonuses and damage dice')
+_MIRROR_SWARM_IMMUNITY = ("the mirror omits 'immune to weapon damage' from "
+                          "the spider swarm's Special Qualities; the official "
+                          'swarm listing prints it (the Fine-swarm '
+                          'weapon-damage immunity) — the sheet matches the '
+                          'official line')
+_MIRROR_GRAPPLE = ("the mirror renders the devastation beetle's grapple as "
+                   '+126 where the official d20srd.org page prints +96/+128 '
+                   '(and the formula gives 128: BAB +96, Str 42 +16, '
+                   'Colossal +16) — the sheet matches the official page')
+
+for _block in ('giant-ant-worker', 'giant-ant-soldier', 'giant-ant-queen',
+               'centipede-swarm', 'tiny-monstrous-centipede',
+               'small-monstrous-centipede', 'medium-monstrous-centipede',
+               'large-monstrous-centipede', 'tiny-monstrous-scorpion',
+               'small-monstrous-scorpion', 'tiny-monstrous-spider',
+               'small-monstrous-spider', 'medium-monstrous-spider'):
+    EXPECTED_DIFFS[(_block, 'Feats')] = _FEAT_BONUS_MARKER
+for _block, _labels in (('devastation-beetle', ('Attacks', 'Damage', 'Attack',
+                                                'Full Attack')),
+                        ('devastation-scorpion', ('Attacks', 'Damage',
+                                                  'Attack', 'Full Attack'))):
+    for _label in _labels:
+        EXPECTED_DIFFS[(_block, _label)] = _EPIC_ATTACK_ROWS
+EXPECTED_DIFFS[('spider-swarm', 'Special Qualities')] = _MIRROR_SWARM_IMMUNITY
+EXPECTED_DIFFS[('devastation-beetle', 'Base Attack/Grapple')] = _MIRROR_GRAPPLE
 
 # Labels that appear in the corpus but not in this mirror's rendering, as a
 # layout class. Each was adjudicated across the corpus: the RST name rows
@@ -481,6 +521,9 @@ def _normalize_label(label):
     label = label.strip().rstrip('\\').strip()
     if label in LABEL_SYNONYMS:
         return LABEL_SYNONYMS[label]
+    # The mirror wraps the slash label with a stray space on some rows
+    # ('Base Attack/ Grapple' in the devastation-vermin sections).
+    label = label.replace('/ ', '/').strip()
     if label.startswith('Base Attack') and 'Grapple' not in label:
         return 'Base Attack/Grapple'
     return label
@@ -601,6 +644,12 @@ MOUNT_SHEET_NAMES = {
 
 MOUNT_SHEET_ALIASES = {'Warpony': 'Pony, War'}
 
+# Standard-file display names the mirror nests under inverted headings
+# ('Giant Ant :: Giant Ant, Worker'): the corpus titles keep the upright form.
+NAME_ALIASES = {'Giant Ant Worker': 'Giant Ant, Worker',
+                'Giant Ant Soldier': 'Giant Ant, Soldier',
+                'Giant Ant Queen': 'Giant Ant, Queen'}
+
 _MOUNT_VALUE_LABELS = {
     'Speed': 'Speed', 'Hit Dice': 'Hit Dice', 'Initiative': 'Initiative',
     'Armor Class': 'Armor Class',
@@ -704,7 +753,7 @@ def corpus_blocks(file_name):
                 name = twin
         blocks[creature_id] = dict(
             name=name,
-            alternateName=record.get('alternateName'),
+            alternateName=record.get('alternateName') or NAME_ALIASES.get(name),
             fields=statblock_fields.fields(lines, record['name']))
     return blocks
 

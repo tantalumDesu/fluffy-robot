@@ -76,8 +76,10 @@ def size_type(text):
 
 
 def abilities(text):
+    # The dash standing for 'no score' is an em dash in most files and an en
+    # dash in VERMIN.txt ('Int –, ...').
     scores = {}
-    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|—)', text):
+    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|[—–])', text):
         scores[match.group(1).lower()] = number(match.group(2))
     if len(scores) != 6:
         raise ValueError(f'Incomplete ability scores: {text!r}')
@@ -92,8 +94,11 @@ def hit_dice(text):
     arithmetic, flagged `fractional` so callers scale averages by the
     fraction instead of the die count.
     """
+    # High-HD entries carry thousands separators ('128d8+2,304 (2,880 hp)')
+    # and VERMIN.txt writes minus signs as en dashes ('9d8–9 (31 hp)').
+    normalized = text.strip().replace(',', '').replace('–', '-')
     match = re.match(r'(\d+|1/2|1/4|3/4|[¼½¾])\s*d(\d+)([+-]\d+)? \((\d+) hp\)$',
-                     text.strip())
+                     normalized)
     if not match:
         raise ValueError(f'Unreadable Hit Dice: {text!r}')
     count, sides, bonus, hp = match.groups()
@@ -126,10 +131,16 @@ def armor_class(text):
                          touchAc=int(match.group(7)), flatFootedAc=int(match.group(8)))
         return int(total), components.strip(), int(touch), int(flat), alternate
     match = re.match(r'(\d+) \((.*)\),+? touch (\d+), flat-footed (\d+)$', text)
+    if match:
+        total, components, touch, flat = match.groups()
+        return int(total), components.strip(), int(touch), int(flat), None
+    # The epic devastation-vermin section prints the AC without the touch /
+    # flat-footed suffix; None marks the unprinted figures.
+    match = re.match(r'(\d+) \((.*)\)$', text)
     if not match:
         raise ValueError(f'Unreadable Armor Class: {text!r}')
-    total, components, touch, flat = match.groups()
-    return int(total), components.strip(), int(touch), int(flat), None
+    total, components = match.groups()
+    return int(total), components.strip(), None, None, None
 
 
 def saves(text):
@@ -191,8 +202,12 @@ def _feet(token):
 def space_reach(text):
     """(space, reach, note) — the note carries a trailing parenthetical such
     as the barbed devil's '(20 ft. with +1 flaming whip)', None when absent."""
+    # The locust swarm annotates inside the space ('10 ft (4 squares)./5 ft.');
+    # a parenthetical attached to the space figure is a squares annotation, not
+    # a trailing note.
+    cleaned = re.sub(r'(\d+ ft) \(\d+ squares\)', r'\1', text.strip())
     match = re.match(r'(\d+(?:-\d/\d)?) ft\.?/(\d+(?:-\d/\d)?) ft\.?'
-                     r'(?: \(([^()]+)\))?$', text.strip())
+                     r'(?: \(([^()]+)\))?$', cleaned)
     if not match:
         raise ValueError(f'Unreadable Space/Reach: {text!r}')
     space = _feet(match.group(1))
@@ -216,7 +231,8 @@ ENERGY_TAGS = ('acid', 'cold', 'electricity', 'fire', 'sonic')
 IMMUNITY_TAGS = ENERGY_TAGS + ('poison', 'petrification', 'critical hits',
                                'transformation', 'disease', 'death effects',
                                'energy drain', 'mind-affecting effects', 'paralysis',
-                               'sleep effects', 'sleep', 'stunning', 'charm', 'fear')
+                               'sleep effects', 'sleep', 'stunning', 'charm', 'fear',
+                               'weapon damage')
 
 
 def defenses(special_qualities_text):

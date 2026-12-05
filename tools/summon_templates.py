@@ -160,7 +160,9 @@ def apply_summon_template(core, creature, template_id, *, base_alignment_axis=No
         energyResistance={tag: band['resistance'] for tag in band['energyTypes']},
         spellResistance=min(hit_dice + record['spellResistance']['perHitDice'],
                             record['spellResistance']['maximum']),
-        smite=dict(record['smite'], damage=hit_dice),
+        # The template caps the extra damage ('equal to its HD total
+        # (maximum of +20)'); the cap lives in the typed record.
+        smite=dict(record['smite'], damage=min(hit_dice, record['smite']['maximumDamage'])),
         levelAdjustment=record['levelAdjustment'],
         challengeRatingAdjustment=next(
             b['adjustment'] for b in record['challengeRatingByHitDice']

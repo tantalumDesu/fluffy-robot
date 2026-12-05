@@ -334,27 +334,27 @@ class SummonEntryResolutionTest(unittest.TestCase):
 
     def test_ungated_failures_fail_closed(self):
         with self.assertRaisesRegex(ValueError, 'awaiting transcription'):
-            resolve_summon_entry(CORE, 'Celestial giant bee')
+            resolve_summon_entry(CORE, 'Girallon')
         with self.assertRaisesRegex(ValueError, 'no celestial or fiendish template'):
             resolve_summon_entry(CORE, 'Celestial Elemental, Small (any)')
 
     def test_the_lists_resolve_against_the_current_coverage_frontier(self):
         # The resolver never invents a block: entries whose blocks the DM has
         # not transcribed yet land in `missing`, and everything else
-        # resolves. 188 of the 208 entries resolve on the current corpus —
+        # resolves. 206 of the 208 entries resolve on the current corpus —
         # the DM's OUTSIDERS.txt transcription lifted the outsiders, devils,
         # demons, angels, archons, genies, salamanders, tojanidas, and xorns,
-        # and ANIMALS.txt/FEY.txt the animals and fey, into the resolved set.
+        # ANIMALS.txt/FEY.txt the animals and fey, and VERMIN.txt the vermin
+        # into the resolved set (the girallon pair stays untranscribed).
         resolved_count, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved_count += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved_count, 188)
-        self.assertEqual(len(missing), 20)
-        for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Girallon'):
+        self.assertEqual(resolved_count, 206)
+        self.assertEqual(len(missing), 2)
+        for name in ('Fiendish girallon', 'Girallon'):
             self.assertIn(name, missing)
         self.assertNotIn('Unicorn [CG]', missing)
         self.assertNotIn('Vrock (demon)', missing)

@@ -2643,3 +2643,22 @@ capacity check reports zero contradictions, and its recorded gaps reduce to the 
 quirks plus the three barding size gaps. The summoned-mount "carrying capacity estimated" review
 note is gone — summoned mounts carry typed capacity, and the body-plan review note now names the
 typed limb class.
+
+#### VERMIN.txt joins the gate; the summon frontier at 206 of 208 (2026-12-05)
+
+VERMIN.txt (37 blocks: giant ant group, bees and beetles, four swarms, the mantis, and the three
+monstrous size ladders with their devastation variants) sits in the gate behind the shared statblock
+parser; `companions.verminById` resolves the summon lists. Canon decisions the intake pins: the
+file's transcription conventions (labeled 'Vermin Traits:' heading, thousands separators and en-dash
+minuses, swarm no-grapple em dashes typed None, squares annotations inside the Space figure, epic AC
+rows without touch/flat-footed typed None, 'immune to weapon damage' as a typed immunity) parse
+without rewriting; the sheet's value errors follow the official d20srd.org text (devastation beetle
+Fort +84, Jump +31, grapple +96/+128; no touch/flat-footed on the epic AC rows; no 'Vermin Traits,'
+prefix on the devastation SQ rows), while the mirror's own artifacts are recorded classes
+(bonus-feat footnote letters, the epic Attacks:/Damage: row split, the dropped spider-swarm
+immunity, the beetle grapple where the mirror disagrees with its page). The devastation centipede's
+'+96/+128' is the SRD's own off-by-one grapple line, kept verbatim. The monstrous-scorpion ladder's
+grapples follow the improved-grab better-of-Str/Dex rule (the tiny scorpion's +0/–8 uses Dex +0 over
+Str –4), exempting it from the Str-formula census. The fiendish/celestial template applier now
+applies its typed smite maximum (+20; the 24-HD colossus was the first creature that could reach
+it). Summon frontier: 206 of 208, the girallon pair the only entries still awaiting transcription.

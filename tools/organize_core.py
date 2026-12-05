@@ -35,6 +35,7 @@ if __package__:
     from . import outsiders
     from . import animals
     from . import fey
+    from . import vermin
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -82,6 +83,7 @@ else:
     import outsiders
     import animals
     import fey
+    import vermin
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2096,6 +2098,7 @@ def build(old):
     outsider_shared, outsider_sections, outsider_creatures = outsiders.catalog(lines)
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
+    vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
@@ -2111,6 +2114,8 @@ def build(old):
                             'animalsById': animal_creatures,
                             'feySharedTraits': fey_shared, 'feySectionsById': fey_sections,
                             'feyById': fey_creatures,
+                            'verminSharedTraits': vermin_shared, 'verminSectionsById': vermin_sections,
+                            'verminById': vermin_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

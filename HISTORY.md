@@ -742,3 +742,43 @@ contradictions, five recorded gaps (two horse prose quirks, three barding size g
 official corpus, the half-up thirds convention, the judgment calls, and re-derivation of all 60
 baked records; the audit's capacity-custody suite gained the fail- closed corruption tests. Suite
 1269 OK.
+
+## VERMIN.txt intake: the summon frontier reaches 206 of 208 (2026-12-05)
+
+The DM uploaded VERMIN.txt to the main repo — the vermin type's Features and Vermin Traits header,
+the giant ant group (worker, soldier, queen with the group prose and Combat sections), the giant bee
+and beetle family (bombardier, fire, stag, devastation), the four swarms (centipede, locust, ruin,
+spider), the giant praying mantis, and the monstrous centipede/scorpion/spider size ladders (tiny
+through colossal, each ladder closed by its devastation variant): 37 stat blocks through the shared
+`statblock_file` parser. Four parser extensions carried the file's transcription conventions, each
+recorded rather than silently rewritten: the traits heading is the labeled 'Vermin Traits:' prose
+form; high-HD entries carry thousands separators ('128d8+2,304') and en-dash minus signs ('6d8–6');
+the swarms write 'no grapple' as an em dash (typed None) and annotate squares inside the Space
+figure ('10 ft (4 squares)./5 ft.'); and the epic devastation quartet prints its Armor Class without
+the touch/flat-footed suffix (the parser now returns None for the unprinted figures). The 'immune to
+weapon damage' clause joined the typed immunity tags.
+
+The gate adjudication verified every deviation against the official d20srd.org text. Three genuine
+sheet errors were fixed: the devastation beetle's Fortitude (+82 → the official +84), its Jump skill
+(+41 → +31), and its grapple (+126 → +128, where the official page and the formula agree — BAB +96,
+Str 42 +16, Colossal +16; the sheet's +126 had come from a third-party SRD copy that also carries
+wrong derived touch/flat-footed figures, which were dropped since the official epic section prints
+none). The third-party copy also prefixed 'Vermin Traits,' onto the devastation SQ rows; the
+official rows carry no prefix, so the prefix came off. The mirror's own artifacts were recorded as
+classes: the MM bonus-feat footnote letters ('TrackB', 'Weapon Finesse (B)') on twelve blocks, the
+epic quartet's Attacks:/Damage: row split against the sheet's standard Attack:/Full Attack: format
+(d20srd.org's own Full Attack rows carry the same bonuses and dice), the dropped spider-swarm
+weapon-damage immunity (the sheet matches the official swarm listing), and the beetle grapple where
+the mirror's md disagrees with the page it copies. The ant blocks resolve through new display-name
+aliases ('Giant Ant Worker' → 'Giant Ant, Worker' under the mirror's inverted heading). The census
+stands at 177 matched blocks with zero unmatched and zero pending.
+
+The records land in `companions.verminById` (with `verminSharedTraits` and the giant-ant group in
+`verminSectionsById`), and `summon_creatures` grew the vermin registry plus the inverted size-ladder
+aliases. The summon frontier moves 188 → 206 of 208: every vermin entry resolves (the fiendish
+colossal centipede's template application exercises the mindless Int floor to 3 and pins the smite
+damage at the typed +20 maximum — a latent cap-omission in the template applier that no pre-vermin
+creature could surface, now fixed). The girallon pair alone remains awaiting transcription.
+`tools/test_vermin.py` (21 tests) pins the shape, the web-verified beetle pins, the swarm traits,
+the scorpion improved-grab grapple rule (better of Str/Dex, so the ladder is exempt from the
+Str-formula census), and the template applications. Suite 1290 OK.
