@@ -3464,3 +3464,39 @@ limited wish/miracle/wish restore. Mind fog (op mind-fog, kind=manual → durati
 competence on Wis checks and Will saves while in the thin stationary 30-minute fog (moderate
 wind disperses in 4 rounds, strong in 1), successful savers immune to further saves, the
 penalty lingering 2d6 rounds after leaving.
+
+#### Enchantment slice 4: the Compulsion closer — SCHOOL CLOSED (2026-12-05)
+
+Eight spells, closing Enchantment at 31/31. Antipathy and sympathy on mirrored projection ops —
+the repel/attract pair demanding a specifically named creature kind (subtypes insufficient) or a
+named alignment; antipathy's compulsion abandons, shuns, and never willingly returns, with the
+successful save staying put at a distracting −4 Dexterity discomfort; sympathy's overpowering
+stay-or-touch urge, the successful save releasing with a re-save 1d6×10 minutes later (failure
+compels the return); each counters and dispels the other; alum-in-vinegar vs crushed pearls and
+honey. Binding: the six-version imprisonment array — chaining (antipathy-generating restraints,
+one year/CL), slumber (comatose, no eat/drink/age, DC −1), bound slumber (chaining+slumber, one
+month/CL, DC −2), hedged prison (unwanderable confinement, permanent, DC −3), metamorphosis
+(gaseous-form-in-a-jar, permanent, DC −4), minimus containment (1-inch gem prisoner, permanent,
+DC −4) — with the initial save only at HD ≥ half caster level, as many as six assistants
+(suggestion +1 CL each; dominate trio +⅓ assistant level; assistant saves/SR irrelevant),
+release triggers with the intangibles exclusion and the +2 DC cost, the prolongation re-save
+that breaks all bindings on success, dispel immunity (antimagic field and Mage's disjunction
+affect it normally; bound extraplanar creatures can't be sent home), 500 gp props plus 500 gp/
+HD opals plus the vellum or statuette, kind=manual → duration=False (D). Modify memory: the
+five-minute rewrite in four modes (eliminate — never against charm/geas/quest/suggestion,
+perfect recall, change details, implant), the 5-minute visualization lost on disturbed
+concentration or range exit, illogical memories dismissed as bad dreams or wine-muddied
+recollections; permanent. Song of discord: the 50%-per-round nearest-target attack engine (roll
+at the start of each creature's turn, non-attackers act freely, forced attackers use everything
+including their deadliest spells, unconscious spared). Symbol trio on the deep-copied shared
+prose: insanity (permanently insane as the insanity spell, no HP limit, DC 33), sleep (10 HD or
+less into 3d6×10-minute catatonic slumber unawakenable by nonmagical means, no HP limit, DC
+30), and stunning (stunned 1d6 rounds — the one rune that keeps the 150-hit-point budget, DC
+32; the TXT carries no no-limit sentence for it, and that absence is recorded here rather than
+corrected).
+
+#### ENCHANTMENT SCHOOL CLOSED — 31/31 typed (2026-12-05)
+
+Slices: 5 Charm-family (c9762ab), 10 Compulsion opener (cec28c3), 8 mind-majors (ede8547), 8
+Compulsion closer (this commit). Six of the seven spell schools are now sealed; the spellbook
+frontier is Illusion (42 across Glamer/Figment/Shadow/Phantasm) plus Universal (5).

@@ -1203,3 +1203,13 @@ rides the already-typed confusion condition (behaviorRidesCondition, continuous)
 kind=manual rows → duration=False (suggestion, suggestion-mass, demand, geas-quest, mind-fog).
 JSON-splice first try; test first run clean. `tools/test_enchantment_mind_majors.py` (9
 tests). Suite 1720 OK. Gate 0.
+
+## Enchantment slice 4: the Compulsion closer — school closure (2026-12-05)
+
+Eight spells; Enchantment seals at 31/31. Antipathy/sympathy share the named-kind-or-alignment
+shape on mirrored ops (countersAndDispels cross-referencing each other); binding carries the
+six-version array with per-version save-DC adjustments; the three symbol rows were deep-copied
+from the baked shared prose — insanity and sleep from symbol-of-weakness (both carrying the
+no-limit variant), stunning from symbol-of-fear because the TXT records no no-limit sentence
+for it, so the 150-HP budget stands. JSON-splice first try; test first run clean.
+`tools/test_enchantment_compulsion_closer.py` (12 tests). Suite 1735 OK. Gate 0.
