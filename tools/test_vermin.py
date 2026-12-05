@@ -266,11 +266,14 @@ class SummonResolutionTest(unittest.TestCase):
         self.assertEqual(applied['smite']['damage'], 3)  # 3 HD, below the cap
         self.assertEqual(applied['spellResistance'], 8)
 
-    def test_the_girallon_pair_stays_awaiting_transcription(self):
+    def test_the_girallon_pair_resolved_closed_the_frontier(self):
+        """The DM's girallon transcription (ANIMALS.txt, 2026-12-05) closed
+        the summon frontier: both entries resolve through animalsById."""
         from tools.summon_creatures import resolve_summon_entry
         for name in ('Girallon', 'Fiendish girallon'):
-            with self.assertRaisesRegex(ValueError, 'awaiting transcription'):
-                resolve_summon_entry(CORE, name)
+            resolution = resolve_summon_entry(CORE, name)
+            self.assertEqual(resolution['options'][0]['registry'], 'animalsById', name)
+            self.assertEqual(resolution['options'][0]['creatureId'], 'girallon', name)
 
 
 if __name__ == '__main__':

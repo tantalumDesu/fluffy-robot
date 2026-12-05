@@ -33,30 +33,31 @@ ANIMALS = COMPANIONS['animalsById']
 
 IDS = ['ape', 'baboon', 'baleen-whale', 'bear-black', 'bear-brown', 'bear-polar',
        'bison', 'boar', 'cachalot-whale', 'cheetah', 'constrictor-snake', 'crocodile',
-       'crocodile-giant', 'deinonychus', 'elasmosaurus', 'huge-shark', 'large-shark',
-       'lion', 'lizard', 'manta-ray', 'medium-shark', 'megaraptor', 'monkey',
-       'octopus', 'octopus-giant', 'porpoise', 'rhinoceros', 'roc', 'sea-cat',
-       'squid', 'squid-giant', 'triceratops', 'tyrannosaurus', 'whale-orca']
+       'crocodile-giant', 'deinonychus', 'elasmosaurus', 'girallon', 'huge-shark',
+       'large-shark', 'lion', 'lizard', 'manta-ray', 'medium-shark', 'megaraptor',
+       'monkey', 'octopus', 'octopus-giant', 'porpoise', 'rhinoceros', 'roc',
+       'sea-cat', 'squid', 'squid-giant', 'triceratops', 'tyrannosaurus', 'whale-orca']
 
 # The grapple lines the SRD prints with the Improved Grab +4 already folded
 # in (the bears, crocodiles, constrictor, and lion do not fold it in).
 GRAPPLE_EXCEPTIONS = {'octopus', 'squid', 'squid-giant'}
-# The sea cat is the SRD's magical beast living in the ANIMALS container
-# file: it advances at the full 1:1 magical-beast progression, not the
-# animal 3/4 — its BAB line is its own pin, not a census error.
-BAB_EXCEPTIONS = {'sea-cat'}
+# The sea cat and girallon are the SRD's magical beasts living in the
+# ANIMALS container file: they advance at the full 1:1 magical-beast
+# progression, not the animal 3/4 — their BAB lines are their own pins, not
+# census errors.
+BAB_EXCEPTIONS = {'sea-cat', 'girallon'}
 GRAPPLE_SIZE = {'fine': -16, 'diminutive': -12, 'tiny': -8, 'small': -4, 'medium': 0,
                 'large': +4, 'huge': +8, 'gargantuan': +12, 'colossal': +16}
 
 
 class CatalogShapeTest(unittest.TestCase):
-    """The 34 blocks and the three family intros, with their source lines."""
+    """The 35 blocks and the three family intros, with their source lines."""
 
-    def test_thirty_four_creatures_and_three_sections(self):
+    def test_thirty_five_creatures_and_three_sections(self):
         self.assertEqual(sorted(ANIMALS), IDS)
         self.assertEqual(sorted(SECTIONS), ['dinosaur', 'shark', 'whale'])
         self.assertEqual([SECTIONS[key]['line'] for key in ('dinosaur', 'whale', 'shark')],
-                         [797, 974, 1084])
+                         [832, 1009, 1119])
         self.assertEqual(COMPANIONS['animalSharedTraits']['file'], 'ANIMALS.txt')
         self.assertEqual(COMPANIONS['animalSharedTraits']['duplicates'], [])
 
@@ -189,6 +190,27 @@ class CensusTest(unittest.TestCase):
         self.assertEqual(sea_cat['baseAttackBonus'], sea_cat['hitDice'])
         self.assertEqual(sea_cat['grappleBonus'], 14)
 
+    def test_the_girallon_block(self):
+        """The DM's 2026-12-05 girallon transcription (the last summon-list
+        block): magical-beast 1:1 BAB (+7 on 7 HD), grapple follows the
+        formula (+7, Str +6, Large +4), and the sheet carries the Rend line
+        and the prose/Combat sections verbatim."""
+        girallon = ANIMALS['girallon']
+        self.assertEqual(girallon['classification'], 'Large Magical Beast')
+        self.assertEqual(girallon['hitDiceText'], '7d10+20 (58 hp)')
+        self.assertEqual(girallon['averageHitPoints'], 58)
+        self.assertEqual((girallon['baseAttackBonus'], girallon['grappleBonus']), (7, 17))
+        self.assertEqual((girallon['armorClass'], girallon['challengeRating']), (16, 6))
+        self.assertEqual(girallon['specialAttackNames'], ['Rend 2d4+9'])
+        self.assertEqual(girallon['featsText'], 'Iron Will, Toughness (2)')
+        self.assertTrue(girallon['meleeAttack']['name'].startswith('claw'))
+        self.assertIn('and bite +7 melee (1d8+3)', girallon['fullAttackText'])
+        self.assertIn('Girallons are savage, magical cousins of the gorilla',
+                      girallon['statBlockText'])
+        self.assertIn('Rend (Ex): A girallon that hits with two or more claw attacks',
+                      girallon['statBlockText'])
+        self.assertIn('COMBAT', girallon['statBlockText'])
+
     def test_every_grapple_bonus_follows_the_formula_but_the_srd_folds(self):
         for creature_id, record in ANIMALS.items():
             if creature_id in GRAPPLE_EXCEPTIONS:
@@ -228,10 +250,22 @@ class SummonResolutionTest(unittest.TestCase):
                                   ('Whale, baleen1', 'baleen-whale'),
                                   ('Whale, cachalot1 (animal)', 'cachalot-whale'),
                                   ('Celestial baleen whale1', 'baleen-whale'),
-                                  ('Celestial cachalot whale1', 'cachalot-whale')):
+                                  ('Celestial cachalot whale1', 'cachalot-whale'),
+                                  ('Girallon', 'girallon'),
+                                  ('Fiendish girallon', 'girallon')):
             resolution = resolve_summon_entry(CORE, name)
             self.assertEqual(resolution['options'][0]['registry'], 'animalsById', name)
             self.assertEqual(resolution['options'][0]['creatureId'], creature_id, name)
+
+    def test_the_fiendish_girallon_applies_the_template_rules(self):
+        from tools.summon_creatures import resolve_summon_entry
+        applied = resolve_summon_entry(CORE, 'Fiendish girallon')['options'][0]['applied']['applied']
+        # Int 2 raises to the template's minimum of 3; SR 7 HD + 5; the
+        # smite damage is the HD total (7, under the +20 cap).
+        self.assertEqual(applied['intelligenceFloor'], 3)
+        self.assertEqual(applied['spellResistance'], 12)
+        self.assertEqual(applied['smite']['damage'], 7)
+        self.assertEqual(applied['challengeRatingAdjustment'], 1)
 
     def test_the_celestial_roc_applies_the_template_rules(self):
         from tools.summon_creatures import resolve_summon_entry

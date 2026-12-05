@@ -2644,7 +2644,7 @@ quirks plus the three barding size gaps. The summoned-mount "carrying capacity e
 note is gone — summoned mounts carry typed capacity, and the body-plan review note now names the
 typed limb class.
 
-#### VERMIN.txt joins the gate; the summon frontier at 206 of 208 (2026-12-05)
+#### VERMIN.txt joins the gate; the summon frontier closes (2026-12-05)
 
 VERMIN.txt (37 blocks: giant ant group, bees and beetles, four swarms, the mantis, and the three
 monstrous size ladders with their devastation variants) sits in the gate behind the shared statblock
@@ -2661,4 +2661,6 @@ immunity, the beetle grapple where the mirror disagrees with its page). The deva
 grapples follow the improved-grab better-of-Str/Dex rule (the tiny scorpion's +0/–8 uses Dex +0 over
 Str –4), exempting it from the Str-formula census. The fiendish/celestial template applier now
 applies its typed smite maximum (+20; the 24-HD colossus was the first creature that could reach
-it). Summon frontier: 206 of 208, the girallon pair the only entries still awaiting transcription.
+it). Summon frontier: closed at 208 of 208 — the DM's girallon transcription (filed in ANIMALS.txt
+beside the sea cat as the file's second magical beast, with its own BAB exception pin) completed it
+the same day.

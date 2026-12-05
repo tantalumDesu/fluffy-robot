@@ -333,29 +333,29 @@ class SummonEntryResolutionTest(unittest.TestCase):
                             for option in resolved['options']))
 
     def test_ungated_failures_fail_closed(self):
+        # The frontier is closed (208 of 208), so this pins the resolver's
+        # never-invent behavior on a name no registry carries.
         with self.assertRaisesRegex(ValueError, 'awaiting transcription'):
-            resolve_summon_entry(CORE, 'Girallon')
+            resolve_summon_entry(CORE, 'Celestial kryll')
         with self.assertRaisesRegex(ValueError, 'no celestial or fiendish template'):
             resolve_summon_entry(CORE, 'Celestial Elemental, Small (any)')
 
     def test_the_lists_resolve_against_the_current_coverage_frontier(self):
         # The resolver never invents a block: entries whose blocks the DM has
         # not transcribed yet land in `missing`, and everything else
-        # resolves. 206 of the 208 entries resolve on the current corpus —
-        # the DM's OUTSIDERS.txt transcription lifted the outsiders, devils,
-        # demons, angels, archons, genies, salamanders, tojanidas, and xorns,
-        # ANIMALS.txt/FEY.txt the animals and fey, and VERMIN.txt the vermin
-        # into the resolved set (the girallon pair stays untranscribed).
+        # resolves. All 208 entries resolve on the current corpus — the DM's
+        # OUTSIDERS.txt transcription lifted the outsiders, devils, demons,
+        # angels, archons, genies, salamanders, tojanidas, and xorns,
+        # ANIMALS.txt/FEY.txt the animals and fey, VERMIN.txt the vermin, and
+        # the girallon transcription closed the frontier.
         resolved_count, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved_count += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved_count, 206)
-        self.assertEqual(len(missing), 2)
-        for name in ('Fiendish girallon', 'Girallon'):
-            self.assertIn(name, missing)
+        self.assertEqual(resolved_count, 208)
+        self.assertEqual(missing, set())
         self.assertNotIn('Unicorn [CG]', missing)
         self.assertNotIn('Vrock (demon)', missing)
         self.assertNotIn('Fiendish raven', missing)

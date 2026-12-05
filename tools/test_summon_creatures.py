@@ -87,26 +87,24 @@ class SummonListResolutionTest(unittest.TestCase):
     """All 18 lists resolve as far as the transcription goes; nothing is
     invented for the entries still awaiting blocks."""
 
-    def test_every_list_resolves_and_the_frontier_is_206_of_208(self):
+    def test_every_list_resolves_and_the_frontier_is_closed(self):
         resolved, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved, 206)
-        self.assertEqual(len(missing), 2)
-        # The remaining frontier is exactly the girallon pair whose blocks
-        # the DM has not transcribed yet — the vermin entries resolve through
-        # VERMIN.txt and the unicorn entries through UNUSUAL MOUNTS.txt.
-        for name in ('Fiendish girallon', 'Girallon'):
-            self.assertIn(name, missing)
-        for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
+        self.assertEqual(resolved, 208)
+        self.assertEqual(missing, set())
+        # The girallon transcription (ANIMALS.txt, 2026-12-05) closed the
+        # frontier: the vermin resolve through VERMIN.txt, the animals
+        # through ANIMALS.txt, and the unicorn entries through UNUSUAL
+        # MOUNTS.txt.
+        for name in ('Fiendish girallon', 'Girallon',
+                     'Fiendish monstrous centipede, Large', 'Celestial giant bee',
                      'Celestial giant bombardier beetle', 'Fiendish giant praying mantis',
                      'Fiendish monstrous spider, Colossal'):
             self.assertNotIn(name, missing)
-        self.assertNotIn('Unicorn [CG]', missing)
-        self.assertNotIn('Unicorn, celestial charger', missing)
         for name in ('Vrock (demon)', 'Elemental, Small (any)', 'Mephit (any)',
                      'Invisible stalker', 'Thoqqua', 'Celestial dog',
                      'Roc', 'Monkey (animal)', 'Whale, baleen1', 'Whale, cachalot1 (animal)',

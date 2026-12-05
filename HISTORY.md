@@ -782,3 +782,23 @@ creature could surface, now fixed). The girallon pair alone remains awaiting tra
 `tools/test_vermin.py` (21 tests) pins the shape, the web-verified beetle pins, the swarm traits,
 the scorpion improved-grab grapple rule (better of Str/Dex, so the ladder is exempt from the
 Str-formula census), and the template applications. Suite 1290 OK.
+
+## Girallon intake: the summon frontier closes at 208 of 208 (2026-12-05)
+
+The DM supplied the girallon stat block and directed it into ANIMALS.txt, and the summon lists' last
+untranscribed entries resolved. The block joins the file's general animals between the giant
+crocodile and the lion — the file's second magical beast beside the sea cat, and the census treats
+it the same way: the 1:1 magical-beast BAB (+7 on 7 HD) sits in the animals' BAB-exception set with
+its own pin, while hit points, grapple (+7, Str +6, Large +4), and defense emptiness all follow the
+standard census. The sheet's prose and Combat sections (the conceal-and-carry behavior, Rend, the
+Climb racial note) are transcribed verbatim into the block text, and the gate matched it against the
+mirror with zero diffs — the sheet is a faithful transcription of the official entry.
+
+No CREATURE ROLES.txt row accompanies it: the roles table governs the creaturesById custody and
+mount catalog, and ANIMALS.txt creatures resolve summons through animalsById (the giant wasp's row
+targets its UNUSUAL MOUNTS.txt sheet record, not its VERMIN.txt record — the same split). The
+girallon and fiendish girallon entries therefore resolve through animalsById with no role flags, and
+the fiendish template application exercises the Int floor (2 → 3), SR (7 HD + 5 = 12), and the smite
+damage at the HD total (7, under the typed +20 cap). The frontier tests moved to their closed form —
+208 of 208, `missing` empty — and the resolver's never-invent fail-closed behavior now pins on a
+name no registry carries. Suite 1292 OK.
