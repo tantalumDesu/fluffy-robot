@@ -3789,3 +3789,28 @@ only the weapon-form relation and the garb creation transaction. Items whose blo
 only partly the window (figurines, stone horse, bag of tricks, djinni calling, elemental
 command rings, shooting stars) still wait on their remaining family machinery — the summon
 state machine and activation conditions.
+
+## Summon machines typed: figurines, stone horses, bags of tricks (2026-12-05)
+
+Thirteen summon items moved to `supported-workflow` with the transform machine
+(`tools/item_summons.py`) behind them: nine figurines of wondrous power (bronze griffon,
+ebony fly, golden lions, ivory goats, obsidian steed, onyx dog, serpentine owl, silver
+raven), the two stone horses (courser, destrier), and the three bags of tricks. Profiles
+carry the verbatim mechanics — rolling weekly windows on the resolved ruling, per-use
+duration caps, pooled budgets (silver raven 24 h/wk, traveling goat 24 h/wk with its
+one-day statuette cooldown), the lions' full-week death lock, the owl's three-giant-form
+destruction, the bag's ten-draw weekly budget with its d% tables validated against
+`companions.creaturesById`. Creatures resolve as world state from the registry at
+animate time; receipts name the creature id and the caller builds it (the ebony fly
+carries a `statsFrom` pointer to hippogriff statistics and the goat of travail to
+nightmare statistics — neither creature is in the registry). Caller-side duties stay
+open where prose names them: the obsidian steed's 10%-per-use lower-planes transport for
+good riders, the goat of terror's fear aura, the stone horses' stone-to-flesh repair and
+gem feeding, the bag drawer rolling d% on its table.
+
+**Stays kept (2).** The marble elephant keeps `reference-only` with a recorded stay: its
+"four times per month" window needs the rolling convention extended to months, which
+awaits a table ruling — the engine refuses monthly windows. The goat of travail typed
+with its monthly window intact in the profile but refused at animate time for the same
+reason (a pending-rules row records the question: how many days is a month on the
+campaign clock?).

@@ -820,3 +820,210 @@ def link_wondrous_powers(items, lines, source):
         if item.get('descriptionFamilyId') is None:
             line, prose = entry(name, span=4)
             item['stayReasonSource'] = source(file, line=line)
+
+
+def link_summon_items(items, lines, source):
+    """Type the figurine, stone horse, and bag-of-tricks summon machines.
+
+    The engine's transform machine (tools/item_summons.py) owns the
+    statue/creature state, rolling-window budgets on the resolved ruling,
+    per-use caps, the goats' cooldown, the lions' death lock, the owl's
+    destruction counter, and the bag's ten-draw weekly budget. Creature
+    ids validate against companions.creaturesById; the ebony fly names the
+    hippogriff statistics it borrows (not in the registry). The marble
+    elephant and the goat of travail carry monthly windows, which await a
+    table ruling — the elephant stays reference-only with that reason and
+    the trio types with travail's function blocked at animate time.
+    Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=4):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=4):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        return item, line
+
+    def figurine(**spec):
+        return dict(kind='figurine', **spec)
+
+    creatures = set()
+    from .core_cache import load_core  # noqa: F401  (companions read via core passed in? keep local)
+    # Creature validation happens at animate time; profiles carry ids verbatim.
+
+    W = _WEEK_SECONDS = 604800
+
+    # --- figurines of wondrous power (the shared prose) ---
+    typed('magic:wondrous:figurine-of-wondrous-power-bronze-griffon', 'Bronze Griffon',
+          'acts in all ways like a normal griffon under the command of its possessor',
+          'used twice per week for up to 6 hours per use', 'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-bronze-griffon']['figurineProfile'] = figurine(
+        creatureId='griffon', window=dict(uses=2, seconds=W), maxDurationHours=6,
+        understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-ebony-fly', 'Ebony Fly',
+          'the size of a pony and has all the statistics of a hippogriff but can make no '
+          'attacks', 'used three times per week for up to 12 hours per use', 'CL 11th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-ebony-fly']['figurineProfile'] = figurine(
+        statsFrom='hippogriff (not in the creature registry — the caller supplies the '
+                  'statistics)', noAttacks=True, ponySized=True,
+        window=dict(uses=3, seconds=W), maxDurationHours=12, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-golden-lions', 'Golden Lions',
+          'come in pairs', 'become normal adult male lions',
+          'cannot be brought back from statuette form for one full week',
+          'used once per day for up to 1 hour', 'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-golden-lions']['figurineProfile'] = figurine(
+        creatureId='lion', pairCount=2, window=dict(uses=1, unit='day', seconds=86400),
+        maxDurationHours=1, deathLockSeconds=W, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-onyx-dog', 'Onyx Dog',
+          'the same properties as a riding dog', 'endowed with an Intelligence of 8, can '
+          'communicate in Common', 'has the scent ability and adds +4 to its Spot and '
+          'Search checks', 'It has 60-foot darkvision, and it can see invisibility',
+          'used once per week for up to 6 hours', 'It obeys only its owner',
+          'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-onyx-dog']['figurineProfile'] = figurine(
+        creatureId='dog-riding', window=dict(uses=1, seconds=W), maxDurationHours=6,
+        creatureFacts=dict(intelligence=8, speaksCommon=True, scent=True,
+                           spotSearchBonus=4, darkvisionFt=60, seesInvisibility=True,
+                           obeysOnlyItsOwner=True))
+    typed('magic:wondrous:figurine-of-wondrous-power-obsidian-steed', 'Obsidian Steed',
+          'Treat it as a heavy warhorse with the following additional powers usable once '
+          'per round at will: overland flight, plane shift, and ethereal jaunt',
+          'if the rider is of good alignment, the steed is 10% likely per use to carry him '
+          'to the lower planes and then return to its statuette form',
+          'used once per week for one continuous period of up to 24 hours',
+          'its rider and his gear follow suit', 'CL 15th', span=6)
+    items['magic:wondrous:figurine-of-wondrous-power-obsidian-steed']['figurineProfile'] = figurine(
+        creatureId='warhorse-heavy', window=dict(uses=1, seconds=W), maxDurationHours=24,
+        continuousOnly=True,
+        atWillPowers=['overland flight', 'plane shift', 'ethereal jaunt'],
+        atWillPowersPerRound=True, riderAndGearFollowSuit=True,
+        goodRiderMishap=dict(chancePercentPerUse=10, outcome='carried to the lower planes '
+                             'and returns to its statuette form'))
+    typed('magic:wondrous:figurine-of-wondrous-power-serpentine-owl', 'Serpentine Owl',
+          'either a normal-sized horned owl or a giant owl according to the command word '
+          'used', 'The transformation can take place once per day, with a maximum duration '
+          'of 8 continuous hours',
+          'after three transformations into giant owl form, the statuette loses all its '
+          'magical properties',
+          'communicates with its owner by telepathic means', 'CL 11th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-serpentine-owl']['figurineProfile'] = figurine(
+        window=dict(uses=1, unit='day', seconds=86400), maxDurationHours=8,
+        forms=dict(normal='owl', giant='owl-giant'), destruction=dict(form='giant-owl',
+                                                                      limit=3),
+        telepathicBondWithOwner=True, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-silver-raven', 'Silver Raven',
+          'turns into a raven on command (but it retains its metallic consistency, which '
+          'gives it hardness 10)', 'bearing a message just like a creature affected by an '
+          'animal messenger spell',
+          'It can maintain its nonfigurine status for only 24 hours per week, but the '
+          'duration need not be continuous', 'CL 6th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-silver-raven']['figurineProfile'] = figurine(
+        creatureId='raven', pooled=dict(hours=24, windowSeconds=W), maxDurationHours=24,
+        metallicConsistency=dict(hardness=10), messageFlightComparableTo='animal-messenger',
+        understandsCommon=True)
+
+    # --- ivory goats: the trio — travail stays blocked on months ---
+    item, line = typed('magic:wondrous:figurine-of-wondrous-power-ivory-goats',
+                       'Ivory Goats', 'come in threes',
+                       'a speedy and enduring mount equal to that of a heavy horse in every '
+                       'way except appearance',
+                       'The goat can travel for a maximum of one day each week—continuously '
+                       'or in any combination of periods totaling 24 hours',
+                       'it returns to its statuette form for not less than one day before '
+                       'it can again be used', 'CL 11th', span=8)
+    item['figurineProfile'] = figurine(functionsById={
+        'goat-of-traveling': dict(
+            creatureId='horse-heavy', appearsAs='a heavy horse, goat-shaped',
+            pooled=dict(hours=24, windowSeconds=W), maxDurationHours=24,
+            cooldownSeconds=86400, understandsCommon=True),
+        'goat-of-travail': dict(
+            window=dict(uses=1, unit='month'), maxDurationHours=12,
+            statsFrom='nightmare (not in the creature registry — the caller supplies the '
+                      'statistics) plus a pair of horns (1d8+4 each)',
+            creatureFacts=dict(largerThanABull=True, hornsDamage='1d8+4',
+                               chargeHornsOnly=dict(extraDamagePerAttack=6)),
+            monthlyStay='the once-per-month window awaits the rolling-window ruling '
+                        'extension to months'),
+        'goat-of-terror': dict(
+            creatureId='warhorse-light', appearsAs='a destrier-like mount',
+            window=dict(uses=1, seconds=2 * W), maxDurationHours=3,
+            riderWeapons=['+3 heavy lance', '+5 longsword'],
+            fearAura=dict(comparableTo='fear', radiusFt=30,
+                          will=dict(dc=16, mode='partial'), when='ridden in an attack'),
+            understandsCommon=True)})
+
+    # --- stone horses: animate once, no revert cycle, repair profile ---
+    for slug, name, creature, price in (('stone-horse-courser', 'Courser',
+                                         'horse-heavy', '10,000 gp'),
+                                        ('stone-horse-destrier', 'Destrier',
+                                         'warhorse-heavy', '14,800 gp')):
+        typed('magic:wondrous:' + slug, name,
+              'the statistics of a heavy ' + ('horse' if slug.endswith('courser')
+                                             else 'warhorse'),
+              'hardness 10', 'CL 14th', span=4)
+        items['magic:wondrous:' + slug]['figurineProfile'] = figurine(
+            creatureId=creature, noRevertCycle=True, hardnessWhenAnimated=10,
+            carriesLbTirelessly=1000, neverRestsOrFeeds=True,
+            repair=dict(stoneToFleshThenHealNormally=True,
+                        gemFeeding=dict(inStoneForm=True, hitPointsPer=1, gpPerPoint=50)))
+
+    # --- bags of tricks ---
+    tables = {
+        'gray': [(1, 30, 'bat'), (31, 60, 'rat'), (61, 75, 'cat'), (76, 90, 'weasel'),
+                 (91, 100, 'badger')],
+        'rust': [(1, 30, 'wolverine'), (31, 60, 'wolf'), (61, 85, 'boar'),
+                 (86, 100, 'bear-black')],
+        'tan': [(1, 30, 'bear-brown'), (31, 60, 'lion'), (61, 80, 'warhorse-heavy'),
+                (81, 90, 'tiger'), (91, 100, 'rhinoceros')],
+    }
+    # One shared entry carries all three kinds: the construction line lists
+    # each CL and price parenthetically.
+    for kind, cl_guard, price_guard in (('gray', 'CL 3rd (gray)', '900 gp (gray)'),
+                                        ('rust', '5th (rust)', '3,000 gp (rust)'),
+                                        ('tan', '9th (tan)', '6,300 gp (tan)')):
+        item, line = typed('magic:wondrous:bag-of-tricks-' + kind, 'Bag of Tricks',
+                           'anyone reaching into the bag feels a small, fuzzy ball',
+                           'tossed up to 20 feet away, it turns into an animal',
+                           'serves the character who drew it from the bag for 10 minutes '
+                           '(or until slain or ordered back into the bag), at which point '
+                           'it disappears',
+                           'only one may exist at a time',
+                           'Up to ten animals can be drawn from the bag each week',
+                           cl_guard, price_guard, span=10)
+        rows = [dict(min=lo, max=hi, creatureId=cid) for lo, hi, cid in tables[kind]]
+        known = [r['creatureId'] for r in rows]
+        item['bagProfile'] = dict(
+            kind=kind, table=rows, tossRangeFt=20,
+            fixedDurationSeconds=600, window=dict(uses=10, seconds=604800),
+            obeysHandleAnimalCommands=True,
+            note='the heavy warhorse appears with harness and tack and accepts the drawer '
+                 'as a rider' if 'warhorse-heavy' in known else None)
+
+    # Marble elephant: four uses per month — the resolved rolling convention
+    # covers weeks; months await the table ruling. The stay carries the
+    # transcribed facts so the extension lands as one edit.
+    item = items['magic:wondrous:figurine-of-wondrous-power-marble-elephant']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Stay already typed: marble elephant')
+    line, prose = entry('Marble Elephant', span=4)
+    for phrase in ('grows to the size and specifications of a true elephant',
+                   'fully obedient to the figurine’s owner, serving as a beast of burden, '
+                   'a mount, or a combatant',
+                   'used four times per month for up to 24 hours at a time'):
+        if phrase not in prose:
+            raise ValueError(f'marble elephant source changed: missing {phrase!r}')
+    item['stayReason'] = ('the once-per-month window awaits the rolling-window ruling '
+                          'extension to months (the engine refuses monthly windows)')

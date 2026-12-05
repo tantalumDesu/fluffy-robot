@@ -253124,12 +253124,50 @@
         "name": "Bag of tricks, gray",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 70
         },
-        "descriptionFamilyId": "bag-of-tricks"
+        "descriptionFamilyId": "bag-of-tricks",
+        "bagProfile": {
+          "kind": "gray",
+          "table": [
+            {
+              "min": 1,
+              "max": 30,
+              "creatureId": "bat"
+            },
+            {
+              "min": 31,
+              "max": 60,
+              "creatureId": "rat"
+            },
+            {
+              "min": 61,
+              "max": 75,
+              "creatureId": "cat"
+            },
+            {
+              "min": 76,
+              "max": 90,
+              "creatureId": "weasel"
+            },
+            {
+              "min": 91,
+              "max": 100,
+              "creatureId": "badger"
+            }
+          ],
+          "tossRangeFt": 20,
+          "fixedDurationSeconds": 600,
+          "window": {
+            "uses": 10,
+            "seconds": 604800
+          },
+          "obeysHandleAnimalCommands": true,
+          "note": null
+        }
       },
       "magic:wondrous:hand-of-the-mage": {
         "id": "magic:wondrous:hand-of-the-mage",
@@ -253797,12 +253835,45 @@
         "name": "Bag of tricks, rust",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 70
         },
-        "descriptionFamilyId": "bag-of-tricks"
+        "descriptionFamilyId": "bag-of-tricks",
+        "bagProfile": {
+          "kind": "rust",
+          "table": [
+            {
+              "min": 1,
+              "max": 30,
+              "creatureId": "wolverine"
+            },
+            {
+              "min": 31,
+              "max": 60,
+              "creatureId": "wolf"
+            },
+            {
+              "min": 61,
+              "max": 85,
+              "creatureId": "boar"
+            },
+            {
+              "min": 86,
+              "max": 100,
+              "creatureId": "bear-black"
+            }
+          ],
+          "tossRangeFt": 20,
+          "fixedDurationSeconds": 600,
+          "window": {
+            "uses": 10,
+            "seconds": 604800
+          },
+          "obeysHandleAnimalCommands": true,
+          "note": null
+        }
       },
       "magic:wondrous:bead-of-force": {
         "id": "magic:wondrous:bead-of-force",
@@ -253929,12 +254000,26 @@
         "name": "Figurine of wondrous power, silver raven",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 540
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "raven",
+          "pooled": {
+            "hours": 24,
+            "windowSeconds": 604800
+          },
+          "maxDurationHours": 24,
+          "metallicConsistency": {
+            "hardness": 10
+          },
+          "messageFlightComparableTo": "animal-messenger",
+          "understandsCommon": true
+        }
       },
       "magic:wondrous:amulet-of-health-2": {
         "id": "magic:wondrous:amulet-of-health-2",
@@ -254824,12 +254909,50 @@
         "name": "Bag of tricks, tan",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 70
         },
-        "descriptionFamilyId": "bag-of-tricks"
+        "descriptionFamilyId": "bag-of-tricks",
+        "bagProfile": {
+          "kind": "tan",
+          "table": [
+            {
+              "min": 1,
+              "max": 30,
+              "creatureId": "bear-brown"
+            },
+            {
+              "min": 31,
+              "max": 60,
+              "creatureId": "lion"
+            },
+            {
+              "min": 61,
+              "max": 80,
+              "creatureId": "warhorse-heavy"
+            },
+            {
+              "min": 81,
+              "max": 90,
+              "creatureId": "tiger"
+            },
+            {
+              "min": 91,
+              "max": 100,
+              "creatureId": "rhinoceros"
+            }
+          ],
+          "tossRangeFt": 20,
+          "fixedDurationSeconds": 600,
+          "window": {
+            "uses": 10,
+            "seconds": 604800
+          },
+          "obeysHandleAnimalCommands": true,
+          "note": "the heavy warhorse appears with harness and tack and accepts the drawer as a rider"
+        }
       },
       "magic:wondrous:circlet-of-blasting-minor": {
         "id": "magic:wondrous:circlet-of-blasting-minor",
@@ -255617,12 +255740,31 @@
         "name": "Figurine of wondrous power, serpentine owl",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 536
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "window": {
+            "uses": 1,
+            "unit": "day",
+            "seconds": 86400
+          },
+          "maxDurationHours": 8,
+          "forms": {
+            "normal": "owl",
+            "giant": "owl-giant"
+          },
+          "destruction": {
+            "form": "giant-owl",
+            "limit": 3
+          },
+          "telepathicBondWithOwner": true,
+          "understandsCommon": true
+        }
       },
       "magic:wondrous:strand-of-prayer-beads-lesser": {
         "id": "magic:wondrous:strand-of-prayer-beads-lesser",
@@ -255664,24 +255806,46 @@
         "name": "Figurine of wondrous power, bronze griffon",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 504
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "griffon",
+          "window": {
+            "uses": 2,
+            "seconds": 604800
+          },
+          "maxDurationHours": 6,
+          "understandsCommon": true
+        }
       },
       "magic:wondrous:figurine-of-wondrous-power-ebony-fly": {
         "id": "magic:wondrous:figurine-of-wondrous-power-ebony-fly",
         "name": "Figurine of wondrous power, ebony fly",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 508
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "statsFrom": "hippogriff (not in the creature registry — the caller supplies the statistics)",
+          "noAttacks": true,
+          "ponySized": true,
+          "window": {
+            "uses": 3,
+            "seconds": 604800
+          },
+          "maxDurationHours": 12,
+          "understandsCommon": true
+        }
       },
       "magic:wondrous:glove-of-storing": {
         "id": "magic:wondrous:glove-of-storing",
@@ -255713,12 +255877,28 @@
         "name": "Stone horse, courser",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1141
         },
-        "descriptionFamilyId": "stone-horse"
+        "descriptionFamilyId": "stone-horse",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "horse-heavy",
+          "noRevertCycle": true,
+          "hardnessWhenAnimated": 10,
+          "carriesLbTirelessly": 1000,
+          "neverRestsOrFeeds": true,
+          "repair": {
+            "stoneToFleshThenHealNormally": true,
+            "gemFeeding": {
+              "inStoneForm": true,
+              "hitPointsPer": 1,
+              "gpPerPoint": 50
+            }
+          }
+        }
       },
       "magic:wondrous:cape-of-the-mountebank": {
         "id": "magic:wondrous:cape-of-the-mountebank",
@@ -255926,12 +256106,28 @@
         "name": "Stone horse, destrier",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1141
         },
-        "descriptionFamilyId": "stone-horse"
+        "descriptionFamilyId": "stone-horse",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "warhorse-heavy",
+          "noRevertCycle": true,
+          "hardnessWhenAnimated": 10,
+          "carriesLbTirelessly": 1000,
+          "neverRestsOrFeeds": true,
+          "repair": {
+            "stoneToFleshThenHealNormally": true,
+            "gemFeeding": {
+              "inStoneForm": true,
+              "hitPointsPer": 1,
+              "gpPerPoint": 50
+            }
+          }
+        }
       },
       "magic:wondrous:belt-of-dwarvenkind": {
         "id": "magic:wondrous:belt-of-dwarvenkind",
@@ -256000,12 +256196,30 @@
         "name": "Figurine of wondrous power, onyx dog",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 532
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "dog-riding",
+          "window": {
+            "uses": 1,
+            "seconds": 604800
+          },
+          "maxDurationHours": 6,
+          "creatureFacts": {
+            "intelligence": 8,
+            "speaksCommon": true,
+            "scent": true,
+            "spotSearchBonus": 4,
+            "darkvisionFt": 60,
+            "seesInvisibility": true,
+            "obeysOnlyItsOwner": true
+          }
+        }
       },
       "magic:wondrous:amulet-of-health-4": {
         "id": "magic:wondrous:amulet-of-health-4",
@@ -256286,12 +256500,25 @@
         "name": "Figurine of wondrous power, golden lions",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 512
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "lion",
+          "pairCount": 2,
+          "window": {
+            "uses": 1,
+            "unit": "day",
+            "seconds": 86400
+          },
+          "maxDurationHours": 1,
+          "deathLockSeconds": 604800,
+          "understandsCommon": true
+        }
       },
       "magic:wondrous:chime-of-interruption": {
         "id": "magic:wondrous:chime-of-interruption",
@@ -256327,7 +256554,8 @@
           "file": "WONDROUS ITEMS.txt",
           "line": 524
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "stayReason": "the once-per-month window awaits the rolling-window ruling extension to months (the engine refuses monthly windows)"
       },
       "magic:wondrous:amulet-of-natural-armor-3": {
         "id": "magic:wondrous:amulet-of-natural-armor-3",
@@ -256496,12 +256724,67 @@
         "name": "Figurine of wondrous power, ivory goats",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 516
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "functionsById": {
+            "goat-of-traveling": {
+              "creatureId": "horse-heavy",
+              "appearsAs": "a heavy horse, goat-shaped",
+              "pooled": {
+                "hours": 24,
+                "windowSeconds": 604800
+              },
+              "maxDurationHours": 24,
+              "cooldownSeconds": 86400,
+              "understandsCommon": true
+            },
+            "goat-of-travail": {
+              "window": {
+                "uses": 1,
+                "unit": "month"
+              },
+              "maxDurationHours": 12,
+              "statsFrom": "nightmare (not in the creature registry — the caller supplies the statistics) plus a pair of horns (1d8+4 each)",
+              "creatureFacts": {
+                "largerThanABull": true,
+                "hornsDamage": "1d8+4",
+                "chargeHornsOnly": {
+                  "extraDamagePerAttack": 6
+                }
+              },
+              "monthlyStay": "the once-per-month window awaits the rolling-window ruling extension to months"
+            },
+            "goat-of-terror": {
+              "creatureId": "warhorse-light",
+              "appearsAs": "a destrier-like mount",
+              "window": {
+                "uses": 1,
+                "seconds": 1209600
+              },
+              "maxDurationHours": 3,
+              "riderWeapons": [
+                "+3 heavy lance",
+                "+5 longsword"
+              ],
+              "fearAura": {
+                "comparableTo": "fear",
+                "radiusFt": 30,
+                "will": {
+                  "dc": 16,
+                  "mode": "partial"
+                },
+                "when": "ridden in an attack"
+              },
+              "understandsCommon": true
+            }
+          }
+        }
       },
       "magic:wondrous:rope-of-entanglement": {
         "id": "magic:wondrous:rope-of-entanglement",
@@ -257084,12 +257367,33 @@
         "name": "Figurine of wondrous power, obsidian steed",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 528
         },
-        "descriptionFamilyId": "figurines-of-wondrous-power"
+        "descriptionFamilyId": "figurines-of-wondrous-power",
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "warhorse-heavy",
+          "window": {
+            "uses": 1,
+            "seconds": 604800
+          },
+          "maxDurationHours": 24,
+          "continuousOnly": true,
+          "atWillPowers": [
+            "overland flight",
+            "plane shift",
+            "ethereal jaunt"
+          ],
+          "atWillPowersPerRound": true,
+          "riderAndGearFollowSuit": true,
+          "goodRiderMishap": {
+            "chancePercentPerUse": 10,
+            "outcome": "carried to the lower planes and returns to its statuette form"
+          }
+        }
       },
       "magic:wondrous:drums-of-panic": {
         "id": "magic:wondrous:drums-of-panic",
@@ -440024,6 +440328,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-gray",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-gray/source"
       },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-gray/bagProfile": {
+        "title": "Bag profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-gray/bagProfile"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-gray/bagProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-gray/bagProfile/window"
+      },
       "inventory.itemsById/magic:wondrous:hand-of-the-mage": {
         "title": "Hand of the mage",
         "kind": "reference",
@@ -440298,6 +440612,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-rust",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-rust/source"
       },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-rust/bagProfile": {
+        "title": "Bag profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-rust/bagProfile"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-rust/bagProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-rust/bagProfile/window"
+      },
       "inventory.itemsById/magic:wondrous:bead-of-force": {
         "title": "Bead of force",
         "kind": "reference",
@@ -440361,6 +440685,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile/pooled": {
+        "title": "Pooled",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile/pooled"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile/metallicConsistency": {
+        "title": "Metallic consistency",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-silver-raven/figurineProfile/metallicConsistency"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-health-2": {
         "title": "Amulet of health +2",
@@ -440652,6 +440991,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-tan",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-tan/source"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-tan/bagProfile": {
+        "title": "Bag profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-tan/bagProfile"
+      },
+      "inventory.itemsById/magic:wondrous:bag-of-tricks-tan/bagProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bag-of-tricks-tan/bagProfile/window"
       },
       "inventory.itemsById/magic:wondrous:circlet-of-blasting-minor": {
         "title": "Circlet of blasting, minor",
@@ -440945,6 +441294,26 @@
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/source"
       },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/window"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/forms": {
+        "title": "Forms",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/forms"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/destruction": {
+        "title": "Destruction",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-serpentine-owl/figurineProfile/destruction"
+      },
       "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser": {
         "title": "Strand of prayer beads, lesser",
         "kind": "reference",
@@ -440969,11 +441338,31 @@
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon/source"
       },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-bronze-griffon/figurineProfile/window"
+      },
       "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly": {
         "title": "Figurine of wondrous power, ebony fly",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ebony-fly/figurineProfile/window"
       },
       "inventory.itemsById/magic:wondrous:glove-of-storing": {
         "title": "Glove of storing",
@@ -440992,6 +441381,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-courser",
         "sourcePath": "/inventory/itemsById/magic:wondrous:stone-horse-courser/source"
+      },
+      "inventory.itemsById/magic:wondrous:stone-horse-courser/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-courser/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:stone-horse-courser/figurineProfile/repair": {
+        "title": "Repair",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-courser/figurineProfile/repair"
+      },
+      "inventory.itemsById/magic:wondrous:stone-horse-courser/figurineProfile/repair/gemFeeding": {
+        "title": "Gem feeding",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-courser/figurineProfile/repair/gemFeeding"
       },
       "inventory.itemsById/magic:wondrous:cape-of-the-mountebank": {
         "title": "Cape of the mountebank",
@@ -441103,6 +441507,21 @@
         "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-destrier",
         "sourcePath": "/inventory/itemsById/magic:wondrous:stone-horse-destrier/source"
       },
+      "inventory.itemsById/magic:wondrous:stone-horse-destrier/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-destrier/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:stone-horse-destrier/figurineProfile/repair": {
+        "title": "Repair",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-destrier/figurineProfile/repair"
+      },
+      "inventory.itemsById/magic:wondrous:stone-horse-destrier/figurineProfile/repair/gemFeeding": {
+        "title": "Gem feeding",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-horse-destrier/figurineProfile/repair/gemFeeding"
+      },
       "inventory.itemsById/magic:wondrous:belt-of-dwarvenkind": {
         "title": "Belt of dwarvenkind",
         "kind": "reference",
@@ -441132,6 +441551,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile/window"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile/creatureFacts": {
+        "title": "Creature facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-onyx-dog/figurineProfile/creatureFacts"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-health-4": {
         "title": "Amulet of health +4",
@@ -441215,6 +441649,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions/source"
       },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions/figurineProfile/window"
+      },
       "inventory.itemsById/magic:wondrous:chime-of-interruption": {
         "title": "Chime of interruption",
         "kind": "reference",
@@ -441292,6 +441736,66 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById": {
+        "title": "Functions by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-traveling": {
+        "title": "Goat of traveling",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-traveling"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-traveling/pooled": {
+        "title": "Pooled",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-traveling/pooled"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail": {
+        "title": "Goat of travail",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/window"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/creatureFacts": {
+        "title": "Creature facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/creatureFacts"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/creatureFacts/chargeHornsOnly": {
+        "title": "Charge horns only",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-travail/creatureFacts/chargeHornsOnly"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror": {
+        "title": "Goat of terror",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/window"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/fearAura": {
+        "title": "Fear aura",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/fearAura"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/fearAura/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-ivory-goats/figurineProfile/functionsById/goat-of-terror/fearAura/will"
       },
       "inventory.itemsById/magic:wondrous:rope-of-entanglement": {
         "title": "Rope of entanglement",
@@ -441597,6 +442101,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile/window"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile/goodRiderMishap": {
+        "title": "Good rider mishap",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed/figurineProfile/goodRiderMishap"
       },
       "inventory.itemsById/magic:wondrous:drums-of-panic": {
         "title": "Drums of panic",

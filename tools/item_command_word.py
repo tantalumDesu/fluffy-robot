@@ -114,23 +114,28 @@ def _weekly_state(usage):
     return list(usage.get('weekUses') or [])
 
 
-def _prune_week_uses(week_uses, now_seconds):
-    """Drop timestamps whose 7-day window has fully elapsed.
+def prune_window_uses(uses, now_seconds, window_seconds=_WEEK_WINDOW_SECONDS):
+    """Drop use records whose rolling window has fully elapsed.
 
     Campaign ruling (pending-rules.md, resolved 2026-12-05): "twice per
     week"-style limits run on a rolling seven-day window — a use is
     available again once seven consecutive days have passed since that
-    use, with no canonical week boundary. A recorded timestamp ahead of
-    the clock means the clock moved backwards, which refuses.
+    use, with no canonical week boundary. Summon items share the helper
+    with their own window lengths. A recorded timestamp ahead of the
+    clock means the clock moved backwards, which refuses.
     """
-    for recorded in week_uses:
+    for recorded in uses:
         if not isinstance(recorded, dict) or type(recorded.get('gameSeconds')) is not int:
-            raise ValueError('A week-window use record carries its gameSeconds')
+            raise ValueError('A window use record carries its gameSeconds')
         if recorded['gameSeconds'] > now_seconds:
             raise ValueError('The campaign clock cannot move backwards through a '
                              'week-window use')
-    return [recorded for recorded in week_uses
-            if now_seconds - recorded['gameSeconds'] < _WEEK_WINDOW_SECONDS]
+    return [recorded for recorded in uses
+            if now_seconds - recorded['gameSeconds'] < window_seconds]
+
+
+def _prune_week_uses(week_uses, now_seconds):
+    return prune_window_uses(week_uses, now_seconds)
 
 
 def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_state=None,

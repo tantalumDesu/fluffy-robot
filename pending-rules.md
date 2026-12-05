@@ -13,6 +13,7 @@ dropped.
 | Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.                                                                                             |
 | Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                                                                                                                  |
 | Encounter membership mechanics           | Deferred             | What encounter membership means for custody availability, shared party state, and per-actor availability windows; initiative already resolves on the campaign clock. |
+| Monthly item windows                     | Deferred             | "Four times per month" (marble elephant figurine) and "once per month" (goat of travail) need the rolling-window convention extended to months — how many days is a month on the campaign clock? The engine refuses monthly windows until ruled. |
 
 **Resolved (2026-12-05): figurine and summoning week windows run on a rolling seven-day
 window.** "Twice per week"-style limits track each use's campaign-clock position; a use is

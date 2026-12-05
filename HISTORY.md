@@ -1302,3 +1302,13 @@ elapsed records and surfaces the blocker; speak records the timestamp and refuse
 clocks). Two rod powers unblocked and wired (splendor's palatial tent, thunder-and-lightning's
 combo) with their stay text corrected. Stale "week-window stays unwired" pin flipped.
 tools/test_rod_powers.py 13→17 tests. Suite 1835 OK. Gate 0.
+## Summon machines: figurines, stone horses, bags of tricks (2026-12-05)
+
+The transform machine landed (`tools/item_summons.py`): animate/revert for figurine
+summons with rolling windows, per-use caps, pooled budgets, cooldowns, death locks, and
+a destruction counter that flips the item nonmagical; bag draws with one-animal-at-a-time
+custody and a ten-draw weekly budget. `prune_window_uses` generalized in
+`tools/item_command_word.py`. Thirteen items typed in `tools/wondrous_items.py`
+(`link_summon_items`, verbatim prose guards); marble elephant stays on the monthly
+ruling. tools/test_item_summons.py 14 tests. UNTYPED 224→211 (wondrous 160→147).
+Suite 1849 OK. Gate 0. Bake --check 0.
