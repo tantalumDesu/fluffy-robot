@@ -202424,6 +202424,826 @@
           }
         }
       ],
+      "silent-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Silent Image"
+          },
+          "durationNote": "registry kind=concentration: the illusion lasts while you concentrate",
+          "id": "silent-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "concentration"
+          }
+        }
+      ],
+      "minor-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "includes": {
+            "someMinorSounds": true
+          },
+          "butNot": {
+            "understandableSpeech": true
+          },
+          "durationNote": "concentration plus 2 rounds",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Minor Image"
+          },
+          "id": "minor-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 2
+          }
+        }
+      ],
+      "major-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "includes": {
+            "sound": true,
+            "smell": true,
+            "thermalIllusions": true
+          },
+          "whileConcentrating": {
+            "youCanMove": {
+              "theImage": {
+                "within": {
+                  "theRange": true
+                }
+              }
+            }
+          },
+          "theImageDisappears": {
+            "whenStruck": {
+              "byAnOpponent": true
+            }
+          },
+          "unless": {
+            "youCause": {
+              "theIllusion": {
+                "toReact": {
+                  "appropriately": true
+                }
+              }
+            }
+          },
+          "durationNote": "concentration plus 3 rounds",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Major Image"
+          },
+          "id": "major-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 3
+          }
+        }
+      ],
+      "programmed-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "activates": {
+            "when": {
+              "aSpecificCondition": {
+                "occurs": true
+              }
+            }
+          },
+          "includes": {
+            "visual": true,
+            "auditory": true,
+            "olfactory": true,
+            "thermal": true,
+            "intelligibleSpeech": true
+          },
+          "trigger": {
+            "youSet": {
+              "whenCasting": {
+                "theSpell": true
+              },
+              "mayBe": {
+                "aSpecialWord": true
+              }
+            },
+            "theEvent": {
+              "asGeneralOrAsSpecificAndDetailed": {
+                "asDesired": true
+              },
+              "mustBeBasedOn": [
+                "an audible trigger",
+                "a tactile trigger",
+                "an olfactory trigger",
+                "a visual trigger"
+              ],
+              "cannotBeBasedOn": {
+                "someQualityNotNormallyObviousToTheSenses": {
+                  "suchAs": {
+                    "alignment": true
+                  }
+                }
+              }
+            },
+            "seeMagicMouth": {
+              "forMoreDetailsAboutSuchTriggers": true
+            }
+          },
+          "material": "a bit of fleece and jade dust worth 25 gp",
+          "durationNote": "registry kind=permanent: permanent until triggered, then 1 round per caster level",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Programmed Image"
+          },
+          "id": "programmed-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          }
+        }
+      ],
+      "persistent-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "includes": {
+            "visual": true,
+            "auditory": true,
+            "olfactory": true,
+            "thermal": true
+          },
+          "followsAScript": {
+            "determinedBy": {
+              "you": true
+            },
+            "withoutYourHavingToConcentrate": true
+          },
+          "canInclude": {
+            "intelligibleSpeech": {
+              "ifYouWish": true
+            }
+          },
+          "material": "a bit of fleece and several grains of sand",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Persistent Image"
+          },
+          "id": "persistent-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "permanent-image": [
+        {
+          "operation": "figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theVisualIllusion": {
+              "of": {
+                "anObjectCreatureOrForce": {
+                  "asVisualizedBy": {
+                    "you": true
+                  }
+                }
+              }
+            }
+          },
+          "theIllusion": {
+            "doesNotCreate": [
+              "sound",
+              "smell",
+              "texture",
+              "temperature"
+            ]
+          },
+          "youCanMove": {
+            "theImage": {
+              "within": {
+                "theLimitsOf": {
+                  "theSizeOfTheEffect": true
+                }
+              }
+            }
+          },
+          "focus": "a bit of fleece",
+          "includes": {
+            "visual": true,
+            "auditory": true,
+            "olfactory": true,
+            "thermal": true
+          },
+          "theSpellIs": {
+            "permanent": true
+          },
+          "byConcentrating": {
+            "youCanMove": {
+              "theImage": {
+                "within": {
+                  "theLimitsOf": {
+                    "theRange": true
+                  }
+                }
+              }
+            }
+          },
+          "but": {
+            "itIsStatic": {
+              "whileYouAreNotConcentrating": true
+            }
+          },
+          "material": "a bit of fleece plus powdered jade worth 100 gp",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Permanent Image"
+          },
+          "id": "permanent-image:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          }
+        }
+      ],
+      "ghost-sound": [
+        {
+          "operation": "sound-figment",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "aVolumeOfSound": {
+              "thatCan": {
+                "rise": true,
+                "recede": true,
+                "approach": true,
+                "remainAtAFixedPlace": true
+              }
+            }
+          },
+          "soundType": {
+            "chosenWhenCasting": true,
+            "cannotThereafterChange": {
+              "theSoundsBasicCharacter": true
+            }
+          },
+          "volume": {
+            "asMuchNoiseAs": {
+              "normalHumans": 4,
+              "perCasterLevel": true
+            },
+            "maximumHumans": 20,
+            "possibleSounds": [
+              "talking",
+              "singing",
+              "shouting",
+              "walking",
+              "marching",
+              "running"
+            ]
+          },
+          "volumeExamples": {
+            "aHordeOfRatsRunningAndSqueaking": {
+              "sameVolumeAs": "eight humans running and shouting"
+            },
+            "aRoaringLion": {
+              "equalTo": "the noise from sixteen humans"
+            },
+            "aRoaringDireTiger": {
+              "equalTo": "the noise from twenty humans"
+            }
+          },
+          "canEnhance": {
+            "theEffectiveness": {
+              "of": {
+                "aSilentImageSpell": true
+              }
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell",
+          "material": "a bit of wool or a small lump of wax",
+          "durationNote": "1 round/level (D), dismissible",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ghost Sound"
+          },
+          "id": "ghost-sound:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "ventriloquism": [
+        {
+          "operation": "voice-throw",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "makesYourVoice": {
+            "orAnySoundYouCanNormallyMakeVocally": {
+              "seemTo": {
+                "issueFrom": {
+                  "someplaceElse": true
+                }
+              }
+            }
+          },
+          "youCanSpeak": {
+            "inAnyLanguageYouKnow": true
+          },
+          "hearers": {
+            "anyoneWhoHearsAndRollsASuccessfulSave": {
+              "recognizesItAsIllusory": true,
+              "butStillHears": {
+                "it": true
+              }
+            }
+          },
+          "focus": "a parchment rolled up into a small cone",
+          "durationNote": "1 min/level (D), dismissible",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ventriloquism"
+          },
+          "id": "ventriloquism:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "illusory-wall": [
+        {
+          "operation": "false-surface",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "creates": {
+            "theIllusion": {
+              "of": [
+                "a wall",
+                "a floor",
+                "a ceiling",
+                "a similar surface"
+              ]
+            }
+          },
+          "appearsAbsolutelyReal": {
+            "whenViewed": true
+          },
+          "butPhysicalObjects": {
+            "canPassThrough": {
+              "withoutDifficulty": true
+            }
+          },
+          "whenUsedToHide": {
+            "pitsTrapsOrNormalDoors": {
+              "detectionAbilities": {
+                "thatDoNotRequireSight": {
+                  "workNormally": true
+                }
+              }
+            }
+          },
+          "touchOrAProbingSearch": {
+            "reveals": {
+              "theTrueNature": {
+                "ofTheSurface": true
+              }
+            },
+            "suchMeasures": {
+              "doNotCause": {
+                "theIllusion": {
+                  "toDisappear": true
+                }
+              }
+            }
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Illusory Wall"
+          },
+          "id": "illusory-wall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          }
+        }
+      ],
+      "mirror-image": [
+        {
+          "operation": "decoy-duplicates",
+          "applicationMode": "adjudicate",
+          "target": "recipient",
+          "creates": {
+            "severalIllusoryDuplicates": {
+              "ofYou": {
+                "makingIt": {
+                  "difficultForEnemies": {
+                    "toKnowWhichTargetToAttack": true
+                  }
+                }
+              }
+            }
+          },
+          "theFigments": {
+            "stayNearYou": true,
+            "disappearWhenStruck": true,
+            "separateFromYou": {
+              "andRemainInACluster": {
+                "eachWithinFtOf": 5,
+                "atLeastOneOther": {
+                  "figmentOrYou": true
+                }
+              }
+            },
+            "mayMoveThroughEachOther": true,
+            "mimicYourActions": {
+              "pretending": [
+                "to cast spells when you cast a spell",
+                "to drink potions when you drink a potion",
+                "to levitate when you levitate",
+                "and so on"
+              ]
+            }
+          },
+          "youCanMove": {
+            "intoAndThrough": {
+              "aMirrorImage": true
+            }
+          },
+          "indistinguishable": {
+            "observers": {
+              "cantUseVisionOrHearing": {
+                "toTellWhichIsYou": true
+              }
+            }
+          },
+          "count": {
+            "dice": "1d4",
+            "plusOnePerThreeCasterLevels": true,
+            "maximumTotal": 8
+          },
+          "attackResolution": {
+            "enemiesMustSelect": {
+              "fromAmong": {
+                "indistinguishableTargets": true
+              }
+            },
+            "generallyRollRandomly": {
+              "toSeeWhether": {
+                "theSelectedTarget": {
+                  "isRealOrAFigment": true
+                }
+              }
+            },
+            "anySuccessfulAttackAgainstAnImage": {
+              "destroysIt": true
+            },
+            "anImagesAc": {
+              "equals": "10 + your size modifier + your Dex modifier"
+            },
+            "areaSpells": {
+              "figmentsSeemToReactNormally": {
+                "suchAs": {
+                  "lookingLikeTheyreBurnedOrDead": {
+                    "afterBeingHit": {
+                      "byAFireball": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "mergeAndSplit": {
+            "whileMoving": {
+              "youCan": {
+                "mergeWith": {
+                  "andSplitOffFrom": {
+                    "figments": true
+                  }
+                },
+                "soThat": {
+                  "enemiesWhoHaveLearnedWhichImageIsReal": {
+                    "areAgainConfound": true
+                  }
+                }
+              }
+            }
+          },
+          "attackerMustBeAbleToSee": {
+            "theImages": {
+              "toBeFooled": true
+            }
+          },
+          "noEffect": {
+            "ifYouAreInvisible": true,
+            "ifAnAttackerShutsEyes": true,
+            "note": "being unable to see carries the same penalties as being blinded"
+          },
+          "fieldNote": "saving throw and spell resistance omitted in source: left unstated (review)",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mirror Image"
+          },
+          "id": "mirror-image:1",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "mislead": [
+        {
+          "operation": "invisibility-plus-double",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "savingThrowSeeTextNote": "see text: none for the invisibility half; Will disbelief (if interacted with) for the double",
+          "spellResistance": false,
+          "somaticOnly": true,
+          "youBecome": {
+            "invisible": {
+              "as": "improved invisibility (a glamer)"
+            }
+          },
+          "anIllusoryDouble": {
+            "ofYou": {
+              "as": "major image (a figment)",
+              "appearsWithinRange": true,
+              "movesAsYouDirect": {
+                "requires": {
+                  "concentration": {
+                    "beginningOn": {
+                      "theFirstRound": {
+                        "afterTheCasting": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "canAppearSuperimposed": {
+              "overYourOwnBody": {
+                "soThat": {
+                  "observersDontNotice": [
+                    "an image appearing",
+                    "you turning invisible"
+                  ]
+                }
+              }
+            },
+            "movesAt": {
+              "yourSpeed": true
+            },
+            "canTalkAndGesture": {
+              "asIfItWereReal": true
+            },
+            "cannot": [
+              "attack",
+              "cast spells"
+            ],
+            "thoughItCan": {
+              "pretend": true
+            }
+          },
+          "theDouble": {
+            "lastsAsLongAs": {
+              "youConcentrate": {
+                "uponIt": true
+              }
+            },
+            "plusAdditionalRounds": 3,
+            "afterConcentrationCeases": {
+              "continuesToCarryOut": {
+                "theSameActivity": {
+                  "until": {
+                    "theDurationExpires": true
+                  }
+                }
+              }
+            }
+          },
+          "theInvisibility": {
+            "lasts": {
+              "roundsPerLevel": 1
+            },
+            "regardlessOfConcentration": true
+          },
+          "durationNote": "kind=manual: 1 round/level (D) for the invisibility half and concentration + 3 rounds for the double",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mislead"
+          },
+          "id": "mislead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
       "binding": [
         {
           "operation": "binding",
@@ -256131,7 +256951,7 @@
                 "line": 183
               },
               "spellId": "mirror-image",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "major-image": {
               "name": "Major image",
@@ -256141,7 +256961,7 @@
                 "line": 184
               },
               "spellId": "major-image",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "rainbow-pattern": {
               "name": "Rainbow pattern",
@@ -256161,7 +256981,7 @@
                 "line": 186
               },
               "spellId": "persistent-image",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "mislead": {
               "name": "Mislead",
@@ -256171,7 +256991,7 @@
                 "line": 187
               },
               "spellId": "mislead",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -412633,6 +413453,1127 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/sympathy/0/duration"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1": {
+        "title": "Silent image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/silent-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/silent-image/silent-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/silent-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1": {
+        "title": "Minor image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/minor-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/includes"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/butNot": {
+        "title": "But not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/butNot"
+      },
+      "effects.spellEffectsBySpellId/minor-image/minor-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/minor-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1": {
+        "title": "Major image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/major-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/includes"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/whileConcentrating": {
+        "title": "While concentrating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/whileConcentrating"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/whileConcentrating/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/whileConcentrating/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/whileConcentrating/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/whileConcentrating/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/whileConcentrating/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/whileConcentrating/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/theImageDisappears": {
+        "title": "The image disappears",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/theImageDisappears"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/theImageDisappears/whenStruck": {
+        "title": "When struck",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/theImageDisappears/whenStruck"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/unless"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/unless/youCause": {
+        "title": "You cause",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/unless/youCause"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/unless/youCause/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/unless/youCause/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/unless/youCause/theIllusion/toReact": {
+        "title": "To react",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/unless/youCause/theIllusion/toReact"
+      },
+      "effects.spellEffectsBySpellId/major-image/major-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/major-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1": {
+        "title": "Programmed image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/programmed-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/activates": {
+        "title": "Activates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/activates"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/activates/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/activates/when"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/activates/when/aSpecificCondition": {
+        "title": "A specific condition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/activates/when/aSpecificCondition"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/includes"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger": {
+        "title": "Trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/youSet": {
+        "title": "You set",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/youSet"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/youSet/whenCasting": {
+        "title": "When casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/youSet/whenCasting"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/youSet/mayBe": {
+        "title": "May be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/youSet/mayBe"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/theEvent": {
+        "title": "The event",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/theEvent"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/theEvent/asGeneralOrAsSpecificAndDetailed": {
+        "title": "As general or as specific and detailed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/theEvent/asGeneralOrAsSpecificAndDetailed"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/theEvent/cannotBeBasedOn": {
+        "title": "Cannot be based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/theEvent/cannotBeBasedOn"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/theEvent/cannotBeBasedOn/someQualityNotNormallyObviousToTheSenses": {
+        "title": "Some quality not normally obvious to the senses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/theEvent/cannotBeBasedOn/someQualityNotNormallyObviousToTheSenses"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/theEvent/cannotBeBasedOn/someQualityNotNormallyObviousToTheSenses/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/theEvent/cannotBeBasedOn/someQualityNotNormallyObviousToTheSenses/suchAs"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/trigger/seeMagicMouth": {
+        "title": "See magic mouth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/trigger/seeMagicMouth"
+      },
+      "effects.spellEffectsBySpellId/programmed-image/programmed-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/programmed-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1": {
+        "title": "Persistent image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/persistent-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/includes"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/followsAScript": {
+        "title": "Follows ascript",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/followsAScript"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/followsAScript/determinedBy": {
+        "title": "Determined by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/followsAScript/determinedBy"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/canInclude": {
+        "title": "Can include",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/canInclude"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/canInclude/intelligibleSpeech": {
+        "title": "Intelligible speech",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/canInclude/intelligibleSpeech"
+      },
+      "effects.spellEffectsBySpellId/persistent-image/persistent-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/persistent-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1": {
+        "title": "Permanent image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/permanent-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/creates/theVisualIllusion": {
+        "title": "The visual illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/creates/theVisualIllusion"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/creates/theVisualIllusion/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/creates/theVisualIllusion/of"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce": {
+        "title": "An object creature or force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy": {
+        "title": "As visualized by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/creates/theVisualIllusion/of/anObjectCreatureOrForce/asVisualizedBy"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/includes"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/theSpellIs": {
+        "title": "The spell is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/theSpellIs"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/byConcentrating": {
+        "title": "By concentrating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/byConcentrating"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/byConcentrating/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/byConcentrating/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/byConcentrating/youCanMove/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/byConcentrating/youCanMove/theImage"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/byConcentrating/youCanMove/theImage/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/byConcentrating/youCanMove/theImage/within"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/byConcentrating/youCanMove/theImage/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/byConcentrating/youCanMove/theImage/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/but"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/but/itIsStatic": {
+        "title": "It is static",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/but/itIsStatic"
+      },
+      "effects.spellEffectsBySpellId/permanent-image/permanent-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/permanent-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1": {
+        "title": "Ghost sound:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ghost-sound/0/source"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/creates"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/creates/aVolumeOfSound": {
+        "title": "A volume of sound",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/creates/aVolumeOfSound"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/creates/aVolumeOfSound/thatCan": {
+        "title": "That can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/creates/aVolumeOfSound/thatCan"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/soundType": {
+        "title": "Sound type",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/soundType"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/soundType/cannotThereafterChange": {
+        "title": "Cannot thereafter change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/soundType/cannotThereafterChange"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volume": {
+        "title": "Volume",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volume"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volume/asMuchNoiseAs": {
+        "title": "As much noise as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volume/asMuchNoiseAs"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volumeExamples": {
+        "title": "Volume examples",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volumeExamples"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volumeExamples/aHordeOfRatsRunningAndSqueaking": {
+        "title": "A horde of rats running and squeaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volumeExamples/aHordeOfRatsRunningAndSqueaking"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volumeExamples/aRoaringLion": {
+        "title": "A roaring lion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volumeExamples/aRoaringLion"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/volumeExamples/aRoaringDireTiger": {
+        "title": "A roaring dire tiger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/volumeExamples/aRoaringDireTiger"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/canEnhance": {
+        "title": "Can enhance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/canEnhance"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/canEnhance/theEffectiveness": {
+        "title": "The effectiveness",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/canEnhance/theEffectiveness"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/canEnhance/theEffectiveness/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/canEnhance/theEffectiveness/of"
+      },
+      "effects.spellEffectsBySpellId/ghost-sound/ghost-sound:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ghost-sound/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1": {
+        "title": "Ventriloquism:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ventriloquism/0/source"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/makesYourVoice": {
+        "title": "Makes your voice",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/makesYourVoice"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/makesYourVoice/orAnySoundYouCanNormallyMakeVocally": {
+        "title": "Or any sound you can normally make vocally",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/makesYourVoice/orAnySoundYouCanNormallyMakeVocally"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/makesYourVoice/orAnySoundYouCanNormallyMakeVocally/seemTo": {
+        "title": "Seem to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/makesYourVoice/orAnySoundYouCanNormallyMakeVocally/seemTo"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/makesYourVoice/orAnySoundYouCanNormallyMakeVocally/seemTo/issueFrom": {
+        "title": "Issue from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/makesYourVoice/orAnySoundYouCanNormallyMakeVocally/seemTo/issueFrom"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/youCanSpeak": {
+        "title": "You can speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/youCanSpeak"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/hearers": {
+        "title": "Hearers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/hearers"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/hearers/anyoneWhoHearsAndRollsASuccessfulSave": {
+        "title": "Anyone who hears and rolls asuccessful save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/hearers/anyoneWhoHearsAndRollsASuccessfulSave"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/hearers/anyoneWhoHearsAndRollsASuccessfulSave/butStillHears": {
+        "title": "But still hears",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/hearers/anyoneWhoHearsAndRollsASuccessfulSave/butStillHears"
+      },
+      "effects.spellEffectsBySpellId/ventriloquism/ventriloquism:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ventriloquism/0/duration"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1": {
+        "title": "Illusory wall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/illusory-wall/0/source"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/creates"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/creates/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/creates/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/appearsAbsolutelyReal": {
+        "title": "Appears absolutely real",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/appearsAbsolutelyReal"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/butPhysicalObjects": {
+        "title": "But physical objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/butPhysicalObjects"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/butPhysicalObjects/canPassThrough": {
+        "title": "Can pass through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/butPhysicalObjects/canPassThrough"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/whenUsedToHide": {
+        "title": "When used to hide",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/whenUsedToHide"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/whenUsedToHide/pitsTrapsOrNormalDoors": {
+        "title": "Pits traps or normal doors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/whenUsedToHide/pitsTrapsOrNormalDoors"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/whenUsedToHide/pitsTrapsOrNormalDoors/detectionAbilities": {
+        "title": "Detection abilities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/whenUsedToHide/pitsTrapsOrNormalDoors/detectionAbilities"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/whenUsedToHide/pitsTrapsOrNormalDoors/detectionAbilities/thatDoNotRequireSight": {
+        "title": "That do not require sight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/whenUsedToHide/pitsTrapsOrNormalDoors/detectionAbilities/thatDoNotRequireSight"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch": {
+        "title": "Touch or aprobing search",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch/reveals": {
+        "title": "Reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch/reveals"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch/reveals/theTrueNature": {
+        "title": "The true nature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch/reveals/theTrueNature"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch/suchMeasures": {
+        "title": "Such measures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch/suchMeasures"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch/suchMeasures/doNotCause": {
+        "title": "Do not cause",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch/suchMeasures/doNotCause"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/touchOrAProbingSearch/suchMeasures/doNotCause/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/touchOrAProbingSearch/suchMeasures/doNotCause/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/illusory-wall/illusory-wall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/illusory-wall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1": {
+        "title": "Mirror image:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mirror-image/0/source"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/creates"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/creates/severalIllusoryDuplicates": {
+        "title": "Several illusory duplicates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/creates/severalIllusoryDuplicates"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/creates/severalIllusoryDuplicates/ofYou": {
+        "title": "Of you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/creates/severalIllusoryDuplicates/ofYou"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/creates/severalIllusoryDuplicates/ofYou/makingIt": {
+        "title": "Making it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/creates/severalIllusoryDuplicates/ofYou/makingIt"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/creates/severalIllusoryDuplicates/ofYou/makingIt/difficultForEnemies": {
+        "title": "Difficult for enemies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/creates/severalIllusoryDuplicates/ofYou/makingIt/difficultForEnemies"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/theFigments": {
+        "title": "The figments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/theFigments"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/theFigments/separateFromYou": {
+        "title": "Separate from you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/theFigments/separateFromYou"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/theFigments/separateFromYou/andRemainInACluster": {
+        "title": "And remain in acluster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/theFigments/separateFromYou/andRemainInACluster"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/theFigments/separateFromYou/andRemainInACluster/atLeastOneOther": {
+        "title": "At least one other",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/theFigments/separateFromYou/andRemainInACluster/atLeastOneOther"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/theFigments/mimicYourActions": {
+        "title": "Mimic your actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/theFigments/mimicYourActions"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/youCanMove": {
+        "title": "You can move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/youCanMove"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/youCanMove/intoAndThrough": {
+        "title": "Into and through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/youCanMove/intoAndThrough"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/indistinguishable": {
+        "title": "Indistinguishable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/indistinguishable"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/indistinguishable/observers": {
+        "title": "Observers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/indistinguishable/observers"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/indistinguishable/observers/cantUseVisionOrHearing": {
+        "title": "Cant use vision or hearing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/indistinguishable/observers/cantUseVisionOrHearing"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/count": {
+        "title": "Count",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/count"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution": {
+        "title": "Attack resolution",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/enemiesMustSelect": {
+        "title": "Enemies must select",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/enemiesMustSelect"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/enemiesMustSelect/fromAmong": {
+        "title": "From among",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/enemiesMustSelect/fromAmong"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/generallyRollRandomly": {
+        "title": "Generally roll randomly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/generallyRollRandomly"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/generallyRollRandomly/toSeeWhether": {
+        "title": "To see whether",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/generallyRollRandomly/toSeeWhether"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/generallyRollRandomly/toSeeWhether/theSelectedTarget": {
+        "title": "The selected target",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/generallyRollRandomly/toSeeWhether/theSelectedTarget"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/anySuccessfulAttackAgainstAnImage": {
+        "title": "Any successful attack against an image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/anySuccessfulAttackAgainstAnImage"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/anImagesAc": {
+        "title": "An images ac",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/anImagesAc"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/areaSpells": {
+        "title": "Area spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/areaSpells"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/areaSpells/figmentsSeemToReactNormally": {
+        "title": "Figments seem to react normally",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/areaSpells/figmentsSeemToReactNormally"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs/lookingLikeTheyreBurnedOrDead": {
+        "title": "Looking like theyre burned or dead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs/lookingLikeTheyreBurnedOrDead"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs/lookingLikeTheyreBurnedOrDead/afterBeingHit": {
+        "title": "After being hit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackResolution/areaSpells/figmentsSeemToReactNormally/suchAs/lookingLikeTheyreBurnedOrDead/afterBeingHit"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit": {
+        "title": "Merge and split",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving": {
+        "title": "While moving",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving/youCan": {
+        "title": "You can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving/youCan"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving/youCan/mergeWith": {
+        "title": "Merge with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving/youCan/mergeWith"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving/youCan/mergeWith/andSplitOffFrom": {
+        "title": "And split off from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving/youCan/mergeWith/andSplitOffFrom"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving/youCan/soThat": {
+        "title": "So that",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving/youCan/soThat"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/mergeAndSplit/whileMoving/youCan/soThat/enemiesWhoHaveLearnedWhichImageIsReal": {
+        "title": "Enemies who have learned which image is real",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/mergeAndSplit/whileMoving/youCan/soThat/enemiesWhoHaveLearnedWhichImageIsReal"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackerMustBeAbleToSee": {
+        "title": "Attacker must be able to see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackerMustBeAbleToSee"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/attackerMustBeAbleToSee/theImages": {
+        "title": "The images",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/attackerMustBeAbleToSee/theImages"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/noEffect": {
+        "title": "No effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/noEffect"
+      },
+      "effects.spellEffectsBySpellId/mirror-image/mirror-image:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirror-image/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1": {
+        "title": "Mislead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mislead/0/source"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/youBecome": {
+        "title": "You become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/youBecome"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/youBecome/invisible": {
+        "title": "Invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/youBecome/invisible"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble": {
+        "title": "An illusory double",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou": {
+        "title": "Of you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou/movesAsYouDirect": {
+        "title": "Moves as you direct",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou/movesAsYouDirect"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou/movesAsYouDirect/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou/movesAsYouDirect/requires"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration": {
+        "title": "Concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration/beginningOn": {
+        "title": "Beginning on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration/beginningOn"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration/beginningOn/theFirstRound": {
+        "title": "The first round",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/ofYou/movesAsYouDirect/requires/concentration/beginningOn/theFirstRound"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/canAppearSuperimposed": {
+        "title": "Can appear superimposed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/canAppearSuperimposed"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/canAppearSuperimposed/overYourOwnBody": {
+        "title": "Over your own body",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/canAppearSuperimposed/overYourOwnBody"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/canAppearSuperimposed/overYourOwnBody/soThat": {
+        "title": "So that",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/canAppearSuperimposed/overYourOwnBody/soThat"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/movesAt": {
+        "title": "Moves at",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/movesAt"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/canTalkAndGesture": {
+        "title": "Can talk and gesture",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/canTalkAndGesture"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/anIllusoryDouble/thoughItCan": {
+        "title": "Though it can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/anIllusoryDouble/thoughItCan"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble": {
+        "title": "The double",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/lastsAsLongAs": {
+        "title": "Lasts as long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/lastsAsLongAs"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/lastsAsLongAs/youConcentrate": {
+        "title": "You concentrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/lastsAsLongAs/youConcentrate"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/afterConcentrationCeases": {
+        "title": "After concentration ceases",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/afterConcentrationCeases"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/afterConcentrationCeases/continuesToCarryOut": {
+        "title": "Continues to carry out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/afterConcentrationCeases/continuesToCarryOut"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/afterConcentrationCeases/continuesToCarryOut/theSameActivity": {
+        "title": "The same activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/afterConcentrationCeases/continuesToCarryOut/theSameActivity"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theDouble/afterConcentrationCeases/continuesToCarryOut/theSameActivity/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theDouble/afterConcentrationCeases/continuesToCarryOut/theSameActivity/until"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theInvisibility": {
+        "title": "The invisibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theInvisibility"
+      },
+      "effects.spellEffectsBySpellId/mislead/mislead:1/theInvisibility/lasts": {
+        "title": "Lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mislead/0/theInvisibility/lasts"
       },
       "effects.spellEffectsBySpellId/binding/binding:1": {
         "title": "Binding:1",

@@ -1213,3 +1213,14 @@ from the baked shared prose — insanity and sleep from symbol-of-weakness (both
 no-limit variant), stunning from symbol-of-fear because the TXT records no no-limit sentence
 for it, so the 150-HP budget stands. JSON-splice first try; test first run clean.
 `tools/test_enchantment_compulsion_closer.py` (12 tests). Suite 1735 OK. Gate 0.
+
+## Illusion slice 1: the Figment family (2026-12-05)
+
+Eleven spells; Illusion opens (11/42). The six-spell image family was built on one deep-copied
+JSON base with per-spell sensory deltas — the symbol-family pattern applied to Figments.
+First splice attempt tripped the bake gate: silent image's registry duration is
+kind=concentration, which spell() cannot derive (standing lesson now extended: concentration
+rows pass duration={'kind': 'concentration'} explicitly). Reverted to HEAD and re-spliced
+clean. One closer fix during row authoring (the attackResolution chain caught by the JSON
+parse itself — the strict parser is itself a depth-scan). `tools/test_illusion_figment.py`
+(13 tests, 1 first-run fix: a nesting level in mislead's double). Suite 1749 OK. Gate 0.

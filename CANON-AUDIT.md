@@ -3500,3 +3500,33 @@ corrected).
 Slices: 5 Charm-family (c9762ab), 10 Compulsion opener (cec28c3), 8 mind-majors (ede8547), 8
 Compulsion closer (this commit). Six of the seven spell schools are now sealed; the spellbook
 frontier is Illusion (42 across Glamer/Figment/Shadow/Phantasm) plus Universal (5).
+
+#### Illusion slice 1: the Figment family (2026-12-05)
+
+Eleven spells. The image family on one shared figment base (op figment — the visual illusion of
+an object, creature, or force as visualized by you; no sound, smell, texture, or temperature;
+movement within the effect's size; bit-of-fleece focus; Will disbelief if interacted with; SR
+no) with per-spell sensory deltas: silent image (registry kind=concentration → explicit
+duration), minor image (+minor sounds, no understandable speech; concentration + 2 rounds),
+major image (+sound, smell, thermal; disappears when struck unless you make it react;
+concentration + 3 rounds), programmed image (activates on a set condition — audible, tactile,
+olfactory, or visual triggers only, never sense-invisible qualities like alignment, see magic
+mouth; intelligible speech; jade dust 25 gp; permanent until triggered, then 1 round/level),
+persistent image (follows your script without concentration; intelligible speech optional;
+fleece + grains of sand), permanent image (all four elements, permanent, static while you're
+not concentrating; powdered jade 100 gp). Ghost sound (op sound-figment): volume rising,
+receding, approaching, or fixed; type fixed at casting; four humans' worth of noise per caster
+level (max twenty) with the rat/lion/dire-tiger volume examples; enhances silent image;
+permanency. Ventriloquism (op voice-throw): your voice (or any vocal sound) from someplace
+else in any language you know; successful savers recognize the illusion but still hear it.
+Illusory wall (op false-surface): the absolutely-real-looking wall/floor/ceiling anything can
+pass through; non-sight detection works normally on hidden pits, traps, and doors; touch or
+probing search reveals without dispelling; permanent. Mirror image (op decoy-duplicates): 1d4
++1 per three caster levels (max eight) in a 5-foot cluster, mimicking your actions; random
+target selection, any successful hit destroys an image (image AC 10 + size + Dex), area spells
+faked convincingly, merge/split confounds, and the invisible-you-or-shut-eyes no-effect rule;
+the TXT omits save and SR (recorded as the standing review note). Mislead (op
+invisibility-plus-double, kind=manual → duration=False): improved invisibility (glamer) plus a
+major-image double that talks and gestures, can't attack or cast (can pretend), continues its
+activity after concentration ends plus 3 rounds, while the invisibility runs 1 round/level
+regardless; somatic-only.
