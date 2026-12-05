@@ -3241,3 +3241,26 @@ magical object Will-negates being sequestered, but there is no save to see or de
 basilisk-eyelash material). With this slice Abjuration joins Evocation, Conjuration, and
 Transmutation as a closed school; the test pins all 78 typed with the closed-school regression
 check.
+
+#### Necromancy opens: the undead-command slice (2026-12-05)
+
+Eight spells. Animate dead: the skeleton/zombie creator with its HD economy — twice caster
+level in undead HD created per casting (desecrate doubles the limit), only 4 HD per caster
+level controlled indefinitely with the excess-release rule (you choose which creatures are
+freed), the cleric command/rebuke exemption, the skeleton's must-have-bones corpse rule (the
+flesh falls off), the zombie's true-anatomy rule, and the black-onyx gems (25 gp per HD, burned
+out by the magic). Chill touch: the two-sided touch — 1d6 negative energy plus 1 Strength
+damage (Fort partial) against the living up to one touch per level, but an undead touched
+takes no damage and instead Will-saves or flees panicked (1d4 rounds +1 round/CL). The
+command/control pair: command undead grants favorable perception (friendly attitude), opposed
+Charisma checks for orders (no retries, no suicidal orders for intelligent subjects, basic
+commands only for nonintelligent, which get no save), threatening acts break it, commands are
+audible not telepathic; control undead is voice-based (understood in any language, works even
+without vocal communication, reverts at spell's end, intelligent undead remember). Disrupt
+undead: the 1d6 positive-energy ray. Halt undead: up to three undead immobilized like hold
+person, broken if they are attacked or take damage, nonintelligent subjects get no save.
+Spectral hand: the life-force stake (1d4 hp lent, returned when the spell ends even if
+dispelled, lost if the hand is destroyed), 4th-level-or-lower touch delivery at +2, strikes
+from your direction and cannot flank, incorporeal with improved evasion, your save bonuses, AC
+22+ with Int-as-Dex, 1-4 hp. Vampiric touch: 1d6 per two caster levels (max 10d6), temporary
+hit points equal to damage dealt, capped at the subject's current hp +10, gone after 1 hour.

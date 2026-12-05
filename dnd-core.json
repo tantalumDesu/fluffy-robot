@@ -195891,6 +195891,586 @@
           }
         }
       ],
+      "animate-dead": [
+        {
+          "operation": "undead-animation",
+          "applicationMode": "adjudicate",
+          "turns": {
+            "theBonesOrBodiesOf": {
+              "deadCreatures": true
+            }
+          },
+          "creates": [
+            "undead skeletons",
+            "zombies"
+          ],
+          "undead": {
+            "followYour": {
+              "spokenCommands": true
+            },
+            "remainAnimated": {
+              "until": {
+                "destroyed": true
+              }
+            }
+          },
+          "destroyed": {
+            "skeletonOrZombie": {
+              "cantBeAnimatedAgain": true
+            }
+          },
+          "hdCreated": {
+            "perCasting": {
+              "notMoreThan": "twice your caster level of undead HD"
+            },
+            "desecrate": {
+              "doubles": {
+                "thisLimit": true
+              }
+            }
+          },
+          "control": {
+            "perCasterLevel": "4 HD worth of undead creatures",
+            "indefinitely": true,
+            "excess": {
+              "newlyCreated": {
+                "fallUnderYourControl": true
+              },
+              "fromPreviousCastings": {
+                "becomeUncontrolled": true
+              },
+              "youChoose": {
+                "whichCreatures": {
+                  "areReleased": true
+                }
+              }
+            }
+          },
+          "clericalCommandOrRebuke": {
+            "doesNotCount": {
+              "towardTheLimit": true
+            }
+          },
+          "skeletons": {
+            "createdOnlyFrom": {
+              "aMostlyIntact": {
+                "corpseOrSkeleton": {
+                  "theCorpse": {
+                    "mustHave": {
+                      "bones": true
+                    }
+                  }
+                }
+              }
+            },
+            "madeFromACorpse": {
+              "theFlesh": {
+                "fallsOffTheBones": true
+              }
+            }
+          },
+          "zombies": {
+            "createdOnlyFrom": {
+              "aMostlyIntactCorpse": {
+                "mustBe": {
+                  "aCreatureWith": {
+                    "trueAnatomy": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "a black onyx gem worth at least 25 gp per Hit Die of the undead, placed into the mouth or eye socket of each corpse; the magic turns the gems into worthless, burned-out shells",
+          "spellResistance": false,
+          "id": "animate-dead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animate Dead"
+          }
+        }
+      ],
+      "chill-touch": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "negative energy",
+            "dice": "1d6"
+          },
+          "attack": "melee touch",
+          "touchedCreatureAlsoTakes": {
+            "strengthDamage": {
+              "points": 1
+            },
+            "unless": {
+              "aSuccessful": {
+                "fortitude": {
+                  "savingThrow": true
+                }
+              }
+            }
+          },
+          "touches": {
+            "upTo": {
+              "onePerLevel": {
+                "meleeTouchAttack": {
+                  "each": true
+                }
+              }
+            }
+          },
+          "id": "chill-touch:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Chill Touch"
+          }
+        }
+      ],
+      "command-undead": [
+        {
+          "operation": "undead-command",
+          "applicationMode": "adjudicate",
+          "grantsSomeDegreeOf": {
+            "controlOver": {
+              "anUndeadCreature": true
+            }
+          },
+          "intelligentSubject": {
+            "perceivesYourWordsAndActions": {
+              "inTheMostFavorableWay": {
+                "attitudeTreatedAs": {
+                  "friendly": true
+                }
+              }
+            },
+            "willNotAttackYou": {
+              "whileTheSpellLasts": true
+            },
+            "orders": {
+              "require": {
+                "anOpposedCharismaCheck": {
+                  "toConvince": {
+                    "itToDo": {
+                      "anythingItWouldntOrdinarilyDo": true
+                    }
+                  },
+                  "retries": {
+                    "notAllowed": true
+                  }
+                }
+              },
+              "neverObeys": [
+                "suicidal orders",
+                "obviously harmful orders"
+              ],
+              "mightBeConvinced": {
+                "somethingVeryDangerous": {
+                  "isWorthDoing": true
+                }
+              }
+            }
+          },
+          "nonintelligent": {
+            "gets": {
+              "noSavingThrow": true
+            },
+            "basicCommandsOnly": [
+              "come here",
+              "go there",
+              "fight",
+              "stand still"
+            ],
+            "wontResist": {
+              "suicidalOrHarmfulOrders": true
+            }
+          },
+          "spellBrokenBy": {
+            "anyAct": {
+              "byYouOrYourApparentAllies": {
+                "thatThreatens": {
+                  "theCommandedUndead": true
+                }
+              },
+              "regardlessOf": {
+                "itsIntelligence": true
+              }
+            }
+          },
+          "commands": {
+            "notTelepathic": {
+              "theUndeadMust": {
+                "beAbleToHear": {
+                  "you": true
+                }
+              }
+            }
+          },
+          "material": "a shred of raw meat and a splinter of bone",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: a nonintelligent undead gets no save",
+          "spellResistance": true,
+          "id": "command-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Command Undead"
+          }
+        }
+      ],
+      "control-undead": [
+        {
+          "operation": "undead-control",
+          "applicationMode": "adjudicate",
+          "commandBy": {
+            "voice": true
+          },
+          "understandYou": {
+            "noMatterWhatLanguage": {
+              "youSpeak": true
+            }
+          },
+          "withoutVocalCommunication": {
+            "theControlledUndead": {
+              "doNotAttack": {
+                "you": true
+              }
+            }
+          },
+          "atTheSpellsEnd": {
+            "theSubjects": {
+              "revertTo": {
+                "theirNormalBehavior": true
+              }
+            }
+          },
+          "intelligentUndead": {
+            "remember": {
+              "thatYouControlled": {
+                "them": true
+              }
+            }
+          },
+          "material": "a small piece of bone and a small piece of raw meat",
+          "targetRange": "up to 2 HD/level of undead creatures, no two of which can be more than 30 ft. apart",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "control-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Control Undead"
+          }
+        }
+      ],
+      "disrupt-undead": [
+        {
+          "operation": "damage-delivery",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "damage": {
+            "energy": "positive energy",
+            "dice": "1d6"
+          },
+          "attack": "ranged touch",
+          "ifTheRayHits": {
+            "anUndeadCreature": {
+              "it": {
+                "deals": {
+                  "theDamage": true
+                }
+              }
+            }
+          },
+          "id": "disrupt-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Disrupt Undead"
+          }
+        }
+      ],
+      "halt-undead": [
+        {
+          "operation": "undead-hold",
+          "applicationMode": "adjudicate",
+          "renders": {
+            "upToThreeUndeadCreatures": {
+              "immobile": true
+            }
+          },
+          "nonintelligentUndead": {
+            "gets": {
+              "noSavingThrow": true
+            }
+          },
+          "intelligentUndead": {
+            "gets": {
+              "aSavingThrow": true
+            }
+          },
+          "immobile": {
+            "forTheDuration": {
+              "similarTo": {
+                "theEffectOf": {
+                  "theHoldPersonSpell": {
+                    "onALivingCreature": true
+                  }
+                }
+              }
+            }
+          },
+          "effectBroken": {
+            "when": {
+              "theHaltedCreatures": {
+                "areAttacked": true,
+                "orTakeDamage": true
+              }
+            }
+          },
+          "material": "a pinch of sulfur and powdered garlic",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: nonintelligent undead get no save",
+          "spellResistance": true,
+          "id": "halt-undead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Halt Undead"
+          }
+        }
+      ],
+      "spectral-hand": [
+        {
+          "operation": "spectral-hand",
+          "applicationMode": "adjudicate",
+          "ghostlyGlowingHand": {
+            "shapedFrom": {
+              "yourLifeForce": true
+            },
+            "materializes": {
+              "andMoves": {
+                "asYouDesire": true
+              }
+            }
+          },
+          "allows": {
+            "delivering": {
+              "lowLevelTouchRangeSpells": {
+                "atADistance": true
+              }
+            }
+          },
+          "castingCost": {
+            "youLose": {
+              "hp": "1d4"
+            }
+          },
+          "hitPointsReturn": {
+            "when": {
+              "theSpellEnds": {
+                "evenIfItIsDispelMagic": {
+                  "dispelled": true
+                }
+              }
+            }
+          },
+          "butNot": {
+            "ifTheHandIs": {
+              "destroyed": true
+            }
+          },
+          "hitPoints": {
+            "canBeHealed": {
+              "asNormal": true
+            }
+          },
+          "deliverable": {
+            "anyTouchRangeSpell": {
+              "youCast": {
+                "ofLevelOrLower": 4
+              }
+            }
+          },
+          "meleeTouchAttackRoll": {
+            "bonus": 2
+          },
+          "attackingWithTheHand": {
+            "counts": {
+              "normally": {
+                "asAnAttack": true
+              }
+            }
+          },
+          "strikesFrom": {
+            "yourDirection": true
+          },
+          "cannot": {
+            "flankTargets": true
+          },
+          "returnsAndHovers": {
+            "after": {
+              "itDelivers": {
+                "aSpell": true
+              }
+            },
+            "when": {
+              "itGoes": {
+                "beyondTheSpellRange": true,
+                "outOfYourSight": true
+              }
+            }
+          },
+          "incorporeal": {
+            "cannotBeHarmed": {
+              "by": {
+                "normalWeapons": true
+              }
+            }
+          },
+          "improvedEvasion": {
+            "halfDamage": {
+              "on": {
+                "aFailed": {
+                  "reflex": {
+                    "save": true
+                  }
+                }
+              }
+            },
+            "noDamage": {
+              "on": {
+                "aSuccessful": true
+              }
+            }
+          },
+          "saveBonuses": {
+            "yours": true
+          },
+          "armorClass": {
+            "atLeast": 22,
+            "intelligenceModifier": {
+              "applies": {
+                "asIf": {
+                  "itWere": {
+                    "theHands": {
+                      "dexterityModifier": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "hitPointsOf": {
+            "oneToFour": {
+              "theSameNumber": {
+                "thatYouLost": {
+                  "inCreatingIt": true
+                }
+              }
+            }
+          },
+          "spellResistance": false,
+          "id": "spectral-hand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Spectral Hand"
+          }
+        }
+      ],
+      "vampiric-touch": [
+        {
+          "operation": "vampiric-touch",
+          "applicationMode": "adjudicate",
+          "requires": {
+            "aSuccessful": {
+              "melee": {
+                "touchAttack": true
+              }
+            }
+          },
+          "touchDeals": {
+            "dicePerTwoCasterLevels": "1d6",
+            "maximumDice": "10d6"
+          },
+          "youGain": {
+            "temporaryHitPoints": {
+              "equal": {
+                "toTheDamage": {
+                  "youDeal": true
+                }
+              }
+            }
+          },
+          "cantGainMoreThan": {
+            "theSubjects": {
+              "currentHitPoints": {
+                "plus": 10,
+                "whichIs": {
+                  "enoughToKill": {
+                    "theSubject": true
+                  }
+                }
+              }
+            }
+          },
+          "temporaryHitPoints": {
+            "disappear": {
+              "oneHourLater": true
+            }
+          },
+          "spellResistance": true,
+          "id": "vampiric-touch:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Vampiric Touch"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -247930,7 +248510,7 @@
                 "line": 211
               },
               "spellId": "halt-undead",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "enervation": {
               "name": "Enervation",
@@ -393152,6 +393732,934 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/sequester/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1": {
+        "title": "Animate dead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animate-dead/0/source"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/turns": {
+        "title": "Turns",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/turns"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/turns/theBonesOrBodiesOf": {
+        "title": "The bones or bodies of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/turns/theBonesOrBodiesOf"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/undead": {
+        "title": "Undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/undead"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/undead/followYour": {
+        "title": "Follow your",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/undead/followYour"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/undead/remainAnimated": {
+        "title": "Remain animated",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/undead/remainAnimated"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/undead/remainAnimated/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/undead/remainAnimated/until"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/destroyed": {
+        "title": "Destroyed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/destroyed"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/destroyed/skeletonOrZombie": {
+        "title": "Skeleton or zombie",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/destroyed/skeletonOrZombie"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/hdCreated": {
+        "title": "Hd created",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/hdCreated"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/hdCreated/perCasting": {
+        "title": "Per casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/hdCreated/perCasting"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/hdCreated/desecrate": {
+        "title": "Desecrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/hdCreated/desecrate"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/hdCreated/desecrate/doubles": {
+        "title": "Doubles",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/hdCreated/desecrate/doubles"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control": {
+        "title": "Control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control/excess": {
+        "title": "Excess",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control/excess"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control/excess/newlyCreated": {
+        "title": "Newly created",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control/excess/newlyCreated"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control/excess/fromPreviousCastings": {
+        "title": "From previous castings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control/excess/fromPreviousCastings"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control/excess/youChoose": {
+        "title": "You choose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control/excess/youChoose"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/control/excess/youChoose/whichCreatures": {
+        "title": "Which creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/control/excess/youChoose/whichCreatures"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/clericalCommandOrRebuke": {
+        "title": "Clerical command or rebuke",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/clericalCommandOrRebuke"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/clericalCommandOrRebuke/doesNotCount": {
+        "title": "Does not count",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/clericalCommandOrRebuke/doesNotCount"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons": {
+        "title": "Skeletons",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/createdOnlyFrom": {
+        "title": "Created only from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/createdOnlyFrom"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/createdOnlyFrom/aMostlyIntact": {
+        "title": "A mostly intact",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/createdOnlyFrom/aMostlyIntact"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton": {
+        "title": "Corpse or skeleton",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton/theCorpse": {
+        "title": "The corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton/theCorpse"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton/theCorpse/mustHave": {
+        "title": "Must have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/createdOnlyFrom/aMostlyIntact/corpseOrSkeleton/theCorpse/mustHave"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/madeFromACorpse": {
+        "title": "Made from acorpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/madeFromACorpse"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/skeletons/madeFromACorpse/theFlesh": {
+        "title": "The flesh",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/skeletons/madeFromACorpse/theFlesh"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/zombies": {
+        "title": "Zombies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/zombies"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/zombies/createdOnlyFrom": {
+        "title": "Created only from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/zombies/createdOnlyFrom"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/zombies/createdOnlyFrom/aMostlyIntactCorpse": {
+        "title": "A mostly intact corpse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/zombies/createdOnlyFrom/aMostlyIntactCorpse"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/zombies/createdOnlyFrom/aMostlyIntactCorpse/mustBe": {
+        "title": "Must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/zombies/createdOnlyFrom/aMostlyIntactCorpse/mustBe"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/zombies/createdOnlyFrom/aMostlyIntactCorpse/mustBe/aCreatureWith": {
+        "title": "A creature with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/zombies/createdOnlyFrom/aMostlyIntactCorpse/mustBe/aCreatureWith"
+      },
+      "effects.spellEffectsBySpellId/animate-dead/animate-dead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animate-dead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1": {
+        "title": "Chill touch:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/chill-touch/0/source"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/damage"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touchedCreatureAlsoTakes": {
+        "title": "Touched creature also takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touchedCreatureAlsoTakes"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touchedCreatureAlsoTakes/strengthDamage": {
+        "title": "Strength damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touchedCreatureAlsoTakes/strengthDamage"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touchedCreatureAlsoTakes/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touchedCreatureAlsoTakes/unless"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touchedCreatureAlsoTakes/unless/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touchedCreatureAlsoTakes/unless/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touchedCreatureAlsoTakes/unless/aSuccessful/fortitude": {
+        "title": "Fortitude",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touchedCreatureAlsoTakes/unless/aSuccessful/fortitude"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touches": {
+        "title": "Touches",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touches"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touches/upTo": {
+        "title": "Up to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touches/upTo"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touches/upTo/onePerLevel": {
+        "title": "One per level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touches/upTo/onePerLevel"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/touches/upTo/onePerLevel/meleeTouchAttack": {
+        "title": "Melee touch attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/touches/upTo/onePerLevel/meleeTouchAttack"
+      },
+      "effects.spellEffectsBySpellId/chill-touch/chill-touch:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/chill-touch/0/duration"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1": {
+        "title": "Command undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/command-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/grantsSomeDegreeOf": {
+        "title": "Grants some degree of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/grantsSomeDegreeOf"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/grantsSomeDegreeOf/controlOver": {
+        "title": "Control over",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/grantsSomeDegreeOf/controlOver"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject": {
+        "title": "Intelligent subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/perceivesYourWordsAndActions": {
+        "title": "Perceives your words and actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/perceivesYourWordsAndActions"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/perceivesYourWordsAndActions/inTheMostFavorableWay": {
+        "title": "In the most favorable way",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/perceivesYourWordsAndActions/inTheMostFavorableWay"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/perceivesYourWordsAndActions/inTheMostFavorableWay/attitudeTreatedAs": {
+        "title": "Attitude treated as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/perceivesYourWordsAndActions/inTheMostFavorableWay/attitudeTreatedAs"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/willNotAttackYou": {
+        "title": "Will not attack you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/willNotAttackYou"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders": {
+        "title": "Orders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/require": {
+        "title": "Require",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/require"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/require/anOpposedCharismaCheck": {
+        "title": "An opposed charisma check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/require/anOpposedCharismaCheck"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/require/anOpposedCharismaCheck/toConvince": {
+        "title": "To convince",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/require/anOpposedCharismaCheck/toConvince"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/require/anOpposedCharismaCheck/toConvince/itToDo": {
+        "title": "It to do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/require/anOpposedCharismaCheck/toConvince/itToDo"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/require/anOpposedCharismaCheck/retries": {
+        "title": "Retries",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/require/anOpposedCharismaCheck/retries"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/mightBeConvinced": {
+        "title": "Might be convinced",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/mightBeConvinced"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/intelligentSubject/orders/mightBeConvinced/somethingVeryDangerous": {
+        "title": "Something very dangerous",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/intelligentSubject/orders/mightBeConvinced/somethingVeryDangerous"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/nonintelligent": {
+        "title": "Nonintelligent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/nonintelligent"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/nonintelligent/gets": {
+        "title": "Gets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/nonintelligent/gets"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/nonintelligent/wontResist": {
+        "title": "Wont resist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/nonintelligent/wontResist"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/spellBrokenBy": {
+        "title": "Spell broken by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/spellBrokenBy"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/spellBrokenBy/anyAct": {
+        "title": "Any act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/spellBrokenBy/anyAct"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/spellBrokenBy/anyAct/byYouOrYourApparentAllies": {
+        "title": "By you or your apparent allies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/spellBrokenBy/anyAct/byYouOrYourApparentAllies"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/spellBrokenBy/anyAct/byYouOrYourApparentAllies/thatThreatens": {
+        "title": "That threatens",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/spellBrokenBy/anyAct/byYouOrYourApparentAllies/thatThreatens"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/spellBrokenBy/anyAct/regardlessOf": {
+        "title": "Regardless of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/spellBrokenBy/anyAct/regardlessOf"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/commands": {
+        "title": "Commands",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/commands"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/commands/notTelepathic": {
+        "title": "Not telepathic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/commands/notTelepathic"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/commands/notTelepathic/theUndeadMust": {
+        "title": "The undead must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/commands/notTelepathic/theUndeadMust"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/commands/notTelepathic/theUndeadMust/beAbleToHear": {
+        "title": "Be able to hear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/commands/notTelepathic/theUndeadMust/beAbleToHear"
+      },
+      "effects.spellEffectsBySpellId/command-undead/command-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
+        "title": "Control undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/control-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/commandBy": {
+        "title": "Command by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/commandBy"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/understandYou": {
+        "title": "Understand you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/understandYou"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/understandYou/noMatterWhatLanguage": {
+        "title": "No matter what language",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/understandYou/noMatterWhatLanguage"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/withoutVocalCommunication": {
+        "title": "Without vocal communication",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/withoutVocalCommunication"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/withoutVocalCommunication/theControlledUndead": {
+        "title": "The controlled undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/withoutVocalCommunication/theControlledUndead"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/withoutVocalCommunication/theControlledUndead/doNotAttack": {
+        "title": "Do not attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/withoutVocalCommunication/theControlledUndead/doNotAttack"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/atTheSpellsEnd": {
+        "title": "At the spells end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/atTheSpellsEnd"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/atTheSpellsEnd/theSubjects": {
+        "title": "The subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/atTheSpellsEnd/theSubjects"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/atTheSpellsEnd/theSubjects/revertTo": {
+        "title": "Revert to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/atTheSpellsEnd/theSubjects/revertTo"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/intelligentUndead": {
+        "title": "Intelligent undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/intelligentUndead"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/intelligentUndead/remember": {
+        "title": "Remember",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/intelligentUndead/remember"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/intelligentUndead/remember/thatYouControlled": {
+        "title": "That you controlled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/intelligentUndead/remember/thatYouControlled"
+      },
+      "effects.spellEffectsBySpellId/control-undead/control-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/control-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1": {
+        "title": "Disrupt undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/damage"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/ifTheRayHits": {
+        "title": "If the ray hits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/ifTheRayHits"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/ifTheRayHits/anUndeadCreature": {
+        "title": "An undead creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/ifTheRayHits/anUndeadCreature"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/ifTheRayHits/anUndeadCreature/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/ifTheRayHits/anUndeadCreature/it"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/ifTheRayHits/anUndeadCreature/it/deals": {
+        "title": "Deals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/ifTheRayHits/anUndeadCreature/it/deals"
+      },
+      "effects.spellEffectsBySpellId/disrupt-undead/disrupt-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/disrupt-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1": {
+        "title": "Halt undead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/halt-undead/0/source"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/renders": {
+        "title": "Renders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/renders"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/renders/upToThreeUndeadCreatures": {
+        "title": "Up to three undead creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/renders/upToThreeUndeadCreatures"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/nonintelligentUndead": {
+        "title": "Nonintelligent undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/nonintelligentUndead"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/nonintelligentUndead/gets": {
+        "title": "Gets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/nonintelligentUndead/gets"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/intelligentUndead": {
+        "title": "Intelligent undead",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/intelligentUndead"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/intelligentUndead/gets": {
+        "title": "Gets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/intelligentUndead/gets"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/immobile": {
+        "title": "Immobile",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/immobile"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/immobile/forTheDuration": {
+        "title": "For the duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/immobile/forTheDuration"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/immobile/forTheDuration/similarTo": {
+        "title": "Similar to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/immobile/forTheDuration/similarTo"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/immobile/forTheDuration/similarTo/theEffectOf": {
+        "title": "The effect of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/immobile/forTheDuration/similarTo/theEffectOf"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/immobile/forTheDuration/similarTo/theEffectOf/theHoldPersonSpell": {
+        "title": "The hold person spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/immobile/forTheDuration/similarTo/theEffectOf/theHoldPersonSpell"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/effectBroken": {
+        "title": "Effect broken",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/effectBroken"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/effectBroken/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/effectBroken/when"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/effectBroken/when/theHaltedCreatures": {
+        "title": "The halted creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/effectBroken/when/theHaltedCreatures"
+      },
+      "effects.spellEffectsBySpellId/halt-undead/halt-undead:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/halt-undead/0/duration"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1": {
+        "title": "Spectral hand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/spectral-hand/0/source"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/ghostlyGlowingHand": {
+        "title": "Ghostly glowing hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/ghostlyGlowingHand"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/ghostlyGlowingHand/shapedFrom": {
+        "title": "Shaped from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/ghostlyGlowingHand/shapedFrom"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/ghostlyGlowingHand/materializes": {
+        "title": "Materializes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/ghostlyGlowingHand/materializes"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/ghostlyGlowingHand/materializes/andMoves": {
+        "title": "And moves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/ghostlyGlowingHand/materializes/andMoves"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/allows": {
+        "title": "Allows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/allows"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/allows/delivering": {
+        "title": "Delivering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/allows/delivering"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/allows/delivering/lowLevelTouchRangeSpells": {
+        "title": "Low level touch range spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/allows/delivering/lowLevelTouchRangeSpells"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/castingCost": {
+        "title": "Casting cost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/castingCost"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/castingCost/youLose": {
+        "title": "You lose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/castingCost/youLose"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsReturn": {
+        "title": "Hit points return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsReturn"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsReturn/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsReturn/when"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsReturn/when/theSpellEnds": {
+        "title": "The spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsReturn/when/theSpellEnds"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsReturn/when/theSpellEnds/evenIfItIsDispelMagic": {
+        "title": "Even if it is dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsReturn/when/theSpellEnds/evenIfItIsDispelMagic"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/butNot": {
+        "title": "But not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/butNot"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/butNot/ifTheHandIs": {
+        "title": "If the hand is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/butNot/ifTheHandIs"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPoints": {
+        "title": "Hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPoints"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPoints/canBeHealed": {
+        "title": "Can be healed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPoints/canBeHealed"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/deliverable": {
+        "title": "Deliverable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/deliverable"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/deliverable/anyTouchRangeSpell": {
+        "title": "Any touch range spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/deliverable/anyTouchRangeSpell"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/deliverable/anyTouchRangeSpell/youCast": {
+        "title": "You cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/deliverable/anyTouchRangeSpell/youCast"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/meleeTouchAttackRoll": {
+        "title": "Melee touch attack roll",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/meleeTouchAttackRoll"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/attackingWithTheHand": {
+        "title": "Attacking with the hand",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/attackingWithTheHand"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/attackingWithTheHand/counts": {
+        "title": "Counts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/attackingWithTheHand/counts"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/attackingWithTheHand/counts/normally": {
+        "title": "Normally",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/attackingWithTheHand/counts/normally"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/strikesFrom": {
+        "title": "Strikes from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/strikesFrom"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/returnsAndHovers": {
+        "title": "Returns and hovers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/returnsAndHovers"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/returnsAndHovers/after": {
+        "title": "After",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/returnsAndHovers/after"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/returnsAndHovers/after/itDelivers": {
+        "title": "It delivers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/returnsAndHovers/after/itDelivers"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/returnsAndHovers/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/returnsAndHovers/when"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/returnsAndHovers/when/itGoes": {
+        "title": "It goes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/returnsAndHovers/when/itGoes"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/incorporeal": {
+        "title": "Incorporeal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/incorporeal"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/incorporeal/cannotBeHarmed": {
+        "title": "Cannot be harmed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/incorporeal/cannotBeHarmed"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/incorporeal/cannotBeHarmed/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/incorporeal/cannotBeHarmed/by"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion": {
+        "title": "Improved evasion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/halfDamage": {
+        "title": "Half damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/halfDamage"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/halfDamage/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/halfDamage/on"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/halfDamage/on/aFailed": {
+        "title": "A failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/halfDamage/on/aFailed"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/halfDamage/on/aFailed/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/halfDamage/on/aFailed/reflex"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/noDamage": {
+        "title": "No damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/noDamage"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/improvedEvasion/noDamage/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/improvedEvasion/noDamage/on"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/saveBonuses": {
+        "title": "Save bonuses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/saveBonuses"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass": {
+        "title": "Armor class",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass/intelligenceModifier": {
+        "title": "Intelligence modifier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass/intelligenceModifier"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass/intelligenceModifier/applies": {
+        "title": "Applies",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass/intelligenceModifier/applies"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass/intelligenceModifier/applies/asIf": {
+        "title": "As if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass/intelligenceModifier/applies/asIf"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass/intelligenceModifier/applies/asIf/itWere": {
+        "title": "It were",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass/intelligenceModifier/applies/asIf/itWere"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/armorClass/intelligenceModifier/applies/asIf/itWere/theHands": {
+        "title": "The hands",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/armorClass/intelligenceModifier/applies/asIf/itWere/theHands"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsOf": {
+        "title": "Hit points of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsOf"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsOf/oneToFour": {
+        "title": "One to four",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsOf/oneToFour"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsOf/oneToFour/theSameNumber": {
+        "title": "The same number",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsOf/oneToFour/theSameNumber"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/hitPointsOf/oneToFour/theSameNumber/thatYouLost": {
+        "title": "That you lost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/hitPointsOf/oneToFour/theSameNumber/thatYouLost"
+      },
+      "effects.spellEffectsBySpellId/spectral-hand/spectral-hand:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/spectral-hand/0/duration"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1": {
+        "title": "Vampiric touch:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/source"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/requires"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/requires/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/requires/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/requires/aSuccessful/melee": {
+        "title": "Melee",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/requires/aSuccessful/melee"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/touchDeals": {
+        "title": "Touch deals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/touchDeals"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/youGain": {
+        "title": "You gain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/youGain"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/youGain/temporaryHitPoints": {
+        "title": "Temporary hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/youGain/temporaryHitPoints"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/youGain/temporaryHitPoints/equal": {
+        "title": "Equal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/youGain/temporaryHitPoints/equal"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/youGain/temporaryHitPoints/equal/toTheDamage": {
+        "title": "To the damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/youGain/temporaryHitPoints/equal/toTheDamage"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/cantGainMoreThan": {
+        "title": "Cant gain more than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/cantGainMoreThan"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/cantGainMoreThan/theSubjects": {
+        "title": "The subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/cantGainMoreThan/theSubjects"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/cantGainMoreThan/theSubjects/currentHitPoints": {
+        "title": "Current hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/cantGainMoreThan/theSubjects/currentHitPoints"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/cantGainMoreThan/theSubjects/currentHitPoints/whichIs": {
+        "title": "Which is",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/cantGainMoreThan/theSubjects/currentHitPoints/whichIs"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/cantGainMoreThan/theSubjects/currentHitPoints/whichIs/enoughToKill": {
+        "title": "Enough to kill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/cantGainMoreThan/theSubjects/currentHitPoints/whichIs/enoughToKill"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/temporaryHitPoints": {
+        "title": "Temporary hit points",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/temporaryHitPoints"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/temporaryHitPoints/disappear": {
+        "title": "Disappear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/temporaryHitPoints/disappear"
+      },
+      "effects.spellEffectsBySpellId/vampiric-touch/vampiric-touch:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/vampiric-touch/0/duration"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",

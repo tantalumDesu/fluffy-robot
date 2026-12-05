@@ -1108,3 +1108,17 @@ liberty-and-prison (5), seals-and-sanctuary (5). Schools closed to date: Evocati
 Conjuration (incl. Creation/Healing/Calling/Teleportation), Transmutation, Divination,
 Abjuration. Remaining untyped schools: Necromancy (34), Enchantment (Compulsion 26, Charm 5),
 Illusion (Glamer 17, Figment 10+1, Shadow 8, Phantasm 5), Universal (5).
+
+## Necromancy opens: undead-command slice (2026-12-05)
+
+Eight spells: animate-dead (undead-animation), chill-touch + disrupt-undead on the Evocation
+`_energy_blast` helper (damage-delivery; negative/positive energy with touch/ray attacks), the
+command/control pair (undead-command / undead-control), halt-undead (undead-hold), spectral-
+hand, and vampiric-touch. Process notes: the heredoc block needed four balance repairs — the
+chill-touch tail had a stray `duration=False` inside the `_energy_blast` call (removed; the
+registry auto-derives instantaneous), command-undead and the halt/spectral pair were rebuilt
+flat or programmatically (pformat body already closes `}]`, so the spell-call tail is a bare
+`)`), and the KWPRE scan caught `if=`×2/`not=` (→ `when=`, `butNot=`). The pformat rebuild is
+now the standard for wide rows: build the dict in Python, format, append `)`.
+`tools/test_necromancy_command.py` (10 tests, one first-run fix — `corpseOrSkeleton` typo read
+from baked JSON). Suite 1642 OK. Gate 0.

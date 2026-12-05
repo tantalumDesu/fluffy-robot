@@ -6698,6 +6698,138 @@ def catalogs(spells, feats, skills):
             toDetectItWith=dict(aDivinationSpell=True)),
         material='a basilisk eyelash, gum arabic, and a dram of whitewash',
         saveAppliesToObjects=True)])
+    spell('animate-dead', [dict(
+        operation='undead-animation', applicationMode='adjudicate',
+        turns=dict(theBonesOrBodiesOf=dict(deadCreatures=True)),
+        creates=['undead skeletons', 'zombies'],
+        undead=dict(followYour=dict(spokenCommands=True),
+            remainAnimated=dict(until=dict(destroyed=True))),
+        destroyed=dict(skeletonOrZombie=dict(cantBeAnimatedAgain=True)),
+        hdCreated=dict(perCasting=dict(notMoreThan='twice your caster '
+                                       'level of undead HD'),
+            desecrate=dict(doubles=dict(thisLimit=True))),
+        control=dict(perCasterLevel='4 HD worth of undead creatures',
+            indefinitely=True,
+            excess=dict(newlyCreated=dict(fallUnderYourControl=True),
+                fromPreviousCastings=dict(becomeUncontrolled=True),
+                youChoose=dict(whichCreatures=dict(areReleased=True)))),
+        clericalCommandOrRebuke=dict(doesNotCount=dict(towardTheLimit=True)),
+        skeletons=dict(createdOnlyFrom=dict(aMostlyIntact=dict(
+            corpseOrSkeleton=dict(theCorpse=dict(mustHave=dict(bones=True))))),
+            madeFromACorpse=dict(theFlesh=dict(fallsOffTheBones=True))),
+        zombies=dict(createdOnlyFrom=dict(aMostlyIntactCorpse=dict(
+            mustBe=dict(aCreatureWith=dict(trueAnatomy=True))))),
+        material='a black onyx gem worth at least 25 gp per Hit Die of the '
+                 'undead, placed into the mouth or eye socket of each '
+                 'corpse; the magic turns the gems into worthless, '
+                 'burned-out shells',
+        spellResistance=False)])
+    spell('chill-touch', [_energy_blast('negative energy',
+        dice='1d6', attack='melee touch',
+        touchedCreatureAlsoTakes=dict(
+            strengthDamage=dict(points=1),
+            unless=dict(aSuccessful=dict(fortitude=dict(savingThrow=True)))),
+        touches=dict(upTo=dict(onePerLevel=dict(
+            meleeTouchAttack=dict(each=True)))))])
+    spell('command-undead', [dict(
+        operation='undead-command', applicationMode='adjudicate',
+        grantsSomeDegreeOf=dict(controlOver=dict(anUndeadCreature=True)),
+        intelligentSubject=dict(
+            perceivesYourWordsAndActions=dict(
+                inTheMostFavorableWay=dict(attitudeTreatedAs=dict(
+                    friendly=True))),
+            willNotAttackYou=dict(whileTheSpellLasts=True),
+            orders=dict(
+                require=dict(anOpposedCharismaCheck=dict(
+                    toConvince=dict(itToDo=dict(
+                        anythingItWouldntOrdinarilyDo=True)),
+                    retries=dict(notAllowed=True))),
+                neverObeys=['suicidal orders',
+                            'obviously harmful orders'],
+                mightBeConvinced=dict(somethingVeryDangerous=dict(
+                    isWorthDoing=True)))),
+        nonintelligent=dict(gets=dict(noSavingThrow=True),
+            basicCommandsOnly=['come here', 'go there', 'fight',
+                               'stand still'],
+            wontResist=dict(suicidalOrHarmfulOrders=True)),
+        spellBrokenBy=dict(anyAct=dict(byYouOrYourApparentAllies=dict(
+            thatThreatens=dict(theCommandedUndead=True)),
+            regardlessOf=dict(itsIntelligence=True))),
+        commands=dict(notTelepathic=dict(theUndeadMust=dict(
+            beAbleToHear=dict(you=True)))),
+        material='a shred of raw meat and a splinter of bone',
+        saveType='will', saveMode='negates',
+        savingThrowSeeTextNote='see text: a nonintelligent undead gets no '
+                               'save',
+        spellResistance=True)])
+    spell('control-undead', [dict(
+        operation='undead-control', applicationMode='adjudicate',
+        commandBy=dict(voice=True),
+        understandYou=dict(noMatterWhatLanguage=dict(youSpeak=True)),
+        withoutVocalCommunication=dict(theControlledUndead=dict(
+            doNotAttack=dict(you=True))),
+        atTheSpellsEnd=dict(theSubjects=dict(revertTo=dict(
+            theirNormalBehavior=True))),
+        intelligentUndead=dict(remember=dict(thatYouControlled=dict(
+            them=True))),
+        material='a small piece of bone and a small piece of raw meat',
+        targetRange='up to 2 HD/level of undead creatures, no two of which '
+                    'can be more than 30 ft. apart',
+        saveType='will', saveMode='negates', spellResistance=True)])
+    spell('disrupt-undead', [_energy_blast('positive energy',
+        dice='1d6', attack='ranged touch',
+        ifTheRayHits=dict(anUndeadCreature=dict(it=dict(
+            deals=dict(theDamage=True)))))])
+    spell('halt-undead',
+    [{'operation': 'undead-hold',
+      'applicationMode': 'adjudicate',
+      'renders': {'upToThreeUndeadCreatures': {'immobile': True}},
+      'nonintelligentUndead': {'gets': {'noSavingThrow': True}},
+      'intelligentUndead': {'gets': {'aSavingThrow': True}},
+      'immobile': {'forTheDuration': {'similarTo': {'theEffectOf': {'theHoldPersonSpell': {'onALivingCreature': True}}}}},
+      'effectBroken': {'when': {'theHaltedCreatures': {'areAttacked': True,
+                                                       'orTakeDamage': True}}},
+      'material': 'a pinch of sulfur and powdered garlic',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'savingThrowSeeTextNote': 'see text: nonintelligent undead get no save',
+      'spellResistance': True}])
+    spell('spectral-hand',
+    [{'operation': 'spectral-hand',
+      'applicationMode': 'adjudicate',
+      'ghostlyGlowingHand': {'shapedFrom': {'yourLifeForce': True},
+                             'materializes': {'andMoves': {'asYouDesire': True}}},
+      'allows': {'delivering': {'lowLevelTouchRangeSpells': {'atADistance': True}}},
+      'castingCost': {'youLose': {'hp': '1d4'}},
+      'hitPointsReturn': {'when': {'theSpellEnds': {'evenIfItIsDispelMagic': {'dispelled': True}}}},
+      'butNot': {'ifTheHandIs': {'destroyed': True}},
+      'hitPoints': {'canBeHealed': {'asNormal': True}},
+      'deliverable': {'anyTouchRangeSpell': {'youCast': {'ofLevelOrLower': 4}}},
+      'meleeTouchAttackRoll': {'bonus': 2},
+      'attackingWithTheHand': {'counts': {'normally': {'asAnAttack': True}}},
+      'strikesFrom': {'yourDirection': True},
+      'cannot': {'flankTargets': True},
+      'returnsAndHovers': {'after': {'itDelivers': {'aSpell': True}},
+                           'when': {'itGoes': {'beyondTheSpellRange': True,
+                                               'outOfYourSight': True}}},
+      'incorporeal': {'cannotBeHarmed': {'by': {'normalWeapons': True}}},
+      'improvedEvasion': {'halfDamage': {'on': {'aFailed': {'reflex': {'save': True}}}},
+                          'noDamage': {'on': {'aSuccessful': True}}},
+      'saveBonuses': {'yours': True},
+      'armorClass': {'atLeast': 22,
+                     'intelligenceModifier': {'applies': {'asIf': {'itWere': {'theHands': {'dexterityModifier': True}}}}}},
+      'hitPointsOf': {'oneToFour': {'theSameNumber': {'thatYouLost': {'inCreatingIt': True}}}},
+      'spellResistance': False}])
+    spell('vampiric-touch', [dict(
+        operation='vampiric-touch', applicationMode='adjudicate',
+        requires=dict(aSuccessful=dict(melee=dict(touchAttack=True))),
+        touchDeals=dict(dicePerTwoCasterLevels='1d6', maximumDice='10d6'),
+        youGain=dict(temporaryHitPoints=dict(equal=dict(toTheDamage=dict(
+            youDeal=True)))),
+        cantGainMoreThan=dict(theSubjects=dict(currentHitPoints=dict(
+            plus=10, whichIs=dict(enoughToKill=dict(theSubject=True))))),
+        temporaryHitPoints=dict(disappear=dict(oneHourLater=True)),
+        spellResistance=True)])
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',
