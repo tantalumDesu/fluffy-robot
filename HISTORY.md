@@ -575,3 +575,21 @@ verification of the present.
 - `statblock_fields.size_type` accepts two-word creature types (`Magical Beast`). Steed test pins
   updated; grapple census covers all nine fey; the steed's Base Attack line (+12 vs the
   magical-beast +9) remains the one recorded BAB exception. 1149 tests OK.
+
+## Summon-directed spells and the summoned-mount edge (2026-12-05)
+
+- Swept all 80 summon/planar-relevant spells against the typed-effect registry (39 already typed);
+  newly typed: dismissal (own save DC formula, 20% wrong-plane chance), banishment (2 HD/level
+  budget, +1 CL check / +2 DC per opposed object), dimensional lock (and the shared
+  summoned-creatures-still-fade carve-out on dimensional anchor), antimagic field (summons wink out,
+  SR check, time counts against the conjuration, reappear in place), and the mount spell (a light
+  horse or pony arriving tacked).
+- `mounted.summoned_mount_projection`: riding a summon now runs the mount projection with
+  summoned-mount review notes (summoner-direction adjudication, estimated capacity, bareback);
+  templated summons fail closed; `project_mount` gained the `acquisitionMode='summoned'` mode and
+  tolerates definitions without roleFlags.
+- Recorded, not changed: summons carry no equipment (nothing to strip when they fade; custody stays
+  purchase-side); 41 summon-relevant spells remain untyped (planar binding/ally family, gate, maze,
+  invisibility/polymorph/charm families, cures, shadow-conjuration mimics); the efreeti's wish SLA
+  stays verbatim prose pending SLA typing.
+- 1161 tests OK (12 new in test_summon_edges.py); UNTYPED-ENTRIES.md regenerated.

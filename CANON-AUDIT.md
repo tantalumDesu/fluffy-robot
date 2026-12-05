@@ -1936,6 +1936,73 @@ SRD pages. The verdict, in full:
 - 1149 tests OK, all audits and prettier clean; the /tmp diff harness is session-local and not
   committed.
 
+### Summon-directed spells and the summoned-mount edge (2026-12-05)
+
+The audit a player actually runs: a balor just appeared, what can I do to it, can I sit on my
+summon, and can it carry my loot. The corpus answered more than expected; the gaps found are typed
+below, and everything not implemented is listed with its reason.
+
+**Summon-directed spell coverage was swept, not assumed.** Every spell whose text mentions
+summoning, extraplanar travel, or native planes was enumerated (80 of the 611 records) and checked
+against the typed-effect registry: 39 were already typed — the summon lists themselves with their
+shared prose rules, the eight alignment wards with the summoned-contact clause, magic fang, hold
+monster, dimensional anchor, the alignment dispels, the stat buffs, animal growth. Newly typed:
+
+- **Dismissal** (`extraplanar-return`): its own save formula — DC = the spell's save DC − the
+  creature's Hit Dice + the caster's level — plus the 20% wrong-plane chance. Banishment budgets 2
+  Hit Dice of creatures per caster level and gains +1 on the caster level check and +2 on the save
+  DC per presented object the target hates, fears, or opposes, rare items doubling both.
+- **Dimensional lock** (and the same carve-out added to dimensional anchor): barred travel forms
+  match, but the spells do **not** prevent summoned creatures from disappearing at the end of the
+  summoning — the carve-out is now a field, not folklore.
+- **Antimagic field** (`antimagic-area`): suppression not dispelling; summoned creatures of any type
+  (and incorporeal undead) wink out, reappear in the same spot when the field ends, and winked-out
+  time counts against the maintaining conjuration's duration; a field cast on a summoned creature's
+  space needs a caster level check against its spell resistance; constructs, elementals, outsiders,
+  and corporeal undead function unless themselves summoned; instantaneous conjuration results are
+  unaffected.
+- **Mount** (`summon-creature`): a light horse or a pony, arriving tacked (bit, bridle, riding
+  saddle), serving only the summoner for 2 hours/level — the one summon a player is expected to sit
+  on. Both choices resolve against mount-flagged, capacity-typed records, so the existing mount
+  projection works on them unchanged.
+
+Summon-relevant spells remaining untyped (41 → recorded frontier, listed in UNTYPED-ENTRIES.md): the
+planar binding/ally family (calling, with its payment and ethos rules), gate, forbiddance, maze, the
+invisibility family, the polymorph family (baleful polymorph, polymorph), charm/domin­ate monster,
+the cure/heal family, flesh to stone, slow, and the shadow-conjuration mimics of the summoning
+spells.
+
+**Riding a summon works, fail-open into review.** The summon lists are full of mount-shaped
+creatures (the dire ape, the celestial griffon, the fiendish giant wasp, the dire bear, even the
+vrock) and nothing forbids sitting on one. `mounted.summoned_mount_projection` resolves any summon
+entry, builds the mount definition, and runs the standard projection with the summoned-mount review
+notes: confirm the summoner can direct the creature while ridden (shared language or telepathy),
+carrying capacity estimated from size and Strength (no block prose), no tack guarantee (bareback −5
+applies), the mount-size gate and Ride DCs unchanged. A Small rider on a Large summon projects at
+light load; a too-small mount still blocks. **Templated summons (the celestial griffon) fail
+closed** — the celestial/fiendish overlay math on a mount projection is recorded, not implemented,
+until `template_overlay` support lands. The mount spell's horse needs none of this: it projects as a
+normal trained mount, capacity 150 lb light.
+
+**Can summons take inventory?** No summonable record carries equipment — the SRD's summoned
+creatures arrive with what their kind carries and none of the 145 typed blocks list anything — so
+there is nothing to strip when the summon fades. The corpus's custody machinery (`item_custody`,
+pack animals, saddlebags) remains character- and purchase-side; handing a summoned creature an item
+is caller adjudication, and the projection will keep flagging the estimated capacity. Recorded, not
+changed.
+
+**Other edges checked and already answered by the corpus:** a summoned monster cannot summon/conjure
+another creature, cannot use teleportation or planar travel, and needs an environment that can
+support it — pinned on all 18 summon-list effect rows (the vrock cannot call friends); summoned
+creatures wink out of antimagic but their time still runs; dimensional anchor and dimensional lock
+trap them in place without ending the summoning; protection and magic circle wards block the
+summoned creature's touch and end on the warded creature attacking; the efreeti's 3/day wish SLA is
+verbatim in its stat block text but SLA typing is a recorded frontier; a called creature dies when
+killed while a summoned one does not (the planar binding prose records the distinction).
+
+- 1161 tests OK (1149 → 1161: 12 new in `tools/test_summon_edges.py`), all audits and prettier
+  clean; UNTYPED-ENTRIES.md regenerated (39 → 44 typed of the summon-relevant set).
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

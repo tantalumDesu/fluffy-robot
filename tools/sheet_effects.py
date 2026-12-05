@@ -1403,7 +1403,79 @@ def catalogs(spells, feats, skills):
         barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
                      'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
                      'similar-spell-like-or-psionic-abilities'],
-        preventsUseOf=['gate', 'teleportation-circle'])])
+        preventsUseOf=['gate', 'teleportation-circle'],
+        doesNotPreventSummonedCreaturesDisappearingAtSpellEnd=True)])
+    # Dimensional lock bars the same travel forms in an area for one
+    # day/level, with the three carve-outs spelled out: creatures already in
+    # ethereal or astral form when cast, extradimensional perception or
+    # attack forms, and summoned creatures disappearing at the end of a
+    # summoning spell. Canon: SPELLBOOK.txt.
+    spell('dimensional-lock', [dict(
+        operation='blocks-extradimensional-travel', applicationMode='adjudicate',
+        area=True, savingThrow='none', spellResistance=True,
+        barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
+                     'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
+                     'similar-spell-like-or-psionic-abilities'],
+        doesNotBlockCreaturesAlreadyEtherealOrAstral=True,
+        doesNotBlockExtradimensionalPerceptionOrAttackForms=True,
+        doesNotPreventSummonedCreaturesDisappearingAtSpellEnd=True)],
+        duration={'unit': 'day', 'perCasterLevel': 1})
+    # Dismissal and banishment: the two spells whose job is ending an enemy
+    # summoning. Dismissal uses its own save formula — DC = the spell's save
+    # DC − the creature's Hit Dice + the caster's level — and carries the
+    # 20% wrong-plane chance. Banishment budgets 2 Hit Dice of creatures per
+    # caster level and gains +1 on the caster level check and +2 on the save
+    # DC per presented object the target hates, fears, or opposes, with rare
+    # items doubling both bonuses. Canon: SPELLBOOK.txt.
+    spell('dismissal', [dict(
+        operation='extraplanar-return', applicationMode='adjudicate',
+        savingThrow='will-special',
+        specialSaveDcFormula='spellSaveDc - targetHitDice + casterLevel',
+        spellResistance=True, affectsExtraplanarCreaturesOnly=True,
+        instantReturn=True, wrongPlaneChance=0.2)])
+    spell('banishment', [dict(
+        operation='extraplanar-return', applicationMode='adjudicate',
+        savingThrow='will-negates', spellResistance=True,
+        hitDiceBudgetPerCasterLevel=2, removesFromCastersHomePlane=True,
+        objectBonusCasterLevelCheck=1, objectBonusSaveDc=2,
+        rareItemDoublesObjectBonuses=True, arcaneFocusOptional=True)])
+    # Antimagic field: suppression, not dispelling. The summoned-creature
+    # rules ride on the row verbatim — any summoned creature (and
+    # incorporeal undead) winks out on entry, reappears in the same spot
+    # when the field ends, and winked-out time counts against the
+    # maintaining conjuration's duration; a field cast on a summoned
+    # creature's space needs a caster level check against its spell
+    # resistance. Constructs, elementals, outsiders, and corporeal undead
+    # function unless themselves summoned. Canon: SPELLBOOK.txt.
+    spell('antimagic-field', [dict(
+        operation='antimagic-area', applicationMode='adjudicate',
+        radiusFt=10, suppressesRatherThanDispels=True,
+        winkedOutTimeCountsAgainstSuppressedDuration=True,
+        extraordinaryAbilitiesUnaffected=True,
+        normalCreaturesAndMissilesEnterFreely=True,
+        summonedCreaturesWinkOut=True, incorporealUndeadWinkOut=True,
+        winkOutReappearsInSameSpotWhenFieldEnds=True,
+        winkedOutTimeCountsAgainstConjurationDuration=True,
+        winkOutSummonedWithSpellResistanceRequiresCasterLevelCheck=True,
+        constructsElementalsOutsidersCorporealUndeadFunctionUnlessSummoned=True,
+        instantaneousConjurationResultsUnaffected=True,
+        magicItemsNonfunctionalButStillPhysical=True,
+        continuousItemEffectsSuppressedNotCanceled=True,
+        unaffectedSpells=['wall-of-force', 'prismatic-wall', 'prismatic-sphere'],
+        artifactsAndDeitiesUnaffected=True,
+        largerThanAreaPartiallyAffected=True,
+        overlappingFieldsDoNotCancel=True,
+        notDispelledBy=['dispel-magic'])])
+    # The mount spell: a light horse or a pony arrives already tacked (bit,
+    # bridle, riding saddle) and serves as a mount for 2 hours/level — the
+    # one summon a player is expected to sit on. The horse resolves against
+    # companions.creaturesById (mount-flagged, carrying capacity typed), so
+    # project_mount works on it unchanged.
+    spell('mount', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoiceIds=['horse-light', 'pony'], servesAsMount=True,
+        arrivesWithTack=['bit-and-bridle', 'riding-saddle'],
+        servesOnlyTheSummoner=True)])
     # Scrying is the full scrying procedure: knowledge and connection adjust
     # the subject's Will save, an other-plane subject saves at +5, a failed
     # save plants the sensor (10-ft. surroundings, follows at up to 150 ft.,

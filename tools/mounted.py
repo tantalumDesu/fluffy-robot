@@ -92,7 +92,8 @@ def mount_profile(definition):
 def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider_weight_lb,
                   rider_inventory_lb=0, training=None, saddle=None, barding_id=None,
                   saddlebags_payload_lb=0, other_cargo_lb=0, suitability=None, saddle_fit=None,
-                  locomotion=None, charging=False, weapon_id=None, barding_bespoke_confirmed=False):
+                  locomotion=None, charging=False, weapon_id=None, barding_bespoke_confirmed=False,
+                  acquisitionMode=None):
     """Project tack, load and Ride effects without putting the rider in the saddle."""
     from .creature_size import carrying_limits
 
@@ -109,8 +110,16 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     expected_size = fit.get('saddleSizeId', size)
     expected_family = 'exotic' if profile.get('requiresFittedSaddle') else fit.get('saddleFamily')
     review, blocked = [], []
-    if 'mount' not in definition['roleFlags']:
-        blocked.append('Creature is not eligible as a mount')
+    if 'mount' not in definition.get('roleFlags', ()):
+        if acquisitionMode == 'summoned':
+            # A summoned creature is not a trained mount: no purchase or
+            # training record backs it, but nothing in the rules forbids
+            # riding one. Fail open into review, never into silent approval.
+            review.append('Summoned mount: it obeys its summoner, so confirm the summoner '
+                          'can direct it while ridden (shared language or telepathy) — Ride '
+                          'checks, tack fit and the mount-size gate still apply')
+        else:
+            blocked.append('Creature is not eligible as a mount')
     if sizes[size]['order'] <= sizes[rider_size_id]['order']:
         blocked.append('Mount must be larger than its rider')
     if suitability == 'impossible':
@@ -123,6 +132,9 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
         review.append('Confirm carrying-capacity body plan; default estimate is provisional')
     limits = carrying_limits(core, strength, size, locomotion or profile.get('locomotion', 'quadruped'),
                              explicit=definition.get('carryingCapacity') if strength == base_str and size == definition.get('sizeId') else None)
+    if acquisitionMode == 'summoned' and definition.get('carryingCapacity') is None:
+        review.append('Carrying capacity estimated from size and Strength; the creature '
+                      'block states no capacity prose')
     def weight(raw):
         result = Fraction(str(raw))
         if result < 0:
@@ -304,3 +316,42 @@ def mount_candidates(core, history, *, rider_size_id, arcane_snapshot=None,
             sizeEligible=size_ok, saddleFamily=profile.get('saddleFamily'),
             suitability=profile.get('suitability'), acquisitionModes=modes)
     return result
+
+
+def summoned_mount_projection(core, summon_name, *, rider_size_id, rider_weight_lb,
+                              rider_inventory_lb=0, option_index=0, template_overlay=None,
+                              **projection_kwargs):
+    """Project tack and load for riding a creature the caster summoned.
+
+    The summon lists are full of mount-shaped creatures (the dire ape, the
+    celestial griffon, the fiendish giant wasp, even the vrock); nothing in
+    the rules forbids sitting on one. The creature is not a trained mount,
+    so the projection carries the summoned-mount review notes instead of the
+    purchase/training path: the summoner-directs-it adjudication, estimated
+    carrying capacity, and no saddle guarantee (only the mount spell's horse
+    arrives tacked). Templated entries fail closed — the celestial/fiendish
+    overlay math on a mount projection needs its own review, pass
+    `template_overlay` when that lands. See `test_summon_edges.py`.
+    """
+    from .summon_creatures import resolve_summon_entry
+
+    resolution = resolve_summon_entry(core, summon_name)
+    options = resolution['options']
+    if not options:
+        raise ValueError(f'{summon_name} does not resolve to a creature record')
+    option = options[option_index]
+    if option.get('templateId') and template_overlay is None:
+        raise ValueError(f'{summon_name}: templated summon ({option["templateId"]}) — the '
+                         f'template overlay math on a mount projection is not implemented; '
+                         f'pass template_overlay or ride the base creature')
+    record = core['companions'][option['registry']][option['creatureId']]
+    definition = dict(record, roleFlags=('summoned-mount',), mountProfile={})
+    projection = project_mount(core, definition, rider_size_id=rider_size_id,
+                               rider_weight_lb=rider_weight_lb,
+                               rider_inventory_lb=rider_inventory_lb,
+                               acquisitionMode='summoned', **projection_kwargs)
+    projection['summonName'] = summon_name
+    projection['registry'] = option['registry']
+    projection['creatureId'] = option['creatureId']
+    projection['templateId'] = option.get('templateId')
+    return projection

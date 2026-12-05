@@ -180751,6 +180751,7 @@
             "gate",
             "teleportation-circle"
           ],
+          "doesNotPreventSummonedCreaturesDisappearingAtSpellEnd": true,
           "id": "dimensional-anchor:1",
           "target": "recipient",
           "application": "confirmed-by-player",
@@ -180761,6 +180762,159 @@
           "source": {
             "file": "SPELLBOOK.txt",
             "heading": "Dimensional Anchor"
+          }
+        }
+      ],
+      "dimensional-lock": [
+        {
+          "operation": "blocks-extradimensional-travel",
+          "applicationMode": "adjudicate",
+          "area": true,
+          "savingThrow": "none",
+          "spellResistance": true,
+          "barredForms": [
+            "astral-projection",
+            "blink",
+            "dimension-door",
+            "ethereal-jaunt",
+            "etherealness",
+            "gate",
+            "maze",
+            "plane-shift",
+            "shadow-walk",
+            "teleport",
+            "similar-spell-like-or-psionic-abilities"
+          ],
+          "doesNotBlockCreaturesAlreadyEtherealOrAstral": true,
+          "doesNotBlockExtradimensionalPerceptionOrAttackForms": true,
+          "doesNotPreventSummonedCreaturesDisappearingAtSpellEnd": true,
+          "id": "dimensional-lock:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dimensional Lock"
+          }
+        }
+      ],
+      "dismissal": [
+        {
+          "operation": "extraplanar-return",
+          "applicationMode": "adjudicate",
+          "savingThrow": "will-special",
+          "specialSaveDcFormula": "spellSaveDc - targetHitDice + casterLevel",
+          "spellResistance": true,
+          "affectsExtraplanarCreaturesOnly": true,
+          "instantReturn": true,
+          "wrongPlaneChance": 0.2,
+          "id": "dismissal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dismissal"
+          }
+        }
+      ],
+      "banishment": [
+        {
+          "operation": "extraplanar-return",
+          "applicationMode": "adjudicate",
+          "savingThrow": "will-negates",
+          "spellResistance": true,
+          "hitDiceBudgetPerCasterLevel": 2,
+          "removesFromCastersHomePlane": true,
+          "objectBonusCasterLevelCheck": 1,
+          "objectBonusSaveDc": 2,
+          "rareItemDoublesObjectBonuses": true,
+          "arcaneFocusOptional": true,
+          "id": "banishment:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Banishment"
+          }
+        }
+      ],
+      "antimagic-field": [
+        {
+          "operation": "antimagic-area",
+          "applicationMode": "adjudicate",
+          "radiusFt": 10,
+          "suppressesRatherThanDispels": true,
+          "winkedOutTimeCountsAgainstSuppressedDuration": true,
+          "extraordinaryAbilitiesUnaffected": true,
+          "normalCreaturesAndMissilesEnterFreely": true,
+          "summonedCreaturesWinkOut": true,
+          "incorporealUndeadWinkOut": true,
+          "winkOutReappearsInSameSpotWhenFieldEnds": true,
+          "winkedOutTimeCountsAgainstConjurationDuration": true,
+          "winkOutSummonedWithSpellResistanceRequiresCasterLevelCheck": true,
+          "constructsElementalsOutsidersCorporealUndeadFunctionUnlessSummoned": true,
+          "instantaneousConjurationResultsUnaffected": true,
+          "magicItemsNonfunctionalButStillPhysical": true,
+          "continuousItemEffectsSuppressedNotCanceled": true,
+          "unaffectedSpells": [
+            "wall-of-force",
+            "prismatic-wall",
+            "prismatic-sphere"
+          ],
+          "artifactsAndDeitiesUnaffected": true,
+          "largerThanAreaPartiallyAffected": true,
+          "overlappingFieldsDoNotCancel": true,
+          "notDispelledBy": [
+            "dispel-magic"
+          ],
+          "id": "antimagic-field:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Antimagic Field"
+          }
+        }
+      ],
+      "mount": [
+        {
+          "operation": "summon-creature",
+          "applicationMode": "adjudicate",
+          "creatureChoiceIds": [
+            "horse-light",
+            "pony"
+          ],
+          "servesAsMount": true,
+          "arrivesWithTack": [
+            "bit-and-bridle",
+            "riding-saddle"
+          ],
+          "servesOnlyTheSummoner": true,
+          "id": "mount:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mount"
           }
         }
       ],
@@ -231001,7 +231155,7 @@
                 "line": 83
               },
               "spellId": "dismissal",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "repulsion": {
               "name": "Repulsion",
@@ -358841,6 +358995,61 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/dimensional-anchor/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dimensional-lock/dimensional-lock:1": {
+        "title": "Dimensional lock:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimensional-lock/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dimensional-lock/0/source"
+      },
+      "effects.spellEffectsBySpellId/dimensional-lock/dimensional-lock:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimensional-lock/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dismissal/dismissal:1": {
+        "title": "Dismissal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dismissal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dismissal/0/source"
+      },
+      "effects.spellEffectsBySpellId/dismissal/dismissal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dismissal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/banishment/banishment:1": {
+        "title": "Banishment:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/banishment/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/banishment/0/source"
+      },
+      "effects.spellEffectsBySpellId/banishment/banishment:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/banishment/0/duration"
+      },
+      "effects.spellEffectsBySpellId/antimagic-field/antimagic-field:1": {
+        "title": "Antimagic field:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antimagic-field/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/antimagic-field/0/source"
+      },
+      "effects.spellEffectsBySpellId/antimagic-field/antimagic-field:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antimagic-field/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mount/mount:1": {
+        "title": "Mount:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mount/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mount/0/source"
+      },
+      "effects.spellEffectsBySpellId/mount/mount:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mount/0/duration"
       },
       "effects.spellEffectsBySpellId/scrying/scrying:1": {
         "title": "Scrying:1",
