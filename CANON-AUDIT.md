@@ -3284,3 +3284,32 @@ living: the death-touch pair whose successful saves deal 3d6 +1/level (finger ca
 at +25). Horrid wilting: 1d6/level (max 20d6), upgraded to 1d8/level (max 20d8) against water
 elementals and plant creatures. Wail of the banshee: the scream that kills one living creature
 per level in a 40-foot spread, closest first, yourself excepted.
+
+#### Necromancy slice 3: undead creation and the symbol family (2026-12-05)
+
+Eight spells. The create-undead pair on one helper — create undead's caster-level tier table
+(11th-or-lower ghouls, 12th–14th ghasts, 15th–17th mummies, 18th-or-higher mohrgs) and create
+greater undead's override table (15th-or-lower shadows, 16th–17th wraiths, 18th–19th spectres,
+20th-or-higher devourers), with the shared machinery: more potent than animate dead, you may
+create less powerful undead than your level allows, the creations are not automatically
+controlled (command as they form if you can command undead), night-only casting, and the clay
+pots of grave dirt and brackish water with 50-gp-per-HD black onyx gems burned to worthless
+shells. Curse water: the 1-pint flask inverted to unholy water that damages good outsiders the
+way holy water damages undead and evil outsiders (5 pounds of powdered silver, 25 gp). Gentle
+repose: the decay suspension that extends the raise-dead clock (days under the spell don't
+count), works on severed parts, a copper piece for each eye. The four symbol runes on a shared
+helper — the scribed potent rune visible and legible at 60 feet, the 150-hit-point combined
+budget (death and fear; pain and weakness drop the budget and simply remain active 10 minutes
+per caster level), closest-first skipping, the once-per-save-while-inside rule with the
+leave-and-return re-save, plain-sight placement with the cover/hiding nullification, the five
+default triggers with the beyond-60-feet bar and the unchangeable post-casting conditions,
+offensive-use prohibitions, name/identity/alignment special triggers with the intangibles
+exclusion, the password immunity, the attunement scale (1–2 negligible, up to ten an hour, up
+to twenty-five a day, larger proportionately; the caster auto-attuned), the DC 19 Spellcraft
+identification that triggers a read-set symbol, dispel-only removal (erase is useless, surface
+destruction destroys and triggers), the permanency reactivation cycle, and the rogue trap DCs
+(33 death, 31 fear, 30 pain, 32 weakness). Per-symbol overrides: death slays within its budget;
+fear panics for 1 round per caster level (Will negates); pain imposes a -4 penalty on attack
+rolls, skill checks, and ability checks lasting an hour after leaving the radius; weakness
+deals 3d6 Strength damage. Symbol rows are kind=manual (See text) → duration=False with the
+active window carried in the row data.

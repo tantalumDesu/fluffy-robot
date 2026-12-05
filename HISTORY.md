@@ -1134,3 +1134,17 @@ first-run test caught finger-of-death's `target=` field being overwritten by spe
 renamed `theTarget=` (the standing caveat, now with a pformatted-source wrinkle: the
 replacement string is `'target': {...}` not `target=dict(...)`). All 10 rows instantaneous →
 registry auto-derivation. `tools/test_necromancy_death.py` (12 tests). Suite 1654 OK. Gate 0.
+
+## Necromancy slice 3: creation-and-symbols slice (2026-12-05)
+
+Eight spells: create-undead + create-greater-undead on a tier-table helper (undead-creation
+op), curse-water (unholy-water), gentle-repose (corpse-preservation), and the four symbol runes
+on a `_symbol_common(effect, hp_budget, rogue_dc, material, save_type, active_window)` helper —
+the biggest shared-prose family in the TXT so far. Process notes: after two failed surgical
+patch attempts on the first generator, sheet_effects.py was reverted to HEAD and the generator
+was rewritten cleanly from scratch (KWPRE pre-scan on the generator source caught `and=`,
+`if=`×2, `or=`, `for=`×2, `with=`; the depth-scan-over-each-append diagnostic caught the
+remaining chain imbalances). Lesson reinforced: never patch a failed generator piecemeal —
+revert to HEAD and regenerate with the scan baked in. Symbol rows are kind=manual →
+duration=False emitted by the generator itself (no post-hoc tail surgery).
+`tools/test_necromancy_creation.py` (11 tests, first run clean). Suite 1666 OK. Gate 0.
