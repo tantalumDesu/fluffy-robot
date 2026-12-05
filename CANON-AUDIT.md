@@ -3400,3 +3400,35 @@ Symbol of persuasion: built by deep-copying the baked symbol-of-weakness shared 
 overriding — the charm override (all creatures within the radius become charmed as charm
 monster for 1 hour per caster level), no hit-point limit (simply remains active 10 minutes per
 caster level), rogue DC 31, Will negates, the 5,000-gp material.
+
+#### Enchantment slice 2: the Compulsion opener (2026-12-05)
+
+Ten spells. Animal messenger: the compelled Tiny courier (not one tamed or trained by someone
+else — familiars and animal companions included), food-lured, mentally impressed with a place
+well known to you or an obvious landmark (directions must be simple — the animal depends on
+your knowledge and can't find a destination on its own), carries a small item or note, waits at
+the spot until the duration expires, lets others remove what it carries, and the recipient
+gains no special ability to communicate with it. The calming pair: calm animals (2d4 + caster
+level HD pool of ordinary animals — Int 1 or 2 — all of the same kind within 30 feet; dire or
+attack/guard-trained animals save, others don't; they stay put without attacking or fleeing,
+not helpless, defending normally; any threat breaks the spell on the threatened) and calm
+emotions (no control, no violence or destruction though defense is allowed; any aggressive act
+or damage against a calmed creature breaks it on all of them; automatically suppresses — not
+dispels — the bless/good hope/rage morale bonuses, negates bardic inspire courage and barbarian
+rage, suppresses fear, removes confused; suppressed effects resume when the spell ends if their
+own duration hasn't expired). The verbal-command pair: command's five words (approach, drop,
+fall, flee, halt — each with its round-long behavior; automatic failure if the subject can't
+comply on its next turn) and command, greater (one creature per level, activities beyond one
+round, a fresh Will save at the start of each commanded creature's action after the first, all
+must receive the same command). Deep slumber on sleep's row shape with the 10-HD pool (fewest-
+first, closest-first, wasted remainder, constructs/undead excluded, unconscious refused, wake
+on damage or by standard action). Dominate animal: the mental link, silent commands while in
+range, no sensory input but you know what it experiences, your intelligence lets it act beyond
+its comprehension, exclusive concentration only for what it normally couldn't do, and
+instruction changes costing a move action as spell redirection; suicidal or self-destructive
+orders (including attacking a creature two or more size categories larger) simply ignored.
+Hold animal on hold-person's shape (each-round full-round escape save, winged falls, swimmers
+drown, iron piece focus). Lullaby: −5 Listen/Spot, −2 Will vs sleep, concentration plus up to
+1 round/level. Zone of truth: no deliberate lies in the 20-foot emanation, save on cast or
+first entry, awareness permits evasion within the boundaries of the truth, leaving frees the
+tongue.

@@ -200752,6 +200752,698 @@
           "duration": null
         }
       ],
+      "animal-messenger": [
+        {
+          "operation": "animal-errand",
+          "applicationMode": "adjudicate",
+          "compels": {
+            "aTinyAnimal": {
+              "toGoTo": {
+                "aSpotYouDesignate": true
+              },
+              "cannotBe": {
+                "tamedOrTrainedBySomeoneElse": {
+                  "including": [
+                    "familiars",
+                    "animal companions"
+                  ]
+                }
+              }
+            }
+          },
+          "luring": {
+            "using": {
+              "foodDesirableToTheAnimal": {
+                "asALure": true
+              }
+            },
+            "itAdvances": {
+              "andAwaits": {
+                "yourBidding": true
+              }
+            }
+          },
+          "directions": {
+            "mentallyImpress": {
+              "aCertainPlace": {
+                "wellKnownToYou": true
+              },
+              "orAnObviousLandmark": true
+            },
+            "mustBeSimple": {
+              "because": {
+                "theAnimalDependsOn": {
+                  "yourKnowledge": true
+                },
+                "cantFind": {
+                  "aDestination": {
+                    "onItsOwn": true
+                  }
+                }
+              }
+            }
+          },
+          "carrying": {
+            "youCanAttach": {
+              "someSmallItemOrNote": true
+            },
+            "itWaits": {
+              "atTheDesignatedLocation": {
+                "until": {
+                  "theDuration": {
+                    "expires": true
+                  }
+                }
+              },
+              "whereupon": {
+                "resumes": {
+                  "itsNormalActivities": true
+                }
+              }
+            },
+            "duringWaiting": {
+              "allowsOthers": {
+                "toApproach": {
+                  "andRemove": {
+                    "anyScrollOrToken": {
+                      "itCarries": true
+                    }
+                  }
+                }
+              }
+            },
+            "recipientGains": {
+              "noSpecialAbility": {
+                "toCommunicate": {
+                  "withTheAnimal": true
+                },
+                "orRead": {
+                  "anyAttachedMessage": true
+                }
+              }
+            }
+          },
+          "material": "a morsel of food the animal likes",
+          "targetRange": "One Tiny animal",
+          "spellResistance": true,
+          "savingThrowSeeTextNote": "see text: the registry lists no save; the prose states none",
+          "durationNote": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Messenger"
+          },
+          "id": "animal-messenger:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "calm-animals": [
+        {
+          "operation": "calming",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: dire animals and animals trained to attack or guard get a saving throw; other animals are not allowed one",
+          "spellResistance": true,
+          "soothesAndQuiets": {
+            "animals": {
+              "renderingThem": {
+                "docile": true,
+                "harmless": true
+              }
+            }
+          },
+          "onlyOrdinaryAnimals": {
+            "intelligenceScoresOf": [
+              1,
+              2
+            ]
+          },
+          "subjects": {
+            "allSameKind": true,
+            "withinFtOfEachOther": 30
+          },
+          "maxHitDiceAffected": {
+            "dice": "2d4",
+            "plusCasterLevel": true
+          },
+          "saveAllowedOnlyFor": [
+            "dire animals",
+            "animals trained to attack or guard"
+          ],
+          "affectedCreatures": {
+            "remainWhereTheyAre": true,
+            "doNot": {
+              "attack": true,
+              "flee": true
+            },
+            "notHelpless": true,
+            "defendThemselves": {
+              "normally": {
+                "ifAttacked": true
+              }
+            }
+          },
+          "anyThreat": {
+            "breaksTheSpell": {
+              "onTheThreatenedCreatures": true
+            }
+          },
+          "targetRange": "Animals within 30 ft. of each other",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Calm Animals"
+          },
+          "id": "calm-animals:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "calm-emotions": [
+        {
+          "operation": "calming",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "calms": {
+            "agitatedCreatures": true
+          },
+          "youHave": {
+            "noControl": {
+              "overTheAffectedCreatures": true
+            }
+          },
+          "canStop": {
+            "ragingCreatures": {
+              "fromFighting": true
+            },
+            "joyousOnes": {
+              "fromReveling": true
+            }
+          },
+          "affectedCreatures": {
+            "cannotTake": {
+              "violentActions": {
+                "althoughThey": {
+                  "canDefendThemselves": true
+                }
+              }
+            },
+            "cannotDo": {
+              "anythingDestructive": true
+            }
+          },
+          "aggressiveActionAgainstOrDamageDealtTo": {
+            "aCalmedCreature": {
+              "immediatelyBreaksTheSpell": {
+                "onAllCalmedCreatures": true
+              }
+            }
+          },
+          "automaticallySuppresses": {
+            "butDoesNotDispel": true,
+            "moraleBonusesGrantedBy": [
+              "bless",
+              "good hope",
+              "rage"
+            ],
+            "negating": [
+              "a bard's ability to inspire courage",
+              "a barbarian's rage ability"
+            ],
+            "fearEffects": true,
+            "removes": {
+              "theConfusedCondition": {
+                "fromAllTargets": true
+              }
+            }
+          },
+          "whileTheSpellLasts": {
+            "aSuppressedSpellOrEffect": {
+              "hasNoEffect": true
+            }
+          },
+          "whenTheSpellEnds": {
+            "theOriginalSpellOrEffect": {
+              "takesHoldAgain": true,
+              "provided": {
+                "itsDuration": {
+                  "hasNotExpired": true
+                }
+              }
+            }
+          },
+          "targetRange": "Creatures in a 20-ft.-radius spread",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Calm Emotions"
+          },
+          "id": "calm-emotions:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "command": [
+        {
+          "operation": "verbal-command",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "verbalOnly": true,
+          "youGive": {
+            "theSubject": {
+              "aSingleCommand": {
+                "whichItObeys": {
+                  "toTheBestOfItsAbility": {
+                    "atItsEarliestOpportunity": true
+                  }
+                }
+              }
+            }
+          },
+          "youMaySelectFrom": [
+            {
+              "approach": "On its turn, the subject moves toward you as quickly and directly as possible for 1 round; it may do nothing but move during its turn and provokes attacks of opportunity for this movement as normal."
+            },
+            {
+              "drop": "On its turn, the subject drops whatever it is holding and can't pick up any dropped item until its next turn."
+            },
+            {
+              "fall": "On its turn, the subject falls to the ground and remains prone for 1 round; it may act normally while prone but takes any appropriate penalties."
+            },
+            {
+              "flee": "On its turn, the subject moves away from you as quickly as possible for 1 round; it may do nothing but move during its turn and provokes attacks of opportunity for this movement as normal."
+            },
+            {
+              "halt": "The subject stands in place for 1 round; it may not take any actions but is not considered helpless."
+            }
+          ],
+          "ifTheSubjectCantCarryOut": {
+            "yourCommand": {
+              "onItsNextTurn": {
+                "theSpellAutomaticallyFails": true
+              }
+            }
+          },
+          "targetRange": "One living creature",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Command"
+          },
+          "id": "command:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "command-greater": [
+        {
+          "operation": "verbal-command",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "verbalOnly": true,
+          "youGive": {
+            "theSubject": {
+              "aSingleCommand": {
+                "whichItObeys": {
+                  "toTheBestOfItsAbility": {
+                    "atItsEarliestOpportunity": true
+                  }
+                }
+              }
+            }
+          },
+          "youMaySelectFrom": [
+            {
+              "approach": "On its turn, the subject moves toward you as quickly and directly as possible for 1 round; it may do nothing but move during its turn and provokes attacks of opportunity for this movement as normal."
+            },
+            {
+              "drop": "On its turn, the subject drops whatever it is holding and can't pick up any dropped item until its next turn."
+            },
+            {
+              "fall": "On its turn, the subject falls to the ground and remains prone for 1 round; it may act normally while prone but takes any appropriate penalties."
+            },
+            {
+              "flee": "On its turn, the subject moves away from you as quickly as possible for 1 round; it may do nothing but move during its turn and provokes attacks of opportunity for this movement as normal."
+            },
+            {
+              "halt": "The subject stands in place for 1 round; it may not take any actions but is not considered helpless."
+            }
+          ],
+          "ifTheSubjectCantCarryOut": {
+            "yourCommand": {
+              "onItsNextTurn": {
+                "theSpellAutomaticallyFails": true
+              }
+            }
+          },
+          "affectsUpTo": {
+            "creaturesPerLevel": 1
+          },
+          "theActivities": {
+            "continue": {
+              "beyond1Round": true
+            }
+          },
+          "repeatedSaves": {
+            "atTheStartOf": {
+              "eachCommandedCreaturesAction": {
+                "afterTheFirst": true
+              }
+            },
+            "anotherWillSave": {
+              "toAttemptToBreakFree": {
+                "fromTheSpell": true
+              }
+            }
+          },
+          "eachCreature": {
+            "mustReceive": {
+              "theSameCommand": true
+            }
+          },
+          "targetRange": "One creature/level, no two of which can be more than 30 ft. apart",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Command, Greater"
+          },
+          "id": "command-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "deep-slumber": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "hitDicePool": 10,
+          "poolAllocation": "fewest-first-closest-first-wasted-remainder",
+          "unlikeSleep": {
+            "affectsHd": 10
+          },
+          "excludesCreatureTypes": [
+            "construct",
+            "undead"
+          ],
+          "refusesWhenActive": [
+            "unconscious"
+          ],
+          "wakeOnDamage": true,
+          "wakeByStandardAction": true,
+          "wakeNote": "Slapping or wounding awakens an affected creature, but normal noise does not; awakening a creature is a standard action (an application of the aid another action).",
+          "targetNote": "Sleeping creatures are helpless.",
+          "material": "a pinch of fine sand, rose petals, or a live cricket",
+          "targetRange": "One or more living creatures within a 10-ft.-radius burst",
+          "outcomes": {
+            "failed": {
+              "conditionId": "helpless",
+              "permanent": true
+            }
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Deep Slumber"
+          },
+          "id": "deep-slumber:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "dominate-animal": [
+        {
+          "operation": "mental-domination",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "directsWith": {
+            "simpleCommands": [
+              "Attack",
+              "Run",
+              "Fetch"
+            ]
+          },
+          "ignoredCommands": {
+            "suicidalOrSelfDestructive": {
+              "including": {
+                "anOrderToAttack": {
+                  "aCreatureTwoOrMoreSizeCategoriesLarger": {
+                    "thanTheDominatedAnimal": true
+                  }
+                }
+              }
+            },
+            "areSimply": {
+              "ignored": true
+            }
+          },
+          "establishes": {
+            "aMentalLink": {
+              "betweenYouAndTheSubject": true
+            }
+          },
+          "theAnimal": {
+            "canBeDirected": {
+              "bySilentMentalCommand": {
+                "asLongAs": {
+                  "itRemainsInRange": true
+                }
+              }
+            },
+            "youNeedNotSee": {
+              "it": {
+                "toControl": {
+                  "it": true
+                }
+              }
+            },
+            "youDoNotReceive": {
+              "directSensoryInput": true
+            },
+            "butYouKnow": {
+              "whatItIsExperiencing": true
+            },
+            "yourIntelligenceDirects": {
+              "it": {
+                "soItMay": {
+                  "undertakeActions": {
+                    "normallyBeyond": {
+                      "itsOwnComprehension": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exclusiveConcentration": {
+            "onlyWhen": {
+              "directing": {
+                "somethingItNormallyCouldntDo": true
+              }
+            }
+          },
+          "changingInstructionsOrNewCommand": {
+            "equivalentTo": "redirecting a spell",
+            "actionCost": "move action"
+          },
+          "targetRange": "One animal",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dominate Animal"
+          },
+          "id": "dominate-animal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          }
+        }
+      ],
+      "hold-animal": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "dismissible": true,
+          "spellResistance": true,
+          "affectsCreatureTypes": [
+            "animal"
+          ],
+          "unlikeHoldPerson": {
+            "affects": "an animal instead of a humanoid"
+          },
+          "escapeSave": {
+            "onOwnTurn": "each-round",
+            "actionCost": "full-round",
+            "doesNotProvoke": true
+          },
+          "arcaneMaterial": "a small, straight piece of iron",
+          "targetRange": "One animal",
+          "targetNote": "A winged creature who is paralyzed cannot flap its wings and falls; a swimmer can’t swim and may drown.",
+          "outcomes": {
+            "failed": {
+              "conditionId": "paralyzed",
+              "durationRoundsPerCasterLevel": 1
+            }
+          },
+          "savingThrowSeeTextNote": "see text: each round on its turn the subject may attempt a new saving throw to end the effect",
+          "durationNote": "kind=manual '1 round/level (D); see text': dismissible, paralysis persists round-by-round with the per-turn escape save",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hold Animal"
+          },
+          "id": "hold-animal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "lullaby": [
+        {
+          "operation": "drowsiness",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "anyCreatureWithinTheArea": {
+            "thatFails": {
+              "aWillSave": {
+                "becomes": {
+                  "drowsyAndInattentive": true,
+                  "takingAPenalty": {
+                    "on": {
+                      "listenAndSpotChecks": -5,
+                      "willSavesAgainstSleepEffects": -2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "penaltiesLast": {
+            "while": {
+              "theLullabyIsInEffect": true
+            }
+          },
+          "lastsFor": {
+            "asLongAs": {
+              "theCasterConcentrates": true
+            },
+            "plusUpTo": {
+              "roundsPerCasterLevel": 1,
+              "thereafter": true
+            }
+          },
+          "targetRange": "Living creatures within a 10-ft.-radius burst",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Lullaby"
+          },
+          "id": "lullaby:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "zone-of-truth": [
+        {
+          "operation": "truth-zone",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "creaturesWithin": {
+            "theEmanationArea": {
+              "orThoseWhoEnter": {
+                "cantSpeak": {
+                  "anyDeliberateAndIntentionalLies": true
+                }
+              }
+            }
+          },
+          "eachPotentiallyAffectedCreature": {
+            "allowedASave": {
+              "when": {
+                "theSpellIsCast": true,
+                "orWhenFirstEntering": {
+                  "theEmanationArea": true
+                }
+              }
+            }
+          },
+          "affectedCreatures": {
+            "areAware": {
+              "ofThisEnchantment": true
+            },
+            "mayAvoidAnswering": {
+              "questionsToWhichTheyWouldNormallyRespondWithALie": true
+            },
+            "orBeEvasive": {
+              "asLongAs": {
+                "theyRemainWithin": {
+                  "theBoundariesOfTheTruth": true
+                }
+              }
+            }
+          },
+          "creaturesWhoLeave": {
+            "theArea": {
+              "freeToSpeak": {
+                "asTheyChoose": true
+              }
+            }
+          },
+          "targetRange": "20-ft.-radius emanation",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Zone of Truth"
+          },
+          "id": "zone-of-truth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1
+          }
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -406932,6 +407624,901 @@
         "title": "Once triggered",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/symbol-of-persuasion/0/noHitPointLimit/onceTriggered"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1": {
+        "title": "Animal messenger:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-messenger/0/source"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/compels": {
+        "title": "Compels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/compels"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/compels/aTinyAnimal": {
+        "title": "A tiny animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/compels/aTinyAnimal"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/compels/aTinyAnimal/toGoTo": {
+        "title": "To go to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/compels/aTinyAnimal/toGoTo"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/compels/aTinyAnimal/cannotBe": {
+        "title": "Cannot be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/compels/aTinyAnimal/cannotBe"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/compels/aTinyAnimal/cannotBe/tamedOrTrainedBySomeoneElse": {
+        "title": "Tamed or trained by someone else",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/compels/aTinyAnimal/cannotBe/tamedOrTrainedBySomeoneElse"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/luring": {
+        "title": "Luring",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/luring"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/luring/using": {
+        "title": "Using",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/luring/using"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/luring/using/foodDesirableToTheAnimal": {
+        "title": "Food desirable to the animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/luring/using/foodDesirableToTheAnimal"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/luring/itAdvances": {
+        "title": "It advances",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/luring/itAdvances"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/luring/itAdvances/andAwaits": {
+        "title": "And awaits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/luring/itAdvances/andAwaits"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions": {
+        "title": "Directions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mentallyImpress": {
+        "title": "Mentally impress",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mentallyImpress"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mentallyImpress/aCertainPlace": {
+        "title": "A certain place",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mentallyImpress/aCertainPlace"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mustBeSimple": {
+        "title": "Must be simple",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mustBeSimple"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mustBeSimple/because": {
+        "title": "Because",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mustBeSimple/because"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mustBeSimple/because/theAnimalDependsOn": {
+        "title": "The animal depends on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mustBeSimple/because/theAnimalDependsOn"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mustBeSimple/because/cantFind": {
+        "title": "Cant find",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mustBeSimple/because/cantFind"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/directions/mustBeSimple/because/cantFind/aDestination": {
+        "title": "A destination",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/directions/mustBeSimple/because/cantFind/aDestination"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying": {
+        "title": "Carrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/youCanAttach": {
+        "title": "You can attach",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/youCanAttach"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits": {
+        "title": "It waits",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits/atTheDesignatedLocation": {
+        "title": "At the designated location",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits/atTheDesignatedLocation"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits/atTheDesignatedLocation/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits/atTheDesignatedLocation/until"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits/atTheDesignatedLocation/until/theDuration": {
+        "title": "The duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits/atTheDesignatedLocation/until/theDuration"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits/whereupon": {
+        "title": "Whereupon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits/whereupon"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/itWaits/whereupon/resumes": {
+        "title": "Resumes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/itWaits/whereupon/resumes"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/duringWaiting": {
+        "title": "During waiting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/duringWaiting"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/duringWaiting/allowsOthers": {
+        "title": "Allows others",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/duringWaiting/allowsOthers"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/duringWaiting/allowsOthers/toApproach": {
+        "title": "To approach",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/duringWaiting/allowsOthers/toApproach"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/duringWaiting/allowsOthers/toApproach/andRemove": {
+        "title": "And remove",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/duringWaiting/allowsOthers/toApproach/andRemove"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/duringWaiting/allowsOthers/toApproach/andRemove/anyScrollOrToken": {
+        "title": "Any scroll or token",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/duringWaiting/allowsOthers/toApproach/andRemove/anyScrollOrToken"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/recipientGains": {
+        "title": "Recipient gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/recipientGains"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/recipientGains/noSpecialAbility": {
+        "title": "No special ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/recipientGains/noSpecialAbility"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/recipientGains/noSpecialAbility/toCommunicate": {
+        "title": "To communicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/recipientGains/noSpecialAbility/toCommunicate"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/carrying/recipientGains/noSpecialAbility/orRead": {
+        "title": "Or read",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/carrying/recipientGains/noSpecialAbility/orRead"
+      },
+      "effects.spellEffectsBySpellId/animal-messenger/animal-messenger:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-messenger/0/duration"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1": {
+        "title": "Calm animals:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/calm-animals/0/source"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/soothesAndQuiets": {
+        "title": "Soothes and quiets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/soothesAndQuiets"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/soothesAndQuiets/animals": {
+        "title": "Animals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/soothesAndQuiets/animals"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/soothesAndQuiets/animals/renderingThem": {
+        "title": "Rendering them",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/soothesAndQuiets/animals/renderingThem"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/onlyOrdinaryAnimals": {
+        "title": "Only ordinary animals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/onlyOrdinaryAnimals"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/subjects": {
+        "title": "Subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/subjects"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/maxHitDiceAffected": {
+        "title": "Max hit dice affected",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/maxHitDiceAffected"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/affectedCreatures/doNot": {
+        "title": "Do not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/affectedCreatures/doNot"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/affectedCreatures/defendThemselves": {
+        "title": "Defend themselves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/affectedCreatures/defendThemselves"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/affectedCreatures/defendThemselves/normally": {
+        "title": "Normally",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/affectedCreatures/defendThemselves/normally"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/anyThreat": {
+        "title": "Any threat",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/anyThreat"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/anyThreat/breaksTheSpell": {
+        "title": "Breaks the spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/anyThreat/breaksTheSpell"
+      },
+      "effects.spellEffectsBySpellId/calm-animals/calm-animals:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-animals/0/duration"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1": {
+        "title": "Calm emotions:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/calm-emotions/0/source"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/calms": {
+        "title": "Calms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/calms"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/youHave": {
+        "title": "You have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/youHave"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/youHave/noControl": {
+        "title": "No control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/youHave/noControl"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/canStop": {
+        "title": "Can stop",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/canStop"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/canStop/ragingCreatures": {
+        "title": "Raging creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/canStop/ragingCreatures"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/canStop/joyousOnes": {
+        "title": "Joyous ones",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/canStop/joyousOnes"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/affectedCreatures/cannotTake": {
+        "title": "Cannot take",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/affectedCreatures/cannotTake"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/affectedCreatures/cannotTake/violentActions": {
+        "title": "Violent actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/affectedCreatures/cannotTake/violentActions"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/affectedCreatures/cannotTake/violentActions/althoughThey": {
+        "title": "Although they",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/affectedCreatures/cannotTake/violentActions/althoughThey"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/affectedCreatures/cannotDo": {
+        "title": "Cannot do",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/affectedCreatures/cannotDo"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/aggressiveActionAgainstOrDamageDealtTo": {
+        "title": "Aggressive action against or damage dealt to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/aggressiveActionAgainstOrDamageDealtTo"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/aggressiveActionAgainstOrDamageDealtTo/aCalmedCreature": {
+        "title": "A calmed creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/aggressiveActionAgainstOrDamageDealtTo/aCalmedCreature"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/aggressiveActionAgainstOrDamageDealtTo/aCalmedCreature/immediatelyBreaksTheSpell": {
+        "title": "Immediately breaks the spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/aggressiveActionAgainstOrDamageDealtTo/aCalmedCreature/immediatelyBreaksTheSpell"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/automaticallySuppresses": {
+        "title": "Automatically suppresses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/automaticallySuppresses"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/automaticallySuppresses/removes": {
+        "title": "Removes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/automaticallySuppresses/removes"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/automaticallySuppresses/removes/theConfusedCondition": {
+        "title": "The confused condition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/automaticallySuppresses/removes/theConfusedCondition"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whileTheSpellLasts": {
+        "title": "While the spell lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whileTheSpellLasts"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whileTheSpellLasts/aSuppressedSpellOrEffect": {
+        "title": "A suppressed spell or effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whileTheSpellLasts/aSuppressedSpellOrEffect"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whenTheSpellEnds": {
+        "title": "When the spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whenTheSpellEnds"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whenTheSpellEnds/theOriginalSpellOrEffect": {
+        "title": "The original spell or effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whenTheSpellEnds/theOriginalSpellOrEffect"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whenTheSpellEnds/theOriginalSpellOrEffect/provided": {
+        "title": "Provided",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whenTheSpellEnds/theOriginalSpellOrEffect/provided"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/whenTheSpellEnds/theOriginalSpellOrEffect/provided/itsDuration": {
+        "title": "Its duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/whenTheSpellEnds/theOriginalSpellOrEffect/provided/itsDuration"
+      },
+      "effects.spellEffectsBySpellId/calm-emotions/calm-emotions:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/calm-emotions/0/duration"
+      },
+      "effects.spellEffectsBySpellId/command/command:1": {
+        "title": "Command:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/command/0/source"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/youGive": {
+        "title": "You give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/youGive"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/youGive/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/youGive/theSubject"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/youGive/theSubject/aSingleCommand": {
+        "title": "A single command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/youGive/theSubject/aSingleCommand"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/youGive/theSubject/aSingleCommand/whichItObeys": {
+        "title": "Which it obeys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/youGive/theSubject/aSingleCommand/whichItObeys"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/youGive/theSubject/aSingleCommand/whichItObeys/toTheBestOfItsAbility": {
+        "title": "To the best of its ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/youGive/theSubject/aSingleCommand/whichItObeys/toTheBestOfItsAbility"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/ifTheSubjectCantCarryOut": {
+        "title": "If the subject cant carry out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/ifTheSubjectCantCarryOut"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/ifTheSubjectCantCarryOut/yourCommand": {
+        "title": "Your command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/ifTheSubjectCantCarryOut/yourCommand"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/ifTheSubjectCantCarryOut/yourCommand/onItsNextTurn": {
+        "title": "On its next turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/ifTheSubjectCantCarryOut/yourCommand/onItsNextTurn"
+      },
+      "effects.spellEffectsBySpellId/command/command:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command/0/duration"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1": {
+        "title": "Command greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/command-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/youGive": {
+        "title": "You give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/youGive"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/youGive/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/youGive/theSubject"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/youGive/theSubject/aSingleCommand": {
+        "title": "A single command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/youGive/theSubject/aSingleCommand"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/youGive/theSubject/aSingleCommand/whichItObeys": {
+        "title": "Which it obeys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/youGive/theSubject/aSingleCommand/whichItObeys"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/youGive/theSubject/aSingleCommand/whichItObeys/toTheBestOfItsAbility": {
+        "title": "To the best of its ability",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/youGive/theSubject/aSingleCommand/whichItObeys/toTheBestOfItsAbility"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/ifTheSubjectCantCarryOut": {
+        "title": "If the subject cant carry out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/ifTheSubjectCantCarryOut"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/ifTheSubjectCantCarryOut/yourCommand": {
+        "title": "Your command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/ifTheSubjectCantCarryOut/yourCommand"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/ifTheSubjectCantCarryOut/yourCommand/onItsNextTurn": {
+        "title": "On its next turn",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/ifTheSubjectCantCarryOut/yourCommand/onItsNextTurn"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/affectsUpTo": {
+        "title": "Affects up to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/affectsUpTo"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/theActivities": {
+        "title": "The activities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/theActivities"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/theActivities/continue": {
+        "title": "Continue",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/theActivities/continue"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/repeatedSaves": {
+        "title": "Repeated saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/repeatedSaves"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/repeatedSaves/atTheStartOf": {
+        "title": "At the start of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/repeatedSaves/atTheStartOf"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/repeatedSaves/atTheStartOf/eachCommandedCreaturesAction": {
+        "title": "Each commanded creatures action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/repeatedSaves/atTheStartOf/eachCommandedCreaturesAction"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/repeatedSaves/anotherWillSave": {
+        "title": "Another will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/repeatedSaves/anotherWillSave"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/repeatedSaves/anotherWillSave/toAttemptToBreakFree": {
+        "title": "To attempt to break free",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/repeatedSaves/anotherWillSave/toAttemptToBreakFree"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/eachCreature": {
+        "title": "Each creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/eachCreature"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/eachCreature/mustReceive": {
+        "title": "Must receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/eachCreature/mustReceive"
+      },
+      "effects.spellEffectsBySpellId/command-greater/command-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/command-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/deep-slumber/deep-slumber:1": {
+        "title": "Deep slumber:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deep-slumber/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/deep-slumber/0/source"
+      },
+      "effects.spellEffectsBySpellId/deep-slumber/deep-slumber:1/unlikeSleep": {
+        "title": "Unlike sleep",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deep-slumber/0/unlikeSleep"
+      },
+      "effects.spellEffectsBySpellId/deep-slumber/deep-slumber:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deep-slumber/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/deep-slumber/deep-slumber:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deep-slumber/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/deep-slumber/deep-slumber:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/deep-slumber/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1": {
+        "title": "Dominate animal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dominate-animal/0/source"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/directsWith": {
+        "title": "Directs with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/directsWith"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands": {
+        "title": "Ignored commands",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands/suicidalOrSelfDestructive": {
+        "title": "Suicidal or self destructive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands/suicidalOrSelfDestructive"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands/suicidalOrSelfDestructive/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands/suicidalOrSelfDestructive/including"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands/suicidalOrSelfDestructive/including/anOrderToAttack": {
+        "title": "An order to attack",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands/suicidalOrSelfDestructive/including/anOrderToAttack"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands/suicidalOrSelfDestructive/including/anOrderToAttack/aCreatureTwoOrMoreSizeCategoriesLarger": {
+        "title": "A creature two or more size categories larger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands/suicidalOrSelfDestructive/including/anOrderToAttack/aCreatureTwoOrMoreSizeCategoriesLarger"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/ignoredCommands/areSimply": {
+        "title": "Are simply",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/ignoredCommands/areSimply"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/establishes": {
+        "title": "Establishes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/establishes"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/establishes/aMentalLink": {
+        "title": "A mental link",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/establishes/aMentalLink"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal": {
+        "title": "The animal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/canBeDirected": {
+        "title": "Can be directed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/canBeDirected"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/canBeDirected/bySilentMentalCommand": {
+        "title": "By silent mental command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/canBeDirected/bySilentMentalCommand"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/canBeDirected/bySilentMentalCommand/asLongAs": {
+        "title": "As long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/canBeDirected/bySilentMentalCommand/asLongAs"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/youNeedNotSee": {
+        "title": "You need not see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/youNeedNotSee"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/youNeedNotSee/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/youNeedNotSee/it"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/youNeedNotSee/it/toControl": {
+        "title": "To control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/youNeedNotSee/it/toControl"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/youDoNotReceive": {
+        "title": "You do not receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/youDoNotReceive"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/butYouKnow": {
+        "title": "But you know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/butYouKnow"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/yourIntelligenceDirects": {
+        "title": "Your intelligence directs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/yourIntelligenceDirects"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/yourIntelligenceDirects/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/yourIntelligenceDirects/it"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/yourIntelligenceDirects/it/soItMay": {
+        "title": "So it may",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/yourIntelligenceDirects/it/soItMay"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/yourIntelligenceDirects/it/soItMay/undertakeActions": {
+        "title": "Undertake actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/yourIntelligenceDirects/it/soItMay/undertakeActions"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/theAnimal/yourIntelligenceDirects/it/soItMay/undertakeActions/normallyBeyond": {
+        "title": "Normally beyond",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/theAnimal/yourIntelligenceDirects/it/soItMay/undertakeActions/normallyBeyond"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/exclusiveConcentration": {
+        "title": "Exclusive concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/exclusiveConcentration"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/exclusiveConcentration/onlyWhen": {
+        "title": "Only when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/exclusiveConcentration/onlyWhen"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/exclusiveConcentration/onlyWhen/directing": {
+        "title": "Directing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/exclusiveConcentration/onlyWhen/directing"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/changingInstructionsOrNewCommand": {
+        "title": "Changing instructions or new command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/changingInstructionsOrNewCommand"
+      },
+      "effects.spellEffectsBySpellId/dominate-animal/dominate-animal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-animal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hold-animal/hold-animal:1": {
+        "title": "Hold animal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-animal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hold-animal/0/source"
+      },
+      "effects.spellEffectsBySpellId/hold-animal/hold-animal:1/unlikeHoldPerson": {
+        "title": "Unlike hold person",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-animal/0/unlikeHoldPerson"
+      },
+      "effects.spellEffectsBySpellId/hold-animal/hold-animal:1/escapeSave": {
+        "title": "Escape save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-animal/0/escapeSave"
+      },
+      "effects.spellEffectsBySpellId/hold-animal/hold-animal:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-animal/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/hold-animal/hold-animal:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hold-animal/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1": {
+        "title": "Lullaby:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/lullaby/0/source"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea": {
+        "title": "Any creature within the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea/thatFails": {
+        "title": "That fails",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea/thatFails"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea/thatFails/aWillSave": {
+        "title": "A will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea/thatFails/aWillSave"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea/thatFails/aWillSave/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea/thatFails/aWillSave/becomes"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea/thatFails/aWillSave/becomes/takingAPenalty": {
+        "title": "Taking apenalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea/thatFails/aWillSave/becomes/takingAPenalty"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/anyCreatureWithinTheArea/thatFails/aWillSave/becomes/takingAPenalty/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/anyCreatureWithinTheArea/thatFails/aWillSave/becomes/takingAPenalty/on"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/penaltiesLast": {
+        "title": "Penalties last",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/penaltiesLast"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/penaltiesLast/while": {
+        "title": "While",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/penaltiesLast/while"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/lastsFor": {
+        "title": "Lasts for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/lastsFor"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/lastsFor/asLongAs": {
+        "title": "As long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/lastsFor/asLongAs"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/lastsFor/plusUpTo": {
+        "title": "Plus up to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/lastsFor/plusUpTo"
+      },
+      "effects.spellEffectsBySpellId/lullaby/lullaby:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/lullaby/0/duration"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1": {
+        "title": "Zone of truth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/source"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWithin": {
+        "title": "Creatures within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWithin"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWithin/theEmanationArea": {
+        "title": "The emanation area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWithin/theEmanationArea"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWithin/theEmanationArea/orThoseWhoEnter": {
+        "title": "Or those who enter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWithin/theEmanationArea/orThoseWhoEnter"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWithin/theEmanationArea/orThoseWhoEnter/cantSpeak": {
+        "title": "Cant speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWithin/theEmanationArea/orThoseWhoEnter/cantSpeak"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/eachPotentiallyAffectedCreature": {
+        "title": "Each potentially affected creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/eachPotentiallyAffectedCreature"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/eachPotentiallyAffectedCreature/allowedASave": {
+        "title": "Allowed asave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/eachPotentiallyAffectedCreature/allowedASave"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/eachPotentiallyAffectedCreature/allowedASave/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/eachPotentiallyAffectedCreature/allowedASave/when"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/eachPotentiallyAffectedCreature/allowedASave/when/orWhenFirstEntering": {
+        "title": "Or when first entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/eachPotentiallyAffectedCreature/allowedASave/when/orWhenFirstEntering"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures/areAware": {
+        "title": "Are aware",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures/areAware"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures/mayAvoidAnswering": {
+        "title": "May avoid answering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures/mayAvoidAnswering"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures/orBeEvasive": {
+        "title": "Or be evasive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures/orBeEvasive"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures/orBeEvasive/asLongAs": {
+        "title": "As long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures/orBeEvasive/asLongAs"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/affectedCreatures/orBeEvasive/asLongAs/theyRemainWithin": {
+        "title": "They remain within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/affectedCreatures/orBeEvasive/asLongAs/theyRemainWithin"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWhoLeave": {
+        "title": "Creatures who leave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWhoLeave"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWhoLeave/theArea": {
+        "title": "The area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWhoLeave/theArea"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/creaturesWhoLeave/theArea/freeToSpeak": {
+        "title": "Free to speak",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/creaturesWhoLeave/theArea/freeToSpeak"
+      },
+      "effects.spellEffectsBySpellId/zone-of-truth/zone-of-truth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/duration"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",

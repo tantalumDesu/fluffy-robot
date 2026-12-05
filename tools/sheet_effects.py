@@ -7800,6 +7800,240 @@ def catalogs(spells, feats, skills):
       'noHitPointLimit': {'onceTriggered': {'simplyRemainsActive': '10 minutes per '
                                                                    'caster level'}},
       'source': {'file': 'SPELLBOOK.txt', 'heading': 'Symbol of Persuasion'}}], duration=False)
+
+    spell('animal-messenger',
+    [{'operation': 'animal-errand',
+      'applicationMode': 'adjudicate',
+      'compels': {'aTinyAnimal': {'toGoTo': {'aSpotYouDesignate': True},
+                                  'cannotBe': {'tamedOrTrainedBySomeoneElse': {'including': ['familiars',
+                                                                                             'animal '
+                                                                                             'companions']}}}},
+      'luring': {'using': {'foodDesirableToTheAnimal': {'asALure': True}},
+                 'itAdvances': {'andAwaits': {'yourBidding': True}}},
+      'directions': {'mentallyImpress': {'aCertainPlace': {'wellKnownToYou': True},
+                                         'orAnObviousLandmark': True},
+                     'mustBeSimple': {'because': {'theAnimalDependsOn': {'yourKnowledge': True},
+                                                  'cantFind': {'aDestination': {'onItsOwn': True}}}}},
+      'carrying': {'youCanAttach': {'someSmallItemOrNote': True},
+                   'itWaits': {'atTheDesignatedLocation': {'until': {'theDuration': {'expires': True}}},
+                               'whereupon': {'resumes': {'itsNormalActivities': True}}},
+                   'duringWaiting': {'allowsOthers': {'toApproach': {'andRemove': {'anyScrollOrToken': {'itCarries': True}}}}},
+                   'recipientGains': {'noSpecialAbility': {'toCommunicate': {'withTheAnimal': True},
+                                                           'orRead': {'anyAttachedMessage': True}}}},
+      'material': 'a morsel of food the animal likes',
+      'targetRange': 'One Tiny animal',
+      'spellResistance': True,
+      'savingThrowSeeTextNote': 'see text: the registry lists no save; the prose '
+                                'states none',
+      'durationNote': None,
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Animal Messenger'}}])
+    spell('calm-animals',
+    [{'operation': 'calming',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'savingThrowSeeTextNote': 'see text: dire animals and animals trained to attack '
+                                'or guard get a saving throw; other animals are not '
+                                'allowed one',
+      'spellResistance': True,
+      'soothesAndQuiets': {'animals': {'renderingThem': {'docile': True,
+                                                         'harmless': True}}},
+      'onlyOrdinaryAnimals': {'intelligenceScoresOf': [1, 2]},
+      'subjects': {'allSameKind': True, 'withinFtOfEachOther': 30},
+      'maxHitDiceAffected': {'dice': '2d4', 'plusCasterLevel': True},
+      'saveAllowedOnlyFor': ['dire animals', 'animals trained to attack or guard'],
+      'affectedCreatures': {'remainWhereTheyAre': True,
+                            'doNot': {'attack': True, 'flee': True},
+                            'notHelpless': True,
+                            'defendThemselves': {'normally': {'ifAttacked': True}}},
+      'anyThreat': {'breaksTheSpell': {'onTheThreatenedCreatures': True}},
+      'targetRange': 'Animals within 30 ft. of each other',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Calm Animals'}}])
+    spell('calm-emotions',
+    [{'operation': 'calming',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'calms': {'agitatedCreatures': True},
+      'youHave': {'noControl': {'overTheAffectedCreatures': True}},
+      'canStop': {'ragingCreatures': {'fromFighting': True},
+                  'joyousOnes': {'fromReveling': True}},
+      'affectedCreatures': {'cannotTake': {'violentActions': {'althoughThey': {'canDefendThemselves': True}}},
+                            'cannotDo': {'anythingDestructive': True}},
+      'aggressiveActionAgainstOrDamageDealtTo': {'aCalmedCreature': {'immediatelyBreaksTheSpell': {'onAllCalmedCreatures': True}}},
+      'automaticallySuppresses': {'butDoesNotDispel': True,
+                                  'moraleBonusesGrantedBy': ['bless',
+                                                             'good hope',
+                                                             'rage'],
+                                  'negating': ["a bard's ability to inspire courage",
+                                               "a barbarian's rage ability"],
+                                  'fearEffects': True,
+                                  'removes': {'theConfusedCondition': {'fromAllTargets': True}}},
+      'whileTheSpellLasts': {'aSuppressedSpellOrEffect': {'hasNoEffect': True}},
+      'whenTheSpellEnds': {'theOriginalSpellOrEffect': {'takesHoldAgain': True,
+                                                        'provided': {'itsDuration': {'hasNotExpired': True}}}},
+      'targetRange': 'Creatures in a 20-ft.-radius spread',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Calm Emotions'}}])
+    spell('command',
+    [{'operation': 'verbal-command',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'verbalOnly': True,
+      'youGive': {'theSubject': {'aSingleCommand': {'whichItObeys': {'toTheBestOfItsAbility': {'atItsEarliestOpportunity': True}}}}},
+      'youMaySelectFrom': [{'approach': 'On its turn, the subject moves toward you as '
+                                        'quickly and directly as possible for 1 round; '
+                                        'it may do nothing but move during its turn '
+                                        'and provokes attacks of opportunity for this '
+                                        'movement as normal.'},
+                           {'drop': 'On its turn, the subject drops whatever it is '
+                                    "holding and can't pick up any dropped item until "
+                                    'its next turn.'},
+                           {'fall': 'On its turn, the subject falls to the ground and '
+                                    'remains prone for 1 round; it may act normally '
+                                    'while prone but takes any appropriate penalties.'},
+                           {'flee': 'On its turn, the subject moves away from you as '
+                                    'quickly as possible for 1 round; it may do '
+                                    'nothing but move during its turn and provokes '
+                                    'attacks of opportunity for this movement as '
+                                    'normal.'},
+                           {'halt': 'The subject stands in place for 1 round; it may '
+                                    'not take any actions but is not considered '
+                                    'helpless.'}],
+      'ifTheSubjectCantCarryOut': {'yourCommand': {'onItsNextTurn': {'theSpellAutomaticallyFails': True}}},
+      'targetRange': 'One living creature',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Command'}}])
+    spell('command-greater',
+    [{'operation': 'verbal-command',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'verbalOnly': True,
+      'youGive': {'theSubject': {'aSingleCommand': {'whichItObeys': {'toTheBestOfItsAbility': {'atItsEarliestOpportunity': True}}}}},
+      'youMaySelectFrom': [{'approach': 'On its turn, the subject moves toward you as '
+                                        'quickly and directly as possible for 1 round; '
+                                        'it may do nothing but move during its turn '
+                                        'and provokes attacks of opportunity for this '
+                                        'movement as normal.'},
+                           {'drop': 'On its turn, the subject drops whatever it is '
+                                    "holding and can't pick up any dropped item until "
+                                    'its next turn.'},
+                           {'fall': 'On its turn, the subject falls to the ground and '
+                                    'remains prone for 1 round; it may act normally '
+                                    'while prone but takes any appropriate penalties.'},
+                           {'flee': 'On its turn, the subject moves away from you as '
+                                    'quickly as possible for 1 round; it may do '
+                                    'nothing but move during its turn and provokes '
+                                    'attacks of opportunity for this movement as '
+                                    'normal.'},
+                           {'halt': 'The subject stands in place for 1 round; it may '
+                                    'not take any actions but is not considered '
+                                    'helpless.'}],
+      'ifTheSubjectCantCarryOut': {'yourCommand': {'onItsNextTurn': {'theSpellAutomaticallyFails': True}}},
+      'affectsUpTo': {'creaturesPerLevel': 1},
+      'theActivities': {'continue': {'beyond1Round': True}},
+      'repeatedSaves': {'atTheStartOf': {'eachCommandedCreaturesAction': {'afterTheFirst': True}},
+                        'anotherWillSave': {'toAttemptToBreakFree': {'fromTheSpell': True}}},
+      'eachCreature': {'mustReceive': {'theSameCommand': True}},
+      'targetRange': 'One creature/level, no two of which can be more than 30 ft. '
+                     'apart',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Command, Greater'}}])
+    spell('deep-slumber',
+    [{'operation': 'condition-delivery',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'hitDicePool': 10,
+      'poolAllocation': 'fewest-first-closest-first-wasted-remainder',
+      'unlikeSleep': {'affectsHd': 10},
+      'excludesCreatureTypes': ['construct', 'undead'],
+      'refusesWhenActive': ['unconscious'],
+      'wakeOnDamage': True,
+      'wakeByStandardAction': True,
+      'wakeNote': 'Slapping or wounding awakens an affected creature, but normal noise '
+                  'does not; awakening a creature is a standard action (an application '
+                  'of the aid another action).',
+      'targetNote': 'Sleeping creatures are helpless.',
+      'material': 'a pinch of fine sand, rose petals, or a live cricket',
+      'targetRange': 'One or more living creatures within a 10-ft.-radius burst',
+      'outcomes': {'failed': {'conditionId': 'helpless', 'permanent': True}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Deep Slumber'}}])
+    spell('dominate-animal',
+    [{'operation': 'mental-domination',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'directsWith': {'simpleCommands': ['Attack', 'Run', 'Fetch']},
+      'ignoredCommands': {'suicidalOrSelfDestructive': {'including': {'anOrderToAttack': {'aCreatureTwoOrMoreSizeCategoriesLarger': {'thanTheDominatedAnimal': True}}}},
+                          'areSimply': {'ignored': True}},
+      'establishes': {'aMentalLink': {'betweenYouAndTheSubject': True}},
+      'theAnimal': {'canBeDirected': {'bySilentMentalCommand': {'asLongAs': {'itRemainsInRange': True}}},
+                    'youNeedNotSee': {'it': {'toControl': {'it': True}}},
+                    'youDoNotReceive': {'directSensoryInput': True},
+                    'butYouKnow': {'whatItIsExperiencing': True},
+                    'yourIntelligenceDirects': {'it': {'soItMay': {'undertakeActions': {'normallyBeyond': {'itsOwnComprehension': True}}}}}},
+      'exclusiveConcentration': {'onlyWhen': {'directing': {'somethingItNormallyCouldntDo': True}}},
+      'changingInstructionsOrNewCommand': {'equivalentTo': 'redirecting a spell',
+                                           'actionCost': 'move action'},
+      'targetRange': 'One animal',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Dominate Animal'}}])
+    spell('hold-animal',
+    [{'operation': 'condition-delivery',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'dismissible': True,
+      'spellResistance': True,
+      'affectsCreatureTypes': ['animal'],
+      'unlikeHoldPerson': {'affects': 'an animal instead of a humanoid'},
+      'escapeSave': {'onOwnTurn': 'each-round',
+                     'actionCost': 'full-round',
+                     'doesNotProvoke': True},
+      'arcaneMaterial': 'a small, straight piece of iron',
+      'targetRange': 'One animal',
+      'targetNote': 'A winged creature who is paralyzed cannot flap its wings and '
+                    'falls; a swimmer can’t swim and may drown.',
+      'outcomes': {'failed': {'conditionId': 'paralyzed',
+                              'durationRoundsPerCasterLevel': 1}},
+      'savingThrowSeeTextNote': 'see text: each round on its turn the subject may '
+                                'attempt a new saving throw to end the effect',
+      'durationNote': "kind=manual '1 round/level (D); see text': dismissible, "
+                      'paralysis persists round-by-round with the per-turn escape save',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Hold Animal'}}], duration=False)
+    spell('lullaby',
+    [{'operation': 'drowsiness',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'anyCreatureWithinTheArea': {'thatFails': {'aWillSave': {'becomes': {'drowsyAndInattentive': True,
+                                                                           'takingAPenalty': {'on': {'listenAndSpotChecks': -5,
+                                                                                                     'willSavesAgainstSleepEffects': -2}}}}}},
+      'penaltiesLast': {'while': {'theLullabyIsInEffect': True}},
+      'lastsFor': {'asLongAs': {'theCasterConcentrates': True},
+                   'plusUpTo': {'roundsPerCasterLevel': 1, 'thereafter': True}},
+      'targetRange': 'Living creatures within a 10-ft.-radius burst',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Lullaby'}}])
+    spell('zone-of-truth',
+    [{'operation': 'truth-zone',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'creaturesWithin': {'theEmanationArea': {'orThoseWhoEnter': {'cantSpeak': {'anyDeliberateAndIntentionalLies': True}}}},
+      'eachPotentiallyAffectedCreature': {'allowedASave': {'when': {'theSpellIsCast': True,
+                                                                    'orWhenFirstEntering': {'theEmanationArea': True}}}},
+      'affectedCreatures': {'areAware': {'ofThisEnchantment': True},
+                            'mayAvoidAnswering': {'questionsToWhichTheyWouldNormallyRespondWithALie': True},
+                            'orBeEvasive': {'asLongAs': {'theyRemainWithin': {'theBoundariesOfTheTruth': True}}}},
+      'creaturesWhoLeave': {'theArea': {'freeToSpeak': {'asTheyChoose': True}}},
+      'targetRange': '20-ft.-radius emanation',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Zone of Truth'}}])
     spell('control-undead', [dict(
         operation='undead-control', applicationMode='adjudicate',
         commandBy=dict(voice=True),

@@ -1184,3 +1184,13 @@ material, save type, source) — the strongest shared-prose fidelity guarantee s
 pattern for the three remaining Compulsion symbols in the closing slice. The JSON-splice ran
 first try. `tools/test_enchantment_charm.py` (11 tests, 1 first-run fix: an assertion on a
 nested dict literal instead of its boolean leaf). Suite 1697 OK. Gate 0.
+
+## Enchantment slice 2: the Compulsion opener (2026-12-05)
+
+Ten spells (Enchantment 15/31). Row shapes reused from baked precedents: deep slumber on
+sleep's condition-delivery shape (hitDicePool 10), hold animal on hold-person's shape
+(escapeSave machinery), the command pair sharing the five-command choices list. New ops:
+animal-errand, calming (×2), verbal-command (×2), mental-domination, drowsiness, truth-zone.
+Calm emotions and lullaby carry registry concentration durations (dismissible auto-added).
+JSON-splice first try. `tools/test_enchantment_compulsion_opener.py` (11 tests, 1 first-run
+fix: the recurring multi-line subscript-chain split). Suite 1710 OK. Gate 0.
