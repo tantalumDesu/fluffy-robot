@@ -2771,3 +2771,29 @@ given unambiguous identification, no level loss at all, elementals and outsiders
 gp — the trio's material costs pinned at 5,000/10,000/25,000 with the true-resurrection price
 verified against d20srd.org). The Conjuration frontier is now exactly the Teleportation family (10)
 plus the three deliberate Summoning stays.
+
+#### The Conjuration (Teleportation) family closes — the school is complete (2026-12-05)
+
+The teleport row's d% familiarity table and the carried-objects/willing-creature party rules moved
+into shared helpers (`_teleport_familiarity_table`, `_teleport_party_rules`) that the whole family
+now reuses. Greater teleport overrides the base machinery: no range limit, no off-target chance, an
+unseen destination requires a reliable description, and insufficient or misleading information
+deposits the caster back where they started. Teleport object moves an object (never creatures or
+magical forces) on the same d% table with the Ethereal-Plane option — the origin point stays faintly
+magical until the item is retrieved, and a targeted dispel magic brings it back. Dimension door
+trades the table for an exact arrival with the three-step shunt ladder (1d6 and 100 feet, +2d6 and
+1,000 feet, +4d6 and the spell fails). The fixtures and banishments are their own operations:
+teleportation circle (a nearly-invisible 5-foot circle teleporting as greater teleport to a fixed
+destination, the rogue-only Search/Disable Device DC 34 trap rules, permanency with the 10-minute
+re-arm), plane shift (up to eight willing hand-linkers, the 5d%-mile arrival scatter,
+instantaneous-then-ends), refuge (the willingly-given escape token broken with its command word, or
+the altered casting that pulls the caster to within 10 feet of the possessor with no choice to
+refuse), transport via plants and tree stride (the druids' plant network — same-kind living plants,
+the five-band transport-range table, one entry per caster level, the slain-if-the-tree-falls rule),
+word of recall (the sanctuary designated at preparation, arriving in its 10-by-10 area, the
+possession-blocking Will save), and maze (the DC 20 Intelligence escape each round, the 10-minute
+expiry, teleport and dimension door useless but plane shift an exit, minotaurs immune). Tree
+stride's unstated saving throw and spell resistance are recorded as a source note (review), not
+invented. **The Conjuration school is complete**: every spell typed except Drawmij's instant
+summons, Leomund's secret chest, and trap the soul, whose recorded stay reasons are unchanged. The
+spell-typing frontier moves to the school of the user's choosing.

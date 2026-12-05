@@ -374,29 +374,16 @@ class CreationSchoolAccountingTest(unittest.TestCase):
             and 'Creation' in s['schoolFull'] and 'Calling' not in s['schoolFull'])
         self.assertEqual(untyped, [])
 
-    def test_the_remaining_conjuration_frontier_is_exactly_accounted(self):
-        # The Healing family closed in its own slice; what remains is the
-        # Teleportation family plus the three deliberate Summoning stays.
+    def test_the_conjuration_school_is_closed_except_the_recorded_stays(self):
+        # Every family has since closed: Creation here, Calling, Summoning
+        # (minus the three deliberate stays), Healing, and Teleportation.
+        # The school's only untyped spells remain the three Summoning stays
+        # whose reasons CANON-AUDIT.md records.
         untyped = sorted(
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Conjuration' in s['schoolFull'])
-        self.assertEqual(untyped, [
-            'dimension-door', 'drawmijs-instant-summons', 'leomunds-secret-chest',
-            'maze', 'plane-shift', 'refuge', 'teleport-greater', 'teleport-object',
-            'teleportation-circle', 'transport-via-plants', 'trap-the-soul',
-            'tree-stride', 'word-of-recall'])
-
-    def test_the_remaining_frontier_by_family(self):
-        untyped = [s for s in CORE['magic']['spells']
-                   if s['id'] not in EFFECTS and s.get('schoolFull')
-                   and 'Conjuration' in s['schoolFull']]
-        healing = [s for s in untyped if 'Healing' in s['schoolFull']]
-        teleport = [s for s in untyped if 'Teleportation' in s['schoolFull']]
-        summoning = [s for s in untyped if 'Summoning' in s['schoolFull']]
-        self.assertEqual((len(healing), len(teleport), len(summoning)),
-                         (0, 10, 3))
-        self.assertEqual(sorted(s['id'] for s in summoning),
+        self.assertEqual(untyped,
                          ['drawmijs-instant-summons', 'leomunds-secret-chest',
                           'trap-the-soul'])
 

@@ -881,3 +881,18 @@ true-resurrection price verified against d20srd.org (a false alarm mid-slice: th
 correct — the probe had matched resurrection's 10,000 line instead). The Creation-slice accounting
 test updated to the new frontier: Teleportation (10) + the three Summoning stays.
 `tools/test_healing_spells.py` (17 tests). Suite 1374 OK. Gate 0 diffs.
+
+## Teleportation family closes: the Conjuration school is complete (2026-12-05)
+
+The teleport row's d% table and party rules extracted into shared helpers; greater teleport,
+teleport object, and dimension door typed as `teleport-travel` tiers overriding them (no range/no
+off-target with the reliable-description rule; object-only with the Ethereal retrieval point; the
+exact-arrival shunt ladder 1d6/100 ft → +2d6/1,000 ft → +4d6 and fail). Teleportation circle, plane
+shift, refuge, transport via plants, tree stride, word of recall, and maze typed as their own
+operations — the circle's trap DC 34 and permanency re-arm, the 5d%-mile plane-shift scatter, the
+broken-item refuge token and its altered casting, the plant network's range table and
+slain-if-the-tree-falls rule, the sanctuary's 10-by-10 arrival area, and maze's DC 20 Intelligence
+escape with the 10-minute expiry. Tree stride's unstated save/SR recorded as a source note. The
+Creation-slice accounting test retired in favor of the final school accounting: Conjuration's only
+untyped spells are the three deliberate Summoning stays. The spell-typing frontier now moves beyond
+Conjuration. `tools/test_teleportation_spells.py` (18 tests). Suite 1387 OK. Gate 0 diffs.

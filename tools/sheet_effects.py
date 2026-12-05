@@ -395,6 +395,31 @@ def _raise_dead_machinery():
         material='diamonds worth a total of at least 5,000 gp')
 
 
+
+def _teleport_familiarity_table():
+    """The d% arrival table of the teleport family (false destination
+    rolls 1d20+80). Canon: SPELLBOOK.txt."""
+    return dict(
+        veryFamiliar=dict(onTarget='01-97', offTarget='98-99', similarArea='100', mishap='\u2014'),
+        studiedCarefully=dict(onTarget='01-94', offTarget='95-97', similarArea='98-99',
+                              mishap='100'),
+        seenCasually=dict(onTarget='01-88', offTarget='89-94', similarArea='95-98',
+                          mishap='99-100'),
+        viewedOnce=dict(onTarget='01-76', offTarget='77-88', similarArea='89-96',
+                        mishap='97-100'),
+        falseDestination=dict(onTarget='\u2014', offTarget='\u2014', similarArea='81-92',
+                              mishap='93-100'))
+
+
+def _teleport_party_rules():
+    """The carried-objects and willing-creature limits the teleport family
+    spells share. Canon: SPELLBOOK.txt."""
+    return dict(
+        carriedObjectsLimit='caster-maximum-load',
+        willingCreaturesPerThreeCasterLevels=1, largeCountsAsTwoMedium=True,
+        hugeCountsAsTwoLarge=True, contactRequired=True)
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -2256,6 +2281,141 @@ def catalogs(spells, feats, skills):
         cannotResurrect=['died of old age', 'constructs', 'undead creatures'],
         material='a sprinkle of holy water and diamonds worth a total of at least '
                  '25,000 gp')], duration=False)
+    # The Conjuration (Teleportation) family closes the school. The shared
+    # d% table and party rules live in the helpers the teleport row already
+    # uses; the tiers override them. Canon: SPELLBOOK.txt.
+    spell('teleport-greater', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        noRangeLimit=True, noOffTargetArrival=True, interplanarTravel=False,
+        unseenDestination='must have at least a reliable description of the place',
+        insufficientOrMisleadingInformation='you disappear and simply reappear in '
+                                            'your original location',
+        attendedObjectsGetSavesAndSpellResistance=True,
+        familiarityTable=_teleport_familiarity_table(),
+        **_teleport_party_rules())], duration=False)
+    spell('teleport-object', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        teleportsAnObjectNotYou=dict(creaturesAndMagicalForcesCannotBeTeleported=True),
+        distanceMilesPerCasterLevel=100, interplanarTravel=False,
+        attendedObjectsGetSavesAndSpellResistance=True,
+        familiarityTable=_teleport_familiarity_table(),
+        falseDestinationRoll='1d20+80', mishapDamageDice='1d10',
+        mishapReroll='1d20+80',
+        etherealOption=dict(sendToFaintlyMagicalPoint=True,
+                            originStaysFaintlyMagicalUntilRetrieved=True,
+                            targetedDispelMagicBringsTheItemBack=True))], duration=False)
+    spell('dimension-door', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        anySpotWithinRange=True, alwaysArrivesExactlyWhereDesired=True,
+        arrivalByVisualizationOrStatedDirection=True,
+        noOtherActionsUntilYourNextTurn=True,
+        **_teleport_party_rules(),
+        occupiedArrivalLadder=[
+            dict(step='a solid body occupies the arrival spot',
+                 damage='1d6 to each traveling creature',
+                 shunt='a random open space on a suitable surface within 100 feet'),
+            dict(step='no free space within 100 feet',
+                 damage='an additional 2d6',
+                 shunt='a free space within 1,000 feet'),
+            dict(step='no free space within 1,000 feet',
+                 damage='an additional 4d6',
+                 shunt='the spell simply fails')])])
+    spell('teleportation-circle', [dict(
+        operation='teleportation-circle', applicationMode='adjudicate',
+        radiusFt=5, teleportsAs='greater teleport',
+        anyCreatureStandingOnItIsTeleported=True,
+        destinationFixedOnceDesignated=True,
+        fails=dict(intoASolidObject=True,
+                   toAnUnfamiliarPlaceWithNoClearDescription=True,
+                   toAnotherPlane=True),
+        nearlyImpossibleToNoticeMarkItToPreventAccidentalActivation=True,
+        permanency=dict(disabledPermanentInactiveForMinutes=10,
+                        thenTriggersAgainAsNormal=True),
+        trap=dict(rogueOnlySearchAndDisableDevice=True,
+                  dc='25 + spell level (34 for teleportation circle)'),
+        material='amber dust to cover the area of the circle (cost 1,000 gp)')])
+    spell('plane-shift', [dict(
+        operation='plane-shift', applicationMode='adjudicate',
+        upToEightWillingCreaturesJoiningHands=True,
+        arrivalPrecision='nigh impossible; from the Material Plane you appear 5d% '
+                         'miles (5 to 500 miles) from your intended destination',
+        instantaneousThenEnds='the creatures need to find other means if they are '
+                              'to travel back',
+        focus='a small, forked metal rod whose size and metal type dictate the '
+              'destination plane',
+        saveType='will', saveMode='negates', spellResistance=True)])
+    spell('refuge', [dict(
+        operation='refuge', applicationMode='adjudicate',
+        item='a specially prepared object (construction requires gems worth 1,500 gp)',
+        givenWillinglyWithACommandWord=True,
+        discharge=dict(action='speak the command word while rending or breaking the '
+                             'item (a standard action)',
+                       effect='the possessor and all worn and carried objects (maximum '
+                              'heavy load) are instantly transported across any '
+                              'distance within the same plane to your abode',
+                       noOtherCreaturesAffected='aside from a familiar touching the '
+                                                'subject'),
+        alteredCasting=dict(youAreTransportedToWithinFtOfThePossessor=10,
+                            generalIdeaOfThePossessorsLocationAndSituation=True,
+                            onceAlteredYouHaveNoChoiceWhetherToBeTransported=True))])
+    spell('transport-via-plants', [dict(
+        operation='transport-via-plants', applicationMode='adjudicate',
+        entryPlant=dict(normalMediumOrLargerPlant=True, mustBeAlive=True),
+        destinationPlant=dict(sameKind=True, mustBeAlive=True,
+                              needNotBeFamiliar=True,
+                              ifUncertainDesignateDirectionAndDistance='the spell moves '
+                              'you as close as possible to the desired location',
+                              notLiving='the spell fails and you are ejected from the '
+                                        'entry plant'),
+        passesAnyDistanceInASingleRound=True,
+        **_teleport_party_rules(),
+        cannotTravelThroughPlantCreatures=True,
+        destructionOfAnOccupiedPlant='slays you and any creatures you brought along '
+                                     'and ejects the bodies and all carried objects '
+                                     'from the tree')])
+    spell('tree-stride', [dict(
+        operation='tree-stride', applicationMode='adjudicate',
+        trees=dict(sameKind=True, mustBeLiving=True,
+                   girthAtLeastEqualYours=True),
+        knowAllSameKindTreesWithinTransportRange=True,
+        transportRangeTable=[
+            dict(kind='oak, ash, yew', rangeFt=3000),
+            dict(kind='elm, linden', rangeFt=2000),
+            dict(kind='other deciduous', rangeFt=1500),
+            dict(kind='any coniferous', rangeFt=1000),
+            dict(kind='all other trees', rangeFt=500)],
+        maxEntries='one per caster level (passing from one tree to another counts as '
+                   'moving into one tree)',
+        eachTransportIsAFullRoundAction=True,
+        spellEndsWhenTheDurationExpiresOrYouExitATree=True,
+        mayRemainConcealedButAreForcedOutWhenTheSpellEnds=True,
+        treeChoppedDownOrBurned='you are slain if you do not exit before the process '
+                                'is complete',
+        sourceNote='saving throw and spell resistance are unstated in the source '
+                   '(review)')],
+        duration={'unit': 'hour', 'perCasterLevel': 1})
+    spell('word-of-recall', [dict(
+        operation='teleport-travel', applicationMode='adjudicate',
+        sanctuary=dict(designatedWhenTheSpellIsPrepared=True,
+                       mustBeAVeryFamiliarPlace=True,
+                       arrivalAreaNoLargerThanFt='10 by 10'),
+        anyDistanceWithinAPlaneButNotBetweenPlanes=True,
+        exceedingTheLimitsCausesTheSpellToFail=True,
+        unwillingCreaturesCantBeTeleported=True,
+        aCreaturesWillSaveOrSpellResistancePreventsItsPossessionsBeingTeleported=True,
+        unattendedNonmagicalObjectsReceiveNoSavingThrow=True,
+        **_teleport_party_rules())])
+    spell('maze', [dict(
+        operation='maze', applicationMode='adjudicate',
+        banishesTheSubjectInto='an extradimensional labyrinth of force planes',
+        escape=dict(checkDc=20, ability='intelligence',
+                    eachRoundOnItsTurn=True, action='full-round'),
+        mazeDisappearsAfterMinutes=10,
+        reappearsWhereItHadBeen=dict(
+            nearestOpenSpaceIfFilled=True,
+            teleportAndDimensionDoorDoNotHelp=True,
+            planeShiftAllowsExitToTheDesignatedPlane=True),
+        minotaursAreNotAffected=True, spellResistance=True)], duration=False)
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor
@@ -2425,20 +2585,9 @@ def catalogs(spells, feats, skills):
     spell('teleport', [dict(
         operation='teleport-travel', applicationMode='adjudicate',
         distanceMilesPerCasterLevel=100, interplanarTravel=False,
-        carriedObjectsLimit='caster-maximum-load',
-        willingCreaturesPerThreeCasterLevels=1, largeCountsAsTwoMedium=True,
-        hugeCountsAsTwoLarge=True, contactRequired=True,
+        **_teleport_party_rules(),
         attendedObjectsGetSavesAndSpellResistance=True,
-        familiarityTable=dict(
-            veryFamiliar=dict(onTarget='01-97', offTarget='98-99', similarArea='100', mishap='—'),
-            studiedCarefully=dict(onTarget='01-94', offTarget='95-97', similarArea='98-99',
-                                  mishap='100'),
-            seenCasually=dict(onTarget='01-88', offTarget='89-94', similarArea='95-98',
-                              mishap='99-100'),
-            viewedOnce=dict(onTarget='01-76', offTarget='77-88', similarArea='89-96',
-                            mishap='97-100'),
-            falseDestination=dict(onTarget='—', offTarget='—', similarArea='81-92',
-                                  mishap='93-100')),
+        familiarityTable=_teleport_familiarity_table(),
         falseDestinationRoll='1d20+80', mishapDamageDice='1d10',
         mishapReroll='1d20+80')])
 

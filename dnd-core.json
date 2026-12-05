@@ -182957,6 +182957,400 @@
           }
         }
       ],
+      "teleport-greater": [
+        {
+          "operation": "teleport-travel",
+          "applicationMode": "adjudicate",
+          "noRangeLimit": true,
+          "noOffTargetArrival": true,
+          "interplanarTravel": false,
+          "unseenDestination": "must have at least a reliable description of the place",
+          "insufficientOrMisleadingInformation": "you disappear and simply reappear in your original location",
+          "attendedObjectsGetSavesAndSpellResistance": true,
+          "familiarityTable": {
+            "veryFamiliar": {
+              "onTarget": "01-97",
+              "offTarget": "98-99",
+              "similarArea": "100",
+              "mishap": "—"
+            },
+            "studiedCarefully": {
+              "onTarget": "01-94",
+              "offTarget": "95-97",
+              "similarArea": "98-99",
+              "mishap": "100"
+            },
+            "seenCasually": {
+              "onTarget": "01-88",
+              "offTarget": "89-94",
+              "similarArea": "95-98",
+              "mishap": "99-100"
+            },
+            "viewedOnce": {
+              "onTarget": "01-76",
+              "offTarget": "77-88",
+              "similarArea": "89-96",
+              "mishap": "97-100"
+            },
+            "falseDestination": {
+              "onTarget": "—",
+              "offTarget": "—",
+              "similarArea": "81-92",
+              "mishap": "93-100"
+            }
+          },
+          "carriedObjectsLimit": "caster-maximum-load",
+          "willingCreaturesPerThreeCasterLevels": 1,
+          "largeCountsAsTwoMedium": true,
+          "hugeCountsAsTwoLarge": true,
+          "contactRequired": true,
+          "id": "teleport-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Teleport, Greater"
+          }
+        }
+      ],
+      "teleport-object": [
+        {
+          "operation": "teleport-travel",
+          "applicationMode": "adjudicate",
+          "teleportsAnObjectNotYou": {
+            "creaturesAndMagicalForcesCannotBeTeleported": true
+          },
+          "distanceMilesPerCasterLevel": 100,
+          "interplanarTravel": false,
+          "attendedObjectsGetSavesAndSpellResistance": true,
+          "familiarityTable": {
+            "veryFamiliar": {
+              "onTarget": "01-97",
+              "offTarget": "98-99",
+              "similarArea": "100",
+              "mishap": "—"
+            },
+            "studiedCarefully": {
+              "onTarget": "01-94",
+              "offTarget": "95-97",
+              "similarArea": "98-99",
+              "mishap": "100"
+            },
+            "seenCasually": {
+              "onTarget": "01-88",
+              "offTarget": "89-94",
+              "similarArea": "95-98",
+              "mishap": "99-100"
+            },
+            "viewedOnce": {
+              "onTarget": "01-76",
+              "offTarget": "77-88",
+              "similarArea": "89-96",
+              "mishap": "97-100"
+            },
+            "falseDestination": {
+              "onTarget": "—",
+              "offTarget": "—",
+              "similarArea": "81-92",
+              "mishap": "93-100"
+            }
+          },
+          "falseDestinationRoll": "1d20+80",
+          "mishapDamageDice": "1d10",
+          "mishapReroll": "1d20+80",
+          "etherealOption": {
+            "sendToFaintlyMagicalPoint": true,
+            "originStaysFaintlyMagicalUntilRetrieved": true,
+            "targetedDispelMagicBringsTheItemBack": true
+          },
+          "id": "teleport-object:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Teleport Object"
+          }
+        }
+      ],
+      "dimension-door": [
+        {
+          "operation": "teleport-travel",
+          "applicationMode": "adjudicate",
+          "anySpotWithinRange": true,
+          "alwaysArrivesExactlyWhereDesired": true,
+          "arrivalByVisualizationOrStatedDirection": true,
+          "noOtherActionsUntilYourNextTurn": true,
+          "carriedObjectsLimit": "caster-maximum-load",
+          "willingCreaturesPerThreeCasterLevels": 1,
+          "largeCountsAsTwoMedium": true,
+          "hugeCountsAsTwoLarge": true,
+          "contactRequired": true,
+          "occupiedArrivalLadder": [
+            {
+              "step": "a solid body occupies the arrival spot",
+              "damage": "1d6 to each traveling creature",
+              "shunt": "a random open space on a suitable surface within 100 feet"
+            },
+            {
+              "step": "no free space within 100 feet",
+              "damage": "an additional 2d6",
+              "shunt": "a free space within 1,000 feet"
+            },
+            {
+              "step": "no free space within 1,000 feet",
+              "damage": "an additional 4d6",
+              "shunt": "the spell simply fails"
+            }
+          ],
+          "id": "dimension-door:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dimension Door"
+          }
+        }
+      ],
+      "teleportation-circle": [
+        {
+          "operation": "teleportation-circle",
+          "applicationMode": "adjudicate",
+          "radiusFt": 5,
+          "teleportsAs": "greater teleport",
+          "anyCreatureStandingOnItIsTeleported": true,
+          "destinationFixedOnceDesignated": true,
+          "fails": {
+            "intoASolidObject": true,
+            "toAnUnfamiliarPlaceWithNoClearDescription": true,
+            "toAnotherPlane": true
+          },
+          "nearlyImpossibleToNoticeMarkItToPreventAccidentalActivation": true,
+          "permanency": {
+            "disabledPermanentInactiveForMinutes": 10,
+            "thenTriggersAgainAsNormal": true
+          },
+          "trap": {
+            "rogueOnlySearchAndDisableDevice": true,
+            "dc": "25 + spell level (34 for teleportation circle)"
+          },
+          "material": "amber dust to cover the area of the circle (cost 1,000 gp)",
+          "id": "teleportation-circle:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Teleportation Circle"
+          }
+        }
+      ],
+      "plane-shift": [
+        {
+          "operation": "plane-shift",
+          "applicationMode": "adjudicate",
+          "upToEightWillingCreaturesJoiningHands": true,
+          "arrivalPrecision": "nigh impossible; from the Material Plane you appear 5d% miles (5 to 500 miles) from your intended destination",
+          "instantaneousThenEnds": "the creatures need to find other means if they are to travel back",
+          "focus": "a small, forked metal rod whose size and metal type dictate the destination plane",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "plane-shift:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Plane Shift"
+          }
+        }
+      ],
+      "refuge": [
+        {
+          "operation": "refuge",
+          "applicationMode": "adjudicate",
+          "item": "a specially prepared object (construction requires gems worth 1,500 gp)",
+          "givenWillinglyWithACommandWord": true,
+          "discharge": {
+            "action": "speak the command word while rending or breaking the item (a standard action)",
+            "effect": "the possessor and all worn and carried objects (maximum heavy load) are instantly transported across any distance within the same plane to your abode",
+            "noOtherCreaturesAffected": "aside from a familiar touching the subject"
+          },
+          "alteredCasting": {
+            "youAreTransportedToWithinFtOfThePossessor": 10,
+            "generalIdeaOfThePossessorsLocationAndSituation": true,
+            "onceAlteredYouHaveNoChoiceWhetherToBeTransported": true
+          },
+          "id": "refuge:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Refuge"
+          }
+        }
+      ],
+      "transport-via-plants": [
+        {
+          "operation": "transport-via-plants",
+          "applicationMode": "adjudicate",
+          "entryPlant": {
+            "normalMediumOrLargerPlant": true,
+            "mustBeAlive": true
+          },
+          "destinationPlant": {
+            "sameKind": true,
+            "mustBeAlive": true,
+            "needNotBeFamiliar": true,
+            "ifUncertainDesignateDirectionAndDistance": "the spell moves you as close as possible to the desired location",
+            "notLiving": "the spell fails and you are ejected from the entry plant"
+          },
+          "passesAnyDistanceInASingleRound": true,
+          "carriedObjectsLimit": "caster-maximum-load",
+          "willingCreaturesPerThreeCasterLevels": 1,
+          "largeCountsAsTwoMedium": true,
+          "hugeCountsAsTwoLarge": true,
+          "contactRequired": true,
+          "cannotTravelThroughPlantCreatures": true,
+          "destructionOfAnOccupiedPlant": "slays you and any creatures you brought along and ejects the bodies and all carried objects from the tree",
+          "id": "transport-via-plants:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "amount": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Transport via Plants"
+          }
+        }
+      ],
+      "tree-stride": [
+        {
+          "operation": "tree-stride",
+          "applicationMode": "adjudicate",
+          "trees": {
+            "sameKind": true,
+            "mustBeLiving": true,
+            "girthAtLeastEqualYours": true
+          },
+          "knowAllSameKindTreesWithinTransportRange": true,
+          "transportRangeTable": [
+            {
+              "kind": "oak, ash, yew",
+              "rangeFt": 3000
+            },
+            {
+              "kind": "elm, linden",
+              "rangeFt": 2000
+            },
+            {
+              "kind": "other deciduous",
+              "rangeFt": 1500
+            },
+            {
+              "kind": "any coniferous",
+              "rangeFt": 1000
+            },
+            {
+              "kind": "all other trees",
+              "rangeFt": 500
+            }
+          ],
+          "maxEntries": "one per caster level (passing from one tree to another counts as moving into one tree)",
+          "eachTransportIsAFullRoundAction": true,
+          "spellEndsWhenTheDurationExpiresOrYouExitATree": true,
+          "mayRemainConcealedButAreForcedOutWhenTheSpellEnds": true,
+          "treeChoppedDownOrBurned": "you are slain if you do not exit before the process is complete",
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "tree-stride:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tree Stride"
+          }
+        }
+      ],
+      "word-of-recall": [
+        {
+          "operation": "teleport-travel",
+          "applicationMode": "adjudicate",
+          "sanctuary": {
+            "designatedWhenTheSpellIsPrepared": true,
+            "mustBeAVeryFamiliarPlace": true,
+            "arrivalAreaNoLargerThanFt": "10 by 10"
+          },
+          "anyDistanceWithinAPlaneButNotBetweenPlanes": true,
+          "exceedingTheLimitsCausesTheSpellToFail": true,
+          "unwillingCreaturesCantBeTeleported": true,
+          "aCreaturesWillSaveOrSpellResistancePreventsItsPossessionsBeingTeleported": true,
+          "unattendedNonmagicalObjectsReceiveNoSavingThrow": true,
+          "carriedObjectsLimit": "caster-maximum-load",
+          "willingCreaturesPerThreeCasterLevels": 1,
+          "largeCountsAsTwoMedium": true,
+          "hugeCountsAsTwoLarge": true,
+          "contactRequired": true,
+          "id": "word-of-recall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Word of Recall"
+          }
+        }
+      ],
+      "maze": [
+        {
+          "operation": "maze",
+          "applicationMode": "adjudicate",
+          "banishesTheSubjectInto": "an extradimensional labyrinth of force planes",
+          "escape": {
+            "checkDc": 20,
+            "ability": "intelligence",
+            "eachRoundOnItsTurn": true,
+            "action": "full-round"
+          },
+          "mazeDisappearsAfterMinutes": 10,
+          "reappearsWhereItHadBeen": {
+            "nearestOpenSpaceIfFilled": true,
+            "teleportAndDimensionDoorDoNotHelp": true,
+            "planeShiftAllowsExitToTheDesignatedPlane": true
+          },
+          "minotaursAreNotAffected": true,
+          "spellResistance": true,
+          "id": "maze:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Maze"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -234982,7 +235376,7 @@
                 "line": 220
               },
               "spellId": "dimension-door",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "passwall": {
               "name": "Passwall",
@@ -235012,7 +235406,7 @@
                 "line": 223
               },
               "spellId": "teleport-greater",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "astral-projection": {
               "name": "Astral projection",
@@ -367327,6 +367721,226 @@
         "title": "Restores",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/true-resurrection/0/restores"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1": {
+        "title": "Teleport greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/teleport-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable": {
+        "title": "Familiarity table",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable/veryFamiliar": {
+        "title": "Very familiar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable/veryFamiliar"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable/studiedCarefully": {
+        "title": "Studied carefully",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable/studiedCarefully"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable/seenCasually": {
+        "title": "Seen casually",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable/seenCasually"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable/viewedOnce": {
+        "title": "Viewed once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable/viewedOnce"
+      },
+      "effects.spellEffectsBySpellId/teleport-greater/teleport-greater:1/familiarityTable/falseDestination": {
+        "title": "False destination",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-greater/0/familiarityTable/falseDestination"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1": {
+        "title": "Teleport object:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/teleport-object/0/source"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/teleportsAnObjectNotYou": {
+        "title": "Teleports an object not you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/teleportsAnObjectNotYou"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable": {
+        "title": "Familiarity table",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable/veryFamiliar": {
+        "title": "Very familiar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable/veryFamiliar"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable/studiedCarefully": {
+        "title": "Studied carefully",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable/studiedCarefully"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable/seenCasually": {
+        "title": "Seen casually",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable/seenCasually"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable/viewedOnce": {
+        "title": "Viewed once",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable/viewedOnce"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/familiarityTable/falseDestination": {
+        "title": "False destination",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/familiarityTable/falseDestination"
+      },
+      "effects.spellEffectsBySpellId/teleport-object/teleport-object:1/etherealOption": {
+        "title": "Ethereal option",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleport-object/0/etherealOption"
+      },
+      "effects.spellEffectsBySpellId/dimension-door/dimension-door:1": {
+        "title": "Dimension door:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimension-door/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dimension-door/0/source"
+      },
+      "effects.spellEffectsBySpellId/dimension-door/dimension-door:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dimension-door/0/duration"
+      },
+      "effects.spellEffectsBySpellId/teleportation-circle/teleportation-circle:1": {
+        "title": "Teleportation circle:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleportation-circle/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/teleportation-circle/0/source"
+      },
+      "effects.spellEffectsBySpellId/teleportation-circle/teleportation-circle:1/fails": {
+        "title": "Fails",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleportation-circle/0/fails"
+      },
+      "effects.spellEffectsBySpellId/teleportation-circle/teleportation-circle:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleportation-circle/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/teleportation-circle/teleportation-circle:1/trap": {
+        "title": "Trap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleportation-circle/0/trap"
+      },
+      "effects.spellEffectsBySpellId/teleportation-circle/teleportation-circle:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/teleportation-circle/0/duration"
+      },
+      "effects.spellEffectsBySpellId/plane-shift/plane-shift:1": {
+        "title": "Plane shift:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plane-shift/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/plane-shift/0/source"
+      },
+      "effects.spellEffectsBySpellId/plane-shift/plane-shift:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/plane-shift/0/duration"
+      },
+      "effects.spellEffectsBySpellId/refuge/refuge:1": {
+        "title": "Refuge:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/refuge/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/refuge/0/source"
+      },
+      "effects.spellEffectsBySpellId/refuge/refuge:1/discharge": {
+        "title": "Discharge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/refuge/0/discharge"
+      },
+      "effects.spellEffectsBySpellId/refuge/refuge:1/alteredCasting": {
+        "title": "Altered casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/refuge/0/alteredCasting"
+      },
+      "effects.spellEffectsBySpellId/refuge/refuge:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/refuge/0/duration"
+      },
+      "effects.spellEffectsBySpellId/transport-via-plants/transport-via-plants:1": {
+        "title": "Transport via plants:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transport-via-plants/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/transport-via-plants/0/source"
+      },
+      "effects.spellEffectsBySpellId/transport-via-plants/transport-via-plants:1/entryPlant": {
+        "title": "Entry plant",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transport-via-plants/0/entryPlant"
+      },
+      "effects.spellEffectsBySpellId/transport-via-plants/transport-via-plants:1/destinationPlant": {
+        "title": "Destination plant",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transport-via-plants/0/destinationPlant"
+      },
+      "effects.spellEffectsBySpellId/transport-via-plants/transport-via-plants:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/transport-via-plants/0/duration"
+      },
+      "effects.spellEffectsBySpellId/tree-stride/tree-stride:1": {
+        "title": "Tree stride:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-stride/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tree-stride/0/source"
+      },
+      "effects.spellEffectsBySpellId/tree-stride/tree-stride:1/trees": {
+        "title": "Trees",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-stride/0/trees"
+      },
+      "effects.spellEffectsBySpellId/tree-stride/tree-stride:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-stride/0/duration"
+      },
+      "effects.spellEffectsBySpellId/word-of-recall/word-of-recall:1": {
+        "title": "Word of recall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-recall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/word-of-recall/0/source"
+      },
+      "effects.spellEffectsBySpellId/word-of-recall/word-of-recall:1/sanctuary": {
+        "title": "Sanctuary",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-recall/0/sanctuary"
+      },
+      "effects.spellEffectsBySpellId/word-of-recall/word-of-recall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/word-of-recall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/maze/maze:1": {
+        "title": "Maze:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/maze/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/maze/0/source"
+      },
+      "effects.spellEffectsBySpellId/maze/maze:1/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/maze/0/escape"
+      },
+      "effects.spellEffectsBySpellId/maze/maze:1/reappearsWhereItHadBeen": {
+        "title": "Reappears where it had been",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/maze/0/reappearsWhereItHadBeen"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",
