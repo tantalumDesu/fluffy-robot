@@ -593,3 +593,18 @@ verification of the present.
   invisibility/polymorph/charm families, cures, shadow-conjuration mimics); the efreeti's wish SLA
   stays verbatim prose pending SLA typing.
 - 1161 tests OK (12 new in test_summon_edges.py); UNTYPED-ENTRIES.md regenerated.
+
+## Second summon-edge pass: wound family, summon control, Augment Summoning (2026-12-05)
+
+- Wound family typed (18 spells): cure/inflict mirror rows, minor pair flat 1 point, dice + 1/level
+  capped 5/10/15/20 (mass 25/30/35/40); heal/harm 10-per-level cap 150, each inverting on undead,
+  heal's 15-condition end list verbatim, harm's floor of 1 hp.
+- Summon control typed: charm monster, dominate monster, baleful polymorph, flesh to stone
+  (`petrified` condition), slow (with −1 attack/AC/Reflex modifiers).
+- Duration parser: "One day/level" normalizes to elapsed 1 day/level (19 spells); scroll
+  inscriptions tolerate instantaneous typed spells.
+- `resolve_summon_entry` / `resolve_summon_list` accept `augment_summoning=True` — the +4 Str/Con
+  enhancement overlay derived fail-closed from the feat's typed rows, HP/Fort following the
+  Constitution math, carried on every option including elementals and mephits, composing with the
+  celestial/fiendish templates.
+- Summon-relevant untyped frontier 41 → 36. 1177 tests OK.

@@ -271,7 +271,11 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
     if status == 'applied':
         effects = apply_spell(effects, core['effects']['spellEffectsBySpellId'], plan['spellId'],
                               plan['casterLevel'], now, roll_die)
-        effects[-1].update(itemInstanceId=instance_id, activationId=attempt_id)
+        # Instantaneous typed spells (the wound family) leave no lingering
+        # instance — their delivery is caller-adjudicated — so there may be
+        # nothing to mark.
+        if effects:
+            effects[-1].update(itemInstanceId=instance_id, activationId=attempt_id)
     receipt = dict(plan, status=status, attemptId=attempt_id, actorId=actor_id,
                    consumed=consumed, mishap=mishap_id, umdCheck=umd_check,
                    entriesRemaining=sum(1 for e in entries if not e['consumed']),

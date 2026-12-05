@@ -36,6 +36,9 @@ def _parse_simple_duration(text):
 
 def duration_timing(raw):
     text = raw.strip().lower()
+    # The corpus spells "One day/level" where the SRD means 1 day/level;
+    # normalize the leading spelled-out numeral so the simple parser sees it.
+    text = re.sub(r'^one\b', '1', text)
     for key in ('instantaneous', 'permanent'):
         if text.startswith(key):
             return {'kind': key, 'raw': raw}

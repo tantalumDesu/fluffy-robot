@@ -60602,8 +60602,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "enchantment",
@@ -69865,8 +69867,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "enchantment",
@@ -70007,8 +70011,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "enchantment",
@@ -71719,8 +71725,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "transmutation",
@@ -71848,8 +71856,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "necromancy",
@@ -73633,8 +73643,13 @@
             "raw": "At least 10 minutes; see text"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D) or until discharged"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "earlyEndIds": [
+              "discharged"
+            ],
+            "raw": "1 day/level (d) or until discharged"
           }
         },
         "schoolId": "evocation",
@@ -79324,8 +79339,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "evocation",
@@ -82757,8 +82774,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "abjuration",
@@ -85850,8 +85869,10 @@
             "raw": "1 round"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "enchantment",
@@ -85994,8 +86015,10 @@
             "raw": "1 round"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "enchantment",
@@ -95358,8 +95381,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "necromancy",
@@ -97051,8 +97076,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level"
           }
         },
         "schoolId": "transmutation",
@@ -102588,8 +102615,10 @@
             "raw": "1 minute or longer; see text"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -105968,8 +105997,10 @@
             "raw": "1 minute/lb. created"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -108133,8 +108164,10 @@
             "raw": "10 minutes"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "transmutation",
@@ -116404,8 +116437,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "illusion",
@@ -133936,8 +133971,10 @@
             "raw": "1 standard action"
           },
           "duration": {
-            "kind": "manual",
-            "raw": "One day/level (D)"
+            "kind": "elapsed",
+            "unit": "day",
+            "perCasterLevel": 1,
+            "raw": "1 day/level (d)"
           }
         },
         "schoolId": "abjuration",
@@ -180918,6 +180955,876 @@
           }
         }
       ],
+      "cure-minor-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": null,
+          "hitPointsPerCasterLevel": null,
+          "maxCasterLevelBonus": null,
+          "fixedPoints": 1,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-minor-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Minor Wounds"
+          }
+        }
+      ],
+      "cure-light-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "1d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 5,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-light-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Light Wounds"
+          }
+        }
+      ],
+      "cure-moderate-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "2d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 10,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-moderate-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Moderate Wounds"
+          }
+        }
+      ],
+      "cure-serious-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "3d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 15,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-serious-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Serious Wounds"
+          }
+        }
+      ],
+      "cure-critical-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "4d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 20,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-critical-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Critical Wounds"
+          }
+        }
+      ],
+      "inflict-minor-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": null,
+          "hitPointsPerCasterLevel": null,
+          "maxCasterLevelBonus": null,
+          "fixedPoints": 1,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-minor-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Minor Wounds"
+          }
+        }
+      ],
+      "inflict-light-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "1d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 5,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-light-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Light Wounds"
+          }
+        }
+      ],
+      "inflict-moderate-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "2d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 10,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-moderate-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Moderate Wounds"
+          }
+        }
+      ],
+      "inflict-serious-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "3d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 15,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-serious-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Serious Wounds"
+          }
+        }
+      ],
+      "inflict-critical-wounds": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "4d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 20,
+          "fixedPoints": null,
+          "touchDelivery": true,
+          "targetsPerCasterLevel": null,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-critical-wounds:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Critical Wounds"
+          }
+        }
+      ],
+      "cure-light-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "1d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 25,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-light-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Light Wounds, Mass"
+          }
+        }
+      ],
+      "cure-moderate-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "2d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 30,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-moderate-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Moderate Wounds, Mass"
+          }
+        }
+      ],
+      "cure-serious-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "3d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 35,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-serious-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Serious Wounds, Mass"
+          }
+        }
+      ],
+      "cure-critical-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "positive",
+          "dice": "4d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 40,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half-harmless",
+          "spellResistance": true,
+          "healsLiving": true,
+          "healsUndead": false,
+          "damagesLiving": false,
+          "damagesUndead": true,
+          "id": "cure-critical-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Cure Critical Wounds, Mass"
+          }
+        }
+      ],
+      "inflict-light-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "1d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 25,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-light-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Light Wounds, Mass"
+          }
+        }
+      ],
+      "inflict-moderate-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "2d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 30,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-moderate-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Moderate Wounds, Mass"
+          }
+        }
+      ],
+      "inflict-serious-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "3d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 35,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-serious-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Serious Wounds, Mass"
+          }
+        }
+      ],
+      "inflict-critical-wounds-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "dice": "4d8",
+          "hitPointsPerCasterLevel": 1,
+          "maxCasterLevelBonus": 40,
+          "fixedPoints": null,
+          "touchDelivery": null,
+          "targetsPerCasterLevel": 1,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "healsLiving": false,
+          "healsUndead": true,
+          "damagesLiving": true,
+          "damagesUndead": false,
+          "id": "inflict-critical-wounds-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Inflict Critical Wounds, Mass"
+          }
+        }
+      ],
+      "heal": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "pointsPerCasterLevel": 10,
+          "maxPoints": 150,
+          "endsConditions": [
+            "ability-damaged",
+            "blinded",
+            "confused",
+            "dazed",
+            "dazzled",
+            "deafened",
+            "diseased",
+            "exhausted",
+            "fatigued",
+            "feebleminded",
+            "insanity",
+            "nauseated",
+            "sickened",
+            "stunned",
+            "poisoned"
+          ],
+          "doesNotRemoveNegativeLevels": true,
+          "doesNotRestorePermanentLevelOrAbilityDrains": true,
+          "saveType": "will",
+          "saveMode": "negates-harmless",
+          "spellResistance": true,
+          "energy": "positive",
+          "onUndeadActsLike": "harm",
+          "id": "heal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heal"
+          }
+        }
+      ],
+      "heal-mass": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "pointsPerCasterLevel": 10,
+          "maxPoints": 150,
+          "endsConditions": [
+            "ability-damaged",
+            "blinded",
+            "confused",
+            "dazed",
+            "dazzled",
+            "deafened",
+            "diseased",
+            "exhausted",
+            "fatigued",
+            "feebleminded",
+            "insanity",
+            "nauseated",
+            "sickened",
+            "stunned",
+            "poisoned"
+          ],
+          "doesNotRemoveNegativeLevels": true,
+          "doesNotRestorePermanentLevelOrAbilityDrains": true,
+          "saveType": "will",
+          "saveMode": "negates-harmless",
+          "spellResistance": true,
+          "energy": "positive",
+          "onUndeadActsLike": "harm",
+          "targetsPerCasterLevel": 1,
+          "id": "heal-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heal, Mass"
+          }
+        }
+      ],
+      "harm": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "energy": "negative",
+          "pointsPerCasterLevel": 10,
+          "maxPoints": 150,
+          "saveType": "will",
+          "saveMode": "half",
+          "spellResistance": true,
+          "saveLimitsDamage": true,
+          "cannotReduceTargetBelowHp": 1,
+          "onUndeadActsLike": "heal",
+          "id": "harm:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Harm"
+          }
+        }
+      ],
+      "charm-monster": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "threatenedOrAttackedSaveBonus": 5,
+          "targetRange": "One monster",
+          "targetNote": "Charmed: treats the caster as a trusted friend and ally (attitude friendly).",
+          "outcomes": {
+            "failed": {
+              "charmed": true,
+              "attitude": "friendly",
+              "durationOneDayPerLevel": true,
+              "ordersRequireOpposedCharismaCheck": true,
+              "orderRetriesNotAllowed": true,
+              "suicidalOrObviouslyHarmfulOrdersNeverObeyed": true,
+              "threatByCasterOrAlliesBreaksSpell": true,
+              "commandsRequireSharedLanguage": true
+            }
+          },
+          "id": "charm-monster:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Charm Monster"
+          }
+        }
+      ],
+      "dominate-monster": [
+        {
+          "operation": "mind-control",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "telepathicLink": true,
+          "casterKnowsWhatSubjectExperiences": true,
+          "noDirectSensoryInputToCaster": true,
+          "subjectCannotReplyTelepathically": true,
+          "sharedLanguageFullCommands": true,
+          "basicCommandsWithoutSharedLanguage": [
+            "come here",
+            "go there",
+            "fight",
+            "stand still"
+          ],
+          "newCommandAction": "standard",
+          "commandCarriedOutToExclusionOfAllElse": true,
+          "senseMotiveDetectsDc": 15,
+          "targetRange": "One monster",
+          "id": "dominate-monster:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dominate Monster"
+          }
+        }
+      ],
+      "baleful-polymorph": [
+        {
+          "operation": "polymorph-target",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "newForm": "small-or-smaller-animal-of-1-hd-or-less",
+          "retainsAlignment": true,
+          "retainsHitPoints": true,
+          "retainsNormalHitDiceForHdBasedEffects": true,
+          "usesNewFormStatisticsOtherwise": true,
+          "losesSpecialAbilitiesAndClassFeatures": true,
+          "retainsShapechangerSubtype": true,
+          "understandsButCannotSpeakOldLanguages": true,
+          "canWriteOnlyIfFormCan": true,
+          "itemsFallToGround": true,
+          "fatalFormSaveBonus": 4,
+          "after24HoursWillSaveOrBecomesAverageAnimal": true,
+          "incorporealAndGaseousImmune": true,
+          "shapechangersRevertAsStandardAction": true,
+          "id": "baleful-polymorph:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Baleful Polymorph"
+          }
+        }
+      ],
+      "flesh-to-stone": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "fortitude",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "targetRange": "One creature",
+          "outcomes": {
+            "failed": {
+              "conditionId": "petrified",
+              "permanentUntilRestored": true
+            }
+          },
+          "carriedGearTurnsWithSubject": true,
+          "statueDamagePersistsThroughRestoration": true,
+          "mindlessInertNotDead": true,
+          "fleshCreaturesOnly": true,
+          "id": "flesh-to-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Flesh to Stone"
+          }
+        }
+      ],
+      "slow": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "singleMoveOrStandardEachTurn": true,
+          "neverBoth": true,
+          "noFullRoundActions": true,
+          "halfSpeedRoundsDownToNext5Ft": true,
+          "affectsJumpDistance": true,
+          "multipleSlowEffectsDoNotStack": true,
+          "targetRange": "One creature/level, no two of which can be more than 30 ft. apart",
+          "id": "slow:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Slow"
+          }
+        },
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "slow:2",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Slow"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "slow:3",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Slow"
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "saveType": "reflex"
+          },
+          "id": "slow:4",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Slow"
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
       "scrying": [
         {
           "operation": "scrying-sensor",
@@ -188323,28 +189230,18 @@
         "trap-the-soul"
       ],
       "manualDurationSpellIds": [
-        "animal-messenger",
         "animate-plants",
         "astral-projection",
         "binding",
         "cause-fear",
-        "charm-monster",
-        "charm-monster-mass",
-        "command-plants",
-        "command-undead",
-        "contingency",
         "control-weather",
         "create-food-and-water",
-        "deeper-darkness",
         "delayed-blast-fireball",
         "demand",
-        "dimensional-lock",
         "dispel-chaos",
         "dispel-evil",
         "dispel-good",
         "dispel-law",
-        "dominate-monster",
-        "dominate-person",
         "dream",
         "enthrall",
         "eyebite",
@@ -188353,9 +189250,7 @@
         "fire-seeds",
         "geas-lesser",
         "geas-quest",
-        "gentle-repose",
         "ghoul-touch",
-        "goodberry",
         "heroes-feast",
         "hold-animal",
         "hold-monster",
@@ -188364,12 +189259,9 @@
         "hold-person-mass",
         "hypnotism",
         "ice-storm",
-        "illusory-script",
-        "ironwood",
         "legend-lore",
         "leomunds-secret-chest",
         "limited-wish",
-        "liveoak",
         "magic-jar",
         "major-creation",
         "maze",
@@ -188378,7 +189270,6 @@
         "miracle",
         "mislead",
         "mordenkainens-faithful-hound",
-        "nystuls-magic-aura",
         "ottos-irresistible-dance",
         "phase-door",
         "polymorph-any-object",
@@ -188391,7 +189282,6 @@
         "rusting-grasp",
         "scare",
         "sending",
-        "sequester",
         "shades",
         "shadow-conjuration",
         "shadow-conjuration-greater",
@@ -231206,7 +232096,7 @@
                 "line": 91
               },
               "spellId": "charm-monster",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 8,
@@ -231775,7 +232665,7 @@
                 "line": 174
               },
               "spellId": "cure-serious-wounds",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "remove-blindness-deafness": {
               "name": "Remove blindness/deafness",
@@ -231968,7 +232858,7 @@
                 "line": 202
               },
               "spellId": "heal",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "resurrection": {
               "name": "Resurrection",
@@ -232441,7 +233331,7 @@
                 "line": 274
               },
               "spellId": "baleful-polymorph",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "disintegrate": {
               "name": "Disintegrate",
@@ -359050,6 +359940,350 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/mount/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
+        "title": "Cure minor wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-minor-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-minor-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-minor-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-light-wounds/cure-light-wounds:1": {
+        "title": "Cure light wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-light-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-light-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-light-wounds/cure-light-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-light-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-moderate-wounds/cure-moderate-wounds:1": {
+        "title": "Cure moderate wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-moderate-wounds/cure-moderate-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-serious-wounds/cure-serious-wounds:1": {
+        "title": "Cure serious wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-serious-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-serious-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-serious-wounds/cure-serious-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-serious-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-critical-wounds/cure-critical-wounds:1": {
+        "title": "Cure critical wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-critical-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-critical-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-critical-wounds/cure-critical-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-critical-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-minor-wounds/inflict-minor-wounds:1": {
+        "title": "Inflict minor wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-minor-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-minor-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-minor-wounds/inflict-minor-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-minor-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-light-wounds/inflict-light-wounds:1": {
+        "title": "Inflict light wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-light-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-light-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-light-wounds/inflict-light-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-light-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-moderate-wounds/inflict-moderate-wounds:1": {
+        "title": "Inflict moderate wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-moderate-wounds/inflict-moderate-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-serious-wounds/inflict-serious-wounds:1": {
+        "title": "Inflict serious wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-serious-wounds/inflict-serious-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-critical-wounds/inflict-critical-wounds:1": {
+        "title": "Inflict critical wounds:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-critical-wounds/inflict-critical-wounds:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-light-wounds-mass/cure-light-wounds-mass:1": {
+        "title": "Cure light wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-light-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-light-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-light-wounds-mass/cure-light-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-light-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-moderate-wounds-mass/cure-moderate-wounds-mass:1": {
+        "title": "Cure moderate wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-moderate-wounds-mass/cure-moderate-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-moderate-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-serious-wounds-mass/cure-serious-wounds-mass:1": {
+        "title": "Cure serious wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-serious-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-serious-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-serious-wounds-mass/cure-serious-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-serious-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/cure-critical-wounds-mass/cure-critical-wounds-mass:1": {
+        "title": "Cure critical wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-critical-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/cure-critical-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/cure-critical-wounds-mass/cure-critical-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/cure-critical-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-light-wounds-mass/inflict-light-wounds-mass:1": {
+        "title": "Inflict light wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-light-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-light-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-light-wounds-mass/inflict-light-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-light-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-moderate-wounds-mass/inflict-moderate-wounds-mass:1": {
+        "title": "Inflict moderate wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-moderate-wounds-mass/inflict-moderate-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-moderate-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-serious-wounds-mass/inflict-serious-wounds-mass:1": {
+        "title": "Inflict serious wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-serious-wounds-mass/inflict-serious-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-serious-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/inflict-critical-wounds-mass/inflict-critical-wounds-mass:1": {
+        "title": "Inflict critical wounds mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/inflict-critical-wounds-mass/inflict-critical-wounds-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/inflict-critical-wounds-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/heal/heal:1": {
+        "title": "Heal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/heal/0/source"
+      },
+      "effects.spellEffectsBySpellId/heal/heal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/heal-mass/heal-mass:1": {
+        "title": "Heal mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/heal-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/heal-mass/heal-mass:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal-mass/0/duration"
+      },
+      "effects.spellEffectsBySpellId/harm/harm:1": {
+        "title": "Harm:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/harm/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/harm/0/source"
+      },
+      "effects.spellEffectsBySpellId/harm/harm:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/harm/0/duration"
+      },
+      "effects.spellEffectsBySpellId/charm-monster/charm-monster:1": {
+        "title": "Charm monster:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/charm-monster/0/source"
+      },
+      "effects.spellEffectsBySpellId/charm-monster/charm-monster:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/charm-monster/charm-monster:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/charm-monster/charm-monster:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/charm-monster/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dominate-monster/dominate-monster:1": {
+        "title": "Dominate monster:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-monster/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dominate-monster/0/source"
+      },
+      "effects.spellEffectsBySpellId/dominate-monster/dominate-monster:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-monster/0/duration"
+      },
+      "effects.spellEffectsBySpellId/baleful-polymorph/baleful-polymorph:1": {
+        "title": "Baleful polymorph:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/baleful-polymorph/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/baleful-polymorph/0/source"
+      },
+      "effects.spellEffectsBySpellId/baleful-polymorph/baleful-polymorph:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/baleful-polymorph/0/duration"
+      },
+      "effects.spellEffectsBySpellId/flesh-to-stone/flesh-to-stone:1": {
+        "title": "Flesh to stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flesh-to-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/flesh-to-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/flesh-to-stone/flesh-to-stone:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flesh-to-stone/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/flesh-to-stone/flesh-to-stone:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flesh-to-stone/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/flesh-to-stone/flesh-to-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/flesh-to-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:1": {
+        "title": "Slow:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/slow/0/source"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/0/duration"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:2": {
+        "title": "Slow:2",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/1",
+        "sourcePath": "/effects/spellEffectsBySpellId/slow/1/source"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:2/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/1/duration"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:3": {
+        "title": "Slow:3",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/2",
+        "sourcePath": "/effects/spellEffectsBySpellId/slow/2/source"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:3/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/2/duration"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:4": {
+        "title": "Slow:4",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/3",
+        "sourcePath": "/effects/spellEffectsBySpellId/slow/3/source"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:4/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/3/requires"
+      },
+      "effects.spellEffectsBySpellId/slow/slow:4/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/slow/3/duration"
       },
       "effects.spellEffectsBySpellId/scrying/scrying:1": {
         "title": "Scrying:1",

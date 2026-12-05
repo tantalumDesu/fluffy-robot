@@ -2003,6 +2003,48 @@ killed while a summoned one does not (the planar binding prose records the disti
 - 1161 tests OK (1149 → 1161: 12 new in `tools/test_summon_edges.py`), all audits and prettier
   clean; UNTYPED-ENTRIES.md regenerated (39 → 44 typed of the summon-relevant set).
 
+### Second summon-edge pass: the wound family, summon control, and Augment Summoning (2026-12-05)
+
+The follow-up passes over the same frontier: what heals a summon, what takes it over, and the feat
+every summoner takes.
+
+- **The wound family is typed (18 spells), and it mirrors exactly.** Cure and inflict share one
+  `healing` row shape: positive energy heals the living and wounds the undead, negative energy
+  reverses it (the undead-cure path matters for called undead services); the minor pair moves a flat
+  point; the rest roll dice + 1 point per caster level, capped 5/10/15/20 single-target and
+  25/30/35/40 mass (one creature per caster level). Heal and harm carry the 10-points-per-level /
+  150-cap math and each inverts on the other creature kind; heal ends the SRD's fifteen-condition
+  list verbatim while keeping negative levels and permanent drains; harm's save cannot reduce the
+  target below 1 hp. All verified against the TXT's "as cure light wounds, except…" override pattern
+  — including cure minor's 1-point override, which the base description alone would misstate. The
+  corpus was faithful; the typing made the overrides explicit.
+- **The summon-control spells are typed:** charm monster (friendly, not obedient — orders need an
+  opposed Charisma check, the +5 save when threatened, the break-on-threat clause), dominate monster
+  (the telepathic link, full commands in a shared language, the four basic commands otherwise,
+  standard-action re-commands, Sense Motive 15), baleful polymorph (the retention list — hit points,
+  alignment, normal Hit Dice for HD-based effects, language comprehension — the +4 fatal-form save
+  bonus, the 24-hour Will save, incorporeal/gaseous immunity, the shapechanger revert), flesh to
+  stone (the corpus's `petrified` condition, carried gear turns with the subject, damage persists
+  through restoration), and slow (the action-economy squeeze plus −1 attack/AC/Reflex as
+  once-per-effect modifiers and the haste counter).
+- **A duration-parser gap closed at the source:** 19 spells said "One day/level" and parsed as
+  manual — `game_time.duration_timing` now normalizes the leading spelled-out numeral, so those 19
+  carry real `elapsed` timing (charm monster and dominate monster among them). "Once per…"
+  untouched. One downstream accommodation: `scroll_inscriptions` no longer marks an effect instance
+  that instantaneously-delivered typed spells (the wound family) correctly don't create.
+- **Augment Summoning rides the summon resolver.** `resolve_summon_entry` and `resolve_summon_list`
+  accept `augment_summoning=True`; the overlay is derived from the feat's typed rows (fail closed on
+  shape change): +4 Str / +4 Con enhancements with +2 hit points per Hit Die and +2 Fortitude
+  following the Constitution math (melee attack, damage, and grapple follow the Strength adjustment
+  through the normal math). Every option carries it — including the four elemental sizes and the ten
+  mephits — and it composes with the celestial/fiendish template math unchanged (the vrock's
+  SRD-exact Str 23 / 10d8+70 / Fort +14 → 27, +20 hp, Fort +16 under the feat).
+- Summon-relevant untyped frontier: 41 → **36** (the planar binding/ally family, gate, forbiddance,
+  maze, invisibility family, binding, elemental swarm/shambler/summon swarm/creeping doom/insect
+  plague, dispel magic pair, and the shadow-conjuration mimics remain).
+- 1177 tests OK (1161 → 1177: 15 wound-family pins, 5 summon-control pins, 6 Augment Summoning
+  tests), all audits and prettier clean.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

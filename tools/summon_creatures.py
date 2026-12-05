@@ -124,15 +124,50 @@ def _mephit_options(core):
             for creature_id in ids]
 
 
-def resolve_summon_entry(core, name):
+def _augment_summoning_overlay(core):
+    """Derive the Augment Summoning overlay from the feat's typed rows.
+
+    The feat (FEATS.txt) grants +4 Strength and +4 Constitution as
+    enhancement bonuses to the summoned creature; the derived hit points
+    (+2 per Hit Die) and Fortitude save (+2) follow from the Constitution
+    adjustment. Melee attack, damage, and grapple bonuses follow from the
+    Strength adjustment through the normal math. Fails closed if the typed
+    rows change shape.
+    """
+    rows = core['effects']['featEffectsByFeatId'].get('augment-summoning')
+    if not rows:
+        raise ValueError('Augment Summoning has no typed feat effects')
+    adjustments = {}
+    for row in rows:
+        if (row.get('operation') != 'modifier' or row.get('target') != 'summoned-creature'
+                or row.get('bonusType') != 'enhancement'):
+            raise ValueError(f'Unexpected Augment Summoning effect row: {row!r}')
+        match = re.fullmatch(r'ability:(\w+)', row.get('statId', ''))
+        if not match:
+            raise ValueError(f'Unexpected Augment Summoning stat {row.get("statId")!r}')
+        ability = match.group(1)
+        adjustments[ability] = adjustments.get(ability, 0) + row['amount']
+    overlay = dict(abilityAdjustments=adjustments, bonusType='enhancement',
+                   stacking='highest-same-type')
+    if 'con' in adjustments:
+        # The row carries the bonus (+4), not the score: +4 → +2 modifier.
+        bonus = adjustments['con'] // 2
+        overlay['hitPointsPerHitDice'] = bonus
+        overlay['fortitudeSave'] = bonus
+    return overlay
+
+
+def resolve_summon_entry(core, name, *, augment_summoning=False):
     """Resolve one verbatim summon-list entry name to its creature block(s).
 
     Returns a dict with the verbatim name, the parsed base name, and the
     creature `options` (one for a named creature, four for an elemental size,
     ten for a mephit). Each option carries the registry it came from, the
     record, and the applied celestial/fiendish template when the name calls
-    for one.
+    for one. With `augment_summoning` the caster's feat rides on every
+    option as `augmentSummoning`.
     """
+    augment = _augment_summoning_overlay(core) if augment_summoning else None
     stripped = name.strip()
     template_id = None
     base = stripped
@@ -146,13 +181,20 @@ def resolve_summon_entry(core, name):
     if elemental:
         size = elemental.group(1).casefold()
         options = _elemental_options(core, size)
+        if augment:
+            for option in options:
+                option['augmentSummoning'] = augment
         if template_id:
             raise ValueError('The elemental entries carry no celestial or fiendish template')
         return dict(name=stripped, baseName=normalized, options=options)
     if normalized.casefold() == 'mephit':
+        options = _mephit_options(core)
+        if augment:
+            for option in options:
+                option['augmentSummoning'] = augment
         if template_id:
             raise ValueError('The mephit entry carries no celestial or fiendish template')
-        return dict(name=stripped, baseName=normalized, options=_mephit_options(core))
+        return dict(name=stripped, baseName=normalized, options=options)
     lookup = ALIASES.get(normalized.casefold(), normalized)
     registries = (('summonCreaturesById', core['companions']['summonCreaturesById']),
                   ('outsidersById', core['companions']['outsidersById']),
@@ -165,19 +207,22 @@ def resolve_summon_entry(core, name):
         if record is None:
             continue
         applied = _apply_template(core, record, template_id) if template_id else None
-        return dict(name=stripped, baseName=normalized,
-                    options=[dict(registry=registry_name, creatureId=record['id'],
-                                  record=record, templateId=template_id, applied=applied)])
+        option = dict(registry=registry_name, creatureId=record['id'],
+                      record=record, templateId=template_id, applied=applied)
+        if augment:
+            option['augmentSummoning'] = augment
+        return dict(name=stripped, baseName=normalized, options=[option])
     raise ValueError(f'No creature block for summon list entry {stripped!r} '
                      f'(base {normalized!r}); awaiting transcription')
 
 
-def resolve_summon_list(core, spell_id, level=None):
+def resolve_summon_list(core, spell_id, level=None, *, augment_summoning=False):
     """Resolve every entry of one summon spell's list.
 
     Returns dict(resolved={name: resolution}, missing=[verbatim names]) —
     `missing` carries the entries whose blocks are not transcribed yet so
-    callers and tests can pin the coverage frontier.
+    callers and tests can pin the coverage frontier. `augment_summoning`
+    rides through to every resolved option.
     """
     row = next(r for r in core['effects']['spellEffectsBySpellId'][spell_id]
                if r['operation'] == 'summon-list')
@@ -187,7 +232,8 @@ def resolve_summon_list(core, spell_id, level=None):
     for level_key in sorted(levels):
         for entry in levels[level_key]:
             try:
-                resolved[entry['name']] = resolve_summon_entry(core, entry['name'])
+                resolved[entry['name']] = resolve_summon_entry(
+                    core, entry['name'], augment_summoning=augment_summoning)
             except ValueError:
                 missing.append(entry['name'])
     return dict(resolved=resolved, missing=missing)

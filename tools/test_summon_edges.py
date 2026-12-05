@@ -167,5 +167,67 @@ class SummonedMountTest(unittest.TestCase):
                                       rider_size_id='medium', rider_weight_lb=200)
 
 
+class AugmentSummoningTest(unittest.TestCase):
+    """The feat every summoner takes: +4 Str and +4 Con as enhancements,
+    with the hit points and Fortitude following the Constitution math."""
+
+    def test_the_overlay_derives_from_the_typed_feat_rows(self):
+        from tools.summon_creatures import resolve_summon_entry
+        resolution = resolve_summon_entry(CORE, 'Vrock (demon)', augment_summoning=True)
+        option, = resolution['options']
+        overlay = option['augmentSummoning']
+        self.assertEqual(overlay['abilityAdjustments'], {'str': 4, 'con': 4})
+        self.assertEqual(overlay['bonusType'], 'enhancement')
+        self.assertEqual(overlay['stacking'], 'highest-same-type')
+        self.assertEqual(overlay['hitPointsPerHitDice'], 2)
+        self.assertEqual(overlay['fortitudeSave'], 2)
+
+    def test_the_math_applies_to_the_vrock(self):
+        """10 HD vrock (Str 23, Fort +14): +20 hit points and Fort +16 after
+        the overlay's +4 Constitution; Strength 23 → 27."""
+        from tools.summon_creatures import resolve_summon_entry
+        option, = resolve_summon_entry(CORE, 'Vrock (demon)',
+                                       augment_summoning=True)['options']
+        record = option['record']
+        overlay = option['augmentSummoning']
+        self.assertEqual(record['hitDice'], 10)
+        self.assertEqual(record['hitDice'] * overlay['hitPointsPerHitDice'], 20)
+        self.assertEqual(record['fort'] + overlay['fortitudeSave'], 16)
+        self.assertEqual(record['abilityScores']['str'] + 4, 27)
+
+    def test_elementals_carry_the_overlay_on_every_size_option(self):
+        from tools.summon_creatures import resolve_summon_entry
+        options = resolve_summon_entry(CORE, 'Elemental, Large (any)',
+                                       augment_summoning=True)['options']
+        self.assertEqual(len(options), 4)
+        for option in options:
+            self.assertEqual(option['augmentSummoning']['abilityAdjustments'],
+                             {'str': 4, 'con': 4}, option['creatureId'])
+
+    def test_without_the_feat_the_key_is_absent(self):
+        from tools.summon_creatures import resolve_summon_entry
+        option, = resolve_summon_entry(CORE, 'Vrock (demon)')['options']
+        self.assertNotIn('augmentSummoning', option)
+
+    def test_a_changed_feat_row_fails_closed(self):
+        import copy
+        from tools.summon_creatures import resolve_summon_entry, _augment_summoning_overlay
+        core = copy.deepcopy(CORE)
+        core['effects']['featEffectsByFeatId']['augment-summoning'][0]['target'] = 'caster'
+        with self.assertRaisesRegex(ValueError, 'Unexpected Augment Summoning'):
+            _augment_summoning_overlay(core)
+        with self.assertRaisesRegex(ValueError, 'Unexpected Augment Summoning'):
+            resolve_summon_entry(core, 'Vrock (demon)', augment_summoning=True)
+
+    def test_the_feat_changes_nothing_about_the_template_math(self):
+        from tools.summon_creatures import resolve_summon_entry
+        base, = resolve_summon_entry(CORE, 'Celestial dog')['options']
+        overlaid, = resolve_summon_entry(CORE, 'Celestial dog',
+                                         augment_summoning=True)['options']
+        self.assertEqual(base['applied']['applied']['spellResistance'],
+                         overlaid['applied']['applied']['spellResistance'])
+        self.assertIsNotNone(overlaid['augmentSummoning'])
+
+
 if __name__ == '__main__':
     unittest.main()
