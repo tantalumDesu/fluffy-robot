@@ -2744,3 +2744,30 @@ observable-actions-only trigger conditions), sepia snake sigil (suspended animat
 recovery), and fire seeds (the 20d6 acorn pool and the eight-berry command-detonated bombs). The
 Conjuration frontier is now exactly accounted: Healing (13) and Teleportation (10) remain their own
 coherent slices, plus the three deliberate Summoning stays with recorded reasons.
+
+#### The Conjuration (Healing) family closes (2026-12-05)
+
+The poison pair stages its immunity differently, transcribed verbatim: delay poison postpones any
+poison in the system or encountered during the duration until after it (and cures nothing), while
+neutralize poison ends temporary effects, grants save-free immunity for its 10 minutes/level, and
+carries the alternative detoxify-a-poisonous-creature-or-object use. The removal quartet rides the
+healing operation with explicit removal lists: remove blindness/deafness (cures one of the pair,
+normal or magical, repairs but does not replace lost organs, counters and dispels both spells),
+remove disease (all diseases, parasites including green slime, the special-disease caveat, no
+reinfection prevention), remove paralysis (the reroll ladder — negated at one creature, +4
+resistance at two, +2 at three or four), and heal mount (heal's machinery narrowed to the paladin's
+special mount). The restoration trio ladders: lesser (dispel one ability penalty or cure 1d4 damage
+to one score; exhausted improves to fatigued), restoration (plus one level restored within one day
+per caster level of the casting, all temporary damage, one ability's permanent drain, 100 gp diamond
+dust), greater (all negative levels within one week per caster level, all abilities,
+insanity/confusion removal, 500 XP). Regenerate types limb regrowth (1 round if members present,
+2d10 otherwise), 4d8 +1/level (max +35), and all nonlethal damage. The raise-dead trio shares its
+ordeal machinery (soul free and willing, level/HD loss unrepaired, the 50% prepared-spell and
+spontaneous-slot losses, hit points equal to current Hit Dice, the whole-body requirement, the
+creature-type and old-age exclusions) and ladders its mercy: raise dead (one day per caster level,
+body whole, 5,000 gp), resurrection (10 years per caster level, any small portion of the body, full
+hit points with no spell loss but still one level, 10,000 gp), true resurrection (no remains needed
+given unambiguous identification, no level loss at all, elementals and outsiders may return, 25,000
+gp — the trio's material costs pinned at 5,000/10,000/25,000 with the true-resurrection price
+verified against d20srd.org). The Conjuration frontier is now exactly the Teleportation family (10)
+plus the three deliberate Summoning stays.

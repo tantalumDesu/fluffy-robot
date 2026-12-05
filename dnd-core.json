@@ -182546,6 +182546,417 @@
           }
         }
       ],
+      "delay-poison": [
+        {
+          "operation": "delay-poison",
+          "applicationMode": "adjudicate",
+          "temporarilyImmuneToPoison": true,
+          "poisonsInSystemOrExposedDuringTheDuration": "do not affect the subject until the spell’s duration has expired",
+          "doesNotCureDamagePoisonHasAlreadyDone": true,
+          "id": "delay-poison:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Delay Poison"
+          }
+        }
+      ],
+      "neutralize-poison": [
+        {
+          "operation": "neutralize-poison",
+          "applicationMode": "adjudicate",
+          "detoxifiesVenomInOrOnTheCreatureOrObjectTouched": {
+            "maxCubicFeetPerCasterLevel": 1
+          },
+          "noAdditionalEffectsFromThePoison": true,
+          "temporaryEffectsEnded": true,
+          "doesNotReverseInstantaneousEffects": "hit point damage, temporary ability damage, or effects that don’t go away on their own",
+          "immunityDuringTheDuration": {
+            "noSavesNeededAgainstPoisonAppliedDuringTheSpell": true,
+            "unlikeDelayPoison": "effects aren’t postponed until after the duration"
+          },
+          "alternativeUse": "neutralize the poison in a poisonous creature or object for the duration of the spell, at the caster’s option",
+          "id": "neutralize-poison:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Neutralize Poison"
+          }
+        }
+      ],
+      "remove-blindness-deafness": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "curesOneOf": [
+            "blinded",
+            "deafened"
+          ],
+          "whetherNormalOrMagicalInNature": true,
+          "doesNotRestoreEarsOrEyesThatHaveBeenLost": true,
+          "repairsDamagedEarsOrEyes": true,
+          "countersAndDispels": [
+            "blindness",
+            "deafness"
+          ],
+          "id": "remove-blindness-deafness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Remove Blindness/Deafness"
+          }
+        }
+      ],
+      "remove-disease": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "curesAllDiseasesTheSubjectIsSufferingFrom": true,
+          "killsParasitesIncludingGreenSlime": true,
+          "specialDiseases": "certain special diseases may not be countered by this spell or may be countered only by a caster of a certain level or higher",
+          "instantaneousDurationDoesNotPreventReinfection": true,
+          "id": "remove-disease:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Remove Disease"
+          }
+        }
+      ],
+      "remove-paralysis": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "freesFromTemporaryParalysisOrRelatedMagic": [
+            "a ghoul’s touch",
+            "a slow spell"
+          ],
+          "targetCountBands": [
+            {
+              "creatures": 1,
+              "outcome": "the paralysis is negated"
+            },
+            {
+              "creatures": 2,
+              "outcome": "each receives another save with a +4 resistance bonus against the effect that afflicts it"
+            },
+            {
+              "creatures": "3 or 4",
+              "outcome": "each receives another save with a +2 resistance bonus"
+            }
+          ],
+          "noTwoTargetsMoreThanFtApart": 30,
+          "doesNotRestoreAbilityScoresReducedByPenaltiesDamageOrDrain": true,
+          "id": "remove-paralysis:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Remove Paralysis"
+          }
+        }
+      ],
+      "heal-mount": [
+        {
+          "operation": "healing",
+          "applicationMode": "adjudicate",
+          "pointsPerCasterLevel": 10,
+          "maxPoints": 150,
+          "endsConditions": [
+            "ability-damaged",
+            "blinded",
+            "confused",
+            "dazed",
+            "dazzled",
+            "deafened",
+            "diseased",
+            "exhausted",
+            "fatigued",
+            "feebleminded",
+            "insanity",
+            "nauseated",
+            "sickened",
+            "stunned",
+            "poisoned"
+          ],
+          "doesNotRemoveNegativeLevels": true,
+          "doesNotRestorePermanentLevelOrAbilityDrains": true,
+          "energy": "positive",
+          "onUndeadActsLike": "harm",
+          "affectsOnlyThePaladinsSpecialMount": true,
+          "id": "heal-mount:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Heal Mount"
+          }
+        }
+      ],
+      "restoration-lesser": [
+        {
+          "operation": "restoration",
+          "applicationMode": "adjudicate",
+          "tier": "lesser",
+          "dispelsMagicalEffectsReducingOneAbilityScore": true,
+          "orCuresTemporaryAbilityDamage": {
+            "dice": "1d4",
+            "toOneAbilityScore": true
+          },
+          "eliminatesFatigue": true,
+          "improvesExhaustedToFatigued": true,
+          "doesNotRestorePermanentAbilityDrain": true,
+          "id": "restoration-lesser:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Restoration, Lesser"
+          }
+        }
+      ],
+      "restoration": [
+        {
+          "operation": "restoration",
+          "applicationMode": "adjudicate",
+          "tier": "restoration",
+          "dispelsNegativeLevels": true,
+          "restoresLevelsLostToEnergyDrain": {
+            "maximumLevelsPerCasting": 1,
+            "eligibleIfNoMoreThanElapsedSinceFailedSave": "one day per caster level",
+            "xpSetToTheMinimumForTheRestoredLevel": true
+          },
+          "hasNoXpCost": true,
+          "curesAllTemporaryAbilityDamage": true,
+          "restoresAllPointsPermanentlyDrainedFromOneAbilityScore": {
+            "yourChoiceIfMoreThanOneIsDrained": true
+          },
+          "eliminatesFatigueOrExhaustion": true,
+          "doesNotRestoreLevelsOrConstitutionPointsLostDueToDeath": true,
+          "material": "diamond dust worth 100 gp sprinkled over the target",
+          "id": "restoration:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Restoration"
+          }
+        }
+      ],
+      "restoration-greater": [
+        {
+          "operation": "restoration",
+          "applicationMode": "adjudicate",
+          "tier": "greater",
+          "dispelsAllNegativeLevels": {
+            "levelsRestoredIfNoMoreThanElapsedSinceEachFailedSave": "one week per caster level",
+            "xpSetToTheMinimumForTheLevelReached": true
+          },
+          "dispelsAllMagicalEffectsPenalizingAbilities": true,
+          "curesAllTemporaryAbilityDamage": true,
+          "restoresAllPointsPermanentlyDrainedFromAllAbilityScores": true,
+          "eliminatesFatigueAndExhaustion": true,
+          "removesAllInsanityConfusionAndSimilarMentalEffects": true,
+          "doesNotRestoreLevelsOrConstitutionPointsLostDueToDeath": true,
+          "xpCost": 500,
+          "id": "restoration-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Restoration, Greater"
+          }
+        }
+      ],
+      "regenerate": [
+        {
+          "operation": "regenerate",
+          "applicationMode": "adjudicate",
+          "severedMembers": "fingers, toes, hands, feet, arms, legs, tails, or even heads of multiheaded creatures, plus broken bones and ruined organs",
+          "regrowth": {
+            "roundsIfSeveredMembersPresentAndTouching": 1,
+            "roundsOtherwise": "2d10"
+          },
+          "cures": {
+            "dice": "4d8",
+            "pointsPerCasterLevel": 1,
+            "maximumPerCasterLevel": 35
+          },
+          "ridsSubjectOfExhaustionAndOrFatigue": true,
+          "eliminatesAllNonlethalDamage": true,
+          "noEffectOnNonlivingCreaturesIncludingUndead": true,
+          "id": "regenerate:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Regenerate"
+          }
+        }
+      ],
+      "raise-dead": [
+        {
+          "operation": "raise-dead",
+          "applicationMode": "adjudicate",
+          "tier": "raise-dead",
+          "soulMustBeFreeAndWillingToReturn": {
+            "ifNotWillingTheSpellDoesNotWork": true,
+            "aSubjectThatWantsToReturnReceivesNoSavingThrow": true
+          },
+          "deadNoLongerThan": "one day per caster level",
+          "ordeal": {
+            "loses": "one level (or 1 Hit Die), as if lost to an energy-draining creature",
+            "if1stLevelLosesConstitution": 2,
+            "ifThisWouldReduceConTo0OrLessItCantBeRaised": true,
+            "thisLevelHdOrConstitutionLossCannotBeRepairedByAnyMeans": true,
+            "preparedSpells": "50% chance of losing any given prepared spell upon being raised, in addition to losing spells for losing a level",
+            "spontaneousSlots": "50% chance of losing any given unused spell slot as if it had been used to cast a spell, in addition to losing spell slots for losing a level"
+          },
+          "raised": {
+            "hitPointsEqual": "its current Hit Dice",
+            "abilityScoresDamagedTo0AreRaisedTo": 1,
+            "normalPoisonAndNormalDiseaseAreCured": true,
+            "magicalDiseasesAndCursesAreNotUndone": true,
+            "closesMortalWoundsAndRepairsMostLethalDamage": true,
+            "bodyMustBeWhole": "otherwise, missing parts are still missing",
+            "equipmentAndPossessionsUnaffected": true
+          },
+          "cannotRaise": [
+            "a creature turned into an undead creature",
+            "a creature killed by a death effect",
+            "constructs",
+            "elementals",
+            "outsiders",
+            "undead creatures",
+            "a creature that has died of old age"
+          ],
+          "material": "diamonds worth a total of at least 5,000 gp",
+          "id": "raise-dead:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Raise Dead"
+          }
+        }
+      ],
+      "resurrection": [
+        {
+          "operation": "raise-dead",
+          "applicationMode": "adjudicate",
+          "tier": "resurrection",
+          "deadNoLongerThan": "10 years per caster level",
+          "remains": {
+            "conditionIsNotAFactor": true,
+            "anySmallPortionOfTheBodyStillExists": true,
+            "thePortionMustHaveBeenPartOfTheBodyAtDeath": true,
+            "disintegrateRemainsCount": true
+          },
+          "restores": {
+            "fullHitPointsVigorAndHealth": true,
+            "noLossOfPreparedSpells": true
+          },
+          "loses": {
+            "levels": 1,
+            "orConstitutionIf1stLevel": 2,
+            "ifThisWouldBringConTo0OrLowerItCantBeResurrected": true,
+            "cannotBeRepairedByAnyMeans": true
+          },
+          "canResurrect": [
+            "killed by a death effect",
+            "turned into an undead creature and then destroyed"
+          ],
+          "cannotResurrect": [
+            "died of old age",
+            "constructs",
+            "elementals",
+            "outsiders",
+            "undead creatures"
+          ],
+          "material": "a sprinkle of holy water and diamonds worth a total of at least 10,000 gp",
+          "id": "resurrection:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Resurrection"
+          }
+        }
+      ],
+      "true-resurrection": [
+        {
+          "operation": "raise-dead",
+          "applicationMode": "adjudicate",
+          "tier": "true-resurrection",
+          "deadNoLongerThan": "10 years per caster level",
+          "remains": {
+            "notNeeded": true,
+            "bodiesDestroyedCanBeBroughtBack": "provided that you unambiguously identify the deceased in some fashion (reciting the deceased’s time and place of birth or death is the most common method)"
+          },
+          "restores": {
+            "fullHitPointsVigorAndHealth": true,
+            "noLossOfLevelOrConstitutionPointsOrPreparedSpells": true
+          },
+          "canResurrect": [
+            "killed by a death effect",
+            "turned into an undead creature and then destroyed",
+            "elementals",
+            "outsiders"
+          ],
+          "cannotResurrect": [
+            "died of old age",
+            "constructs",
+            "undead creatures"
+          ],
+          "material": "a sprinkle of holy water and diamonds worth a total of at least 25,000 gp",
+          "id": "true-resurrection:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "True Resurrection"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -234246,7 +234657,7 @@
                 "line": 173
               },
               "spellId": "restoration-lesser",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "cure-serious-wounds": {
               "name": "Cure serious wounds",
@@ -234266,7 +234677,7 @@
                 "line": 175
               },
               "spellId": "remove-blindness-deafness",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "remove-disease": {
               "name": "Remove disease",
@@ -234276,7 +234687,7 @@
                 "line": 176
               },
               "spellId": "remove-disease",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 8,
@@ -234459,7 +234870,7 @@
                 "line": 203
               },
               "spellId": "resurrection",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -366708,6 +367119,214 @@
         "title": "Burst",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/fire-seeds/0/hollyBerryBombs/detonate/burst"
+      },
+      "effects.spellEffectsBySpellId/delay-poison/delay-poison:1": {
+        "title": "Delay poison:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delay-poison/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/delay-poison/0/source"
+      },
+      "effects.spellEffectsBySpellId/delay-poison/delay-poison:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/delay-poison/0/duration"
+      },
+      "effects.spellEffectsBySpellId/neutralize-poison/neutralize-poison:1": {
+        "title": "Neutralize poison:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/neutralize-poison/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/neutralize-poison/0/source"
+      },
+      "effects.spellEffectsBySpellId/neutralize-poison/neutralize-poison:1/detoxifiesVenomInOrOnTheCreatureOrObjectTouched": {
+        "title": "Detoxifies venom in or on the creature or object touched",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/neutralize-poison/0/detoxifiesVenomInOrOnTheCreatureOrObjectTouched"
+      },
+      "effects.spellEffectsBySpellId/neutralize-poison/neutralize-poison:1/immunityDuringTheDuration": {
+        "title": "Immunity during the duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/neutralize-poison/0/immunityDuringTheDuration"
+      },
+      "effects.spellEffectsBySpellId/neutralize-poison/neutralize-poison:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/neutralize-poison/0/duration"
+      },
+      "effects.spellEffectsBySpellId/remove-blindness-deafness/remove-blindness-deafness:1": {
+        "title": "Remove blindness deafness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-blindness-deafness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/remove-blindness-deafness/0/source"
+      },
+      "effects.spellEffectsBySpellId/remove-blindness-deafness/remove-blindness-deafness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-blindness-deafness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/remove-disease/remove-disease:1": {
+        "title": "Remove disease:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-disease/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/remove-disease/0/source"
+      },
+      "effects.spellEffectsBySpellId/remove-disease/remove-disease:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-disease/0/duration"
+      },
+      "effects.spellEffectsBySpellId/remove-paralysis/remove-paralysis:1": {
+        "title": "Remove paralysis:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-paralysis/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/remove-paralysis/0/source"
+      },
+      "effects.spellEffectsBySpellId/remove-paralysis/remove-paralysis:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/remove-paralysis/0/duration"
+      },
+      "effects.spellEffectsBySpellId/heal-mount/heal-mount:1": {
+        "title": "Heal mount:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal-mount/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/heal-mount/0/source"
+      },
+      "effects.spellEffectsBySpellId/heal-mount/heal-mount:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/heal-mount/0/duration"
+      },
+      "effects.spellEffectsBySpellId/restoration-lesser/restoration-lesser:1": {
+        "title": "Restoration lesser:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-lesser/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/restoration-lesser/0/source"
+      },
+      "effects.spellEffectsBySpellId/restoration-lesser/restoration-lesser:1/orCuresTemporaryAbilityDamage": {
+        "title": "Or cures temporary ability damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-lesser/0/orCuresTemporaryAbilityDamage"
+      },
+      "effects.spellEffectsBySpellId/restoration-lesser/restoration-lesser:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-lesser/0/duration"
+      },
+      "effects.spellEffectsBySpellId/restoration/restoration:1": {
+        "title": "Restoration:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/restoration/0/source"
+      },
+      "effects.spellEffectsBySpellId/restoration/restoration:1/restoresLevelsLostToEnergyDrain": {
+        "title": "Restores levels lost to energy drain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration/0/restoresLevelsLostToEnergyDrain"
+      },
+      "effects.spellEffectsBySpellId/restoration/restoration:1/restoresAllPointsPermanentlyDrainedFromOneAbilityScore": {
+        "title": "Restores all points permanently drained from one ability score",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration/0/restoresAllPointsPermanentlyDrainedFromOneAbilityScore"
+      },
+      "effects.spellEffectsBySpellId/restoration/restoration:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration/0/duration"
+      },
+      "effects.spellEffectsBySpellId/restoration-greater/restoration-greater:1": {
+        "title": "Restoration greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/restoration-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/restoration-greater/restoration-greater:1/dispelsAllNegativeLevels": {
+        "title": "Dispels all negative levels",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-greater/0/dispelsAllNegativeLevels"
+      },
+      "effects.spellEffectsBySpellId/restoration-greater/restoration-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/restoration-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/regenerate/regenerate:1": {
+        "title": "Regenerate:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/regenerate/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/regenerate/0/source"
+      },
+      "effects.spellEffectsBySpellId/regenerate/regenerate:1/regrowth": {
+        "title": "Regrowth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/regenerate/0/regrowth"
+      },
+      "effects.spellEffectsBySpellId/regenerate/regenerate:1/cures": {
+        "title": "Cures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/regenerate/0/cures"
+      },
+      "effects.spellEffectsBySpellId/regenerate/regenerate:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/regenerate/0/duration"
+      },
+      "effects.spellEffectsBySpellId/raise-dead/raise-dead:1": {
+        "title": "Raise dead:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/raise-dead/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/raise-dead/0/source"
+      },
+      "effects.spellEffectsBySpellId/raise-dead/raise-dead:1/soulMustBeFreeAndWillingToReturn": {
+        "title": "Soul must be free and willing to return",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/raise-dead/0/soulMustBeFreeAndWillingToReturn"
+      },
+      "effects.spellEffectsBySpellId/raise-dead/raise-dead:1/ordeal": {
+        "title": "Ordeal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/raise-dead/0/ordeal"
+      },
+      "effects.spellEffectsBySpellId/raise-dead/raise-dead:1/raised": {
+        "title": "Raised",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/raise-dead/0/raised"
+      },
+      "effects.spellEffectsBySpellId/resurrection/resurrection:1": {
+        "title": "Resurrection:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resurrection/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/resurrection/0/source"
+      },
+      "effects.spellEffectsBySpellId/resurrection/resurrection:1/remains": {
+        "title": "Remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resurrection/0/remains"
+      },
+      "effects.spellEffectsBySpellId/resurrection/resurrection:1/restores": {
+        "title": "Restores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resurrection/0/restores"
+      },
+      "effects.spellEffectsBySpellId/resurrection/resurrection:1/loses": {
+        "title": "Loses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/resurrection/0/loses"
+      },
+      "effects.spellEffectsBySpellId/true-resurrection/true-resurrection:1": {
+        "title": "True resurrection:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-resurrection/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/true-resurrection/0/source"
+      },
+      "effects.spellEffectsBySpellId/true-resurrection/true-resurrection:1/remains": {
+        "title": "Remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-resurrection/0/remains"
+      },
+      "effects.spellEffectsBySpellId/true-resurrection/true-resurrection:1/restores": {
+        "title": "Restores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/true-resurrection/0/restores"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

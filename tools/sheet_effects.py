@@ -360,6 +360,41 @@ def _planar_ally_rules():
         spellTakesTheCalledCreaturesAlignmentType=True)
 
 
+
+def _raise_dead_machinery():
+    """The shared coming-back-from-the-dead ordeal of the raise-dead trio
+    (the tiers differ in their remains requirements, duration limits,
+    restoration, and the creatures they may return). Canon: SPELLBOOK.txt."""
+    return dict(
+        soulMustBeFreeAndWillingToReturn=dict(
+            ifNotWillingTheSpellDoesNotWork=True,
+            aSubjectThatWantsToReturnReceivesNoSavingThrow=True),
+        deadNoLongerThan='one day per caster level',
+        ordeal=dict(loses='one level (or 1 Hit Die), as if lost to an energy-draining '
+                          'creature',
+                    if1stLevelLosesConstitution=2,
+                    ifThisWouldReduceConTo0OrLessItCantBeRaised=True,
+                    thisLevelHdOrConstitutionLossCannotBeRepairedByAnyMeans=True,
+                    preparedSpells='50% chance of losing any given prepared spell upon '
+                                   'being raised, in addition to losing spells for losing '
+                                   'a level',
+                    spontaneousSlots='50% chance of losing any given unused spell slot '
+                                     'as if it had been used to cast a spell, in addition '
+                                     'to losing spell slots for losing a level'),
+        raised=dict(hitPointsEqual='its current Hit Dice',
+                    abilityScoresDamagedTo0AreRaisedTo=1,
+                    normalPoisonAndNormalDiseaseAreCured=True,
+                    magicalDiseasesAndCursesAreNotUndone=True,
+                    closesMortalWoundsAndRepairsMostLethalDamage=True,
+                    bodyMustBeWhole='otherwise, missing parts are still missing',
+                    equipmentAndPossessionsUnaffected=True),
+        cannotRaise=['a creature turned into an undead creature',
+                     'a creature killed by a death effect', 'constructs',
+                     'elementals', 'outsiders', 'undead creatures',
+                     'a creature that has died of old age'],
+        material='diamonds worth a total of at least 5,000 gp')
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -2082,6 +2117,145 @@ def catalogs(spells, feats, skills):
                                                       damage='1d8 fire +1 per caster level'),
                                            ignitesCombustiblesWithinFt=5,
                                            reflexHalf=True)))], duration=False)
+    # The Conjuration (Healing) family: the removal spells ride the healing
+    # operation with explicit removal lists (the heal precedent), the
+    # restoration tiers share one machinery, and the raise-dead trio shares
+    # its ordeal machinery. Canon: SPELLBOOK.txt.
+    spell('delay-poison', [dict(
+        operation='delay-poison', applicationMode='adjudicate',
+        temporarilyImmuneToPoison=True,
+        poisonsInSystemOrExposedDuringTheDuration='do not affect the subject until '
+                                                  'the spell\u2019s duration has expired',
+        doesNotCureDamagePoisonHasAlreadyDone=True)])
+    spell('neutralize-poison', [dict(
+        operation='neutralize-poison', applicationMode='adjudicate',
+        detoxifiesVenomInOrOnTheCreatureOrObjectTouched=dict(maxCubicFeetPerCasterLevel=1),
+        noAdditionalEffectsFromThePoison=True,
+        temporaryEffectsEnded=True,
+        doesNotReverseInstantaneousEffects='hit point damage, temporary ability damage, '
+                                           'or effects that don\u2019t go away on their own',
+        immunityDuringTheDuration=dict(
+            noSavesNeededAgainstPoisonAppliedDuringTheSpell=True,
+            unlikeDelayPoison='effects aren\u2019t postponed until after the duration'),
+        alternativeUse='neutralize the poison in a poisonous creature or object for '
+                       'the duration of the spell, at the caster\u2019s option')])
+    spell('remove-blindness-deafness', [dict(
+        operation='healing', applicationMode='adjudicate',
+        curesOneOf=['blinded', 'deafened'],
+        whetherNormalOrMagicalInNature=True,
+        doesNotRestoreEarsOrEyesThatHaveBeenLost=True,
+        repairsDamagedEarsOrEyes=True,
+        countersAndDispels=['blindness', 'deafness'])])
+    spell('remove-disease', [dict(
+        operation='healing', applicationMode='adjudicate',
+        curesAllDiseasesTheSubjectIsSufferingFrom=True,
+        killsParasitesIncludingGreenSlime=True,
+        specialDiseases='certain special diseases may not be countered by this spell '
+                        'or may be countered only by a caster of a certain level or higher',
+        instantaneousDurationDoesNotPreventReinfection=True)])
+    spell('remove-paralysis', [dict(
+        operation='healing', applicationMode='adjudicate',
+        freesFromTemporaryParalysisOrRelatedMagic=['a ghoul\u2019s touch', 'a slow spell'],
+        targetCountBands=[
+            dict(creatures=1, outcome='the paralysis is negated'),
+            dict(creatures=2, outcome='each receives another save with a +4 resistance '
+                                      'bonus against the effect that afflicts it'),
+            dict(creatures='3 or 4', outcome='each receives another save with a +2 '
+                                             'resistance bonus')],
+        noTwoTargetsMoreThanFtApart=30,
+        doesNotRestoreAbilityScoresReducedByPenaltiesDamageOrDrain=True)])
+    spell('heal-mount', [dict(
+        operation='healing', applicationMode='adjudicate',
+        pointsPerCasterLevel=10, maxPoints=150,
+        endsConditions=['ability-damaged', 'blinded', 'confused', 'dazed', 'dazzled',
+                        'deafened', 'diseased', 'exhausted', 'fatigued', 'feebleminded',
+                        'insanity', 'nauseated', 'sickened', 'stunned', 'poisoned'],
+        doesNotRemoveNegativeLevels=True,
+        doesNotRestorePermanentLevelOrAbilityDrains=True,
+        energy='positive',
+        onUndeadActsLike='harm',
+        affectsOnlyThePaladinsSpecialMount=True)])
+    spell('restoration-lesser', [dict(
+        operation='restoration', applicationMode='adjudicate',
+        tier='lesser',
+        dispelsMagicalEffectsReducingOneAbilityScore=True,
+        orCuresTemporaryAbilityDamage=dict(dice='1d4', toOneAbilityScore=True),
+        eliminatesFatigue=True,
+        improvesExhaustedToFatigued=True,
+        doesNotRestorePermanentAbilityDrain=True)])
+    spell('restoration', [dict(
+        operation='restoration', applicationMode='adjudicate',
+        tier='restoration',
+        dispelsNegativeLevels=True,
+        restoresLevelsLostToEnergyDrain=dict(maximumLevelsPerCasting=1,
+                                             eligibleIfNoMoreThanElapsedSinceFailedSave='one day per caster level',
+                                             xpSetToTheMinimumForTheRestoredLevel=True),
+        hasNoXpCost=True,
+        curesAllTemporaryAbilityDamage=True,
+        restoresAllPointsPermanentlyDrainedFromOneAbilityScore=dict(yourChoiceIfMoreThanOneIsDrained=True),
+        eliminatesFatigueOrExhaustion=True,
+        doesNotRestoreLevelsOrConstitutionPointsLostDueToDeath=True,
+        material='diamond dust worth 100 gp sprinkled over the target')])
+    spell('restoration-greater', [dict(
+        operation='restoration', applicationMode='adjudicate',
+        tier='greater',
+        dispelsAllNegativeLevels=dict(
+            levelsRestoredIfNoMoreThanElapsedSinceEachFailedSave='one week per caster level',
+            xpSetToTheMinimumForTheLevelReached=True),
+        dispelsAllMagicalEffectsPenalizingAbilities=True,
+        curesAllTemporaryAbilityDamage=True,
+        restoresAllPointsPermanentlyDrainedFromAllAbilityScores=True,
+        eliminatesFatigueAndExhaustion=True,
+        removesAllInsanityConfusionAndSimilarMentalEffects=True,
+        doesNotRestoreLevelsOrConstitutionPointsLostDueToDeath=True,
+        xpCost=500)])
+    spell('regenerate', [dict(
+        operation='regenerate', applicationMode='adjudicate',
+        severedMembers='fingers, toes, hands, feet, arms, legs, tails, or even heads '
+                       'of multiheaded creatures, plus broken bones and ruined organs',
+        regrowth=dict(roundsIfSeveredMembersPresentAndTouching=1,
+                      roundsOtherwise='2d10'),
+        cures=dict(dice='4d8', pointsPerCasterLevel=1, maximumPerCasterLevel=35),
+        ridsSubjectOfExhaustionAndOrFatigue=True,
+        eliminatesAllNonlethalDamage=True,
+        noEffectOnNonlivingCreaturesIncludingUndead=True)])
+    spell('raise-dead', [dict(
+        operation='raise-dead', applicationMode='adjudicate',
+        tier='raise-dead', **_raise_dead_machinery())], duration=False)
+    spell('resurrection', [dict(
+        operation='raise-dead', applicationMode='adjudicate',
+        tier='resurrection',
+        deadNoLongerThan='10 years per caster level',
+        remains=dict(conditionIsNotAFactor=True,
+                     anySmallPortionOfTheBodyStillExists=True,
+                     thePortionMustHaveBeenPartOfTheBodyAtDeath=True,
+                     disintegrateRemainsCount=True),
+        restores=dict(fullHitPointsVigorAndHealth=True, noLossOfPreparedSpells=True),
+        loses=dict(levels=1, orConstitutionIf1stLevel=2,
+                   ifThisWouldBringConTo0OrLowerItCantBeResurrected=True,
+                   cannotBeRepairedByAnyMeans=True),
+        canResurrect=['killed by a death effect',
+                      'turned into an undead creature and then destroyed'],
+        cannotResurrect=['died of old age', 'constructs', 'elementals', 'outsiders',
+                         'undead creatures'],
+        material='a sprinkle of holy water and diamonds worth a total of at least '
+                 '10,000 gp')], duration=False)
+    spell('true-resurrection', [dict(
+        operation='raise-dead', applicationMode='adjudicate',
+        tier='true-resurrection',
+        deadNoLongerThan='10 years per caster level',
+        remains=dict(notNeeded=True,
+                     bodiesDestroyedCanBeBroughtBack='provided that you unambiguously '
+                     'identify the deceased in some fashion (reciting the deceased\u2019s '
+                     'time and place of birth or death is the most common method)'),
+        restores=dict(fullHitPointsVigorAndHealth=True,
+                      noLossOfLevelOrConstitutionPointsOrPreparedSpells=True),
+        canResurrect=['killed by a death effect',
+                      'turned into an undead creature and then destroyed',
+                      'elementals', 'outsiders'],
+        cannotResurrect=['died of old age', 'constructs', 'undead creatures'],
+        material='a sprinkle of holy water and diamonds worth a total of at least '
+                 '25,000 gp')], duration=False)
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it
     # (the undead-cure path matters for called undead services). The minor

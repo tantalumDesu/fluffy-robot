@@ -375,19 +375,17 @@ class CreationSchoolAccountingTest(unittest.TestCase):
         self.assertEqual(untyped, [])
 
     def test_the_remaining_conjuration_frontier_is_exactly_accounted(self):
+        # The Healing family closed in its own slice; what remains is the
+        # Teleportation family plus the three deliberate Summoning stays.
         untyped = sorted(
             s['id'] for s in CORE['magic']['spells']
             if s['id'] not in EFFECTS and s.get('schoolFull')
             and 'Conjuration' in s['schoolFull'])
         self.assertEqual(untyped, [
-            'delay-poison', 'dimension-door', 'drawmijs-instant-summons',
-            'heal-mount', 'leomunds-secret-chest', 'maze', 'neutralize-poison',
-            'plane-shift', 'raise-dead', 'refuge', 'regenerate',
-            'remove-blindness-deafness', 'remove-disease', 'remove-paralysis',
-            'restoration', 'restoration-greater', 'restoration-lesser',
-            'resurrection', 'teleport-greater', 'teleport-object',
+            'dimension-door', 'drawmijs-instant-summons', 'leomunds-secret-chest',
+            'maze', 'plane-shift', 'refuge', 'teleport-greater', 'teleport-object',
             'teleportation-circle', 'transport-via-plants', 'trap-the-soul',
-            'tree-stride', 'true-resurrection', 'word-of-recall'])
+            'tree-stride', 'word-of-recall'])
 
     def test_the_remaining_frontier_by_family(self):
         untyped = [s for s in CORE['magic']['spells']
@@ -397,7 +395,7 @@ class CreationSchoolAccountingTest(unittest.TestCase):
         teleport = [s for s in untyped if 'Teleportation' in s['schoolFull']]
         summoning = [s for s in untyped if 'Summoning' in s['schoolFull']]
         self.assertEqual((len(healing), len(teleport), len(summoning)),
-                         (13, 10, 3))
+                         (0, 10, 3))
         self.assertEqual(sorted(s['id'] for s in summoning),
                          ['drawmijs-instant-summons', 'leomunds-secret-chest',
                           'trap-the-soul'])

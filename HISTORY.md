@@ -865,3 +865,19 @@ registry's timing is manual or the duration lives in row data; the rest derive. 
 school-accounting test pins the exact remaining Conjuration frontier: Healing 13, Teleportation 10,
 the three deliberate Summoning stays. A sandbox recycle mid-slice required a hard reset to the
 remote tip (all prior work already pushed; tree clean after). Suite 1357 OK.
+
+## Healing family closes: 13 spells (2026-12-05)
+
+Delay poison and neutralize poison typed as distinct immunity stagings (postponed vs save-free); the
+removal quartet rides the healing operation with explicit removal lists (remove blindness/deafness,
+remove disease, remove paralysis's reroll ladder, heal mount); the restoration trio shares one
+machinery across its three tiers (the one-day and one-week level- restoration windows, the 100 gp /
+500 XP costs); regenerate types regrowth timing and the 4d8 +1/level cure; the raise-dead trio
+shares `_raise_dead_machinery` — the coming-back ordeal with its unrepaired level loss, 50%
+spell/slot losses, and creature-type exclusions — and ladders raise dead (one day/CL, body whole) →
+resurrection (10 years/CL, any body portion, one level still lost) → true resurrection (no remains,
+no loss, elementals/outsiders return). The trio's material costs pin at 5,000/10,000/25,000 gp; the
+true-resurrection price verified against d20srd.org (a false alarm mid-slice: the TXT's 25,000 was
+correct — the probe had matched resurrection's 10,000 line instead). The Creation-slice accounting
+test updated to the new frontier: Teleportation (10) + the three Summoning stays.
+`tools/test_healing_spells.py` (17 tests). Suite 1374 OK. Gate 0 diffs.
