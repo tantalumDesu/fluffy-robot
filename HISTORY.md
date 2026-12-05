@@ -643,3 +643,11 @@ verification of the present.
   lemure's mirrored `mindless` duplicate, and the epic feys' computed touch/flat-footed ACs.
 - Closed state: `--check` exits 0 — 127/127 blocks accounted for (126 matched, crysmal recorded
   absent), zero unmatched, zero pending. 1218 tests OK (35 audit tests).
+- Sea cat intake (DM transcription, same day): the SRD's Large Magical Beast filed in ANIMALS.txt at
+  MM print order (between roc and squid); matched the mirror field-for-field on first pass (audit
+  stays at `--check` exit 0, 127 → 128 blocks accounted for, 127 matched). Typed into
+  `companions.animalsById`; its summon entries `Sea cat1`/`Celestial sea cat1` (aquatic-environment
+  footnote digit) already resolve through the existing footnote-suffix alias — frontier pins move
+  184 → 186 of 208 (22 entries left, vermin + girallon + unicorn). Pins: classification, HP, the
+  magical-beast 1:1 BAB census exception (filed beside the animal 3/4 census), claw/bite attacks,
+  Rend, saves, swim speed; suite 1222 OK (40 audit + 2 sea-cat tests added).

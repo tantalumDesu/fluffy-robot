@@ -21,7 +21,7 @@ import unittest
 
 from tools.core_cache import load_core
 from tools.organize_core import PATH
-from tools.summon_creatures import resolve_summon_list
+from tools.summon_creatures import resolve_summon_entry, resolve_summon_list
 
 CORE = load_core()
 COMPANIONS = CORE['companions']
@@ -68,23 +68,38 @@ def every_summon_option():
     return options
 
 
+class SeaCatFootnoteEntryTest(unittest.TestCase):
+    """The summon lists carry the sea cat with the aquatic-environment
+    footnote digit (`Sea cat1`, `Celestial sea cat1`); the footnote
+    marker must never leak into the creature lookup."""
+
+    def test_the_footnoted_entries_resolve_to_the_sea_cat(self):
+        plain = resolve_summon_entry(CORE, 'Sea cat1')
+        self.assertEqual([(o['registry'], o['creatureId'], o['templateId'])
+                          for o in plain['options']],
+                         [('animalsById', 'sea-cat', None)])
+        celestial = resolve_summon_entry(CORE, 'Celestial sea cat1')
+        self.assertEqual(celestial['options'][0]['templateId'], 'celestial-creature')
+        self.assertEqual(celestial['options'][0]['creatureId'], 'sea-cat')
+
+
 class SummonListResolutionTest(unittest.TestCase):
     """All 18 lists resolve as far as the transcription goes; nothing is
     invented for the entries still awaiting blocks."""
 
-    def test_every_list_resolves_and_the_frontier_is_184_of_208(self):
+    def test_every_list_resolves_and_the_frontier_is_186_of_208(self):
         resolved, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved, 184)
-        self.assertEqual(len(missing), 24)
-        # The remaining frontier is exactly the vermin/girallon/sea-cat/unicorn
+        self.assertEqual(resolved, 186)
+        self.assertEqual(len(missing), 22)
+        # The remaining frontier is exactly the vermin/girallon/unicorn
         # entries whose blocks the DM has not transcribed yet.
         for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Girallon', 'Sea cat1', 'Unicorn [CG]',
+                     'Girallon', 'Unicorn [CG]',
                      'Unicorn, celestial charger'):
             self.assertIn(name, missing)
         for name in ('Vrock (demon)', 'Elemental, Small (any)', 'Mephit (any)',
