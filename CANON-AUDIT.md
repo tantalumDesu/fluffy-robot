@@ -3555,3 +3555,34 @@ Silence (op silence-zone): complete silence — no conversation, no verbal compo
 in or out; point-in-space stationary or creature/object-mobile; unwilling creatures save and
 use SR; possessed and sound-emitting items get saves and SR while unattended objects and
 points don't; defense against sonic and language-based attacks.
+
+#### Illusion slice 3: the Glamer closer — Glamer family complete (2026-12-05)
+
+Nine spells, closing Glamer at 17/17. False vision (op scry-falsifier): scrying into the area
+receives a major-image false image defined at casting, concentration-flexible, static
+otherwise, ground jade 250 gp. The terrain-glamer pair: hallucinatory terrain (natural terrain
+looks/sounds/smells like other natural terrain; structures, equipment, and creatures not
+hidden; stone-twig-plant; 2 hours/level (D)) and mirage arcana deep-copied on that base with
+the delta — any area appears as something else with all four sensory elements, structures
+altered or added, creatures never disguised/concealed/added, concentration + 1 hour/level (D).
+Leomund's trap (op false-trap): the lock/hinge/hasp/cork/cap/ratchet illusion that reads 100%
+real to any trap detection, springs into nothing, frightens thieves, fails within 50 feet of
+another active Leomund's trap, iron pyrite + 50 gp dust; permanent (D). Magic mouth (op
+triggered-mouth): the 25-word message on a specified event, delivered over 10 minutes, unable
+to utter verbal components or command words or activate magic but moving with the words; the
+full trigger grammar — visual and audible only, reacting to appearances (disguises and
+illusions fool them; normal darkness doesn't defeat a visual trigger but magical darkness or
+invisibility does; silent movement or magical silence defeats audible), 15-ft-per-level trigger
+range, and the no-alignment/level/HD/class rule except by garb; Will negates (object), SR
+(object); honeycomb and 10 gp jade dust. Screen (op scry-screen): the dictated general-terms
+illusion over scrying (auto-detect of the stated image, no save) and direct observation (save
+only on cause to disbelieve; entering doesn't cancel), 24 hours. Seeming and veil on the
+group-appearance-glamer shape: seeming deep-copies the disguise-self base (other people
+changed, one per two levels, 12 hours (D), unwilling targets negate via Will or SR), veil
+builds its own (anything you wish; look, feel, and smell like the creature; Disguise check to
+duplicate a specific individual at +10; interactors' Will disbelief where SR doesn't help;
+concentration + 1 hour/level (D)). Zone of silence (op sound-manipulation-zone): the private
+5-foot-radius conversation that keeps voices, language-dependent effects, and sonic effects
+from crossing outward, moving with you, entrants subject, lip-reading still works; save/SR
+omitted in the TXT (review note). **Glamer is closed; Illusion stands at 28/42 with Shadow (8)
+and Phantasm (5) remaining.**

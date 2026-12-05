@@ -1230,3 +1230,14 @@ parse itself — the strict parser is itself a depth-scan). `tools/test_illusion
 Eight spells (Illusion 19/42). The four-spell invisibility family deep-copied invisibility's
 base with per-spell deltas — the first Glamer shared-prose family. JSON-splice first try;
 test first run clean. `tools/test_illusion_glamer_1.py` (12 tests). Suite 1760 OK. Gate 0.
+
+## Illusion slice 3: the Glamer closer (2026-12-05)
+
+Nine spells; Glamer seals at 17/17 (Illusion 28/42). mirage-arcana deep-copies
+hallucinatory-terrain's row with a delta dict; seeming deep-copies the disguise-self base.
+Row-authoring this slice hit the closer wall three times in the heredoc phase (magic-mouth's
+seven-closer over-close collapsing the row dict, seeming's update parens, a `{True}` set
+literal in screen) — all diagnosed mechanically on a file-based draft and rebuilt with
+sub-var chains; the file-based draft then ran clean. Also caught: `class=True` inside a
+dict() call is a syntax error — reserved-word keys must use dict literals. JSON-splice first
+try. `tools/test_illusion_glamer_2.py` (11 tests, first run clean). Suite 1773 OK. Gate 0.

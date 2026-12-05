@@ -204110,6 +204110,678 @@
           }
         }
       ],
+      "false-vision": [
+        {
+          "operation": "scry-falsifier",
+          "applicationMode": "adjudicate",
+          "spellResistance": false,
+          "anyDivinationScryingSpell": {
+            "usedToViewAnythingWithinTheArea": {
+              "insteadReceives": {
+                "aFalseImage": {
+                  "asTheMajorImageSpell": true,
+                  "definedByYou": {
+                    "atTheTimeOfCasting": true
+                  }
+                }
+              }
+            }
+          },
+          "asLongAsTheDurationLasts": {
+            "youCanConcentrate": {
+              "toChange": {
+                "theImage": {
+                  "asDesired": true
+                }
+              }
+            }
+          },
+          "whileYouArentConcentrating": {
+            "theImageRemains": {
+              "static": true
+            }
+          },
+          "arcaneMaterial": "the ground dust of a piece of jade worth at least 250 gp, sprinkled into the air when the spell is cast",
+          "targetRange": "40-ft.-radius emanation",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "False Vision"
+          },
+          "id": "false-vision:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "hallucinatory-terrain": [
+        {
+          "operation": "terrain-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "makesNaturalTerrain": {
+            "lookSoundAndSmellLike": {
+              "someOtherSortOfNaturalTerrain": true
+            }
+          },
+          "structuresEquipmentAndCreatures": {
+            "withinTheArea": {
+              "areNot": {
+                "hidden": true,
+                "changedInAppearance": true
+              }
+            }
+          },
+          "material": "a stone, a twig, and a bit of green plant",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Hallucinatory Terrain"
+          },
+          "id": "hallucinatory-terrain:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          }
+        }
+      ],
+      "mirage-arcana": [
+        {
+          "operation": "terrain-glamer",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "spellResistance": false,
+          "makesNaturalTerrain": {
+            "lookSoundAndSmellLike": {
+              "someOtherSortOfNaturalTerrain": true
+            }
+          },
+          "structuresEquipmentAndCreatures": {
+            "withinTheArea": {
+              "areNot": {
+                "hidden": true,
+                "changedInAppearance": true
+              }
+            }
+          },
+          "material": "a stone, a twig, and a bit of green plant",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mirage Arcana"
+          },
+          "enablesYouToMake": {
+            "anyArea": {
+              "appearToBe": {
+                "somethingOtherThanItIs": true
+              }
+            }
+          },
+          "theIllusion": {
+            "includes": [
+              "audible",
+              "visual",
+              "tactile",
+              "olfactory"
+            ]
+          },
+          "unlikeHallucinatoryTerrain": {
+            "theSpell": {
+              "canAlter": {
+                "theAppearanceOfStructures": true
+              },
+              "orAddThemWhereNoneArePresent": true
+            }
+          },
+          "still": {
+            "cantDisguiseConcealOrAddCreatures": true,
+            "note": "creatures within the area might hide themselves within the illusion just as they can hide themselves within a real location"
+          },
+          "targetRange": "one 20-ft. cube/level (S)",
+          "durationNote": "registry kind=elapsed with maintenance=concentration: concentration plus 1 hour/level (D)",
+          "id": "mirage-arcana:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
+      "leomunds-trap": [
+        {
+          "operation": "false-trap",
+          "applicationMode": "adjudicate",
+          "spellResistance": false,
+          "makesALockOrOtherSmallMechanism": {
+            "seemToBeTrapped": {
+              "toAnyoneWhoCanDetectTraps": true
+            }
+          },
+          "youPlaceItOn": [
+            "a lock",
+            "a hinge",
+            "a hasp",
+            "a cork",
+            "a cap",
+            "a ratchet",
+            "any small mechanism or device"
+          ],
+          "anyCharacterAbleToDetectTraps": {
+            "orWhoUses": {
+              "anySpellOrDevice": {
+                "enablingTrapDetection": true
+              }
+            },
+            "isCertainARealTrapExists": {
+              "percentage": 100
+            }
+          },
+          "theEffectIsIllusory": {
+            "nothingHappensIf": {
+              "theTrap": {
+                "isSprung": true
+              }
+            }
+          },
+          "primaryPurpose": [
+            "to frighten away thieves",
+            "to make them waste precious time"
+          ],
+          "castingFailsIf": {
+            "anotherLeomundsTrapIsActiveWithinFt": 50
+          },
+          "material": "a piece of iron pyrite touched to the object to be trapped while the object is sprinkled with a special dust requiring 50 gp to prepare",
+          "targetRange": "object touched",
+          "durationNote": "permanent (D), dismissible",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Leomund’s Trap"
+          },
+          "id": "leomunds-trap:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          }
+        }
+      ],
+      "magic-mouth": [
+        {
+          "operation": "triggered-mouth",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "saveQualifier": "object",
+          "spellResistance": true,
+          "spellResistanceQualifier": "object",
+          "imbues": {
+            "theChosenObjectOrCreature": {
+              "with": {
+                "anEnchantedMouth": {
+                  "suddenlyAppears": {
+                    "andSpeaks": {
+                      "itsMessage": {
+                        "theNextTime": {
+                          "aSpecifiedEvent": {
+                            "occurs": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "theMessage": {
+            "twentyFiveWordsOrFewer": true,
+            "anyLanguageKnownByYou": true,
+            "deliverableOver": "a period of 10 minutes"
+          },
+          "theMouthCannot": [
+            "utter verbal components",
+            "use command words",
+            "activate magical effects"
+          ],
+          "itDoes": {
+            "moveAccordingTo": {
+              "theWordsArticulated": true
+            },
+            "statueExample": {
+              "theMouthOfTheStatue": {
+                "wouldMove": {
+                  "andAppear": {
+                    "toSpeak": true
+                  }
+                }
+              }
+            }
+          },
+          "canBePlacedOn": [
+            "a tree",
+            "a rock",
+            "any other object or creature"
+          ],
+          "functionsWhen": {
+            "specificConditions": {
+              "fulfilled": {
+                "accordingTo": {
+                  "yourCommand": {
+                    "asSetInTheSpell": true
+                  }
+                }
+              }
+            }
+          },
+          "commands": {
+            "asGeneralOrAsDetailed": {
+              "asDesired": true
+            }
+          },
+          "triggerRules": {
+            "onlyVisualAndAudibleTriggers": true,
+            "reactTo": {
+              "whatAppearsToBeTheCase": true
+            },
+            "disguisesAndIllusions": {
+              "canFoolThem": true
+            },
+            "normalDarkness": {
+              "doesNotDefeat": {
+                "aVisualTrigger": true
+              }
+            },
+            "magicalDarknessOrInvisibility": {
+              "defeats": {
+                "aVisualTrigger": true
+              }
+            },
+            "silentMovementOrMagicalSilence": {
+              "defeats": {
+                "anAudibleTrigger": true
+              }
+            },
+            "audibleTriggers": {
+              "canBeKeyedTo": [
+                "general types of noises",
+                "a specific noise",
+                "a specific spoken word"
+              ]
+            },
+            "actions": {
+              "canServeAsTriggers": {
+                "ifTheyAre": [
+                  "visible",
+                  "audible"
+                ]
+              }
+            },
+            "cannotDistinguish": {
+              "alignment": true,
+              "level": true,
+              "hitDice": true,
+              "class": true,
+              "exceptBy": {
+                "externalGarb": true
+              }
+            }
+          },
+          "triggerRangeLimit": {
+            "ftPerCasterLevel": 15,
+            "example": {
+              "a6thLevelCaster": {
+                "canCommand": {
+                  "triggersAsFarAs": 90
+                }
+              }
+            },
+            "regardlessOfRange": {
+              "theMouthCanRespondOnlyTo": [
+                "visible or audible triggers",
+                "actions in line of sight",
+                "actions within hearing distance"
+              ]
+            }
+          },
+          "canBeMadePermanentWith": "a permanency spell",
+          "material": "a small bit of honeycomb and jade dust worth 10 gp",
+          "targetRange": "one creature or object",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Magic Mouth"
+          },
+          "id": "magic-mouth:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          }
+        }
+      ],
+      "screen": [
+        {
+          "operation": "scry-screen",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "disbelief",
+          "saveWhen": "if interacted with",
+          "savingThrowSeeTextNote": "see text: scrying attempts detect the stated image with no save; direct observation may allow a save if there is cause to disbelieve",
+          "spellResistance": false,
+          "combinesSeveralElements": {
+            "toCreate": {
+              "aPowerfulProtection": {
+                "from": [
+                  "scrying",
+                  "direct observation"
+                ]
+              }
+            }
+          },
+          "whenCasting": {
+            "youDictate": {
+              "whatWillAndWillNotBeObserved": {
+                "inTheSpellsArea": true
+              }
+            },
+            "theIllusionMustBeStated": {
+              "inGeneralTerms": true
+            }
+          },
+          "onceTheConditionsAreSet": {
+            "theyCannotBeChanged": true
+          },
+          "attemptsToScryTheArea": {
+            "automaticallyDetect": {
+              "theImage": {
+                "statedByYou": true
+              }
+            },
+            "noSaveAllowed": true
+          },
+          "appropriateToTheIllusion": [
+            "sight",
+            "sound"
+          ],
+          "directObservation": {
+            "mayAllowASave": {
+              "asPerANormalIllusion": true
+            },
+            "if": {
+              "thereIsCauseToDisbelieve": {
+                "whatIsSeen": true
+              }
+            }
+          },
+          "evenEnteringTheArea": {
+            "doesNotCancelTheIllusion": true,
+            "orNecessarilyAllowASave": {
+              "assuming": {
+                "hiddenBeings": {
+                  "takeCareToStay": {
+                    "outOfTheWayOf": {
+                      "thoseAffectedByTheIllusion": {
+                        "noticingThem": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "targetRange": "30-ft. cube/level (S)",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Screen"
+          },
+          "id": "screen:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24
+          }
+        }
+      ],
+      "seeming": [
+        {
+          "makesYourself": {
+            "includingClothingArmorWeaponsAndEquipment": {
+              "lookDifferent": true
+            }
+          },
+          "apparentChange": {
+            "canSeem": {
+              "oneFootShorterOrTaller": true,
+              "thin": true,
+              "fat": true,
+              "orInBetween": true
+            },
+            "cannotChange": {
+              "yourBodyType": true
+            },
+            "extentUpToYou": {
+              "suchAs": [
+                "add or obscure a minor feature",
+                "look like an entirely different person"
+              ]
+            }
+          },
+          "doesNotProvide": {
+            "theAbilitiesOrMannerisms": {
+              "of": {
+                "theChosenForm": true
+              }
+            }
+          },
+          "doesNotAlter": {
+            "thePerceivedTactileOrAudibleProperties": {
+              "ofYouOrYourEquipment": true
+            }
+          },
+          "disguiseBonus": {
+            "disguiseCheckBonus": 10,
+            "when": {
+              "youUseThisSpellToCreateADisguise": true
+            }
+          },
+          "aCreatureThatInteracts": {
+            "getsAWillSave": {
+              "toRecognize": {
+                "itAsAnIllusion": true
+              }
+            }
+          },
+          "operation": "group-appearance-glamer",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: Will negates for unwilling targets, Will disbelief (if interacted with) for interactors",
+          "spellResistance": true,
+          "spellResistanceSeeTextNote": "see text: yes for unwilling targets, no for interactors",
+          "exceptThatYouCanChangeTheAppearanceOf": {
+            "otherPeople": true
+          },
+          "affectedCreatures": {
+            "resumeTheirNormalAppearances": {
+              "ifSlain": true
+            }
+          },
+          "unwillingTargets": {
+            "canNegate": {
+              "theSpellsEffectOnThem": {
+                "by": [
+                  "making Will saves",
+                  "with spell resistance"
+                ]
+              }
+            }
+          },
+          "targetRange": "one creature per two levels, no two of which can be more than 30 ft. apart",
+          "durationNote": "12 hours (D), dismissible",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Seeming"
+          },
+          "id": "seeming:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 12,
+            "dismissible": true
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "veil": [
+        {
+          "operation": "group-appearance-glamer",
+          "saveType": "will",
+          "saveMode": "negates",
+          "savingThrowSeeTextNote": "see text: unwilling targets negate via Will save or SR; interactors attempt Will disbelief saves but SR doesn't help",
+          "spellResistance": true,
+          "spellResistanceSeeTextNote": "see text: yes for unwilling targets; spell resistance doesn't help interactors",
+          "instantlyChanges": {
+            "theAppearanceOfTheSubjects": {
+              "thenMaintains": {
+                "thatAppearance": {
+                  "forTheSpellsDuration": true
+                }
+              }
+            }
+          },
+          "youCanMakeTheSubjects": {
+            "appearToBeAnythingYouWish": true
+          },
+          "theSubjects": {
+            "lookFeelAndSmellJustLike": {
+              "theCreaturesTheSpellMakesThemResemble": true
+            },
+            "resumeTheirNormalAppearances": {
+              "ifSlain": true
+            }
+          },
+          "mustSucceedOn": {
+            "aDisguiseCheck": {
+              "toDuplicate": {
+                "theAppearanceOfASpecificIndividual": true
+              }
+            }
+          },
+          "givesYouABonusOnTheCheck": 10,
+          "unwillingTargets": {
+            "canNegate": {
+              "theSpellsEffectOnThem": {
+                "by": [
+                  "making Will saves",
+                  "with spell resistance"
+                ]
+              }
+            }
+          },
+          "thoseWhoInteract": {
+            "canAttempt": {
+              "willDisbeliefSaves": {
+                "toSeeThrough": {
+                  "theGlamer": true
+                }
+              }
+            },
+            "butSpellResistance": {
+              "doesntHelp": true
+            }
+          },
+          "targetRange": "one or more creatures, no two of which can be more than 30 ft. apart",
+          "durationNote": "registry kind=elapsed with maintenance=concentration: concentration plus 1 hour/level (D)",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Veil"
+          },
+          "id": "veil:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "zone-of-silence": [
+        {
+          "operation": "sound-manipulation-zone",
+          "applicationMode": "adjudicate",
+          "fieldNote": "saving throw and spell resistance omitted in source: left unstated (review)",
+          "manipulates": {
+            "soundWaves": {
+              "inYourImmediateVicinity": true
+            }
+          },
+          "youAndThoseWithinTheArea": {
+            "canConverseNormally": true
+          },
+          "noOneOutside": {
+            "canHear": [
+              "your voices",
+              "any other noises from within"
+            ],
+            "including": [
+              "language-dependent spell effects",
+              "sonic spell effects"
+            ]
+          },
+          "theEffect": {
+            "centeredOnYou": true,
+            "movesWithYou": true
+          },
+          "anyoneWhoEnters": {
+            "immediatelyBecomes": {
+              "subjectToItsEffects": true
+            }
+          },
+          "thoseWhoLeave": {
+            "areNoLonger": {
+              "affected": true
+            }
+          },
+          "note": {
+            "aSuccessfulSpotCheck": {
+              "toReadLips": {
+                "canStillReveal": {
+                  "whatsSaidInside": {
+                    "aZoneOfSilence": true
+                  }
+                }
+              }
+            }
+          },
+          "targetRange": "5-ft.-radius emanation centered on you",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Zone of Silence"
+          },
+          "id": "zone-of-silence:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          }
+        }
+      ],
       "binding": [
         {
           "operation": "binding",
@@ -416728,6 +417400,895 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/silence/0/duration"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1": {
+        "title": "False vision:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/false-vision/0/source"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/anyDivinationScryingSpell": {
+        "title": "Any divination scrying spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/anyDivinationScryingSpell"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea": {
+        "title": "Used to view anything within the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives": {
+        "title": "Instead receives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives/aFalseImage": {
+        "title": "A false image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives/aFalseImage"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives/aFalseImage/definedByYou": {
+        "title": "Defined by you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/anyDivinationScryingSpell/usedToViewAnythingWithinTheArea/insteadReceives/aFalseImage/definedByYou"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/asLongAsTheDurationLasts": {
+        "title": "As long as the duration lasts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/asLongAsTheDurationLasts"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/asLongAsTheDurationLasts/youCanConcentrate": {
+        "title": "You can concentrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/asLongAsTheDurationLasts/youCanConcentrate"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/asLongAsTheDurationLasts/youCanConcentrate/toChange": {
+        "title": "To change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/asLongAsTheDurationLasts/youCanConcentrate/toChange"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/asLongAsTheDurationLasts/youCanConcentrate/toChange/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/asLongAsTheDurationLasts/youCanConcentrate/toChange/theImage"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/whileYouArentConcentrating": {
+        "title": "While you arent concentrating",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/whileYouArentConcentrating"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/whileYouArentConcentrating/theImageRemains": {
+        "title": "The image remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/whileYouArentConcentrating/theImageRemains"
+      },
+      "effects.spellEffectsBySpellId/false-vision/false-vision:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/false-vision/0/duration"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1": {
+        "title": "Hallucinatory terrain:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/source"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/makesNaturalTerrain": {
+        "title": "Makes natural terrain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/makesNaturalTerrain"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/makesNaturalTerrain/lookSoundAndSmellLike": {
+        "title": "Look sound and smell like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/makesNaturalTerrain/lookSoundAndSmellLike"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/structuresEquipmentAndCreatures": {
+        "title": "Structures equipment and creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/structuresEquipmentAndCreatures"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/structuresEquipmentAndCreatures/withinTheArea": {
+        "title": "Within the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/structuresEquipmentAndCreatures/withinTheArea"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/structuresEquipmentAndCreatures/withinTheArea/areNot": {
+        "title": "Are not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/structuresEquipmentAndCreatures/withinTheArea/areNot"
+      },
+      "effects.spellEffectsBySpellId/hallucinatory-terrain/hallucinatory-terrain:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/hallucinatory-terrain/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1": {
+        "title": "Mirage arcana:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/source"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/makesNaturalTerrain": {
+        "title": "Makes natural terrain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/makesNaturalTerrain"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/makesNaturalTerrain/lookSoundAndSmellLike": {
+        "title": "Look sound and smell like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/makesNaturalTerrain/lookSoundAndSmellLike"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/structuresEquipmentAndCreatures": {
+        "title": "Structures equipment and creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/structuresEquipmentAndCreatures"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/structuresEquipmentAndCreatures/withinTheArea": {
+        "title": "Within the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/structuresEquipmentAndCreatures/withinTheArea"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/structuresEquipmentAndCreatures/withinTheArea/areNot": {
+        "title": "Are not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/structuresEquipmentAndCreatures/withinTheArea/areNot"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/enablesYouToMake": {
+        "title": "Enables you to make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/enablesYouToMake"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/enablesYouToMake/anyArea": {
+        "title": "Any area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/enablesYouToMake/anyArea"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/enablesYouToMake/anyArea/appearToBe": {
+        "title": "Appear to be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/enablesYouToMake/anyArea/appearToBe"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/theIllusion": {
+        "title": "The illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/theIllusion"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/unlikeHallucinatoryTerrain": {
+        "title": "Unlike hallucinatory terrain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/unlikeHallucinatoryTerrain"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/unlikeHallucinatoryTerrain/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/unlikeHallucinatoryTerrain/theSpell"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/unlikeHallucinatoryTerrain/theSpell/canAlter": {
+        "title": "Can alter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/unlikeHallucinatoryTerrain/theSpell/canAlter"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/still": {
+        "title": "Still",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/still"
+      },
+      "effects.spellEffectsBySpellId/mirage-arcana/mirage-arcana:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mirage-arcana/0/duration"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1": {
+        "title": "Leomunds trap:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/source"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/makesALockOrOtherSmallMechanism": {
+        "title": "Makes alock or other small mechanism",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/makesALockOrOtherSmallMechanism"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/makesALockOrOtherSmallMechanism/seemToBeTrapped": {
+        "title": "Seem to be trapped",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/makesALockOrOtherSmallMechanism/seemToBeTrapped"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/anyCharacterAbleToDetectTraps": {
+        "title": "Any character able to detect traps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/anyCharacterAbleToDetectTraps"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/anyCharacterAbleToDetectTraps/orWhoUses": {
+        "title": "Or who uses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/anyCharacterAbleToDetectTraps/orWhoUses"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/anyCharacterAbleToDetectTraps/orWhoUses/anySpellOrDevice": {
+        "title": "Any spell or device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/anyCharacterAbleToDetectTraps/orWhoUses/anySpellOrDevice"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/anyCharacterAbleToDetectTraps/isCertainARealTrapExists": {
+        "title": "Is certain areal trap exists",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/anyCharacterAbleToDetectTraps/isCertainARealTrapExists"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/theEffectIsIllusory": {
+        "title": "The effect is illusory",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/theEffectIsIllusory"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/theEffectIsIllusory/nothingHappensIf": {
+        "title": "Nothing happens if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/theEffectIsIllusory/nothingHappensIf"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/theEffectIsIllusory/nothingHappensIf/theTrap": {
+        "title": "The trap",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/theEffectIsIllusory/nothingHappensIf/theTrap"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/castingFailsIf": {
+        "title": "Casting fails if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/castingFailsIf"
+      },
+      "effects.spellEffectsBySpellId/leomunds-trap/leomunds-trap:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/leomunds-trap/0/duration"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1": {
+        "title": "Magic mouth:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/magic-mouth/0/source"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues": {
+        "title": "Imbues",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature": {
+        "title": "The chosen object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with": {
+        "title": "With",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth": {
+        "title": "An enchanted mouth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears": {
+        "title": "Suddenly appears",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks": {
+        "title": "And speaks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage": {
+        "title": "Its message",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage/theNextTime": {
+        "title": "The next time",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage/theNextTime"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage/theNextTime/aSpecifiedEvent": {
+        "title": "A specified event",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/imbues/theChosenObjectOrCreature/with/anEnchantedMouth/suddenlyAppears/andSpeaks/itsMessage/theNextTime/aSpecifiedEvent"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/theMessage": {
+        "title": "The message",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/theMessage"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes": {
+        "title": "It does",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes/moveAccordingTo": {
+        "title": "Move according to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes/moveAccordingTo"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes/statueExample": {
+        "title": "Statue example",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes/statueExample"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes/statueExample/theMouthOfTheStatue": {
+        "title": "The mouth of the statue",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes/statueExample/theMouthOfTheStatue"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes/statueExample/theMouthOfTheStatue/wouldMove": {
+        "title": "Would move",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes/statueExample/theMouthOfTheStatue/wouldMove"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/itDoes/statueExample/theMouthOfTheStatue/wouldMove/andAppear": {
+        "title": "And appear",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/itDoes/statueExample/theMouthOfTheStatue/wouldMove/andAppear"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/functionsWhen": {
+        "title": "Functions when",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/functionsWhen"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/functionsWhen/specificConditions": {
+        "title": "Specific conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/functionsWhen/specificConditions"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/functionsWhen/specificConditions/fulfilled": {
+        "title": "Fulfilled",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/functionsWhen/specificConditions/fulfilled"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/functionsWhen/specificConditions/fulfilled/accordingTo": {
+        "title": "According to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/functionsWhen/specificConditions/fulfilled/accordingTo"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/functionsWhen/specificConditions/fulfilled/accordingTo/yourCommand": {
+        "title": "Your command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/functionsWhen/specificConditions/fulfilled/accordingTo/yourCommand"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/commands": {
+        "title": "Commands",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/commands"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/commands/asGeneralOrAsDetailed": {
+        "title": "As general or as detailed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/commands/asGeneralOrAsDetailed"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules": {
+        "title": "Trigger rules",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/reactTo": {
+        "title": "React to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/reactTo"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/disguisesAndIllusions": {
+        "title": "Disguises and illusions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/disguisesAndIllusions"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/normalDarkness": {
+        "title": "Normal darkness",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/normalDarkness"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/normalDarkness/doesNotDefeat": {
+        "title": "Does not defeat",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/normalDarkness/doesNotDefeat"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/magicalDarknessOrInvisibility": {
+        "title": "Magical darkness or invisibility",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/magicalDarknessOrInvisibility"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/magicalDarknessOrInvisibility/defeats": {
+        "title": "Defeats",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/magicalDarknessOrInvisibility/defeats"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/silentMovementOrMagicalSilence": {
+        "title": "Silent movement or magical silence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/silentMovementOrMagicalSilence"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/silentMovementOrMagicalSilence/defeats": {
+        "title": "Defeats",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/silentMovementOrMagicalSilence/defeats"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/audibleTriggers": {
+        "title": "Audible triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/audibleTriggers"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/actions": {
+        "title": "Actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/actions"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/actions/canServeAsTriggers": {
+        "title": "Can serve as triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/actions/canServeAsTriggers"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/cannotDistinguish": {
+        "title": "Cannot distinguish",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/cannotDistinguish"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRules/cannotDistinguish/exceptBy": {
+        "title": "Except by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRules/cannotDistinguish/exceptBy"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRangeLimit": {
+        "title": "Trigger range limit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRangeLimit"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRangeLimit/example": {
+        "title": "Example",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRangeLimit/example"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRangeLimit/example/a6thLevelCaster": {
+        "title": "A6th level caster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRangeLimit/example/a6thLevelCaster"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRangeLimit/example/a6thLevelCaster/canCommand": {
+        "title": "Can command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRangeLimit/example/a6thLevelCaster/canCommand"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/triggerRangeLimit/regardlessOfRange": {
+        "title": "Regardless of range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/triggerRangeLimit/regardlessOfRange"
+      },
+      "effects.spellEffectsBySpellId/magic-mouth/magic-mouth:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/magic-mouth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1": {
+        "title": "Screen:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/screen/0/source"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/combinesSeveralElements": {
+        "title": "Combines several elements",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/combinesSeveralElements"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/combinesSeveralElements/toCreate": {
+        "title": "To create",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/combinesSeveralElements/toCreate"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/combinesSeveralElements/toCreate/aPowerfulProtection": {
+        "title": "A powerful protection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/combinesSeveralElements/toCreate/aPowerfulProtection"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/whenCasting": {
+        "title": "When casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/whenCasting"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/whenCasting/youDictate": {
+        "title": "You dictate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/whenCasting/youDictate"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/whenCasting/youDictate/whatWillAndWillNotBeObserved": {
+        "title": "What will and will not be observed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/whenCasting/youDictate/whatWillAndWillNotBeObserved"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/whenCasting/theIllusionMustBeStated": {
+        "title": "The illusion must be stated",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/whenCasting/theIllusionMustBeStated"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/onceTheConditionsAreSet": {
+        "title": "Once the conditions are set",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/onceTheConditionsAreSet"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/attemptsToScryTheArea": {
+        "title": "Attempts to scry the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/attemptsToScryTheArea"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/attemptsToScryTheArea/automaticallyDetect": {
+        "title": "Automatically detect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/attemptsToScryTheArea/automaticallyDetect"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/attemptsToScryTheArea/automaticallyDetect/theImage": {
+        "title": "The image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/attemptsToScryTheArea/automaticallyDetect/theImage"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/directObservation": {
+        "title": "Direct observation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/directObservation"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/directObservation/mayAllowASave": {
+        "title": "May allow asave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/directObservation/mayAllowASave"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/directObservation/if": {
+        "title": "If",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/directObservation/if"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/directObservation/if/thereIsCauseToDisbelieve": {
+        "title": "There is cause to disbelieve",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/directObservation/if/thereIsCauseToDisbelieve"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea": {
+        "title": "Even entering the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave": {
+        "title": "Or necessarily allow asave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave/assuming": {
+        "title": "Assuming",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave/assuming"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings": {
+        "title": "Hidden beings",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay": {
+        "title": "Take care to stay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay/outOfTheWayOf": {
+        "title": "Out of the way of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay/outOfTheWayOf"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay/outOfTheWayOf/thoseAffectedByTheIllusion": {
+        "title": "Those affected by the illusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/evenEnteringTheArea/orNecessarilyAllowASave/assuming/hiddenBeings/takeCareToStay/outOfTheWayOf/thoseAffectedByTheIllusion"
+      },
+      "effects.spellEffectsBySpellId/screen/screen:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/screen/0/duration"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1": {
+        "title": "Seeming:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/seeming/0/source"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/makesYourself": {
+        "title": "Makes yourself",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/makesYourself"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/makesYourself/includingClothingArmorWeaponsAndEquipment": {
+        "title": "Including clothing armor weapons and equipment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/makesYourself/includingClothingArmorWeaponsAndEquipment"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/apparentChange": {
+        "title": "Apparent change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/apparentChange"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/apparentChange/canSeem": {
+        "title": "Can seem",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/apparentChange/canSeem"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/apparentChange/cannotChange": {
+        "title": "Cannot change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/apparentChange/cannotChange"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/apparentChange/extentUpToYou": {
+        "title": "Extent up to you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/apparentChange/extentUpToYou"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/doesNotProvide": {
+        "title": "Does not provide",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/doesNotProvide"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/doesNotProvide/theAbilitiesOrMannerisms": {
+        "title": "The abilities or mannerisms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/doesNotProvide/theAbilitiesOrMannerisms"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/doesNotProvide/theAbilitiesOrMannerisms/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/doesNotProvide/theAbilitiesOrMannerisms/of"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/doesNotAlter": {
+        "title": "Does not alter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/doesNotAlter"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/doesNotAlter/thePerceivedTactileOrAudibleProperties": {
+        "title": "The perceived tactile or audible properties",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/doesNotAlter/thePerceivedTactileOrAudibleProperties"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/disguiseBonus": {
+        "title": "Disguise bonus",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/disguiseBonus"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/disguiseBonus/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/disguiseBonus/when"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/aCreatureThatInteracts": {
+        "title": "A creature that interacts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/aCreatureThatInteracts"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/aCreatureThatInteracts/getsAWillSave": {
+        "title": "Gets awill save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/aCreatureThatInteracts/getsAWillSave"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/aCreatureThatInteracts/getsAWillSave/toRecognize": {
+        "title": "To recognize",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/aCreatureThatInteracts/getsAWillSave/toRecognize"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/exceptThatYouCanChangeTheAppearanceOf": {
+        "title": "Except that you can change the appearance of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/exceptThatYouCanChangeTheAppearanceOf"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/affectedCreatures/resumeTheirNormalAppearances": {
+        "title": "Resume their normal appearances",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/affectedCreatures/resumeTheirNormalAppearances"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/unwillingTargets": {
+        "title": "Unwilling targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/unwillingTargets"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/unwillingTargets/canNegate": {
+        "title": "Can negate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/unwillingTargets/canNegate"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/unwillingTargets/canNegate/theSpellsEffectOnThem": {
+        "title": "The spells effect on them",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/unwillingTargets/canNegate/theSpellsEffectOnThem"
+      },
+      "effects.spellEffectsBySpellId/seeming/seeming:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/seeming/0/duration"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1": {
+        "title": "Veil:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/veil/0/source"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/instantlyChanges": {
+        "title": "Instantly changes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/instantlyChanges"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/instantlyChanges/theAppearanceOfTheSubjects": {
+        "title": "The appearance of the subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/instantlyChanges/theAppearanceOfTheSubjects"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/instantlyChanges/theAppearanceOfTheSubjects/thenMaintains": {
+        "title": "Then maintains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/instantlyChanges/theAppearanceOfTheSubjects/thenMaintains"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/instantlyChanges/theAppearanceOfTheSubjects/thenMaintains/thatAppearance": {
+        "title": "That appearance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/instantlyChanges/theAppearanceOfTheSubjects/thenMaintains/thatAppearance"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/youCanMakeTheSubjects": {
+        "title": "You can make the subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/youCanMakeTheSubjects"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/theSubjects": {
+        "title": "The subjects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/theSubjects"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/theSubjects/lookFeelAndSmellJustLike": {
+        "title": "Look feel and smell just like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/theSubjects/lookFeelAndSmellJustLike"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/theSubjects/resumeTheirNormalAppearances": {
+        "title": "Resume their normal appearances",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/theSubjects/resumeTheirNormalAppearances"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/mustSucceedOn": {
+        "title": "Must succeed on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/mustSucceedOn"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/mustSucceedOn/aDisguiseCheck": {
+        "title": "A disguise check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/mustSucceedOn/aDisguiseCheck"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/mustSucceedOn/aDisguiseCheck/toDuplicate": {
+        "title": "To duplicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/mustSucceedOn/aDisguiseCheck/toDuplicate"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/unwillingTargets": {
+        "title": "Unwilling targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/unwillingTargets"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/unwillingTargets/canNegate": {
+        "title": "Can negate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/unwillingTargets/canNegate"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/unwillingTargets/canNegate/theSpellsEffectOnThem": {
+        "title": "The spells effect on them",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/unwillingTargets/canNegate/theSpellsEffectOnThem"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/thoseWhoInteract": {
+        "title": "Those who interact",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/thoseWhoInteract"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/thoseWhoInteract/canAttempt": {
+        "title": "Can attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/thoseWhoInteract/canAttempt"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/thoseWhoInteract/canAttempt/willDisbeliefSaves": {
+        "title": "Will disbelief saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/thoseWhoInteract/canAttempt/willDisbeliefSaves"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/thoseWhoInteract/canAttempt/willDisbeliefSaves/toSeeThrough": {
+        "title": "To see through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/thoseWhoInteract/canAttempt/willDisbeliefSaves/toSeeThrough"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/thoseWhoInteract/butSpellResistance": {
+        "title": "But spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/thoseWhoInteract/butSpellResistance"
+      },
+      "effects.spellEffectsBySpellId/veil/veil:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/veil/0/duration"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1": {
+        "title": "Zone of silence:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/source"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/manipulates": {
+        "title": "Manipulates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/manipulates"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/manipulates/soundWaves": {
+        "title": "Sound waves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/manipulates/soundWaves"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/youAndThoseWithinTheArea": {
+        "title": "You and those within the area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/youAndThoseWithinTheArea"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/noOneOutside": {
+        "title": "No one outside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/noOneOutside"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/theEffect": {
+        "title": "The effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/theEffect"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/anyoneWhoEnters": {
+        "title": "Anyone who enters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/anyoneWhoEnters"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/anyoneWhoEnters/immediatelyBecomes": {
+        "title": "Immediately becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/anyoneWhoEnters/immediatelyBecomes"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/thoseWhoLeave": {
+        "title": "Those who leave",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/thoseWhoLeave"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/thoseWhoLeave/areNoLonger": {
+        "title": "Are no longer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/thoseWhoLeave/areNoLonger"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/note": {
+        "title": "Note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/note"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/note/aSuccessfulSpotCheck": {
+        "title": "A successful spot check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/note/aSuccessfulSpotCheck"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/note/aSuccessfulSpotCheck/toReadLips": {
+        "title": "To read lips",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/note/aSuccessfulSpotCheck/toReadLips"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/note/aSuccessfulSpotCheck/toReadLips/canStillReveal": {
+        "title": "Can still reveal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/note/aSuccessfulSpotCheck/toReadLips/canStillReveal"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/note/aSuccessfulSpotCheck/toReadLips/canStillReveal/whatsSaidInside": {
+        "title": "Whats said inside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/note/aSuccessfulSpotCheck/toReadLips/canStillReveal/whatsSaidInside"
+      },
+      "effects.spellEffectsBySpellId/zone-of-silence/zone-of-silence:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/zone-of-silence/0/duration"
       },
       "effects.spellEffectsBySpellId/binding/binding:1": {
         "title": "Binding:1",
