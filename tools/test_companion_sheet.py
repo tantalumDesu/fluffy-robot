@@ -98,7 +98,7 @@ class CompanionSheetTest(unittest.TestCase):
         history = replay_level_history(self.core, ['druid'] * 3)
         griffon = project_creature(self.core, history,
                                    dict(instanceId='g', definitionId='griffon'))
-        self.assertEqual(griffon['speedsById']['fly'], dict(speedFt=50, maneuverability='average'))
+        self.assertEqual(griffon['speedsById']['fly'], dict(speedFt=80, maneuverability='average'))
         self.assertEqual(griffon['speedsById']['land'], griffon['landSpeedFt'])
         wolf = project_creature(self.core, history,
                                 dict(instanceId='w', definitionId='wolf', bonusHitDieRolls=[4, 5]))

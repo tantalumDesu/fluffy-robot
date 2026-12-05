@@ -593,3 +593,144 @@ class AnimalGrowthTest(unittest.TestCase):
         self.assertEqual((rows[3]['statId'], rows[3]['amount'], rows[3]['bonusType']),
                          ('save', 4, 'resistance'))
         self.assertEqual(rows[0]['duration'], {'unit': 'minute', 'perCasterLevel': 1})
+
+
+class WoundFamilyTest(unittest.TestCase):
+    """The cure/inflict mirror: positive energy heals the living and wounds
+    the undead, negative energy reverses it; the minor pair moves a flat
+    point; dice plus 1 point per caster level cap at 5/10/15/20 single and
+    25/30/35/40 mass."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = SPELLS
+
+    def row(self, key):
+        row, = self.spells[key]
+        self.assertEqual(row['operation'], 'healing')
+        return row
+
+    def test_the_single_target_progression(self):
+        for key, dice, cap in (('cure-minor-wounds', None, None),
+                               ('cure-light-wounds', '1d8', 5),
+                               ('cure-moderate-wounds', '2d8', 10),
+                               ('cure-serious-wounds', '3d8', 15),
+                               ('cure-critical-wounds', '4d8', 20),
+                               ('inflict-light-wounds', '1d8', 5),
+                               ('inflict-moderate-wounds', '2d8', 10),
+                               ('inflict-serious-wounds', '3d8', 15),
+                               ('inflict-critical-wounds', '4d8', 20)):
+            row = self.row(key)
+            self.assertEqual(row['dice'], dice, key)
+            self.assertEqual(row['maxCasterLevelBonus'], cap, key)
+            self.assertEqual(row['hitPointsPerCasterLevel'], 1 if dice else None, key)
+            self.assertEqual(row['fixedPoints'], None if dice else 1, key)
+
+    def test_the_mass_progression_hits_one_creature_per_level(self):
+        for key, dice, cap in (('cure-light-wounds-mass', '1d8', 25),
+                               ('cure-moderate-wounds-mass', '2d8', 30),
+                               ('cure-serious-wounds-mass', '3d8', 35),
+                               ('cure-critical-wounds-mass', '4d8', 40),
+                               ('inflict-light-wounds-mass', '1d8', 25),
+                               ('inflict-critical-wounds-mass', '4d8', 40)):
+            row = self.row(key)
+            self.assertEqual(row['dice'], dice, key)
+            self.assertEqual(row['maxCasterLevelBonus'], cap, key)
+            self.assertIsNone(row['touchDelivery'], key)
+            self.assertEqual(row['targetsPerCasterLevel'], 1, key)
+
+    def test_positive_energy_heals_the_living_and_wounds_the_dead(self):
+        cure = self.row('cure-light-wounds')
+        self.assertTrue(cure['healsLiving'] and cure['damagesUndead'])
+        self.assertFalse(cure['healsUndead'] or cure['damagesLiving'])
+        inflict = self.row('inflict-light-wounds')
+        self.assertTrue(inflict['healsUndead'] and inflict['damagesLiving'])
+        self.assertFalse(inflict['healsLiving'] or inflict['damagesUndead'])
+
+    def test_save_modes_match_the_spells(self):
+        self.assertEqual(self.row('cure-light-wounds')['saveMode'], 'half-harmless')
+        self.assertEqual(self.row('inflict-minor-wounds')['saveMode'], 'negates')
+        self.assertEqual(self.row('inflict-light-wounds')['saveMode'], 'half')
+
+    def test_heal_and_harm_invert_and_keep_the_limits(self):
+        heal = self.row('heal')
+        self.assertEqual((heal['pointsPerCasterLevel'], heal['maxPoints']), (10, 150))
+        self.assertEqual(heal['onUndeadActsLike'], 'harm')
+        self.assertTrue(heal['doesNotRemoveNegativeLevels'])
+        self.assertTrue(heal['doesNotRestorePermanentLevelOrAbilityDrains'])
+        self.assertEqual(heal['endsConditions'][:3],
+                         ['ability-damaged', 'blinded', 'confused'])
+        self.assertEqual(len(heal['endsConditions']), 15)
+        harm = self.row('harm')
+        self.assertEqual((harm['pointsPerCasterLevel'], harm['maxPoints']), (10, 150))
+        self.assertEqual(harm['onUndeadActsLike'], 'heal')
+        self.assertTrue(harm['saveLimitsDamage'])
+        self.assertEqual(harm['cannotReduceTargetBelowHp'], 1)
+        mass = self.row('heal-mass')
+        self.assertEqual(mass['targetsPerCasterLevel'], 1)
+
+
+class SummonControlFamilyTest(unittest.TestCase):
+    """The mind-affecting and form-changing spells players point at the
+    enemy summoner's monster."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = SPELLS
+
+    def row(self, key):
+        row, = self.spells[key]
+        return row
+
+    def test_charm_monster_makes_it_friendly_not_obedient(self):
+        row = self.row('charm-monster')
+        self.assertEqual(row['operation'], 'condition-delivery')
+        self.assertEqual((row['saveType'], row['saveMode']), ('will', 'negates'))
+        self.assertEqual(row['threatenedOrAttackedSaveBonus'], 5)
+        outcome = row['outcomes']['failed']
+        self.assertTrue(outcome['charmed'])
+        self.assertEqual(outcome['attitude'], 'friendly')
+        self.assertTrue(outcome['ordersRequireOpposedCharismaCheck'])
+        self.assertTrue(outcome['suicidalOrObviouslyHarmfulOrdersNeverObeyed'])
+        self.assertTrue(outcome['threatByCasterOrAlliesBreaksSpell'])
+
+    def test_dominate_monster_controls_over_the_link(self):
+        row = self.row('dominate-monster')
+        self.assertEqual(row['operation'], 'mind-control')
+        self.assertTrue(row['telepathicLink'])
+        self.assertTrue(row['sharedLanguageFullCommands'])
+        self.assertEqual(row['basicCommandsWithoutSharedLanguage'],
+                         ['come here', 'go there', 'fight', 'stand still'])
+        self.assertEqual(row['newCommandAction'], 'standard')
+        self.assertEqual(row['senseMotiveDetectsDc'], 15)
+
+    def test_baleful_polymorph_keeps_its_retention_list(self):
+        row = self.row('baleful-polymorph')
+        self.assertEqual(row['operation'], 'polymorph-target')
+        self.assertEqual(row['newForm'], 'small-or-smaller-animal-of-1-hd-or-less')
+        for field in ('retainsAlignment', 'retainsHitPoints',
+                      'retainsNormalHitDiceForHdBasedEffects',
+                      'understandsButCannotSpeakOldLanguages', 'itemsFallToGround'):
+            self.assertTrue(row[field], field)
+        self.assertEqual(row['fatalFormSaveBonus'], 4)
+        self.assertTrue(row['after24HoursWillSaveOrBecomesAverageAnimal'])
+        self.assertTrue(row['incorporealAndGaseousImmune'])
+
+    def test_flesh_to_stone_delivers_the_petrified_condition(self):
+        row = self.row('flesh-to-stone')
+        outcome = row['outcomes']['failed']
+        self.assertEqual(outcome['conditionId'], 'petrified')
+        self.assertTrue(outcome['permanentUntilRestored'])
+        self.assertTrue(row['carriedGearTurnsWithSubject'])
+        self.assertTrue(row['statueDamagePersistsThroughRestoration'])
+
+    def test_slow_carries_the_penalties_and_the_haste_counter(self):
+        rows = self.spells['slow']
+        condition = next(r for r in rows if r['operation'] == 'condition-delivery')
+        self.assertTrue(condition['singleMoveOrStandardEachTurn'])
+        self.assertTrue(condition['halfSpeedRoundsDownToNext5Ft'])
+        self.assertTrue(condition['multipleSlowEffectsDoNotStack'])
+        penalties = {r['statId']: r['amount'] for r in rows if r['operation'] == 'modifier'}
+        self.assertEqual(penalties, {'attack': -1, 'ac': -1, 'save': -1})
+        reflex, = [r for r in rows if r.get('requires')]
+        self.assertEqual(reflex['requires'], {'saveType': 'reflex'})

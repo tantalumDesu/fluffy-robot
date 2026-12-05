@@ -135,7 +135,7 @@ Initiative:	+8 (+4 Dex, +4 Improved Initiative)
 Speed:	40 ft., fly 90 ft. (good)
 Armor Class:	23 (–1 size, +4 Dex, +10 natural), touch 13, flat-footed 17
 Base Attack/Grapple:	+12/+22
-Attack:	—
+Attack:	Hoof +17 melee (3d6+6)
 Full Attack:	2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee
 Space/Reach:	10 ft./5 ft.
 Special Attacks:	

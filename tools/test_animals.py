@@ -35,24 +35,28 @@ IDS = ['ape', 'baboon', 'baleen-whale', 'bear-black', 'bear-brown', 'bear-polar'
        'bison', 'boar', 'cachalot-whale', 'cheetah', 'constrictor-snake', 'crocodile',
        'crocodile-giant', 'deinonychus', 'elasmosaurus', 'huge-shark', 'large-shark',
        'lion', 'lizard', 'manta-ray', 'medium-shark', 'megaraptor', 'monkey',
-       'octopus', 'octopus-giant', 'porpoise', 'rhinoceros', 'roc', 'squid',
-       'squid-giant', 'triceratops', 'tyrannosaurus', 'whale-orca']
+       'octopus', 'octopus-giant', 'porpoise', 'rhinoceros', 'roc', 'sea-cat',
+       'squid', 'squid-giant', 'triceratops', 'tyrannosaurus', 'whale-orca']
 
 # The grapple lines the SRD prints with the Improved Grab +4 already folded
 # in (the bears, crocodiles, constrictor, and lion do not fold it in).
 GRAPPLE_EXCEPTIONS = {'octopus', 'squid', 'squid-giant'}
+# The sea cat is the SRD's magical beast living in the ANIMALS container
+# file: it advances at the full 1:1 magical-beast progression, not the
+# animal 3/4 — its BAB line is its own pin, not a census error.
+BAB_EXCEPTIONS = {'sea-cat'}
 GRAPPLE_SIZE = {'fine': -16, 'diminutive': -12, 'tiny': -8, 'small': -4, 'medium': 0,
                 'large': +4, 'huge': +8, 'gargantuan': +12, 'colossal': +16}
 
 
 class CatalogShapeTest(unittest.TestCase):
-    """The 33 blocks and the three family intros, with their source lines."""
+    """The 34 blocks and the three family intros, with their source lines."""
 
-    def test_thirty_three_creatures_and_three_sections(self):
+    def test_thirty_four_creatures_and_three_sections(self):
         self.assertEqual(sorted(ANIMALS), IDS)
         self.assertEqual(sorted(SECTIONS), ['dinosaur', 'shark', 'whale'])
         self.assertEqual([SECTIONS[key]['line'] for key in ('dinosaur', 'whale', 'shark')],
-                         [762, 939, 1049])
+                         [797, 974, 1084])
         self.assertEqual(COMPANIONS['animalSharedTraits']['file'], 'ANIMALS.txt')
         self.assertEqual(COMPANIONS['animalSharedTraits']['duplicates'], [])
 
@@ -111,6 +115,23 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual((roc['baseAttackBonus'], roc['grappleBonus']), (13, 37))
         self.assertEqual(roc['flySpeedFt'], 80)
 
+    def test_the_sea_cat(self):
+        # Filed in ANIMALS.txt at the DM's transcription (MM print order,
+        # between the roc and the squid) but typed as the SRD's Large
+        # Magical Beast. The bite is a SRD-listed secondary-style +4 —
+        # verbatim, not an arithmetic error.
+        sea_cat = ANIMALS['sea-cat']
+        self.assertEqual(sea_cat['classification'], 'Large Magical Beast')
+        self.assertEqual(sea_cat['hitDiceText'], '6d10+18 (51 hp)')
+        self.assertEqual((sea_cat['armorClass'], sea_cat['challengeRating']), (18, 4))
+        self.assertEqual(sea_cat['meleeAttack'],
+                         dict(count=1, name='claw', attackBonus=9, damageText='1d6+4'))
+        self.assertEqual(sea_cat['fullAttackText'],
+                         '2 claws +9 melee (1d6+4) and bite +4 melee (1d8+2)')
+        self.assertEqual(sea_cat['specialAttackNames'], ['Rend 2d6+6'])
+        self.assertEqual(sea_cat['swimSpeedFt'], 40)
+        self.assertEqual((sea_cat['fort'], sea_cat['ref'], sea_cat['will']), (8, 6, 5))
+
     def test_the_triceratops_en_dash_initiative(self):
         triceratops = ANIMALS['triceratops']
         self.assertEqual(triceratops['initiativeText'], '–1')
@@ -155,8 +176,18 @@ class CensusTest(unittest.TestCase):
 
     def test_every_base_attack_bonus_follows_the_animal_progression(self):
         for creature_id, record in ANIMALS.items():
+            if creature_id in BAB_EXCEPTIONS:
+                continue
             self.assertEqual(record['baseAttackBonus'], math.floor(record['hitDice'] * 3 / 4),
                              creature_id)
+
+    def test_the_magical_beast_exception_advances_one_to_one(self):
+        # The SRD's sea cat is a magical beast (full 1:1 BAB) filed in the
+        # ANIMALS container: BAB +6 on 6 HD, and the grapple still follows
+        # the formula from that BAB (+6, Str +4, Large +4 = +14).
+        sea_cat = ANIMALS['sea-cat']
+        self.assertEqual(sea_cat['baseAttackBonus'], sea_cat['hitDice'])
+        self.assertEqual(sea_cat['grappleBonus'], 14)
 
     def test_every_grapple_bonus_follows_the_formula_but_the_srd_folds(self):
         for creature_id, record in ANIMALS.items():

@@ -1936,6 +1936,115 @@ SRD pages. The verdict, in full:
 - 1149 tests OK, all audits and prettier clean; the /tmp diff harness is session-local and not
   committed.
 
+### Summon-directed spells and the summoned-mount edge (2026-12-05)
+
+The audit a player actually runs: a balor just appeared, what can I do to it, can I sit on my
+summon, and can it carry my loot. The corpus answered more than expected; the gaps found are typed
+below, and everything not implemented is listed with its reason.
+
+**Summon-directed spell coverage was swept, not assumed.** Every spell whose text mentions
+summoning, extraplanar travel, or native planes was enumerated (80 of the 611 records) and checked
+against the typed-effect registry: 39 were already typed — the summon lists themselves with their
+shared prose rules, the eight alignment wards with the summoned-contact clause, magic fang, hold
+monster, dimensional anchor, the alignment dispels, the stat buffs, animal growth. Newly typed:
+
+- **Dismissal** (`extraplanar-return`): its own save formula — DC = the spell's save DC − the
+  creature's Hit Dice + the caster's level — plus the 20% wrong-plane chance. Banishment budgets 2
+  Hit Dice of creatures per caster level and gains +1 on the caster level check and +2 on the save
+  DC per presented object the target hates, fears, or opposes, rare items doubling both.
+- **Dimensional lock** (and the same carve-out added to dimensional anchor): barred travel forms
+  match, but the spells do **not** prevent summoned creatures from disappearing at the end of the
+  summoning — the carve-out is now a field, not folklore.
+- **Antimagic field** (`antimagic-area`): suppression not dispelling; summoned creatures of any type
+  (and incorporeal undead) wink out, reappear in the same spot when the field ends, and winked-out
+  time counts against the maintaining conjuration's duration; a field cast on a summoned creature's
+  space needs a caster level check against its spell resistance; constructs, elementals, outsiders,
+  and corporeal undead function unless themselves summoned; instantaneous conjuration results are
+  unaffected.
+- **Mount** (`summon-creature`): a light horse or a pony, arriving tacked (bit, bridle, riding
+  saddle), serving only the summoner for 2 hours/level — the one summon a player is expected to sit
+  on. Both choices resolve against mount-flagged, capacity-typed records, so the existing mount
+  projection works on them unchanged.
+
+Summon-relevant spells remaining untyped (41 → recorded frontier, listed in UNTYPED-ENTRIES.md): the
+planar binding/ally family (calling, with its payment and ethos rules), gate, forbiddance, maze, the
+invisibility family, the polymorph family (baleful polymorph, polymorph), charm/domin­ate monster,
+the cure/heal family, flesh to stone, slow, and the shadow-conjuration mimics of the summoning
+spells.
+
+**Riding a summon works, fail-open into review.** The summon lists are full of mount-shaped
+creatures (the dire ape, the celestial griffon, the fiendish giant wasp, the dire bear, even the
+vrock) and nothing forbids sitting on one. `mounted.summoned_mount_projection` resolves any summon
+entry, builds the mount definition, and runs the standard projection with the summoned-mount review
+notes: confirm the summoner can direct the creature while ridden (shared language or telepathy),
+carrying capacity estimated from size and Strength (no block prose), no tack guarantee (bareback −5
+applies), the mount-size gate and Ride DCs unchanged. A Small rider on a Large summon projects at
+light load; a too-small mount still blocks. **Templated summons (the celestial griffon) fail
+closed** — the celestial/fiendish overlay math on a mount projection is recorded, not implemented,
+until `template_overlay` support lands. The mount spell's horse needs none of this: it projects as a
+normal trained mount, capacity 150 lb light.
+
+**Can summons take inventory?** No summonable record carries equipment — the SRD's summoned
+creatures arrive with what their kind carries and none of the 145 typed blocks list anything — so
+there is nothing to strip when the summon fades. The corpus's custody machinery (`item_custody`,
+pack animals, saddlebags) remains character- and purchase-side; handing a summoned creature an item
+is caller adjudication, and the projection will keep flagging the estimated capacity. Recorded, not
+changed.
+
+**Other edges checked and already answered by the corpus:** a summoned monster cannot summon/conjure
+another creature, cannot use teleportation or planar travel, and needs an environment that can
+support it — pinned on all 18 summon-list effect rows (the vrock cannot call friends); summoned
+creatures wink out of antimagic but their time still runs; dimensional anchor and dimensional lock
+trap them in place without ending the summoning; protection and magic circle wards block the
+summoned creature's touch and end on the warded creature attacking; the efreeti's 3/day wish SLA is
+verbatim in its stat block text but SLA typing is a recorded frontier; a called creature dies when
+killed while a summoned one does not (the planar binding prose records the distinction).
+
+- 1161 tests OK (1149 → 1161: 12 new in `tools/test_summon_edges.py`), all audits and prettier
+  clean; UNTYPED-ENTRIES.md regenerated (39 → 44 typed of the summon-relevant set).
+
+### Second summon-edge pass: the wound family, summon control, and Augment Summoning (2026-12-05)
+
+The follow-up passes over the same frontier: what heals a summon, what takes it over, and the feat
+every summoner takes.
+
+- **The wound family is typed (18 spells), and it mirrors exactly.** Cure and inflict share one
+  `healing` row shape: positive energy heals the living and wounds the undead, negative energy
+  reverses it (the undead-cure path matters for called undead services); the minor pair moves a flat
+  point; the rest roll dice + 1 point per caster level, capped 5/10/15/20 single-target and
+  25/30/35/40 mass (one creature per caster level). Heal and harm carry the 10-points-per-level /
+  150-cap math and each inverts on the other creature kind; heal ends the SRD's fifteen-condition
+  list verbatim while keeping negative levels and permanent drains; harm's save cannot reduce the
+  target below 1 hp. All verified against the TXT's "as cure light wounds, except…" override pattern
+  — including cure minor's 1-point override, which the base description alone would misstate. The
+  corpus was faithful; the typing made the overrides explicit.
+- **The summon-control spells are typed:** charm monster (friendly, not obedient — orders need an
+  opposed Charisma check, the +5 save when threatened, the break-on-threat clause), dominate monster
+  (the telepathic link, full commands in a shared language, the four basic commands otherwise,
+  standard-action re-commands, Sense Motive 15), baleful polymorph (the retention list — hit points,
+  alignment, normal Hit Dice for HD-based effects, language comprehension — the +4 fatal-form save
+  bonus, the 24-hour Will save, incorporeal/gaseous immunity, the shapechanger revert), flesh to
+  stone (the corpus's `petrified` condition, carried gear turns with the subject, damage persists
+  through restoration), and slow (the action-economy squeeze plus −1 attack/AC/Reflex as
+  once-per-effect modifiers and the haste counter).
+- **A duration-parser gap closed at the source:** 19 spells said "One day/level" and parsed as
+  manual — `game_time.duration_timing` now normalizes the leading spelled-out numeral, so those 19
+  carry real `elapsed` timing (charm monster and dominate monster among them). "Once per…"
+  untouched. One downstream accommodation: `scroll_inscriptions` no longer marks an effect instance
+  that instantaneously-delivered typed spells (the wound family) correctly don't create.
+- **Augment Summoning rides the summon resolver.** `resolve_summon_entry` and `resolve_summon_list`
+  accept `augment_summoning=True`; the overlay is derived from the feat's typed rows (fail closed on
+  shape change): +4 Str / +4 Con enhancements with +2 hit points per Hit Die and +2 Fortitude
+  following the Constitution math (melee attack, damage, and grapple follow the Strength adjustment
+  through the normal math). Every option carries it — including the four elemental sizes and the ten
+  mephits — and it composes with the celestial/fiendish template math unchanged (the vrock's
+  SRD-exact Str 23 / 10d8+70 / Fort +14 → 27, +20 hp, Fort +16 under the feat).
+- Summon-relevant untyped frontier: 41 → **36** (the planar binding/ally family, gate, forbiddance,
+  maze, invisibility family, binding, elemental swarm/shambler/summon swarm/creeping doom/insect
+  plague, dispel magic pair, and the shadow-conjuration mimics remain).
+- 1177 tests OK (1161 → 1177: 15 wound-family pins, 5 summon-control pins, 6 Augment Summoning
+  tests), all audits and prettier clean.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the
@@ -2394,3 +2503,143 @@ creature baselines require caller confirmation when a movement effect is active;
 speed overlays remain pending. Mounted movement consumes confirmed mount condition flags and the
 per-turn mount-control failure lock survives condition refresh. Grid paths, tactical terrain, aerial
 maneuvering, rider restrictions and many encounter condition operations remain manual.
+
+### SRD cross-audit tool: the standing Monster Manual intake gate (2026-12-05)
+
+The ANIMALS/FEY audit harness (previously session-local) is now a committed tool,
+`tools/srd_audit.py`, pointed at every transcribed monster file: each block is diffed field by field
+against the cloned Obsidian SRD 3.5 markdown mirror, and `python -m tools.srd_audit --check` fails
+on any unadjudicated difference or block the SRD side cannot be found for (exit 2 without a mirror —
+clone it, never vendor it). The protocol is in the module docstring and it is binding: a pending
+diff is a question, not an error — fix only genuine transcription errors in the TXT, record every
+mirror artifact in EXPECTED_DIFFS with its reason, and never bulk-edit a monster file from the
+report. A new Monster Manual file joins FILES the moment it lands, and its `--check` failures become
+the intake work list.
+
+At commit: 68 of 127 blocks matched (FEY complete, 22 parser/diff tests green in
+`tools/test_srd_audit.py`); the family matcher probes for the nested SRD sections (elementals,
+devils, angels, salamander, tojanida, xorn, arrowhawk), the comma-inverted animals, and Hellcat's
+parenthetical alias are the next step, after which the pending diffs on the elementals and outsiders
+are the adjudication queue. The two dinosaur adjudications are committed in EXPECTED_DIFFS and
+pinned by test.
+
+#### Matcher upgrade and the closed 2026-12-05 batch (same day)
+
+The matcher was rebuilt and the whole corpus driven to a closed batch —
+`python -m tools.srd_audit --check` exits 0 with **127 of 127 corpus blocks accounted for** (126
+matched, crysmal recorded in SRD_ABSENT with its reason), **zero unmatched blocks, and zero pending
+diffs**: every remaining difference is either fixed in the TXT or adjudicated in EXPECTED_DIFFS. 35
+tests in `tools/test_srd_audit.py`; full suite 1218 OK.
+
+What the matcher now does (each piece pinned by test):
+
+- **Compendium family tables parse per column.** The mirror's elemental/celestial tables carry one
+  creature per column — a name row (`| |Earth Elemental, Huge …| |Earth Elemental, Greater …|`) with
+  values in the same cell positions, a follow-up empty-label row carrying the per-column Size/Type,
+  and bold labels. `_pipe_fields` yields one `(name_cells, fields)` entry per creature.
+- **Wrapped values join their row.** A continuation row (its predecessor ends mid-value: dangling
+  comma or unbalanced parenthesis) appends instead of opening a new table — the Ghaele Size/Type
+  wrap is the working case, and a family name row after a table is never mistaken for a tail.
+- **Mirror trees are ranked, stubs lose.** The same monster renders in several trees (per-letter
+  compendium, the merged compendium file, the d20srd tree, epic); `srd_index` keeps the best-ranked
+  source per key and `_find_block` picks the rendering with the most real statblock labels, so a
+  truncated stub (Ghaele/Hound Archon) or a block whose Feats cell degenerated to a literal `Feats:`
+  placeholder (elder arrowhawk) never beats a whole one. Placeholder cells are dropped at index
+  time; broken label-bleed keys from the d20srd tree lose to the clean compendium columns.
+- **Cosmetic drift never flags.** Wiki links with empty display (`[[3.5 Skill List#\|]]`),
+  `<sup>B</sup>` and `^B^` bonus-feat markers, emphasis asterisks (`*+1 vorpal longsword*`), the
+  `\uf0d7` ×/x glyph, `<a>` anchors, dash classes (ASCII `-`, en `–`, em `—` compared as one), the
+  dropped comma before `touch`, letter case, hyphenation (`lowlight`/`low-light`), stray spacing
+  (`10 ft./ 10 ft.`), subtype lists as order-free subsets (the compendium drops the Tanar'ri/Baatezu
+  family subtype), and reordered attack tags (`Hoof +17 melee (3d6+6)` vs `Hoof +17 (3d6+6) melee`)
+  all normalize — while drops, duplicates (lemure's doubled `mindless`), and value changes still
+  flag. Feats/Skills compare as spelling-insensitive token sets, and the corpus's epic-feats merge
+  into its Feats line matches the epic tables' split rows.
+
+TXT fixes the audit surfaced (each verified against the official SRD text before editing): chaos
+beast Environment → _Ever-Changing Chaos of Limbo_; lillend Environment → _A chaos-aligned plane_;
+elder arrowhawk Full Attack bite +21 → +20 (the official Attack line is +21, Full Attack +20); elder
+air elemental Space/Reach → 15 ft./15 ft.; hoary steed Attack `—` → _Hoof +17 melee (3d6+6)_; djinni
+Challenge Rating → _5 (noble 8)_; the three tojanida Special Qualities lines (one truncated, one
+missing _resistance to_, one duplicated). The twelve `,, touch` armor-class artifacts in the
+earth/water elementals and three outsiders are fixed to the official single comma, and the parser
+pin that recorded them is rewritten.
+
+Adjudicated into EXPECTED_DIFFS with reasons (never edited): the dinosaurs' full errata rebuilds
+(mirror keeps the superseded first-print rows; the MM v.3.5 errata of 6/15/04 rebuilt deinonychus
+and megaraptor; TXT matches the errata block by block), the errata's Weapon Finesse bonus-feat
+companions (grig/lizard Stealthy, nixie/pixie Alertness, monkey Agile — added _alongside_ the now
+bonus Weapon Finesse), the doubled skill bonuses the official SRD prints verbatim and the
+d20srd-family mirror strips, lemure's mirrored `mindless` duplicate, and the epic feys' computed
+touch/flat-footed ACs the official line does not print (kept as engine-useful extras — note the
+hoary steed's `flat-footed 17` looks arithmetically off vs 19; transcription, not arithmetic, is
+what the audit judges).
+
+#### The mount sheets join the gate (2026-12-05, unicorn + celestial charger intake)
+
+The DM's mount-sheet file `UNUSUAL MOUNTS.txt` now sits in the audit's FILES behind a dedicated
+sheet reader (label + indented-value format; the sheet name list lives in
+`pack_animals.UNUSUAL_MOUNT_NAMES`, shared with the block slicer). Coverage: 135 blocks accounted
+for — 127 statblock blocks plus the eight mount sheets — with `--check` at exit 0. Two transcription
+errors were fixed after web verification against the official SRD text: the griffon's fly speed is
+80 ft. (the sheet said 50) and the giant wasp's sting is 1d3+6 (the sheet said 1d8+4). The sheets'
+systematic elisions are adjudicated in EXPECTED_DIFFS as classes with shared reasons: AC bonus
+breakdowns dropped, climate prefixes trimmed, (cohort) notes and (N squares) pace annotations
+elided, Special Qualities recorded as ability-name lists, Special Attacks folded into those lists,
+and Advancement/Space-Reach/Skills rows omitted where the detail lives in the sheet prose. The
+matcher gained a comma-variant prefix pass so leveled-sample sub-names
+(`Celestial Charger, 7th-Level Cleric`) match their sheet name. The newly transcribed unicorn and
+celestial charger sheets matched the mirror's own lines except for those elision classes.
+
+#### The mount-system audit (2026-12-05)
+
+The mount system's internal coherence is now audited by `tools/mount_audit.py` (nine checks, fail
+closed) alongside the gate's cross-audit of all three mount-sheet files. Canon decisions the audit
+pins: the CREATURE ROLES.txt paladin column carries three meanings — `yes` is a default choice with
+no DM gate (warpony, heavy warhorse: the SRD's "usually" mounts), `approval` demands DM approval
+(light warhorse; the ruling's unusual mounts), and a plain mount row gains the paladin path with
+both `paladinMountRequiresApproval` and `paladinMountAdvancementNeedsReview`. The paladin service
+constants are verified against the SRD mirror: called once per day as a full-round action, remaining
+2 hours per paladin level, death lockout 30 days. The celestial charger's 155 hp is the official
+document's own arithmetic (d10 averages rounded up), recorded as a document-verbatim census
+exception. The hippogriff (egg, young, adult) participates through the improved-familiar registry —
+its sheet prints carrying-capacity prose, so it is the one improved-familiar mount outside the
+custody gap list. Working stock (donkey, mule, ox) is typed without training purposes; purchase
+never grants combat training. The ox sheet stands as transcribed but unverified (no mirror section —
+recorded `SRD_ABSENT`). Recorded gaps, 63 at audit time: 60 mount-flagged creatures whose sources
+print no carrying-capacity prose (custody keeps their saddlebags empty until the DM states a load)
+and the three barding size gaps (small, tiny, huge — the equipment table prices Medium and Large
+armor only).
+
+#### The carrying-capacity derivation closes the custody gaps (2026-12-05)
+
+The SRD fully specifies carrying capacity from a creature's own numbers: Table: Carrying Capacity
+(Strength 1-29, heavy column authoritative), size multipliers with a separate quadruped set (Medium
+x1-1/2, Large x3, Huge x6 — "any creature with four or more motive limbs can carry a load as a
+quadruped"), and the Tremendous Strength rule above 29 (same ones-digit row x4 per ten points).
+Validated against every capacity line the SRD mirror prints: the equids, camel, riding dog, ox, and
+the Large Str-18 fliers (griffon, hippogriff, pegasus, giant eagle, giant owl, nightmare — wings are
+motive limbs) derive exactly under max-based thirds (light = heavy/3, medium = 2/3, rounded
+half-up), and drag is exactly five times heavy on every entry that prints it. The official data
+deviates from its own rules in recorded places: the heavy and light horse entries are Str 16 and 14
+but print the Str-15 and Str-13 rows (the transcribed prose stands, recorded as prose-vs-rules
+quirks by the audit), the spider eater and cauchemar use biped multipliers, and the chimera/dragonne
+light-medium figures sit one pound below the thirds.
+
+`tools/carrying_capacity.py` implements the derivation plus the limb-class judgment table: the 60
+mount-flagged creatures whose sources print no capacity prose are typed 45 quadruped (canids,
+felids, bears, pachyderms, spiders and cephalopods under the four-or-more rule, birds and the dire
+bat whose wings count, horse-form unicorn and celestial charger, elasmosaurus by four flippers) and
+15 biped (theropod dinosaurs, limbless snakes, and the finned swimmers). The bake types a derived
+`carryingCapacity` for each — lightLb/mediumLb/heavyLb, dragLb = 5x heavy, and a `derived` block
+carrying the rule Strength, size, limb class, reason, and convention. These are engine extras, not
+transcriptions: prose keeps precedence (the 15 prose-typed records are cross-checked through
+`PROSE_LIMB_CLASS`), the module's heavy table and multipliers are asserted equal to the sourced
+RULES.txt table and size categories at bake time (fail closed on drift), and the mount audit
+re-derives every derived record and every prose record, contradiction on any mismatch except the
+recorded quirks. The custody saddlebags rule now resolves for every mount-flagged creature (wolf 75
+lb, unicorn 400 lb, elephant 3,200 lb) where it previously kept bags empty fail closed; the audit's
+capacity check reports zero contradictions, and its recorded gaps reduce to the two horse prose
+quirks plus the three barding size gaps. The summoned-mount "carrying capacity estimated" review
+note is gone — summoned mounts carry typed capacity, and the body-plan review note now names the
+typed limb class.

@@ -1403,7 +1403,208 @@ def catalogs(spells, feats, skills):
         barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
                      'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
                      'similar-spell-like-or-psionic-abilities'],
-        preventsUseOf=['gate', 'teleportation-circle'])])
+        preventsUseOf=['gate', 'teleportation-circle'],
+        doesNotPreventSummonedCreaturesDisappearingAtSpellEnd=True)])
+    # Dimensional lock bars the same travel forms in an area for one
+    # day/level, with the three carve-outs spelled out: creatures already in
+    # ethereal or astral form when cast, extradimensional perception or
+    # attack forms, and summoned creatures disappearing at the end of a
+    # summoning spell. Canon: SPELLBOOK.txt.
+    spell('dimensional-lock', [dict(
+        operation='blocks-extradimensional-travel', applicationMode='adjudicate',
+        area=True, savingThrow='none', spellResistance=True,
+        barredForms=['astral-projection', 'blink', 'dimension-door', 'ethereal-jaunt',
+                     'etherealness', 'gate', 'maze', 'plane-shift', 'shadow-walk', 'teleport',
+                     'similar-spell-like-or-psionic-abilities'],
+        doesNotBlockCreaturesAlreadyEtherealOrAstral=True,
+        doesNotBlockExtradimensionalPerceptionOrAttackForms=True,
+        doesNotPreventSummonedCreaturesDisappearingAtSpellEnd=True)],
+        duration={'unit': 'day', 'perCasterLevel': 1})
+    # Dismissal and banishment: the two spells whose job is ending an enemy
+    # summoning. Dismissal uses its own save formula — DC = the spell's save
+    # DC − the creature's Hit Dice + the caster's level — and carries the
+    # 20% wrong-plane chance. Banishment budgets 2 Hit Dice of creatures per
+    # caster level and gains +1 on the caster level check and +2 on the save
+    # DC per presented object the target hates, fears, or opposes, with rare
+    # items doubling both bonuses. Canon: SPELLBOOK.txt.
+    spell('dismissal', [dict(
+        operation='extraplanar-return', applicationMode='adjudicate',
+        savingThrow='will-special',
+        specialSaveDcFormula='spellSaveDc - targetHitDice + casterLevel',
+        spellResistance=True, affectsExtraplanarCreaturesOnly=True,
+        instantReturn=True, wrongPlaneChance=0.2)])
+    spell('banishment', [dict(
+        operation='extraplanar-return', applicationMode='adjudicate',
+        savingThrow='will-negates', spellResistance=True,
+        hitDiceBudgetPerCasterLevel=2, removesFromCastersHomePlane=True,
+        objectBonusCasterLevelCheck=1, objectBonusSaveDc=2,
+        rareItemDoublesObjectBonuses=True, arcaneFocusOptional=True)])
+    # Antimagic field: suppression, not dispelling. The summoned-creature
+    # rules ride on the row verbatim — any summoned creature (and
+    # incorporeal undead) winks out on entry, reappears in the same spot
+    # when the field ends, and winked-out time counts against the
+    # maintaining conjuration's duration; a field cast on a summoned
+    # creature's space needs a caster level check against its spell
+    # resistance. Constructs, elementals, outsiders, and corporeal undead
+    # function unless themselves summoned. Canon: SPELLBOOK.txt.
+    spell('antimagic-field', [dict(
+        operation='antimagic-area', applicationMode='adjudicate',
+        radiusFt=10, suppressesRatherThanDispels=True,
+        winkedOutTimeCountsAgainstSuppressedDuration=True,
+        extraordinaryAbilitiesUnaffected=True,
+        normalCreaturesAndMissilesEnterFreely=True,
+        summonedCreaturesWinkOut=True, incorporealUndeadWinkOut=True,
+        winkOutReappearsInSameSpotWhenFieldEnds=True,
+        winkedOutTimeCountsAgainstConjurationDuration=True,
+        winkOutSummonedWithSpellResistanceRequiresCasterLevelCheck=True,
+        constructsElementalsOutsidersCorporealUndeadFunctionUnlessSummoned=True,
+        instantaneousConjurationResultsUnaffected=True,
+        magicItemsNonfunctionalButStillPhysical=True,
+        continuousItemEffectsSuppressedNotCanceled=True,
+        unaffectedSpells=['wall-of-force', 'prismatic-wall', 'prismatic-sphere'],
+        artifactsAndDeitiesUnaffected=True,
+        largerThanAreaPartiallyAffected=True,
+        overlappingFieldsDoNotCancel=True,
+        notDispelledBy=['dispel-magic'])])
+    # The mount spell: a light horse or a pony arrives already tacked (bit,
+    # bridle, riding saddle) and serves as a mount for 2 hours/level — the
+    # one summon a player is expected to sit on. The horse resolves against
+    # companions.creaturesById (mount-flagged, carrying capacity typed), so
+    # project_mount works on it unchanged.
+    spell('mount', [dict(
+        operation='summon-creature', applicationMode='adjudicate',
+        creatureChoiceIds=['horse-light', 'pony'], servesAsMount=True,
+        arrivesWithTack=['bit-and-bridle', 'riding-saddle'],
+        servesOnlyTheSummoner=True)])
+    # The wound family: cure and inflict mirror each other — positive energy
+    # cures living creatures and wounds undead, negative energy reverses it
+    # (the undead-cure path matters for called undead services). The minor
+    # pair moves a flat point; the rest roll dice plus 1 point per caster
+    # level capped per the spell (5/10/15/20 single, 25/30/35/40 mass, one
+    # creature per caster level). Canon: SPELLBOOK.txt.
+    wound_spells = [
+        ('cure-minor-wounds', 'positive', None, None, None, 'half-harmless'),
+        ('cure-light-wounds', 'positive', '1d8', 1, 5, 'half-harmless'),
+        ('cure-moderate-wounds', 'positive', '2d8', 1, 10, 'half-harmless'),
+        ('cure-serious-wounds', 'positive', '3d8', 1, 15, 'half-harmless'),
+        ('cure-critical-wounds', 'positive', '4d8', 1, 20, 'half-harmless'),
+        ('inflict-minor-wounds', 'negative', None, None, None, 'negates'),
+        ('inflict-light-wounds', 'negative', '1d8', 1, 5, 'half'),
+        ('inflict-moderate-wounds', 'negative', '2d8', 1, 10, 'half'),
+        ('inflict-serious-wounds', 'negative', '3d8', 1, 15, 'half'),
+        ('inflict-critical-wounds', 'negative', '4d8', 1, 20, 'half'),
+        ('cure-light-wounds-mass', 'positive', '1d8', 1, 25, 'half-harmless'),
+        ('cure-moderate-wounds-mass', 'positive', '2d8', 1, 30, 'half-harmless'),
+        ('cure-serious-wounds-mass', 'positive', '3d8', 1, 35, 'half-harmless'),
+        ('cure-critical-wounds-mass', 'positive', '4d8', 1, 40, 'half-harmless'),
+        ('inflict-light-wounds-mass', 'negative', '1d8', 1, 25, 'half'),
+        ('inflict-moderate-wounds-mass', 'negative', '2d8', 1, 30, 'half'),
+        ('inflict-serious-wounds-mass', 'negative', '3d8', 1, 35, 'half'),
+        ('inflict-critical-wounds-mass', 'negative', '4d8', 1, 40, 'half'),
+    ]
+    for key, energy, dice, per_level, cap, save_mode in wound_spells:
+        spell(key, [dict(
+            operation='healing', applicationMode='adjudicate',
+            energy=energy, dice=dice, hitPointsPerCasterLevel=per_level,
+            maxCasterLevelBonus=cap,
+            fixedPoints=None if dice else 1,
+            touchDelivery=None if '-mass' in key else True,
+            targetsPerCasterLevel=1 if '-mass' in key else None,
+            saveType='will', saveMode=save_mode, spellResistance=True,
+            healsLiving=energy == 'positive', healsUndead=energy == 'negative',
+            damagesLiving=energy == 'negative', damagesUndead=energy == 'positive')])
+    # Heal and harm: 10 points per caster level, capped at 150 at 15th —
+    # and each inverts on the other creature kind. Heal ends the SRD's
+    # condition list verbatim but keeps negative levels and permanent
+    # drains. Harm's save (Will half) cannot reduce the target below 1 hp.
+    heal_conditions = ['ability-damaged', 'blinded', 'confused', 'dazed', 'dazzled',
+                       'deafened', 'diseased', 'exhausted', 'fatigued', 'feebleminded',
+                       'insanity', 'nauseated', 'sickened', 'stunned', 'poisoned']
+    for key, extra in [('heal', dict(energy='positive', onUndeadActsLike='harm')),
+                       ('heal-mass', dict(energy='positive', onUndeadActsLike='harm',
+                                          targetsPerCasterLevel=1))]:
+        spell(key, [dict(
+            operation='healing', applicationMode='adjudicate',
+            pointsPerCasterLevel=10, maxPoints=150,
+            endsConditions=heal_conditions,
+            doesNotRemoveNegativeLevels=True,
+            doesNotRestorePermanentLevelOrAbilityDrains=True,
+            saveType='will', saveMode='negates-harmless', spellResistance=True, **extra)])
+    spell('harm', [dict(
+        operation='healing', applicationMode='adjudicate',
+        energy='negative', pointsPerCasterLevel=10, maxPoints=150,
+        saveType='will', saveMode='half', spellResistance=True,
+        saveLimitsDamage=True, cannotReduceTargetBelowHp=1,
+        onUndeadActsLike='heal')])
+    # The mind-affecting pair players point at the enemy summoner's monster:
+    # charm makes it friendly (orders still need an opposed Charisma check),
+    # dominate controls it outright over the telepathic link. Canon:
+    # SPELLBOOK.txt.
+    spell('charm-monster', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', spellResistance=True,
+        threatenedOrAttackedSaveBonus=5,
+        targetRange='One monster', targetNote='Charmed: treats the caster as a trusted '
+                     'friend and ally (attitude friendly).',
+        outcomes=dict(failed=dict(charmed=True, attitude='friendly',
+                                  durationOneDayPerLevel=True,
+                                  ordersRequireOpposedCharismaCheck=True,
+                                  orderRetriesNotAllowed=True,
+                                  suicidalOrObviouslyHarmfulOrdersNeverObeyed=True,
+                                  threatByCasterOrAlliesBreaksSpell=True,
+                                  commandsRequireSharedLanguage=True)))])
+    spell('dominate-monster', [dict(
+        operation='mind-control', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', spellResistance=True,
+        telepathicLink=True, casterKnowsWhatSubjectExperiences=True,
+        noDirectSensoryInputToCaster=True, subjectCannotReplyTelepathically=True,
+        sharedLanguageFullCommands=True,
+        basicCommandsWithoutSharedLanguage=['come here', 'go there', 'fight', 'stand still'],
+        newCommandAction='standard', commandCarriedOutToExclusionOfAllElse=True,
+        senseMotiveDetectsDc=15,
+        targetRange='One monster')])
+    # Baleful polymorph: a Small-or-smaller, 1-HD animal form with the
+    # retention list spelled out — hit points, alignment, normal Hit Dice
+    # for HD-based effects, language comprehension — and the 24-hour Will
+    # save that makes the change effectively real. Canon: SPELLBOOK.txt.
+    spell('baleful-polymorph', [dict(
+        operation='polymorph-target', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', spellResistance=True,
+        newForm='small-or-smaller-animal-of-1-hd-or-less',
+        retainsAlignment=True, retainsHitPoints=True,
+        retainsNormalHitDiceForHdBasedEffects=True,
+        usesNewFormStatisticsOtherwise=True,
+        losesSpecialAbilitiesAndClassFeatures=True,
+        retainsShapechangerSubtype=True,
+        understandsButCannotSpeakOldLanguages=True, canWriteOnlyIfFormCan=True,
+        itemsFallToGround=True, fatalFormSaveBonus=4,
+        after24HoursWillSaveOrBecomesAverageAnimal=True,
+        incorporealAndGaseousImmune=True,
+        shapechangersRevertAsStandardAction=True)])
+    # Flesh to stone delivers the corpus's petrified condition; carried gear
+    # turns with the subject and damage persists through restoration.
+    spell('flesh-to-stone', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='fortitude', saveMode='negates', spellResistance=True,
+        targetRange='One creature',
+        outcomes=dict(failed=dict(conditionId='petrified', permanentUntilRestored=True)),
+        carriedGearTurnsWithSubject=True,
+        statueDamagePersistsThroughRestoration=True,
+        mindlessInertNotDead=True, fleshCreaturesOnly=True)])
+    # Slow: the action-economy squeeze plus its three −1 penalties (attack,
+    # AC, Reflex) as once-per-effect modifiers, with the haste mutual
+    # counters. Canon: SPELLBOOK.txt.
+    spell('slow', [dict(
+        operation='condition-delivery', applicationMode='adjudicate',
+        saveType='will', saveMode='negates', spellResistance=True,
+        singleMoveOrStandardEachTurn=True, neverBoth=True, noFullRoundActions=True,
+        halfSpeedRoundsDownToNext5Ft=True, affectsJumpDistance=True,
+        multipleSlowEffectsDoNotStack=True,
+        targetRange='One creature/level, no two of which can be more than 30 ft. apart'),
+        modifier('attack', -1, None, stacking='once-per-effect'),
+        modifier('ac', -1, None, stacking='once-per-effect'),
+        modifier('save', -1, None, stacking='once-per-effect',
+                 requires={'saveType': 'reflex'})])
     # Scrying is the full scrying procedure: knowledge and connection adjust
     # the subject's Will save, an other-plane subject saves at +5, a failed
     # save plants the sensor (10-ft. surroundings, follows at up to 150 ft.,

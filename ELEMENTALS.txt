@@ -220,7 +220,7 @@ Armor Class:	27 (–2 size, +11 Dex, +8 natural), touch 19, flat-footed 16
 Base Attack/Grapple:	+18/+32
 Attack:	Slam +27 melee (2d8+6)
 Full Attack:	2 slams +27 melee (2d8+6)
-Space/Reach:	15 ft./5 ft.
+Space/Reach:	15 ft./15 ft.
 Special Attacks:	Air mastery, whirlwind
 Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits
 Saves:	Fort +12, Ref +25, Will +10
@@ -267,7 +267,7 @@ Size/Type:	Small Elemental (Earth, Extraplanar)
 Hit Dice:	2d8+2 (11 hp)
 Initiative:	–1
 Speed:	20 ft. (4 squares)
-Armor Class:	17 (+1 size, –1 Dex, +7 natural),, touch 10, flat-footed 17
+Armor Class:	17 (+1 size, –1 Dex, +7 natural), touch 10, flat-footed 17
 Base Attack/Grapple:	+1/+0
 Attack:	Slam +5 melee (1d6+4)
 Full Attack:	Slam +5 melee (1d6+4)
@@ -296,7 +296,7 @@ Size/Type:	Medium Elemental (Earth, Extraplanar)
 Hit Dice:	4d8+12 (30 hp)
 Initiative:	–1
 Speed:	20 ft. (4 squares)
-Armor Class:	18 (–1 Dex, +9 natural),, touch 9, flat-footed 18
+Armor Class:	18 (–1 Dex, +9 natural), touch 9, flat-footed 18
 Base Attack/Grapple:	+3/+8
 Attack:	Slam +8 melee (1d8+7)
 Full Attack:	Slam +8 melee (1d8+7)
@@ -325,7 +325,7 @@ Size/Type:	Large Elemental (Earth, Extraplanar)
 Hit Dice:	8d8+32 (68 hp)
 Initiative:	–1
 Speed:	20 ft. (4 squares)
-Armor Class:	18 (–1 size, –1 Dex, +10 natural),, touch 8, flat-footed 18
+Armor Class:	18 (–1 size, –1 Dex, +10 natural), touch 8, flat-footed 18
 Base Attack/Grapple:	+6/+17
 Attack:	Slam +12 melee (2d8+7)
 Full Attack:	2 slams +12 melee (2d8+7)
@@ -354,7 +354,7 @@ Size/Type:	Huge Elemental (Earth, Extraplanar)
 Hit Dice:	16d8+80 (152 hp)
 Initiative:	–1
 Speed:	30 ft. (6 squares)
-Armor Class:	18 (–2 size, –1 Dex, +11 natural),, touch 7, flat-footed 18
+Armor Class:	18 (–2 size, –1 Dex, +11 natural), touch 7, flat-footed 18
 Base Attack/Grapple:	+12/+29
 Attack:	Slam +19 melee (2d10+9)
 Full Attack:	2 slams +19 melee (2d10+9)
@@ -383,7 +383,7 @@ Size/Type:	Huge Elemental (Earth, Extraplanar)
 Hit Dice:	21d8+105 (199 hp)
 Initiative:	–1
 Speed:	30 ft. (6 squares)
-Armor Class:	20 (–2 size, –1 Dex, +13 natural),, touch 7, flat-footed 20
+Armor Class:	20 (–2 size, –1 Dex, +13 natural), touch 7, flat-footed 20
 Base Attack/Grapple:	+15/+33
 Attack:	Slam +23 melee (2d10+10)
 Full Attack:	2 slams +23 melee (2d10+10)
@@ -412,7 +412,7 @@ Size/Type:	Huge Elemental (Earth, Extraplanar)
 Hit Dice:	24d8+120 (228 hp)
 Initiative:	–1
 Speed:	30 ft. (6 squares)
-Armor Class:	22 (–2 size, –1 Dex, +15 natural),, touch 7, flat-footed 22
+Armor Class:	22 (–2 size, –1 Dex, +15 natural), touch 7, flat-footed 22
 Base Attack/Grapple:	+18/+37
 Attack:	Slam +27 melee (2d10+11/19–20)
 Full Attack:	2 slams +27 melee (2d10+11/19–20)
@@ -687,7 +687,7 @@ Size/Type:	Small Elemental (Water, Extraplanar)
 Hit Dice:	2d8+2 (11 hp)
 Initiative:	+0
 Speed:	20 ft. (4 squares), swim 90 ft.
-Armor Class:	17 (+1 size, +6 natural),, touch 11, flat-footed 17
+Armor Class:	17 (+1 size, +6 natural), touch 11, flat-footed 17
 Base Attack/Grapple:	+1/–1
 Attack:	Slam +4 melee (1d6+3)
 Full Attack:	Slam +4 melee (1d6+3)
@@ -718,7 +718,7 @@ Size/Type:	Medium Elemental (Water, Extraplanar)
 Hit Dice:	4d8+12 (30 hp)
 Initiative:	+1
 Speed:	20 ft. (4 squares), swim 90 ft.
-Armor Class:	19 (+1 Dex, +8 natural),, touch 11, flat-footed 18
+Armor Class:	19 (+1 Dex, +8 natural), touch 11, flat-footed 18
 Base Attack/Grapple:	+3/+6
 Attack:	Slam +6 melee (1d8+4)
 Full Attack:	Slam +6 melee (1d8+4)
@@ -749,7 +749,7 @@ Size/Type:	Large Elemental (Water, Extraplanar)
 Hit Dice:	8d8+32 (68 hp)
 Initiative:	+2
 Speed:	20 ft. (4 squares), swim 90 ft.
-Armor Class:	20 (–1 size, +2 Dex, +9 natural),, touch 11, flat-footed 18
+Armor Class:	20 (–1 size, +2 Dex, +9 natural), touch 11, flat-footed 18
 Base Attack/Grapple:	+6/+15
 Attack:	Slam +10 melee (2d8+5)
 Full Attack:	2 slams +10 melee (2d8+5)
@@ -780,7 +780,7 @@ Size/Type:	Huge Elemental (Water, Extraplanar)
 Hit Dice:	16d8+80 (152 hp)
 Initiative:	+4
 Speed:	30 ft. (6 squares), swim 120 ft.
-Armor Class:	21 (–2 size, +4 Dex, +9 natural),, touch 12, flat-footed 17
+Armor Class:	21 (–2 size, +4 Dex, +9 natural), touch 12, flat-footed 17
 Base Attack/Grapple:	+12/+27
 Attack:	Slam +17 melee (2d10+7)
 Full Attack:	2 slams +17 melee (2d10+7)
@@ -811,7 +811,7 @@ Size/Type:	Huge Elemental (Water, Extraplanar)
 Hit Dice:	21d8+105 (199 hp)
 Initiative:	+5
 Speed:	30 ft. (6 squares), swim 120 ft.
-Armor Class:	22 (–2 size, +5 Dex, +9 natural),, touch 13, flat-footed 17
+Armor Class:	22 (–2 size, +5 Dex, +9 natural), touch 13, flat-footed 17
 Base Attack/Grapple:	+15/+31
 Attack:	Slam +21 melee (2d10+8)
 Full Attack:	2 slams +21 melee (2d10+8)
@@ -842,7 +842,7 @@ Size/Type:	Huge Elemental (Water, Extraplanar)
 Hit Dice:	24d8+120 (228 hp)
 Initiative:	+6
 Speed:	30 ft. (6 squares), swim 120 ft.
-Armor Class:	23 (–2 size, +6 Dex, +9 natural),, touch 14, flat-footed 17
+Armor Class:	23 (–2 size, +6 Dex, +9 natural), touch 14, flat-footed 17
 Base Attack/Grapple:	+18/+35
 Attack:	Slam +25 melee (2d10+9/19–20)
 Full Attack:	2 slams +25 melee (2d10+9/19–20)

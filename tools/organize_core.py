@@ -17,6 +17,7 @@ if __package__:
     from .magic_item_prices import _coins as magic_price_coins
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
+    from .carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
     from .spellbooks import spellbook_catalog
     from .equipment_slots import equipment_rules
     from .weapon_focus import spell_attack_profile
@@ -63,6 +64,7 @@ else:
     from magic_item_prices import _coins as magic_price_coins
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
+    from carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
     from spellbooks import spellbook_catalog
     from equipment_slots import equipment_rules
     from weapon_focus import spell_attack_profile
@@ -1457,6 +1459,42 @@ def trade_catalog():
                           rounding=rounding, excludedCategories=[excluded], source=source(file, line=line)))
 
 
+def apply_derived_carrying_capacity(all_definitions, capacity_table, size_categories):
+    """Type a derived carryingCapacity for every mount-flagged creature whose
+    source prints no capacity prose (tools/carrying_capacity.py; engine extra,
+    re-derived by the mount audit). Fails closed on table drift: a flagged
+    creature without prose or a limb-class row, or a limb-class row whose
+    creature is unflagged or prose-typed, is a bake error.
+    """
+    try:
+        from .carrying_capacity import HEAVY_LOAD_LB as capacity_heavy, QUADRUPED_SIZE_MULTIPLIERS, BIPED_SIZE_MULTIPLIERS
+    except ImportError:
+        from carrying_capacity import HEAVY_LOAD_LB as capacity_heavy, QUADRUPED_SIZE_MULTIPLIERS, BIPED_SIZE_MULTIPLIERS
+    sourced_heavy = {row['strength']: row['heavyLb'] for row in capacity_table}
+    if sourced_heavy != capacity_heavy:
+        raise ValueError('carrying_capacity.HEAVY_LOAD_LB drifted from the sourced RULES.txt table')
+    for size_id, multipliers in (('quadruped', QUADRUPED_SIZE_MULTIPLIERS), ('biped', BIPED_SIZE_MULTIPLIERS)):
+        for kind, multiplier in multipliers.items():
+            sourced = size_categories[kind]['carryMultipliers'][size_id]
+            if float(sourced) != multiplier:
+                raise ValueError(f'carrying_capacity {size_id} {kind} multiplier {multiplier} '
+                                 f'drifted from the sourced size category ({sourced})')
+    flagged = {key: value for key, value in all_definitions.items()
+               if {'mount', 'beast-of-burden'}.intersection(value.get('roleFlags', ()))}
+    for definition_id, definition in sorted(flagged.items()):
+        if 'carryingCapacity' in definition:
+            continue
+        if definition_id not in CAPACITY_LIMB_CLASS:
+            raise ValueError(f'Mount-flagged creature without capacity prose or limb class: {definition_id}')
+        limb_class, limb_reason = CAPACITY_LIMB_CLASS[definition_id]
+        definition['carryingCapacity'] = derived_carrying_capacity(
+            definition_id, definition['abilityScores'], definition['sizeId'], limb_class, limb_reason)
+    stale = sorted(key for key, (limb_class, _reason) in CAPACITY_LIMB_CLASS.items()
+                   if key not in flagged or 'derived' not in flagged[key].get('carryingCapacity', {}))
+    if stale:
+        raise ValueError(f'Stale carrying-capacity limb-class rows: {stale}')
+
+
 def build(old):
     meta = old['meta'].copy()
     if old.get('schemaVersion') == 2:
@@ -2049,6 +2087,7 @@ def build(old):
                        if field not in definition]
             if missing:
                 raise ValueError(f'Mount-capable Improved Familiar {definition_id} lacks typed {missing}')
+    apply_derived_carrying_capacity(all_definitions, capacity, groups['mechanics']['sizeCategoriesById'])
     feat_records['improved-familiar']['acquisition'] = dict(
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,

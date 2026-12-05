@@ -147,8 +147,9 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(steed['sizeId'], 'large')
         self.assertEqual(steed['typeAfterTemplate'], 'magical beast')
         self.assertEqual(steed['subtypes'], ['cold'])
-        self.assertEqual(steed['attackText'], '—')
-        self.assertIsNone(steed['meleeAttack'])
+        self.assertEqual(steed['attackText'], 'Hoof +17 melee (3d6+6)')
+        self.assertEqual(steed['meleeAttack'],
+                         dict(count=1, name='hoof', attackBonus=17, damageText='3d6+6'))
         self.assertEqual(steed['fullAttackText'], '2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee')
         self.assertEqual(steed['spellResistance'], 20)
         self.assertEqual(steed['damageReduction'], dict(amount=5, damageType='magic and cold iron'))
