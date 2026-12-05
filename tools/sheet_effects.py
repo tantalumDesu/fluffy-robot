@@ -9049,6 +9049,752 @@ def catalogs(spells, feats, skills):
       'note': {'aSuccessfulSpotCheck': {'toReadLips': {'canStillReveal': {'whatsSaidInside': {'aZoneOfSilence': True}}}}},
       'targetRange': '5-ft.-radius emanation centered on you',
       'source': {'file': 'SPELLBOOK.txt', 'heading': 'Zone of Silence'}}])
+
+    spell('shadow-conjuration',
+    [{'operation': 'shadow-illusion',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'savingThrowSeeTextNote': 'varies; see text: disbelievers still get any save the '
+                                "simulated spell allows, at this spell's level",
+      'spellResistance': True,
+      'spellResistanceSeeTextNote': 'yes; see text: any effect created allows spell '
+                                    'resistance even if the simulated spell does not',
+      'uses': {'materialFromThePlaneOfShadow': {'toShape': {'quasiRealIllusions': {'of': ['one '
+                                                                                          'or '
+                                                                                          'more '
+                                                                                          'creatures',
+                                                                                          'objects',
+                                                                                          'forces']}}}},
+      'believers': {'affectedAtFullStrength': True},
+      'interactingCreature': {'canMakeAWillSave': {'toRecognize': {'itsTrueNature': True}}},
+      'damagingSpells': {'haveNormalEffects': {'unless': {'theAffectedCreature': {'succeedsOn': {'aWillSave': True}}}}},
+      'disbelievingCreatures': {'takeOnlyFractionDamage': {'fraction': 0.2,
+                                                           'fromTheAttack': True},
+                                'specialEffectOtherThanDamage': {'onlyPercentLikely': 20}},
+      'simulatedSave': {'anAffectedCreatureIsAlsoAllowed': {'anySaveTheSimulatedSpellAllows': True},
+                        'butTheSaveDcIsSetAccordingTo': {'thisSpellsLevel': 5,
+                                                         'ratherThan': {'theSpellsNormalLevel': True}}},
+      'shadowObjects': {'haveNormalEffects': {'exceptAgainst': {'thoseWhoDisbelieveThem': True}}},
+      'againstDisbelievers': {'theyArePercentLikelyToWork': 20},
+      'shadowCreature': {'hitPoints': {'oneFifthOfANormalCreature': True,
+                                       'regardlessOfRecognition': True},
+                         'dealsNormalDamage': {'andHasAllNormalAbilitiesAndWeaknesses': True},
+                         'againstARecognizer': {'damageIsPercentNormal': 20,
+                                                'specialAbilitiesNotDealingLethalDamage': {'onlyPercentLikely': 20},
+                                                'note': 'roll for each use and each '
+                                                        'affected character '
+                                                        'separately'},
+                         'acBonuses': {'oneFifthAsLarge': True}},
+      'aCreatureThatSucceedsOnItsSave': {'sees': {'transparentImages': {'superimposedOn': {'vagueShadowyForms': True}}}},
+      'objectsAutomaticallySucceed': {'onTheirWillSaves': {'againstThisSpell': True}},
+      'mimics': {'anySorcererOrWizard': {'conjurationSummoningOrCreation': {'spellOfLevelOrLower': 3}}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shadow Conjuration'},
+      'durationNote': "kind=manual 'See text': duration/range/effect vary by the "
+                      'simulated conjuration'}],
+        duration=False)
+    spell('shadow-conjuration-greater',
+    [{'operation': 'shadow-illusion',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'savingThrowSeeTextNote': 'varies; see text: disbelievers still get any save the '
+                                "simulated spell allows, at this spell's level",
+      'spellResistance': True,
+      'spellResistanceSeeTextNote': 'yes; see text: any effect created allows spell '
+                                    'resistance even if the simulated spell does not',
+      'uses': {'materialFromThePlaneOfShadow': {'toShape': {'quasiRealIllusions': {'of': ['one '
+                                                                                          'or '
+                                                                                          'more '
+                                                                                          'creatures',
+                                                                                          'objects',
+                                                                                          'forces']}}}},
+      'believers': {'affectedAtFullStrength': True},
+      'interactingCreature': {'canMakeAWillSave': {'toRecognize': {'itsTrueNature': True}}},
+      'damagingSpells': {'haveNormalEffects': {'unless': {'theAffectedCreature': {'succeedsOn': {'aWillSave': True}}}}},
+      'disbelievingCreatures': {'takeOnlyFractionDamage': {'fraction': 0.2,
+                                                           'fromTheAttack': True},
+                                'specialEffectOtherThanDamage': {'onlyPercentLikely': 20}},
+      'simulatedSave': {'anAffectedCreatureIsAlsoAllowed': {'anySaveTheSimulatedSpellAllows': True},
+                        'butTheSaveDcIsSetAccordingTo': {'thisSpellsLevel': 5,
+                                                         'ratherThan': {'theSpellsNormalLevel': True}}},
+      'shadowObjects': {'haveNormalEffects': {'exceptAgainst': {'thoseWhoDisbelieveThem': True}}},
+      'againstDisbelievers': {'theyArePercentLikelyToWork': 20},
+      'shadowCreature': {'hitPoints': {'oneFifthOfANormalCreature': True,
+                                       'regardlessOfRecognition': True},
+                         'dealsNormalDamage': {'andHasAllNormalAbilitiesAndWeaknesses': True},
+                         'againstARecognizer': {'damageIsPercentNormal': 20,
+                                                'specialAbilitiesNotDealingLethalDamage': {'onlyPercentLikely': 20},
+                                                'note': 'roll for each use and each '
+                                                        'affected character '
+                                                        'separately'},
+                         'acBonuses': {'oneFifthAsLarge': True}},
+      'aCreatureThatSucceedsOnItsSave': {'sees': {'transparentImages': {'superimposedOn': {'vagueShadowyForms': True}}}},
+      'objectsAutomaticallySucceed': {'onTheirWillSaves': {'againstThisSpell': True}},
+      'mimics': {'anySorcererOrWizard': {'conjurationSummoningOrCreation': {'spellOfLevelOrLower': 6}}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shadow Conjuration, Greater'},
+      'durationNote': "kind=manual 'See text': duration/range/effect vary by the "
+                      'simulated conjuration',
+      'againstNonbelievers': {'damageFraction': 0.6,
+                              'nondamagingEffectsPercentLikely': 60}}],
+        duration=False)
+    spell('shades',
+    [{'operation': 'shadow-illusion',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'savingThrowSeeTextNote': 'varies; see text: disbelievers still get any save the '
+                                "simulated spell allows, at this spell's level",
+      'spellResistance': True,
+      'spellResistanceSeeTextNote': 'yes; see text: any effect created allows spell '
+                                    'resistance even if the simulated spell does not',
+      'uses': {'materialFromThePlaneOfShadow': {'toShape': {'quasiRealIllusions': {'of': ['one '
+                                                                                          'or '
+                                                                                          'more '
+                                                                                          'creatures',
+                                                                                          'objects',
+                                                                                          'forces']}}}},
+      'believers': {'affectedAtFullStrength': True},
+      'interactingCreature': {'canMakeAWillSave': {'toRecognize': {'itsTrueNature': True}}},
+      'damagingSpells': {'haveNormalEffects': {'unless': {'theAffectedCreature': {'succeedsOn': {'aWillSave': True}}}}},
+      'disbelievingCreatures': {'takeOnlyFractionDamage': {'fraction': 0.2,
+                                                           'fromTheAttack': True},
+                                'specialEffectOtherThanDamage': {'onlyPercentLikely': 20}},
+      'simulatedSave': {'anAffectedCreatureIsAlsoAllowed': {'anySaveTheSimulatedSpellAllows': True},
+                        'butTheSaveDcIsSetAccordingTo': {'thisSpellsLevel': 5,
+                                                         'ratherThan': {'theSpellsNormalLevel': True}}},
+      'shadowObjects': {'haveNormalEffects': {'exceptAgainst': {'thoseWhoDisbelieveThem': True}}},
+      'againstDisbelievers': {'theyArePercentLikelyToWork': 20},
+      'shadowCreature': {'hitPoints': {'oneFifthOfANormalCreature': True,
+                                       'regardlessOfRecognition': True},
+                         'dealsNormalDamage': {'andHasAllNormalAbilitiesAndWeaknesses': True},
+                         'againstARecognizer': {'damageIsPercentNormal': 20,
+                                                'specialAbilitiesNotDealingLethalDamage': {'onlyPercentLikely': 20},
+                                                'note': 'roll for each use and each '
+                                                        'affected character '
+                                                        'separately'},
+                         'acBonuses': {'oneFifthAsLarge': True}},
+      'aCreatureThatSucceedsOnItsSave': {'sees': {'transparentImages': {'superimposedOn': {'vagueShadowyForms': True}}}},
+      'objectsAutomaticallySucceed': {'onTheirWillSaves': {'againstThisSpell': True}},
+      'mimics': {'sorcererAndWizard': {'conjuration': {'spellsOfLevelOrLower': 8}}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shades'},
+      'durationNote': "kind=manual 'See text': duration/range/effect vary by the "
+                      'simulated conjuration',
+      'againstNonbelievers': {'damageFraction': 0.8,
+                              'nondamagingEffectsPercentLikely': 80}}],
+        duration=False)
+    spell('shadow-evocation',
+    [{'operation': 'shadow-illusion',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'spellResistance': True,
+      'taps': {'energyFromThePlaneOfShadow': {'toCast': {'aQuasiRealIllusoryVersion': {'of': {'aSorcererOrWizardEvocationSpell': {'ofLevelOrLower': 4}}}}},
+               'multiLevelSpells': {'useTheBestOneApplicableToYou': True}},
+      'damagingSpells': {'haveNormalEffects': {'unless': {'anAffectedCreature': {'succeedsOn': {'aWillSave': True}}}}},
+      'disbelievingCreatures': {'takeOnlyOneFifthDamage': {'fromTheAttack': True},
+                                'specialEffectOtherThanDamage': {'oneFifthAsStrongIfApplicable': True,
+                                                                 'orOnlyPercentLikely': 20}},
+      'recognizedAsShadowEvocation': {'aDamagingSpellDealsOnlyFractionDamage': {'fraction': 0.2}},
+      'simulatedSave': {'anAffectedCreatureIsAlsoAllowed': {'anySaveOrSpellResistanceTheSimulatedSpellAllows': True},
+                        'butTheSaveDcIsSetAccordingTo': {'thisSpellsLevel': 5,
+                                                         'ratherThan': {'theSpellsNormalLevel': True}}},
+      'nondamagingEffects': {'haveNormalEffects': {'exceptAgainst': {'thoseWhoDisbelieveThem': True}}},
+      'againstDisbelievers': {'theyHave': {'noEffect': True}},
+      'objectsAutomaticallySucceed': {'onTheirWillSaves': {'againstThisSpell': True}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shadow Evocation'},
+      'durationNote': "kind=manual 'See text': duration/range/effect vary by the "
+                      'simulated evocation'}],
+        duration=False)
+    spell('shadow-evocation-greater',
+    [{'operation': 'shadow-illusion',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'spellResistance': True,
+      'taps': {'energyFromThePlaneOfShadow': {'toCast': {'aQuasiRealIllusoryVersion': {'of': {'aSorcererOrWizardEvocationSpell': {'ofLevelOrLower': 4}}}}},
+               'multiLevelSpells': {'useTheBestOneApplicableToYou': True}},
+      'damagingSpells': {'haveNormalEffects': {'unless': {'anAffectedCreature': {'succeedsOn': {'aWillSave': True}}}}},
+      'disbelievingCreatures': {'takeOnlyOneFifthDamage': {'fromTheAttack': True},
+                                'specialEffectOtherThanDamage': {'oneFifthAsStrongIfApplicable': True,
+                                                                 'orOnlyPercentLikely': 20}},
+      'recognizedAsShadowEvocation': {'aDamagingSpellDealsOnlyFractionDamage': {'fraction': 0.2}},
+      'simulatedSave': {'anAffectedCreatureIsAlsoAllowed': {'anySaveOrSpellResistanceTheSimulatedSpellAllows': True},
+                        'butTheSaveDcIsSetAccordingTo': {'thisSpellsLevel': 5,
+                                                         'ratherThan': {'theSpellsNormalLevel': True}}},
+      'nondamagingEffects': {'haveNormalEffects': {'exceptAgainst': {'thoseWhoDisbelieveThem': True}}},
+      'againstDisbelievers': {'theyHave': {'noEffect': True}},
+      'objectsAutomaticallySucceed': {'onTheirWillSaves': {'againstThisSpell': True}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shadow Evocation, Greater'},
+      'durationNote': "kind=manual 'See text': duration/range/effect vary by the "
+                      'simulated evocation',
+      'enablesYouToCreate': {'partiallyRealIllusoryVersions': {'ofSorcererOrWizardEvocationSpellsOfLevelOrLower': 7}},
+      'ifRecognizedAsGreaterShadowEvocation': {'aDamagingSpellDealsOnlyFractionDamage': {'fraction': 0.6}}}],
+        duration=False)
+    spell('shadow-walk',
+    [{'operation': 'shadow-travel',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': True,
+      'requires': {'anAreaOf': {'shadowyIllumination': True}},
+      'youAndAnyCreatureYouTouch': {'transportedAlong': {'aCoilingPathOfShadowstuff': {'toTheEdgeOf': {'theMaterialPlane': {'whereItBorders': {'thePlaneOfShadow': True}}}}},
+                                    'theEffectLargelyIllusory': True,
+                                    'butThePathQuasiReal': True},
+      'companions': {'moreThanOneAllowed': {'subjectTo': {'yourLevelLimit': True}},
+                     'allMustBe': {'touchingEachOther': True}},
+      'inTheRegionOfShadow': {'moveAt': '50 miles per hour',
+                              'movingNormallyOnTheBorders': True,
+                              'muchMoreRapidlyRelativeTo': {'theMaterialPlane': True},
+                              'travelTrick': {'stepOntoThePlaneOfShadow': {'moveTheDesiredDistance': {'thenStepBackOnto': {'theMaterialPlane': True}}}}},
+      'blurringOfReality': {'cantMakeOutDetails': {'ofTheTerrainOrAreas': {'youPassOverDuringTransit': True}},
+                            'cantPredictPerfectly': {'whereYourTravelWillEnd': True},
+                            'impossibleToJudgeDistances': {'makingTheSpellVirtuallyUselessFor': ['scouting',
+                                                                                                 'spying']}},
+      'whenTheSpellEffectEnds': {'youAreShunted': {'feet': '1d10x100',
+                                                   'direction': 'random horizontal',
+                                                   'from': 'your desired endpoint',
+                                                   'ifWithinASolidObject': {'shunted': '1d10x1,000 '
+                                                                                       'feet '
+                                                                                       'in '
+                                                                                       'the '
+                                                                                       'same '
+                                                                                       'direction'},
+                                                   'ifStillWithinASolidObject': {'shuntedTo': {'theNearestEmptySpace': True},
+                                                                                 'theStrainRendersEachCreature': {'fatigued': {'noSave': True}}}}},
+      'planeBorderTransit': {'canTravelTo': {'otherPlanesThatBorderOn': {'thePlaneOfShadow': True}},
+                             'requires': {'theTransitOfThePlaneOfShadow': {'duration': '1d4 '
+                                                                                       'hours'}}},
+      'touchedCreatures': {'alsoMakeTheTransition': {'to': {'theBordersOf': {'thePlaneOfShadow': True}}}},
+      'theyMay': ['follow you',
+                  'wander off through the plane',
+                  'stumble back into the Material Plane'],
+      'lostOrAbandoned': {'fiftyPercentChance': True},
+      'unwillingCreatures': {'receive': {'aWillSavingThrow': {'negatingTheEffect': {'ifSuccessful': True}}}},
+      'targetRange': 'up to one touched creature per level',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Shadow Walk'}}])
+    spell('project-image',
+    [{'operation': 'projected-image',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'spellResistance': False,
+      'taps': {'energyFromThePlaneOfShadow': {'toCreate': {'aQuasiRealIllusoryVersionOfYourself': True}}},
+      'theProjectedImage': {'looksSoundsAndSmellsLikeYou': True,
+                            'isIntangible': True,
+                            'mimicsYourActions': {'includingSpeech': True,
+                                                  'unlessYouDirectIt': {'toActDifferently': {'actionCost': 'move '
+                                                                                                           'action'}}}},
+      'senses': {'canSeeThroughItsEyes': {'andHearThroughItsEars': {'asIfYouWere': {'standingWhereItIs': True}}},
+                 'switchSenses': {'duringYourTurn': {'fromUsingItsSenses': {'toUsingYourOwn': {'orBack': {'again': {'asA': {'freeAction': True}}}}}}}},
+      'whileUsingItsSenses': {'yourBody': {'isConsidered': ['blinded', 'deafened']}},
+      'spellOrigin': {'anySpellYouCast': {'whoseRangeIsTouchOrGreater': {'canOriginateFrom': {'theProjectedImage': {'insteadOf': {'you': True}}}}}},
+      'theProjectedImageCantCast': {'spellsOnItself': {'exceptFor': {'illusionSpells': True}}},
+      'spellsAffectOtherTargets': {'normally': {'despite': {'originatingFrom': {'theProjectedImage': True}}}},
+      'objects': {'affectedByTheProjectedImage': {'asIfTheyHadSucceededOn': {'theirWillSave': True}}},
+      'lineOfEffect': {'mustMaintain': {'atAllTimes': True},
+                       'ifObstructed': {'theSpellEnds': True},
+                       'brokenBy': ['dimension door',
+                                    'teleport',
+                                    'plane shift',
+                                    'a similar spell that breaks your line of effect'],
+                       'evenMomentarily': {'theSpellEnds': True}},
+      'material': 'a small replica of you (a doll), which costs 5 gp to create',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Project Image'}}])
+    spell('simulacrum',
+    [{'operation': 'partial-duplicate',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': False,
+      'creates': {'anIllusoryDuplicate': {'ofAnyCreature': {'partiallyReal': True,
+                                                            'formedFrom': {'iceOrSnow': True}}}},
+      'theDuplicate': {'appearsTheSameAs': {'theOriginal': True},
+                       'hasOnly': {'fractionOfLevelsOrHitDice': {'fraction': 0.5,
+                                                                 'withAppropriate': ['hit '
+                                                                                     'points',
+                                                                                     'feats',
+                                                                                     'skill '
+                                                                                     'ranks',
+                                                                                     'special '
+                                                                                     'abilities '
+                                                                                     'for '
+                                                                                     'a '
+                                                                                     'creature '
+                                                                                     'of '
+                                                                                     'that '
+                                                                                     'level '
+                                                                                     'or '
+                                                                                     'HD']}}},
+      'cantCreate': {'aSimulacrumOf': {'aCreatureWhoseHitDiceOrLevels': {'exceedTwiceYourCasterLevel': True}}},
+      'disguiseCheck': {'madeWhenYouCast': {'determines': {'howGoodTheLikenessIs': True}}},
+      'detection': {'aCreatureFamiliarWithTheOriginal': {'mightDetect': {'theRuse': {'withASuccessfulSpotCheck': {'opposedBy': {'theCastersDisguiseCheck': True}},
+                                                                                     'orADc20SenseMotiveCheck': True}}}},
+      'underYourAbsoluteCommand': {'atAllTimes': True,
+                                   'noSpecialTelepathicLink': True,
+                                   'commandMustBeExercised': {'inSomeOtherManner': True}},
+      'noAbilityToBecomeMorePowerful': {'cannotIncrease': {'itsLevelOrAbilities': True}},
+      'reducedToZeroHitPointsOrDestroyed': {'revertsTo': {'snowAndMelts': {'instantlyIntoNothingness': True}}},
+      'repair': {'requires': ['at least 24 hours',
+                              '100 gp per hit point',
+                              'a fully equipped magical laboratory']},
+      'material': 'cast over the rough snow or ice form with a piece of the creature '
+                  'to be duplicated (hair, nail, or the like) placed inside; powdered '
+                  'ruby worth 100 gp per HD',
+      'xpCost': '100 XP per HD of the simulacrum (minimum 1,000 XP)',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Simulacrum'}}])
+    spell('phantasmal-killer',
+    [{'operation': 'phantasmal-killer',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'savingThrowSeeTextNote': 'then Fortitude partial: death on a failed Fort save; '
+                                '3d6 damage even on a successful one',
+      'spellResistance': True,
+      'creates': {'aPhantasmalImage': {'of': {'theMostFearsomeCreature': {'imaginableToTheSubject': True}},
+                                       'byForming': {'theFearsOf': {'theSubjectsSubconsciousMind': {'intoSomething': {'itsConsciousMind': {'canVisualize': True}}}}}}},
+      'onlyTheSpellsSubject': {'canSee': {'thePhantasmalKiller': True}},
+      'youSeeOnly': {'aVagueShape': True},
+      'theTargetFirstGets': {'aWillSave': {'toRecognize': {'theImage': {'asUnreal': True}}}},
+      'ifThatSaveFails': {'thePhantasmTouches': {'theSubject': True},
+                          'theSubjectMustSucceedOn': {'aFortitudeSave': {'orDieFrom': {'fear': True}}}},
+      'evenIfTheFortitudeSaveIsSuccessful': {'theSubjectTakes': {'pointsOfDamage': {'dice': '3d6'}}},
+      'helmOfTelepathy': {'ifTheSubjectSucceedsInDisbelieving': {'theBeast': {'canBeTurnedUponYou': True}},
+                          'youMustThen': {'disbelieveIt': {'orBecomeSubjectTo': {'itsDeadlyFearAttack': True}}}},
+      'targetRange': 'one living creature',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Phantasmal Killer'}}])
+    spell('weird',
+    [{'operation': 'phantasmal-killer',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'disbelief',
+      'saveWhen': 'if interacted with',
+      'savingThrowSeeTextNote': 'then Fortitude partial: death on a failed Fort save; '
+                                '3d6 damage even on a successful one',
+      'spellResistance': True,
+      'creates': {'aPhantasmalImage': {'of': {'theMostFearsomeCreature': {'imaginableToTheSubject': True}},
+                                       'byForming': {'theFearsOf': {'theSubjectsSubconsciousMind': {'intoSomething': {'itsConsciousMind': {'canVisualize': True}}}}}}},
+      'onlyTheSpellsSubject': {'canSee': {'thePhantasmalKiller': True}},
+      'youSeeOnly': {'aVagueShape': True},
+      'theTargetFirstGets': {'aWillSave': {'toRecognize': {'theImage': {'asUnreal': True}}}},
+      'ifThatSaveFails': {'thePhantasmTouches': {'theSubject': True},
+                          'theSubjectMustSucceedOn': {'aFortitudeSave': {'orDieFrom': {'fear': True}}}},
+      'evenIfTheFortitudeSaveIsSuccessful': {'theSubjectTakes': {'pointsOfDamage': {'dice': '3d6'}}},
+      'helmOfTelepathy': {'ifTheSubjectSucceedsInDisbelieving': {'theBeast': {'canBeTurnedUponYou': True}},
+                          'youMustThen': {'disbelieveIt': {'orBecomeSubjectTo': {'itsDeadlyFearAttack': True}}}},
+      'canAffect': {'moreThanOneCreature': True},
+      'onlyTheAffectedCreaturesSee': {'thePhantasmalCreatures': {'attackingThem': True}},
+      'youSeeTheAttackersAs': {'shadowyShapes': True},
+      'ifASubjectsFortitudeSaveSucceeds': {'itStillTakes': {'pointsOfDamage': {'dice': '3d6'},
+                                                            'andIsStunned': {'rounds': 1}},
+                                           'theSubjectAlsoTakes': {'temporaryStrengthDamage': {'dice': '1d4'}}},
+      'targetRange': 'any number of creatures, no two of which can be more than 30 ft. '
+                     'apart',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Weird'}}])
+
+    spell('arcane-mark',
+    [{'operation': 'personal-rune',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': False,
+      'inscribes': {'yourPersonalRuneOrMark': {'noMoreThanSixCharacters': True,
+                                               'writingCanBe': ['visible',
+                                                                'invisible']}},
+      'etchesTheRuneUpon': {'anySubstance': {'withoutHarmTo': {'theMaterial': True}}},
+      'invisibleMark': {'detectMagic': {'causesItToGlowAndBeVisible': True,
+                                        'thoughNotNecessarily': {'understandable': True}},
+                        'alsoRevealedBy': ['see invisibility',
+                                           'true seeing',
+                                           'a gem of seeing',
+                                           'a robe of eyes']},
+      'readMagic': {'revealsTheWords': {'ifAny': True}},
+      'theMark': {'cannotBeDispelled': True,
+                  'canBeRemovedBy': ['the caster', 'an erase spell']},
+      'onALivingBeing': {'normalWearGraduallyCausesTheEffectToFadeIn': {'aboutAMonth': True}},
+      'prerequisiteFor': {'drawmijsInstantSummons': {'mustBeCastOnTheObject': {'priorToCasting': True}}},
+      'effect': 'one personal rune or mark, all of which must fit within 1 sq. ft.',
+      'targetRange': '0 ft.',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Arcane Mark'}}])
+    spell('limited-wish',
+    [{'operation': 'reality-wish',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': None,
+      'durationNote': "kind=manual 'See text': duration/range/area follow the "
+                      'duplicated or produced effect',
+      'letsYouCreate': {'nearlyAnyTypeOfEffect': True},
+      'canDoAnyOfTheFollowing': [{'sorcererWizardSpell': {'ofLevelOrLower': 6,
+                                                          'providedNotOfAProhibitedSchool': True}},
+                                 {'anyOtherSpell': {'ofLevelOrLower': 5,
+                                                    'providedNotOfAProhibitedSchool': True}},
+                                 {'sorcererWizardSpell': {'ofLevelOrLower': 5,
+                                                          'evenIfOfAProhibitedSchool': True}},
+                                 {'anyOtherSpell': {'ofLevelOrLower': 4,
+                                                    'evenIfOfAProhibitedSchool': True}}],
+      'undoTheHarmfulEffectsOfManySpells': {'suchAs': ['geas/quest', 'insanity']},
+      'produceAnyOtherEffect': {'powerLevelInLineWithTheAbove': True,
+                                'suchAs': ['a single creature automatically hitting on '
+                                           'its next attack',
+                                           'taking a -7 penalty on its next saving '
+                                           'throw']},
+      'duplicatedSpell': {'savesAndSpellResistance': {'asNormal': True},
+                          'butTheSaveDcIsFor': {'spellLevel': 7}},
+      'xpCostWhenDuplicating': {'payThatCostOr': 300, 'whicheverIsMore': True},
+      'xpCostMinimum': 300,
+      'materialRule': {'ifTheDuplicatedSpellHasAMaterialComponentCosting': {'moreThanGp': 1000,
+                                                                            'youMustProvideThatComponent': True}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Limited Wish'}}],
+        duration=False)
+    spell('permanency',
+    [{'operation': 'permanency',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': None,
+      'makesCertainOtherSpells': {'permanent': True},
+      'dependingOnTheSpell': {'youMustBeOf': {'aMinimumCasterLevel': True},
+                              'andMustExpend': {'aNumberOfXp': True}},
+      'personalSpells': {'youCanMakePermanentInRegardToYourself': {'arcane-sight': {'minimumCasterLevel': '11th',
+                                                                                    'xpCost': 1500},
+                                                                   'comprehend-languages': {'minimumCasterLevel': '9th',
+                                                                                            'xpCost': 500},
+                                                                   'darkvision': {'minimumCasterLevel': '10th',
+                                                                                  'xpCost': 1000},
+                                                                   'detect-magic': {'minimumCasterLevel': '9th',
+                                                                                    'xpCost': 500},
+                                                                   'read-magic': {'minimumCasterLevel': '9th',
+                                                                                  'xpCost': 500},
+                                                                   'see-invisibility': {'minimumCasterLevel': '10th',
+                                                                                        'xpCost': 1000},
+                                                                   'tongues': {'minimumCasterLevel': '11th',
+                                                                               'xpCost': 1500}},
+                         'cannotCastTheseOn': {'otherCreatures': True},
+                         'dispellableOnlyBy': {'aCasterOfHigherLevelThanYouWereWhenYouCast': True}},
+      'creatureAndObjectSpells': {'permanentOnYourselfAnotherCreatureOrAnObjectAsAppropriate': {'enlarge-person': {'minimumCasterLevel': '9th',
+                                                                                                                   'xpCost': 500},
+                                                                                                'magic-fang': {'minimumCasterLevel': '9th',
+                                                                                                               'xpCost': 500},
+                                                                                                'magic-fang-greater': {'minimumCasterLevel': '11th',
+                                                                                                                       'xpCost': 1500},
+                                                                                                'reduce-person': {'minimumCasterLevel': '9th',
+                                                                                                                  'xpCost': 500},
+                                                                                                'resistance': {'minimumCasterLevel': '9th',
+                                                                                                               'xpCost': 500},
+                                                                                                'rarys-telepathic-bond': {'minimumCasterLevel': '13th',
+                                                                                                                          'xpCost': 2500,
+                                                                                                                          'footnote': 'only '
+                                                                                                                                      'bonds '
+                                                                                                                                      'two '
+                                                                                                                                      'creatures '
+                                                                                                                                      'per '
+                                                                                                                                      'casting '
+                                                                                                                                      'of '
+                                                                                                                                      'permanency'}}},
+      'objectAndAreaOnlySpells': {'castUponObjectsOrAreasOnlyAndRenderedPermanent': {'alarm': {'minimumCasterLevel': '9th',
+                                                                                               'xpCost': 500},
+                                                                                     'animate-objects': {'minimumCasterLevel': '14th',
+                                                                                                         'xpCost': 3000},
+                                                                                     'dancing-lights': {'minimumCasterLevel': '9th',
+                                                                                                        'xpCost': 500},
+                                                                                     'ghost-sound': {'minimumCasterLevel': '9th',
+                                                                                                     'xpCost': 500},
+                                                                                     'gust-of-wind': {'minimumCasterLevel': '11th',
+                                                                                                      'xpCost': 1500},
+                                                                                     'invisibility': {'minimumCasterLevel': '10th',
+                                                                                                      'xpCost': 1000},
+                                                                                     'mages-private-sanctum': {'minimumCasterLevel': '13th',
+                                                                                                               'xpCost': 2500},
+                                                                                     'magic-mouth': {'minimumCasterLevel': '10th',
+                                                                                                     'xpCost': 1000},
+                                                                                     'phase-door': {'minimumCasterLevel': '15th',
+                                                                                                    'xpCost': 3500},
+                                                                                     'prismatic-sphere': {'minimumCasterLevel': '17th',
+                                                                                                          'xpCost': 4500},
+                                                                                     'prismatic-wall': {'minimumCasterLevel': '16th',
+                                                                                                        'xpCost': 4000},
+                                                                                     'shrink-item': {'minimumCasterLevel': '11th',
+                                                                                                     'xpCost': 1500},
+                                                                                     'solid-fog': {'minimumCasterLevel': '12th',
+                                                                                                   'xpCost': 2000},
+                                                                                     'stinking-cloud': {'minimumCasterLevel': '11th',
+                                                                                                        'xpCost': 1500},
+                                                                                     'symbol-of-death': {'minimumCasterLevel': '16th',
+                                                                                                         'xpCost': 4000},
+                                                                                     'symbol-of-fear': {'minimumCasterLevel': '14th',
+                                                                                                        'xpCost': 3000},
+                                                                                     'symbol-of-insanity': {'minimumCasterLevel': '16th',
+                                                                                                            'xpCost': 4000},
+                                                                                     'symbol-of-pain': {'minimumCasterLevel': '13th',
+                                                                                                        'xpCost': 2500},
+                                                                                     'symbol-of-persuasion': {'minimumCasterLevel': '14th',
+                                                                                                              'xpCost': 3000},
+                                                                                     'symbol-of-sleep': {'minimumCasterLevel': '16th',
+                                                                                                         'xpCost': 4000},
+                                                                                     'symbol-of-stunning': {'minimumCasterLevel': '15th',
+                                                                                                            'xpCost': 3500},
+                                                                                     'symbol-of-weakness': {'minimumCasterLevel': '15th',
+                                                                                                            'xpCost': 3500},
+                                                                                     'teleportation-circle': {'minimumCasterLevel': '17th',
+                                                                                                              'xpCost': 4500},
+                                                                                     'wall-of-fire': {'minimumCasterLevel': '12th',
+                                                                                                      'xpCost': 2000},
+                                                                                     'wall-of-force': {'minimumCasterLevel': '13th',
+                                                                                                       'xpCost': 2500},
+                                                                                     'web': {'minimumCasterLevel': '10th',
+                                                                                             'xpCost': 1000}}},
+      'spellsCastOnOtherCreaturesObjectsOrLocations': {'vulnerableToDispelMagicAsNormal': True},
+      'xpCost': 'see tables above',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Permanency'}}])
+    spell('prestidigitation',
+    [{'operation': 'minor-tricks',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': False,
+      'savingThrowSeeTextNote': 'see text: those affected by a trick save as '
+                                'adjudicated',
+      'enablesYouToPerform': {'simpleMagicalEffectsFor': {'duration': '1 hour'}},
+      'theEffectsAreMinor': {'withSevereLimitations': True},
+      'canSlowlyLift': {'poundsOfMaterial': 1},
+      'canColorCleanOrSoil': {'itemsInA1FootCube': {'eachRound': True}},
+      'canChillWarmOrFlavor': {'poundsOfNonlivingMaterial': 1},
+      'cannot': ['deal damage', 'affect the concentration of spellcasters'],
+      'createdObjects': {'lookCrudeAndArtificial': True,
+                         'materialsExtremelyFragile': True,
+                         'cannotBeUsedAs': ['tools', 'weapons', 'spell components']},
+      'lacksThePowerToDuplicate': {'anyOtherSpellEffects': True},
+      'anyActualChangeToAnObject': {'beyond': ['moving', 'cleaning', 'soiling'],
+                                    'persistsOnly': '1 hour'},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Prestidigitation'}}])
+    spell('wish',
+    [{'operation': 'reality-wish',
+      'applicationMode': 'adjudicate',
+      'saveType': None,
+      'spellResistance': None,
+      'savingThrowSeeTextNote': 'see text: duplicated spells save as normal; unwilling '
+                                'targets of transport or misfortune-undoing get Will '
+                                'negates',
+      'durationNote': "kind=manual 'See text': duration/range/area follow the produced "
+                      'effect',
+      'theMightiestSpellAWizardOrSorcererCanCast': True,
+      'canProduceAnyOneOfTheFollowingEffects': [{'duplicateAnyOfTheFollowing': [{'wizardOrSorcererSpell': {'ofLevelOrLower': 8,
+                                                                                                           'providedNotOfAProhibitedSchool': True}},
+                                                                                {'anyOtherSpell': {'ofLevelOrLower': 6,
+                                                                                                   'providedNotOfAProhibitedSchool': True}},
+                                                                                {'wizardOrSorcererSpell': {'ofLevelOrLower': 7,
+                                                                                                           'evenIfOfAProhibitedSchool': True}},
+                                                                                {'anyOtherSpell': {'ofLevelOrLower': 5,
+                                                                                                   'evenIfOfAProhibitedSchool': True}}]},
+                                                {'undoTheHarmfulEffectsOfManyOtherSpells': {'suchAs': ['geas/quest',
+                                                                                                       'insanity']}},
+                                                {'createNonmagicalItem': {'valueGpMax': 25000}},
+                                                {'createMagicItemOrAddToPowersOfAnExistingMagicItem': True},
+                                                {'grantInherentBonus': {'abilityScoreBonus': 1,
+                                                                        'successiveWishes': {'twoToFiveInImmediateSuccession': True,
+                                                                                             'grants': '+2 '
+                                                                                                       'to '
+                                                                                                       '+5 '
+                                                                                                       'inherent '
+                                                                                                       'bonus '
+                                                                                                       '(two '
+                                                                                                       'wishes '
+                                                                                                       'for '
+                                                                                                       '+2, '
+                                                                                                       'three '
+                                                                                                       'for '
+                                                                                                       '+3, '
+                                                                                                       'and '
+                                                                                                       'so '
+                                                                                                       'on)'},
+                                                                        'instantaneousSoCannotBeDispelled': True,
+                                                                        'maxPerAbilityScore': 5,
+                                                                        'bonusesDoNotStackOnlyTheBestApplies': True}},
+                                                {'removeInjuriesAndAfflictions': {'aidsOneCreaturePerCasterLevel': True,
+                                                                                  'allSubjectsCuredOfTheSameKindOfAffliction': True,
+                                                                                  'canNeverRestore': ['the '
+                                                                                                      'experience '
+                                                                                                      'point '
+                                                                                                      'loss '
+                                                                                                      'from '
+                                                                                                      'casting '
+                                                                                                      'a '
+                                                                                                      'spell',
+                                                                                                      'the '
+                                                                                                      'level '
+                                                                                                      'loss '
+                                                                                                      'from '
+                                                                                                      'being '
+                                                                                                      'raised '
+                                                                                                      'from '
+                                                                                                      'the '
+                                                                                                      'dead',
+                                                                                                      'the '
+                                                                                                      'Constitution '
+                                                                                                      'loss '
+                                                                                                      'from '
+                                                                                                      'being '
+                                                                                                      'raised '
+                                                                                                      'from '
+                                                                                                      'the '
+                                                                                                      'dead']}},
+                                                {'reviveTheDead': {'byDuplicating': 'a '
+                                                                                    'resurrection '
+                                                                                    'spell',
+                                                                   'destroyedBody': {'takesTwoWishes': True,
+                                                                                     'firstRecreatesTheBody': True,
+                                                                                     'secondInfusesItWithLife': True},
+                                                                   'cannotPrevent': {'losingAnExperienceLevel': True}}},
+                                                {'transportTravelers': {'oneCreaturePerCasterLevel': True,
+                                                                        'fromAnywhereOnAnyPlaneToAnywhereElse': {'regardlessOfLocalConditions': True},
+                                                                        'unwillingTarget': {'willSaveNegates': True,
+                                                                                            'spellResistanceApplies': True}}},
+                                                {'undoMisfortune': {'undoASingleRecentEvent': True,
+                                                                    'forcesARerollOf': {'anyRollMadeWithin': 'the '
+                                                                                                             'last '
+                                                                                                             'round '
+                                                                                                             '(including '
+                                                                                                             'your '
+                                                                                                             'last '
+                                                                                                             'turn)'},
+                                                                    'theRerollMayBe': 'as '
+                                                                                      'bad '
+                                                                                      'as '
+                                                                                      'or '
+                                                                                      'worse '
+                                                                                      'than '
+                                                                                      'the '
+                                                                                      'original '
+                                                                                      'roll',
+                                                                    'examples': ['undo '
+                                                                                 'an '
+                                                                                 "opponent's "
+                                                                                 'successful '
+                                                                                 'save',
+                                                                                 'undo '
+                                                                                 'a '
+                                                                                 "foe's "
+                                                                                 'successful '
+                                                                                 'critical '
+                                                                                 'hit',
+                                                                                 'undo '
+                                                                                 'a '
+                                                                                 "friend's "
+                                                                                 'failed '
+                                                                                 'save'],
+                                                                    'unwillingTarget': {'willSaveNegates': True,
+                                                                                        'spellResistanceApplies': True}}}],
+      'greaterEffectsThanThese': {'dangerous': True,
+                                  'theWishMay': ['pervert your intent into a literal '
+                                                 'but undesirable fulfillment',
+                                                 'grant only a partial fulfillment']},
+      'duplicatedSpells': {'savesAndSpellResistance': {'asNormal': True},
+                           'butSaveDcsAreFor': {'spellLevel': 9}},
+      'materialRule': {'ifTheDuplicatedSpellHasAMaterialComponentCosting': {'moreThanGp': 10000,
+                                                                            'youMustProvideThatComponent': True}},
+      'xpCost': {'minimumForCasting': 5000,
+                 'whenDuplicatingASpellWithAnXpCost': {'payThatCostOr': 5000,
+                                                       'whicheverIsMore': True},
+                 'whenCreatingOrImprovingAMagicItem': {'payTwiceTheNormalCost': True,
+                                                       'plusAnAdditional': 5000}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Wish'}}],
+        duration=False)
+    spell('dream',
+    [{'operation': 'dream-message',
+      'applicationMode': 'adjudicate',
+      'spellResistance': True,
+      'youOrAMessengerTouchedByYou': {'sendsAPhantasmalMessage': {'toOthers': {'inTheFormOf': {'aDream': True}}}},
+      'atTheBeginning': {'youMustName': {'theRecipient': True,
+                                         'orIdentifyBy': {'someTitle': {'thatLeavesNoDoubt': {'asToIdentity': True}}}}},
+      'theMessenger': {'entersATrance': True,
+                       'appearsIn': {'theIntendedRecipientsDream': True},
+                       'deliversTheMessage': True},
+      'theMessage': {'anyLength': True, 'rememberedPerfectlyUponWaking': True},
+      'oneWay': {'theRecipientCannot': ['ask questions', 'offer information'],
+                 'norCanTheMessengerGainInformationBy': {'observing': {'theDreamsOfTheRecipient': True}}},
+      'onceDelivered': {'theMessengersMind': {'returnsInstantly': {'toItsBody': True}}},
+      'durationIs': {'theTimeRequiredFor': {'theMessenger': {'toEnter': {'theRecipientsDream': True},
+                                                             'andDeliver': {'theMessage': True}}}},
+      'ifTheRecipientIsAwake': {'theMessengerCanChooseTo': ['wake up (ending the '
+                                                            'spell)',
+                                                            'remain in the trance'],
+                                'canRemainUntil': {'theRecipientGoesToSleep': {'thenEnter': {'theRecipientsDream': {'andDeliverAsNormal': True}}}}},
+      'disturbedDuringTheTrance': {'comesAwake': {'endingTheSpell': True}},
+      'nonSleepersOrNonDreamers': {'cannotBeContacted': {'suchAs': {'elves': True,
+                                                                    'butNot': {'halfElves': True}}}},
+      'whileInTheTrance': {'unawareOfSurroundings': True,
+                           'defenseless': {'physically': True,
+                                           'mentally': True,
+                                           'alwaysFails': {'anySavingThrow': True}}},
+      'targetRange': 'unlimited range; one living creature touched',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Dream'}}],
+        duration=False)
+    spell('nightmare',
+    [{'operation': 'nightmare-vision',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'spellResistance': None,
+      'sendsTo': {'aSpecificCreature': {'thatYouNameOrOtherwise': {'specificallyDesignate': True},
+                                        'aHideousAndUnsettlingPhantasmalVision': True}},
+      'theNightmare': {'preventsRestfulSleep': True,
+                       'causes': {'damage': {'dice': '1d10'}},
+                       'leavesTheSubject': {'fatigued': True,
+                                            'unableToRegainArcaneSpellsFor': 'the next '
+                                                                             '24 '
+                                                                             'hours'}},
+      'saveDifficulty': {'knowledge': {'none': 10,
+                                       'secondhand': 5,
+                                       'firsthand': 0,
+                                       'familiar': -5},
+                         'connection': {'likenessOrPicture': -2,
+                                        'possessionOrGarment': -4,
+                                        'bodyPartLockOfHairBitOfNail': -10}},
+      'dispelEvil': {'castOnTheSubjectWhileYouAreCasting': {'dispelsTheNightmare': True,
+                                                            'causesYouToBeStunned': {'minutesPerCasterLevelOfTheDispelEvil': 10}}},
+      'ifTheRecipientIsAwake': {'youCanChooseTo': ['cease casting (ending the spell)',
+                                                   'enter a trance until the recipient '
+                                                   'goes to sleep'],
+                                'thenCompleteTheCasting': True},
+      'disturbedDuringTheTrance': {'mustSucceedOn': {'aConcentrationCheck': {'asIfIn': {'theMidstOf': {'castingASpell': True}},
+                                                                             'orTheSpellEnds': True}}},
+      'inTheTrance': {'notAwareOfSurroundings': True,
+                      'defenseless': {'physicallyAndMentally': True,
+                                      'alwaysFails': {'anySavingThrow': True}}},
+      'immuneCreatures': {'whoDontSleepOrDream': {'suchAs': {'elves': True,
+                                                             'butNot': {'halfElves': True}}}},
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Nightmare'}}])
+    spell('illusory-script',
+    [{'operation': 'illusory-writing',
+      'applicationMode': 'adjudicate',
+      'saveType': 'will',
+      'saveMode': 'negates',
+      'savingThrowSeeTextNote': 'see text: unauthorized readers save against the '
+                                'implanted suggestion; designated readers need none',
+      'spellResistance': True,
+      'writesOn': ['parchment', 'paper', 'any suitable writing material'],
+      'theScriptAppearsToBe': {'someFormOf': ['foreign writing', 'magical writing']},
+      'onlyDesignatedReaders': {'designatedAtTheTimeOfCasting': {'canReadTheWriting': True}},
+      'unintelligibleToAnyOtherCharacter': True,
+      'anIllusionist': {'recognizesItAs': {'illusoryScript': True}},
+      'unauthorizedReader': {'attemptingToReadTriggers': {'aPotentIllusoryEffect': {'andMustMakeASavingThrow': True}}},
+      'onASuccessfulSave': {'canLookAwayWith': {'aMildSenseOf': {'disorientation': True}}},
+      'onFailure': {'subjectTo': {'aSuggestionImplantedInTheScript': {'byYouAtTheTimeOfCasting': True,
+                                                                      'lastsOnly': '30 '
+                                                                                   'minutes'}},
+                    'typicalSuggestions': ['Close the book and leave',
+                                           'Forget the existence of the book']},
+      'ifSuccessfullyDispelled': {'theScriptAndItsSecretMessage': {'disappear': True}},
+      'theHiddenMessageReadableBy': {'theCombinationOf': ['true seeing',
+                                                          'read magic or comprehend '
+                                                          'languages']},
+      'castingTime': {'dependsOnMessageLength': {'alwaysAtLeast': '1 minute'}},
+      'material': 'a lead-based ink (cost of not less than 50 gp)',
+      'targetRange': 'one touched object weighing no more than 10 lb.',
+      'source': {'file': 'SPELLBOOK.txt', 'heading': 'Illusory Script'}}])
     spell('binding',
     [{'operation': 'binding',
       'applicationMode': 'adjudicate',

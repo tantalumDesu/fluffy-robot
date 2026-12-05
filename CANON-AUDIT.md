@@ -3586,3 +3586,71 @@ concentration + 1 hour/level (D)). Zone of silence (op sound-manipulation-zone):
 from crossing outward, moving with you, entrants subject, lip-reading still works; save/SR
 omitted in the TXT (review note). **Glamer is closed; Illusion stands at 28/42 with Shadow (8)
 and Phantasm (5) remaining.**
+
+#### Illusion slice 4: Shadow + Phantasm — Illusion school complete (2026-12-05)
+
+Thirteen spells. The shadow family (op shadow-illusion, five rows on two deep-copied bases
+with per-spell deltas): shadow conjuration mimics sorcerer/wizard conjuration (summoning) or
+(creation) of 3rd or lower at one-fifth strength — believers affected at full strength,
+disbelievers 20% damage, simulated saves still allowed but DC set at this spell's level, SR
+applies even when the simulated spell doesn't, objects auto-succeed, shadow creatures one-fifth
+HP/AC-bonuses with recognizer-limited abilities; greater (6th, 60% to nonbelievers) and shades
+(8th, 80%) deepen the fraction; shadow evocation mirrors the shape for evocation ≤4th with
+nondamaging effects null against disbelievers, greater ≤7th at 60% recognized. All five carry
+kind=manual "See text" durations → duration=False adjudicate-only rows. Shadow walk (op
+shadow-travel): 50 mph through the Plane of Shadow, arrival shunted 1d10×100 ft (×10 into
+solid, then nearest empty space + fatigue no save), 1d4-hour transit to other bordering planes,
+unwilling companions Will negates, scouting/spying useless. Project image (op
+projected-image): the intangible double you see/hear through (body blinded+deafened while
+doing so), redirects touch-or-greater spells, line-of-effect broken by dimension
+door/teleport/plane shift ends it, doll focus 5 gp. Simulacrum (op partial-duplicate): ice-and-snow
+copy at half levels/HD, capped at 2×CL, Spot-vs-Disguise or DC 20 Sense Motive detection,
+absolute command, melts to nothing at 0 HP, 24h+100 gp/HP repair, 100 XP/HD (min 1,000).
+Phantasmal killer (op phantasmal-killer): Will disbelief then Fortitude partial — death on
+failure, 3d6 on success — with the helm-of-telepathy turn-upon-you clause; weird extends it
+to any number of creatures ≤30 ft apart, adding stun 1 round + 1d4 Str damage on a successful
+Fort save. Dream (op dream-message): one-way, trance-defenseless messenger, non-dreamers
+(elves, not half-elves) immune; manual duration → duration=False. Nightmare (op
+nightmare-vision): 1d10 damage, fatigue, no arcane spells 24h, the full save-modifier tables
+(knowledge +10/+5/0/−5, connection −2/−4/−10), dispel-evil backblast (stun 10 min/CL).
+Illusory script (op illusory-writing): designated-readers-only script whose unauthorized
+readers save or take a 30-minute suggestion; dispel removes script and message; true seeing
+plus read magic/comprehend languages reads the hidden text; lead-based ink ≥50 gp.
+**Illusion is closed: 42/42 across Figment (11), Glamer (17), Shadow (8), Phantasm (5),
+plus mislead's cross-listing — only Universal remained.**
+
+#### Illusion slice 5 / finale: Universal — SPELLBOOK COMPLETE (2026-12-05)
+
+Five spells close the book. Arcane mark (op personal-rune): ≤6 characters, visible or
+invisible, etched without harm; detect magic glows an invisible mark (visible but not
+necessarily understandable), see invisibility/true seeing/gem of seeing/robe of eyes reveal
+it, read magic reveals words, cannot be dispelled (caster or erase removes), fades in ~a
+month on living beings, and is the prerequisite inscribed before Drawmij's instant summons;
+permanent. Limited wish (op reality-wish): the duplication ladder (S/W ≤6th and other ≤5th
+non-prohibited, S/W ≤5th and other ≤4th even prohibited), undo of geas/quest and insanity,
+in-line power effects (auto-hit, −7 next save), duplicated saves at 7th-level DC, XP max(300,
+dup cost), material components >1,000 gp must be provided; kind=manual → duration=False.
+Permanency (op permanency): the three tables transcribed in full — 7 personal spells
+(arcane sight 11th/1,500 XP … tongues 11th/1,500 XP, not castable on others, dispellable
+only by a higher-level caster), 6 creature/object spells (enlarge person through Rary's
+telepathic bond 13th/2,500 XP with the two-creatures-only footnote), and 26 object/area-only
+spells (alarm 9th/500 XP through web 10th/1,000 XP); non-personal applications dispel as
+normal. Prestidigitation (op minor-tricks): 1 hour, lifts 1 lb slowly, colors/cleans/soils a
+1-ft cube per round, chills/warms/flavors 1 lb nonliving, never damage or concentration
+breaks, crude fragile creations unusable as tools/weapons/components, no spell duplication,
+real changes persist 1 hour. Wish (op reality-wish): the full effect list — S/W ≤8th and
+other ≤6th non-prohibited, S/W ≤7th and other ≤5th even prohibited, undo harmful effects,
+25,000 gp nonmagical item, magic item creation/improvement, +1 inherent ability bonus
+(two-to-five successive wishes for +2…+5, instantaneous/undispellable, max +5, non-stacking),
+affliction removal (one creature/CL, same affliction, never restores XP/level/Con
+loss), resurrection (two wishes for a destroyed body, level loss stands), planar transport
+(one creature/CL, unwilling Will negates + SR), and misfortune-undoing (reroll any roll from
+the last round, may be as bad or worse, unwilling Will negates + SR); over-reaching is
+dangerous (perverted or partial fulfillment); duplicated saves at 9th-level DC; XP minimum
+5,000, max(5,000, dup cost), double crafting cost +5,000 on items; components >10,000 gp
+provided. **SPELLBOOK COMPLETE: 611 spell effects typed, every registry spell covered,
+all nine schools shut.**
+
+Standing audit notes: shadow-family "See text" rows and the two wish rows are
+adjudicate-only (duration=False) by registry kind=manual; permanency tables are pinned
+spell-by-spell in tools/test_universal_spellbook_complete.py.

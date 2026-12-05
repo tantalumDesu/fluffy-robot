@@ -1241,3 +1241,17 @@ literal in screen) — all diagnosed mechanically on a file-based draft and rebu
 sub-var chains; the file-based draft then ran clean. Also caught: `class=True` inside a
 dict() call is a syntax error — reserved-word keys must use dict literals. JSON-splice first
 try. `tools/test_illusion_glamer_2.py` (11 tests, first run clean). Suite 1773 OK. Gate 0.
+
+## Illusion slices 4–5: Shadow + Phantasm, Universal — SPELLBOOK COMPLETE (2026-12-05)
+
+Thirteen + five spells; **the SPELLBOOK is fully transcribed and typed** — 611 spell effects,
+all nine schools closed. The shadow family rode two deep-copied bases (conjuration
+3/6/8-level ladder at 20/60/80%, evocation 4/7 at 20/60%); five registry kind=manual rows
+took duration=False with durationNotes. Permanency's three tables went in as pinned
+dictionaries (7 + 6 + 26 entries). Wish's twelve-effect list is structured end to end,
+including the reroll-may-be-worse clause and the full XP rules. Row authoring needed the
+depth-scan loop three times (arcane-mark, nightmare ×2) — the file-based draft plus the
+string-masked brace scanner caught every over/under-close mechanically. One stale pin
+("only Universal remains") flipped to completion semantics per the standing pattern.
+tools/test_illusion_shadow_phantasm.py (14) + tools/test_universal_spellbook_complete.py
+(11). Suite 1797 OK. Gate 0.
