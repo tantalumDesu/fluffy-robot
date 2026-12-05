@@ -51,15 +51,18 @@ from pathlib import Path
 try:
     from . import statblock_fields
     from . import statblock_file
+    from . import pack_animals
 except ImportError:  # bare-import fallback
     import statblock_fields
     import statblock_file
+    import pack_animals
 
 DEFAULT_MIRROR = os.environ.get('SRD_MIRROR', '/tmp/srd35')
 
 # The transcribed monster files the audit covers, in intake order. A new
 # Monster Manual file joins this list the moment it lands.
-FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt')
+FILES = ('ELEMENTALS.txt', 'OUTSIDERS.txt', 'ANIMALS.txt', 'FEY.txt',
+         'UNUSUAL MOUNTS.txt')
 
 # Mirror paths whose headings feed the SRD block index.
 MIRROR_GLOBS = ('3.5 Compendium/Monsters/*.md', '3.5 Compendium/3.5 Monsters.md',
@@ -131,6 +134,57 @@ EXPECTED_DIFFS = {
     ('hoary-steed', 'Armor Class'): _EPIC_AC_EXTRAS,
     ('leshay', 'Armor Class'): _EPIC_AC_EXTRAS,
 }
+
+# The DM's mount sheets (UNUSUAL MOUNTS.txt) record rider-facing numbers and
+# deliberately elide detail the official line prints. Each class below was
+# adjudicated across all eight sheets; the recorded values agree with the
+# official line wherever the sheet carries one.
+_SHEET_AC = ('the mount sheet records only the final Armor Class, touch, and '
+             'flat-footed values; the official line also prints the size/Dex/'
+             'natural bonus breakdown, which the sheet elides')
+_SHEET_ENV = ('the mount sheet trims the climate prefix from the Environment '
+              'line (Hills for Temperate hills); elision, not a different '
+              'habitat')
+_SHEET_LA = ('the mount sheet drops the trailing (cohort) note from the Level '
+             'Adjustment line; the number itself matches the official line')
+_SHEET_SQ = ('the mount sheet records Special Qualities as an ability-name '
+             'list; the official line prints each with its type text and '
+             'ranges — the same abilities in both')
+_SHEET_SPEED = ('the mount sheet omits the (N squares) pace annotation from '
+                'the Speed line; the speeds themselves match the official '
+                'line')
+_SHEET_SA = ('the mount sheet folds the Special Attacks entries into its '
+             'Special Abilities name list, so the official Special Attacks '
+             'row has no separate sheet row')
+_SHEET_ROWS = ('the mount sheet omits this row entirely (the detail lives in '
+               'the sheet prose or is elided); the official line is recorded '
+               'in the SRD source')
+
+_SHEET_AC_BLOCKS = ('griffon', 'pegasus', 'eagle-giant', 'owl-giant',
+                    'giant-wasp', 'monstrous-spider-large', 'unicorn',
+                    'celestial-charger')
+_SHEET_SQ_BLOCKS = _SHEET_AC_BLOCKS
+for _block in _SHEET_AC_BLOCKS:
+    EXPECTED_DIFFS[(_block, 'Armor Class')] = _SHEET_AC
+    EXPECTED_DIFFS[(_block, 'Special Qualities')] = _SHEET_SQ
+for _block, _env in (('griffon', 'Hills'), ('pegasus', 'Forests'),
+                     ('eagle-giant', 'Mountains'), ('owl-giant', 'Forests'),
+                     ('giant-wasp', 'Forests')):
+    EXPECTED_DIFFS[(_block, 'Environment')] = _SHEET_ENV
+for _block in ('griffon', 'pegasus', 'eagle-giant', 'owl-giant'):
+    EXPECTED_DIFFS[(_block, 'Level Adjustment')] = _SHEET_LA
+for _block in ('griffon', 'pegasus', 'eagle-giant', 'owl-giant', 'giant-wasp',
+               'monstrous-spider-large'):
+    EXPECTED_DIFFS[(_block, 'Speed')] = _SHEET_SPEED
+for _block in ('griffon', 'giant-wasp', 'monstrous-spider-large',
+               'celestial-charger'):
+    EXPECTED_DIFFS[(_block, 'Special Attacks')] = _SHEET_SA
+for _block in ('griffon', 'pegasus', 'eagle-giant', 'owl-giant', 'giant-wasp'):
+    for _label in ('Advancement', 'Space/Reach', 'Skills'):
+        EXPECTED_DIFFS[(_block, _label)] = _SHEET_ROWS
+EXPECTED_DIFFS[('griffon', 'Feats')] = (
+    'the sheet lists Weapon Focus without its (bite) specificity; the '
+    'official line names Weapon Focus (bite) — the sheet elides it')
 
 # Labels that appear in the corpus but not in this mirror's rendering, as a
 # layout class. Each was adjudicated across the corpus: the RST name rows
@@ -469,8 +523,8 @@ def diff_block(theirs, mine):
               if not (label == 'Grapple' and not value.strip())}
     diffs = {}
     for label, value in theirs.items():
-        if not value.strip():
-            continue  # the epic tables label rows they leave empty
+        if not value.strip() or value.strip() in ('-', '—', '–'):
+            continue  # empty cells and the official no-entries dash marker
         mine_value = mine.get(label)
         if mine_value is None:
             # The corpus merges the epic tables' separate Epic Feats row
@@ -497,6 +551,89 @@ def diff_block(theirs, mine):
         if _normalize_label(label) not in theirs and label not in EXEMPT_EXTRA_LABELS:
             diffs[label] = {'srd': None, 'txt': value, 'kind': 'extra'}
     return diffs
+
+
+# The DM's mount-sheet files: the unusual mounts (UNUSUAL MOUNTS.txt) use a
+# label + indented-value sheet format, not the tab-label statblock layout.
+MOUNT_SHEET_FILES = ('UNUSUAL MOUNTS.txt',)
+
+_MOUNT_VALUE_LABELS = {
+    'Speed': 'Speed', 'Hit Dice': 'Hit Dice', 'Initiative': 'Initiative',
+    'Armor Class': 'Armor Class',
+    'Base Attack / Grapple': 'Base Attack/Grapple', 'Attack': 'Attack',
+    'Full Attack': 'Full Attack', 'Space/Reach': 'Space/Reach',
+    'Challenge Rating': 'Challenge Rating', 'Alignment': 'Alignment',
+    'Organization': 'Organization', 'Treasure': 'Treasure',
+    'Environment': 'Environment', 'Advancement': 'Advancement',
+    'Level Adjustment': 'Level Adjustment',
+}
+_MOUNT_ABILITY_LABELS = {'STR': 'Str', 'DEX': 'Dex', 'CON': 'Con',
+                         'INT': 'Int', 'WIS': 'Wis', 'CHA': 'Cha'}
+# A sheet runs its name lists straight into the next section, so the
+# collector stops at the structural labels too.
+_MOUNT_SECTION_STOP = (set(_MOUNT_VALUE_LABELS)
+                       | {'Fort / Ref / Will', 'Skills', 'Description', 'Combat',
+                          'Feats'}
+                       | set(_MOUNT_ABILITY_LABELS))
+
+
+def mount_sheet_blocks(file_name):
+    """{block id: {'name', 'alternateName', 'fields'}} for the DM's
+    mount-sheet format: a heading line, a `Size — CR n` classification line,
+    then label lines with indented values, and name-list sections
+    (Special Abilities, Feats) of unindented lines."""
+    lines = Path(file_name).read_text(encoding='utf-8').splitlines()
+    names = pack_animals.UNUSUAL_MOUNT_NAMES
+    headings = [lines.index(name) for name in names]
+    blocks = {}
+    for start, end in zip(headings, headings[1:] + [len(lines)]):
+        name = lines[start]
+        raw = lines[start:end]
+        fields = {'Size/Type': raw[2].split('—')[0].strip()}
+        abilities = {}
+        i = 0
+        while i < len(raw):
+            line = raw[i].strip()
+            if line in _MOUNT_ABILITY_LABELS:
+                abilities[_MOUNT_ABILITY_LABELS[line]] = (
+                    raw[i + 1].strip() if i + 1 < len(raw) and raw[i + 1].strip() else '—')
+                i += 2
+            elif line == 'Fort / Ref / Will':
+                fort, ref, will = (v.strip() for v in raw[i + 1].split('/'))
+                fields['Saves'] = f'Fort {fort}, Ref {ref}, Will {will}'
+                i += 2
+            elif line in ('Special Abilities', 'Feats'):
+                collected = []
+                j = i + 1
+                while (j < len(raw) and raw[j].strip()
+                       and raw[j].strip() not in _MOUNT_SECTION_STOP):
+                    collected.append(raw[j].strip())
+                    j += 1
+                fields['Feats' if line == 'Feats' else 'Special Qualities'] = ', '.join(collected)
+                i = j
+            elif line == 'Skills':
+                fields['Skills'] = raw[i + 1].strip() if i + 1 < len(raw) else ''
+                i += 2
+            elif line in _MOUNT_VALUE_LABELS:
+                fields[_MOUNT_VALUE_LABELS[line]] = (
+                    raw[i + 1].strip() if i + 1 < len(raw) and raw[i + 1].strip() else '—')
+                i += 2
+            else:
+                i += 1
+        if abilities:
+            # Vermin sheets leave the INT row out; the official line prints
+            # 'Int —', so a missing row reads as the em-dash.
+            fields['Abilities'] = ', '.join(
+                f'{key} {value}' for key, value in ((k, abilities.get(k, '—'))
+                                                    for k in ('Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha')))
+        speed = fields.get('Speed')
+        if speed:
+            # The sheet prefixes the land speed with 'Land'; the official
+            # line does not.
+            fields['Speed'] = re.sub(r'^Land\s+', '', speed)
+        blocks[re.sub(r'[^a-z]+', '-', name.lower())] = dict(
+            name=name, alternateName=None, fields=fields)
+    return blocks
 
 
 def corpus_blocks(file_name):
@@ -579,7 +716,8 @@ def _find_block(index, record_name, alternate_name=None):
                     hit = base == shape or (sub is not None and sub == shape)
                 else:
                     hit = (base.startswith(shape + ' (')
-                           or (sub is not None and sub.startswith(shape + ' ')))
+                           or (sub is not None and (sub.startswith(shape + ' ')
+                                                    or sub.startswith(shape + ','))))
                 if hit and fields:
                     hits.append((key, fields, rank))
             if hits:
@@ -607,7 +745,8 @@ def run_audit(mirror_root=None, files=FILES):
     report['mirror'] = True
     index = srd_index(mirror_root)
     for file_name in files:
-        blocks = corpus_blocks(file_name)
+        blocks = (mount_sheet_blocks(file_name) if file_name in MOUNT_SHEET_FILES
+                  else corpus_blocks(file_name))
         matched, diffs, unmatched, absent = {}, {}, [], {}
         for block_id, entry in blocks.items():
             if block_id in SRD_ABSENT:

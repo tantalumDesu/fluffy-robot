@@ -341,7 +341,7 @@ class SummonEntryResolutionTest(unittest.TestCase):
     def test_the_lists_resolve_against_the_current_coverage_frontier(self):
         # The resolver never invents a block: entries whose blocks the DM has
         # not transcribed yet land in `missing`, and everything else
-        # resolves. 186 of the 208 entries resolve on the current corpus —
+        # resolves. 188 of the 208 entries resolve on the current corpus —
         # the DM's OUTSIDERS.txt transcription lifted the outsiders, devils,
         # demons, angels, archons, genies, salamanders, tojanidas, and xorns,
         # and ANIMALS.txt/FEY.txt the animals and fey, into the resolved set.
@@ -351,11 +351,12 @@ class SummonEntryResolutionTest(unittest.TestCase):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved_count += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved_count, 186)
-        self.assertEqual(len(missing), 22)
+        self.assertEqual(resolved_count, 188)
+        self.assertEqual(len(missing), 20)
         for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Girallon', 'Unicorn [CG]'):
+                     'Girallon'):
             self.assertIn(name, missing)
+        self.assertNotIn('Unicorn [CG]', missing)
         self.assertNotIn('Vrock (demon)', missing)
         self.assertNotIn('Fiendish raven', missing)
         self.assertNotIn('Invisible stalker', missing)

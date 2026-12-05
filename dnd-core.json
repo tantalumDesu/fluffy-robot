@@ -278482,7 +278482,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 66
+          "line": 67
         },
         "defaultTrickIds": []
       },
@@ -278538,7 +278538,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 92
+          "line": 93
         },
         "defaultTrickIds": []
       },
@@ -278594,7 +278594,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 94
+          "line": 95
         },
         "defaultTrickIds": []
       },
@@ -278651,7 +278651,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 107
+          "line": 108
         },
         "defaultTrickIds": []
       },
@@ -278690,7 +278690,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 113
+          "line": 114
         },
         "defaultTrickIds": []
       },
@@ -278746,7 +278746,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 119
+          "line": 120
         },
         "defaultTrickIds": []
       },
@@ -278940,7 +278940,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 93
+          "line": 94
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279000,7 +279000,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 46
+          "line": 47
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279061,7 +279061,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 47
+          "line": 48
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -279136,7 +279136,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 49
+          "line": 50
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279197,7 +279197,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 56
+          "line": 57
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279266,7 +279266,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 60
+          "line": 61
         },
         "defaultTrickIds": [
           "work"
@@ -279274,7 +279274,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true
@@ -279342,7 +279342,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 59
+          "line": 60
         },
         "defaultTrickIds": [
           "work"
@@ -279350,7 +279350,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true,
@@ -279411,7 +279411,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 84
+          "line": 85
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279480,7 +279480,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 88
+          "line": 89
         },
         "defaultTrickIds": [
           "work"
@@ -279488,7 +279488,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true,
@@ -279549,7 +279549,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 106
+          "line": 107
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279611,7 +279611,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 105
+          "line": 106
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279671,7 +279671,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 123
+          "line": 125
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279745,7 +279745,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 39
+          "line": 40
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279805,7 +279805,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 89
+          "line": 90
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279867,7 +279867,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 99
+          "line": 100
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -279943,7 +279943,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 108
+          "line": 109
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280080,7 +280080,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 120
+          "line": 121
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280247,7 +280247,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 63
+          "line": 64
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280365,7 +280365,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 67
+          "line": 68
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280485,7 +280485,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 98
+          "line": 99
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -280559,7 +280559,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 38
+          "line": 39
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280620,7 +280620,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 101
+          "line": 102
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280681,7 +280681,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 104
+          "line": 105
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -280831,7 +280831,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 125
+          "line": 127
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281027,7 +281027,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 124
+          "line": 126
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281102,7 +281102,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 126
+          "line": 128
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281163,7 +281163,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 42
+          "line": 43
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281237,7 +281237,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 40
+          "line": 41
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281329,7 +281329,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 64
+          "line": 65
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281420,7 +281420,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 41
+          "line": 42
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281478,7 +281478,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 95
+          "line": 96
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281617,7 +281617,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 103
+          "line": 104
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281767,7 +281767,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 111
+          "line": 112
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281904,7 +281904,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 97
+          "line": 98
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -281996,7 +281996,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 65
+          "line": 66
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282059,7 +282059,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 102
+          "line": 103
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282150,7 +282150,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 43
+          "line": 44
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282212,7 +282212,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 121
+          "line": 122
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282363,7 +282363,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 83
+          "line": 84
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282449,7 +282449,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 51
+          "line": 52
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282511,7 +282511,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 96
+          "line": 97
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282569,7 +282569,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 44
+          "line": 45
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282661,7 +282661,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 112
+          "line": 113
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282722,7 +282722,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 45
+          "line": 46
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282798,7 +282798,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 109
+          "line": 110
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -282861,7 +282861,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 48
+          "line": 49
         },
         "defaultTrickIds": [
           "work"
@@ -282869,7 +282869,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true,
@@ -282936,7 +282936,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 82
+          "line": 83
         },
         "defaultTrickIds": [
           "work"
@@ -282944,7 +282944,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true,
@@ -283012,7 +283012,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 86
+          "line": 87
         },
         "defaultTrickIds": [
           "work"
@@ -283020,7 +283020,7 @@
         "defaultTrickSourcesById": {
           "work": {
             "file": "CREATURE ROLES.txt",
-            "line": 132
+            "line": 134
           }
         },
         "paladinMountRequiresApproval": true,
@@ -283099,7 +283099,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 117
+          "line": 118
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": false
@@ -283194,7 +283194,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 116
+          "line": 117
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -283289,7 +283289,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 115
+          "line": 116
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": false
@@ -283298,7 +283298,7 @@
         "id": "griffon",
         "name": "Griffon",
         "role": "ordinary-mount",
-        "statBlockText": "Griffon\n\nLarge Magical Beast — CR 4\n\nHit Dice\n    7d10+21 (59 hp)\nInitiative\n    +2\nSpeed\n    Land 30 ft, fly 50 ft. (average)\nArmor Class\n    17, touch 11, flat-footed 15\nBase Attack / Grapple\n    +7/+15\nAttack\n    Bite +11 melee (2d6+4)\nFull Attack\n    Bite +11 melee (2d6+4) and 2 claws +8 melee (1d4+2)\nSTR\n    18\nDEX\n    15\nCON\n    16\nINT\n    5\nWIS\n    13\nCHA\n    8\nFort / Ref / Will\n    +8 / +7 / +5\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary, pair, or pride (6–10)\nTreasure\n    None\nEnvironment\n    Hills\nLevel Adjustment\n    +3\nSpecial Abilities\nPounce\nRake\nDarkvision\nLow-Light Vision\nScent\nFeats\nIron Will\nMultiattack\nWeapon Focus\n\nDescription\n\nThis beast’s body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.\n\nGriffons are powerful, majestic creatures with the characteristics of both lions and eagles. They hunt all manner of prey but favor the flesh of horses above all else.\n\nFrom nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature’s back and span 25 feet or more. A griffon weighs about 500 pounds.\n\nGriffons make their homes in high places, swooping down with a shrill, eaglelike cry to attack their prey. Although both aggressive and territorial, they are also intelligent enough to avoid obviously powerful enemies. They almost always attack horses, however, and any who attempt to protect horses from a hungry griffon often end up on the menu themselves.\n\nA griffon cannot speak, but understands Common.\n\nTraining a Griffon\n\nAlthough intelligent, a griffon requires training before it can bear a rider in combat. To be trained, a griffon must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly griffon requires six weeks of work and a DC 25 Handle Animal check. Riding a griffon requires an exotic saddle. A griffon can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.\n\nGriffon eggs are worth 3,500 gp apiece on the open market, while young are worth 7,000 gp each. Professional trainers charge 1,500 gp to rear or train a griffon.\n\nCarrying Capacity: A light load for a griffon is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.\n\nCombat\n\nGriffons prefer to pounce on their prey, either diving to the attack or leaping from above.\n\nPounce (Ex): If a griffon dives upon or charges a foe, it can make a full attack, including two rake attacks.\n\nRake (Ex): Attack bonus +8 melee, damage 1d6+2.\n\nSkills: Griffons have a +4 racial bonus on Jump and Spot checks.",
+        "statBlockText": "Griffon\n\nLarge Magical Beast — CR 4\n\nHit Dice\n    7d10+21 (59 hp)\nInitiative\n    +2\nSpeed\n    Land 30 ft, fly 80 ft. (average)\nArmor Class\n    17, touch 11, flat-footed 15\nBase Attack / Grapple\n    +7/+15\nAttack\n    Bite +11 melee (2d6+4)\nFull Attack\n    Bite +11 melee (2d6+4) and 2 claws +8 melee (1d4+2)\nSTR\n    18\nDEX\n    15\nCON\n    16\nINT\n    5\nWIS\n    13\nCHA\n    8\nFort / Ref / Will\n    +8 / +7 / +5\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary, pair, or pride (6–10)\nTreasure\n    None\nEnvironment\n    Hills\nLevel Adjustment\n    +3\nSpecial Abilities\nPounce\nRake\nDarkvision\nLow-Light Vision\nScent\nFeats\nIron Will\nMultiattack\nWeapon Focus\n\nDescription\n\nThis beast’s body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.\n\nGriffons are powerful, majestic creatures with the characteristics of both lions and eagles. They hunt all manner of prey but favor the flesh of horses above all else.\n\nFrom nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature’s back and span 25 feet or more. A griffon weighs about 500 pounds.\n\nGriffons make their homes in high places, swooping down with a shrill, eaglelike cry to attack their prey. Although both aggressive and territorial, they are also intelligent enough to avoid obviously powerful enemies. They almost always attack horses, however, and any who attempt to protect horses from a hungry griffon often end up on the menu themselves.\n\nA griffon cannot speak, but understands Common.\n\nTraining a Griffon\n\nAlthough intelligent, a griffon requires training before it can bear a rider in combat. To be trained, a griffon must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly griffon requires six weeks of work and a DC 25 Handle Animal check. Riding a griffon requires an exotic saddle. A griffon can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.\n\nGriffon eggs are worth 3,500 gp apiece on the open market, while young are worth 7,000 gp each. Professional trainers charge 1,500 gp to rear or train a griffon.\n\nCarrying Capacity: A light load for a griffon is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.\n\nCombat\n\nGriffons prefer to pounce on their prey, either diving to the attack or leaping from above.\n\nPounce (Ex): If a griffon dives upon or charges a foe, it can make a full attack, including two rake attacks.\n\nRake (Ex): Attack bonus +8 melee, damage 1d6+2.\n\nSkills: Griffons have a +4 racial bonus on Jump and Spot checks.",
         "classification": "Large Magical Beast — CR 4",
         "abilityScores": {
           "str": 18,
@@ -283322,7 +283322,7 @@
           "line": 3
         },
         "automation": "partial",
-        "raw": "Griffon\n\nLarge Magical Beast — CR 4\n\nHit Dice\n    7d10+21 (59 hp)\nInitiative\n    +2\nSpeed\n    Land 30 ft, fly 50 ft. (average)\nArmor Class\n    17, touch 11, flat-footed 15\nBase Attack / Grapple\n    +7/+15\nAttack\n    Bite +11 melee (2d6+4)\nFull Attack\n    Bite +11 melee (2d6+4) and 2 claws +8 melee (1d4+2)\nSTR\n    18\nDEX\n    15\nCON\n    16\nINT\n    5\nWIS\n    13\nCHA\n    8\nFort / Ref / Will\n    +8 / +7 / +5\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary, pair, or pride (6–10)\nTreasure\n    None\nEnvironment\n    Hills\nLevel Adjustment\n    +3\nSpecial Abilities\nPounce\nRake\nDarkvision\nLow-Light Vision\nScent\nFeats\nIron Will\nMultiattack\nWeapon Focus\n\nDescription\n\nThis beast’s body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.\n\nGriffons are powerful, majestic creatures with the characteristics of both lions and eagles. They hunt all manner of prey but favor the flesh of horses above all else.\n\nFrom nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature’s back and span 25 feet or more. A griffon weighs about 500 pounds.\n\nGriffons make their homes in high places, swooping down with a shrill, eaglelike cry to attack their prey. Although both aggressive and territorial, they are also intelligent enough to avoid obviously powerful enemies. They almost always attack horses, however, and any who attempt to protect horses from a hungry griffon often end up on the menu themselves.\n\nA griffon cannot speak, but understands Common.\n\nTraining a Griffon\n\nAlthough intelligent, a griffon requires training before it can bear a rider in combat. To be trained, a griffon must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly griffon requires six weeks of work and a DC 25 Handle Animal check. Riding a griffon requires an exotic saddle. A griffon can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.\n\nGriffon eggs are worth 3,500 gp apiece on the open market, while young are worth 7,000 gp each. Professional trainers charge 1,500 gp to rear or train a griffon.\n\nCarrying Capacity: A light load for a griffon is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.\n\nCombat\n\nGriffons prefer to pounce on their prey, either diving to the attack or leaping from above.\n\nPounce (Ex): If a griffon dives upon or charges a foe, it can make a full attack, including two rake attacks.\n\nRake (Ex): Attack bonus +8 melee, damage 1d6+2.\n\nSkills: Griffons have a +4 racial bonus on Jump and Spot checks.",
+        "raw": "Griffon\n\nLarge Magical Beast — CR 4\n\nHit Dice\n    7d10+21 (59 hp)\nInitiative\n    +2\nSpeed\n    Land 30 ft, fly 80 ft. (average)\nArmor Class\n    17, touch 11, flat-footed 15\nBase Attack / Grapple\n    +7/+15\nAttack\n    Bite +11 melee (2d6+4)\nFull Attack\n    Bite +11 melee (2d6+4) and 2 claws +8 melee (1d4+2)\nSTR\n    18\nDEX\n    15\nCON\n    16\nINT\n    5\nWIS\n    13\nCHA\n    8\nFort / Ref / Will\n    +8 / +7 / +5\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary, pair, or pride (6–10)\nTreasure\n    None\nEnvironment\n    Hills\nLevel Adjustment\n    +3\nSpecial Abilities\nPounce\nRake\nDarkvision\nLow-Light Vision\nScent\nFeats\nIron Will\nMultiattack\nWeapon Focus\n\nDescription\n\nThis beast’s body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.\n\nGriffons are powerful, majestic creatures with the characteristics of both lions and eagles. They hunt all manner of prey but favor the flesh of horses above all else.\n\nFrom nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature’s back and span 25 feet or more. A griffon weighs about 500 pounds.\n\nGriffons make their homes in high places, swooping down with a shrill, eaglelike cry to attack their prey. Although both aggressive and territorial, they are also intelligent enough to avoid obviously powerful enemies. They almost always attack horses, however, and any who attempt to protect horses from a hungry griffon often end up on the menu themselves.\n\nA griffon cannot speak, but understands Common.\n\nTraining a Griffon\n\nAlthough intelligent, a griffon requires training before it can bear a rider in combat. To be trained, a griffon must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly griffon requires six weeks of work and a DC 25 Handle Animal check. Riding a griffon requires an exotic saddle. A griffon can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check.\n\nGriffon eggs are worth 3,500 gp apiece on the open market, while young are worth 7,000 gp each. Professional trainers charge 1,500 gp to rear or train a griffon.\n\nCarrying Capacity: A light load for a griffon is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.\n\nCombat\n\nGriffons prefer to pounce on their prey, either diving to the attack or leaping from above.\n\nPounce (Ex): If a griffon dives upon or charges a foe, it can make a full attack, including two rake attacks.\n\nRake (Ex): Attack bonus +8 melee, damage 1d6+2.\n\nSkills: Griffons have a +4 racial bonus on Jump and Spot checks.",
         "baseAttackBonus": 7,
         "grappleBonus": 15,
         "featNames": [
@@ -283340,7 +283340,7 @@
           }
         },
         "flight": {
-          "speedFt": 50,
+          "speedFt": 80,
           "maneuverability": "average"
         },
         "combatRidingTraining": {
@@ -283416,7 +283416,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 55
+          "line": 56
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -283524,7 +283524,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 87
+          "line": 88
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -283634,7 +283634,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 50
+          "line": 51
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -283744,7 +283744,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 85
+          "line": 86
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -283753,7 +283753,7 @@
         "id": "giant-wasp",
         "name": "Giant Wasp",
         "role": "ordinary-mount",
-        "statBlockText": "Giant Wasp\n\nLarge Vermin — CR 3\n\nHit Dice\n    5d8+10 (32 hp)\nInitiative\n    +1\nSpeed\n    Land 20 ft, Fly 60 ft (good)\nArmor Class\n    14, touch 10, flat-footed 13\nBase Attack / Grapple\n    +3/+11\nAttack\n    Sting +6 melee (1d8+4 plus poison)\nFull Attack\n    Sting +6 melee (1d8+4 plus poison)\nSTR\n    18\nDEX\n    12\nCON\n    14\nWIS\n    13\nCHA\n    11\nFort / Ref / Will\n    +6 / +2 / +2\nChallenge Rating\n    3\nAlignment\n    Always Neutral\nOrganization\n    Solitary, swarm (2–5), or nest (11–20)\nTreasure\n    None\nEnvironment\n    Forests\nLevel Adjustment\n    —\nSpecial Abilities\nPoison\nDarkvision\nVermin Traits\n\nDescription\n\nGiant wasps attack when hungry or threatened, stinging their prey to death. They take dead or incapacitated opponents back to their lairs as food for their unhatched young.\n\nCombat\n\nPoison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d6 Dex. The save DC is Constitution-based.\n\nSkills: Giant wasps have a +8 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves.",
+        "statBlockText": "Giant Wasp\n\nLarge Vermin — CR 3\n\nHit Dice\n    5d8+10 (32 hp)\nInitiative\n    +1\nSpeed\n    Land 20 ft, Fly 60 ft (good)\nArmor Class\n    14, touch 10, flat-footed 13\nBase Attack / Grapple\n    +3/+11\nAttack\n    Sting +6 melee (1d3+6 plus poison)\nFull Attack\n    Sting +6 melee (1d3+6 plus poison)\nSTR\n    18\nDEX\n    12\nCON\n    14\nWIS\n    13\nCHA\n    11\nFort / Ref / Will\n    +6 / +2 / +2\nChallenge Rating\n    3\nAlignment\n    Always Neutral\nOrganization\n    Solitary, swarm (2–5), or nest (11–20)\nTreasure\n    None\nEnvironment\n    Forests\nLevel Adjustment\n    —\nSpecial Abilities\nPoison\nDarkvision\nVermin Traits\n\nDescription\n\nGiant wasps attack when hungry or threatened, stinging their prey to death. They take dead or incapacitated opponents back to their lairs as food for their unhatched young.\n\nCombat\n\nPoison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d6 Dex. The save DC is Constitution-based.\n\nSkills: Giant wasps have a +8 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves.",
         "classification": "Large Vermin — CR 3",
         "abilityScores": {
           "str": 18,
@@ -283777,7 +283777,7 @@
           "line": 326
         },
         "automation": "partial",
-        "raw": "Giant Wasp\n\nLarge Vermin — CR 3\n\nHit Dice\n    5d8+10 (32 hp)\nInitiative\n    +1\nSpeed\n    Land 20 ft, Fly 60 ft (good)\nArmor Class\n    14, touch 10, flat-footed 13\nBase Attack / Grapple\n    +3/+11\nAttack\n    Sting +6 melee (1d8+4 plus poison)\nFull Attack\n    Sting +6 melee (1d8+4 plus poison)\nSTR\n    18\nDEX\n    12\nCON\n    14\nWIS\n    13\nCHA\n    11\nFort / Ref / Will\n    +6 / +2 / +2\nChallenge Rating\n    3\nAlignment\n    Always Neutral\nOrganization\n    Solitary, swarm (2–5), or nest (11–20)\nTreasure\n    None\nEnvironment\n    Forests\nLevel Adjustment\n    —\nSpecial Abilities\nPoison\nDarkvision\nVermin Traits\n\nDescription\n\nGiant wasps attack when hungry or threatened, stinging their prey to death. They take dead or incapacitated opponents back to their lairs as food for their unhatched young.\n\nCombat\n\nPoison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d6 Dex. The save DC is Constitution-based.\n\nSkills: Giant wasps have a +8 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves.",
+        "raw": "Giant Wasp\n\nLarge Vermin — CR 3\n\nHit Dice\n    5d8+10 (32 hp)\nInitiative\n    +1\nSpeed\n    Land 20 ft, Fly 60 ft (good)\nArmor Class\n    14, touch 10, flat-footed 13\nBase Attack / Grapple\n    +3/+11\nAttack\n    Sting +6 melee (1d3+6 plus poison)\nFull Attack\n    Sting +6 melee (1d3+6 plus poison)\nSTR\n    18\nDEX\n    12\nCON\n    14\nWIS\n    13\nCHA\n    11\nFort / Ref / Will\n    +6 / +2 / +2\nChallenge Rating\n    3\nAlignment\n    Always Neutral\nOrganization\n    Solitary, swarm (2–5), or nest (11–20)\nTreasure\n    None\nEnvironment\n    Forests\nLevel Adjustment\n    —\nSpecial Abilities\nPoison\nDarkvision\nVermin Traits\n\nDescription\n\nGiant wasps attack when hungry or threatened, stinging their prey to death. They take dead or incapacitated opponents back to their lairs as food for their unhatched young.\n\nCombat\n\nPoison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d6 Dex. The save DC is Constitution-based.\n\nSkills: Giant wasps have a +8 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves.",
         "baseAttackBonus": 3,
         "grappleBonus": 11,
         "flight": {
@@ -283791,14 +283791,14 @@
             "naturalAttackId": "sting",
             "name": "Sting",
             "count": 1,
-            "damageDice": "1d8",
-            "damageText": "1d8+4 plus poison",
+            "damageDice": "1d3",
+            "damageText": "1d3+6 plus poison",
             "damageTypes": [
               "piercing"
             ],
             "attackBonus": 6,
             "attackMode": "melee",
-            "routineText": "Sting +6 melee (1d8+4 plus poison)"
+            "routineText": "Sting +6 melee (1d3+6 plus poison)"
           }
         ],
         "pounceNaturalWeapons": [],
@@ -283811,7 +283811,7 @@
         "roleFlags": [],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 54
+          "line": 55
         },
         "defaultTrickIds": []
       },
@@ -283880,11 +283880,155 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 80
+          "line": 81
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
         "paladinMountAdvancementNeedsReview": true
+      },
+      "unicorn": {
+        "id": "unicorn",
+        "name": "Unicorn",
+        "role": "ordinary-mount",
+        "statBlockText": "Unicorn\n\nLarge Magical Beast — CR 3\n\nHit Dice\n    4d10+20 (42 hp)\nInitiative\n    +3\nSpeed\n    Land 60 ft. (12 squares)\nArmor Class\n    18, touch 12, flat-footed 15\nBase Attack / Grapple\n    +4/+13\nAttack\n    Horn +11 melee (1d8+8)\nFull Attack\n    Horn +11 melee (1d8+8) and 2 hooves +3 melee (1d4+2)\nSpace/Reach\n    10 ft./5 ft.\nSTR\n    20\nDEX\n    17\nCON\n    21\nINT\n    10\nWIS\n    21\nCHA\n    24\nFort / Ref / Will\n    +9 / +7 / +6\nChallenge Rating\n    3\nAlignment\n    Always Chaotic Good\nOrganization\n    Solitary, pair, or grace (3–6)\nTreasure\n    None\nEnvironment\n    Temperate forests\nAdvancement\n    5–8 HD (Large)\nLevel Adjustment\n    +4 (cohort)\nSpecial Abilities\nDarkvision\nMagic Circle Against Evil\nSpell-Like Abilities\nImmunity to Poison, Charm, and Compulsion\nLow-Light Vision\nScent\nWild Empathy\nFeats\nAlertness\nSkill Focus (Survival)\n\nSkills\n    Jump +21, Listen +11, Move Silently +9, Spot +11, Survival +8*\n\nDescription\n\nA unicorn has deep sea-blue, violet, brown, or fiery gold eyes. Males sport a white beard.\n\nA typical adult unicorn grows to 8 feet in length, stands 5 feet high at the shoulder, and weighs 1,200 pounds. Females are slightly smaller and slimmer than males.\n\nUnicorns speak Sylvan and Common.\n\nCombat\n\nUnicorns normally attack only when defending themselves or their forests. They either charge, impaling foes with their horns like lances, or strike with their hooves. The horn is a +3 magic weapon, though its power fades if removed from the unicorn.\n\nMagic Circle against Evil (Su): This ability continuously duplicates the effect of the spell. A unicorn cannot suppress this ability.\n\nSpell-Like Abilities: Unicorns can use detect evil at will as a free action.\n\nOnce per day a unicorn can use greater teleport to move anywhere within its home. It cannot teleport beyond the forest boundaries nor back from outside.\n\nA unicorn can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 21, caster level 8th) with a touch of its horn. The save DC is Charisma-based.\n\nWild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a unicorn has a +6 racial bonus on the check.\n\nSkills: Unicorns have a +4 racial bonus on Move Silently checks. *Unicorns have a +3 competence bonus on Survival checks within the boundaries of their forest.",
+        "classification": "Large Magical Beast — CR 3",
+        "abilityScores": {
+          "str": 20,
+          "dex": 17,
+          "con": 21,
+          "int": 10,
+          "wis": 21,
+          "cha": 24
+        },
+        "hitDiceText": "4d10+20 (42 hp)",
+        "hitPoints": 42,
+        "landSpeedFt": 60,
+        "initiative": 3,
+        "saves": {
+          "fort": 9,
+          "ref": 7,
+          "will": 6
+        },
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 466
+        },
+        "automation": "partial",
+        "raw": "Unicorn\n\nLarge Magical Beast — CR 3\n\nHit Dice\n    4d10+20 (42 hp)\nInitiative\n    +3\nSpeed\n    Land 60 ft. (12 squares)\nArmor Class\n    18, touch 12, flat-footed 15\nBase Attack / Grapple\n    +4/+13\nAttack\n    Horn +11 melee (1d8+8)\nFull Attack\n    Horn +11 melee (1d8+8) and 2 hooves +3 melee (1d4+2)\nSpace/Reach\n    10 ft./5 ft.\nSTR\n    20\nDEX\n    17\nCON\n    21\nINT\n    10\nWIS\n    21\nCHA\n    24\nFort / Ref / Will\n    +9 / +7 / +6\nChallenge Rating\n    3\nAlignment\n    Always Chaotic Good\nOrganization\n    Solitary, pair, or grace (3–6)\nTreasure\n    None\nEnvironment\n    Temperate forests\nAdvancement\n    5–8 HD (Large)\nLevel Adjustment\n    +4 (cohort)\nSpecial Abilities\nDarkvision\nMagic Circle Against Evil\nSpell-Like Abilities\nImmunity to Poison, Charm, and Compulsion\nLow-Light Vision\nScent\nWild Empathy\nFeats\nAlertness\nSkill Focus (Survival)\n\nSkills\n    Jump +21, Listen +11, Move Silently +9, Spot +11, Survival +8*\n\nDescription\n\nA unicorn has deep sea-blue, violet, brown, or fiery gold eyes. Males sport a white beard.\n\nA typical adult unicorn grows to 8 feet in length, stands 5 feet high at the shoulder, and weighs 1,200 pounds. Females are slightly smaller and slimmer than males.\n\nUnicorns speak Sylvan and Common.\n\nCombat\n\nUnicorns normally attack only when defending themselves or their forests. They either charge, impaling foes with their horns like lances, or strike with their hooves. The horn is a +3 magic weapon, though its power fades if removed from the unicorn.\n\nMagic Circle against Evil (Su): This ability continuously duplicates the effect of the spell. A unicorn cannot suppress this ability.\n\nSpell-Like Abilities: Unicorns can use detect evil at will as a free action.\n\nOnce per day a unicorn can use greater teleport to move anywhere within its home. It cannot teleport beyond the forest boundaries nor back from outside.\n\nA unicorn can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 21, caster level 8th) with a touch of its horn. The save DC is Charisma-based.\n\nWild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a unicorn has a +6 racial bonus on the check.\n\nSkills: Unicorns have a +4 racial bonus on Move Silently checks. *Unicorns have a +3 competence bonus on Survival checks within the boundaries of their forest.",
+        "baseAttackBonus": 4,
+        "grappleBonus": 13,
+        "skillText": "Jump +21, Listen +11, Move Silently +9, Spot +11, Survival +8*",
+        "featNames": [
+          "Alertness",
+          "Skill Focus (Survival)"
+        ],
+        "sizeId": "large",
+        "naturalWeapons": [
+          {
+            "kind": "natural-weapon",
+            "naturalAttackId": "hoof",
+            "name": "hooves",
+            "count": 2,
+            "damageDice": "1d4",
+            "damageText": "1d4+2",
+            "damageTypes": [
+              "bludgeoning"
+            ],
+            "attackBonus": 3,
+            "attackMode": "melee",
+            "routineText": "Horn +11 melee (1d8+8) and 2 hooves +3 melee (1d4+2)"
+          }
+        ],
+        "pounceNaturalWeapons": [],
+        "mountProfile": {
+          "saddleFamily": "standard",
+          "requiresBespokeBarding": true,
+          "suitability": "needs-review"
+        },
+        "roleFlags": [
+          "mount",
+          "paladin-mount"
+        ],
+        "roleFlagsSource": {
+          "file": "CREATURE ROLES.txt",
+          "line": 124
+        },
+        "defaultTrickIds": [],
+        "paladinMountRequiresApproval": true
+      },
+      "celestial-charger": {
+        "id": "celestial-charger",
+        "name": "Celestial Charger",
+        "role": "ordinary-mount",
+        "statBlockText": "Celestial Charger\n\nLarge Magical Beast — CR 13\n\nHit Dice\n    8d10+7d8+75 (155 hp)\nInitiative\n    +4\nSpeed\n    Land 60 ft. (12 squares)\nArmor Class\n    24, touch 13, flat-footed 20\nBase Attack / Grapple\n    +13/+24\nAttack\n    Horn +22 melee (1d8+10)\nFull Attack\n    Horn +22 melee (1d8+10) and 2 hooves +14 melee (1d4+3)\nSpace/Reach\n    10 ft./5 ft.\nSTR\n    24\nDEX\n    18\nCON\n    20\nINT\n    13\nWIS\n    27\nCHA\n    22\nFort / Ref / Will\n    +16 / +12 / +15\nChallenge Rating\n    13\nAlignment\n    Always Chaotic Good\nOrganization\n    Solitary\nTreasure\n    None\nEnvironment\n    A chaotic good plane\nAdvancement\n    By character class\nLevel Adjustment\n    +8 (cohort)\nSpecial Abilities\nTurn Undead 13/Day\nSmite Evil\nSpells\nDamage Reduction 10/Magic\nDarkvision\nImmunity to Poison, Charm, and Compulsion\nLow-Light Vision\nMagic Circle Against Evil\nResistance to Acid 10, Cold 10, and Electricity 10\nScent\nSpell-Like Abilities\nSpell Resistance 20\nWild Empathy\nFeats\nAlertness\nCombat Casting\nExtra Turning\nImproved Turning\nRun\nSkill Focus (Survival)\n\nSkills\n    Concentration +11, Knowledge (nature) +9, Knowledge (religion) +8, Listen +15, Move Silently +12, Spellcraft +5, Spot +15, Survival +15 (+17 aboveground)*\n\nDescription\n\nA celestial charger has deep sea-blue, violet, brown, or fiery gold eyes. Males sport a white beard.\n\nA typical adult celestial charger grows to 8 feet in length, stands 5 feet high at the shoulder, and weighs 1,200 pounds. Females are slightly smaller and slimmer than males.\n\nCelestial chargers speak Sylvan and Common.\n\nThe celestial charger described here is an 8 HD celestial unicorn with seven levels of cleric.\n\nCombat\n\nCelestial chargers normally attack only when defending themselves. They either charge, impaling foes with their horns like lances, or strike with their hooves. The horn is a +3 magic weapon, though its power fades if removed from the celestial charger.\n\nA celestial charger’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.\n\nMagic Circle against Evil (Su): This ability continuously duplicates the effect of the spell. A celestial charger cannot suppress this ability.\n\nSmite Evil (Su): Once per day a celestial charger can make a normal melee attack to deal 15 points of extra damage against an evil foe.\n\nSpell-Like Abilities: Celestial chargers can use detect evil at will as a free action.\n\nOnce per day a celestial charger can use greater teleport to move anywhere within its home. It cannot teleport beyond the forest boundaries nor back from outside.\n\nA celestial charger can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 20, caster level 8th) with a touch of its horn. The save DC is Charisma-based.\n\nWild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a celestial charger has a +6 racial bonus on the check.\n\nSkills: Celestial chargers have a +4 racial bonus on Move Silently checks. *Celestial chargers have a +3 competence bonus on Survival checks within the boundaries of their forest.\n\nCleric Spells Prepared (6/7/6/5/4; save DC 18 + spell level): 0—detect magic, detect poison (2), light, virtue (2); 1st—bless (2), calm animals, obscuring mist, remove fear, sanctuary, shield of faith*; 2nd—aid* (2), animal messenger, lesser restoration, remove paralysis, shield other*; 3rd—prayer, protection from energy, remove curse, searing light (2); 4th—air walk, divine power, holy smite*, restoration*.\n\n*Domain spell. Domains: Animal and Good.",
+        "classification": "Large Magical Beast — CR 13",
+        "abilityScores": {
+          "str": 24,
+          "dex": 18,
+          "con": 20,
+          "int": 13,
+          "wis": 27,
+          "cha": 22
+        },
+        "hitDiceText": "8d10+7d8+75 (155 hp)",
+        "hitPoints": 155,
+        "landSpeedFt": 60,
+        "initiative": 4,
+        "saves": {
+          "fort": 16,
+          "ref": 12,
+          "will": 15
+        },
+        "source": {
+          "file": "UNUSUAL MOUNTS.txt",
+          "line": 553
+        },
+        "automation": "partial",
+        "raw": "Celestial Charger\n\nLarge Magical Beast — CR 13\n\nHit Dice\n    8d10+7d8+75 (155 hp)\nInitiative\n    +4\nSpeed\n    Land 60 ft. (12 squares)\nArmor Class\n    24, touch 13, flat-footed 20\nBase Attack / Grapple\n    +13/+24\nAttack\n    Horn +22 melee (1d8+10)\nFull Attack\n    Horn +22 melee (1d8+10) and 2 hooves +14 melee (1d4+3)\nSpace/Reach\n    10 ft./5 ft.\nSTR\n    24\nDEX\n    18\nCON\n    20\nINT\n    13\nWIS\n    27\nCHA\n    22\nFort / Ref / Will\n    +16 / +12 / +15\nChallenge Rating\n    13\nAlignment\n    Always Chaotic Good\nOrganization\n    Solitary\nTreasure\n    None\nEnvironment\n    A chaotic good plane\nAdvancement\n    By character class\nLevel Adjustment\n    +8 (cohort)\nSpecial Abilities\nTurn Undead 13/Day\nSmite Evil\nSpells\nDamage Reduction 10/Magic\nDarkvision\nImmunity to Poison, Charm, and Compulsion\nLow-Light Vision\nMagic Circle Against Evil\nResistance to Acid 10, Cold 10, and Electricity 10\nScent\nSpell-Like Abilities\nSpell Resistance 20\nWild Empathy\nFeats\nAlertness\nCombat Casting\nExtra Turning\nImproved Turning\nRun\nSkill Focus (Survival)\n\nSkills\n    Concentration +11, Knowledge (nature) +9, Knowledge (religion) +8, Listen +15, Move Silently +12, Spellcraft +5, Spot +15, Survival +15 (+17 aboveground)*\n\nDescription\n\nA celestial charger has deep sea-blue, violet, brown, or fiery gold eyes. Males sport a white beard.\n\nA typical adult celestial charger grows to 8 feet in length, stands 5 feet high at the shoulder, and weighs 1,200 pounds. Females are slightly smaller and slimmer than males.\n\nCelestial chargers speak Sylvan and Common.\n\nThe celestial charger described here is an 8 HD celestial unicorn with seven levels of cleric.\n\nCombat\n\nCelestial chargers normally attack only when defending themselves. They either charge, impaling foes with their horns like lances, or strike with their hooves. The horn is a +3 magic weapon, though its power fades if removed from the celestial charger.\n\nA celestial charger’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.\n\nMagic Circle against Evil (Su): This ability continuously duplicates the effect of the spell. A celestial charger cannot suppress this ability.\n\nSmite Evil (Su): Once per day a celestial charger can make a normal melee attack to deal 15 points of extra damage against an evil foe.\n\nSpell-Like Abilities: Celestial chargers can use detect evil at will as a free action.\n\nOnce per day a celestial charger can use greater teleport to move anywhere within its home. It cannot teleport beyond the forest boundaries nor back from outside.\n\nA celestial charger can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 20, caster level 8th) with a touch of its horn. The save DC is Charisma-based.\n\nWild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a celestial charger has a +6 racial bonus on the check.\n\nSkills: Celestial chargers have a +4 racial bonus on Move Silently checks. *Celestial chargers have a +3 competence bonus on Survival checks within the boundaries of their forest.\n\nCleric Spells Prepared (6/7/6/5/4; save DC 18 + spell level): 0—detect magic, detect poison (2), light, virtue (2); 1st—bless (2), calm animals, obscuring mist, remove fear, sanctuary, shield of faith*; 2nd—aid* (2), animal messenger, lesser restoration, remove paralysis, shield other*; 3rd—prayer, protection from energy, remove curse, searing light (2); 4th—air walk, divine power, holy smite*, restoration*.\n\n*Domain spell. Domains: Animal and Good.",
+        "baseAttackBonus": 13,
+        "grappleBonus": 24,
+        "skillText": "Concentration +11, Knowledge (nature) +9, Knowledge (religion) +8, Listen +15, Move Silently +12, Spellcraft +5, Spot +15, Survival +15 (+17 aboveground)*",
+        "featNames": [
+          "Alertness",
+          "Combat Casting",
+          "Extra Turning",
+          "Improved Turning",
+          "Run",
+          "Skill Focus (Survival)"
+        ],
+        "sizeId": "large",
+        "naturalWeapons": [
+          {
+            "kind": "natural-weapon",
+            "naturalAttackId": "hoof",
+            "name": "hooves",
+            "count": 2,
+            "damageDice": "1d4",
+            "damageText": "1d4+3",
+            "damageTypes": [
+              "bludgeoning"
+            ],
+            "attackBonus": 14,
+            "attackMode": "melee",
+            "routineText": "Horn +22 melee (1d8+10) and 2 hooves +14 melee (1d4+3)"
+          }
+        ],
+        "pounceNaturalWeapons": [],
+        "mountProfile": {
+          "saddleFamily": "standard",
+          "requiresBespokeBarding": true,
+          "suitability": "needs-review"
+        },
+        "roleFlags": [
+          "mount",
+          "paladin-mount"
+        ],
+        "roleFlagsSource": {
+          "file": "CREATURE ROLES.txt",
+          "line": 38
+        },
+        "defaultTrickIds": [],
+        "paladinMountRequiresApproval": true
       }
     },
     "sharedCreatureOptionsById": {
@@ -284141,7 +284285,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 52
+          "line": 53
         },
         "defaultTrickIds": []
       },
@@ -284211,7 +284355,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 53
+          "line": 54
         },
         "defaultTrickIds": []
       },
@@ -284280,7 +284424,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 57
+          "line": 58
         },
         "defaultTrickIds": []
       },
@@ -284390,7 +284534,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 58
+          "line": 59
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true
@@ -284497,7 +284641,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 61
+          "line": 62
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -284583,7 +284727,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 62
+          "line": 63
         },
         "defaultTrickIds": []
       },
@@ -284656,7 +284800,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 68
+          "line": 69
         },
         "defaultTrickIds": []
       },
@@ -284729,7 +284873,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 69
+          "line": 70
         },
         "defaultTrickIds": []
       },
@@ -284802,7 +284946,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 70
+          "line": 71
         },
         "defaultTrickIds": []
       },
@@ -284875,7 +285019,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 71
+          "line": 72
         },
         "defaultTrickIds": []
       },
@@ -284948,7 +285092,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 72
+          "line": 73
         },
         "defaultTrickIds": []
       },
@@ -285021,7 +285165,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 73
+          "line": 74
         },
         "defaultTrickIds": []
       },
@@ -285094,7 +285238,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 74
+          "line": 75
         },
         "defaultTrickIds": []
       },
@@ -285167,7 +285311,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 75
+          "line": 76
         },
         "defaultTrickIds": []
       },
@@ -285240,7 +285384,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 76
+          "line": 77
         },
         "defaultTrickIds": []
       },
@@ -285313,7 +285457,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 77
+          "line": 78
         },
         "defaultTrickIds": []
       },
@@ -285383,7 +285527,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 78
+          "line": 79
         },
         "defaultTrickIds": []
       },
@@ -285466,7 +285610,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 79
+          "line": 80
         },
         "defaultTrickIds": []
       },
@@ -285536,7 +285680,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 81
+          "line": 82
         },
         "defaultTrickIds": []
       },
@@ -285624,7 +285768,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 90
+          "line": 91
         },
         "defaultTrickIds": []
       },
@@ -285709,7 +285853,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 91
+          "line": 92
         },
         "defaultTrickIds": []
       },
@@ -285778,7 +285922,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 100
+          "line": 101
         },
         "defaultTrickIds": []
       },
@@ -285831,7 +285975,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 110
+          "line": 111
         },
         "defaultTrickIds": []
       },
@@ -285905,7 +286049,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 114
+          "line": 115
         },
         "defaultTrickIds": []
       },
@@ -285990,7 +286134,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 118
+          "line": 119
         },
         "defaultTrickIds": []
       },
@@ -286061,7 +286205,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 122
+          "line": 123
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -286134,7 +286278,7 @@
         ],
         "roleFlagsSource": {
           "file": "CREATURE ROLES.txt",
-          "line": 127
+          "line": 129
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
@@ -298762,7 +298906,7 @@
         "advancementAndBalance": "deferred-unless-profile-confirmed",
         "source": {
           "file": "CREATURE ROLES.txt",
-          "line": 134
+          "line": 136
         }
       },
       "minimumPaladinLevel": 5,
@@ -407540,6 +407684,60 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/monstrous-spider-large/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/monstrous-spider-large/roleFlagsSource/file"
+      },
+      "companions.creaturesById/unicorn": {
+        "title": "Unicorn",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn",
+        "sourcePath": "/companions/creaturesById/unicorn/source"
+      },
+      "companions.creaturesById/unicorn/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/abilityScores"
+      },
+      "companions.creaturesById/unicorn/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/saves"
+      },
+      "companions.creaturesById/unicorn/mountProfile": {
+        "title": "Mount profile",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/mountProfile"
+      },
+      "companions.creaturesById/unicorn/roleFlagsSource": {
+        "title": "Role flags source",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/roleFlagsSource",
+        "sourcePath": "/companions/creaturesById/unicorn/roleFlagsSource/file"
+      },
+      "companions.creaturesById/celestial-charger": {
+        "title": "Celestial Charger",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger",
+        "sourcePath": "/companions/creaturesById/celestial-charger/source"
+      },
+      "companions.creaturesById/celestial-charger/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/abilityScores"
+      },
+      "companions.creaturesById/celestial-charger/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/saves"
+      },
+      "companions.creaturesById/celestial-charger/mountProfile": {
+        "title": "Mount profile",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/mountProfile"
+      },
+      "companions.creaturesById/celestial-charger/roleFlagsSource": {
+        "title": "Role flags source",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/roleFlagsSource",
+        "sourcePath": "/companions/creaturesById/celestial-charger/roleFlagsSource/file"
       },
       "companions.sharedCreatureOptionsById": {
         "title": "Companions.shared creature options by id",

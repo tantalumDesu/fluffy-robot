@@ -35,6 +35,7 @@ Boar	boar	yes	no	no	yes	no
 Boar, Dire	boar-dire	yes	no	no	yes	no
 Camel	camel	yes	no	no	yes	no
 Cat	cat	no	no	yes	no	no
+Celestial Charger	celestial-charger	yes	no	no	no	approval
 Cheetah	cheetah	yes	no	no	yes	no
 Crocodile	crocodile	yes	no	no	yes	no
 Crocodile, Giant	crocodile-giant	yes	no	no	yes	no
@@ -120,6 +121,7 @@ Weasel	weasel	no	no	yes	no	no
 Weasel, Dire	weasel-dire	yes	no	no	yes	no
 Whale, Orca	whale-orca	yes	no	no	yes	no
 Winter wolf	winter-wolf	yes	no	yes	no	no
+Unicorn	unicorn	yes	no	no	no	approval
 Wolf	wolf	yes	no	no	yes	no
 Wolf, Dire	wolf-dire	yes	no	no	yes	no
 Wolverine	wolverine	yes	no	no	yes	no

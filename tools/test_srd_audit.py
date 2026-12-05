@@ -493,9 +493,11 @@ class WholeCorpusTest(unittest.TestCase):
         # No corpus block may fall out of the report silently: the SRD
         # cross-audit either matched it or carries a greppable absence
         # reason (see SRD_ABSENT for the crysmal precedent).
-        from tools.srd_audit import corpus_blocks, SRD_ABSENT
+        from tools.srd_audit import corpus_blocks, mount_sheet_blocks, SRD_ABSENT
         for file_name in srd_audit.FILES:
-            missing = (set(corpus_blocks(file_name))
+            reader = (mount_sheet_blocks if file_name in srd_audit.MOUNT_SHEET_FILES
+                      else corpus_blocks)
+            missing = (set(reader(file_name))
                        - set(self.report['matched'][file_name])
                        - set(self.report['absent'].get(file_name, {})))
             self.assertEqual(missing, set(), file_name)

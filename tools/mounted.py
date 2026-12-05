@@ -73,7 +73,7 @@ def mount_profile(definition):
     biped = key in ('eagle', 'eagle-giant', 'owl', 'owl-giant', 'ape', 'ape-dire', 'hawk', 'raven') or key.startswith('dinosaur-') and key.endswith(('deinonychus', 'megaraptor', 'tyrannosaurus'))
     nonquadruped = biped or key.startswith(('snake-', 'viper-', 'shark-', 'squid', 'octopus', 'whale-', 'monstrous-', 'formian-', 'mephit-', 'air-elemental-', 'fire-elemental-', 'earth-elemental-', 'water-elemental-')) or key in ('porpoise', 'giant-wasp', 'quasit', 'stirge', 'vargouille-without-kiss', 'elasmosaurus', 'dinosaur-elasmosaurus')
     flying = bool(definition.get('flight') or re.search(r'\bfly\s+\d+\s*ft', text, re.I) or key in ('bat', 'bat-dire', 'hippogriff', 'pseudodragon'))
-    quadruped = standard or key.startswith(('badger', 'bear-', 'boar', 'crocodile', 'dog', 'lion', 'tiger', 'wolf', 'wolverine', 'weasel', 'rat', 'lizard')) or key in ('blink-dog', 'bison', 'camel', 'cat', 'cheetah', 'donkey', 'elephant', 'hell-hound', 'krenshar', 'leopard', 'mule', 'ox', 'rhinoceros', 'shocker-lizard', 'toad', 'worg', 'dinosaur-triceratops', 'winter-wolf')
+    quadruped = standard or key.startswith(('badger', 'bear-', 'boar', 'crocodile', 'dog', 'lion', 'tiger', 'wolf', 'wolverine', 'weasel', 'rat', 'lizard')) or key in ('blink-dog', 'bison', 'camel', 'cat', 'cheetah', 'donkey', 'elephant', 'hell-hound', 'krenshar', 'leopard', 'mule', 'ox', 'rhinoceros', 'shocker-lizard', 'toad', 'worg', 'dinosaur-triceratops', 'winter-wolf', 'unicorn', 'celestial-charger')
     source_exotic = 'requires an exotic saddle' in text
     exotic = source_exotic or flying or nonquadruped
     training = re.search(r'Training a (friendly )?[^.]+ requires six weeks of work and a DC (\d+) Handle Animal check', text)

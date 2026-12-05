@@ -2574,3 +2574,19 @@ d20srd-family mirror strips, lemure's mirrored `mindless` duplicate, and the epi
 touch/flat-footed ACs the official line does not print (kept as engine-useful extras — note the
 hoary steed's `flat-footed 17` looks arithmetically off vs 19; transcription, not arithmetic, is
 what the audit judges).
+
+#### The mount sheets join the gate (2026-12-05, unicorn + celestial charger intake)
+
+The DM's mount-sheet file `UNUSUAL MOUNTS.txt` now sits in the audit's FILES behind a dedicated
+sheet reader (label + indented-value format; the sheet name list lives in
+`pack_animals.UNUSUAL_MOUNT_NAMES`, shared with the block slicer). Coverage: 135 blocks accounted
+for — 127 statblock blocks plus the eight mount sheets — with `--check` at exit 0. Two transcription
+errors were fixed after web verification against the official SRD text: the griffon's fly speed is
+80 ft. (the sheet said 50) and the giant wasp's sting is 1d3+6 (the sheet said 1d8+4). The sheets'
+systematic elisions are adjudicated in EXPECTED_DIFFS as classes with shared reasons: AC bonus
+breakdowns dropped, climate prefixes trimmed, (cohort) notes and (N squares) pace annotations
+elided, Special Qualities recorded as ability-name lists, Special Attacks folded into those lists,
+and Advancement/Space-Reach/Skills rows omitted where the detail lives in the sheet prose. The
+matcher gained a comma-variant prefix pass so leveled-sample sub-names
+(`Celestial Charger, 7th-Level Cleric`) match their sheet name. The newly transcribed unicorn and
+celestial charger sheets matched the mirror's own lines except for those elision classes.

@@ -87,21 +87,23 @@ class SummonListResolutionTest(unittest.TestCase):
     """All 18 lists resolve as far as the transcription goes; nothing is
     invented for the entries still awaiting blocks."""
 
-    def test_every_list_resolves_and_the_frontier_is_186_of_208(self):
+    def test_every_list_resolves_and_the_frontier_is_188_of_208(self):
         resolved, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved, 186)
-        self.assertEqual(len(missing), 22)
-        # The remaining frontier is exactly the vermin/girallon/unicorn
-        # entries whose blocks the DM has not transcribed yet.
+        self.assertEqual(resolved, 188)
+        self.assertEqual(len(missing), 20)
+        # The remaining frontier is exactly the vermin/girallon entries whose
+        # blocks the DM has not transcribed yet — the unicorn entries resolve
+        # through the UNUSUAL MOUNTS.txt sheets.
         for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Girallon', 'Unicorn [CG]',
-                     'Unicorn, celestial charger'):
+                     'Girallon'):
             self.assertIn(name, missing)
+        self.assertNotIn('Unicorn [CG]', missing)
+        self.assertNotIn('Unicorn, celestial charger', missing)
         for name in ('Vrock (demon)', 'Elemental, Small (any)', 'Mephit (any)',
                      'Invisible stalker', 'Thoqqua', 'Celestial dog',
                      'Roc', 'Monkey (animal)', 'Whale, baleen1', 'Whale, cachalot1 (animal)',

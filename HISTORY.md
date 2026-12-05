@@ -651,3 +651,18 @@ verification of the present.
   184 → 186 of 208 (22 entries left, vermin + girallon + unicorn). Pins: classification, HP, the
   magical-beast 1:1 BAB census exception (filed beside the animal 3/4 census), claw/bite attacks,
   Rend, saves, swim speed; suite 1222 OK (40 audit + 2 sea-cat tests added).
+- Unicorn + celestial charger intake (same day, DM transcription): both sheets joined the
+  mount-sheet file UNUSUAL MOUNTS.txt at the DM's routing and are processed as able to be mounted.
+  The audit gate now covers the mount-sheet format too (a dedicated sheet reader; FILES grew to
+  five; `--check` stays exit 0 at 135 blocks — 127 statblock + 8 sheets). Two genuine transcription
+  errors fixed after web verification: griffon fly 50 → **80 ft.** and giant wasp sting 1d8+4 →
+  **1d3+6** (both match d20srd); the sheets' systematic elisions (AC bonus breakdowns, climate
+  prefixes, (cohort) notes, (N squares) paces, name-list Special Qualities, folded Special Attacks,
+  omitted Advancement/Space-Reach/Skills rows) are adjudicated in EXPECTED_DIFFS as classes. The
+  matcher gained a comma-variant prefix pass for leveled-sample sub-names
+  (`Celestial Charger, 7th-Level Cleric`). Typed: unicorn and celestial charger land in
+  `creaturesById` with mount + paladin-mount role flags (DM approval per the campaign ruling),
+  standard saddle family, needs-review suitability, no purchase prices and no training prose
+  (fail-closed — acquisition/training are DM rulings). `Unicorn [CG]` and
+  `Unicorn, celestial charger` resolve (bracket strip + new alias) — frontier 186 → 188 of 208 (20
+  left: vermin + girallon). Suite 1231 OK (10 mount tests added).

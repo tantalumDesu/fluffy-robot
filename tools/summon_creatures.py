@@ -32,6 +32,8 @@ ALIASES = {
     'black bear': 'Bear, Black', 'brown bear': 'Bear, Brown', 'polar bear': 'Bear, Polar',
     'giant eagle': 'Eagle, Giant', 'giant owl': 'Owl, Giant',
     'giant crocodile': 'Crocodile, Giant', 'giant octopus': 'Octopus, Giant',
+    # The summon lists carry the charger as the unicorn group's member.
+    'unicorn, celestial charger': 'Celestial Charger',
     'porpoise': 'Porpoise', 'squid': 'Squid', 'squid, giant': 'Squid, Giant',
     'octopus, giant': 'Octopus, Giant', 'shark, huge': 'Shark, Huge',
     'shark, large': 'Shark, Large', 'shark, medium': 'Shark, Medium',

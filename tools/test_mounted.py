@@ -107,7 +107,7 @@ class MountedTest(unittest.TestCase):
         core = self.core
         catalogue = core['companions']['creaturesById']
         griffon = catalogue['griffon']
-        self.assertEqual(griffon['flight'], {'speedFt': 50, 'maneuverability': 'average'})
+        self.assertEqual(griffon['flight'], {'speedFt': 80, 'maneuverability': 'average'})
         self.assertEqual(griffon['carryingCapacity']['lightLb'], 300)
         self.assertNotIn('dragLb', griffon['carryingCapacity'])
         self.assertEqual(catalogue['giant-wasp']['flight'], {'speedFt': 60, 'maneuverability': 'good'})
