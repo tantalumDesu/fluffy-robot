@@ -3143,3 +3143,26 @@ countering cause fear — its manual "10 minutes; see text" riding as an explici
 The divination-concealment pair: undetectable alignment (24 hours, all forms of divination) and
 obscure object (8 hours, the targeted-vs-nearby failure split). Abjuration's remainder: the
 dispel family, the shell/globe/repulsion family, the glyph/trap family, and the great banishments.
+
+#### Abjuration slice 2: the dispel-and-repulsion family (2026-12-05)
+
+Eight spells. The dispel family on a shared helper (the TXT gives greater dispel magic the full
+dispel magic prose and overrides only the check): three modes — the targeted dispel (1d20 + CL,
+maximum +10 vs +20, DC 11 + spell level, the conjured-object check that ends the conjuring
+spell, magic items suppressed 1d4 rounds with interdimensional interfaces closed, artifacts and
+deities untouched, automatic success on your own spells), the area dispel (20-ft. radius,
+highest-level spell first with progressive fallback, overlapping areas end only in the overlap,
+conjured creatures returned whence they came), and the counterspell (a dispel check rather than
+a true counter). Greater adds the remove-curse clause. Instantaneous-duration effects cannot be
+dispelled; spell-like effects can be dispelled but not countered. The hedge-barrier pair:
+antilife shell (the eleven hedged creature types and the construct/elemental/outsider/undead
+exemption, defensive-only use, forcing collapses the barrier) and antiplant shell (attacks by
+plant creatures and animated plants, forcing strains and collapses). Repel metal or stone
+mirrors repel wood's wave line with the 500-pound loose-object threshold and the
+armor-drags-bearer rule. Repel vermin: the one-third-hit-dice gate, the Will-save crossing with
+2d6 damage, the pressing pain. Repulsion: the size-at-casting field, the failed save's no-
+movement rule, the otherwise-unrestricted actions, the move-closer nothing-happens clause.
+Mordenkainen's disjunction: the carry-or-touch exemption, permanent items' Will save (own or
+possessor's bonus, whichever is higher), the 1%/CL antimagic-field destruction with the
+survivor-shields rule, the artifact 1%/CL with the DC 25 Will-or-lose-all-spellcasting rider
+(unrecoverable even by miracle or wish) and the 95% attention note.

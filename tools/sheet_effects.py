@@ -555,6 +555,63 @@ def _energy_protection(energy, resist_energy_note=None):
         **({'extraNote': resist_energy_note} if resist_energy_note else {}))
 
 
+def _dispel_common(maximum, remove_curse=False):
+    """The shared machinery of the dispel family — the TXT gives greater
+    dispel magic the full dispel magic prose, overriding only the dispel
+    check's maximum caster level and adding the remove-curse clause.
+    Canon: SPELLBOOK.txt."""
+    effect = dict(
+        operation='dispel', applicationMode='adjudicate',
+        threeModes=['targeted dispel', 'area dispel', 'counterspell'],
+        note='a dispelled spell ends as if its duration had expired; '
+             'spell-like effects can be dispelled but not countered',
+        targetedDispel=dict(
+            dispelCheck=dict(formula='1d20 + your caster level',
+                             maximum=maximum,
+                             againstDc="11 + the spell's caster level",
+                             onSuccess='that spell is dispelled',
+                             onFail='that spell remains in effect'),
+            targetIsConjuredObjectOrCreature=dict(
+                endsTheSpellThatConjuredIt=True),
+            magicItem=dict(suppressed=dict(forRounds='1d4',
+                                           becomesNonmagical=True),
+                           interdimensionalInterface=dict(
+                               temporarilyClosed=True)),
+            artifactsAndDeities=dict(unaffectedByMortalMagic=True),
+            spellsYouCastYourself=dict(dispelCheckSucceedsAutomatically=True)),
+        areaDispel=dict(
+            radiusFt=20,
+            againstCreatures=dict(
+                firstCheckAgainst='the spell with the highest caster level',
+                onFail='checks against progressively weaker spells',
+                until='one spell is dispelled (discharging the dispel magic '
+                      'spell so far as that target is concerned) or all '
+                      'checks fail',
+                magicItemsNotAffected=True),
+            againstObjects=dict(asWithCreatures=True,
+                                magicItemsNotAffected=True),
+            ongoingAreaOrEffectSpells=dict(
+                pointOfOriginWithin=dict(dispelCheckToEnd=True)),
+            overlappingArea=dict(endTheEffectOnlyWithin=True),
+            conjuredObjectOrCreature=dict(
+                checkToEnd=dict(returningItWhenceItCame=True)),
+            spellsYouHaveCast=dict(mayChooseToSucceedAutomatically=True)),
+        counterspell=dict(
+            targets=dict(aSpellcaster=True),
+            unlikeATrueCounterspell=dict(
+                theDispelMayNotWork=dict(youMust=dict(
+                    make=dict(aDispelCheck=True))))),
+        instantaneousDurations=dict(
+            cantBeDispelMagicTargets=dict(theEffectIsAlreadyOver=True)),
+        targetRange='one spellcaster, creature, or object; or 20-ft.-radius '
+                    'burst',
+        spellResistance=False)
+    if remove_curse:
+        effect['greater'] = dict(
+            canAlsoDispel=dict(anyEffectThatRemoveCurseCanRemove=True))
+    return effect
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -6068,6 +6125,128 @@ def catalogs(spells, feats, skills):
     spell('protection-from-thunder', [_energy_protection('sonic',
         resist_energy_note='the TXT spell name is protection from thunder; '
                            'the damage type is sonic')])
+    spell('antilife-shell', [dict(
+        operation='hedge-barrier', applicationMode='adjudicate',
+        mobileHemisphericalField=dict(
+            preventsTheEntranceOf=dict(mostTypesOf=dict(
+                livingCreatures=True))),
+        hedgesOut=['animals', 'aberrations', 'dragons', 'fey', 'giants',
+                   'humanoids', 'magical beasts', 'monstrous humanoids',
+                   'oozes', 'plants', 'vermin'],
+        doesNotHedgeOut=dict(constructs=True, elementals=True,
+                             outsiders=True, undead=True),
+        usableOnlyDefensively=dict(notAggressively=True),
+        forcingTheBarrierAgainstCreaturesItKeepsAtBay=dict(
+            collapses=dict(theBarrier=True)),
+        spellResistance=True)],
+        duration={'unit': 'minute', 'perCasterLevel': 10})
+    spell('antiplant-shell', [dict(
+        operation='hedge-barrier', applicationMode='adjudicate',
+        invisibleMobileBarrier=dict(
+            keepsAllCreaturesWithin=dict(theShell=dict(
+                protectedFrom=dict(attacksBy=dict(
+                    of=['plant creatures', 'animated plants']))))),
+        forcingTheBarrierAgainstCreaturesItKeepsAtBay=dict(
+            strainsAndCollapses=dict(theField=True)),
+        spellResistance=True)],
+        duration={'unit': 'minute', 'perCasterLevel': 10})
+    spell('dispel-magic', [_dispel_common('+10')], duration=False)
+    spell('dispel-magic-greater', [
+        _dispel_common('+20', remove_curse=True)], duration=False)
+    spell('repel-metal-or-stone', [dict(
+        operation='repel-metal-or-stone', applicationMode='adjudicate',
+        wavesOfInvisibleIntangibleEnergy=dict(
+            rollForthFromYou=True,
+            pushAllMetalOrStoneObjectsInThePath=dict(
+                awayFromYou=dict(toTheLimitOf=dict(theRange=True)))),
+        fixed=dict(largerThan3InchesDiameterNotAffected=True,
+                   threeInchesOrSmaller=dict(bendOrBreak=True,
+                                             piecesMoveWithTheWave=True)),
+        looseObjects=dict(weighingMoreThan500Pounds=dict(notAffected=True)),
+        everythingElseMovesBack=dict(including=['animated objects',
+                                                'small boulders',
+                                                'creatures in metal armor']),
+        repelledRate='40 feet per round',
+        objectsSuchAsMetalArmorAndSwords=dict(
+            pushedBack=dict(draggingTheirBearersWithThem=True)),
+        evenMagicItemsWithMetalComponents=dict(
+            areRepelled=True,
+            antimagicFieldBlocks=dict(theEffects=True)),
+        pathSetAtCasting=dict(youMayThenDoOtherThingsOrGoElsewhere=True))],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('repel-vermin', [dict(
+        operation='vermin-barrier', applicationMode='adjudicate',
+        invisibleBarrier=dict(holdsBack=dict(vermin=True)),
+        verminWithHitDiceLessThan=dict(oneThirdOf=dict(
+            yourLevel=dict(cannotPenetrate=dict(theBarrier=True)))),
+        verminWithHitDiceOfOneThirdYourLevelOrMore=dict(
+            mayPenetrate=dict(on=dict(aWill=dict(save=dict(
+                success=True))))),
+        crossingTheBarrierDeals=dict(damage='2d6 points',
+                                     toTheVermin=True),
+        pressingAgainstTheBarrier=dict(causesPain=dict(
+            deters=dict(mostVermin=True))),
+        savingThrowSeeTextNote='none or will negates; see text (hit dice '
+                               'one-third your level or more)',
+        spellResistance=True)],
+        duration={'unit': 'minute', 'perCasterLevel': 10})
+    spell('repulsion', [dict(
+        operation='approach-prevention', applicationMode='adjudicate',
+        invisibleMobileField=dict(
+            size=dict(youDecide=dict(atTheTimeOfCasting=True),
+                      upTo='10-ft. radius per level, centered on you')),
+        anyCreatureWithinOrEntering=dict(must=dict(attempt=dict(
+            aSave=True))),
+        onFail=dict(becomes=dict(unableToMoveTowardYou=dict(
+            forTheDuration=True))),
+        repelledCreatures=dict(actionsNotOtherwiseRestricted=dict(
+            canFight=dict(otherCreatures=True),
+            canCast=dict(spells=True),
+            canAttackYouWith=dict(rangedWeapons=True))),
+        ifYouMoveCloser=dict(nothingHappens=dict(
+            theCreatureIsNotForcedBack=True,
+            freeToMake=dict(meleeAttacksAgainstYou=dict(
+                ifYouComeWithin=dict(reach=True))))),
+        movingAwayThenTurningBack=dict(
+            cannotMoveAnyCloser=dict(ifStillWithin=dict(theSpellsArea=True))),
+        arcaneFocus='a pair of small iron bars attached to two small canine '
+                    'statuettes, one black and one white, the whole array '
+                    'worth 50 gp',
+        saveType='will', saveMode='negates', spellResistance=True)],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('mordenkainens-disjunction', [dict(
+        operation='disjunction', applicationMode='adjudicate',
+        disjoined=dict(allMagicalEffectsAndMagicItemsWithin=dict(
+            theRadius=True),
+            exceptFor=dict(thoseYou=dict(carryOrTouch=True))),
+        spellsAndSpellLikeEffects=dict(
+            separatedInto=dict(individualComponents=True),
+            ending=dict(asADispelMagicSpellDoes=True)),
+        eachPermanentMagicItem=dict(
+            must=dict(make=dict(aWill=dict(save=True))),
+            onFail=dict(turnedInto=dict(aNormalItem=True)),
+            inACreaturesPossessionUses=dict(
+                itsOwnWillSaveBonusOrItsPossessors=dict(
+                    whicheverIsHigher=True))),
+        antimagicField=dict(
+            youHave=dict(aChancePerCasterLevel='1% of destroying',
+                         one=dict(anAntimagicField=True)),
+            ifItSurvives=dict(noItemsWithin=dict(areDisjoined=True))),
+        artifacts=dict(
+            subjectToDisjunction=True,
+            chancePerCasterLevel='1% of actually affecting such powerful '
+                                 'items',
+            ifDestroyedYouMustMake=dict(aDc25WillSave=True),
+            onFail=dict(permanentlyLose=dict(allSpellcastingAbilities=True),
+                        cannotBeRecoveredBy=dict(mortalMagic=True,
+                            notEven=['miracle', 'wish']))),
+        destroyingArtifactsNote=dict(likelihood='95%',
+            attracts=dict(theAttentionOf=dict(aPowerfulBeing=dict(
+                withAnInterestIn=dict(orConnectionWith=dict(
+                    theDevice=True)))))),
+        targetRange='all magical effects and magic items within a 40-ft.-'
+                    'radius burst',
+        saveAppliesToObjects=True, spellResistance=False)], duration=False)
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',

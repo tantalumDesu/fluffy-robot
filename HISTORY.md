@@ -1046,3 +1046,15 @@ after; two deep closer cascades (sanctuary, hide-from-animals) were rebuilt flat
 standing lesson rather than repaired paren-by-paren; hold-portal was dropped from the first
 heredoc batch and inserted separately. `tools/test_abjuration_wards.py` (14 tests). Suite 1597
 OK. Gate 0 diffs.
+
+## Abjuration slice 2: dispel-and-repulsion family (2026-12-05)
+
+Eight spells: dispel-magic + dispel-magic-greater on a new `_dispel_common` helper (the TXT
+repeats the full prose; greater overrides maximum +10 → +20 and adds the remove-curse clause),
+the hedge-barrier pair (antilife-shell, antiplant-shell), repel-metal-or-stone (mirroring the
+repel-wood row's shape), repel-vermin, repulsion, and mordenkainens-disjunction. Process notes:
+the pre-bake reserved-word scan caught `for=` in the helper (`forRounds='1d4'`) and the draft
+block was clean; two closer miscounts surfaced post-insert (antiplant-shell 6-for-5, repel
+chain 5-for-4) and were fixed by counting openers vs closers per chain — both single-paren
+fixes verified by full-file AST parse. Mordenkainen's disjunction uses `exceptFor=` (the scan
+caught the bare `except=`). `tools/test_abjuration_dispel.py` (10 tests). Suite 1605 OK. Gate 0.

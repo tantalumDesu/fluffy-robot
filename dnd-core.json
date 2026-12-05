@@ -193605,6 +193605,590 @@
           }
         }
       ],
+      "antilife-shell": [
+        {
+          "operation": "hedge-barrier",
+          "applicationMode": "adjudicate",
+          "mobileHemisphericalField": {
+            "preventsTheEntranceOf": {
+              "mostTypesOf": {
+                "livingCreatures": true
+              }
+            }
+          },
+          "hedgesOut": [
+            "animals",
+            "aberrations",
+            "dragons",
+            "fey",
+            "giants",
+            "humanoids",
+            "magical beasts",
+            "monstrous humanoids",
+            "oozes",
+            "plants",
+            "vermin"
+          ],
+          "doesNotHedgeOut": {
+            "constructs": true,
+            "elementals": true,
+            "outsiders": true,
+            "undead": true
+          },
+          "usableOnlyDefensively": {
+            "notAggressively": true
+          },
+          "forcingTheBarrierAgainstCreaturesItKeepsAtBay": {
+            "collapses": {
+              "theBarrier": true
+            }
+          },
+          "spellResistance": true,
+          "id": "antilife-shell:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Antilife Shell"
+          }
+        }
+      ],
+      "antiplant-shell": [
+        {
+          "operation": "hedge-barrier",
+          "applicationMode": "adjudicate",
+          "invisibleMobileBarrier": {
+            "keepsAllCreaturesWithin": {
+              "theShell": {
+                "protectedFrom": {
+                  "attacksBy": {
+                    "of": [
+                      "plant creatures",
+                      "animated plants"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "forcingTheBarrierAgainstCreaturesItKeepsAtBay": {
+            "strainsAndCollapses": {
+              "theField": true
+            }
+          },
+          "spellResistance": true,
+          "id": "antiplant-shell:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Antiplant Shell"
+          }
+        }
+      ],
+      "dispel-magic": [
+        {
+          "operation": "dispel",
+          "applicationMode": "adjudicate",
+          "threeModes": [
+            "targeted dispel",
+            "area dispel",
+            "counterspell"
+          ],
+          "note": "a dispelled spell ends as if its duration had expired; spell-like effects can be dispelled but not countered",
+          "targetedDispel": {
+            "dispelCheck": {
+              "formula": "1d20 + your caster level",
+              "maximum": "+10",
+              "againstDc": "11 + the spell's caster level",
+              "onSuccess": "that spell is dispelled",
+              "onFail": "that spell remains in effect"
+            },
+            "targetIsConjuredObjectOrCreature": {
+              "endsTheSpellThatConjuredIt": true
+            },
+            "magicItem": {
+              "suppressed": {
+                "forRounds": "1d4",
+                "becomesNonmagical": true
+              },
+              "interdimensionalInterface": {
+                "temporarilyClosed": true
+              }
+            },
+            "artifactsAndDeities": {
+              "unaffectedByMortalMagic": true
+            },
+            "spellsYouCastYourself": {
+              "dispelCheckSucceedsAutomatically": true
+            }
+          },
+          "areaDispel": {
+            "radiusFt": 20,
+            "againstCreatures": {
+              "firstCheckAgainst": "the spell with the highest caster level",
+              "onFail": "checks against progressively weaker spells",
+              "until": "one spell is dispelled (discharging the dispel magic spell so far as that target is concerned) or all checks fail",
+              "magicItemsNotAffected": true
+            },
+            "againstObjects": {
+              "asWithCreatures": true,
+              "magicItemsNotAffected": true
+            },
+            "ongoingAreaOrEffectSpells": {
+              "pointOfOriginWithin": {
+                "dispelCheckToEnd": true
+              }
+            },
+            "overlappingArea": {
+              "endTheEffectOnlyWithin": true
+            },
+            "conjuredObjectOrCreature": {
+              "checkToEnd": {
+                "returningItWhenceItCame": true
+              }
+            },
+            "spellsYouHaveCast": {
+              "mayChooseToSucceedAutomatically": true
+            }
+          },
+          "counterspell": {
+            "targets": {
+              "aSpellcaster": true
+            },
+            "unlikeATrueCounterspell": {
+              "theDispelMayNotWork": {
+                "youMust": {
+                  "make": {
+                    "aDispelCheck": true
+                  }
+                }
+              }
+            }
+          },
+          "instantaneousDurations": {
+            "cantBeDispelMagicTargets": {
+              "theEffectIsAlreadyOver": true
+            }
+          },
+          "targetRange": "one spellcaster, creature, or object; or 20-ft.-radius burst",
+          "spellResistance": false,
+          "id": "dispel-magic:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Magic"
+          }
+        }
+      ],
+      "dispel-magic-greater": [
+        {
+          "operation": "dispel",
+          "applicationMode": "adjudicate",
+          "threeModes": [
+            "targeted dispel",
+            "area dispel",
+            "counterspell"
+          ],
+          "note": "a dispelled spell ends as if its duration had expired; spell-like effects can be dispelled but not countered",
+          "targetedDispel": {
+            "dispelCheck": {
+              "formula": "1d20 + your caster level",
+              "maximum": "+20",
+              "againstDc": "11 + the spell's caster level",
+              "onSuccess": "that spell is dispelled",
+              "onFail": "that spell remains in effect"
+            },
+            "targetIsConjuredObjectOrCreature": {
+              "endsTheSpellThatConjuredIt": true
+            },
+            "magicItem": {
+              "suppressed": {
+                "forRounds": "1d4",
+                "becomesNonmagical": true
+              },
+              "interdimensionalInterface": {
+                "temporarilyClosed": true
+              }
+            },
+            "artifactsAndDeities": {
+              "unaffectedByMortalMagic": true
+            },
+            "spellsYouCastYourself": {
+              "dispelCheckSucceedsAutomatically": true
+            }
+          },
+          "areaDispel": {
+            "radiusFt": 20,
+            "againstCreatures": {
+              "firstCheckAgainst": "the spell with the highest caster level",
+              "onFail": "checks against progressively weaker spells",
+              "until": "one spell is dispelled (discharging the dispel magic spell so far as that target is concerned) or all checks fail",
+              "magicItemsNotAffected": true
+            },
+            "againstObjects": {
+              "asWithCreatures": true,
+              "magicItemsNotAffected": true
+            },
+            "ongoingAreaOrEffectSpells": {
+              "pointOfOriginWithin": {
+                "dispelCheckToEnd": true
+              }
+            },
+            "overlappingArea": {
+              "endTheEffectOnlyWithin": true
+            },
+            "conjuredObjectOrCreature": {
+              "checkToEnd": {
+                "returningItWhenceItCame": true
+              }
+            },
+            "spellsYouHaveCast": {
+              "mayChooseToSucceedAutomatically": true
+            }
+          },
+          "counterspell": {
+            "targets": {
+              "aSpellcaster": true
+            },
+            "unlikeATrueCounterspell": {
+              "theDispelMayNotWork": {
+                "youMust": {
+                  "make": {
+                    "aDispelCheck": true
+                  }
+                }
+              }
+            }
+          },
+          "instantaneousDurations": {
+            "cantBeDispelMagicTargets": {
+              "theEffectIsAlreadyOver": true
+            }
+          },
+          "targetRange": "one spellcaster, creature, or object; or 20-ft.-radius burst",
+          "spellResistance": false,
+          "greater": {
+            "canAlsoDispel": {
+              "anyEffectThatRemoveCurseCanRemove": true
+            }
+          },
+          "id": "dispel-magic-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dispel Magic, Greater"
+          }
+        }
+      ],
+      "repel-metal-or-stone": [
+        {
+          "operation": "repel-metal-or-stone",
+          "applicationMode": "adjudicate",
+          "wavesOfInvisibleIntangibleEnergy": {
+            "rollForthFromYou": true,
+            "pushAllMetalOrStoneObjectsInThePath": {
+              "awayFromYou": {
+                "toTheLimitOf": {
+                  "theRange": true
+                }
+              }
+            }
+          },
+          "fixed": {
+            "largerThan3InchesDiameterNotAffected": true,
+            "threeInchesOrSmaller": {
+              "bendOrBreak": true,
+              "piecesMoveWithTheWave": true
+            }
+          },
+          "looseObjects": {
+            "weighingMoreThan500Pounds": {
+              "notAffected": true
+            }
+          },
+          "everythingElseMovesBack": {
+            "including": [
+              "animated objects",
+              "small boulders",
+              "creatures in metal armor"
+            ]
+          },
+          "repelledRate": "40 feet per round",
+          "objectsSuchAsMetalArmorAndSwords": {
+            "pushedBack": {
+              "draggingTheirBearersWithThem": true
+            }
+          },
+          "evenMagicItemsWithMetalComponents": {
+            "areRepelled": true,
+            "antimagicFieldBlocks": {
+              "theEffects": true
+            }
+          },
+          "pathSetAtCasting": {
+            "youMayThenDoOtherThingsOrGoElsewhere": true
+          },
+          "id": "repel-metal-or-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Repel Metal or Stone"
+          }
+        }
+      ],
+      "repel-vermin": [
+        {
+          "operation": "vermin-barrier",
+          "applicationMode": "adjudicate",
+          "invisibleBarrier": {
+            "holdsBack": {
+              "vermin": true
+            }
+          },
+          "verminWithHitDiceLessThan": {
+            "oneThirdOf": {
+              "yourLevel": {
+                "cannotPenetrate": {
+                  "theBarrier": true
+                }
+              }
+            }
+          },
+          "verminWithHitDiceOfOneThirdYourLevelOrMore": {
+            "mayPenetrate": {
+              "on": {
+                "aWill": {
+                  "save": {
+                    "success": true
+                  }
+                }
+              }
+            }
+          },
+          "crossingTheBarrierDeals": {
+            "damage": "2d6 points",
+            "toTheVermin": true
+          },
+          "pressingAgainstTheBarrier": {
+            "causesPain": {
+              "deters": {
+                "mostVermin": true
+              }
+            }
+          },
+          "savingThrowSeeTextNote": "none or will negates; see text (hit dice one-third your level or more)",
+          "spellResistance": true,
+          "id": "repel-vermin:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Repel Vermin"
+          }
+        }
+      ],
+      "repulsion": [
+        {
+          "operation": "approach-prevention",
+          "applicationMode": "adjudicate",
+          "invisibleMobileField": {
+            "size": {
+              "youDecide": {
+                "atTheTimeOfCasting": true
+              },
+              "upTo": "10-ft. radius per level, centered on you"
+            }
+          },
+          "anyCreatureWithinOrEntering": {
+            "must": {
+              "attempt": {
+                "aSave": true
+              }
+            }
+          },
+          "onFail": {
+            "becomes": {
+              "unableToMoveTowardYou": {
+                "forTheDuration": true
+              }
+            }
+          },
+          "repelledCreatures": {
+            "actionsNotOtherwiseRestricted": {
+              "canFight": {
+                "otherCreatures": true
+              },
+              "canCast": {
+                "spells": true
+              },
+              "canAttackYouWith": {
+                "rangedWeapons": true
+              }
+            }
+          },
+          "ifYouMoveCloser": {
+            "nothingHappens": {
+              "theCreatureIsNotForcedBack": true,
+              "freeToMake": {
+                "meleeAttacksAgainstYou": {
+                  "ifYouComeWithin": {
+                    "reach": true
+                  }
+                }
+              }
+            }
+          },
+          "movingAwayThenTurningBack": {
+            "cannotMoveAnyCloser": {
+              "ifStillWithin": {
+                "theSpellsArea": true
+              }
+            }
+          },
+          "arcaneFocus": "a pair of small iron bars attached to two small canine statuettes, one black and one white, the whole array worth 50 gp",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "id": "repulsion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Repulsion"
+          }
+        }
+      ],
+      "mordenkainens-disjunction": [
+        {
+          "operation": "disjunction",
+          "applicationMode": "adjudicate",
+          "disjoined": {
+            "allMagicalEffectsAndMagicItemsWithin": {
+              "theRadius": true
+            },
+            "exceptFor": {
+              "thoseYou": {
+                "carryOrTouch": true
+              }
+            }
+          },
+          "spellsAndSpellLikeEffects": {
+            "separatedInto": {
+              "individualComponents": true
+            },
+            "ending": {
+              "asADispelMagicSpellDoes": true
+            }
+          },
+          "eachPermanentMagicItem": {
+            "must": {
+              "make": {
+                "aWill": {
+                  "save": true
+                }
+              }
+            },
+            "onFail": {
+              "turnedInto": {
+                "aNormalItem": true
+              }
+            },
+            "inACreaturesPossessionUses": {
+              "itsOwnWillSaveBonusOrItsPossessors": {
+                "whicheverIsHigher": true
+              }
+            }
+          },
+          "antimagicField": {
+            "youHave": {
+              "aChancePerCasterLevel": "1% of destroying",
+              "one": {
+                "anAntimagicField": true
+              }
+            },
+            "ifItSurvives": {
+              "noItemsWithin": {
+                "areDisjoined": true
+              }
+            }
+          },
+          "artifacts": {
+            "subjectToDisjunction": true,
+            "chancePerCasterLevel": "1% of actually affecting such powerful items",
+            "ifDestroyedYouMustMake": {
+              "aDc25WillSave": true
+            },
+            "onFail": {
+              "permanentlyLose": {
+                "allSpellcastingAbilities": true
+              },
+              "cannotBeRecoveredBy": {
+                "mortalMagic": true,
+                "notEven": [
+                  "miracle",
+                  "wish"
+                ]
+              }
+            }
+          },
+          "destroyingArtifactsNote": {
+            "likelihood": "95%",
+            "attracts": {
+              "theAttentionOf": {
+                "aPowerfulBeing": {
+                  "withAnInterestIn": {
+                    "orConnectionWith": {
+                      "theDevice": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "targetRange": "all magical effects and magic items within a 40-ft.-radius burst",
+          "saveAppliesToObjects": true,
+          "spellResistance": false,
+          "id": "mordenkainens-disjunction:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Disjunction"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -244750,7 +245334,7 @@
                 "line": 81
               },
               "spellId": "dispel-magic",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "lesser-globe-of-invulnerability": {
               "name": "Lesser globe of invulnerability",
@@ -244780,7 +245364,7 @@
                 "line": 84
               },
               "spellId": "repulsion",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -387568,6 +388152,819 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/protection-from-thunder/0/duration"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1": {
+        "title": "Antilife shell:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/antilife-shell/0/source"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/mobileHemisphericalField": {
+        "title": "Mobile hemispherical field",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/mobileHemisphericalField"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/mobileHemisphericalField/preventsTheEntranceOf": {
+        "title": "Prevents the entrance of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/mobileHemisphericalField/preventsTheEntranceOf"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/mobileHemisphericalField/preventsTheEntranceOf/mostTypesOf": {
+        "title": "Most types of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/mobileHemisphericalField/preventsTheEntranceOf/mostTypesOf"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/doesNotHedgeOut": {
+        "title": "Does not hedge out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/doesNotHedgeOut"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/usableOnlyDefensively": {
+        "title": "Usable only defensively",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/usableOnlyDefensively"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/forcingTheBarrierAgainstCreaturesItKeepsAtBay": {
+        "title": "Forcing the barrier against creatures it keeps at bay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/forcingTheBarrierAgainstCreaturesItKeepsAtBay"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/forcingTheBarrierAgainstCreaturesItKeepsAtBay/collapses": {
+        "title": "Collapses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/forcingTheBarrierAgainstCreaturesItKeepsAtBay/collapses"
+      },
+      "effects.spellEffectsBySpellId/antilife-shell/antilife-shell:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antilife-shell/0/duration"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1": {
+        "title": "Antiplant shell:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/source"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/invisibleMobileBarrier": {
+        "title": "Invisible mobile barrier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/invisibleMobileBarrier"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/invisibleMobileBarrier/keepsAllCreaturesWithin": {
+        "title": "Keeps all creatures within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/invisibleMobileBarrier/keepsAllCreaturesWithin"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell": {
+        "title": "The shell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell/protectedFrom": {
+        "title": "Protected from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell/protectedFrom"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell/protectedFrom/attacksBy": {
+        "title": "Attacks by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/invisibleMobileBarrier/keepsAllCreaturesWithin/theShell/protectedFrom/attacksBy"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/forcingTheBarrierAgainstCreaturesItKeepsAtBay": {
+        "title": "Forcing the barrier against creatures it keeps at bay",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/forcingTheBarrierAgainstCreaturesItKeepsAtBay"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/forcingTheBarrierAgainstCreaturesItKeepsAtBay/strainsAndCollapses": {
+        "title": "Strains and collapses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/forcingTheBarrierAgainstCreaturesItKeepsAtBay/strainsAndCollapses"
+      },
+      "effects.spellEffectsBySpellId/antiplant-shell/antiplant-shell:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/antiplant-shell/0/duration"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1": {
+        "title": "Dispel magic:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-magic/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel": {
+        "title": "Targeted dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/dispelCheck": {
+        "title": "Dispel check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/dispelCheck"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/targetIsConjuredObjectOrCreature": {
+        "title": "Target is conjured object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/targetIsConjuredObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/magicItem": {
+        "title": "Magic item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/magicItem"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/magicItem/suppressed": {
+        "title": "Suppressed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/magicItem/suppressed"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/magicItem/interdimensionalInterface": {
+        "title": "Interdimensional interface",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/magicItem/interdimensionalInterface"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/artifactsAndDeities": {
+        "title": "Artifacts and deities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/artifactsAndDeities"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/targetedDispel/spellsYouCastYourself": {
+        "title": "Spells you cast yourself",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/targetedDispel/spellsYouCastYourself"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel": {
+        "title": "Area dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/againstCreatures": {
+        "title": "Against creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/againstCreatures"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/againstObjects": {
+        "title": "Against objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/againstObjects"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/ongoingAreaOrEffectSpells": {
+        "title": "Ongoing area or effect spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/ongoingAreaOrEffectSpells"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/ongoingAreaOrEffectSpells/pointOfOriginWithin": {
+        "title": "Point of origin within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/ongoingAreaOrEffectSpells/pointOfOriginWithin"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/overlappingArea": {
+        "title": "Overlapping area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/overlappingArea"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/conjuredObjectOrCreature": {
+        "title": "Conjured object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/conjuredObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/conjuredObjectOrCreature/checkToEnd": {
+        "title": "Check to end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/conjuredObjectOrCreature/checkToEnd"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/areaDispel/spellsYouHaveCast": {
+        "title": "Spells you have cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/areaDispel/spellsYouHaveCast"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell": {
+        "title": "Counterspell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell/targets": {
+        "title": "Targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell/targets"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell/unlikeATrueCounterspell": {
+        "title": "Unlike atrue counterspell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell/unlikeATrueCounterspell"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork": {
+        "title": "The dispel may not work",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust": {
+        "title": "You must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust/make": {
+        "title": "Make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust/make"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/instantaneousDurations": {
+        "title": "Instantaneous durations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/instantaneousDurations"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic/dispel-magic:1/instantaneousDurations/cantBeDispelMagicTargets": {
+        "title": "Cant be dispel magic targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic/0/instantaneousDurations/cantBeDispelMagicTargets"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1": {
+        "title": "Dispel magic greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel": {
+        "title": "Targeted dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/dispelCheck": {
+        "title": "Dispel check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/dispelCheck"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/targetIsConjuredObjectOrCreature": {
+        "title": "Target is conjured object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/targetIsConjuredObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/magicItem": {
+        "title": "Magic item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/magicItem"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/magicItem/suppressed": {
+        "title": "Suppressed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/magicItem/suppressed"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/magicItem/interdimensionalInterface": {
+        "title": "Interdimensional interface",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/magicItem/interdimensionalInterface"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/artifactsAndDeities": {
+        "title": "Artifacts and deities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/artifactsAndDeities"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/targetedDispel/spellsYouCastYourself": {
+        "title": "Spells you cast yourself",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/targetedDispel/spellsYouCastYourself"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel": {
+        "title": "Area dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/againstCreatures": {
+        "title": "Against creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/againstCreatures"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/againstObjects": {
+        "title": "Against objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/againstObjects"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/ongoingAreaOrEffectSpells": {
+        "title": "Ongoing area or effect spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/ongoingAreaOrEffectSpells"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/ongoingAreaOrEffectSpells/pointOfOriginWithin": {
+        "title": "Point of origin within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/ongoingAreaOrEffectSpells/pointOfOriginWithin"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/overlappingArea": {
+        "title": "Overlapping area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/overlappingArea"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/conjuredObjectOrCreature": {
+        "title": "Conjured object or creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/conjuredObjectOrCreature"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/conjuredObjectOrCreature/checkToEnd": {
+        "title": "Check to end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/conjuredObjectOrCreature/checkToEnd"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/areaDispel/spellsYouHaveCast": {
+        "title": "Spells you have cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/areaDispel/spellsYouHaveCast"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell": {
+        "title": "Counterspell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell/targets": {
+        "title": "Targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell/targets"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell/unlikeATrueCounterspell": {
+        "title": "Unlike atrue counterspell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell/unlikeATrueCounterspell"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork": {
+        "title": "The dispel may not work",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust": {
+        "title": "You must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust/make": {
+        "title": "Make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/counterspell/unlikeATrueCounterspell/theDispelMayNotWork/youMust/make"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/instantaneousDurations": {
+        "title": "Instantaneous durations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/instantaneousDurations"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/instantaneousDurations/cantBeDispelMagicTargets": {
+        "title": "Cant be dispel magic targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/instantaneousDurations/cantBeDispelMagicTargets"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/greater": {
+        "title": "Greater",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/greater"
+      },
+      "effects.spellEffectsBySpellId/dispel-magic-greater/dispel-magic-greater:1/greater/canAlsoDispel": {
+        "title": "Can also dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dispel-magic-greater/0/greater/canAlsoDispel"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1": {
+        "title": "Repel metal or stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/wavesOfInvisibleIntangibleEnergy": {
+        "title": "Waves of invisible intangible energy",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/wavesOfInvisibleIntangibleEnergy"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath": {
+        "title": "Push all metal or stone objects in the path",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath/awayFromYou": {
+        "title": "Away from you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath/awayFromYou"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath/awayFromYou/toTheLimitOf": {
+        "title": "To the limit of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/wavesOfInvisibleIntangibleEnergy/pushAllMetalOrStoneObjectsInThePath/awayFromYou/toTheLimitOf"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/fixed": {
+        "title": "Fixed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/fixed"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/fixed/threeInchesOrSmaller": {
+        "title": "Three inches or smaller",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/fixed/threeInchesOrSmaller"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/looseObjects": {
+        "title": "Loose objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/looseObjects"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/looseObjects/weighingMoreThan500Pounds": {
+        "title": "Weighing more than500pounds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/looseObjects/weighingMoreThan500Pounds"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/everythingElseMovesBack": {
+        "title": "Everything else moves back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/everythingElseMovesBack"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/objectsSuchAsMetalArmorAndSwords": {
+        "title": "Objects such as metal armor and swords",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/objectsSuchAsMetalArmorAndSwords"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/objectsSuchAsMetalArmorAndSwords/pushedBack": {
+        "title": "Pushed back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/objectsSuchAsMetalArmorAndSwords/pushedBack"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/evenMagicItemsWithMetalComponents": {
+        "title": "Even magic items with metal components",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/evenMagicItemsWithMetalComponents"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/evenMagicItemsWithMetalComponents/antimagicFieldBlocks": {
+        "title": "Antimagic field blocks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/evenMagicItemsWithMetalComponents/antimagicFieldBlocks"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/pathSetAtCasting": {
+        "title": "Path set at casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/pathSetAtCasting"
+      },
+      "effects.spellEffectsBySpellId/repel-metal-or-stone/repel-metal-or-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-metal-or-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1": {
+        "title": "Repel vermin:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/repel-vermin/0/source"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/invisibleBarrier": {
+        "title": "Invisible barrier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/invisibleBarrier"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/invisibleBarrier/holdsBack": {
+        "title": "Holds back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/invisibleBarrier/holdsBack"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceLessThan": {
+        "title": "Vermin with hit dice less than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceLessThan"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceLessThan/oneThirdOf": {
+        "title": "One third of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceLessThan/oneThirdOf"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceLessThan/oneThirdOf/yourLevel": {
+        "title": "Your level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceLessThan/oneThirdOf/yourLevel"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceLessThan/oneThirdOf/yourLevel/cannotPenetrate": {
+        "title": "Cannot penetrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceLessThan/oneThirdOf/yourLevel/cannotPenetrate"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceOfOneThirdYourLevelOrMore": {
+        "title": "Vermin with hit dice of one third your level or more",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceOfOneThirdYourLevelOrMore"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate": {
+        "title": "May penetrate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on/aWill": {
+        "title": "A will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on/aWill"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on/aWill/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/verminWithHitDiceOfOneThirdYourLevelOrMore/mayPenetrate/on/aWill/save"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/crossingTheBarrierDeals": {
+        "title": "Crossing the barrier deals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/crossingTheBarrierDeals"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/pressingAgainstTheBarrier": {
+        "title": "Pressing against the barrier",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/pressingAgainstTheBarrier"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/pressingAgainstTheBarrier/causesPain": {
+        "title": "Causes pain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/pressingAgainstTheBarrier/causesPain"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/pressingAgainstTheBarrier/causesPain/deters": {
+        "title": "Deters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/pressingAgainstTheBarrier/causesPain/deters"
+      },
+      "effects.spellEffectsBySpellId/repel-vermin/repel-vermin:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repel-vermin/0/duration"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1": {
+        "title": "Repulsion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/repulsion/0/source"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/invisibleMobileField": {
+        "title": "Invisible mobile field",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/invisibleMobileField"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/invisibleMobileField/size": {
+        "title": "Size",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/invisibleMobileField/size"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/invisibleMobileField/size/youDecide": {
+        "title": "You decide",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/invisibleMobileField/size/youDecide"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/anyCreatureWithinOrEntering": {
+        "title": "Any creature within or entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/anyCreatureWithinOrEntering"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/anyCreatureWithinOrEntering/must": {
+        "title": "Must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/anyCreatureWithinOrEntering/must"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/anyCreatureWithinOrEntering/must/attempt": {
+        "title": "Attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/anyCreatureWithinOrEntering/must/attempt"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/onFail"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/onFail/becomes": {
+        "title": "Becomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/onFail/becomes"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/onFail/becomes/unableToMoveTowardYou": {
+        "title": "Unable to move toward you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/onFail/becomes/unableToMoveTowardYou"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/repelledCreatures": {
+        "title": "Repelled creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/repelledCreatures"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/repelledCreatures/actionsNotOtherwiseRestricted": {
+        "title": "Actions not otherwise restricted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/repelledCreatures/actionsNotOtherwiseRestricted"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/repelledCreatures/actionsNotOtherwiseRestricted/canFight": {
+        "title": "Can fight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/repelledCreatures/actionsNotOtherwiseRestricted/canFight"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/repelledCreatures/actionsNotOtherwiseRestricted/canCast": {
+        "title": "Can cast",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/repelledCreatures/actionsNotOtherwiseRestricted/canCast"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/repelledCreatures/actionsNotOtherwiseRestricted/canAttackYouWith": {
+        "title": "Can attack you with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/repelledCreatures/actionsNotOtherwiseRestricted/canAttackYouWith"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/ifYouMoveCloser": {
+        "title": "If you move closer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/ifYouMoveCloser"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/ifYouMoveCloser/nothingHappens": {
+        "title": "Nothing happens",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/ifYouMoveCloser/nothingHappens"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/ifYouMoveCloser/nothingHappens/freeToMake": {
+        "title": "Free to make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/ifYouMoveCloser/nothingHappens/freeToMake"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/ifYouMoveCloser/nothingHappens/freeToMake/meleeAttacksAgainstYou": {
+        "title": "Melee attacks against you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/ifYouMoveCloser/nothingHappens/freeToMake/meleeAttacksAgainstYou"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/ifYouMoveCloser/nothingHappens/freeToMake/meleeAttacksAgainstYou/ifYouComeWithin": {
+        "title": "If you come within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/ifYouMoveCloser/nothingHappens/freeToMake/meleeAttacksAgainstYou/ifYouComeWithin"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/movingAwayThenTurningBack": {
+        "title": "Moving away then turning back",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/movingAwayThenTurningBack"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/movingAwayThenTurningBack/cannotMoveAnyCloser": {
+        "title": "Cannot move any closer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/movingAwayThenTurningBack/cannotMoveAnyCloser"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/movingAwayThenTurningBack/cannotMoveAnyCloser/ifStillWithin": {
+        "title": "If still within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/movingAwayThenTurningBack/cannotMoveAnyCloser/ifStillWithin"
+      },
+      "effects.spellEffectsBySpellId/repulsion/repulsion:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/repulsion/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1": {
+        "title": "Mordenkainens disjunction:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/disjoined": {
+        "title": "Disjoined",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/disjoined"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/disjoined/allMagicalEffectsAndMagicItemsWithin": {
+        "title": "All magical effects and magic items within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/disjoined/allMagicalEffectsAndMagicItemsWithin"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/disjoined/exceptFor": {
+        "title": "Except for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/disjoined/exceptFor"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/disjoined/exceptFor/thoseYou": {
+        "title": "Those you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/disjoined/exceptFor/thoseYou"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/spellsAndSpellLikeEffects": {
+        "title": "Spells and spell like effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/spellsAndSpellLikeEffects"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/spellsAndSpellLikeEffects/separatedInto": {
+        "title": "Separated into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/spellsAndSpellLikeEffects/separatedInto"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/spellsAndSpellLikeEffects/ending": {
+        "title": "Ending",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/spellsAndSpellLikeEffects/ending"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem": {
+        "title": "Each permanent magic item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/must": {
+        "title": "Must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/must"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/must/make": {
+        "title": "Make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/must/make"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/must/make/aWill": {
+        "title": "A will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/must/make/aWill"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/onFail"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/onFail/turnedInto": {
+        "title": "Turned into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/onFail/turnedInto"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/inACreaturesPossessionUses": {
+        "title": "In acreatures possession uses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/inACreaturesPossessionUses"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/eachPermanentMagicItem/inACreaturesPossessionUses/itsOwnWillSaveBonusOrItsPossessors": {
+        "title": "Its own will save bonus or its possessors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/eachPermanentMagicItem/inACreaturesPossessionUses/itsOwnWillSaveBonusOrItsPossessors"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/antimagicField": {
+        "title": "Antimagic field",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/antimagicField"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/antimagicField/youHave": {
+        "title": "You have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/antimagicField/youHave"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/antimagicField/youHave/one": {
+        "title": "One",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/antimagicField/youHave/one"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/antimagicField/ifItSurvives": {
+        "title": "If it survives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/antimagicField/ifItSurvives"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/antimagicField/ifItSurvives/noItemsWithin": {
+        "title": "No items within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/antimagicField/ifItSurvives/noItemsWithin"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/artifacts": {
+        "title": "Artifacts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/artifacts"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/artifacts/ifDestroyedYouMustMake": {
+        "title": "If destroyed you must make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/artifacts/ifDestroyedYouMustMake"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/artifacts/onFail": {
+        "title": "On fail",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/artifacts/onFail"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/artifacts/onFail/permanentlyLose": {
+        "title": "Permanently lose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/artifacts/onFail/permanentlyLose"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/artifacts/onFail/cannotBeRecoveredBy": {
+        "title": "Cannot be recovered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/artifacts/onFail/cannotBeRecoveredBy"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote": {
+        "title": "Destroying artifacts note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote/attracts": {
+        "title": "Attracts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote/attracts/theAttentionOf": {
+        "title": "The attention of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts/theAttentionOf"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing": {
+        "title": "A powerful being",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing/withAnInterestIn": {
+        "title": "With an interest in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing/withAnInterestIn"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-disjunction/mordenkainens-disjunction:1/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing/withAnInterestIn/orConnectionWith": {
+        "title": "Or connection with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing/withAnInterestIn/orConnectionWith"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",
