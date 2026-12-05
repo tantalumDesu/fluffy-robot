@@ -278824,7 +278824,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 27,
+          "mediumLb": 53,
+          "heavyLb": 80,
+          "dragLb": 400,
+          "derived": {
+            "ruleStrength": 8,
+            "sizeId": "small",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "camel": {
         "id": "camel",
@@ -278884,7 +278898,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 300,
+          "mediumLb": 600,
+          "heavyLb": 900,
+          "dragLb": 4500,
+          "derived": {
+            "ruleStrength": 18,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "official prose prints exactly the quadruped derivation (300/900 at Str 18 Large)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "rat-dire": {
         "id": "rat-dire",
@@ -278944,7 +278972,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 33,
+          "mediumLb": 67,
+          "heavyLb": 100,
+          "dragLb": 500,
+          "derived": {
+            "ruleStrength": 10,
+            "sizeId": "small",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dog": {
         "id": "dog",
@@ -279004,7 +279046,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 50,
+          "mediumLb": 100,
+          "heavyLb": 150,
+          "dragLb": 750,
+          "derived": {
+            "ruleStrength": 13,
+            "sizeId": "small",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dog-riding": {
         "id": "dog-riding",
@@ -279064,7 +279120,21 @@
           "line": 48
         },
         "defaultTrickIds": [],
-        "paladinMountRequiresApproval": true
+        "paladinMountRequiresApproval": true,
+        "carryingCapacity": {
+          "lightLb": 100,
+          "mediumLb": 200,
+          "heavyLb": 300,
+          "dragLb": 1500,
+          "derived": {
+            "ruleStrength": 15,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "official prose prints exactly the quadruped derivation (300 heavy at Str 15 Medium)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "eagle": {
         "id": "eagle",
@@ -279140,7 +279210,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 33,
+          "mediumLb": 67,
+          "heavyLb": 100,
+          "dragLb": 500,
+          "derived": {
+            "ruleStrength": 10,
+            "sizeId": "small",
+            "limbClass": "quadruped",
+            "limbReason": "wings + hind limbs = four motive limbs (the giant eagle prints exactly the quadruped numbers)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "hawk": {
         "id": "hawk",
@@ -279201,7 +279285,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 15,
+          "mediumLb": 30,
+          "heavyLb": 45,
+          "dragLb": 225,
+          "derived": {
+            "ruleStrength": 6,
+            "sizeId": "tiny",
+            "limbClass": "quadruped",
+            "limbReason": "wings + hind limbs = four motive limbs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "horse-light": {
         "id": "horse-light",
@@ -279415,7 +279513,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 10,
+          "mediumLb": 20,
+          "heavyLb": 30,
+          "dragLb": 150,
+          "derived": {
+            "ruleStrength": 4,
+            "sizeId": "tiny",
+            "limbClass": "quadruped",
+            "limbReason": "wings + hind limbs = four motive limbs (the giant owl prints exactly the quadruped numbers)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "pony": {
         "id": "pony",
@@ -279553,7 +279665,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 15,
+          "mediumLb": 30,
+          "heavyLb": 45,
+          "dragLb": 225,
+          "derived": {
+            "ruleStrength": 6,
+            "sizeId": "small",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "snake-viper-medium": {
         "id": "snake-viper-medium",
@@ -279615,7 +279741,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 27,
+          "mediumLb": 53,
+          "heavyLb": 80,
+          "dragLb": 400,
+          "derived": {
+            "ruleStrength": 8,
+            "sizeId": "medium",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "wolf": {
         "id": "wolf",
@@ -279675,7 +279815,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 75,
+          "mediumLb": 150,
+          "heavyLb": 225,
+          "dragLb": 1125,
+          "derived": {
+            "ruleStrength": 13,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "crocodile": {
         "id": "crocodile",
@@ -279749,7 +279903,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 175,
+          "mediumLb": 350,
+          "heavyLb": 525,
+          "dragLb": 2625,
+          "derived": {
+            "ruleStrength": 19,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "porpoise": {
         "id": "porpoise",
@@ -279809,7 +279977,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 38,
+          "mediumLb": 77,
+          "heavyLb": 115,
+          "dragLb": 575,
+          "derived": {
+            "ruleStrength": 11,
+            "sizeId": "medium",
+            "limbClass": "biped",
+            "limbReason": "fins and flukes are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "shark-medium": {
         "id": "shark-medium",
@@ -279871,7 +280053,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 50,
+          "mediumLb": 100,
+          "heavyLb": 150,
+          "dragLb": 750,
+          "derived": {
+            "ruleStrength": 13,
+            "sizeId": "medium",
+            "limbClass": "biped",
+            "limbReason": "fins are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "squid": {
         "id": "squid",
@@ -279947,7 +280143,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 88,
+          "mediumLb": 175,
+          "heavyLb": 263,
+          "dragLb": 1315,
+          "derived": {
+            "ruleStrength": 14,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "eight motive arms + two tentacles satisfy the four-or-more rule (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "ape": {
         "id": "ape",
@@ -280024,7 +280234,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 460,
+          "mediumLb": 920,
+          "heavyLb": 1380,
+          "dragLb": 6900,
+          "derived": {
+            "ruleStrength": 21,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four motive limbs (arms + legs) satisfy the four-or-more rule",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "weasel-dire": {
         "id": "weasel-dire",
@@ -280084,7 +280308,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 88,
+          "mediumLb": 175,
+          "heavyLb": 263,
+          "dragLb": 1315,
+          "derived": {
+            "ruleStrength": 14,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bear-black": {
         "id": "bear-black",
@@ -280159,7 +280397,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 175,
+          "mediumLb": 350,
+          "heavyLb": 525,
+          "dragLb": 2625,
+          "derived": {
+            "ruleStrength": 19,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "leopard": {
         "id": "leopard",
@@ -280251,7 +280503,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 115,
+          "mediumLb": 230,
+          "heavyLb": 345,
+          "dragLb": 1725,
+          "derived": {
+            "ruleStrength": 16,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bison": {
         "id": "bison",
@@ -280309,7 +280575,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 520,
+          "mediumLb": 1040,
+          "heavyLb": 1560,
+          "dragLb": 7800,
+          "derived": {
+            "ruleStrength": 22,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "lizard-monitor": {
         "id": "lizard-monitor",
@@ -280369,7 +280649,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 130,
+          "mediumLb": 260,
+          "heavyLb": 390,
+          "dragLb": 1950,
+          "derived": {
+            "ruleStrength": 17,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "boar": {
         "id": "boar",
@@ -280427,7 +280721,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 100,
+          "mediumLb": 200,
+          "heavyLb": 300,
+          "dragLb": 1500,
+          "derived": {
+            "ruleStrength": 15,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "shark-large": {
         "id": "shark-large",
@@ -280488,7 +280796,21 @@
           "line": 99
         },
         "defaultTrickIds": [],
-        "paladinMountRequiresApproval": true
+        "paladinMountRequiresApproval": true,
+        "carryingCapacity": {
+          "lightLb": 173,
+          "mediumLb": 347,
+          "heavyLb": 520,
+          "dragLb": 2600,
+          "derived": {
+            "ruleStrength": 17,
+            "sizeId": "large",
+            "limbClass": "biped",
+            "limbReason": "fins are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "cheetah": {
         "id": "cheetah",
@@ -280563,7 +280885,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 115,
+          "mediumLb": 230,
+          "heavyLb": 345,
+          "dragLb": 1725,
+          "derived": {
+            "ruleStrength": 16,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "snake-constrictor": {
         "id": "snake-constrictor",
@@ -280624,7 +280960,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 87,
+          "mediumLb": 173,
+          "heavyLb": 260,
+          "dragLb": 1300,
+          "derived": {
+            "ruleStrength": 17,
+            "sizeId": "medium",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "snake-viper-large": {
         "id": "snake-viper-large",
@@ -280685,7 +281035,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 67,
+          "mediumLb": 133,
+          "heavyLb": 200,
+          "dragLb": 1000,
+          "derived": {
+            "ruleStrength": 10,
+            "sizeId": "large",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "badger-dire": {
         "id": "badger-dire",
@@ -280760,7 +281124,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 88,
+          "mediumLb": 175,
+          "heavyLb": 263,
+          "dragLb": 1315,
+          "derived": {
+            "ruleStrength": 14,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "wolverine": {
         "id": "wolverine",
@@ -280835,7 +281213,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 88,
+          "mediumLb": 175,
+          "heavyLb": 263,
+          "dragLb": 1315,
+          "derived": {
+            "ruleStrength": 14,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bat-dire": {
         "id": "bat-dire",
@@ -280896,7 +281288,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 260,
+          "mediumLb": 520,
+          "heavyLb": 780,
+          "dragLb": 3900,
+          "derived": {
+            "ruleStrength": 17,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "wings + hind limbs = four motive limbs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bear-brown": {
         "id": "bear-brown",
@@ -280971,7 +281377,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1040,
+          "mediumLb": 2080,
+          "heavyLb": 3120,
+          "dragLb": 15600,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "wolf-dire": {
         "id": "wolf-dire",
@@ -281031,7 +281451,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 800,
+          "mediumLb": 1600,
+          "heavyLb": 2400,
+          "dragLb": 12000,
+          "derived": {
+            "ruleStrength": 25,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "wolverine-dire": {
         "id": "wolverine-dire",
@@ -281106,7 +281540,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 520,
+          "mediumLb": 1040,
+          "heavyLb": 1560,
+          "dragLb": 7800,
+          "derived": {
+            "ruleStrength": 22,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dinosaur-elasmosaurus": {
         "id": "dinosaur-elasmosaurus",
@@ -281167,7 +281615,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1840,
+          "mediumLb": 3680,
+          "heavyLb": 5520,
+          "dragLb": 27600,
+          "derived": {
+            "ruleStrength": 26,
+            "sizeId": "huge",
+            "limbClass": "quadruped",
+            "limbReason": "four flippers are four motive limbs (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "crocodile-giant": {
         "id": "crocodile-giant",
@@ -281241,7 +281703,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 2080,
+          "mediumLb": 4160,
+          "heavyLb": 6240,
+          "dragLb": 31200,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "huge",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "lion": {
         "id": "lion",
@@ -281333,7 +281809,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 460,
+          "mediumLb": 920,
+          "heavyLb": 1380,
+          "dragLb": 6900,
+          "derived": {
+            "ruleStrength": 21,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dinosaur-deinonychus": {
         "id": "dinosaur-deinonychus",
@@ -281424,7 +281914,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 117,
+          "mediumLb": 233,
+          "heavyLb": 350,
+          "dragLb": 1750,
+          "derived": {
+            "ruleStrength": 19,
+            "sizeId": "medium",
+            "limbClass": "biped",
+            "limbReason": "theropod biped — two motive limbs (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "rhinoceros": {
         "id": "rhinoceros",
@@ -281482,7 +281986,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 920,
+          "mediumLb": 1840,
+          "heavyLb": 2760,
+          "dragLb": 13800,
+          "derived": {
+            "ruleStrength": 26,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "ape-dire": {
         "id": "ape-dire",
@@ -281560,7 +282078,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 520,
+          "mediumLb": 1040,
+          "heavyLb": 1560,
+          "dragLb": 7800,
+          "derived": {
+            "ruleStrength": 22,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four motive limbs (arms + legs) satisfy the four-or-more rule",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "snake-viper-huge": {
         "id": "snake-viper-huge",
@@ -281621,7 +282153,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 307,
+          "mediumLb": 613,
+          "heavyLb": 920,
+          "dragLb": 4600,
+          "derived": {
+            "ruleStrength": 16,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "boar-dire": {
         "id": "boar-dire",
@@ -281679,7 +282225,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1040,
+          "mediumLb": 2080,
+          "heavyLb": 3120,
+          "dragLb": 15600,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "tiger": {
         "id": "tiger",
@@ -281771,7 +282331,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 600,
+          "mediumLb": 1200,
+          "heavyLb": 1800,
+          "dragLb": 9000,
+          "derived": {
+            "ruleStrength": 23,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bear-polar": {
         "id": "bear-polar",
@@ -281846,7 +282420,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1040,
+          "mediumLb": 2080,
+          "heavyLb": 3120,
+          "dragLb": 15600,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "shark-huge": {
         "id": "shark-huge",
@@ -281908,7 +282496,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 613,
+          "mediumLb": 1227,
+          "heavyLb": 1840,
+          "dragLb": 9200,
+          "derived": {
+            "ruleStrength": 21,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "fins are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "lion-dire": {
         "id": "lion-dire",
@@ -282000,7 +282602,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 800,
+          "mediumLb": 1600,
+          "heavyLb": 2400,
+          "dragLb": 12000,
+          "derived": {
+            "ruleStrength": 25,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "snake-giant-constrictor": {
         "id": "snake-giant-constrictor",
@@ -282063,7 +282679,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1067,
+          "mediumLb": 2133,
+          "heavyLb": 3200,
+          "dragLb": 16000,
+          "derived": {
+            "ruleStrength": 25,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "no limbs — the biped table applies",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dinosaur-megaraptor": {
         "id": "dinosaur-megaraptor",
@@ -282154,7 +282784,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 307,
+          "mediumLb": 613,
+          "heavyLb": 920,
+          "dragLb": 4600,
+          "derived": {
+            "ruleStrength": 21,
+            "sizeId": "large",
+            "limbClass": "biped",
+            "limbReason": "theropod biped — two motive limbs (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "whale-orca": {
         "id": "whale-orca",
@@ -282216,7 +282860,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1387,
+          "mediumLb": 2773,
+          "heavyLb": 4160,
+          "dragLb": 20800,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "fins and flukes are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "bear-dire": {
         "id": "bear-dire",
@@ -282291,7 +282949,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1840,
+          "mediumLb": 3680,
+          "heavyLb": 5520,
+          "dragLb": 27600,
+          "derived": {
+            "ruleStrength": 31,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "octopus-giant": {
         "id": "octopus-giant",
@@ -282367,7 +283039,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 400,
+          "mediumLb": 800,
+          "heavyLb": 1200,
+          "dragLb": 6000,
+          "derived": {
+            "ruleStrength": 20,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "eight motive arms satisfy the four-or-more rule (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "elephant": {
         "id": "elephant",
@@ -282453,7 +283139,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 3200,
+          "mediumLb": 6400,
+          "heavyLb": 9600,
+          "dragLb": 48000,
+          "derived": {
+            "ruleStrength": 30,
+            "sizeId": "huge",
+            "limbClass": "quadruped",
+            "limbReason": "four legs; Str 30 exercises the Tremendous Strength rule",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "shark-dire": {
         "id": "shark-dire",
@@ -282515,7 +283215,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 800,
+          "mediumLb": 1600,
+          "heavyLb": 2400,
+          "dragLb": 12000,
+          "derived": {
+            "ruleStrength": 23,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "fins are not motive limbs for load purposes (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dinosaur-triceratops": {
         "id": "dinosaur-triceratops",
@@ -282573,7 +283287,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 3200,
+          "mediumLb": 6400,
+          "heavyLb": 9600,
+          "dragLb": 48000,
+          "derived": {
+            "ruleStrength": 30,
+            "sizeId": "huge",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "tiger-dire": {
         "id": "tiger-dire",
@@ -282665,7 +283393,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1040,
+          "mediumLb": 2080,
+          "heavyLb": 3120,
+          "dragLb": 15600,
+          "derived": {
+            "ruleStrength": 27,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "dinosaur-tyrannosaurus": {
         "id": "dinosaur-tyrannosaurus",
@@ -282726,7 +283468,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1600,
+          "mediumLb": 3200,
+          "heavyLb": 4800,
+          "dragLb": 24000,
+          "derived": {
+            "ruleStrength": 28,
+            "sizeId": "huge",
+            "limbClass": "biped",
+            "limbReason": "theropod biped — two motive limbs (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "squid-giant": {
         "id": "squid-giant",
@@ -282802,7 +283558,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 1840,
+          "mediumLb": 3680,
+          "heavyLb": 5520,
+          "dragLb": 27600,
+          "derived": {
+            "ruleStrength": 26,
+            "sizeId": "huge",
+            "limbClass": "quadruped",
+            "limbReason": "eight motive arms + two tentacles satisfy the four-or-more rule (judgment call)",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "donkey": {
         "id": "donkey",
@@ -283884,7 +284654,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 200,
+          "mediumLb": 400,
+          "heavyLb": 600,
+          "dragLb": 3000,
+          "derived": {
+            "ruleStrength": 15,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "eight legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "unicorn": {
         "id": "unicorn",
@@ -283954,7 +284738,21 @@
           "line": 124
         },
         "defaultTrickIds": [],
-        "paladinMountRequiresApproval": true
+        "paladinMountRequiresApproval": true,
+        "carryingCapacity": {
+          "lightLb": 400,
+          "mediumLb": 800,
+          "heavyLb": 1200,
+          "dragLb": 6000,
+          "derived": {
+            "ruleStrength": 20,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "horse-form — four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "celestial-charger": {
         "id": "celestial-charger",
@@ -284028,7 +284826,21 @@
           "line": 38
         },
         "defaultTrickIds": [],
-        "paladinMountRequiresApproval": true
+        "paladinMountRequiresApproval": true,
+        "carryingCapacity": {
+          "lightLb": 700,
+          "mediumLb": 1400,
+          "heavyLb": 2100,
+          "dragLb": 10500,
+          "derived": {
+            "ruleStrength": 24,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "horse-form celestial mount (heavy warhorse shape) — four legs",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       }
     },
     "sharedCreatureOptionsById": {
@@ -286209,7 +287021,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 300,
+          "mediumLb": 600,
+          "heavyLb": 900,
+          "dragLb": 4500,
+          "derived": {
+            "ruleStrength": 18,
+            "sizeId": "large",
+            "limbClass": "quadruped",
+            "limbReason": "wolf-form quadruped",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       },
       "worg": {
         "id": "worg",
@@ -286282,7 +287108,21 @@
         },
         "defaultTrickIds": [],
         "paladinMountRequiresApproval": true,
-        "paladinMountAdvancementNeedsReview": true
+        "paladinMountAdvancementNeedsReview": true,
+        "carryingCapacity": {
+          "lightLb": 130,
+          "mediumLb": 260,
+          "heavyLb": 390,
+          "dragLb": 1950,
+          "derived": {
+            "ruleStrength": 17,
+            "sizeId": "medium",
+            "limbClass": "quadruped",
+            "limbReason": "wolf-form quadruped",
+            "convention": "heavy = Table heavy x quadruped-or-biped size multiplier; light = heavy/3 and medium = 2*heavy/3, rounded half-up (official rows are the table thirds, e.g. Str 15 -> 200 gives 66-67/133-134; max-based thirds reproduce every official row); drag = 5 x heavy",
+            "reference": "SRD Table: Carrying Capacity; Bigger and Smaller Creatures; Tremendous Strength"
+          }
+        }
       }
     },
     "summonTemplatesById": {
@@ -405914,6 +406754,16 @@
         "corePath": "/companions/creaturesById/badger/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/badger/roleFlagsSource/file"
       },
+      "companions.creaturesById/badger/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/badger/carryingCapacity"
+      },
+      "companions.creaturesById/badger/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/badger/carryingCapacity/derived"
+      },
       "companions.creaturesById/camel": {
         "title": "Camel",
         "kind": "reference",
@@ -405935,6 +406785,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/camel/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/camel/roleFlagsSource/file"
+      },
+      "companions.creaturesById/camel/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/camel/carryingCapacity"
+      },
+      "companions.creaturesById/camel/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/camel/carryingCapacity/derived"
       },
       "companions.creaturesById/rat-dire": {
         "title": "Rat, Dire",
@@ -405958,6 +406818,16 @@
         "corePath": "/companions/creaturesById/rat-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/rat-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/rat-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/rat-dire/carryingCapacity"
+      },
+      "companions.creaturesById/rat-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/rat-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/dog": {
         "title": "Dog",
         "kind": "reference",
@@ -405979,6 +406849,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/dog/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dog/roleFlagsSource/file"
+      },
+      "companions.creaturesById/dog/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dog/carryingCapacity"
+      },
+      "companions.creaturesById/dog/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dog/carryingCapacity/derived"
       },
       "companions.creaturesById/dog-riding": {
         "title": "Dog, Riding",
@@ -406002,6 +406882,16 @@
         "corePath": "/companions/creaturesById/dog-riding/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dog-riding/roleFlagsSource/file"
       },
+      "companions.creaturesById/dog-riding/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dog-riding/carryingCapacity"
+      },
+      "companions.creaturesById/dog-riding/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dog-riding/carryingCapacity/derived"
+      },
       "companions.creaturesById/eagle": {
         "title": "Eagle",
         "kind": "reference",
@@ -406024,6 +406914,16 @@
         "corePath": "/companions/creaturesById/eagle/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/eagle/roleFlagsSource/file"
       },
+      "companions.creaturesById/eagle/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/eagle/carryingCapacity"
+      },
+      "companions.creaturesById/eagle/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/eagle/carryingCapacity/derived"
+      },
       "companions.creaturesById/hawk": {
         "title": "Hawk",
         "kind": "reference",
@@ -406045,6 +406945,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/hawk/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/hawk/roleFlagsSource/file"
+      },
+      "companions.creaturesById/hawk/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/hawk/carryingCapacity"
+      },
+      "companions.creaturesById/hawk/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/hawk/carryingCapacity/derived"
       },
       "companions.creaturesById/horse-light": {
         "title": "Horse, Light",
@@ -406146,6 +407056,16 @@
         "corePath": "/companions/creaturesById/owl/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/owl/roleFlagsSource/file"
       },
+      "companions.creaturesById/owl/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/owl/carryingCapacity"
+      },
+      "companions.creaturesById/owl/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/owl/carryingCapacity/derived"
+      },
       "companions.creaturesById/pony": {
         "title": "Pony",
         "kind": "reference",
@@ -406207,6 +407127,16 @@
         "corePath": "/companions/creaturesById/snake-viper-small/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-viper-small/roleFlagsSource/file"
       },
+      "companions.creaturesById/snake-viper-small/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-small/carryingCapacity"
+      },
+      "companions.creaturesById/snake-viper-small/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-small/carryingCapacity/derived"
+      },
       "companions.creaturesById/snake-viper-medium": {
         "title": "Snake, Viper Medium",
         "kind": "reference",
@@ -406228,6 +407158,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/snake-viper-medium/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-viper-medium/roleFlagsSource/file"
+      },
+      "companions.creaturesById/snake-viper-medium/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-medium/carryingCapacity"
+      },
+      "companions.creaturesById/snake-viper-medium/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-medium/carryingCapacity/derived"
       },
       "companions.creaturesById/wolf": {
         "title": "Wolf",
@@ -406251,6 +407191,16 @@
         "corePath": "/companions/creaturesById/wolf/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/wolf/roleFlagsSource/file"
       },
+      "companions.creaturesById/wolf/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolf/carryingCapacity"
+      },
+      "companions.creaturesById/wolf/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolf/carryingCapacity/derived"
+      },
       "companions.creaturesById/crocodile": {
         "title": "Crocodile",
         "kind": "reference",
@@ -406272,6 +407222,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/crocodile/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/crocodile/roleFlagsSource/file"
+      },
+      "companions.creaturesById/crocodile/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/crocodile/carryingCapacity"
+      },
+      "companions.creaturesById/crocodile/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/crocodile/carryingCapacity/derived"
       },
       "companions.creaturesById/porpoise": {
         "title": "Porpoise",
@@ -406295,6 +407255,16 @@
         "corePath": "/companions/creaturesById/porpoise/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/porpoise/roleFlagsSource/file"
       },
+      "companions.creaturesById/porpoise/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/porpoise/carryingCapacity"
+      },
+      "companions.creaturesById/porpoise/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/porpoise/carryingCapacity/derived"
+      },
       "companions.creaturesById/shark-medium": {
         "title": "Shark, Medium",
         "kind": "reference",
@@ -406316,6 +407286,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/shark-medium/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/shark-medium/roleFlagsSource/file"
+      },
+      "companions.creaturesById/shark-medium/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-medium/carryingCapacity"
+      },
+      "companions.creaturesById/shark-medium/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-medium/carryingCapacity/derived"
       },
       "companions.creaturesById/squid": {
         "title": "Squid",
@@ -406339,6 +407319,16 @@
         "corePath": "/companions/creaturesById/squid/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/squid/roleFlagsSource/file"
       },
+      "companions.creaturesById/squid/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/squid/carryingCapacity"
+      },
+      "companions.creaturesById/squid/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/squid/carryingCapacity/derived"
+      },
       "companions.creaturesById/ape": {
         "title": "Ape",
         "kind": "reference",
@@ -406360,6 +407350,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/ape/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/ape/roleFlagsSource/file"
+      },
+      "companions.creaturesById/ape/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/ape/carryingCapacity"
+      },
+      "companions.creaturesById/ape/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/ape/carryingCapacity/derived"
       },
       "companions.creaturesById/weasel-dire": {
         "title": "Weasel, Dire",
@@ -406383,6 +407383,16 @@
         "corePath": "/companions/creaturesById/weasel-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/weasel-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/weasel-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/weasel-dire/carryingCapacity"
+      },
+      "companions.creaturesById/weasel-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/weasel-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/bear-black": {
         "title": "Bear, Black",
         "kind": "reference",
@@ -406404,6 +407414,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/bear-black/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bear-black/roleFlagsSource/file"
+      },
+      "companions.creaturesById/bear-black/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-black/carryingCapacity"
+      },
+      "companions.creaturesById/bear-black/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-black/carryingCapacity/derived"
       },
       "companions.creaturesById/leopard": {
         "title": "Leopard",
@@ -406427,6 +407447,16 @@
         "corePath": "/companions/creaturesById/leopard/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/leopard/roleFlagsSource/file"
       },
+      "companions.creaturesById/leopard/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/leopard/carryingCapacity"
+      },
+      "companions.creaturesById/leopard/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/leopard/carryingCapacity/derived"
+      },
       "companions.creaturesById/bison": {
         "title": "Bison",
         "kind": "reference",
@@ -406448,6 +407478,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/bison/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bison/roleFlagsSource/file"
+      },
+      "companions.creaturesById/bison/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bison/carryingCapacity"
+      },
+      "companions.creaturesById/bison/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bison/carryingCapacity/derived"
       },
       "companions.creaturesById/lizard-monitor": {
         "title": "Lizard, Monitor",
@@ -406471,6 +407511,16 @@
         "corePath": "/companions/creaturesById/lizard-monitor/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/lizard-monitor/roleFlagsSource/file"
       },
+      "companions.creaturesById/lizard-monitor/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lizard-monitor/carryingCapacity"
+      },
+      "companions.creaturesById/lizard-monitor/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lizard-monitor/carryingCapacity/derived"
+      },
       "companions.creaturesById/boar": {
         "title": "Boar",
         "kind": "reference",
@@ -406492,6 +407542,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/boar/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/boar/roleFlagsSource/file"
+      },
+      "companions.creaturesById/boar/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/boar/carryingCapacity"
+      },
+      "companions.creaturesById/boar/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/boar/carryingCapacity/derived"
       },
       "companions.creaturesById/shark-large": {
         "title": "Shark, Large",
@@ -406515,6 +407575,16 @@
         "corePath": "/companions/creaturesById/shark-large/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/shark-large/roleFlagsSource/file"
       },
+      "companions.creaturesById/shark-large/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-large/carryingCapacity"
+      },
+      "companions.creaturesById/shark-large/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-large/carryingCapacity/derived"
+      },
       "companions.creaturesById/cheetah": {
         "title": "Cheetah",
         "kind": "reference",
@@ -406536,6 +407606,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/cheetah/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/cheetah/roleFlagsSource/file"
+      },
+      "companions.creaturesById/cheetah/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/cheetah/carryingCapacity"
+      },
+      "companions.creaturesById/cheetah/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/cheetah/carryingCapacity/derived"
       },
       "companions.creaturesById/snake-constrictor": {
         "title": "Snake, Constrictor",
@@ -406559,6 +407639,16 @@
         "corePath": "/companions/creaturesById/snake-constrictor/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-constrictor/roleFlagsSource/file"
       },
+      "companions.creaturesById/snake-constrictor/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-constrictor/carryingCapacity"
+      },
+      "companions.creaturesById/snake-constrictor/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-constrictor/carryingCapacity/derived"
+      },
       "companions.creaturesById/snake-viper-large": {
         "title": "Snake, Viper Large",
         "kind": "reference",
@@ -406580,6 +407670,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/snake-viper-large/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-viper-large/roleFlagsSource/file"
+      },
+      "companions.creaturesById/snake-viper-large/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-large/carryingCapacity"
+      },
+      "companions.creaturesById/snake-viper-large/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-large/carryingCapacity/derived"
       },
       "companions.creaturesById/badger-dire": {
         "title": "Badger, Dire",
@@ -406603,6 +407703,16 @@
         "corePath": "/companions/creaturesById/badger-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/badger-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/badger-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/badger-dire/carryingCapacity"
+      },
+      "companions.creaturesById/badger-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/badger-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/wolverine": {
         "title": "Wolverine",
         "kind": "reference",
@@ -406624,6 +407734,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/wolverine/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/wolverine/roleFlagsSource/file"
+      },
+      "companions.creaturesById/wolverine/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolverine/carryingCapacity"
+      },
+      "companions.creaturesById/wolverine/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolverine/carryingCapacity/derived"
       },
       "companions.creaturesById/bat-dire": {
         "title": "Bat, Dire",
@@ -406647,6 +407767,16 @@
         "corePath": "/companions/creaturesById/bat-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bat-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/bat-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bat-dire/carryingCapacity"
+      },
+      "companions.creaturesById/bat-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bat-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/bear-brown": {
         "title": "Bear, Brown",
         "kind": "reference",
@@ -406668,6 +407798,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/bear-brown/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bear-brown/roleFlagsSource/file"
+      },
+      "companions.creaturesById/bear-brown/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-brown/carryingCapacity"
+      },
+      "companions.creaturesById/bear-brown/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-brown/carryingCapacity/derived"
       },
       "companions.creaturesById/wolf-dire": {
         "title": "Wolf, Dire",
@@ -406691,6 +407831,16 @@
         "corePath": "/companions/creaturesById/wolf-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/wolf-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/wolf-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolf-dire/carryingCapacity"
+      },
+      "companions.creaturesById/wolf-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolf-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/wolverine-dire": {
         "title": "Wolverine, Dire",
         "kind": "reference",
@@ -406712,6 +407862,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/wolverine-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/wolverine-dire/roleFlagsSource/file"
+      },
+      "companions.creaturesById/wolverine-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolverine-dire/carryingCapacity"
+      },
+      "companions.creaturesById/wolverine-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/wolverine-dire/carryingCapacity/derived"
       },
       "companions.creaturesById/dinosaur-elasmosaurus": {
         "title": "Dinosaur, Elasmosaurus",
@@ -406735,6 +407895,16 @@
         "corePath": "/companions/creaturesById/dinosaur-elasmosaurus/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dinosaur-elasmosaurus/roleFlagsSource/file"
       },
+      "companions.creaturesById/dinosaur-elasmosaurus/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-elasmosaurus/carryingCapacity"
+      },
+      "companions.creaturesById/dinosaur-elasmosaurus/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-elasmosaurus/carryingCapacity/derived"
+      },
       "companions.creaturesById/crocodile-giant": {
         "title": "Crocodile, Giant",
         "kind": "reference",
@@ -406756,6 +407926,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/crocodile-giant/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/crocodile-giant/roleFlagsSource/file"
+      },
+      "companions.creaturesById/crocodile-giant/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/crocodile-giant/carryingCapacity"
+      },
+      "companions.creaturesById/crocodile-giant/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/crocodile-giant/carryingCapacity/derived"
       },
       "companions.creaturesById/lion": {
         "title": "Lion",
@@ -406779,6 +407959,16 @@
         "corePath": "/companions/creaturesById/lion/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/lion/roleFlagsSource/file"
       },
+      "companions.creaturesById/lion/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lion/carryingCapacity"
+      },
+      "companions.creaturesById/lion/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lion/carryingCapacity/derived"
+      },
       "companions.creaturesById/dinosaur-deinonychus": {
         "title": "Dinosaur, Deinonychus",
         "kind": "reference",
@@ -406800,6 +407990,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/dinosaur-deinonychus/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dinosaur-deinonychus/roleFlagsSource/file"
+      },
+      "companions.creaturesById/dinosaur-deinonychus/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-deinonychus/carryingCapacity"
+      },
+      "companions.creaturesById/dinosaur-deinonychus/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-deinonychus/carryingCapacity/derived"
       },
       "companions.creaturesById/rhinoceros": {
         "title": "Rhinoceros",
@@ -406823,6 +408023,16 @@
         "corePath": "/companions/creaturesById/rhinoceros/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/rhinoceros/roleFlagsSource/file"
       },
+      "companions.creaturesById/rhinoceros/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/rhinoceros/carryingCapacity"
+      },
+      "companions.creaturesById/rhinoceros/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/rhinoceros/carryingCapacity/derived"
+      },
       "companions.creaturesById/ape-dire": {
         "title": "Ape, Dire",
         "kind": "reference",
@@ -406844,6 +408054,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/ape-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/ape-dire/roleFlagsSource/file"
+      },
+      "companions.creaturesById/ape-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/ape-dire/carryingCapacity"
+      },
+      "companions.creaturesById/ape-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/ape-dire/carryingCapacity/derived"
       },
       "companions.creaturesById/snake-viper-huge": {
         "title": "Snake, Viper Huge",
@@ -406867,6 +408087,16 @@
         "corePath": "/companions/creaturesById/snake-viper-huge/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-viper-huge/roleFlagsSource/file"
       },
+      "companions.creaturesById/snake-viper-huge/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-huge/carryingCapacity"
+      },
+      "companions.creaturesById/snake-viper-huge/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-viper-huge/carryingCapacity/derived"
+      },
       "companions.creaturesById/boar-dire": {
         "title": "Boar, Dire",
         "kind": "reference",
@@ -406888,6 +408118,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/boar-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/boar-dire/roleFlagsSource/file"
+      },
+      "companions.creaturesById/boar-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/boar-dire/carryingCapacity"
+      },
+      "companions.creaturesById/boar-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/boar-dire/carryingCapacity/derived"
       },
       "companions.creaturesById/tiger": {
         "title": "Tiger",
@@ -406911,6 +408151,16 @@
         "corePath": "/companions/creaturesById/tiger/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/tiger/roleFlagsSource/file"
       },
+      "companions.creaturesById/tiger/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/tiger/carryingCapacity"
+      },
+      "companions.creaturesById/tiger/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/tiger/carryingCapacity/derived"
+      },
       "companions.creaturesById/bear-polar": {
         "title": "Bear, Polar",
         "kind": "reference",
@@ -406932,6 +408182,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/bear-polar/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bear-polar/roleFlagsSource/file"
+      },
+      "companions.creaturesById/bear-polar/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-polar/carryingCapacity"
+      },
+      "companions.creaturesById/bear-polar/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-polar/carryingCapacity/derived"
       },
       "companions.creaturesById/shark-huge": {
         "title": "Shark, Huge",
@@ -406955,6 +408215,16 @@
         "corePath": "/companions/creaturesById/shark-huge/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/shark-huge/roleFlagsSource/file"
       },
+      "companions.creaturesById/shark-huge/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-huge/carryingCapacity"
+      },
+      "companions.creaturesById/shark-huge/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-huge/carryingCapacity/derived"
+      },
       "companions.creaturesById/lion-dire": {
         "title": "Lion, Dire",
         "kind": "reference",
@@ -406976,6 +408246,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/lion-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/lion-dire/roleFlagsSource/file"
+      },
+      "companions.creaturesById/lion-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lion-dire/carryingCapacity"
+      },
+      "companions.creaturesById/lion-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/lion-dire/carryingCapacity/derived"
       },
       "companions.creaturesById/snake-giant-constrictor": {
         "title": "Snake, Giant Constrictor",
@@ -406999,6 +408279,16 @@
         "corePath": "/companions/creaturesById/snake-giant-constrictor/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/snake-giant-constrictor/roleFlagsSource/file"
       },
+      "companions.creaturesById/snake-giant-constrictor/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-giant-constrictor/carryingCapacity"
+      },
+      "companions.creaturesById/snake-giant-constrictor/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/snake-giant-constrictor/carryingCapacity/derived"
+      },
       "companions.creaturesById/dinosaur-megaraptor": {
         "title": "Dinosaur, Megaraptor",
         "kind": "reference",
@@ -407020,6 +408310,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/dinosaur-megaraptor/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dinosaur-megaraptor/roleFlagsSource/file"
+      },
+      "companions.creaturesById/dinosaur-megaraptor/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-megaraptor/carryingCapacity"
+      },
+      "companions.creaturesById/dinosaur-megaraptor/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-megaraptor/carryingCapacity/derived"
       },
       "companions.creaturesById/whale-orca": {
         "title": "Whale, Orca",
@@ -407043,6 +408343,16 @@
         "corePath": "/companions/creaturesById/whale-orca/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/whale-orca/roleFlagsSource/file"
       },
+      "companions.creaturesById/whale-orca/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/whale-orca/carryingCapacity"
+      },
+      "companions.creaturesById/whale-orca/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/whale-orca/carryingCapacity/derived"
+      },
       "companions.creaturesById/bear-dire": {
         "title": "Bear, Dire",
         "kind": "reference",
@@ -407064,6 +408374,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/bear-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/bear-dire/roleFlagsSource/file"
+      },
+      "companions.creaturesById/bear-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-dire/carryingCapacity"
+      },
+      "companions.creaturesById/bear-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/bear-dire/carryingCapacity/derived"
       },
       "companions.creaturesById/octopus-giant": {
         "title": "Octopus, Giant",
@@ -407087,6 +408407,16 @@
         "corePath": "/companions/creaturesById/octopus-giant/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/octopus-giant/roleFlagsSource/file"
       },
+      "companions.creaturesById/octopus-giant/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/octopus-giant/carryingCapacity"
+      },
+      "companions.creaturesById/octopus-giant/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/octopus-giant/carryingCapacity/derived"
+      },
       "companions.creaturesById/elephant": {
         "title": "Elephant",
         "kind": "reference",
@@ -407108,6 +408438,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/elephant/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/elephant/roleFlagsSource/file"
+      },
+      "companions.creaturesById/elephant/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/elephant/carryingCapacity"
+      },
+      "companions.creaturesById/elephant/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/elephant/carryingCapacity/derived"
       },
       "companions.creaturesById/shark-dire": {
         "title": "Shark, Dire",
@@ -407131,6 +408471,16 @@
         "corePath": "/companions/creaturesById/shark-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/shark-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/shark-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-dire/carryingCapacity"
+      },
+      "companions.creaturesById/shark-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/shark-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/dinosaur-triceratops": {
         "title": "Dinosaur, Triceratops",
         "kind": "reference",
@@ -407152,6 +408502,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/dinosaur-triceratops/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dinosaur-triceratops/roleFlagsSource/file"
+      },
+      "companions.creaturesById/dinosaur-triceratops/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-triceratops/carryingCapacity"
+      },
+      "companions.creaturesById/dinosaur-triceratops/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-triceratops/carryingCapacity/derived"
       },
       "companions.creaturesById/tiger-dire": {
         "title": "Tiger, Dire",
@@ -407175,6 +408535,16 @@
         "corePath": "/companions/creaturesById/tiger-dire/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/tiger-dire/roleFlagsSource/file"
       },
+      "companions.creaturesById/tiger-dire/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/tiger-dire/carryingCapacity"
+      },
+      "companions.creaturesById/tiger-dire/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/tiger-dire/carryingCapacity/derived"
+      },
       "companions.creaturesById/dinosaur-tyrannosaurus": {
         "title": "Dinosaur, Tyrannosaurus",
         "kind": "reference",
@@ -407197,6 +408567,16 @@
         "corePath": "/companions/creaturesById/dinosaur-tyrannosaurus/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/dinosaur-tyrannosaurus/roleFlagsSource/file"
       },
+      "companions.creaturesById/dinosaur-tyrannosaurus/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-tyrannosaurus/carryingCapacity"
+      },
+      "companions.creaturesById/dinosaur-tyrannosaurus/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/dinosaur-tyrannosaurus/carryingCapacity/derived"
+      },
       "companions.creaturesById/squid-giant": {
         "title": "Squid, Giant",
         "kind": "reference",
@@ -407218,6 +408598,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/squid-giant/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/squid-giant/roleFlagsSource/file"
+      },
+      "companions.creaturesById/squid-giant/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/squid-giant/carryingCapacity"
+      },
+      "companions.creaturesById/squid-giant/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/squid-giant/carryingCapacity/derived"
       },
       "companions.creaturesById/donkey": {
         "title": "Donkey",
@@ -407685,6 +409075,16 @@
         "corePath": "/companions/creaturesById/monstrous-spider-large/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/monstrous-spider-large/roleFlagsSource/file"
       },
+      "companions.creaturesById/monstrous-spider-large/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/monstrous-spider-large/carryingCapacity"
+      },
+      "companions.creaturesById/monstrous-spider-large/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/monstrous-spider-large/carryingCapacity/derived"
+      },
       "companions.creaturesById/unicorn": {
         "title": "Unicorn",
         "kind": "reference",
@@ -407712,6 +409112,16 @@
         "corePath": "/companions/creaturesById/unicorn/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/unicorn/roleFlagsSource/file"
       },
+      "companions.creaturesById/unicorn/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/carryingCapacity"
+      },
+      "companions.creaturesById/unicorn/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/unicorn/carryingCapacity/derived"
+      },
       "companions.creaturesById/celestial-charger": {
         "title": "Celestial Charger",
         "kind": "reference",
@@ -407738,6 +409148,16 @@
         "kind": "reference",
         "corePath": "/companions/creaturesById/celestial-charger/roleFlagsSource",
         "sourcePath": "/companions/creaturesById/celestial-charger/roleFlagsSource/file"
+      },
+      "companions.creaturesById/celestial-charger/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/carryingCapacity"
+      },
+      "companions.creaturesById/celestial-charger/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/creaturesById/celestial-charger/carryingCapacity/derived"
       },
       "companions.sharedCreatureOptionsById": {
         "title": "Companions.shared creature options by id",
@@ -408799,6 +410219,16 @@
         "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/roleFlagsSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/winter-wolf/roleFlagsSource/file"
       },
+      "companions.improvedFamiliarOptionsById/winter-wolf/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/carryingCapacity"
+      },
+      "companions.improvedFamiliarOptionsById/winter-wolf/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/winter-wolf/carryingCapacity/derived"
+      },
       "companions.improvedFamiliarOptionsById/worg": {
         "title": "Worg",
         "kind": "reference",
@@ -408831,6 +410261,16 @@
         "kind": "reference",
         "corePath": "/companions/improvedFamiliarOptionsById/worg/roleFlagsSource",
         "sourcePath": "/companions/improvedFamiliarOptionsById/worg/roleFlagsSource/file"
+      },
+      "companions.improvedFamiliarOptionsById/worg/carryingCapacity": {
+        "title": "Carrying capacity",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/worg/carryingCapacity"
+      },
+      "companions.improvedFamiliarOptionsById/worg/carryingCapacity/derived": {
+        "title": "Derived",
+        "kind": "reference",
+        "corePath": "/companions/improvedFamiliarOptionsById/worg/carryingCapacity/derived"
       },
       "companions.summonTemplatesById": {
         "title": "Companions.summon templates by id",

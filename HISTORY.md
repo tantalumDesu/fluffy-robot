@@ -711,3 +711,34 @@ until the DM states a load) plus the three barding size gaps. `tools/test_mount_
 of it in 17 tests: the committed batch's coherence, the census's fail-closed behavior under
 corrupted records, the roles-row approval semantics, the training policy, the ox's recorded absence,
 and the warpony's mirror alias. Suite 1248 OK.
+
+## Carrying-capacity derivation: the custody gaps closed from Strength (2026-12-05)
+
+The mount audit's 60 fail-closed capacity gaps (mount-flagged creatures whose sources print no
+carrying-capacity prose, so saddlebags stayed empty) asked one question: can capacity be
+extrapolated from Strength? The SRD answer is fully specified — Table: Carrying Capacity, the
+biped/quadruped size multipliers ("any creature with four or more motive limbs can carry a load as a
+quadruped"), and Tremendous Strength above 29 — and it validates: every official printed capacity
+line that follows the rules derives exactly from the entry's own Strength and size (donkey 50/150 at
+Str 10 Medium x1-1/2; griffon, hippogriff, pegasus, giant eagle, giant owl, and nightmare 300/900 at
+Str 18 Large x3, proving wings are motive limbs; ox 400/1200; howler 460/1380 at Str 21 via the
+tremendous-strength row family), and drag is exactly five times heavy everywhere it prints. The
+official exceptions are recorded rather than copied: the heavy and light horse stat blocks are Str
+16 and 14 but print the Str-15 and Str-13 rows, the spider eater and cauchemar use biped
+multipliers, and the chimera/dragonne thirds sit one pound low.
+
+`tools/carrying_capacity.py` now types a derived `carryingCapacity` for every mount-flagged creature
+without prose — 60 records across `creaturesById` and the standalone improved-familiar options, each
+carrying its rule Strength, size, limb class, and judgment-call reason (45 quadrupeds including
+spiders, cephalopods, winged fliers, and the horse-form unicorn and celestial charger; 15 bipeds:
+theropods, snakes, finned swimmers). The bake asserts the module's heavy table and multipliers equal
+the sourced RULES.txt table and size categories before typing, fails closed on limb-class drift in
+either direction, and the mount audit re-derives every typed record (contradiction on mismatch, the
+two horse prose quirks recorded as gaps). Custody resolves everywhere: the "carrying capacity
+estimated from size and Strength" summoned-mount review note is retired because the capacity is
+typed, and the four-creature body-plan note now names the typed limb class. Audit state: zero
+contradictions, five recorded gaps (two horse prose quirks, three barding size gaps). New
+`tools/test_carrying_capacity.py` (10 tests) pins the table, the tremendous-strength rule, the
+official corpus, the half-up thirds convention, the judgment calls, and re-derivation of all 60
+baked records; the audit's capacity-custody suite gained the fail- closed corruption tests. Suite
+1269 OK.

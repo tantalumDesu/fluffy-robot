@@ -152,7 +152,11 @@ class MountedTest(unittest.TestCase):
         self.assertEqual(sheet['mountProfile']['suitability'], 'needs-review')
         self.assertEqual(sheet['mountProfile']['saddleFamily'], 'exotic')
         self.assertIsNone(sheet['training']['purposeId'])
-        self.assertIsNone(sheet['carryingCapacity'])
+        # Typed from the SRD derivation (engine extra): eight legs = quadruped.
+        self.assertEqual((sheet['carryingCapacity']['lightLb'], sheet['carryingCapacity']['mediumLb'],
+                          sheet['carryingCapacity']['heavyLb'], sheet['carryingCapacity']['dragLb']),
+                         (200, 400, 600, 3000))
+        self.assertEqual(sheet['carryingCapacity']['derived']['limbClass'], 'quadruped')
         self.assertEqual(sheet['climbSpeedFt'], 20)
         projected = project_mount(self.core, base, creature_sheet=sheet, rider_size_id='medium', rider_weight_lb=140)
         self.assertEqual(projected['mountedClimbing']['stayMountedRideDc'], 5)

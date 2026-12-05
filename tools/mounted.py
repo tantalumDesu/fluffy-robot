@@ -129,7 +129,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     base_str = definition['abilityScores']['str']
     strength = sheet.get('abilityScores', {}).get('str', base_str)
     if not locomotion and definition['id'].endswith(('snake-giant-constrictor', 'monstrous-spider-large', 'giant-wasp', 'shark-large')):
-        review.append('Confirm carrying-capacity body plan; default estimate is provisional')
+        review.append('Confirm carrying-capacity body plan; the typed capacity assumes the default limb class')
     limits = carrying_limits(core, strength, size, locomotion or profile.get('locomotion', 'quadruped'),
                              explicit=definition.get('carryingCapacity') if strength == base_str and size == definition.get('sizeId') else None)
     if acquisitionMode == 'summoned' and definition.get('carryingCapacity') is None:

@@ -2610,3 +2610,36 @@ recorded `SRD_ABSENT`). Recorded gaps, 63 at audit time: 60 mount-flagged creatu
 print no carrying-capacity prose (custody keeps their saddlebags empty until the DM states a load)
 and the three barding size gaps (small, tiny, huge — the equipment table prices Medium and Large
 armor only).
+
+#### The carrying-capacity derivation closes the custody gaps (2026-12-05)
+
+The SRD fully specifies carrying capacity from a creature's own numbers: Table: Carrying Capacity
+(Strength 1-29, heavy column authoritative), size multipliers with a separate quadruped set (Medium
+x1-1/2, Large x3, Huge x6 — "any creature with four or more motive limbs can carry a load as a
+quadruped"), and the Tremendous Strength rule above 29 (same ones-digit row x4 per ten points).
+Validated against every capacity line the SRD mirror prints: the equids, camel, riding dog, ox, and
+the Large Str-18 fliers (griffon, hippogriff, pegasus, giant eagle, giant owl, nightmare — wings are
+motive limbs) derive exactly under max-based thirds (light = heavy/3, medium = 2/3, rounded
+half-up), and drag is exactly five times heavy on every entry that prints it. The official data
+deviates from its own rules in recorded places: the heavy and light horse entries are Str 16 and 14
+but print the Str-15 and Str-13 rows (the transcribed prose stands, recorded as prose-vs-rules
+quirks by the audit), the spider eater and cauchemar use biped multipliers, and the chimera/dragonne
+light-medium figures sit one pound below the thirds.
+
+`tools/carrying_capacity.py` implements the derivation plus the limb-class judgment table: the 60
+mount-flagged creatures whose sources print no capacity prose are typed 45 quadruped (canids,
+felids, bears, pachyderms, spiders and cephalopods under the four-or-more rule, birds and the dire
+bat whose wings count, horse-form unicorn and celestial charger, elasmosaurus by four flippers) and
+15 biped (theropod dinosaurs, limbless snakes, and the finned swimmers). The bake types a derived
+`carryingCapacity` for each — lightLb/mediumLb/heavyLb, dragLb = 5x heavy, and a `derived` block
+carrying the rule Strength, size, limb class, reason, and convention. These are engine extras, not
+transcriptions: prose keeps precedence (the 15 prose-typed records are cross-checked through
+`PROSE_LIMB_CLASS`), the module's heavy table and multipliers are asserted equal to the sourced
+RULES.txt table and size categories at bake time (fail closed on drift), and the mount audit
+re-derives every derived record and every prose record, contradiction on any mismatch except the
+recorded quirks. The custody saddlebags rule now resolves for every mount-flagged creature (wolf 75
+lb, unicorn 400 lb, elephant 3,200 lb) where it previously kept bags empty fail closed; the audit's
+capacity check reports zero contradictions, and its recorded gaps reduce to the two horse prose
+quirks plus the three barding size gaps. The summoned-mount "carrying capacity estimated" review
+note is gone — summoned mounts carry typed capacity, and the body-plan review note now names the
+typed limb class.

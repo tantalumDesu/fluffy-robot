@@ -150,7 +150,10 @@ class SummonedMountTest(unittest.TestCase):
         review = ' | '.join(projection['needsReview'])
         self.assertIn('Summoned mount', review)
         self.assertIn('direct it while ridden', review)
-        self.assertIn('Carrying capacity estimated', review)
+        # The SRD derivation is typed for every flagged creature now, so the
+        # old 'carrying capacity estimated' review note is gone and the
+        # capacity comes from the typed record.
+        self.assertNotIn('Carrying capacity estimated', review)
         self.assertGreater(projection['capacityLb']['lightLb'], 200)
         self.assertEqual(projection['ridePenalty'], -5)  # bareback: no tack guarantee
 

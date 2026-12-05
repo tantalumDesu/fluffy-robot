@@ -40,6 +40,11 @@ except ImportError:  # bare-import fallback
 
 SHEET_FILES = ('BEASTS OF BURDEN.txt', 'WAR MOUNTS.txt', 'UNUSUAL MOUNTS.txt')
 
+try:
+    from . import carrying_capacity
+except ImportError:  # bare-import fallback
+    import carrying_capacity
+
 # The 3.5 grapple size modifiers, for the sheets' grapple census.
 GRAPPLE_SIZE = {'fine': -16, 'diminutive': -12, 'tiny': -8, 'small': -4,
                 'medium': 0, 'large': +4, 'huge': +8, 'gargantuan': +12,
@@ -56,9 +61,10 @@ EXPECTED_DM_ONLY_ACQUISITION = {
                'sheet; acquisition is a DM ruling',
 }
 
-EXPECTED_CAPACITY_GAP_REASON = (
-    'no carrying-capacity prose in its source, so the custody saddlebags '
-    'rule keeps the bags empty (fail closed) until the DM states a load')
+# Official printed capacity lines that do not follow the derivation from the
+# entry's own stat block (see carrying_capacity.PROSE_QUIRK_EXCEPTIONS): the
+# transcribed prose stands, the audit records the quirk instead of flagging it.
+PROSE_QUIRKS = carrying_capacity.PROSE_QUIRK_EXCEPTIONS
 
 EXPECTED_BARDING_SIZE_GAPS = {
     'small': 'the equipment-sheet barding table prices Medium and Large '
@@ -278,11 +284,59 @@ def check_training_policy(core):
 
 
 def check_capacity_and_custody(core):
-    """The custody/load gap list: mount-flagged creatures whose source prints
-    no carrying-capacity prose keep saddlebags empty (fail closed)."""
-    return [('gap', f'{creature_id}: {EXPECTED_CAPACITY_GAP_REASON}')
-            for creature_id, record in sorted(_flagged_mounts(core).items())
-            if record.get('carryingCapacity', {}).get('lightLb') is None]
+    """Every mount-flagged creature carries typed capacity the custody rule
+    can act on. Derived records (carrying_capacity.py) are re-derived exactly;
+    prose records are cross-checked against the derivation with the recorded
+    official prose quirks excepted; absence is a contradiction now that the
+    derivation covers every flagged creature."""
+    findings = []
+    for creature_id, record in sorted(_flagged_mounts(core).items()):
+        capacity = record.get('carryingCapacity', {})
+        if not capacity.get('lightLb'):
+            findings.append(('contradiction',
+                             f'{creature_id}: mount-flagged without typed carrying '
+                             'capacity (the SRD derivation covers every flagged creature)'))
+            continue
+        if 'derived' in capacity:
+            expected = carrying_capacity.derive(record['abilityScores']['str'],
+                                                record['sizeId'],
+                                                capacity['derived']['limbClass'])
+        elif creature_id not in carrying_capacity.PROSE_LIMB_CLASS:
+            findings.append(('contradiction',
+                             f'{creature_id}: prose-typed capacity without a limb '
+                             'class to cross-check against'))
+            continue
+        else:
+            expected = carrying_capacity.derive(record['abilityScores']['str'],
+                                                record['sizeId'],
+                                                carrying_capacity.PROSE_LIMB_CLASS[creature_id])
+        if (capacity['lightLb'], capacity['mediumLb'], capacity['heavyLb']) != expected:
+            if 'derived' in capacity:
+                findings.append(('contradiction',
+                                 f'{creature_id}: derived capacity '
+                                 f'{capacity["lightLb"]}/{capacity["mediumLb"]}/'
+                                 f'{capacity["heavyLb"]} does not re-derive from '
+                                 f'Str {record["abilityScores"]["str"]} '
+                                 f'{record["sizeId"]} (expected {expected[0]}/'
+                                 f'{expected[1]}/{expected[2]})'))
+            elif creature_id in PROSE_QUIRKS:
+                findings.append(('gap', f'{creature_id}: {PROSE_QUIRKS[creature_id]}'))
+            else:
+                findings.append(('contradiction',
+                                 f'{creature_id}: prose capacity '
+                                 f'{capacity["lightLb"]}/{capacity["mediumLb"]}/'
+                                 f'{capacity["heavyLb"]} deviates from the SRD '
+                                 f'derivation (expected {expected[0]}/{expected[1]}/'
+                                 f'{expected[2]}) with no recorded exception'))
+        if capacity.get('dragLb') not in (None, 5 * capacity['heavyLb']):
+            findings.append(('contradiction',
+                             f'{creature_id}: drag {capacity["dragLb"]} is not five '
+                             f'times heavy ({capacity["heavyLb"]})'))
+    for creature_id in sorted(carrying_capacity.LIMB_CLASS):
+        if creature_id not in _flagged_mounts(core):
+            findings.append(('contradiction',
+                             f'limb-class row {creature_id} is not a mount-flagged creature'))
+    return findings
 
 
 def check_barding_and_saddles(core):
@@ -428,8 +482,8 @@ CHECKS = (
      'ruling-deferred', check_ruling_deferral),
     ('training-policy', 'War stock trains combat-riding, riding stock riding, '
      'working stock untrained', check_training_policy),
-    ('capacity-custody', 'Carrying capacity typed where sheets print it; the rest '
-     'is the custody gap list', check_capacity_and_custody),
+    ('capacity-custody', 'Every flagged mount carries capacity the custody rule '
+     'can act on: derived records re-derive, prose records cross-check', check_capacity_and_custody),
     ('barding-and-saddles', 'Barding coverage and saddle families',
      check_barding_and_saddles),
     ('paladin-service', 'Paladin mount service and approval flags',

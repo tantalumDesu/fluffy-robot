@@ -49,19 +49,27 @@ class MountAuditTest(unittest.TestCase):
         for check in self.report['checks']:
             self.assertIn(check['status'], ('ok', 'findings'), check['id'])
 
-    def test_the_recorded_gaps_are_the_capacity_and_barding_lists(self):
+    def test_every_flagged_mount_carries_typed_capacity(self):
+        # The SRD derivation is typed for every mount-flagged creature, so
+        # the custody rule always has a load to work with; the only capacity
+        # findings left are the two official prose quirks (heavy/light horse
+        # print the row one Strength below their own stat block).
+        capacity = [finding for check in self.report['checks']
+                    for finding in check['findings']
+                    if finding['kind'] == 'gap' and 'horse' in finding['detail']]
+        self.assertEqual(sorted(finding.split(':')[0] for finding in
+                                (f['detail'] for f in capacity)),
+                         ['horse-heavy', 'horse-light'])
+        for creature_id in ('unicorn', 'celestial-charger', 'elephant', 'wolf', 'hawk'):
+            record = load_core()['companions']['creaturesById'][creature_id]
+            self.assertIn('derived', record['carryingCapacity'], creature_id)
+        registry = load_core()['companions']['improvedFamiliarOptionsById']
+        self.assertNotIn('derived', registry['hippogriff']['carryingCapacity'])
+        self.assertNotIn('derived', registry['howler']['carryingCapacity'])
+
+    def test_barding_gaps_are_the_three_unpriced_sizes(self):
         gaps = [finding['detail'] for check in self.report['checks']
                 for finding in check['findings'] if finding['kind'] == 'gap']
-        capacity = {line.split(':')[0] for line in gaps if 'carrying-capacity' in line}
-        # The unicorn and celestial charger are the mount-sheet members of
-        # the custody gap list; every entry carries the reason. The
-        # hippogriff is NOT in it: its improved-familiar sheet prints
-        # carrying-capacity prose.
-        for creature_id in ('unicorn', 'celestial-charger'):
-            self.assertIn(creature_id, capacity)
-        self.assertNotIn('hippogriff', capacity)
-        self.assertTrue(all('saddlebags' in line for line in gaps
-                            if 'carrying-capacity' in line))
         barding = [line for line in gaps if 'barding' in line]
         self.assertEqual({line.split()[0] for line in barding}, {'small', 'tiny', 'huge'})
 
@@ -168,6 +176,60 @@ class BeastSheetGateTest(unittest.TestCase):
         report = srd_audit.run_audit()
         key = report['matched']['WAR MOUNTS.txt']['warpony']
         self.assertTrue(key.startswith('Pony, War'), key)
+
+
+class CapacityDerivationTest(unittest.TestCase):
+    """The typed capacity records fail closed: derived records re-derive
+    exactly, prose records cross-check with only the recorded official quirks
+    excepted, and the limb-class table may not drift from the flagged set."""
+
+    def _findings(self, core):
+        return mount_audit.check_capacity_and_custody(core)
+
+    def test_a_corrupted_derived_record_is_a_contradiction(self):
+        core = copy.deepcopy(load_core())
+        core['companions']['creaturesById']['elephant']['carryingCapacity']['heavyLb'] += 1
+        self.assertIn(('contradiction',
+                       'elephant: derived capacity 3200/6400/9601 does not re-derive from '
+                       'Str 30 huge (expected 3200/6400/9600)'),
+                      self._findings(core))
+
+    def test_a_corrupted_drag_is_a_contradiction(self):
+        core = copy.deepcopy(load_core())
+        core['companions']['creaturesById']['wolf']['carryingCapacity']['dragLb'] = 1000
+        self.assertIn(('contradiction',
+                       'wolf: drag 1000 is not five times heavy (225)'),
+                      self._findings(core))
+
+    def test_a_corrupted_prose_record_without_an_exception_is_a_contradiction(self):
+        core = copy.deepcopy(load_core())
+        core['companions']['creaturesById']['mule']['carryingCapacity']['heavyLb'] = 691
+        findings = self._findings(core)
+        self.assertTrue(any(kind == 'contradiction' and 'mule: prose capacity '
+                            '230/460/691 deviates from the SRD derivation' in detail
+                            for kind, detail in findings), findings)
+
+    def test_the_horse_quirks_stay_recorded_gaps(self):
+        core = copy.deepcopy(load_core())
+        findings = self._findings(core)
+        for creature_id in ('horse-heavy', 'horse-light'):
+            self.assertIn('gap', [kind for kind, detail in findings
+                                  if detail.startswith(f'{creature_id}: ')],
+                          f'{creature_id}: {findings}')
+
+    def test_a_stale_limb_class_row_is_a_contradiction(self):
+        core = copy.deepcopy(load_core())
+        core['companions']['creaturesById']['wolf']['roleFlags'] = ['familiar']
+        self.assertIn(('contradiction',
+                       'limb-class row wolf is not a mount-flagged creature'),
+                      self._findings(core))
+
+    def test_an_untyped_flagged_mount_is_a_contradiction(self):
+        core = copy.deepcopy(load_core())
+        del core['companions']['creaturesById']['unicorn']['carryingCapacity']
+        self.assertTrue(any(kind == 'contradiction' and detail.startswith(
+            'unicorn: mount-flagged without typed carrying capacity')
+            for kind, detail in self._findings(core)))
 
 
 class TrainingPolicyTest(unittest.TestCase):
