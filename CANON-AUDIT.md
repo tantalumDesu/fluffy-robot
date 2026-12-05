@@ -3654,3 +3654,43 @@ all nine schools shut.**
 Standing audit notes: shadow-family "See text" rows and the two wish rows are
 adjudicate-only (duration=False) by registry kind=manual; permanency tables are pinned
 spell-by-spell in tools/test_universal_spellbook_complete.py.
+
+#### Item slice: ring powers — 12 rings typed (2026-12-05)
+
+POTIONS RINGS AND RODS.txt's ring activation paragraph is the family baseline: "a command word
+(a standard action that does not provoke attacks of opportunity) or it works continually." That
+splits the typing recipe. Twelve of the 35 reference-only rings are now typed
+(`magic:rings:*`, resolution supported-workflow, ring slots, prose guards verbatim):
+
+- **At-will command rings** (on command, no daily cap) ride the timed-power transaction via a
+  new `atWill` profile mode — the per-activation cap is the compared spell's duration cap at
+  the ring's own CL, per-day usage still recorded for audit: animal friendship (charm animal,
+  3 h @ CL 3), blinking (7 rounds @ CL 7), invisibility (3 min @ CL 3), telekinesis (9 rounds
+  @ CL 9), and chameleon power's disguise self (30 min @ CL 3).
+- **Chameleon power** also carries the +10 Hide competence grant (free-action gain recorded in
+  `timedPowerNote`; the sheet applies it while worn with the toggle caller-adjudicated).
+- **Continual spell equivalence**: water walking rides an adaptation payload grant
+  (`waterSurfaceTravel`, comparable to water walk); freedom of movement rides a
+  `movement-freedom` payload grant matching the typed spell's operation.
+- **Energy resistance (minor/major/greater)**: payload grants at 10/20/30 points,
+  `energyTypeChosenByCreator` recorded (randomly determined when found); the sheet has no
+  energy-resistance grant consumer, so the shapes feed the damage adjudicator.
+- **Mind shielding**: three `immunity` grants with effect tags `thought-detection`,
+  `lie-detection`, `alignment-detection` — mirroring the typed divination operations where
+  they exist; the effect_state spell-blocking path activates once divination effects carry
+  the tags.
+- **Spell turning**: 3/day on command, `spellLevelOverride=9` (the ring's fixed nine levels
+  where the compared spell rolls 1d4+6), duration cap 130 minutes (10 min/level @ CL 13);
+  the override rides the effect and receipt so the adjudicator applies the item's number.
+
+Engine notes: `use_wondrous_timed_power` grew the `atWill` branch (skips budget and per-day
+checks, keeps the per-activation cap) and the conditional `spellLevelOverride` passthrough;
+both are pinned in `tools/test_ring_powers.py` (11 tests, first run clean). The 23 remaining
+reference-only rings and their family needs (recorded in ITEM-SYSTEM-AUDIT §5): reactive
+triggers (feather falling), toggle state machines (force shield), charge-attack profiles (ram,
+shooting stars), stored-spell instances (spell storing ×3, counterspells, three wishes),
+summon state machines plus the pending week-window decision (djinni calling, elemental
+command ×4), spell-slot doubling (wizardry I–IV), linked pairs (friend shield), and the
+missing-vocabulary stays (evasion — companion-side only, regeneration rate, sustenance,
+x-ray sense + exhaustion cost). UNTYPED-ENTRIES.md regenerated: 242 reference-only entries,
+rings section 23.

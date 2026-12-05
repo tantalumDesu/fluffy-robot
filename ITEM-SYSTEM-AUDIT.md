@@ -151,7 +151,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    resistance, scarab of protection, and the circlets of blasting. The compared spells that unlock
    the rest (spider climb, levitate, overland flight, air walk, fly) are typed in the spell catalog.
    The complete adjudication list with canon text and per-family notes is generated to
-   `UNTYPED-ENTRIES.md`. Deliberately kept reference, with reasons: bracers of archery (competence
+   `UNTYPED-ENTRIES.md`. The rings family typed in the 2026-12-05 ring-powers slice (12 of
+   the 35 reference-only rings, through the at-will timed-power mode and payload grants; see
+   the CANON-AUDIT entry). Deliberately kept reference, with reasons: bracers of archery (competence
    gated on pre-existing bow proficiency the bracers themselves grant), cloak of arachnida (web
    immunity untyped), belt of dwarvenkind (wearer-race-conditional), golem manual (crafting-context
    bonus), salve of slipperiness (per-flask consumption unstated — not invented), unguent of

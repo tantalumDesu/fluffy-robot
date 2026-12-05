@@ -398,3 +398,168 @@ def wondrous_catalog(lines, source, slug, coins):
                                       source=row['source']))
     return dict(descriptionSource=source('WONDROUS ITEMS.txt'), rowsById=rows,
                 tiersById=tier_index, priceConflicts=conflicts, resolution='reference-only')
+
+
+def link_ring_powers(items, lines, source, ring_slots):
+    """Type the ring powers the engine vocabulary supports (audit gap 5).
+
+    POTIONS RINGS AND RODS.txt's ring activation paragraph states the family
+    baseline: "a command word (a standard action that does not provoke
+    attacks of opportunity) or it works continually." On-command rings whose
+    prose states no daily cap activate through the at-will timed-power
+    transaction; continual powers ride itemGrants. Spell-equivalent powers
+    apply the compared spell's typed effects at the ring's own caster level,
+    so each activation's cap is that spell's duration cap at the ring's CL.
+    Payload grants (energy resistance, movement freedom, mind shielding)
+    carry structured shapes for typed consumers without inventing sheet
+    mechanics. The rest of the rings stay reference-only with recorded
+    family needs; UNTYPED-ENTRIES.md remains the adjudication list.
+    """
+    file = 'POTIONS RINGS AND RODS.txt'
+    text = lines(file)
+
+    def entry(name):
+        """The heading line number and a prose window (the entry spans the
+        heading line plus the following construction line)."""
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(text, 1) if row.startswith(prefix))
+        window = ' '.join(text[line - 1:line + 3])
+        return line, window
+
+    def typed(key, name, *phrases):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Ring already typed: {key}')
+        line, window = entry(name)
+        for phrase in phrases:
+            if phrase not in window:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        item['allowedSlotIds'] = list(ring_slots)
+        item['weightLb'] = 0
+        return item, line
+
+    # Chameleon power: a free-action +10 competence bonus on Hide checks plus
+    # an at-will disguise self as a standard action. The grant reads the
+    # bonus; the timed power applies the typed disguise-self effects at the
+    # ring's CL 3rd (10 minutes per level, 30 minutes maximum per use).
+    item, line = typed('magic:rings:chameleon-power', 'Chameleon Power',
+                       'gain the ability to magically blend in with the surroundings',
+                       '+10 competence bonus on her Hide checks',
+                       'utilize the spell disguise self as often as she wants', 'CL 3rd')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='modifier', statId='skill:hide',
+                                    amount=10, bonusType='competence',
+                                    stacking='highest-same-type',
+                                    id='magic:rings:chameleon-power:skill:hide')))
+    item['timedPower'] = dict(spellId='disguise-self', action='standard', atWill=True,
+                              unit='minute', maxDurationPerUse=30,
+                              source=source(file, line=line))
+    item['timedPowerNote'] = ('The Hide bonus is gained as a free action per the prose; the '
+                              'sheet applies it while worn, with the toggle caller-adjudicated.')
+
+    # Water walking: continual spell equivalence, so an adaptation payload
+    # grant (the pearl-of-the-sirines family) rather than a transaction.
+    item, line = typed('magic:rings:water-walking', 'Water Walking',
+                       'allows the wearer to continually utilize the effects of the spell water walk',
+                       'CL 9th')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='adaptation', waterSurfaceTravel=True,
+                                    spellLikeComparableTo='water-walk',
+                                    id='magic:rings:water-walking:surface')))
+
+    # Energy resistance: continual damage subtraction at 10/20/30 for one
+    # creator-chosen type; the sheet has no energy-resistance grant consumer,
+    # so the grant is a structured payload for the damage adjudicator.
+    item = items['magic:rings:energy-resistance-minor']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Ring already typed: energy resistance')
+    line, window = entry('Energy Resistance')
+    for phrase in ('subtract the ring’s resistance value from the damage dealt',
+                   'A minor ring of energy resistance grants 10 points of resistance',
+                   'A major ring of energy resistance grants 20 points of resistance',
+                   'A greater ring of energy resistance grants 30 points of resistance'):
+        if phrase not in window:
+            raise ValueError(f'energy resistance source changed: missing {phrase!r}')
+    for suffix, amount in (('minor', 10), ('major', 20), ('greater', 30)):
+        key = 'magic:rings:energy-resistance-' + suffix
+        item = items[key]
+        item['resolution'] = 'supported-workflow'
+        item['allowedSlotIds'] = list(ring_slots)
+        item['weightLb'] = 0
+        item.setdefault('itemGrants', []).append(dict(
+            scope='worn', modifier=dict(operation='energy-resistance', amount=amount,
+                                        energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
+                                        energyTypeChosenByCreator=True,
+                                        note='chosen by the creator; determine randomly if found '
+                                             'as part of a treasure hoard',
+                                        id=key + ':resistance')))
+        item['source'] = source(file, line=line)
+
+    # Freedom of movement: continual spell equivalence as a payload grant;
+    # the movement-freedom operation matches the typed spell's operation.
+    item, line = typed('magic:rings:freedom-of-movement', 'Freedom of Movement',
+                       'allows the wearer to act as if continually under the effect of a '
+                       'freedom of movement spell', 'CL 7th')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='movement-freedom', continuous=True,
+                                    spellLikeComparableTo='freedom-of-movement',
+                                    id='magic:rings:freedom-of-movement:continual')))
+
+    # Mind shielding: continual immunity to the three discernment families.
+    # The effect tags mirror the typed divination operations where they exist
+    # (thought-detection, discern-lies) and propose the alignment tag; the
+    # spell-blocking path activates once divination effects carry them.
+    item, line = typed('magic:rings:mind-shielding', 'Mind Shielding',
+                       'continually immune to detect thoughts, discern lies, and any attempt '
+                       'to magically discern her alignment', 'CL 3rd')
+    for tag in ('thought-detection', 'lie-detection', 'alignment-detection'):
+        item.setdefault('itemGrants', []).append(dict(
+            scope='worn', modifier=dict(operation='immunity', effectTag=tag,
+                                        id='magic:rings:mind-shielding:' + tag)))
+
+    # At-will command rings: on command, no daily cap; each activation's cap
+    # is the compared spell's duration cap at the ring's stated caster level.
+    for key, name, spell_id, unit, cap, cl, guard in (
+            ('magic:rings:animal-friendship', 'Animal Friendship', 'charm-animal',
+             'hour', 3, 'CL 3rd',
+             'affects an animal as if the wearer had cast charm animal'),
+            ('magic:rings:blinking', 'Blinking', 'blink', 'round', 7, 'CL 7th',
+             'makes the wearer blink, as with the blink spell'),
+            ('magic:rings:invisibility', 'Invisibility', 'invisibility',
+             'minute', 3, 'CL 3rd',
+             'benefit from invisibility, as the spell'),
+            ('magic:rings:telekinesis', 'Telekinesis', 'telekinesis',
+             'round', 9, 'CL 9th',
+             'use the spell telekinesis on command')):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Ring already typed: {key}')
+        line, window = entry(name)
+        if guard not in window or cl not in window:
+            raise ValueError(f'{key} source changed: guard {guard!r} / {cl} missing')
+        item['resolution'] = 'supported-workflow'
+        item['allowedSlotIds'] = list(ring_slots)
+        item['weightLb'] = 0
+        item['timedPower'] = dict(spellId=spell_id, action='standard', atWill=True,
+                                  unit=unit, maxDurationPerUse=cap,
+                                  source=source(file, line=line))
+
+    # Spell turning: three per day on command; the fixed nine spell levels
+    # override the compared spell's 1d4+6 roll via spellLevelOverride, and
+    # the duration cap is the spell's 10 minutes per level at CL 13th.
+    item = items['magic:rings:spell-turning']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Ring already typed: magic:rings:spell-turning')
+    line, window = entry('Spell Turning')
+    for phrase in ('Up to three times per day on command',
+                   'automatically reflects the next nine levels of spells cast at the wearer',
+                   'exactly as if spell turning had been cast upon the wearer', 'CL 13th'):
+        if phrase not in window:
+            raise ValueError(f'magic:rings:spell-turning source changed: missing {phrase!r}')
+    item['resolution'] = 'supported-workflow'
+    item['allowedSlotIds'] = list(ring_slots)
+    item['weightLb'] = 0
+    item['timedPower'] = dict(spellId='spell-turning', action='standard', usesPerDay=3,
+                              unit='minute', maxDurationPerUse=130, spellLevelOverride=9,
+                              source=source(file, line=line))

@@ -640,7 +640,15 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
     and passes it to the sheet via active_wondrous_effects. The activation
     action follows the prose where the item states one (boots of speed: free)
     and is caller-confirmed otherwise; command-word-activated items are
-    blocked while raging.
+    blocked while raging. At-will command powers (rings whose prose states
+    on-command activation with no daily cap — blinking, invisibility,
+    telekinesis, animal friendship, the chameleon's disguise self) skip the
+    daily budget and per-day use checks; only the per-activation
+    spell-duration cap applies, and per-day usage is still recorded for the
+    audit trail. A profile's spellLevelOverride (ring of spell turning: a
+    fixed nine levels where the compared spell rolls 1d4+6) rides the effect
+    and receipt so the adjudicator applies the item's number, not the
+    spell's roll.
     """
     from .game_time import expiry_at
     from .item_command_word import _rage_blocks_activation
@@ -682,6 +690,10 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
         remaining = budget['amount'] - usage.get('consumed', 0)
         if duration > remaining:
             raise ValueError(f'Only {remaining} {budget["unit"]} remain in the daily budget')
+    elif profile.get('atWill'):
+        if duration > profile['maxDurationPerUse']:
+            raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
+                             f'{profile["unit"]}')
     else:
         if duration > profile['maxDurationPerUse']:
             raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
@@ -703,6 +715,9 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
                    usage=updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'],
                    noConcentrationRequired=profile.get('noConcentrationRequired', False),
                    status='activated')
+    if profile.get('spellLevelOverride') is not None:
+        effect['spellLevelOverride'] = profile['spellLevelOverride']
+        receipt['spellLevelOverride'] = profile['spellLevelOverride']
     updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
     return updated, spent, effect, receipt
 

@@ -1933,27 +1933,7 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > the command word, the cloak turns into a pair of bat or bird wings that empower her to fly with a
 > speed of 60 feet (good maneuverability).
 
-## Rings (35)
-
-### Animal friendship
-
-`magic:rings:animal-friendship` — POTIONS RINGS AND RODS.txt line 44.
-
-> Animal Friendship: On command, this ring affects an animal as if the wearer had cast charm animal.
-
-### Blinking
-
-`magic:rings:blinking` — POTIONS RINGS AND RODS.txt line 48.
-
-> Blinking: On command, this ring makes the wearer blink, as with the blink spell.
-
-### Chameleon power
-
-`magic:rings:chameleon-power` — POTIONS RINGS AND RODS.txt line 52.
-
-> Chameleon Power: As a free action, the wearer of this ring can gain the ability to magically blend
-> in with the surroundings. This provides a +10 competence bonus on her Hide checks. As a standard
-> action, she can also command the ring to utilize the spell disguise self as often as she wants.
+## Rings (23)
 
 ### Counterspells
 
@@ -2017,33 +1997,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > of the appropriate element), but each has certain other powers as well as the following common
 > properties.
 
-### Energy resistance, greater
-
-`magic:rings:energy-resistance-greater` — POTIONS RINGS AND RODS.txt line 135.
-
-> Energy Resistance: This reddish iron ring continually protects the wearer from damage from one
-> type of energy—acid, cold, electricity, fire, or sonic (chosen by the creator of the item;
-> determine randomly if found as part of a treasure hoard). Each time the wearer would normally take
-> such damage, subtract the ring’s resistance value from the damage dealt.
-
-### Energy resistance, major
-
-`magic:rings:energy-resistance-major` — POTIONS RINGS AND RODS.txt line 135.
-
-> Energy Resistance: This reddish iron ring continually protects the wearer from damage from one
-> type of energy—acid, cold, electricity, fire, or sonic (chosen by the creator of the item;
-> determine randomly if found as part of a treasure hoard). Each time the wearer would normally take
-> such damage, subtract the ring’s resistance value from the damage dealt.
-
-### Energy resistance, minor
-
-`magic:rings:energy-resistance-minor` — POTIONS RINGS AND RODS.txt line 135.
-
-> Energy Resistance: This reddish iron ring continually protects the wearer from damage from one
-> type of energy—acid, cold, electricity, fire, or sonic (chosen by the creator of the item;
-> determine randomly if found as part of a treasure hoard). Each time the wearer would normally take
-> such damage, subtract the ring’s resistance value from the damage dealt.
-
 ### Evasion
 
 `magic:rings:evasion` — POTIONS RINGS AND RODS.txt line 141.
@@ -2068,13 +2021,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > AC). This special creation has no armor check penalty or arcane spell failure chance since it is
 > weightless and encumbrance-free. It can be activated and deactivated at will as a free action.
 
-### Freedom of movement
-
-`magic:rings:freedom-of-movement` — POTIONS RINGS AND RODS.txt line 153.
-
-> Freedom of Movement: This gold ring allows the wearer to act as if continually under the effect of
-> a freedom of movement spell.
-
 ### Friend shield (pair)
 
 `magic:rings:friend-shield-pair` — POTIONS RINGS AND RODS.txt line 157.
@@ -2083,21 +2029,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > useless. Either wearer of one of a pair of the rings can, at any time, command his or her ring to
 > cast a shield other spell with the wearer of the mated ring as the recipient. This effect has no
 > range limitation.
-
-### Invisibility
-
-`magic:rings:invisibility` — POTIONS RINGS AND RODS.txt line 161.
-
-> Invisibility: By activating this simple silver ring, the wearer can benefit from invisibility, as
-> the spell.
-
-### Mind shielding
-
-`magic:rings:mind-shielding` — POTIONS RINGS AND RODS.txt line 173.
-
-> Mind Shielding: This ring is usually of fine workmanship and wrought from heavy gold. The wearer
-> is continually immune to detect thoughts, discern lies, and any attempt to magically discern her
-> alignment.
 
 ### Ram
 
@@ -2147,14 +2078,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > not gesture). The activation time for the ring is same as the casting time for the relevant spell,
 > with a minimum of 1 standard action.
 
-### Spell turning
-
-`magic:rings:spell-turning` — POTIONS RINGS AND RODS.txt line 246.
-
-> Spell Turning: Up to three times per day on command, this simple platinum band automatically
-> reflects the next nine levels of spells cast at the wearer, exactly as if spell turning had been
-> cast upon the wearer.
-
 ### Sustenance
 
 `magic:rings:sustenance` — POTIONS RINGS AND RODS.txt line 250.
@@ -2164,12 +2087,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > benefit of 8 hours of sleep. The ring must be worn for a full week before it begins to work. If it
 > is removed, the owner must wear it for another week to reattune it to himself.
 
-### Telekinesis
-
-`magic:rings:telekinesis` — POTIONS RINGS AND RODS.txt line 262.
-
-> Telekinesis: This ring allows the caster to use the spell telekinesis on command.
-
 ### Three wishes
 
 `magic:rings:three-wishes` — POTIONS RINGS AND RODS.txt line 266.
@@ -2178,13 +2095,6 @@ _Note: compared spell (fly) is typed; awaiting its item slice (audit)._
 > ring. When a wish is used, that ruby disappears. For a randomly generated ring, roll 1d3 to
 > determine the remaining number of rubies. When all the wishes are used, the ring becomes a
 > nonmagical item.
-
-### Water walking
-
-`magic:rings:water-walking` — POTIONS RINGS AND RODS.txt line 270.
-
-> Water Walking: This ring, set with an opal, allows the wearer to continually utilize the effects
-> of the spell water walk.
 
 ### Wizardry (I)
 

@@ -280205,7 +280205,37 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 173
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "effectTag": "thought-detection",
+              "id": "magic:rings:mind-shielding:thought-detection"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "effectTag": "lie-detection",
+              "id": "magic:rings:mind-shielding:lie-detection"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "effectTag": "alignment-detection",
+              "id": "magic:rings:mind-shielding:alignment-detection"
+            }
+          }
+        ]
       },
       "magic:rings:force-shield": {
         "id": "magic:rings:force-shield",
@@ -280238,7 +280268,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 44
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "timedPower": {
+          "spellId": "charm-animal",
+          "action": "standard",
+          "atWill": true,
+          "unit": "hour",
+          "maxDurationPerUse": 3,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 44
+          }
+        }
       },
       "magic:rings:energy-resistance-minor": {
         "id": "magic:rings:energy-resistance-minor",
@@ -280249,7 +280294,30 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 135
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "energy-resistance",
+              "amount": 10,
+              "energyTypes": [
+                "acid",
+                "cold",
+                "electricity",
+                "fire",
+                "sonic"
+              ],
+              "energyTypeChosenByCreator": true,
+              "note": "chosen by the creator; determine randomly if found as part of a treasure hoard",
+              "id": "magic:rings:energy-resistance-minor:resistance"
+            }
+          }
+        ]
       },
       "magic:rings:chameleon-power": {
         "id": "magic:rings:chameleon-power",
@@ -280260,7 +280328,36 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 52
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "skill:hide",
+              "amount": 10,
+              "bonusType": "competence",
+              "stacking": "highest-same-type",
+              "id": "magic:rings:chameleon-power:skill:hide"
+            }
+          }
+        ],
+        "timedPower": {
+          "spellId": "disguise-self",
+          "action": "standard",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 30,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 52
+          }
+        },
+        "timedPowerNote": "The Hide bonus is gained as a free action per the prose; the sheet applies it while worn, with the toggle caller-adjudicated."
       },
       "magic:rings:water-walking": {
         "id": "magic:rings:water-walking",
@@ -280271,7 +280368,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 270
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "adaptation",
+              "waterSurfaceTravel": true,
+              "spellLikeComparableTo": "water-walk",
+              "id": "magic:rings:water-walking:surface"
+            }
+          }
+        ]
       },
       "magic:rings:spell-storing-minor": {
         "id": "magic:rings:spell-storing-minor",
@@ -280293,7 +280405,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 161
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "timedPower": {
+          "spellId": "invisibility",
+          "action": "standard",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 3,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 161
+          }
+        }
       },
       "magic:rings:wizardry-i": {
         "id": "magic:rings:wizardry-i",
@@ -280337,7 +280464,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 48
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "timedPower": {
+          "spellId": "blink",
+          "action": "standard",
+          "atWill": true,
+          "unit": "round",
+          "maxDurationPerUse": 7,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 48
+          }
+        }
       },
       "magic:rings:energy-resistance-major": {
         "id": "magic:rings:energy-resistance-major",
@@ -280348,7 +280490,30 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 135
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "energy-resistance",
+              "amount": 20,
+              "energyTypes": [
+                "acid",
+                "cold",
+                "electricity",
+                "fire",
+                "sonic"
+              ],
+              "energyTypeChosenByCreator": true,
+              "note": "chosen by the creator; determine randomly if found as part of a treasure hoard",
+              "id": "magic:rings:energy-resistance-major:resistance"
+            }
+          }
+        ]
       },
       "magic:rings:wizardry-ii": {
         "id": "magic:rings:wizardry-ii",
@@ -280370,7 +280535,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 153
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "movement-freedom",
+              "continuous": true,
+              "spellLikeComparableTo": "freedom-of-movement",
+              "id": "magic:rings:freedom-of-movement:continual"
+            }
+          }
+        ]
       },
       "magic:rings:energy-resistance-greater": {
         "id": "magic:rings:energy-resistance-greater",
@@ -280381,7 +280561,30 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 135
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "energy-resistance",
+              "amount": 30,
+              "energyTypes": [
+                "acid",
+                "cold",
+                "electricity",
+                "fire",
+                "sonic"
+              ],
+              "energyTypeChosenByCreator": true,
+              "note": "chosen by the creator; determine randomly if found as part of a treasure hoard",
+              "id": "magic:rings:energy-resistance-greater:resistance"
+            }
+          }
+        ]
       },
       "magic:rings:friend-shield-pair": {
         "id": "magic:rings:friend-shield-pair",
@@ -280437,7 +280640,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 262
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "timedPower": {
+          "spellId": "telekinesis",
+          "action": "standard",
+          "atWill": true,
+          "unit": "round",
+          "maxDurationPerUse": 9,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 262
+          }
+        }
       },
       "magic:rings:regeneration": {
         "id": "magic:rings:regeneration",
@@ -280470,7 +280688,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 246
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "timedPower": {
+          "spellId": "spell-turning",
+          "action": "standard",
+          "usesPerDay": 3,
+          "unit": "minute",
+          "maxDurationPerUse": 130,
+          "spellLevelOverride": 9,
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 246
+          }
+        }
       },
       "magic:rings:wizardry-iv": {
         "id": "magic:rings:wizardry-iv",
@@ -454514,6 +454748,12 @@
         "corePath": "/inventory/itemsById/magic:rings:animal-friendship",
         "sourcePath": "/inventory/itemsById/magic:rings:animal-friendship/source"
       },
+      "inventory.itemsById/magic:rings:animal-friendship/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:animal-friendship/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:animal-friendship/timedPower/source"
+      },
       "inventory.itemsById/magic:rings:energy-resistance-minor": {
         "title": "Energy resistance, minor",
         "kind": "reference",
@@ -454525,6 +454765,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:chameleon-power",
         "sourcePath": "/inventory/itemsById/magic:rings:chameleon-power/source"
+      },
+      "inventory.itemsById/magic:rings:chameleon-power/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:chameleon-power/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:chameleon-power/timedPower/source"
       },
       "inventory.itemsById/magic:rings:water-walking": {
         "title": "Water walking",
@@ -454543,6 +454789,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:invisibility",
         "sourcePath": "/inventory/itemsById/magic:rings:invisibility/source"
+      },
+      "inventory.itemsById/magic:rings:invisibility/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:invisibility/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:invisibility/timedPower/source"
       },
       "inventory.itemsById/magic:rings:wizardry-i": {
         "title": "Wizardry (I)",
@@ -454567,6 +454819,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:blinking",
         "sourcePath": "/inventory/itemsById/magic:rings:blinking/source"
+      },
+      "inventory.itemsById/magic:rings:blinking/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:blinking/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:blinking/timedPower/source"
       },
       "inventory.itemsById/magic:rings:energy-resistance-major": {
         "title": "Energy resistance, major",
@@ -454622,6 +454880,12 @@
         "corePath": "/inventory/itemsById/magic:rings:telekinesis",
         "sourcePath": "/inventory/itemsById/magic:rings:telekinesis/source"
       },
+      "inventory.itemsById/magic:rings:telekinesis/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:telekinesis/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:telekinesis/timedPower/source"
+      },
       "inventory.itemsById/magic:rings:regeneration": {
         "title": "Regeneration",
         "kind": "reference",
@@ -454639,6 +454903,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:spell-turning",
         "sourcePath": "/inventory/itemsById/magic:rings:spell-turning/source"
+      },
+      "inventory.itemsById/magic:rings:spell-turning/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:spell-turning/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:spell-turning/timedPower/source"
       },
       "inventory.itemsById/magic:rings:wizardry-iv": {
         "title": "Wizardry (IV)",

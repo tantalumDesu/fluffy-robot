@@ -1255,3 +1255,15 @@ string-masked brace scanner caught every over/under-close mechanically. One stal
 ("only Universal remains") flipped to completion semantics per the standing pattern.
 tools/test_illusion_shadow_phantasm.py (14) + tools/test_universal_spellbook_complete.py
 (11). Suite 1797 OK. Gate 0.
+
+## Item slice: ring powers (2026-12-05)
+
+Twelve of the 35 reference-only rings typed on the family baseline split (command word vs
+continual). Engine grew two small, pinned pieces: the `atWill` timed-power mode for on-command
+rings with no transcribed cap, and `spellLevelOverride` passthrough for spell turning's fixed
+nine levels. Payload grants (energy resistance, movement freedom, mind-shielding immunity
+tags) carry structured shapes for typed consumers per the vorpal precedent. Prose guards are
+window-based (the TXT entries span the heading line plus the construction line). Stale counts
+in `test_untyped_entries.py` updated (254→242, Rings 35→23) — the standing flip-stale-pin
+pattern. tools/test_ring_powers.py (11 tests, first run clean). Suite 1808 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.
