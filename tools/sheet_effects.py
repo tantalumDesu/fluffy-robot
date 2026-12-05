@@ -6548,6 +6548,156 @@ def catalogs(spells, feats, skills):
         saveNotStatedInSource=True,
         spellResistanceNotStatedInSource=True)],
         duration={'unit': 'minute', 'perCasterLevel': 10})
+    spell('atonement', [dict(
+        operation='atonement', applicationMode='adjudicate',
+        removes=dict(theBurdenOf=dict(evilActsOrMisdeeds=True)),
+        requires=dict(theCreature=dict(trulyRepentant=True,
+            desirousOfSettingRight=dict(itsMisdeeds=True))),
+        unwittingOrCompulsion=dict(atonementOperates=dict(
+            normally=True, atNoCostToYou=True)),
+        deliberateMisdeeds=dict(youMust=dict(
+            intercedeWith=dict(yourDeity=True),
+            expend=dict(xp=500))),
+        questPrecedent=dict(manyCasters=dict(first=dict(
+            assign=dict(aQuest=dict(see=dict(theGeasQuestSpell=True)),
+                orSimilarPenance=True)))),
+        versions=dict(
+            reverseMagicalAlignmentChange=dict(
+                returns=dict(itsAlignment=dict(toOriginalStatus=True)),
+                atNoCostInExperiencePoints=True),
+            restoreClass=dict(aPaladin=dict(whoLost=dict(
+                herClassFeatures=dict(dueToCommitting=dict(
+                    anEvilAct=True)))),
+                mayHave=dict(herPaladinhood=dict(restored=True))),
+            restoreClericOrDruidSpellPowers=dict(
+                whoLost=dict(theAbilityToCastSpells=dict(byIncurring=dict(
+                    theAngerOf=dict(hisOrHerDeity=True)))),
+                mayRegain=dict(bySeeking=dict(atonementFrom=dict(
+                    anotherClericOfTheSameDeity=True,
+                    anotherDruid=True))),
+                intentionalTransgression=dict(theCastingCleric=dict(
+                    loses=dict(xp=500, forHisIntercession=True))),
+                unintentionalTransgression=dict(noXpLoss=True)),
+            redemptionOrTemptation=dict(
+                castUpon=dict(aCreatureOf=dict(anOpposingAlignment=dict(
+                    toOffer=dict(aChanceTo=dict(
+                        changeTo=dict(yourAlignment=True)))))),
+                prospectiveSubject=dict(mustBePresent=dict(
+                    forTheEntireCastingProcess=True)),
+                uponCompletion=dict(theSubject=dict(freelyChooses=dict(
+                    retainOriginalAlignment=True,
+                    orAcquiesce=dict(toYourOffer=True)))),
+                noForce=dict(duress=True, compulsion=True,
+                    magicalInfluence=True),
+                doesNotWorkOn=dict(outsiders=True,
+                    creaturesIncapableOf=dict(
+                        changingAlignmentNaturally=True)))),
+        alsoUsableOn=dict(anyCreature=dict(thatHasPerformed=dict(
+            actsAgainst=dict(itsAlignment=True)),
+            whether=['evil', 'good', 'chaotic', 'lawful'])),
+        note='normally, changing alignment is up to the player; this use '
+             'offers a believable way to change it drastically, suddenly, '
+             'and definitively',
+        material='burning incense',
+        focus='a set of prayer beads (or other prayer device, such as a '
+              'prayer wheel or prayer book) worth at least 500 gp, in '
+              'addition to your holy symbol or normal divine focus',
+        xpCost=dict(perCasting=500, when=dict(theCreaturesGuilt=dict(
+            wasTheResultOf=dict(deliberateActs=True)))),
+        spellResistance=True)], duration=False)
+    spell('forbiddance',
+    [{'operation': 'planar-seal',
+      'applicationMode': 'adjudicate',
+      'sealsAnAreaAgainst': {'allPlanarTravel': {'into': {'it': True},
+                                                 'within': {'it': True}}},
+      'includes': {'allTeleportationSpells': ['dimension door', 'teleport'],
+                   'planeShifting': True,
+                   'astralTravel': True,
+                   'etherealTravel': True,
+                   'allSummoningSpells': True,
+                   'suchEffects': {'failAutomatically': True}},
+      'damagesEnteringCreatures': {'alignmentsRelative': {'toYours': True},
+                                   'identical': {'noEffect': True,
+                                                 'mayEnter': {'freely': {'thoughNotBy': {'planarTravel': True}}}},
+                                   'differentOnOneAxis': {'damage': '6d6',
+                                                          'axis': 'law/chaos or '
+                                                                  'good/evil',
+                                                          'will': {'save': {'halves': {'theDamage': True}}},
+                                                          'spellResistance': {'applies': True}},
+                                   'differentOnBothAxes': {'damage': '12d6',
+                                                           'axis': 'law/chaos and '
+                                                                   'good/evil',
+                                                           'will': {'save': {'halves': {'theDamage': True}}},
+                                                           'spellResistance': {'applies': True}}},
+      'insideAtCasting': {'takesNoDamage': {'unless': {'itExitsAndAttempts': {'toReenter': True}}}},
+      'optionalPassword': {'differentAlignmentCreatures': {'avoidTheDamage': {'by': {'speaking': {'thePassword': {'asTheyEnter': True}}}}}},
+      'selectedAtCasting': True,
+      'dispelMagic': {'doesNotDispel': {'unless': {'theDispellersLevel': {'atLeast': {'yourCasterLevel': True}}}}},
+      'multipleOverlapping': {'notAllowed': {'theMoreRecentEffect': {'stopsAt': {'theBoundaryOf': {'theOlderEffect': True}}}}},
+      'material': 'a sprinkling of holy water and rare incenses worth at least 1,500 '
+                  'gp, plus 1,500 gp per 60-foot cube; a password requires additional '
+                  'rare incenses worth at least 1,000 gp, plus 1,000 gp per 60-foot '
+                  'cube',
+      'savingThrowSeeTextNote': 'see text: will halves the alignment damage',
+      'spellResistance': True}])
+    spell('mind-blank', [dict(
+        operation='mind-blank', applicationMode='adjudicate',
+        protectedFrom=dict(allDevicesAndSpells=dict(that=[
+            'detect', 'influence', 'read emotions or thoughts']),
+            allMindAffecting=dict(spellsAndEffects=True),
+            informationGathering=dict(by=dict(
+                divinationSpellsOrEffects=True))),
+        foils=dict(whenUsedTo=dict(affectTheSubjectsMind=dict(
+            orGainInformation=dict(aboutIt=True))),
+            limitedWish=True, miracle=True, wish=True),
+        areaScrying=dict(suchAs=dict(arcaneEye=True),
+            theSpell=dict(works=True),
+            theCreature=dict(simplyIsnt=dict(detected=True))),
+        targetedScrying=dict(attempts=dict(doNotWork=dict(atAll=True))),
+        saveType='will', saveMode='negates', harmless=True,
+        spellResistance=True)])
+    spell('mordenkainens-private-sanctum', [dict(
+        operation='privacy-ward', applicationMode='adjudicate',
+        ensures=dict(privacity=True),
+        outsideViewers=dict(see=dict(only=dict(aDarkFoggyMass=True))),
+        darkvision=dict(cannotPenetrate=True),
+        sounds=dict(noSound=dict(canEscape=dict(theArea=True)),
+            nobodyCan=dict(eavesdropFromOutside=True)),
+        thoseInside=dict(canSeeOut=dict(normally=True)),
+        divinationScrying=dict(cannotPerceive=dict(anythingWithin=True)),
+        withinAre=dict(immuneTo=dict(detectThoughts=True)),
+        speech=dict(prevented=dict(because=dict(itBlocksSound=True))),
+        otherCommunication=dict(notPrevented=dict(suchAs=[
+            'a sending spell', 'a message spell'],
+            telepathicCommunication=dict(suchAs=dict(
+                betweenAWizardAnd=dict(herFamiliar=True))))),
+        movement=dict(notPrevented=dict(creaturesAndObjects=dict(
+            intoAndOutOf=dict(theArea=True)))),
+        permanency=dict(canBeMadePermanent=dict(
+            via=dict(thePermanencySpell=True))),
+        material='a thin sheet of lead, a piece of opaque glass, a wad of '
+                 'cotton or cloth, and powdered chrysolite')])
+    spell('sequester', [dict(
+        operation='sequester', applicationMode='adjudicate',
+        prevents=dict(divinationSpells=dict(fromWorking=dict(
+            to=dict(detectOrLocate=dict(theAffectedCreatureOrObject
+                                        =True))))),
+        renders=dict(theAffectedCreatureOrObject=dict(
+            invisibleTo=dict(anyFormOf=dict(sightOrSeeing=True)))),
+        like=dict(theInvisibilitySpell=True),
+        doesNotPrevent=dict(discovery=dict(by=['tactile means',
+                                               'the use of devices'])),
+        affectedCreatures=dict(becomeComatose=dict(
+            effectively=dict(inAStateOf=dict(suspendedAnimation=dict(
+                until=dict(theSpell=dict(wearsOff=True,
+                                         orIsDispelMagic=dict(dispelled
+                                                              =True)))))))),
+        willSave=dict(prevents=dict(anAttendedOrMagicalObject=dict(
+            fromBeing=dict(sequestered=True)))),
+        noSave=dict(toSee=dict(theSequesteredCreatureOrObject=True),
+            toDetectItWith=dict(aDivinationSpell=True)),
+        material='a basilisk eyelash, gum arabic, and a dram of whitewash',
+        saveAppliesToObjects=True)])
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',

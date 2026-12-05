@@ -195327,6 +195327,570 @@
           }
         }
       ],
+      "atonement": [
+        {
+          "operation": "atonement",
+          "applicationMode": "adjudicate",
+          "removes": {
+            "theBurdenOf": {
+              "evilActsOrMisdeeds": true
+            }
+          },
+          "requires": {
+            "theCreature": {
+              "trulyRepentant": true,
+              "desirousOfSettingRight": {
+                "itsMisdeeds": true
+              }
+            }
+          },
+          "unwittingOrCompulsion": {
+            "atonementOperates": {
+              "normally": true,
+              "atNoCostToYou": true
+            }
+          },
+          "deliberateMisdeeds": {
+            "youMust": {
+              "intercedeWith": {
+                "yourDeity": true
+              },
+              "expend": {
+                "xp": 500
+              }
+            }
+          },
+          "questPrecedent": {
+            "manyCasters": {
+              "first": {
+                "assign": {
+                  "aQuest": {
+                    "see": {
+                      "theGeasQuestSpell": true
+                    }
+                  },
+                  "orSimilarPenance": true
+                }
+              }
+            }
+          },
+          "versions": {
+            "reverseMagicalAlignmentChange": {
+              "returns": {
+                "itsAlignment": {
+                  "toOriginalStatus": true
+                }
+              },
+              "atNoCostInExperiencePoints": true
+            },
+            "restoreClass": {
+              "aPaladin": {
+                "whoLost": {
+                  "herClassFeatures": {
+                    "dueToCommitting": {
+                      "anEvilAct": true
+                    }
+                  }
+                }
+              },
+              "mayHave": {
+                "herPaladinhood": {
+                  "restored": true
+                }
+              }
+            },
+            "restoreClericOrDruidSpellPowers": {
+              "whoLost": {
+                "theAbilityToCastSpells": {
+                  "byIncurring": {
+                    "theAngerOf": {
+                      "hisOrHerDeity": true
+                    }
+                  }
+                }
+              },
+              "mayRegain": {
+                "bySeeking": {
+                  "atonementFrom": {
+                    "anotherClericOfTheSameDeity": true,
+                    "anotherDruid": true
+                  }
+                }
+              },
+              "intentionalTransgression": {
+                "theCastingCleric": {
+                  "loses": {
+                    "xp": 500,
+                    "forHisIntercession": true
+                  }
+                }
+              },
+              "unintentionalTransgression": {
+                "noXpLoss": true
+              }
+            },
+            "redemptionOrTemptation": {
+              "castUpon": {
+                "aCreatureOf": {
+                  "anOpposingAlignment": {
+                    "toOffer": {
+                      "aChanceTo": {
+                        "changeTo": {
+                          "yourAlignment": true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "prospectiveSubject": {
+                "mustBePresent": {
+                  "forTheEntireCastingProcess": true
+                }
+              },
+              "uponCompletion": {
+                "theSubject": {
+                  "freelyChooses": {
+                    "retainOriginalAlignment": true,
+                    "orAcquiesce": {
+                      "toYourOffer": true
+                    }
+                  }
+                }
+              },
+              "noForce": {
+                "duress": true,
+                "compulsion": true,
+                "magicalInfluence": true
+              },
+              "doesNotWorkOn": {
+                "outsiders": true,
+                "creaturesIncapableOf": {
+                  "changingAlignmentNaturally": true
+                }
+              }
+            }
+          },
+          "alsoUsableOn": {
+            "anyCreature": {
+              "thatHasPerformed": {
+                "actsAgainst": {
+                  "itsAlignment": true
+                }
+              },
+              "whether": [
+                "evil",
+                "good",
+                "chaotic",
+                "lawful"
+              ]
+            }
+          },
+          "note": "normally, changing alignment is up to the player; this use offers a believable way to change it drastically, suddenly, and definitively",
+          "material": "burning incense",
+          "focus": "a set of prayer beads (or other prayer device, such as a prayer wheel or prayer book) worth at least 500 gp, in addition to your holy symbol or normal divine focus",
+          "xpCost": {
+            "perCasting": 500,
+            "when": {
+              "theCreaturesGuilt": {
+                "wasTheResultOf": {
+                  "deliberateActs": true
+                }
+              }
+            }
+          },
+          "spellResistance": true,
+          "id": "atonement:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Atonement"
+          }
+        }
+      ],
+      "forbiddance": [
+        {
+          "operation": "planar-seal",
+          "applicationMode": "adjudicate",
+          "sealsAnAreaAgainst": {
+            "allPlanarTravel": {
+              "into": {
+                "it": true
+              },
+              "within": {
+                "it": true
+              }
+            }
+          },
+          "includes": {
+            "allTeleportationSpells": [
+              "dimension door",
+              "teleport"
+            ],
+            "planeShifting": true,
+            "astralTravel": true,
+            "etherealTravel": true,
+            "allSummoningSpells": true,
+            "suchEffects": {
+              "failAutomatically": true
+            }
+          },
+          "damagesEnteringCreatures": {
+            "alignmentsRelative": {
+              "toYours": true
+            },
+            "identical": {
+              "noEffect": true,
+              "mayEnter": {
+                "freely": {
+                  "thoughNotBy": {
+                    "planarTravel": true
+                  }
+                }
+              }
+            },
+            "differentOnOneAxis": {
+              "damage": "6d6",
+              "axis": "law/chaos or good/evil",
+              "will": {
+                "save": {
+                  "halves": {
+                    "theDamage": true
+                  }
+                }
+              },
+              "spellResistance": {
+                "applies": true
+              }
+            },
+            "differentOnBothAxes": {
+              "damage": "12d6",
+              "axis": "law/chaos and good/evil",
+              "will": {
+                "save": {
+                  "halves": {
+                    "theDamage": true
+                  }
+                }
+              },
+              "spellResistance": {
+                "applies": true
+              }
+            }
+          },
+          "insideAtCasting": {
+            "takesNoDamage": {
+              "unless": {
+                "itExitsAndAttempts": {
+                  "toReenter": true
+                }
+              }
+            }
+          },
+          "optionalPassword": {
+            "differentAlignmentCreatures": {
+              "avoidTheDamage": {
+                "by": {
+                  "speaking": {
+                    "thePassword": {
+                      "asTheyEnter": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selectedAtCasting": true,
+          "dispelMagic": {
+            "doesNotDispel": {
+              "unless": {
+                "theDispellersLevel": {
+                  "atLeast": {
+                    "yourCasterLevel": true
+                  }
+                }
+              }
+            }
+          },
+          "multipleOverlapping": {
+            "notAllowed": {
+              "theMoreRecentEffect": {
+                "stopsAt": {
+                  "theBoundaryOf": {
+                    "theOlderEffect": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "a sprinkling of holy water and rare incenses worth at least 1,500 gp, plus 1,500 gp per 60-foot cube; a password requires additional rare incenses worth at least 1,000 gp, plus 1,000 gp per 60-foot cube",
+          "savingThrowSeeTextNote": "see text: will halves the alignment damage",
+          "spellResistance": true,
+          "id": "forbiddance:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent"
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Forbiddance"
+          }
+        }
+      ],
+      "mind-blank": [
+        {
+          "operation": "mind-blank",
+          "applicationMode": "adjudicate",
+          "protectedFrom": {
+            "allDevicesAndSpells": {
+              "that": [
+                "detect",
+                "influence",
+                "read emotions or thoughts"
+              ]
+            },
+            "allMindAffecting": {
+              "spellsAndEffects": true
+            },
+            "informationGathering": {
+              "by": {
+                "divinationSpellsOrEffects": true
+              }
+            }
+          },
+          "foils": {
+            "whenUsedTo": {
+              "affectTheSubjectsMind": {
+                "orGainInformation": {
+                  "aboutIt": true
+                }
+              }
+            },
+            "limitedWish": true,
+            "miracle": true,
+            "wish": true
+          },
+          "areaScrying": {
+            "suchAs": {
+              "arcaneEye": true
+            },
+            "theSpell": {
+              "works": true
+            },
+            "theCreature": {
+              "simplyIsnt": {
+                "detected": true
+              }
+            }
+          },
+          "targetedScrying": {
+            "attempts": {
+              "doNotWork": {
+                "atAll": true
+              }
+            }
+          },
+          "saveType": "will",
+          "saveMode": "negates",
+          "harmless": true,
+          "spellResistance": true,
+          "id": "mind-blank:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mind Blank"
+          }
+        }
+      ],
+      "mordenkainens-private-sanctum": [
+        {
+          "operation": "privacy-ward",
+          "applicationMode": "adjudicate",
+          "ensures": {
+            "privacity": true
+          },
+          "outsideViewers": {
+            "see": {
+              "only": {
+                "aDarkFoggyMass": true
+              }
+            }
+          },
+          "darkvision": {
+            "cannotPenetrate": true
+          },
+          "sounds": {
+            "noSound": {
+              "canEscape": {
+                "theArea": true
+              }
+            },
+            "nobodyCan": {
+              "eavesdropFromOutside": true
+            }
+          },
+          "thoseInside": {
+            "canSeeOut": {
+              "normally": true
+            }
+          },
+          "divinationScrying": {
+            "cannotPerceive": {
+              "anythingWithin": true
+            }
+          },
+          "withinAre": {
+            "immuneTo": {
+              "detectThoughts": true
+            }
+          },
+          "speech": {
+            "prevented": {
+              "because": {
+                "itBlocksSound": true
+              }
+            }
+          },
+          "otherCommunication": {
+            "notPrevented": {
+              "suchAs": [
+                "a sending spell",
+                "a message spell"
+              ],
+              "telepathicCommunication": {
+                "suchAs": {
+                  "betweenAWizardAnd": {
+                    "herFamiliar": true
+                  }
+                }
+              }
+            }
+          },
+          "movement": {
+            "notPrevented": {
+              "creaturesAndObjects": {
+                "intoAndOutOf": {
+                  "theArea": true
+                }
+              }
+            }
+          },
+          "permanency": {
+            "canBeMadePermanent": {
+              "via": {
+                "thePermanencySpell": true
+              }
+            }
+          },
+          "material": "a thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite",
+          "id": "mordenkainens-private-sanctum:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "amount": 24,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mordenkainen’s Private Sanctum"
+          }
+        }
+      ],
+      "sequester": [
+        {
+          "operation": "sequester",
+          "applicationMode": "adjudicate",
+          "prevents": {
+            "divinationSpells": {
+              "fromWorking": {
+                "to": {
+                  "detectOrLocate": {
+                    "theAffectedCreatureOrObject": true
+                  }
+                }
+              }
+            }
+          },
+          "renders": {
+            "theAffectedCreatureOrObject": {
+              "invisibleTo": {
+                "anyFormOf": {
+                  "sightOrSeeing": true
+                }
+              }
+            }
+          },
+          "like": {
+            "theInvisibilitySpell": true
+          },
+          "doesNotPrevent": {
+            "discovery": {
+              "by": [
+                "tactile means",
+                "the use of devices"
+              ]
+            }
+          },
+          "affectedCreatures": {
+            "becomeComatose": {
+              "effectively": {
+                "inAStateOf": {
+                  "suspendedAnimation": {
+                    "until": {
+                      "theSpell": {
+                        "wearsOff": true,
+                        "orIsDispelMagic": {
+                          "dispelled": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "willSave": {
+            "prevents": {
+              "anAttendedOrMagicalObject": {
+                "fromBeing": {
+                  "sequestered": true
+                }
+              }
+            }
+          },
+          "noSave": {
+            "toSee": {
+              "theSequesteredCreatureOrObject": true
+            },
+            "toDetectItWith": {
+              "aDivinationSpell": true
+            }
+          },
+          "material": "a basilisk eyelash, gum arabic, and a dram of whitewash",
+          "saveAppliesToObjects": true,
+          "id": "sequester:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Sequester"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -391638,6 +392202,956 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/spell-turning/0/duration"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1": {
+        "title": "Atonement:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/atonement/0/source"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/removes": {
+        "title": "Removes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/removes"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/removes/theBurdenOf": {
+        "title": "The burden of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/removes/theBurdenOf"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/requires"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/requires/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/requires/theCreature"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/requires/theCreature/desirousOfSettingRight": {
+        "title": "Desirous of setting right",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/requires/theCreature/desirousOfSettingRight"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/unwittingOrCompulsion": {
+        "title": "Unwitting or compulsion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/unwittingOrCompulsion"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/unwittingOrCompulsion/atonementOperates": {
+        "title": "Atonement operates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/unwittingOrCompulsion/atonementOperates"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/deliberateMisdeeds": {
+        "title": "Deliberate misdeeds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/deliberateMisdeeds"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/deliberateMisdeeds/youMust": {
+        "title": "You must",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/deliberateMisdeeds/youMust"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/deliberateMisdeeds/youMust/intercedeWith": {
+        "title": "Intercede with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/deliberateMisdeeds/youMust/intercedeWith"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/deliberateMisdeeds/youMust/expend": {
+        "title": "Expend",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/deliberateMisdeeds/youMust/expend"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent": {
+        "title": "Quest precedent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent/manyCasters": {
+        "title": "Many casters",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent/manyCasters"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent/manyCasters/first": {
+        "title": "First",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent/manyCasters/first"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent/manyCasters/first/assign": {
+        "title": "Assign",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent/manyCasters/first/assign"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent/manyCasters/first/assign/aQuest": {
+        "title": "A quest",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent/manyCasters/first/assign/aQuest"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/questPrecedent/manyCasters/first/assign/aQuest/see": {
+        "title": "See",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/questPrecedent/manyCasters/first/assign/aQuest/see"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions": {
+        "title": "Versions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/reverseMagicalAlignmentChange": {
+        "title": "Reverse magical alignment change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/reverseMagicalAlignmentChange"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/reverseMagicalAlignmentChange/returns": {
+        "title": "Returns",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/reverseMagicalAlignmentChange/returns"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/reverseMagicalAlignmentChange/returns/itsAlignment": {
+        "title": "Its alignment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/reverseMagicalAlignmentChange/returns/itsAlignment"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass": {
+        "title": "Restore class",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/aPaladin": {
+        "title": "A paladin",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/aPaladin"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/aPaladin/whoLost": {
+        "title": "Who lost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/aPaladin/whoLost"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/aPaladin/whoLost/herClassFeatures": {
+        "title": "Her class features",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/aPaladin/whoLost/herClassFeatures"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/aPaladin/whoLost/herClassFeatures/dueToCommitting": {
+        "title": "Due to committing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/aPaladin/whoLost/herClassFeatures/dueToCommitting"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/mayHave": {
+        "title": "May have",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/mayHave"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClass/mayHave/herPaladinhood": {
+        "title": "Her paladinhood",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClass/mayHave/herPaladinhood"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers": {
+        "title": "Restore cleric or druid spell powers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/whoLost": {
+        "title": "Who lost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/whoLost"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells": {
+        "title": "The ability to cast spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells/byIncurring": {
+        "title": "By incurring",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells/byIncurring"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells/byIncurring/theAngerOf": {
+        "title": "The anger of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/whoLost/theAbilityToCastSpells/byIncurring/theAngerOf"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/mayRegain": {
+        "title": "May regain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/mayRegain"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/mayRegain/bySeeking": {
+        "title": "By seeking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/mayRegain/bySeeking"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/mayRegain/bySeeking/atonementFrom": {
+        "title": "Atonement from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/mayRegain/bySeeking/atonementFrom"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/intentionalTransgression": {
+        "title": "Intentional transgression",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/intentionalTransgression"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/intentionalTransgression/theCastingCleric": {
+        "title": "The casting cleric",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/intentionalTransgression/theCastingCleric"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/intentionalTransgression/theCastingCleric/loses": {
+        "title": "Loses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/intentionalTransgression/theCastingCleric/loses"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/restoreClericOrDruidSpellPowers/unintentionalTransgression": {
+        "title": "Unintentional transgression",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/restoreClericOrDruidSpellPowers/unintentionalTransgression"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation": {
+        "title": "Redemption or temptation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon": {
+        "title": "Cast upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon/aCreatureOf": {
+        "title": "A creature of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon/aCreatureOf"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment": {
+        "title": "An opposing alignment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer": {
+        "title": "To offer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer/aChanceTo": {
+        "title": "A chance to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer/aChanceTo"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer/aChanceTo/changeTo": {
+        "title": "Change to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/castUpon/aCreatureOf/anOpposingAlignment/toOffer/aChanceTo/changeTo"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/prospectiveSubject": {
+        "title": "Prospective subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/prospectiveSubject"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/prospectiveSubject/mustBePresent": {
+        "title": "Must be present",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/prospectiveSubject/mustBePresent"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/uponCompletion": {
+        "title": "Upon completion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/uponCompletion"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/uponCompletion/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/uponCompletion/theSubject"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/uponCompletion/theSubject/freelyChooses": {
+        "title": "Freely chooses",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/uponCompletion/theSubject/freelyChooses"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/uponCompletion/theSubject/freelyChooses/orAcquiesce": {
+        "title": "Or acquiesce",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/uponCompletion/theSubject/freelyChooses/orAcquiesce"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/noForce": {
+        "title": "No force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/noForce"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/doesNotWorkOn": {
+        "title": "Does not work on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/doesNotWorkOn"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/versions/redemptionOrTemptation/doesNotWorkOn/creaturesIncapableOf": {
+        "title": "Creatures incapable of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/versions/redemptionOrTemptation/doesNotWorkOn/creaturesIncapableOf"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/alsoUsableOn": {
+        "title": "Also usable on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/alsoUsableOn"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/alsoUsableOn/anyCreature": {
+        "title": "Any creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/alsoUsableOn/anyCreature"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/alsoUsableOn/anyCreature/thatHasPerformed": {
+        "title": "That has performed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/alsoUsableOn/anyCreature/thatHasPerformed"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/alsoUsableOn/anyCreature/thatHasPerformed/actsAgainst": {
+        "title": "Acts against",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/alsoUsableOn/anyCreature/thatHasPerformed/actsAgainst"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/xpCost": {
+        "title": "Xp cost",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/xpCost"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/xpCost/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/xpCost/when"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/xpCost/when/theCreaturesGuilt": {
+        "title": "The creatures guilt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/xpCost/when/theCreaturesGuilt"
+      },
+      "effects.spellEffectsBySpellId/atonement/atonement:1/xpCost/when/theCreaturesGuilt/wasTheResultOf": {
+        "title": "Was the result of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/atonement/0/xpCost/when/theCreaturesGuilt/wasTheResultOf"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1": {
+        "title": "Forbiddance:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/forbiddance/0/source"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/sealsAnAreaAgainst": {
+        "title": "Seals an area against",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/sealsAnAreaAgainst"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/sealsAnAreaAgainst/allPlanarTravel": {
+        "title": "All planar travel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/sealsAnAreaAgainst/allPlanarTravel"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/sealsAnAreaAgainst/allPlanarTravel/into": {
+        "title": "Into",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/sealsAnAreaAgainst/allPlanarTravel/into"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/sealsAnAreaAgainst/allPlanarTravel/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/sealsAnAreaAgainst/allPlanarTravel/within"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/includes": {
+        "title": "Includes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/includes"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/includes/suchEffects": {
+        "title": "Such effects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/includes/suchEffects"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures": {
+        "title": "Damages entering creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/alignmentsRelative": {
+        "title": "Alignments relative",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/alignmentsRelative"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/identical": {
+        "title": "Identical",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/identical"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/identical/mayEnter": {
+        "title": "May enter",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/identical/mayEnter"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/identical/mayEnter/freely": {
+        "title": "Freely",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/identical/mayEnter/freely"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/identical/mayEnter/freely/thoughNotBy": {
+        "title": "Though not by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/identical/mayEnter/freely/thoughNotBy"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnOneAxis": {
+        "title": "Different on one axis",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnOneAxis"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnOneAxis/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnOneAxis/will"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnOneAxis/will/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnOneAxis/will/save"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnOneAxis/will/save/halves": {
+        "title": "Halves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnOneAxis/will/save/halves"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnOneAxis/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnOneAxis/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnBothAxes": {
+        "title": "Different on both axes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnBothAxes"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnBothAxes/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnBothAxes/will"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnBothAxes/will/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnBothAxes/will/save"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnBothAxes/will/save/halves": {
+        "title": "Halves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnBothAxes/will/save/halves"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/damagesEnteringCreatures/differentOnBothAxes/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/damagesEnteringCreatures/differentOnBothAxes/spellResistance"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/insideAtCasting": {
+        "title": "Inside at casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/insideAtCasting"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/insideAtCasting/takesNoDamage": {
+        "title": "Takes no damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/insideAtCasting/takesNoDamage"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/insideAtCasting/takesNoDamage/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/insideAtCasting/takesNoDamage/unless"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/insideAtCasting/takesNoDamage/unless/itExitsAndAttempts": {
+        "title": "It exits and attempts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/insideAtCasting/takesNoDamage/unless/itExitsAndAttempts"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword": {
+        "title": "Optional password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword/differentAlignmentCreatures": {
+        "title": "Different alignment creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword/differentAlignmentCreatures"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword/differentAlignmentCreatures/avoidTheDamage": {
+        "title": "Avoid the damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword/differentAlignmentCreatures/avoidTheDamage"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by/speaking": {
+        "title": "Speaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by/speaking"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by/speaking/thePassword": {
+        "title": "The password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/optionalPassword/differentAlignmentCreatures/avoidTheDamage/by/speaking/thePassword"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/dispelMagic": {
+        "title": "Dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/dispelMagic"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/dispelMagic/doesNotDispel": {
+        "title": "Does not dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/dispelMagic/doesNotDispel"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/dispelMagic/doesNotDispel/unless": {
+        "title": "Unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/dispelMagic/doesNotDispel/unless"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/dispelMagic/doesNotDispel/unless/theDispellersLevel": {
+        "title": "The dispellers level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/dispelMagic/doesNotDispel/unless/theDispellersLevel"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/dispelMagic/doesNotDispel/unless/theDispellersLevel/atLeast": {
+        "title": "At least",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/dispelMagic/doesNotDispel/unless/theDispellersLevel/atLeast"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/multipleOverlapping": {
+        "title": "Multiple overlapping",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/multipleOverlapping"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/multipleOverlapping/notAllowed": {
+        "title": "Not allowed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/multipleOverlapping/notAllowed"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/multipleOverlapping/notAllowed/theMoreRecentEffect": {
+        "title": "The more recent effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/multipleOverlapping/notAllowed/theMoreRecentEffect"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/multipleOverlapping/notAllowed/theMoreRecentEffect/stopsAt": {
+        "title": "Stops at",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/multipleOverlapping/notAllowed/theMoreRecentEffect/stopsAt"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/multipleOverlapping/notAllowed/theMoreRecentEffect/stopsAt/theBoundaryOf": {
+        "title": "The boundary of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/multipleOverlapping/notAllowed/theMoreRecentEffect/stopsAt/theBoundaryOf"
+      },
+      "effects.spellEffectsBySpellId/forbiddance/forbiddance:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/forbiddance/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1": {
+        "title": "Mind blank:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mind-blank/0/source"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/protectedFrom": {
+        "title": "Protected from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/protectedFrom"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/protectedFrom/allDevicesAndSpells": {
+        "title": "All devices and spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/protectedFrom/allDevicesAndSpells"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/protectedFrom/allMindAffecting": {
+        "title": "All mind affecting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/protectedFrom/allMindAffecting"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/protectedFrom/informationGathering": {
+        "title": "Information gathering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/protectedFrom/informationGathering"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/protectedFrom/informationGathering/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/protectedFrom/informationGathering/by"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/foils": {
+        "title": "Foils",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/foils"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/foils/whenUsedTo": {
+        "title": "When used to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/foils/whenUsedTo"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/foils/whenUsedTo/affectTheSubjectsMind": {
+        "title": "Affect the subjects mind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/foils/whenUsedTo/affectTheSubjectsMind"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/foils/whenUsedTo/affectTheSubjectsMind/orGainInformation": {
+        "title": "Or gain information",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/foils/whenUsedTo/affectTheSubjectsMind/orGainInformation"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/areaScrying": {
+        "title": "Area scrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/areaScrying"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/areaScrying/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/areaScrying/suchAs"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/areaScrying/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/areaScrying/theSpell"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/areaScrying/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/areaScrying/theCreature"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/areaScrying/theCreature/simplyIsnt": {
+        "title": "Simply isnt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/areaScrying/theCreature/simplyIsnt"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/targetedScrying": {
+        "title": "Targeted scrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/targetedScrying"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/targetedScrying/attempts": {
+        "title": "Attempts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/targetedScrying/attempts"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/targetedScrying/attempts/doNotWork": {
+        "title": "Do not work",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/targetedScrying/attempts/doNotWork"
+      },
+      "effects.spellEffectsBySpellId/mind-blank/mind-blank:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-blank/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1": {
+        "title": "Mordenkainens private sanctum:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/source"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/ensures": {
+        "title": "Ensures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/ensures"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/outsideViewers": {
+        "title": "Outside viewers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/outsideViewers"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/outsideViewers/see": {
+        "title": "See",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/outsideViewers/see"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/outsideViewers/see/only": {
+        "title": "Only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/outsideViewers/see/only"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/darkvision": {
+        "title": "Darkvision",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/darkvision"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/sounds": {
+        "title": "Sounds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/sounds"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/sounds/noSound": {
+        "title": "No sound",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/sounds/noSound"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/sounds/noSound/canEscape": {
+        "title": "Can escape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/sounds/noSound/canEscape"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/sounds/nobodyCan": {
+        "title": "Nobody can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/sounds/nobodyCan"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/thoseInside": {
+        "title": "Those inside",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/thoseInside"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/thoseInside/canSeeOut": {
+        "title": "Can see out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/thoseInside/canSeeOut"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/divinationScrying": {
+        "title": "Divination scrying",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/divinationScrying"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/divinationScrying/cannotPerceive": {
+        "title": "Cannot perceive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/divinationScrying/cannotPerceive"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/withinAre": {
+        "title": "Within are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/withinAre"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/withinAre/immuneTo": {
+        "title": "Immune to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/withinAre/immuneTo"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/speech": {
+        "title": "Speech",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/speech"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/speech/prevented": {
+        "title": "Prevented",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/speech/prevented"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/speech/prevented/because": {
+        "title": "Because",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/speech/prevented/because"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/otherCommunication": {
+        "title": "Other communication",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/otherCommunication"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/otherCommunication/notPrevented": {
+        "title": "Not prevented",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/otherCommunication/notPrevented"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/otherCommunication/notPrevented/telepathicCommunication": {
+        "title": "Telepathic communication",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/otherCommunication/notPrevented/telepathicCommunication"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/otherCommunication/notPrevented/telepathicCommunication/suchAs": {
+        "title": "Such as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/otherCommunication/notPrevented/telepathicCommunication/suchAs"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/otherCommunication/notPrevented/telepathicCommunication/suchAs/betweenAWizardAnd": {
+        "title": "Between awizard and",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/otherCommunication/notPrevented/telepathicCommunication/suchAs/betweenAWizardAnd"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/movement": {
+        "title": "Movement",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/movement"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/movement/notPrevented": {
+        "title": "Not prevented",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/movement/notPrevented"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/movement/notPrevented/creaturesAndObjects": {
+        "title": "Creatures and objects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/movement/notPrevented/creaturesAndObjects"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/movement/notPrevented/creaturesAndObjects/intoAndOutOf": {
+        "title": "Into and out of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/movement/notPrevented/creaturesAndObjects/intoAndOutOf"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/permanency": {
+        "title": "Permanency",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/permanency"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/permanency/canBeMadePermanent": {
+        "title": "Can be made permanent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/permanency/canBeMadePermanent"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/permanency/canBeMadePermanent/via": {
+        "title": "Via",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/permanency/canBeMadePermanent/via"
+      },
+      "effects.spellEffectsBySpellId/mordenkainens-private-sanctum/mordenkainens-private-sanctum:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mordenkainens-private-sanctum/0/duration"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1": {
+        "title": "Sequester:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/sequester/0/source"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/prevents": {
+        "title": "Prevents",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/prevents"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/prevents/divinationSpells": {
+        "title": "Divination spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/prevents/divinationSpells"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/prevents/divinationSpells/fromWorking": {
+        "title": "From working",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/prevents/divinationSpells/fromWorking"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/prevents/divinationSpells/fromWorking/to": {
+        "title": "To",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/prevents/divinationSpells/fromWorking/to"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/prevents/divinationSpells/fromWorking/to/detectOrLocate": {
+        "title": "Detect or locate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/prevents/divinationSpells/fromWorking/to/detectOrLocate"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/renders": {
+        "title": "Renders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/renders"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/renders/theAffectedCreatureOrObject": {
+        "title": "The affected creature or object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/renders/theAffectedCreatureOrObject"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/renders/theAffectedCreatureOrObject/invisibleTo": {
+        "title": "Invisible to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/renders/theAffectedCreatureOrObject/invisibleTo"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/renders/theAffectedCreatureOrObject/invisibleTo/anyFormOf": {
+        "title": "Any form of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/renders/theAffectedCreatureOrObject/invisibleTo/anyFormOf"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/like": {
+        "title": "Like",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/like"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/doesNotPrevent": {
+        "title": "Does not prevent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/doesNotPrevent"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/doesNotPrevent/discovery": {
+        "title": "Discovery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/doesNotPrevent/discovery"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose": {
+        "title": "Become comatose",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively": {
+        "title": "Effectively",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively/inAStateOf": {
+        "title": "In astate of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively/inAStateOf"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation": {
+        "title": "Suspended animation",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until": {
+        "title": "Until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until/theSpell"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until/theSpell/orIsDispelMagic": {
+        "title": "Or is dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/affectedCreatures/becomeComatose/effectively/inAStateOf/suspendedAnimation/until/theSpell/orIsDispelMagic"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/willSave": {
+        "title": "Will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/willSave"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/willSave/prevents": {
+        "title": "Prevents",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/willSave/prevents"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/willSave/prevents/anAttendedOrMagicalObject": {
+        "title": "An attended or magical object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/willSave/prevents/anAttendedOrMagicalObject"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/willSave/prevents/anAttendedOrMagicalObject/fromBeing": {
+        "title": "From being",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/willSave/prevents/anAttendedOrMagicalObject/fromBeing"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/noSave": {
+        "title": "No save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/noSave"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/noSave/toSee": {
+        "title": "To see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/noSave/toSee"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/noSave/toDetectItWith": {
+        "title": "To detect it with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/noSave/toDetectItWith"
+      },
+      "effects.spellEffectsBySpellId/sequester/sequester:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/sequester/0/duration"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",

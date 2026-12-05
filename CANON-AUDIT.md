@@ -3212,3 +3212,32 @@ proportional chance), the both-warded resonating field with its four-band d100 t
 drain, 71-80 both affected, 81-97 both nonfunctional 1d4 minutes, 98-100 rift into another
 plane, silver-mirror material) — with the row recording that the source states no saving throw
 or spell resistance.
+
+#### Abjuration closes: the seals-and-sanctuary slice (2026-12-05)
+
+The last five spells close the school (78 total, all typed). Atonement: the burden-remover with
+the repentance requirement, the unwitting/compelled no-cost path, the 500 XP divine
+intercession for deliberate misdeeds (the quest-or-penance precedent noted), and the four
+purposes — reverse magical alignment change (no XP), restore a paladin's class, restore cleric
+or druid spell powers (intentional transgression costs the casting cleric 500 XP,
+unintentional costs nothing), and redemption or temptation (the subject's free choice, no
+duress or magical influence, outsiders and alignment-locked creatures excluded; prayer beads
+worth 500 gp in addition to the holy symbol). Forbiddance: the planar seal that auto-fails all
+teleportation, plane shifting, astral and ethereal travel, and summoning; the two-axis
+alignment damage (6d6 one axis, 12d6 both, Will halves, SR applies), the exit-and-reenter rule
+for creatures inside at casting, the optional entry password selected at casting, the
+dispeller-must-match-level rule, and the no-overlap boundary rule (holy water and rare
+incenses, 1,500 gp plus 1,500 gp per 60-foot cube; 1,000 gp more for a password). Mind blank:
+protection from everything that detects, influences, or reads emotions or thoughts, the limited
+wish/miracle/wish foil, and the scrying split — area scrying works but doesn't detect the
+subject, targeted scrying fails outright (24 hours). Mordenkainen's private sanctum (the TXT's
+own heading): the one-way privacy ward — outsiders see a dark foggy mass darkvision cannot
+penetrate, no sound escapes, insiders see out normally, scrying perceives nothing within,
+detect thoughts is foiled, speech is blocked by the sound barrier but sending/message/telepathy
+are not, movement passes freely, permanency applies (lead sheet, opaque glass, cotton, powdered
+chrysolite). Sequester: divination-proof and invisible to any form of sight, tactile and device
+discovery excepted, the comatose suspended animation, and the save split — an attended or
+magical object Will-negates being sequestered, but there is no save to see or detect it (the
+basilisk-eyelash material). With this slice Abjuration joins Evocation, Conjuration, and
+Transmutation as a closed school; the test pins all 78 typed with the closed-school regression
+check.

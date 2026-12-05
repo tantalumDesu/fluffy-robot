@@ -1085,3 +1085,26 @@ closing `partiallyTurned` out of order, and the row was rebuilt flat per the sta
 "Until expended or 10 min./level" is kind=manual → explicit {'unit':'minute','perCasterLevel':10}
 with the until-expended semantics riding the row. `tools/test_abjuration_liberty.py` (12
 tests). Suite 1623 OK. Gate 0.
+
+## Abjuration closes: seals-and-sanctuary slice (2026-12-05)
+
+Final five: atonement, forbiddance, mind-blank, mordenkainens-private-sanctum, sequester —
+**school closed at 78 typed** (AbjurationSchoolClosureTest pins the full-school count and the
+closed-school regression). Process notes: the forbiddance heredoc row failed three hand-closer
+fixes — the depth-scan showed the row dict closing itself early on the first chain line — and
+the row was rebuilt programmatically (dict built in Python, pformatted into the file; balance
+guaranteed by construction, first try). The KWPRE scan caught `with=` (→ `via=`), `as=` (→
+`like=`), and an earlier `in=` (→ `inside=`) pre-bake. Registry: mind-blank's flat "24 hours"
+derives to {'unit':'hour','amount':24} with no dismissible flag; the sanctum's "24 hours (D)"
+adds one. Atonement's XP machinery carries as explicit `xp`/`xpCost` fields (500 XP). Test
+first-run fixes per the standing rule (read baked JSON): restoreClass's `mayHave` is a sibling
+of `aPaladin`; the school total is 78, not the 37-spell slice-start untyped count.
+`tools/test_abjuration_seals.py` (9 tests). Suite 1632 OK. Gate 0. spellEffectsBySpellId 497.
+
+## Abjuration closed (2026-12-05)
+
+Five slices: wards-and-barriers (14), dispel-and-repulsion (8), trap-and-glyph (5),
+liberty-and-prison (5), seals-and-sanctuary (5). Schools closed to date: Evocation,
+Conjuration (incl. Creation/Healing/Calling/Teleportation), Transmutation, Divination,
+Abjuration. Remaining untyped schools: Necromancy (34), Enchantment (Compulsion 26, Charm 5),
+Illusion (Glamer 17, Figment 10+1, Shadow 8, Phantasm 5), Universal (5).
