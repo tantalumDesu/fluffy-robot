@@ -3310,6 +3310,366 @@ def catalogs(spells, feats, skills):
                         localConditionsMayWorsenThis=True),
         material='a short piece of fine copper wire')],
         duration={'unit': 'round', 'amount': 1})
+    # The Transmutation polymorph family: the form-assumption tiers ride the
+    # alter-self operation's shape with the per-tier caps and gains; polymorph
+    # any object is its own operation with the duration-factor tables.
+    # Canon: SPELLBOOK.txt.
+    spell('polymorph', [dict(
+        operation='form-assumption', applicationMode='adjudicate',
+        sameCreatureTypeRequired=True,
+        maximumSizeSteps=1,
+        hitDiceCap=5,
+        gains=['natural-size', 'mundane-movement', 'natural-armor',
+               'natural-weapons', 'racial-skill-bonuses', 'racial-bonus-feats',
+               'gross-physical-qualities'],
+        movementCaps={'flying': 120, 'nonflying': 60},
+        retainsAbilityScores=True,
+        retainsClassBabAndSaves=True,
+        retainsSupernaturalAndSpellLikeOfNormalForm=dict(
+            exceptThoseRequiringABodyPartTheNewFormLacks=True),
+        keepsExtraordinaryFromClassLevels=True,
+        losesOtherExtraordinary=True,
+        noNewExtraordinary=True,
+        noSupernaturalOrSpellLikeFromForm=True,
+        typeAndSubtypeRemainTheSame=True,
+        templateFormsBarred=True,
+        minorAndSignificantPhysicalQualitiesUnderYourControl=True,
+        effectivelyDisguisedAsAnAverageMember=True,
+        disguiseBonus=10,
+        equipmentMeldsOrStays=True,
+        meldedItemsReappearFunctionalOnRevert=True,
+        separatedBodyPartsOrEquipmentRevertToTrueForm=True,
+        speech=dict(verbalRequiresIntelligibleSpeech=True,
+                    somaticOrMaterialRequiresLimbsCapableOfFineManipulation=True),
+        spellcastingRetained=True,
+        extraLimbsDontGrantMoreAttacks=True)])
+    spell('shapechange', [dict(
+        operation='form-assumption', applicationMode='adjudicate',
+        anyNonuniqueCreatureOfAnyType=True,
+        sizeRange='Fine to Colossal',
+        hitDiceCap=25,
+        incorporealOrGaseousFormsAllowed=True,
+        gains=['all-extraordinary-attacks-and-qualities',
+               'all-supernatural-attacks-and-qualities'],
+        losesYourOwnSupernaturalAbilities=True,
+        typeAndSubtypeChangeToMatchTheNewForm=True,
+        gainsStrDexCon=dict(retainsIntWisCha=True),
+        anomalyNote='the source self-contradicts: the alter-self-derived body '
+                    'text gains only extraordinary attacks while the override '
+                    'grants all extraordinary and supernatural abilities '
+                    '(both attacks and qualities); the override paragraph is '
+                    'operative, the conflict transcribed as printed',
+        regainsLostHpAsIfRestedOnEachChange=dict(changingBackDoesNotHealFurther=True),
+        ifSlainRevertsToOriginalFormButRemainsDead=True,
+        changeOncePerRoundAsAFreeAction=dict(
+            beforeOrAfterYourRegularActionButNotDuringIt=True),
+        incorporealOrGaseousCreaturesAreImmune=True,
+        shapechangerSubtypeRevertsToNaturalForm='a standard action',
+        separatedBodyPartsOrEquipmentDoNotRevert=True,
+        disguiseBonus=10,
+        focus='a jade circlet worth no less than 1,500 gp (melds into the new '
+              'form when you change shape)')])
+    spell('animal-shapes', [dict(
+        operation='form-assumption', applicationMode='adjudicate',
+        mass=dict(oneWillingCreaturePerCasterLevel=True,
+                  allWithinFt=30,
+                  allTakeTheSameKindOfAnimalForm=True,
+                  noEffectOnUnwillingCreatures=True),
+        hitDiceCap=20,
+        usesTheAlternateFormSpecialAbility=True,
+        gains=['natural-size', 'mundane-movement', 'natural-armor',
+               'natural-weapons', 'racial-skill-bonuses', 'racial-bonus-feats',
+               'gross-physical-qualities'],
+        typeAndSubtypeRemainTheSame=True,
+        dismissal=dict(youMayDismissForAllRecipients=True,
+                       individualResume=dict(action='full-round',
+                                             endsForThatSubjectAlone=True)))])
+    spell('polymorph-any-object', [dict(
+        operation='polymorph-any-object', applicationMode='adjudicate',
+        targetLimit='one creature, or one nonmagical object of up to 100 cu. '
+                    'ft./level',
+        changesOneObjectOrCreatureIntoAnother=True,
+        durationFactor=dict(increases=[
+            dict(when='same kingdom (animal, vegetable, mineral)', increase=5),
+            dict(when='same class (mammals, fungi, metals, etc.)', increase=2),
+            dict(when='same size', increase=2),
+            dict(when='related (twig is to tree, wolf fur is to wolf, etc.)',
+                 increase=2),
+            dict(when='same or lower Intelligence', increase=2)],
+            durationTable=[
+                dict(factor='0', duration='20 minutes', example='pebble to human'),
+                dict(factor='2', duration='1 hour', example='marionette to human'),
+                dict(factor='4', duration='3 hours', example='human to marionette'),
+                dict(factor='5', duration='12 hours', example='lizard to manticore'),
+                dict(factor='6', duration='2 days', example='sheep to wool coat'),
+                dict(factor='7', duration='1 week', example='shrew to manticore'),
+                dict(factor='9+', duration='permanent', example='manticore to shrew')]),
+        grantsTheIntelligenceScoreOfTheNewForm=True,
+        wisdomAndCharismaGainedAsAppropriateIfTheOriginalLackedThem=True,
+        regainsLostHpAsIfRested=dict(changingBackDoesNotHealFurther=True),
+        ifSlainRevertsToOriginalFormButRemainsDead=True,
+        damageTakenByTheNewForm='injury or death can result; damage generally '
+                                'occurs when the new form is changed through '
+                                'physical force',
+        incorporealOrGaseousCreaturesAreImmune=True,
+        shapechangerSubtypeRevertsToNaturalForm='a standard action',
+        cannot=dict(makeANonmagicalObjectIntoAMagicItem=True,
+                    affectMagicItems=True,
+                    createGreatIntrinsicValue=['copper', 'silver', 'gems',
+                                               'silk', 'gold', 'platinum',
+                                               'mithral', 'adamantine'],
+                    reproduceColdIronSpecialProperties='to overcome damage '
+                                                       'reduction'),
+        duplicates=['baleful-polymorph', 'polymorph', 'flesh-to-stone',
+                    'stone-to-flesh', 'transmute-mud-to-rock',
+                    'transmute-metal-to-wood', 'transmute-rock-to-mud'])],
+        duration=False)
+    spell('reduce-animal', [dict(
+        operation='size-change', applicationMode='adjudicate',
+        steps=-1, requiresCreatureType='animal',
+        sizeChoices=['small', 'medium', 'large', 'huge'],
+        sizeAbilityAdjustments={'str': -2, 'dex': 2},
+        minimumAdjustedAbilityScore=1, bodyWeightMultiplier='1/8',
+        resizesWornAndCarriedGear=True, speedChanges=False,
+        attackAndAcBonusFromReducedSize=1,
+        naturalAttackDamageReducesWithTheNewSize=True,
+        reducedItemsRevertWhenTheyLeaveTheCreaturesPossession=True,
+        exclusiveGroup='magical-size-change', multipleSizeEffectsStack=False)],
+        countersAndDispels=None)
+    # The personal-transmutation buffs: movement modes, sensory grants, and
+    # the planar-shifted states. Canon: SPELLBOOK.txt.
+    spell('blink', [dict(
+        operation='blink', applicationMode='adjudicate',
+        blinksBetween='the Material Plane and the Ethereal Plane',
+        defense=dict(physicalAttacks=dict(missChance='50%',
+                                          blindFightDoesntHelp=True),
+                     attacksStrikingEthereal=dict(missChance='20%',
+                                                  note='concealment'),
+                     attackerSeesInvisible=dict(missChance='20%'),
+                     attackerSeesAndStrikesEthereal=dict(missChance=None),
+                     targetedSpells=dict(failChance='50%',
+                                         unlessTheyTargetInvisibleEthereal=True),
+                     areaAttacks=dict(damage='half',
+                                      fullOnEtherealExtendingEffects=True)),
+        offense=dict(yourAttacks=dict(missChance='20%',
+                                      strikeAsInvisible=dict(attackBonus=2,
+                                                             targetDeniedDex=True)),
+                     yourSpells=dict(failChance='20%',
+                                     note='activating just as you go ethereal, '
+                                          'typically not affecting the Material '
+                                          'Plane')),
+        falling=dict(damage='half',
+                     because='you fall only while you are material'),
+        steppingThrough=dict(solidObjects=True,
+                             butNotSeeThrough=True,
+                             each5FtOfSolidMaterial='50% chance you become '
+                                                    'material, shunted to the '
+                                                    'nearest open space, 1d6 '
+                                                    'damage per 5 feet so '
+                                                    'traveled'),
+        speedMultiplier='three-quarters',
+        etherealPerception=dict(canSeeAndAttackEtherealCreatures=True,
+                                materialSightAndHearingLimitedToFt=60,
+                                forceEffectsAndAbjurationsAffectNormally=True,
+                                cantAttackMaterialCreatures=True,
+                                yourSpellsAffectOnlyEtherealThings=True),
+        duration={'unit': 'round', 'perCasterLevel': 1, 'dismissible': True})])
+    spell('darkvision', [dict(
+        operation='senses', applicationMode='adjudicate',
+        darkvision=dict(rangeFt=60,
+                        blackAndWhiteOnly=True,
+                        otherwiseLikeNormalSight=True,
+                        doesNotSeeInMagicalDarkness=True),
+        permanency=True)])
+    spell('feather-fall', [dict(
+        operation='feather-fall', applicationMode='adjudicate',
+        fallRateFtPerRound=60,
+        noDamageOnLandingWhileTheSpellIsInEffect=True,
+        normalFallingResumesWhenTheDurationExpires=True,
+        capacity=dict(oneMediumOrSmallerCreatureOrObjectPerLevel=True,
+                      largeCountsAsTwo=True, hugeCountsAsFour=True,
+                      includesGearUpToMaximumLoad=True),
+        casting=dict(freeAction=True, evenWhenItIsntYourTurn=True,
+                     countsTowardTheOneQuickenedPerRoundLimit=True),
+        fallingItem=dict(halfNormalDamageBasedOnWeight=True,
+                         noBonusForTheHeightOfTheDrop=True),
+        onlyFreeFallingObjects='it does not affect a sword blow or a charging '
+                               'or flying creature',
+        noSpecialEffectOnRangedWeapons='unless they are falling quite a distance')],
+        duration={'unit': 'round', 'perCasterLevel': 1})
+    spell('gaseous-form', [dict(
+        operation='gaseous-form', applicationMode='adjudicate',
+        subjectAndGearBecomeInsubstantialMistyAndTranslucent=True,
+        armor=dict(materialArmorIncludingNaturalIsWorthless=True,
+                   stillApplies=['size', 'Dexterity', 'deflection bonuses',
+                                 'armor bonuses from force effects']),
+        damageReduction='10/magic',
+        immuneTo=['poison', 'critical hits'],
+        cannot=dict(attack=True,
+                    castSpellsWithVerbalSomaticMaterialOrFocusComponents=True,
+                    run=True,
+                    enterWaterOrOtherLiquid=True,
+                    manipulateObjectsOrActivateItems=True),
+        silentStillAndEschewedSpellsStillUsable=True,
+        touchSpellReadyDischargesHarmlessly=True,
+        losesSupernaturalAbilities=True,
+        flight=dict(speedFt=10, maneuverability='perfect'),
+        passesThroughSmallHolesNarrowOpeningsEvenCracks=True,
+        subjectToWind=True,
+        continuouslyActiveItemsRemainActive=True)])
+    spell('glibness', [dict(
+        operation='conditional-bonus', applicationMode='adjudicate',
+        skill='bluff', bonus=30, bonusType=None,
+        appliesOnlyTo='convincing another of the truth of your words (not '
+                      'feinting, diversions, or hidden-message innuendo)',
+        magicalLieDetection=dict(vsEffectsThatDetectLiesOrForceTruth=dict(
+            casterLevelCheck=dict(dc='15 + your caster level',
+                                  onFailure='the effect does not detect your '
+                                            'lies or force you to speak only '
+                                            'the truth'))),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
+    spell('pass-without-trace', [dict(
+        operation='pass-without-trace', applicationMode='adjudicate',
+        leavesNeitherFootprintsNorScent=True,
+        trackingImpossible='by nonmagical means',
+        worksAcrossAnyTypeOfTerrain=True)])
+    spell('water-walk', [dict(
+        operation='water-walk', applicationMode='adjudicate',
+        treadsOnAnyLiquidAsIfFirmGround=True,
+        surfaces=['mud', 'oil', 'snow', 'quicksand', 'running water', 'ice',
+                  'even lava'],
+        feetHoverAnInchOrTwoAboveTheSurface=True,
+        moltenLavaStillDamagesFromTheHeat=True,
+        canWalkRunChargeOrOtherwiseMoveNormally=True,
+        castUnderwaterOrSubmerged='borne toward the surface at 60 feet per '
+                                  'round until you can stand on it')])
+    spell('wind-walk', [dict(
+        operation='wind-walk', applicationMode='adjudicate',
+        bodyBecomesCloudlikeVapor='as the gaseous form spell',
+        companions=dict(oneTouchedCreaturePerThreeLevels=True,
+                        eachActsIndependently=True),
+        flight=dict(normal=dict(speedFt=10, maneuverability='perfect'),
+                    withTheMagicalWind=dict(upToFtPerRound=600,
+                                            note='60 mph',
+                                            maneuverability='poor')),
+        notInvisibleButMistyAndTranslucent=True,
+        whiteCladMistakenForClouds=dict(chance='80%'),
+        formChanges=dict(regainPhysicalFormAsDesired=True,
+                         eachChangeTakesRounds=5,
+                         countsTowardTheDuration='as does time spent in '
+                                                'physical form'),
+        dismissal=dict(youCanDismiss=True,
+                       forIndividualWindWalkers=True),
+        lastMinute=dict(descendsFtPerRound=60, totalFt=600,
+                        mayDescendFaster=True,
+                        warnsThatTheSpellIsAboutToEnd=True))],
+        duration={'unit': 'hour', 'perCasterLevel': 1, 'dismissible': True})
+    spell('ethereal-jaunt', [dict(
+        operation='ethereal-shift', applicationMode='adjudicate',
+        becomesEthereal='along with your equipment',
+        ethereal=dict(invisible=True, insubstantial=True,
+                      moveInAnyDirection=dict(speedMultiplier='half'),
+                      passThroughSolidObjectsIncludingLivingCreatures=True,
+                      materialSightAndHearingLimitedToFt=60,
+                      seesTheMaterialPlaneAsGrayAndEphemeral=True),
+        forceEffectsAndAbjurations=dict(affectNormally=True,
+                                        extendOntoTheEtherealFromTheMaterial=True,
+                                        notViceVersa=True),
+        etherealCreaturesAndObjectsTreatedAsMaterial=True,
+        endingInsideAMaterialObject=dict(shuntedToNearestOpenSpace=True,
+                                         damage='1d6 per 5 feet so traveled'),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)',
+        duration={'unit': 'round', 'perCasterLevel': 1, 'dismissible': True})])
+    spell('etherealness', [dict(
+        operation='ethereal-shift', applicationMode='adjudicate',
+        becomesEthereal='along with your equipment',
+        ethereal=dict(invisible=True, insubstantial=True,
+                      moveInAnyDirection=dict(speedMultiplier='half'),
+                      passThroughSolidObjectsIncludingLivingCreatures=True,
+                      materialSightAndHearingLimitedToFt=60,
+                      seesTheMaterialPlaneAsGrayAndEphemeral=True),
+        forceEffectsAndAbjurations=dict(affectNormally=True,
+                                        extendOntoTheEtherealFromTheMaterial=True,
+                                        notViceVersa=True),
+        etherealCreaturesAndObjectsTreatedAsMaterial=True,
+        endingInsideAMaterialObject=dict(shuntedToNearestOpenSpace=True,
+                                         damage='1d6 per 5 feet so traveled'),
+        companions=dict(willingCreaturesJoinedByLinkedHands=True,
+                        besidesYourselfOnePerThreeCasterLevels=True,
+                        onceEtherealTheyNeedNotStayTogether=True),
+        whenTheSpellExpires='all affected creatures on the Ethereal Plane '
+                            'return to material existence')])
+    spell('time-stop', [dict(
+        operation='time-stop', applicationMode='adjudicate',
+        apparentRounds='1d4+1',
+        youSpeedUpGreatly=True,
+        otherCreaturesSeemFrozen=dict(invulnerableToYourAttacksAndSpells=True,
+                                      cannotBeTargetedByAnyAttackOrSpell=True),
+        normalAndMagicalFireColdGasAndTheLikeCanStillHarmYou=True,
+        areaSpellsLongerThanTheRemainingDuration=dict(
+            normalEffectsOnOtherCreaturesOnceTheTimeStopEnds=True),
+        cannotMoveOrHarmItemsHeldCarriedOrWornByCreaturesStuckInNormalTime=True,
+        canAffectAnyItemNotInAnotherCreaturesPossession=True,
+        undetectableWhileItLasts=True,
+        cannotEnterAnAntimagicField=dict(whileUnderTheEffect=True),
+        duration={'unit': 'round', 'amount': 1})], duration=False)
+    spell('meld-into-stone', [dict(
+        operation='meld-into-stone', applicationMode='adjudicate',
+        melds='your body and not more than 100 pounds of nonliving gear into a '
+              'single block of stone large enough to accommodate your body in '
+              'all three dimensions',
+        failsIfEitherConditionIsViolated=True,
+        whileInTheStone=dict(remainInContactWithTheMeldedFace=True,
+                             awareOfThePassageOfTime=True,
+                             canCastSpellsOnYourself=True,
+                             nothingOutsideCanBeSeen=True,
+                             canStillHearAroundYou=True),
+        damage=dict(minorPhysicalDamageDoesNotHarmYou=True,
+                    partialDestructionThatYouNoLongerFit=dict(expelled=True,
+                                                              damage='5d6'),
+                    completeDestruction=dict(expelled=True,
+                                             slainInstantlyUnless=dict(
+                                                 save=dict(type='fortitude',
+                                                           dc=18)))),
+        voluntaryExit=dict(throughTheSurfaceYouEntered=True,
+                           anyTimeBeforeTheDurationExpires=True),
+        expiryOrDispel=dict(violentlyExpelled=True, damage='5d6'),
+        spellsCastOnYourStone=dict(
+            stoneToFlesh=dict(expelled=True, damage='5d6'),
+            stoneShape=dict(damage='3d6', doesNotExpel=True),
+            transmuteRockToMud=dict(expelled=True,
+                                    slainInstantlyUnlessFortDc18=dict(
+                                        onSavedExpelledOnly=True)),
+            passwall=dict(expelledWithoutDamage=True)))])
+    spell('statue', [dict(
+        operation='statue', applicationMode='adjudicate',
+        turnsToSolidStone='along with any garments and equipment worn or carried',
+        hardness=8,
+        retainsItsOwnHitPoints=True,
+        can=dict(seeHearAndSmellNormally=True,
+                 returnActAndReturnInstantly=dict(action='free action',
+                                                  asLongAsTheDurationIsInEffect=True)),
+        doesNotNeedToEatOrBreathe=True,
+        feelingLimitedTo='sensations that can affect the granite-hard substance '
+                         'of the body',
+        chippingIsAMereScratch=dict(breakingOffAnArmIsSeriousDamage=True))])
+    spell('tree-shape', [dict(
+        operation='tree-shape', applicationMode='adjudicate',
+        form='a Large living tree or shrub, or a Large dead tree trunk with a '
+             'small number of limbs',
+        closestInspectionCannotRevealYou=True,
+        detectMagicRevealsOnly='a faint transmutation on the tree',
+        observeEverythingAroundYouNormally=True,
+        hitPointsAndSaveBonusesUnaffected=True,
+        gains=dict(naturalArmorBonus=10),
+        effectiveDexterityScore=0, speedFt=0,
+        immuneToCriticalHits=True,
+        allClothingAndGearChangesWithYou=True,
+        dismissal=dict(freeActionInsteadOfStandard=True),
+        sourceNote='saving throw and spell resistance are unstated in the '
+                   'source (review)')])
 
     # The wound family: cure and inflict mirror each other — positive energy
     # cures living creatures and wounds undead, negative energy reverses it

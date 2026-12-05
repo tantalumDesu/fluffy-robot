@@ -185657,6 +185657,872 @@
           }
         }
       ],
+      "polymorph": [
+        {
+          "operation": "form-assumption",
+          "applicationMode": "adjudicate",
+          "sameCreatureTypeRequired": true,
+          "maximumSizeSteps": 1,
+          "hitDiceCap": 5,
+          "gains": [
+            "natural-size",
+            "mundane-movement",
+            "natural-armor",
+            "natural-weapons",
+            "racial-skill-bonuses",
+            "racial-bonus-feats",
+            "gross-physical-qualities"
+          ],
+          "movementCaps": {
+            "flying": 120,
+            "nonflying": 60
+          },
+          "retainsAbilityScores": true,
+          "retainsClassBabAndSaves": true,
+          "retainsSupernaturalAndSpellLikeOfNormalForm": {
+            "exceptThoseRequiringABodyPartTheNewFormLacks": true
+          },
+          "keepsExtraordinaryFromClassLevels": true,
+          "losesOtherExtraordinary": true,
+          "noNewExtraordinary": true,
+          "noSupernaturalOrSpellLikeFromForm": true,
+          "typeAndSubtypeRemainTheSame": true,
+          "templateFormsBarred": true,
+          "minorAndSignificantPhysicalQualitiesUnderYourControl": true,
+          "effectivelyDisguisedAsAnAverageMember": true,
+          "disguiseBonus": 10,
+          "equipmentMeldsOrStays": true,
+          "meldedItemsReappearFunctionalOnRevert": true,
+          "separatedBodyPartsOrEquipmentRevertToTrueForm": true,
+          "speech": {
+            "verbalRequiresIntelligibleSpeech": true,
+            "somaticOrMaterialRequiresLimbsCapableOfFineManipulation": true
+          },
+          "spellcastingRetained": true,
+          "extraLimbsDontGrantMoreAttacks": true,
+          "id": "polymorph:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Polymorph"
+          }
+        }
+      ],
+      "shapechange": [
+        {
+          "operation": "form-assumption",
+          "applicationMode": "adjudicate",
+          "anyNonuniqueCreatureOfAnyType": true,
+          "sizeRange": "Fine to Colossal",
+          "hitDiceCap": 25,
+          "incorporealOrGaseousFormsAllowed": true,
+          "gains": [
+            "all-extraordinary-attacks-and-qualities",
+            "all-supernatural-attacks-and-qualities"
+          ],
+          "losesYourOwnSupernaturalAbilities": true,
+          "typeAndSubtypeChangeToMatchTheNewForm": true,
+          "gainsStrDexCon": {
+            "retainsIntWisCha": true
+          },
+          "anomalyNote": "the source self-contradicts: the alter-self-derived body text gains only extraordinary attacks while the override grants all extraordinary and supernatural abilities (both attacks and qualities); the override paragraph is operative, the conflict transcribed as printed",
+          "regainsLostHpAsIfRestedOnEachChange": {
+            "changingBackDoesNotHealFurther": true
+          },
+          "ifSlainRevertsToOriginalFormButRemainsDead": true,
+          "changeOncePerRoundAsAFreeAction": {
+            "beforeOrAfterYourRegularActionButNotDuringIt": true
+          },
+          "incorporealOrGaseousCreaturesAreImmune": true,
+          "shapechangerSubtypeRevertsToNaturalForm": "a standard action",
+          "separatedBodyPartsOrEquipmentDoNotRevert": true,
+          "disguiseBonus": 10,
+          "focus": "a jade circlet worth no less than 1,500 gp (melds into the new form when you change shape)",
+          "id": "shapechange:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Shapechange"
+          }
+        }
+      ],
+      "animal-shapes": [
+        {
+          "operation": "form-assumption",
+          "applicationMode": "adjudicate",
+          "mass": {
+            "oneWillingCreaturePerCasterLevel": true,
+            "allWithinFt": 30,
+            "allTakeTheSameKindOfAnimalForm": true,
+            "noEffectOnUnwillingCreatures": true
+          },
+          "hitDiceCap": 20,
+          "usesTheAlternateFormSpecialAbility": true,
+          "gains": [
+            "natural-size",
+            "mundane-movement",
+            "natural-armor",
+            "natural-weapons",
+            "racial-skill-bonuses",
+            "racial-bonus-feats",
+            "gross-physical-qualities"
+          ],
+          "typeAndSubtypeRemainTheSame": true,
+          "dismissal": {
+            "youMayDismissForAllRecipients": true,
+            "individualResume": {
+              "action": "full-round",
+              "endsForThatSubjectAlone": true
+            }
+          },
+          "id": "animal-shapes:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Animal Shapes"
+          }
+        }
+      ],
+      "polymorph-any-object": [
+        {
+          "operation": "polymorph-any-object",
+          "applicationMode": "adjudicate",
+          "targetLimit": "one creature, or one nonmagical object of up to 100 cu. ft./level",
+          "changesOneObjectOrCreatureIntoAnother": true,
+          "durationFactor": {
+            "increases": [
+              {
+                "when": "same kingdom (animal, vegetable, mineral)",
+                "increase": 5
+              },
+              {
+                "when": "same class (mammals, fungi, metals, etc.)",
+                "increase": 2
+              },
+              {
+                "when": "same size",
+                "increase": 2
+              },
+              {
+                "when": "related (twig is to tree, wolf fur is to wolf, etc.)",
+                "increase": 2
+              },
+              {
+                "when": "same or lower Intelligence",
+                "increase": 2
+              }
+            ],
+            "durationTable": [
+              {
+                "factor": "0",
+                "duration": "20 minutes",
+                "example": "pebble to human"
+              },
+              {
+                "factor": "2",
+                "duration": "1 hour",
+                "example": "marionette to human"
+              },
+              {
+                "factor": "4",
+                "duration": "3 hours",
+                "example": "human to marionette"
+              },
+              {
+                "factor": "5",
+                "duration": "12 hours",
+                "example": "lizard to manticore"
+              },
+              {
+                "factor": "6",
+                "duration": "2 days",
+                "example": "sheep to wool coat"
+              },
+              {
+                "factor": "7",
+                "duration": "1 week",
+                "example": "shrew to manticore"
+              },
+              {
+                "factor": "9+",
+                "duration": "permanent",
+                "example": "manticore to shrew"
+              }
+            ]
+          },
+          "grantsTheIntelligenceScoreOfTheNewForm": true,
+          "wisdomAndCharismaGainedAsAppropriateIfTheOriginalLackedThem": true,
+          "regainsLostHpAsIfRested": {
+            "changingBackDoesNotHealFurther": true
+          },
+          "ifSlainRevertsToOriginalFormButRemainsDead": true,
+          "damageTakenByTheNewForm": "injury or death can result; damage generally occurs when the new form is changed through physical force",
+          "incorporealOrGaseousCreaturesAreImmune": true,
+          "shapechangerSubtypeRevertsToNaturalForm": "a standard action",
+          "cannot": {
+            "makeANonmagicalObjectIntoAMagicItem": true,
+            "affectMagicItems": true,
+            "createGreatIntrinsicValue": [
+              "copper",
+              "silver",
+              "gems",
+              "silk",
+              "gold",
+              "platinum",
+              "mithral",
+              "adamantine"
+            ],
+            "reproduceColdIronSpecialProperties": "to overcome damage reduction"
+          },
+          "duplicates": [
+            "baleful-polymorph",
+            "polymorph",
+            "flesh-to-stone",
+            "stone-to-flesh",
+            "transmute-mud-to-rock",
+            "transmute-metal-to-wood",
+            "transmute-rock-to-mud"
+          ],
+          "id": "polymorph-any-object:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Polymorph Any Object"
+          }
+        }
+      ],
+      "reduce-animal": [
+        {
+          "operation": "size-change",
+          "applicationMode": "recipient-sheet",
+          "steps": -1,
+          "requiresCreatureType": "animal",
+          "sizeChoices": [
+            "small",
+            "medium",
+            "large",
+            "huge"
+          ],
+          "sizeAbilityAdjustments": {
+            "str": -2,
+            "dex": 2
+          },
+          "minimumAdjustedAbilityScore": 1,
+          "bodyWeightMultiplier": "1/8",
+          "resizesWornAndCarriedGear": true,
+          "speedChanges": false,
+          "attackAndAcBonusFromReducedSize": 1,
+          "naturalAttackDamageReducesWithTheNewSize": true,
+          "reducedItemsRevertWhenTheyLeaveTheCreaturesPossession": true,
+          "exclusiveGroup": "magical-size-change",
+          "multipleSizeEffectsStack": false,
+          "id": "reduce-animal:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Reduce Animal"
+          },
+          "countersAndDispels": null
+        }
+      ],
+      "blink": [
+        {
+          "operation": "blink",
+          "applicationMode": "adjudicate",
+          "blinksBetween": "the Material Plane and the Ethereal Plane",
+          "defense": {
+            "physicalAttacks": {
+              "missChance": "50%",
+              "blindFightDoesntHelp": true
+            },
+            "attacksStrikingEthereal": {
+              "missChance": "20%",
+              "note": "concealment"
+            },
+            "attackerSeesInvisible": {
+              "missChance": "20%"
+            },
+            "attackerSeesAndStrikesEthereal": {
+              "missChance": null
+            },
+            "targetedSpells": {
+              "failChance": "50%",
+              "unlessTheyTargetInvisibleEthereal": true
+            },
+            "areaAttacks": {
+              "damage": "half",
+              "fullOnEtherealExtendingEffects": true
+            }
+          },
+          "offense": {
+            "yourAttacks": {
+              "missChance": "20%",
+              "strikeAsInvisible": {
+                "attackBonus": 2,
+                "targetDeniedDex": true
+              }
+            },
+            "yourSpells": {
+              "failChance": "20%",
+              "note": "activating just as you go ethereal, typically not affecting the Material Plane"
+            }
+          },
+          "falling": {
+            "damage": "half",
+            "because": "you fall only while you are material"
+          },
+          "steppingThrough": {
+            "solidObjects": true,
+            "butNotSeeThrough": true,
+            "each5FtOfSolidMaterial": "50% chance you become material, shunted to the nearest open space, 1d6 damage per 5 feet so traveled"
+          },
+          "speedMultiplier": "three-quarters",
+          "etherealPerception": {
+            "canSeeAndAttackEtherealCreatures": true,
+            "materialSightAndHearingLimitedToFt": 60,
+            "forceEffectsAndAbjurationsAffectNormally": true,
+            "cantAttackMaterialCreatures": true,
+            "yourSpellsAffectOnlyEtherealThings": true
+          },
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "id": "blink:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Blink"
+          }
+        }
+      ],
+      "darkvision": [
+        {
+          "operation": "senses",
+          "applicationMode": "recipient-sheet",
+          "darkvision": {
+            "rangeFt": 60,
+            "blackAndWhiteOnly": true,
+            "otherwiseLikeNormalSight": true,
+            "doesNotSeeInMagicalDarkness": true
+          },
+          "permanency": true,
+          "id": "darkvision:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Darkvision"
+          }
+        }
+      ],
+      "feather-fall": [
+        {
+          "operation": "feather-fall",
+          "applicationMode": "adjudicate",
+          "fallRateFtPerRound": 60,
+          "noDamageOnLandingWhileTheSpellIsInEffect": true,
+          "normalFallingResumesWhenTheDurationExpires": true,
+          "capacity": {
+            "oneMediumOrSmallerCreatureOrObjectPerLevel": true,
+            "largeCountsAsTwo": true,
+            "hugeCountsAsFour": true,
+            "includesGearUpToMaximumLoad": true
+          },
+          "casting": {
+            "freeAction": true,
+            "evenWhenItIsntYourTurn": true,
+            "countsTowardTheOneQuickenedPerRoundLimit": true
+          },
+          "fallingItem": {
+            "halfNormalDamageBasedOnWeight": true,
+            "noBonusForTheHeightOfTheDrop": true
+          },
+          "onlyFreeFallingObjects": "it does not affect a sword blow or a charging or flying creature",
+          "noSpecialEffectOnRangedWeapons": "unless they are falling quite a distance",
+          "id": "feather-fall:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Feather Fall"
+          }
+        }
+      ],
+      "gaseous-form": [
+        {
+          "operation": "gaseous-form",
+          "applicationMode": "adjudicate",
+          "subjectAndGearBecomeInsubstantialMistyAndTranslucent": true,
+          "armor": {
+            "materialArmorIncludingNaturalIsWorthless": true,
+            "stillApplies": [
+              "size",
+              "Dexterity",
+              "deflection bonuses",
+              "armor bonuses from force effects"
+            ]
+          },
+          "damageReduction": "10/magic",
+          "immuneTo": [
+            "poison",
+            "critical hits"
+          ],
+          "cannot": {
+            "attack": true,
+            "castSpellsWithVerbalSomaticMaterialOrFocusComponents": true,
+            "run": true,
+            "enterWaterOrOtherLiquid": true,
+            "manipulateObjectsOrActivateItems": true
+          },
+          "silentStillAndEschewedSpellsStillUsable": true,
+          "touchSpellReadyDischargesHarmlessly": true,
+          "losesSupernaturalAbilities": true,
+          "flight": {
+            "speedFt": 10,
+            "maneuverability": "perfect"
+          },
+          "passesThroughSmallHolesNarrowOpeningsEvenCracks": true,
+          "subjectToWind": true,
+          "continuouslyActiveItemsRemainActive": true,
+          "id": "gaseous-form:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Gaseous Form"
+          }
+        }
+      ],
+      "glibness": [
+        {
+          "operation": "conditional-bonus",
+          "applicationMode": "adjudicate",
+          "skill": "bluff",
+          "bonus": 30,
+          "bonusType": null,
+          "appliesOnlyTo": "convincing another of the truth of your words (not feinting, diversions, or hidden-message innuendo)",
+          "magicalLieDetection": {
+            "vsEffectsThatDetectLiesOrForceTruth": {
+              "casterLevelCheck": {
+                "dc": "15 + your caster level",
+                "onFailure": "the effect does not detect your lies or force you to speak only the truth"
+              }
+            }
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "glibness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Glibness"
+          }
+        }
+      ],
+      "pass-without-trace": [
+        {
+          "operation": "pass-without-trace",
+          "applicationMode": "adjudicate",
+          "leavesNeitherFootprintsNorScent": true,
+          "trackingImpossible": "by nonmagical means",
+          "worksAcrossAnyTypeOfTerrain": true,
+          "id": "pass-without-trace:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Pass without Trace"
+          }
+        }
+      ],
+      "water-walk": [
+        {
+          "operation": "water-walk",
+          "applicationMode": "adjudicate",
+          "treadsOnAnyLiquidAsIfFirmGround": true,
+          "surfaces": [
+            "mud",
+            "oil",
+            "snow",
+            "quicksand",
+            "running water",
+            "ice",
+            "even lava"
+          ],
+          "feetHoverAnInchOrTwoAboveTheSurface": true,
+          "moltenLavaStillDamagesFromTheHeat": true,
+          "canWalkRunChargeOrOtherwiseMoveNormally": true,
+          "castUnderwaterOrSubmerged": "borne toward the surface at 60 feet per round until you can stand on it",
+          "id": "water-walk:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Water Walk"
+          }
+        }
+      ],
+      "wind-walk": [
+        {
+          "operation": "wind-walk",
+          "applicationMode": "adjudicate",
+          "bodyBecomesCloudlikeVapor": "as the gaseous form spell",
+          "companions": {
+            "oneTouchedCreaturePerThreeLevels": true,
+            "eachActsIndependently": true
+          },
+          "flight": {
+            "normal": {
+              "speedFt": 10,
+              "maneuverability": "perfect"
+            },
+            "withTheMagicalWind": {
+              "upToFtPerRound": 600,
+              "note": "60 mph",
+              "maneuverability": "poor"
+            }
+          },
+          "notInvisibleButMistyAndTranslucent": true,
+          "whiteCladMistakenForClouds": {
+            "chance": "80%"
+          },
+          "formChanges": {
+            "regainPhysicalFormAsDesired": true,
+            "eachChangeTakesRounds": 5,
+            "countsTowardTheDuration": "as does time spent in physical form"
+          },
+          "dismissal": {
+            "youCanDismiss": true,
+            "forIndividualWindWalkers": true
+          },
+          "lastMinute": {
+            "descendsFtPerRound": 60,
+            "totalFt": 600,
+            "mayDescendFaster": true,
+            "warnsThatTheSpellIsAboutToEnd": true
+          },
+          "id": "wind-walk:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Wind Walk"
+          }
+        }
+      ],
+      "ethereal-jaunt": [
+        {
+          "operation": "ethereal-shift",
+          "applicationMode": "adjudicate",
+          "becomesEthereal": "along with your equipment",
+          "ethereal": {
+            "invisible": true,
+            "insubstantial": true,
+            "moveInAnyDirection": {
+              "speedMultiplier": "half"
+            },
+            "passThroughSolidObjectsIncludingLivingCreatures": true,
+            "materialSightAndHearingLimitedToFt": 60,
+            "seesTheMaterialPlaneAsGrayAndEphemeral": true
+          },
+          "forceEffectsAndAbjurations": {
+            "affectNormally": true,
+            "extendOntoTheEtherealFromTheMaterial": true,
+            "notViceVersa": true
+          },
+          "etherealCreaturesAndObjectsTreatedAsMaterial": true,
+          "endingInsideAMaterialObject": {
+            "shuntedToNearestOpenSpace": true,
+            "damage": "1d6 per 5 feet so traveled"
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "duration": {
+            "unit": "round",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "id": "ethereal-jaunt:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Ethereal Jaunt"
+          }
+        }
+      ],
+      "etherealness": [
+        {
+          "operation": "ethereal-shift",
+          "applicationMode": "adjudicate",
+          "becomesEthereal": "along with your equipment",
+          "ethereal": {
+            "invisible": true,
+            "insubstantial": true,
+            "moveInAnyDirection": {
+              "speedMultiplier": "half"
+            },
+            "passThroughSolidObjectsIncludingLivingCreatures": true,
+            "materialSightAndHearingLimitedToFt": 60,
+            "seesTheMaterialPlaneAsGrayAndEphemeral": true
+          },
+          "forceEffectsAndAbjurations": {
+            "affectNormally": true,
+            "extendOntoTheEtherealFromTheMaterial": true,
+            "notViceVersa": true
+          },
+          "etherealCreaturesAndObjectsTreatedAsMaterial": true,
+          "endingInsideAMaterialObject": {
+            "shuntedToNearestOpenSpace": true,
+            "damage": "1d6 per 5 feet so traveled"
+          },
+          "companions": {
+            "willingCreaturesJoinedByLinkedHands": true,
+            "besidesYourselfOnePerThreeCasterLevels": true,
+            "onceEtherealTheyNeedNotStayTogether": true
+          },
+          "whenTheSpellExpires": "all affected creatures on the Ethereal Plane return to material existence",
+          "id": "etherealness:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Etherealness"
+          }
+        }
+      ],
+      "time-stop": [
+        {
+          "operation": "time-stop",
+          "applicationMode": "adjudicate",
+          "apparentRounds": "1d4+1",
+          "youSpeedUpGreatly": true,
+          "otherCreaturesSeemFrozen": {
+            "invulnerableToYourAttacksAndSpells": true,
+            "cannotBeTargetedByAnyAttackOrSpell": true
+          },
+          "normalAndMagicalFireColdGasAndTheLikeCanStillHarmYou": true,
+          "areaSpellsLongerThanTheRemainingDuration": {
+            "normalEffectsOnOtherCreaturesOnceTheTimeStopEnds": true
+          },
+          "cannotMoveOrHarmItemsHeldCarriedOrWornByCreaturesStuckInNormalTime": true,
+          "canAffectAnyItemNotInAnotherCreaturesPossession": true,
+          "undetectableWhileItLasts": true,
+          "cannotEnterAnAntimagicField": {
+            "whileUnderTheEffect": true
+          },
+          "duration": null,
+          "id": "time-stop:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Time Stop"
+          }
+        }
+      ],
+      "meld-into-stone": [
+        {
+          "operation": "meld-into-stone",
+          "applicationMode": "adjudicate",
+          "melds": "your body and not more than 100 pounds of nonliving gear into a single block of stone large enough to accommodate your body in all three dimensions",
+          "failsIfEitherConditionIsViolated": true,
+          "whileInTheStone": {
+            "remainInContactWithTheMeldedFace": true,
+            "awareOfThePassageOfTime": true,
+            "canCastSpellsOnYourself": true,
+            "nothingOutsideCanBeSeen": true,
+            "canStillHearAroundYou": true
+          },
+          "damage": {
+            "minorPhysicalDamageDoesNotHarmYou": true,
+            "partialDestructionThatYouNoLongerFit": {
+              "expelled": true,
+              "damage": "5d6"
+            },
+            "completeDestruction": {
+              "expelled": true,
+              "slainInstantlyUnless": {
+                "save": {
+                  "type": "fortitude",
+                  "dc": 18
+                }
+              }
+            }
+          },
+          "voluntaryExit": {
+            "throughTheSurfaceYouEntered": true,
+            "anyTimeBeforeTheDurationExpires": true
+          },
+          "expiryOrDispel": {
+            "violentlyExpelled": true,
+            "damage": "5d6"
+          },
+          "spellsCastOnYourStone": {
+            "stoneToFlesh": {
+              "expelled": true,
+              "damage": "5d6"
+            },
+            "stoneShape": {
+              "damage": "3d6",
+              "doesNotExpel": true
+            },
+            "transmuteRockToMud": {
+              "expelled": true,
+              "slainInstantlyUnlessFortDc18": {
+                "onSavedExpelledOnly": true
+              }
+            },
+            "passwall": {
+              "expelledWithoutDamage": true
+            }
+          },
+          "id": "meld-into-stone:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "minute",
+            "perCasterLevel": 10
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Meld into Stone"
+          }
+        }
+      ],
+      "statue": [
+        {
+          "operation": "statue",
+          "applicationMode": "adjudicate",
+          "turnsToSolidStone": "along with any garments and equipment worn or carried",
+          "hardness": 8,
+          "retainsItsOwnHitPoints": true,
+          "can": {
+            "seeHearAndSmellNormally": true,
+            "returnActAndReturnInstantly": {
+              "action": "free action",
+              "asLongAsTheDurationIsInEffect": true
+            }
+          },
+          "doesNotNeedToEatOrBreathe": true,
+          "feelingLimitedTo": "sensations that can affect the granite-hard substance of the body",
+          "chippingIsAMereScratch": {
+            "breakingOffAnArmIsSeriousDamage": true
+          },
+          "id": "statue:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Statue"
+          }
+        }
+      ],
+      "tree-shape": [
+        {
+          "operation": "tree-shape",
+          "applicationMode": "adjudicate",
+          "form": "a Large living tree or shrub, or a Large dead tree trunk with a small number of limbs",
+          "closestInspectionCannotRevealYou": true,
+          "detectMagicRevealsOnly": "a faint transmutation on the tree",
+          "observeEverythingAroundYouNormally": true,
+          "hitPointsAndSaveBonusesUnaffected": true,
+          "gains": {
+            "naturalArmorBonus": 10
+          },
+          "effectiveDexterityScore": 0,
+          "speedFt": 0,
+          "immuneToCriticalHits": true,
+          "allClothingAndGearChangesWithYou": true,
+          "dismissal": {
+            "freeActionInsteadOfStandard": true
+          },
+          "sourceNote": "saving throw and spell resistance are unstated in the source (review)",
+          "id": "tree-shape:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 1,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Tree Shape"
+          }
+        }
+      ],
       "cure-minor-wounds": [
         {
           "operation": "healing",
@@ -238013,7 +238879,7 @@
                 "line": 272
               },
               "spellId": "blink",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "polymorph": {
               "name": "Polymorph",
@@ -238023,7 +238889,7 @@
                 "line": 273
               },
               "spellId": "polymorph",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "baleful-polymorph": {
               "name": "Baleful polymorph",
@@ -371838,6 +372704,585 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/sending/0/duration"
+      },
+      "effects.spellEffectsBySpellId/polymorph/polymorph:1": {
+        "title": "Polymorph:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/polymorph/0/source"
+      },
+      "effects.spellEffectsBySpellId/polymorph/polymorph:1/movementCaps": {
+        "title": "Movement caps",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph/0/movementCaps"
+      },
+      "effects.spellEffectsBySpellId/polymorph/polymorph:1/retainsSupernaturalAndSpellLikeOfNormalForm": {
+        "title": "Retains supernatural and spell like of normal form",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph/0/retainsSupernaturalAndSpellLikeOfNormalForm"
+      },
+      "effects.spellEffectsBySpellId/polymorph/polymorph:1/speech": {
+        "title": "Speech",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph/0/speech"
+      },
+      "effects.spellEffectsBySpellId/polymorph/polymorph:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph/0/duration"
+      },
+      "effects.spellEffectsBySpellId/shapechange/shapechange:1": {
+        "title": "Shapechange:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shapechange/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/shapechange/0/source"
+      },
+      "effects.spellEffectsBySpellId/shapechange/shapechange:1/gainsStrDexCon": {
+        "title": "Gains str dex con",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shapechange/0/gainsStrDexCon"
+      },
+      "effects.spellEffectsBySpellId/shapechange/shapechange:1/regainsLostHpAsIfRestedOnEachChange": {
+        "title": "Regains lost hp as if rested on each change",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shapechange/0/regainsLostHpAsIfRestedOnEachChange"
+      },
+      "effects.spellEffectsBySpellId/shapechange/shapechange:1/changeOncePerRoundAsAFreeAction": {
+        "title": "Change once per round as afree action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shapechange/0/changeOncePerRoundAsAFreeAction"
+      },
+      "effects.spellEffectsBySpellId/shapechange/shapechange:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/shapechange/0/duration"
+      },
+      "effects.spellEffectsBySpellId/animal-shapes/animal-shapes:1": {
+        "title": "Animal shapes:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-shapes/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/animal-shapes/0/source"
+      },
+      "effects.spellEffectsBySpellId/animal-shapes/animal-shapes:1/mass": {
+        "title": "Mass",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-shapes/0/mass"
+      },
+      "effects.spellEffectsBySpellId/animal-shapes/animal-shapes:1/dismissal": {
+        "title": "Dismissal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-shapes/0/dismissal"
+      },
+      "effects.spellEffectsBySpellId/animal-shapes/animal-shapes:1/dismissal/individualResume": {
+        "title": "Individual resume",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-shapes/0/dismissal/individualResume"
+      },
+      "effects.spellEffectsBySpellId/animal-shapes/animal-shapes:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/animal-shapes/0/duration"
+      },
+      "effects.spellEffectsBySpellId/polymorph-any-object/polymorph-any-object:1": {
+        "title": "Polymorph any object:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph-any-object/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/polymorph-any-object/0/source"
+      },
+      "effects.spellEffectsBySpellId/polymorph-any-object/polymorph-any-object:1/durationFactor": {
+        "title": "Duration factor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph-any-object/0/durationFactor"
+      },
+      "effects.spellEffectsBySpellId/polymorph-any-object/polymorph-any-object:1/regainsLostHpAsIfRested": {
+        "title": "Regains lost hp as if rested",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph-any-object/0/regainsLostHpAsIfRested"
+      },
+      "effects.spellEffectsBySpellId/polymorph-any-object/polymorph-any-object:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/polymorph-any-object/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/reduce-animal/reduce-animal:1": {
+        "title": "Reduce animal:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reduce-animal/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/reduce-animal/0/source"
+      },
+      "effects.spellEffectsBySpellId/reduce-animal/reduce-animal:1/sizeAbilityAdjustments": {
+        "title": "Size ability adjustments",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reduce-animal/0/sizeAbilityAdjustments"
+      },
+      "effects.spellEffectsBySpellId/reduce-animal/reduce-animal:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/reduce-animal/0/duration"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1": {
+        "title": "Blink:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/blink/0/source"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense": {
+        "title": "Defense",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/physicalAttacks": {
+        "title": "Physical attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/physicalAttacks"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/attacksStrikingEthereal": {
+        "title": "Attacks striking ethereal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/attacksStrikingEthereal"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/attackerSeesInvisible": {
+        "title": "Attacker sees invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/attackerSeesInvisible"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/attackerSeesAndStrikesEthereal": {
+        "title": "Attacker sees and strikes ethereal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/attackerSeesAndStrikesEthereal"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/targetedSpells": {
+        "title": "Targeted spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/targetedSpells"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/defense/areaAttacks": {
+        "title": "Area attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/defense/areaAttacks"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/offense": {
+        "title": "Offense",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/offense"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/offense/yourAttacks": {
+        "title": "Your attacks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/offense/yourAttacks"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/offense/yourAttacks/strikeAsInvisible": {
+        "title": "Strike as invisible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/offense/yourAttacks/strikeAsInvisible"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/offense/yourSpells": {
+        "title": "Your spells",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/offense/yourSpells"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/falling": {
+        "title": "Falling",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/falling"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/steppingThrough": {
+        "title": "Stepping through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/steppingThrough"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/etherealPerception": {
+        "title": "Ethereal perception",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/etherealPerception"
+      },
+      "effects.spellEffectsBySpellId/blink/blink:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/blink/0/duration"
+      },
+      "effects.spellEffectsBySpellId/darkvision/darkvision:1": {
+        "title": "Darkvision:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkvision/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/darkvision/0/source"
+      },
+      "effects.spellEffectsBySpellId/darkvision/darkvision:1/darkvision": {
+        "title": "Darkvision",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkvision/0/darkvision"
+      },
+      "effects.spellEffectsBySpellId/darkvision/darkvision:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/darkvision/0/duration"
+      },
+      "effects.spellEffectsBySpellId/feather-fall/feather-fall:1": {
+        "title": "Feather fall:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feather-fall/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/feather-fall/0/source"
+      },
+      "effects.spellEffectsBySpellId/feather-fall/feather-fall:1/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feather-fall/0/capacity"
+      },
+      "effects.spellEffectsBySpellId/feather-fall/feather-fall:1/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feather-fall/0/casting"
+      },
+      "effects.spellEffectsBySpellId/feather-fall/feather-fall:1/fallingItem": {
+        "title": "Falling item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feather-fall/0/fallingItem"
+      },
+      "effects.spellEffectsBySpellId/feather-fall/feather-fall:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feather-fall/0/duration"
+      },
+      "effects.spellEffectsBySpellId/gaseous-form/gaseous-form:1": {
+        "title": "Gaseous form:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gaseous-form/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/gaseous-form/0/source"
+      },
+      "effects.spellEffectsBySpellId/gaseous-form/gaseous-form:1/armor": {
+        "title": "Armor",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gaseous-form/0/armor"
+      },
+      "effects.spellEffectsBySpellId/gaseous-form/gaseous-form:1/cannot": {
+        "title": "Cannot",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gaseous-form/0/cannot"
+      },
+      "effects.spellEffectsBySpellId/gaseous-form/gaseous-form:1/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gaseous-form/0/flight"
+      },
+      "effects.spellEffectsBySpellId/gaseous-form/gaseous-form:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/gaseous-form/0/duration"
+      },
+      "effects.spellEffectsBySpellId/glibness/glibness:1": {
+        "title": "Glibness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glibness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/glibness/0/source"
+      },
+      "effects.spellEffectsBySpellId/glibness/glibness:1/magicalLieDetection": {
+        "title": "Magical lie detection",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glibness/0/magicalLieDetection"
+      },
+      "effects.spellEffectsBySpellId/glibness/glibness:1/magicalLieDetection/vsEffectsThatDetectLiesOrForceTruth": {
+        "title": "Vs effects that detect lies or force truth",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glibness/0/magicalLieDetection/vsEffectsThatDetectLiesOrForceTruth"
+      },
+      "effects.spellEffectsBySpellId/glibness/glibness:1/magicalLieDetection/vsEffectsThatDetectLiesOrForceTruth/casterLevelCheck": {
+        "title": "Caster level check",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glibness/0/magicalLieDetection/vsEffectsThatDetectLiesOrForceTruth/casterLevelCheck"
+      },
+      "effects.spellEffectsBySpellId/glibness/glibness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glibness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/pass-without-trace/pass-without-trace:1": {
+        "title": "Pass without trace:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pass-without-trace/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/pass-without-trace/0/source"
+      },
+      "effects.spellEffectsBySpellId/pass-without-trace/pass-without-trace:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/pass-without-trace/0/duration"
+      },
+      "effects.spellEffectsBySpellId/water-walk/water-walk:1": {
+        "title": "Water walk:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/water-walk/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/water-walk/0/source"
+      },
+      "effects.spellEffectsBySpellId/water-walk/water-walk:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/water-walk/0/duration"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1": {
+        "title": "Wind walk:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/wind-walk/0/source"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/companions": {
+        "title": "Companions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/companions"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/flight": {
+        "title": "Flight",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/flight"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/flight/normal": {
+        "title": "Normal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/flight/normal"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/flight/withTheMagicalWind": {
+        "title": "With the magical wind",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/flight/withTheMagicalWind"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/whiteCladMistakenForClouds": {
+        "title": "White clad mistaken for clouds",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/whiteCladMistakenForClouds"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/formChanges": {
+        "title": "Form changes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/formChanges"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/dismissal": {
+        "title": "Dismissal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/dismissal"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/lastMinute": {
+        "title": "Last minute",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/lastMinute"
+      },
+      "effects.spellEffectsBySpellId/wind-walk/wind-walk:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/wind-walk/0/duration"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1": {
+        "title": "Ethereal jaunt:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/source"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1/ethereal": {
+        "title": "Ethereal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/ethereal"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1/ethereal/moveInAnyDirection": {
+        "title": "Move in any direction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/ethereal/moveInAnyDirection"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1/forceEffectsAndAbjurations": {
+        "title": "Force effects and abjurations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/forceEffectsAndAbjurations"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1/endingInsideAMaterialObject": {
+        "title": "Ending inside amaterial object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/endingInsideAMaterialObject"
+      },
+      "effects.spellEffectsBySpellId/ethereal-jaunt/ethereal-jaunt:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/ethereal-jaunt/0/duration"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1": {
+        "title": "Etherealness:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/etherealness/0/source"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/ethereal": {
+        "title": "Ethereal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/ethereal"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/ethereal/moveInAnyDirection": {
+        "title": "Move in any direction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/ethereal/moveInAnyDirection"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/forceEffectsAndAbjurations": {
+        "title": "Force effects and abjurations",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/forceEffectsAndAbjurations"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/endingInsideAMaterialObject": {
+        "title": "Ending inside amaterial object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/endingInsideAMaterialObject"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/companions": {
+        "title": "Companions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/companions"
+      },
+      "effects.spellEffectsBySpellId/etherealness/etherealness:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/etherealness/0/duration"
+      },
+      "effects.spellEffectsBySpellId/time-stop/time-stop:1": {
+        "title": "Time stop:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/time-stop/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/time-stop/0/source"
+      },
+      "effects.spellEffectsBySpellId/time-stop/time-stop:1/otherCreaturesSeemFrozen": {
+        "title": "Other creatures seem frozen",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/time-stop/0/otherCreaturesSeemFrozen"
+      },
+      "effects.spellEffectsBySpellId/time-stop/time-stop:1/areaSpellsLongerThanTheRemainingDuration": {
+        "title": "Area spells longer than the remaining duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/time-stop/0/areaSpellsLongerThanTheRemainingDuration"
+      },
+      "effects.spellEffectsBySpellId/time-stop/time-stop:1/cannotEnterAnAntimagicField": {
+        "title": "Cannot enter an antimagic field",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/time-stop/0/cannotEnterAnAntimagicField"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1": {
+        "title": "Meld into stone:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/source"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/whileInTheStone": {
+        "title": "While in the stone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/whileInTheStone"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/damage"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/damage/partialDestructionThatYouNoLongerFit": {
+        "title": "Partial destruction that you no longer fit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/damage/partialDestructionThatYouNoLongerFit"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/damage/completeDestruction": {
+        "title": "Complete destruction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/damage/completeDestruction"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/damage/completeDestruction/slainInstantlyUnless": {
+        "title": "Slain instantly unless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/damage/completeDestruction/slainInstantlyUnless"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/damage/completeDestruction/slainInstantlyUnless/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/damage/completeDestruction/slainInstantlyUnless/save"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/voluntaryExit": {
+        "title": "Voluntary exit",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/voluntaryExit"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/expiryOrDispel": {
+        "title": "Expiry or dispel",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/expiryOrDispel"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone": {
+        "title": "Spells cast on your stone",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone/stoneToFlesh": {
+        "title": "Stone to flesh",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone/stoneToFlesh"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone/stoneShape": {
+        "title": "Stone shape",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone/stoneShape"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone/transmuteRockToMud": {
+        "title": "Transmute rock to mud",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone/transmuteRockToMud"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone/transmuteRockToMud/slainInstantlyUnlessFortDc18": {
+        "title": "Slain instantly unless fort dc18",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone/transmuteRockToMud/slainInstantlyUnlessFortDc18"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/spellsCastOnYourStone/passwall": {
+        "title": "Passwall",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/spellsCastOnYourStone/passwall"
+      },
+      "effects.spellEffectsBySpellId/meld-into-stone/meld-into-stone:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/meld-into-stone/0/duration"
+      },
+      "effects.spellEffectsBySpellId/statue/statue:1": {
+        "title": "Statue:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/statue/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/statue/0/source"
+      },
+      "effects.spellEffectsBySpellId/statue/statue:1/can": {
+        "title": "Can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/statue/0/can"
+      },
+      "effects.spellEffectsBySpellId/statue/statue:1/can/returnActAndReturnInstantly": {
+        "title": "Return act and return instantly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/statue/0/can/returnActAndReturnInstantly"
+      },
+      "effects.spellEffectsBySpellId/statue/statue:1/chippingIsAMereScratch": {
+        "title": "Chipping is amere scratch",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/statue/0/chippingIsAMereScratch"
+      },
+      "effects.spellEffectsBySpellId/statue/statue:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/statue/0/duration"
+      },
+      "effects.spellEffectsBySpellId/tree-shape/tree-shape:1": {
+        "title": "Tree shape:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-shape/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/tree-shape/0/source"
+      },
+      "effects.spellEffectsBySpellId/tree-shape/tree-shape:1/gains": {
+        "title": "Gains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-shape/0/gains"
+      },
+      "effects.spellEffectsBySpellId/tree-shape/tree-shape:1/dismissal": {
+        "title": "Dismissal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-shape/0/dismissal"
+      },
+      "effects.spellEffectsBySpellId/tree-shape/tree-shape:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/tree-shape/0/duration"
       },
       "effects.spellEffectsBySpellId/cure-minor-wounds/cure-minor-wounds:1": {
         "title": "Cure minor wounds:1",

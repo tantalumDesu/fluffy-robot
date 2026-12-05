@@ -2879,3 +2879,33 @@ component pass-through, the refusal clause), and sending (the 25-word limit, the
 failure). **The Evocation school is fully typed** — 61 spells typed across three slices (the
 energy-blast core, the force-object family, and the lights and fixtures). The spell-typing frontier
 now stands at 264 untyped spells, led by Transmutation (82), Divination (39+3), and Abjuration (37).
+
+#### Transmutation opens: the polymorph family and the personal buffs (2026-12-05)
+
+Nineteen spells typed. The polymorph family rides the `form-assumption` operation alter self
+established: polymorph (same type, one size step, HD cap 5, the physical-qualities gains list,
+the 120/60 movement caps) keeps its own supernatural and spell-like abilities except those
+needing a body part the new form lacks — its defining difference from alter self; shapechange
+(any nonunique creature, Fine to Colossal, HD cap 25, incorporeal and gaseous forms allowed)
+grants all extraordinary and supernatural abilities of the form and takes its type — with the
+source's self-contradiction between its alter-self-derived body text (Ex attacks only) and its
+override paragraph (all Ex and Su) transcribed as printed with an anomaly note and the override
+marked operative; animal shapes is the mass tier (one willing creature per caster level within 30
+feet, all the same animal kind, HD cap 20, the alternate-form special ability, individual
+full-round opt-out); polymorph any object is its own operation with the duration-factor increase
+list and the seven-row duration table (pebble-to-human 20 minutes through manticore-to-shrew
+permanent), the granted Intelligence, the barred valuable materials and cold-iron reproduction,
+and the seven-spell duplicate list; reduce animal rides the size-change operation with the
+natural-attack damage reduction. The personal buffs: blink's two-plane defense and offense
+ladder (50/20/0 miss chances by attacker capability, the +2 invisible strike, the 1d6-per-5-feet
+shunt), darkvision (permanency), feather fall (the free-action-even-off-turn casting, the size
+equivalences), gaseous form (DR 10/magic, the armor-worthless list, perfect 10-foot flight),
+glibness (+30 Bluff with the caster-level-check lie shield), pass without trace, water walk (even
+lava — heat still applies), wind walk (10-ft perfect or 600-ft poor flight, the 5-round form
+changes, the 600-ft warning descent), the ethereal pair (one shared base state, etherealness
+adding the hand-linked companions), time stop (1d4+1 apparent rounds, the invulnerability rule,
+the antimagic-field bar), meld into stone (the spell-interaction table: stone shape 3d6 without
+expulsion, passwall without damage), statue (hardness 8, the free-action flicker), and tree shape
+(+10 natural armor, Dex and speed 0, critical immunity). Transmutation's remainder: the plant
+family, the object-transformation utilities, the telekinesis family, and the rest of the
+buffs.

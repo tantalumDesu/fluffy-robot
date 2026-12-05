@@ -937,3 +937,14 @@ The light/darkness auras share one operation (darkness 20 ft, deeper darkness 60
   miracle (the XP tiers and the save-DC rule), and sending. The Evocation school is fully typed: 61
   spells across three slices. `tools/test_evocation_lights_fixtures.py` (15 tests). Suite 1449 OK.
   Gate 0 diffs.
+
+## Transmutation opens: polymorph family + personal buffs (2026-12-05)
+
+Nineteen spells: the polymorph family on the form-assumption operation (polymorph, shapechange
+with its recorded source self-contradiction, animal-shapes, reduce-animal) plus polymorph any
+object as its own operation (duration-factor tables), then the personal buffs (blink, darkvision,
+feather-fall, gaseous-form, glibness, pass-without-trace, water-walk, wind-walk, the ethereal
+pair, time-stop, meld-into-stone, statue, tree-shape). Lesson: the spell() wrapper overwrites a
+row's `target` key with 'recipient' — custom target text must use another field name (the PAO
+row uses `targetLimit`). `tools/test_transmutation_forms.py` (21 tests). Suite 1468 OK. Gate 0
+diffs.
