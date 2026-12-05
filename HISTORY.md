@@ -1333,3 +1333,13 @@ one use. Seventeen items typed in `link_wondrous_consumables`; seven stays on th
 unstated-dose-count ruling (five dusts, universal solvent, stone salve).
 tools/test_item_consumables.py 15 tests. UNTYPED 204→187 (wondrous 140→123).
 Suite 1877 OK. Gate 0. Bake --check 0.
+## Wondrous uniques: command-word tools and continual defenses (2026-12-05)
+
+Fifteen uniques typed in `link_wondrous_uniques` on existing machines: carpets ×3,
+broom, decanter, rope of climbing, instant fortress, folding boat, scabbard of keen
+edges (command-word activations with confirmed timing), displacement cloaks (grant +
+pooled timed power), amulet of proof (fixed-DC divination defense), brooch of shielding
+(new absorption machine in magic_item_use), efreeti bottle, bottle of air. The 6×9
+carpet stays (no transcribed row). The remaining ~85-item tail stays by grouped audit
+need (recorded in CANON-AUDIT). tools/test_wondrous_uniques.py 12 tests.
+UNTYPED 187→172 (wondrous 123→108). Suite 1889 OK. Gate 0. Bake --check 0.

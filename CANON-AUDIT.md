@@ -3869,3 +3869,60 @@ disappearance, dryness, illusion, tracelessness), universal solvent, and stone s
 state their per-application mechanics but no per-item dose count — a flask or packet's
 handfuls/ounces are unstated in prose, so the count is not invented and the items stay
 `reference-only` with recorded reasons.
+
+## Wondrous uniques typed; the remaining tail carries grouped needs (2026-12-05)
+
+Fifteen uniques moved to `supported-workflow` on existing machines, no engine changes:
+three carpets of flying and the broom of flying (command-word activations — the carpet's
+voice-range "whether the speaker is on the rug or not" and the broom's 300-yard recall;
+capacity/speed tables verbatim; the broom's pooled 9-hour flight day is caller-tracked;
+the transcribed capacity table lists three sizes, so the 6-ft-by-9-ft carpet stays with
+a recorded reason), the decanter of endless water (stream/fountain/geyser command words
+with the geyser's DC 12 Strength back-pressure and 1d4 single-target damage), the rope
+of climbing (animate at 10 feet per round, knot/unknot toggle with its Climb-DC trade,
+hold-one-end requirement), the instant fortress, the folding boat (three forms), the
+scabbard of keen edges (three per day on command, riding the typed keen edge), both
+cloaks of displacement (the minor's continual 20% miss chance as a defensive-concealment
+grant; the major's 15-rounds-per-day displacement as a pooled timed power), the amulet
+of proof against detection and location (a fixed-DC-19 divination-defense grant, the
+nondetection equivalence), the brooch of shielding (a new absorption machine — the pool
+drains by absorbed magic-missile damage and the brooch melts at 101 points), the efreeti
+bottle (a once-per-day opening against the recorded d% outcomes), and the bottle of air
+(stated standard-action breaths).
+
+**The remaining wondrous tail (≈85 singletons) stays by grouped audit need**, each
+recorded here and visible in UNTYPED-ENTRIES.md with its canon text:
+
+- **Creature-world machines** — the four elemental-command vessels (bowl, brazier,
+  censer, stone: summoning words, fill preconditions, one-at-a-time commandment) and the
+  horn of Valhalla need the summon machine extended to caller-rolled durations and
+  non-registry creatures; the robe of bones (skeleton/zombie pockets) likewise.
+- **World-effect payload machines** — the three mirrors (life trapping, opposition,
+  mental prowess), iron flask, iron bands of binding, well of many worlds, ring gates,
+  cubic gate, apparatus of the crab (ten-lever vehicle), chaos diamond, dimensional
+  shackles, rope of entanglement, gloves of arrow snaring, gauntlet of rust: transport,
+  capture, and polymorph effects the ledger cannot hold.
+- **Performance and gaze saves** — the harp of charming, drums of panic, four pipes,
+  four horns, and the three eyes families state performance actions, save DCs, and
+  frequency limits whose effects (suggestion, fear, blindness) resolve caller-side;
+  they await a performance-activation transaction (the command-word machine covers
+  frequency but not the play-and-maintain action chain).
+- **Charge-inventory combat items** — helm of brilliance, gem of brightness, gem of
+  seeing, deck of illusions, robe of stars: per-gem or per-card charges whose effects
+  are combat payloads; they await the charge-machine vocabulary the necklace of fireballs
+  beads use.
+- **Conditional wearables** — belt monk's (monk-level conditional), belt of dwarvenkind
+  (race conditional), bracers of archery lesser/greater (proficiency-gated competence),
+  robe of the archmagi (alignment coloration and arcane-caster condition), cloak of
+  arachnida (web-immunity vocabulary), vestment druid's (wild-shape budget extension),
+  phylacteries, hand of glory (ring-slot machine), hand of the mage (level-scaled
+  duration cap), periapt of wound closure (stabilize trigger), scarab golembane (DR
+  bypass vs creature types), helm of telepathy/underwater action, medallion of thoughts,
+  darkskull, blessed book, sustaining spoon, unguent of timelessness, eversmoking
+  bottle, cube of force, cube of frost resistance (hazard-collapse field), mask of the
+  skull, mattock/maul of the titans (battle forms), helm of brilliance, orb of storms,
+  chime of interruption, cloak of etherealness, bracelet of friends, winged/horseshoe
+  stays recorded earlier.
+
+The four previously-noted families (crystal balls, golem manuals, ioun stones, prayer
+beads) now carry their audit reasons as item stay reasons as well.
