@@ -1194,3 +1194,12 @@ animal-errand, calming (×2), verbal-command (×2), mental-domination, drowsines
 Calm emotions and lullaby carry registry concentration durations (dismissible auto-added).
 JSON-splice first try. `tools/test_enchantment_compulsion_opener.py` (11 tests, 1 first-run
 fix: the recurring multi-line subscript-chain split). Suite 1710 OK. Gate 0.
+
+## Enchantment slice 3: the mind-majors (2026-12-05)
+
+Eight spells (Enchantment 23/31). suggestion/suggestion-mass share one JSON shape with a
+mass-override; dominate-person expands the dominate-animal mental-domination shape; insanity
+rides the already-typed confusion condition (behaviorRidesCondition, continuous). Four
+kind=manual rows → duration=False (suggestion, suggestion-mass, demand, geas-quest, mind-fog).
+JSON-splice first try; test first run clean. `tools/test_enchantment_mind_majors.py` (9
+tests). Suite 1720 OK. Gate 0.

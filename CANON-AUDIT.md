@@ -3432,3 +3432,35 @@ drown, iron piece focus). Lullaby: −5 Listen/Spot, −2 Will vs sleep, concent
 1 round/level. Zone of truth: no deliberate lies in the 20-foot emanation, save on cast or
 first entry, awareness permits evasion within the boundaries of the truth, leaving frees the
 tongue.
+
+#### Enchantment slice 3: the mind-majors (2026-12-05)
+
+Eight spells. The suggestion pair on one shared shape (op suggestion-compulsion, kind=manual →
+duration=False): a course of activity limited to a sentence or two, worded to sound reasonable
+(an obviously harmful act auto-negates), running the whole 1 hour/level or ending early when
+the subject finishes, conditional triggers unperformed if unmet before expiry, very reasonable
+wording saving at −1 or −2, snake's tongue and honeycomb or sweet oil; mass adds one creature/
+level, the same suggestion to all. Dominate person (op mental-domination, the dominate-animal
+shape fully expanded): telepathic control of any humanoid, common language vs basic-commands-
+only, Sense Motive DC 15 (not 25) betrays the enchantment, command changes as spell
+redirection (move action), full-concentration standard action for interpreted sensory input
+(never see through the subject's eyes), forced-against-nature re-saves at +2, self-destructive
+orders not carried out, unlimited range same-plane, no seeing required, the daily
+1-round-concentration upkeep or a new save throws it off, and protection from evil blocking
+exercise of control without preventing establishment or dispelling. Demand (op
+sending-suggestion, kind=manual → duration=False, Will partial): a familiar-creature sending of
+twenty-five words or less including the suggestion (understood at Int 1, reply immediate), the
+5% cross-planar arrival failure, the successful Will save negating the suggestion but not the
+contact, impossible-or-meaningless messages understood but the suggestion ineffective, copper
+wire plus a piece of the subject. Geas/quest (op quest-geas, kind=manual → duration=False
+dismissible): any HD, no save, 3d6 damage each day the geas is not attempted plus a daily Fort
+or sickened (both ending 24 hours after resumption attempts), remove curse only at CL +2,
+break enchantment useless, limited wish/miracle/wind end it; bards call it geas, clerics quest.
+Feeblemind (op feeblemind): Int and Cha to 1, no Int/Cha skills or spells or language or
+coherent communication, but it knows its friends; heal/limited wish/miracle/wish cancel; −4
+save for arcane casters; instantaneous. Insanity: continuous confusion riding the typed
+confusion condition (behaviorRidesCondition), remove curse useless, greater restoration/heal/
+limited wish/miracle/wish restore. Mind fog (op mind-fog, kind=manual → duration=False): −10
+competence on Wis checks and Will saves while in the thin stationary 30-minute fog (moderate
+wind disperses in 4 rounds, strong in 1), successful savers immune to further saves, the
+penalty lingering 2d6 rounds after leaving.

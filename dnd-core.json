@@ -201444,6 +201444,794 @@
           }
         }
       ],
+      "suggestion": [
+        {
+          "operation": "suggestion-compulsion",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "influences": {
+            "theTargetCreature": {
+              "by": {
+                "suggesting": {
+                  "aCourseOfActivity": {
+                    "limitedTo": "a sentence or two"
+                  }
+                }
+              }
+            }
+          },
+          "mustBeWarded": {
+            "inSuchAManner": {
+              "asTo": {
+                "make": {
+                  "theActivity": {
+                    "sound": {
+                      "reasonable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "askingFor": {
+            "anObviouslyHarmfulAct": {
+              "automaticallyNegates": {
+                "theEffect": {
+                  "ofTheSpell": true
+                }
+              }
+            }
+          },
+          "theSuggestedCourse": {
+            "canContinue": {
+              "forTheEntireDuration": true
+            },
+            "ifCompletableInShorterTime": {
+              "theSpellEnds": {
+                "when": {
+                  "theSubject": {
+                    "finishes": {
+                      "whatItWasAskedToDo": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "conditionalTriggers": {
+            "youCanInsteadSpecify": {
+              "conditions": {
+                "thatWillTrigger": {
+                  "aSpecialActivity": {
+                    "during": {
+                      "theDuration": true
+                    }
+                  }
+                }
+              }
+            },
+            "ifNotMetBefore": {
+              "theSpellDuration": {
+                "expires": {
+                  "theActivityIsNotPerformed": true
+                }
+              }
+            }
+          },
+          "aVeryReasonableSuggestion": {
+            "causes": {
+              "theSave": {
+                "toBeMadeWithAPenalty": {
+                  "suchAs": [
+                    -1,
+                    -2
+                  ]
+                }
+              }
+            }
+          },
+          "material": "a snake's tongue and either a bit of honeycomb or a drop of sweet oil",
+          "durationNote": "kind=manual '1 hour/level or until completed': the suggested course can run the whole 1 hour/level or ends early when the subject finishes the task",
+          "targetRange": "One living creature",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Suggestion"
+          },
+          "id": "suggestion:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "suggestion-mass": [
+        {
+          "operation": "suggestion-compulsion",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "influences": {
+            "theTargetCreature": {
+              "by": {
+                "suggesting": {
+                  "aCourseOfActivity": {
+                    "limitedTo": "a sentence or two"
+                  }
+                }
+              }
+            }
+          },
+          "mustBeWarded": {
+            "inSuchAManner": {
+              "asTo": {
+                "make": {
+                  "theActivity": {
+                    "sound": {
+                      "reasonable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "askingFor": {
+            "anObviouslyHarmfulAct": {
+              "automaticallyNegates": {
+                "theEffect": {
+                  "ofTheSpell": true
+                }
+              }
+            }
+          },
+          "theSuggestedCourse": {
+            "canContinue": {
+              "forTheEntireDuration": true
+            },
+            "ifCompletableInShorterTime": {
+              "theSpellEnds": {
+                "when": {
+                  "theSubject": {
+                    "finishes": {
+                      "whatItWasAskedToDo": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "conditionalTriggers": {
+            "youCanInsteadSpecify": {
+              "conditions": {
+                "thatWillTrigger": {
+                  "aSpecialActivity": {
+                    "during": {
+                      "theDuration": true
+                    }
+                  }
+                }
+              }
+            },
+            "ifNotMetBefore": {
+              "theSpellDuration": {
+                "expires": {
+                  "theActivityIsNotPerformed": true
+                }
+              }
+            }
+          },
+          "aVeryReasonableSuggestion": {
+            "causes": {
+              "theSave": {
+                "toBeMadeWithAPenalty": {
+                  "suchAs": [
+                    -1,
+                    -2
+                  ]
+                }
+              }
+            }
+          },
+          "material": "a snake's tongue and either a bit of honeycomb or a drop of sweet oil",
+          "durationNote": "kind=manual '1 hour/level or until completed': the suggested course can run the whole 1 hour/level or ends early when the subject finishes the task",
+          "affectsMoreCreatures": true,
+          "theSameSuggestion": {
+            "appliesTo": {
+              "allTheseCreatures": true
+            }
+          },
+          "targetRange": "One creature/level, no two of which can be more than 30 ft. apart",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Suggestion, Mass"
+          },
+          "id": "suggestion-mass:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "dominate-person": [
+        {
+          "operation": "mental-domination",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "affectsCreatureTypes": [
+            "humanoid"
+          ],
+          "controls": {
+            "theActions": {
+              "of": {
+                "anyHumanoidCreature": {
+                  "through": {
+                    "aTelepathicLink": {
+                      "thatYouEstablish": {
+                        "with": {
+                          "theSubjectsMind": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "commonLanguage": {
+            "youCanGenerallyForce": {
+              "theSubject": {
+                "toPerform": {
+                  "asYouDesire": {
+                    "within": {
+                      "theLimitsOf": {
+                        "itsAbilities": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "noCommonLanguage": {
+            "basicCommandsOnly": [
+              "Come here",
+              "Go there",
+              "Fight",
+              "Stand still"
+            ]
+          },
+          "youKnow": {
+            "whatTheSubjectIsExperiencing": true
+          },
+          "youDoNotReceive": {
+            "directSensoryInput": true
+          },
+          "norCanItCommunicate": {
+            "telepathically": true
+          },
+          "aDominatedCreature": {
+            "continuesToAttempt": {
+              "toCarryOut": {
+                "thatCommand": {
+                  "toTheExclusionOf": {
+                    "allOtherActivities": {
+                      "except": {
+                        "thoseNecessaryForDayToDaySurvival": [
+                          "sleeping",
+                          "eating",
+                          "and so forth"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "senseMotive": {
+            "againstDc": 15,
+            "ratherThan": 25,
+            "becauseOf": {
+              "thisLimitedRange": {
+                "ofActivity": true
+              }
+            },
+            "determines": {
+              "that": {
+                "theSubjectsBehavior": {
+                  "isBeingInfluenced": {
+                    "by": {
+                      "anEnchantmentEffect": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "changingInstructions": {
+            "equivalentTo": "redirecting a spell",
+            "actionCost": "move action"
+          },
+          "fullConcentration": {
+            "aStandardAction": {
+              "receive": {
+                "fullSensoryInput": {
+                  "asInterpreted": {
+                    "by": {
+                      "theMindOf": {
+                        "theSubject": true
+                      }
+                    }
+                  }
+                }
+              },
+              "youCantActually": {
+                "seeThrough": {
+                  "theSubjectsEyes": true
+                }
+              }
+            }
+          },
+          "subjectsResist": {
+            "forcedToActAgainstItsNature": {
+              "receivesANewSavingThrow": {
+                "withABonus": 2
+              }
+            }
+          },
+          "selfDestructiveOrders": {
+            "areNot": {
+              "carriedOut": true
+            }
+          },
+          "controlRange": {
+            "unlimited": {
+              "asLongAs": {
+                "youAndTheSubject": {
+                  "areOn": {
+                    "theSamePlane": true
+                  }
+                }
+              }
+            }
+          },
+          "youNeedNotSee": {
+            "theSubject": {
+              "toControl": {
+                "it": true
+              }
+            }
+          },
+          "dailyConcentration": {
+            "ifYouDontSpend": {
+              "atLeast": "1 round",
+              "concentratingOn": {
+                "theSpell": {
+                  "eachDay": true
+                }
+              }
+            },
+            "theSubject": {
+              "receives": {
+                "aNewSavingThrow": {
+                  "toThrowOff": {
+                    "theDomination": true
+                  }
+                }
+              }
+            }
+          },
+          "protectionFromEvil": {
+            "canPrevent": {
+              "youFrom": {
+                "exercising": {
+                  "control": true
+                },
+                "using": {
+                  "theTelepathicLink": true
+                }
+              }
+            },
+            "butNeither": {
+              "preventsTheEstablishment": true,
+              "dispelsIt": true
+            }
+          },
+          "duration": {
+            "unit": "day",
+            "perCasterLevel": 1
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Dominate Person"
+          },
+          "id": "dominate-person:1",
+          "target": "recipient",
+          "application": "confirmed-by-player"
+        }
+      ],
+      "demand": [
+        {
+          "operation": "sending-suggestion",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "partial",
+          "spellResistance": true,
+          "contacts": {
+            "aParticularCreature": {
+              "withWhich": {
+                "youAre": {
+                  "familiar": true
+                }
+              }
+            }
+          },
+          "message": {
+            "twentyFiveWordsOrLess": true,
+            "including": {
+              "theSuggestion": true
+            },
+            "theSubject": {
+              "recognizesYou": {
+                "ifItKnowsYou": true
+              },
+              "canAnswer": {
+                "inLikeManner": {
+                  "immediately": true
+                }
+              },
+              "orGive": {
+                "aShortReply": {
+                  "immediately": true
+                }
+              }
+            }
+          },
+          "understanding": {
+            "evenIf": {
+              "theSubjectsIntelligenceScore": {
+                "asLowAs": 1
+              }
+            }
+          },
+          "theSubjectIsNot": {
+            "obligatedToActUponIt": {
+              "inAnyManner": true
+            }
+          },
+          "crossPlanar": {
+            "percentageChance": 5,
+            "outcome": "the sending does not arrive (local conditions on other planes may worsen this chance considerably)"
+          },
+          "theSuggestion": {
+            "see": {
+              "theSuggestionSpell": true
+            },
+            "which": {
+              "theSubject": {
+                "doesItsBest": {
+                  "toCarryOut": true
+                }
+              }
+            }
+          },
+          "aSuccessfulWillSave": {
+            "negates": {
+              "theSuggestionEffect": {
+                "butNot": {
+                  "theContactItself": true
+                }
+              }
+            }
+          },
+          "impossibleOrMeaningless": {
+            "messageUnderstood": {
+              "but": {
+                "theSuggestion": {
+                  "isIneffective": true
+                }
+              }
+            }
+          },
+          "arcaneMaterial": "a short piece of fine copper wire",
+          "material": "a short piece of copper wire and some small part of the subject (a hair, a bit of nail, or the like)",
+          "durationNote": "kind=manual '1 round; see text': the sending lasts one round; the suggestion endures per the suggestion spell",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Demand"
+          },
+          "id": "demand:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "geas-quest": [
+        {
+          "operation": "quest-geas",
+          "applicationMode": "adjudicate",
+          "spellResistance": true,
+          "verbalOnly": true,
+          "noSavingThrow": true,
+          "dismissible": true,
+          "functionsSimilarlyTo": {
+            "lesserGeas": {
+              "except": {
+                "itAffects": {
+                  "aCreatureOfAnyHd": true
+                },
+                "allows": {
+                  "noSavingThrow": true
+                }
+              }
+            }
+          },
+          "insteadOfAbilityPenalties": {
+            "theSubjectTakes": {
+              "damageEachDayItDoesNotAttemptToFollow": {
+                "dice": "3d6"
+              }
+            }
+          },
+          "eachDay": {
+            "mustMake": {
+              "aFortitudeSavingThrow": {
+                "orBecome": {
+                  "sickened": true
+                }
+              }
+            }
+          },
+          "theseEffectsEnd": {
+            "twentyFourHoursAfter": {
+              "theCreature": {
+                "attempts": {
+                  "toResume": {
+                    "theGeasQuest": true
+                  }
+                }
+              }
+            }
+          },
+          "removeCurse": {
+            "ends": {
+              "it": {
+                "onlyIf": {
+                  "itsCasterLevel": {
+                    "atLeastTwoHigher": {
+                      "than": {
+                        "yourCasterLevel": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "breakEnchantment": {
+            "doesNotEnd": {
+              "it": true
+            }
+          },
+          "endedBy": [
+            "limited wish",
+            "miracle",
+            "wish"
+          ],
+          "naming": {
+            "bardsSorcerersAndWizards": {
+              "callIt": "geas"
+            },
+            "clerics": {
+              "callTheSameSpell": "quest"
+            }
+          },
+          "targetRange": "One living creature",
+          "durationNote": "kind=manual 'One day/level or until discharged (D)': one day per caster level, dismissible, lasts until discharged",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Geas/Quest"
+          },
+          "id": "geas-quest:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
+      "feeblemind": [
+        {
+          "operation": "feeblemind",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "onFailedSave": {
+            "intelligence": {
+              "dropsTo": 1
+            },
+            "charisma": {
+              "dropsTo": 1
+            }
+          },
+          "theAffectedCreature": {
+            "isUnableTo": {
+              "useIntelligenceOrCharismaBasedSkills": true,
+              "castSpells": true,
+              "understandLanguage": true,
+              "communicateCoherently": true
+            },
+            "still": {
+              "knowsWhoItsFriendsAre": true,
+              "canFollow": {
+                "them": true
+              },
+              "canEven": {
+                "protect": {
+                  "them": true
+                }
+              }
+            }
+          },
+          "remainsUntil": {
+            "cancelledBy": [
+              "heal",
+              "limited wish",
+              "miracle",
+              "wish"
+            ]
+          },
+          "anArcaneSpellcaster": {
+            "savePenalty": -4
+          },
+          "material": "a handful of clay, crystal, glass, or mineral spheres",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Feeblemind"
+          },
+          "id": "feeblemind:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          }
+        }
+      ],
+      "insanity": [
+        {
+          "operation": "condition-delivery",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "suffers": {
+            "aContinuousConfusionEffect": {
+              "asTheSpell": true
+            }
+          },
+          "behaviorRidesCondition": true,
+          "outcomes": {
+            "failed": {
+              "conditionId": "confused",
+              "continuous": true
+            }
+          },
+          "removeCurse": {
+            "doesNotRemove": {
+              "it": true
+            }
+          },
+          "restoredBy": [
+            "greater restoration",
+            "heal",
+            "limited wish",
+            "miracle",
+            "wish"
+          ],
+          "targetRange": "One living creature",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Insanity"
+          },
+          "id": "insanity:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "instantaneous"
+          }
+        }
+      ],
+      "mind-fog": [
+        {
+          "operation": "mind-fog",
+          "applicationMode": "adjudicate",
+          "saveType": "will",
+          "saveMode": "negates",
+          "spellResistance": true,
+          "produces": {
+            "aBank": {
+              "of": {
+                "thinMist": {
+                  "thatWeakens": {
+                    "theMentalResistance": {
+                      "ofThoseCaughtInIt": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "creaturesIn": {
+            "take": {
+              "aCompetencePenalty": {
+                "on": {
+                  "wisdomChecks": -10,
+                  "willSaves": -10
+                }
+              }
+            }
+          },
+          "aCreatureThatSuccessfullySaves": {
+            "isNotAffected": true,
+            "needNotMake": {
+              "furtherSaves": {
+                "evenIf": {
+                  "itRemains": {
+                    "inTheFog": true
+                  }
+                }
+              }
+            }
+          },
+          "affectedCreatures": {
+            "takeThePenalty": {
+              "asLongAsTheyRemain": {
+                "inTheFog": true
+              },
+              "andFor": {
+                "rounds": "2d6",
+                "thereafter": true
+              }
+            }
+          },
+          "theFog": {
+            "stationary": true,
+            "lastsFor": "30 minutes",
+            "orUntil": {
+              "dispersedBy": {
+                "wind": true
+              }
+            },
+            "isThin": {
+              "doesNotSignificantly": {
+                "hamper": {
+                  "vision": true
+                }
+              }
+            }
+          },
+          "windDispersal": {
+            "moderate": {
+              "mphAtLeast": 11,
+              "rounds": 4
+            },
+            "strong": {
+              "mphAtLeast": 21,
+              "rounds": 1
+            }
+          },
+          "durationNote": "kind=manual '30 minutes and 2d6 rounds; see text': the fog lasts 30 minutes (less under wind); the penalty persists 2d6 rounds after leaving",
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Mind Fog"
+          },
+          "id": "mind-fog:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": null
+        }
+      ],
       "control-undead": [
         {
           "operation": "undead-control",
@@ -253312,7 +254100,7 @@
                 "line": 137
               },
               "spellId": "suggestion",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "crushing-despair": {
               "name": "Crushing despair",
@@ -253332,7 +254120,7 @@
                 "line": 139
               },
               "spellId": "mind-fog",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             },
             "suggestion-mass": {
               "name": "Suggestion, mass",
@@ -253342,7 +254130,7 @@
                 "line": 140
               },
               "spellId": "suggestion-mass",
-              "resolution": "confirmed-only"
+              "resolution": "shared-effect"
             }
           },
           "casterLevel": 13,
@@ -408519,6 +409307,1309 @@
         "title": "Duration",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/zone-of-truth/0/duration"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1": {
+        "title": "Suggestion:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/suggestion/0/source"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/influences": {
+        "title": "Influences",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/influences"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/influences/theTargetCreature": {
+        "title": "The target creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/influences/theTargetCreature"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/influences/theTargetCreature/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/influences/theTargetCreature/by"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/influences/theTargetCreature/by/suggesting": {
+        "title": "Suggesting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/influences/theTargetCreature/by/suggesting"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/influences/theTargetCreature/by/suggesting/aCourseOfActivity": {
+        "title": "A course of activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/influences/theTargetCreature/by/suggesting/aCourseOfActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded": {
+        "title": "Must be warded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded/inSuchAManner": {
+        "title": "In such amanner",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded/inSuchAManner"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded/inSuchAManner/asTo": {
+        "title": "As to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded/inSuchAManner/asTo"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded/inSuchAManner/asTo/make": {
+        "title": "Make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded/inSuchAManner/asTo/make"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded/inSuchAManner/asTo/make/theActivity": {
+        "title": "The activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded/inSuchAManner/asTo/make/theActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/mustBeWarded/inSuchAManner/asTo/make/theActivity/sound": {
+        "title": "Sound",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/mustBeWarded/inSuchAManner/asTo/make/theActivity/sound"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/askingFor": {
+        "title": "Asking for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/askingFor"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/askingFor/anObviouslyHarmfulAct": {
+        "title": "An obviously harmful act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/askingFor/anObviouslyHarmfulAct"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/askingFor/anObviouslyHarmfulAct/automaticallyNegates": {
+        "title": "Automatically negates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/askingFor/anObviouslyHarmfulAct/automaticallyNegates"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/askingFor/anObviouslyHarmfulAct/automaticallyNegates/theEffect": {
+        "title": "The effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/askingFor/anObviouslyHarmfulAct/automaticallyNegates/theEffect"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse": {
+        "title": "The suggested course",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/canContinue": {
+        "title": "Can continue",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/canContinue"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/ifCompletableInShorterTime": {
+        "title": "If completable in shorter time",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/ifCompletableInShorterTime"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds": {
+        "title": "The spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject/finishes": {
+        "title": "Finishes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject/finishes"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers": {
+        "title": "Conditional triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/youCanInsteadSpecify": {
+        "title": "You can instead specify",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/youCanInsteadSpecify"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/youCanInsteadSpecify/conditions": {
+        "title": "Conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/youCanInsteadSpecify/conditions"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger": {
+        "title": "That will trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity": {
+        "title": "A special activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity/during": {
+        "title": "During",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity/during"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/ifNotMetBefore": {
+        "title": "If not met before",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/ifNotMetBefore"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/ifNotMetBefore/theSpellDuration": {
+        "title": "The spell duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/ifNotMetBefore/theSpellDuration"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/conditionalTriggers/ifNotMetBefore/theSpellDuration/expires": {
+        "title": "Expires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/conditionalTriggers/ifNotMetBefore/theSpellDuration/expires"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/aVeryReasonableSuggestion": {
+        "title": "A very reasonable suggestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/aVeryReasonableSuggestion"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/aVeryReasonableSuggestion/causes": {
+        "title": "Causes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/aVeryReasonableSuggestion/causes"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/aVeryReasonableSuggestion/causes/theSave": {
+        "title": "The save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/aVeryReasonableSuggestion/causes/theSave"
+      },
+      "effects.spellEffectsBySpellId/suggestion/suggestion:1/aVeryReasonableSuggestion/causes/theSave/toBeMadeWithAPenalty": {
+        "title": "To be made with apenalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion/0/aVeryReasonableSuggestion/causes/theSave/toBeMadeWithAPenalty"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1": {
+        "title": "Suggestion mass:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/source"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/influences": {
+        "title": "Influences",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/influences"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/influences/theTargetCreature": {
+        "title": "The target creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/influences/theTargetCreature"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/influences/theTargetCreature/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/influences/theTargetCreature/by"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/influences/theTargetCreature/by/suggesting": {
+        "title": "Suggesting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/influences/theTargetCreature/by/suggesting"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/influences/theTargetCreature/by/suggesting/aCourseOfActivity": {
+        "title": "A course of activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/influences/theTargetCreature/by/suggesting/aCourseOfActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded": {
+        "title": "Must be warded",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded/inSuchAManner": {
+        "title": "In such amanner",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded/inSuchAManner"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded/inSuchAManner/asTo": {
+        "title": "As to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded/inSuchAManner/asTo"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded/inSuchAManner/asTo/make": {
+        "title": "Make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded/inSuchAManner/asTo/make"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded/inSuchAManner/asTo/make/theActivity": {
+        "title": "The activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded/inSuchAManner/asTo/make/theActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/mustBeWarded/inSuchAManner/asTo/make/theActivity/sound": {
+        "title": "Sound",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/mustBeWarded/inSuchAManner/asTo/make/theActivity/sound"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/askingFor": {
+        "title": "Asking for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/askingFor"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/askingFor/anObviouslyHarmfulAct": {
+        "title": "An obviously harmful act",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/askingFor/anObviouslyHarmfulAct"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/askingFor/anObviouslyHarmfulAct/automaticallyNegates": {
+        "title": "Automatically negates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/askingFor/anObviouslyHarmfulAct/automaticallyNegates"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/askingFor/anObviouslyHarmfulAct/automaticallyNegates/theEffect": {
+        "title": "The effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/askingFor/anObviouslyHarmfulAct/automaticallyNegates/theEffect"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse": {
+        "title": "The suggested course",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/canContinue": {
+        "title": "Can continue",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/canContinue"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/ifCompletableInShorterTime": {
+        "title": "If completable in shorter time",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/ifCompletableInShorterTime"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds": {
+        "title": "The spell ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject/finishes": {
+        "title": "Finishes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSuggestedCourse/ifCompletableInShorterTime/theSpellEnds/when/theSubject/finishes"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers": {
+        "title": "Conditional triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/youCanInsteadSpecify": {
+        "title": "You can instead specify",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/youCanInsteadSpecify"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/youCanInsteadSpecify/conditions": {
+        "title": "Conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/youCanInsteadSpecify/conditions"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger": {
+        "title": "That will trigger",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity": {
+        "title": "A special activity",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity/during": {
+        "title": "During",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/youCanInsteadSpecify/conditions/thatWillTrigger/aSpecialActivity/during"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/ifNotMetBefore": {
+        "title": "If not met before",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/ifNotMetBefore"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/ifNotMetBefore/theSpellDuration": {
+        "title": "The spell duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/ifNotMetBefore/theSpellDuration"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/conditionalTriggers/ifNotMetBefore/theSpellDuration/expires": {
+        "title": "Expires",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/conditionalTriggers/ifNotMetBefore/theSpellDuration/expires"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/aVeryReasonableSuggestion": {
+        "title": "A very reasonable suggestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/aVeryReasonableSuggestion"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/aVeryReasonableSuggestion/causes": {
+        "title": "Causes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/aVeryReasonableSuggestion/causes"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/aVeryReasonableSuggestion/causes/theSave": {
+        "title": "The save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/aVeryReasonableSuggestion/causes/theSave"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/aVeryReasonableSuggestion/causes/theSave/toBeMadeWithAPenalty": {
+        "title": "To be made with apenalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/aVeryReasonableSuggestion/causes/theSave/toBeMadeWithAPenalty"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSameSuggestion": {
+        "title": "The same suggestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSameSuggestion"
+      },
+      "effects.spellEffectsBySpellId/suggestion-mass/suggestion-mass:1/theSameSuggestion/appliesTo": {
+        "title": "Applies to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/suggestion-mass/0/theSameSuggestion/appliesTo"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1": {
+        "title": "Dominate person:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/dominate-person/0/source"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls": {
+        "title": "Controls",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions": {
+        "title": "The actions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of/anyHumanoidCreature": {
+        "title": "Any humanoid creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of/anyHumanoidCreature"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of/anyHumanoidCreature/through": {
+        "title": "Through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of/anyHumanoidCreature/through"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink": {
+        "title": "A telepathic link",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink/thatYouEstablish": {
+        "title": "That you establish",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink/thatYouEstablish"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink/thatYouEstablish/with": {
+        "title": "With",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controls/theActions/of/anyHumanoidCreature/through/aTelepathicLink/thatYouEstablish/with"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage": {
+        "title": "Common language",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce": {
+        "title": "You can generally force",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce/theSubject"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce/theSubject/toPerform": {
+        "title": "To perform",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce/theSubject/toPerform"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire": {
+        "title": "As you desire",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire/within": {
+        "title": "Within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire/within"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire/within/theLimitsOf": {
+        "title": "The limits of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/commonLanguage/youCanGenerallyForce/theSubject/toPerform/asYouDesire/within/theLimitsOf"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/noCommonLanguage": {
+        "title": "No common language",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/noCommonLanguage"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/youKnow"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/youDoNotReceive": {
+        "title": "You do not receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/youDoNotReceive"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/norCanItCommunicate": {
+        "title": "Nor can it communicate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/norCanItCommunicate"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature": {
+        "title": "A dominated creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt": {
+        "title": "Continues to attempt",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt/toCarryOut": {
+        "title": "To carry out",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt/toCarryOut"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand": {
+        "title": "That command",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf": {
+        "title": "To the exclusion of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf/allOtherActivities": {
+        "title": "All other activities",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf/allOtherActivities"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf/allOtherActivities/except": {
+        "title": "Except",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/aDominatedCreature/continuesToAttempt/toCarryOut/thatCommand/toTheExclusionOf/allOtherActivities/except"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive": {
+        "title": "Sense motive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/becauseOf": {
+        "title": "Because of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/becauseOf"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/becauseOf/thisLimitedRange": {
+        "title": "This limited range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/becauseOf/thisLimitedRange"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/determines": {
+        "title": "Determines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/determines"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/determines/that": {
+        "title": "That",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/determines/that"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/determines/that/theSubjectsBehavior": {
+        "title": "The subjects behavior",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/determines/that/theSubjectsBehavior"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/determines/that/theSubjectsBehavior/isBeingInfluenced": {
+        "title": "Is being influenced",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/determines/that/theSubjectsBehavior/isBeingInfluenced"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/senseMotive/determines/that/theSubjectsBehavior/isBeingInfluenced/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/senseMotive/determines/that/theSubjectsBehavior/isBeingInfluenced/by"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/changingInstructions": {
+        "title": "Changing instructions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/changingInstructions"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration": {
+        "title": "Full concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction": {
+        "title": "A standard action",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/receive": {
+        "title": "Receive",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/receive"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/receive/fullSensoryInput": {
+        "title": "Full sensory input",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/receive/fullSensoryInput"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted": {
+        "title": "As interpreted",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted/by": {
+        "title": "By",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted/by"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted/by/theMindOf": {
+        "title": "The mind of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/receive/fullSensoryInput/asInterpreted/by/theMindOf"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/youCantActually": {
+        "title": "You cant actually",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/youCantActually"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/fullConcentration/aStandardAction/youCantActually/seeThrough": {
+        "title": "See through",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/fullConcentration/aStandardAction/youCantActually/seeThrough"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/subjectsResist": {
+        "title": "Subjects resist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/subjectsResist"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/subjectsResist/forcedToActAgainstItsNature": {
+        "title": "Forced to act against its nature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/subjectsResist/forcedToActAgainstItsNature"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/subjectsResist/forcedToActAgainstItsNature/receivesANewSavingThrow": {
+        "title": "Receives anew saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/subjectsResist/forcedToActAgainstItsNature/receivesANewSavingThrow"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/selfDestructiveOrders": {
+        "title": "Self destructive orders",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/selfDestructiveOrders"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/selfDestructiveOrders/areNot": {
+        "title": "Are not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/selfDestructiveOrders/areNot"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controlRange": {
+        "title": "Control range",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controlRange"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controlRange/unlimited": {
+        "title": "Unlimited",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controlRange/unlimited"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controlRange/unlimited/asLongAs": {
+        "title": "As long as",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controlRange/unlimited/asLongAs"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controlRange/unlimited/asLongAs/youAndTheSubject": {
+        "title": "You and the subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controlRange/unlimited/asLongAs/youAndTheSubject"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/controlRange/unlimited/asLongAs/youAndTheSubject/areOn": {
+        "title": "Are on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/controlRange/unlimited/asLongAs/youAndTheSubject/areOn"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/youNeedNotSee": {
+        "title": "You need not see",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/youNeedNotSee"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/youNeedNotSee/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/youNeedNotSee/theSubject"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/youNeedNotSee/theSubject/toControl": {
+        "title": "To control",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/youNeedNotSee/theSubject/toControl"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration": {
+        "title": "Daily concentration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/ifYouDontSpend": {
+        "title": "If you dont spend",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/ifYouDontSpend"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/ifYouDontSpend/concentratingOn": {
+        "title": "Concentrating on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/ifYouDontSpend/concentratingOn"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/ifYouDontSpend/concentratingOn/theSpell": {
+        "title": "The spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/ifYouDontSpend/concentratingOn/theSpell"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/theSubject"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/theSubject/receives": {
+        "title": "Receives",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/theSubject/receives"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/theSubject/receives/aNewSavingThrow": {
+        "title": "A new saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/theSubject/receives/aNewSavingThrow"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/dailyConcentration/theSubject/receives/aNewSavingThrow/toThrowOff": {
+        "title": "To throw off",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/dailyConcentration/theSubject/receives/aNewSavingThrow/toThrowOff"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil": {
+        "title": "Protection from evil",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil/canPrevent": {
+        "title": "Can prevent",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil/canPrevent"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil/canPrevent/youFrom": {
+        "title": "You from",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil/canPrevent/youFrom"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil/canPrevent/youFrom/exercising": {
+        "title": "Exercising",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil/canPrevent/youFrom/exercising"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil/canPrevent/youFrom/using": {
+        "title": "Using",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil/canPrevent/youFrom/using"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/protectionFromEvil/butNeither": {
+        "title": "But neither",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/protectionFromEvil/butNeither"
+      },
+      "effects.spellEffectsBySpellId/dominate-person/dominate-person:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/dominate-person/0/duration"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1": {
+        "title": "Demand:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/demand/0/source"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/contacts": {
+        "title": "Contacts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/contacts"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/contacts/aParticularCreature": {
+        "title": "A particular creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/contacts/aParticularCreature"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/contacts/aParticularCreature/withWhich": {
+        "title": "With which",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/contacts/aParticularCreature/withWhich"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/contacts/aParticularCreature/withWhich/youAre": {
+        "title": "You are",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/contacts/aParticularCreature/withWhich/youAre"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message": {
+        "title": "Message",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/including": {
+        "title": "Including",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/including"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject/recognizesYou": {
+        "title": "Recognizes you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject/recognizesYou"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject/canAnswer": {
+        "title": "Can answer",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject/canAnswer"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject/canAnswer/inLikeManner": {
+        "title": "In like manner",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject/canAnswer/inLikeManner"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject/orGive": {
+        "title": "Or give",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject/orGive"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/message/theSubject/orGive/aShortReply": {
+        "title": "A short reply",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/message/theSubject/orGive/aShortReply"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/understanding": {
+        "title": "Understanding",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/understanding"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/understanding/evenIf": {
+        "title": "Even if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/understanding/evenIf"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/understanding/evenIf/theSubjectsIntelligenceScore": {
+        "title": "The subjects intelligence score",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/understanding/evenIf/theSubjectsIntelligenceScore"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSubjectIsNot": {
+        "title": "The subject is not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSubjectIsNot"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSubjectIsNot/obligatedToActUponIt": {
+        "title": "Obligated to act upon it",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSubjectIsNot/obligatedToActUponIt"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/crossPlanar": {
+        "title": "Cross planar",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/crossPlanar"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSuggestion": {
+        "title": "The suggestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSuggestion"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSuggestion/see": {
+        "title": "See",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSuggestion/see"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSuggestion/which": {
+        "title": "Which",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSuggestion/which"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSuggestion/which/theSubject": {
+        "title": "The subject",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSuggestion/which/theSubject"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/theSuggestion/which/theSubject/doesItsBest": {
+        "title": "Does its best",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/theSuggestion/which/theSubject/doesItsBest"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/aSuccessfulWillSave": {
+        "title": "A successful will save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/aSuccessfulWillSave"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/aSuccessfulWillSave/negates": {
+        "title": "Negates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/aSuccessfulWillSave/negates"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/aSuccessfulWillSave/negates/theSuggestionEffect": {
+        "title": "The suggestion effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/aSuccessfulWillSave/negates/theSuggestionEffect"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/aSuccessfulWillSave/negates/theSuggestionEffect/butNot": {
+        "title": "But not",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/aSuccessfulWillSave/negates/theSuggestionEffect/butNot"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/impossibleOrMeaningless": {
+        "title": "Impossible or meaningless",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/impossibleOrMeaningless"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/impossibleOrMeaningless/messageUnderstood": {
+        "title": "Message understood",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/impossibleOrMeaningless/messageUnderstood"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/impossibleOrMeaningless/messageUnderstood/but": {
+        "title": "But",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/impossibleOrMeaningless/messageUnderstood/but"
+      },
+      "effects.spellEffectsBySpellId/demand/demand:1/impossibleOrMeaningless/messageUnderstood/but/theSuggestion": {
+        "title": "The suggestion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/demand/0/impossibleOrMeaningless/messageUnderstood/but/theSuggestion"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1": {
+        "title": "Geas quest:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/geas-quest/0/source"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/functionsSimilarlyTo": {
+        "title": "Functions similarly to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/functionsSimilarlyTo"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/functionsSimilarlyTo/lesserGeas": {
+        "title": "Lesser geas",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/functionsSimilarlyTo/lesserGeas"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/functionsSimilarlyTo/lesserGeas/except": {
+        "title": "Except",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/functionsSimilarlyTo/lesserGeas/except"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/functionsSimilarlyTo/lesserGeas/except/itAffects": {
+        "title": "It affects",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/functionsSimilarlyTo/lesserGeas/except/itAffects"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/functionsSimilarlyTo/lesserGeas/except/allows": {
+        "title": "Allows",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/functionsSimilarlyTo/lesserGeas/except/allows"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/insteadOfAbilityPenalties": {
+        "title": "Instead of ability penalties",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/insteadOfAbilityPenalties"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/insteadOfAbilityPenalties/theSubjectTakes": {
+        "title": "The subject takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/insteadOfAbilityPenalties/theSubjectTakes"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/insteadOfAbilityPenalties/theSubjectTakes/damageEachDayItDoesNotAttemptToFollow": {
+        "title": "Damage each day it does not attempt to follow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/insteadOfAbilityPenalties/theSubjectTakes/damageEachDayItDoesNotAttemptToFollow"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/eachDay": {
+        "title": "Each day",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/eachDay"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/eachDay/mustMake": {
+        "title": "Must make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/eachDay/mustMake"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/eachDay/mustMake/aFortitudeSavingThrow": {
+        "title": "A fortitude saving throw",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/eachDay/mustMake/aFortitudeSavingThrow"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/eachDay/mustMake/aFortitudeSavingThrow/orBecome": {
+        "title": "Or become",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/eachDay/mustMake/aFortitudeSavingThrow/orBecome"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/theseEffectsEnd": {
+        "title": "These effects end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/theseEffectsEnd"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/theseEffectsEnd/twentyFourHoursAfter": {
+        "title": "Twenty four hours after",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/theseEffectsEnd/twentyFourHoursAfter"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/theseEffectsEnd/twentyFourHoursAfter/theCreature": {
+        "title": "The creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/theseEffectsEnd/twentyFourHoursAfter/theCreature"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/theseEffectsEnd/twentyFourHoursAfter/theCreature/attempts": {
+        "title": "Attempts",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/theseEffectsEnd/twentyFourHoursAfter/theCreature/attempts"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/theseEffectsEnd/twentyFourHoursAfter/theCreature/attempts/toResume": {
+        "title": "To resume",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/theseEffectsEnd/twentyFourHoursAfter/theCreature/attempts/toResume"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse": {
+        "title": "Remove curse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends": {
+        "title": "Ends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends/it": {
+        "title": "It",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends/it"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends/it/onlyIf": {
+        "title": "Only if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends/it/onlyIf"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends/it/onlyIf/itsCasterLevel": {
+        "title": "Its caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends/it/onlyIf/itsCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends/it/onlyIf/itsCasterLevel/atLeastTwoHigher": {
+        "title": "At least two higher",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends/it/onlyIf/itsCasterLevel/atLeastTwoHigher"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/removeCurse/ends/it/onlyIf/itsCasterLevel/atLeastTwoHigher/than": {
+        "title": "Than",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/removeCurse/ends/it/onlyIf/itsCasterLevel/atLeastTwoHigher/than"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/breakEnchantment": {
+        "title": "Break enchantment",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/breakEnchantment"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/breakEnchantment/doesNotEnd": {
+        "title": "Does not end",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/breakEnchantment/doesNotEnd"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/naming": {
+        "title": "Naming",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/naming"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/naming/bardsSorcerersAndWizards": {
+        "title": "Bards sorcerers and wizards",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/naming/bardsSorcerersAndWizards"
+      },
+      "effects.spellEffectsBySpellId/geas-quest/geas-quest:1/naming/clerics": {
+        "title": "Clerics",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/geas-quest/0/naming/clerics"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1": {
+        "title": "Feeblemind:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/feeblemind/0/source"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/onFailedSave": {
+        "title": "On failed save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/onFailedSave"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/onFailedSave/intelligence": {
+        "title": "Intelligence",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/onFailedSave/intelligence"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/onFailedSave/charisma": {
+        "title": "Charisma",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/onFailedSave/charisma"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature": {
+        "title": "The affected creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature/isUnableTo": {
+        "title": "Is unable to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature/isUnableTo"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature/still": {
+        "title": "Still",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature/still"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature/still/canFollow": {
+        "title": "Can follow",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature/still/canFollow"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature/still/canEven": {
+        "title": "Can even",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature/still/canEven"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/theAffectedCreature/still/canEven/protect": {
+        "title": "Protect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/theAffectedCreature/still/canEven/protect"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/remainsUntil": {
+        "title": "Remains until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/remainsUntil"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/anArcaneSpellcaster": {
+        "title": "An arcane spellcaster",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/anArcaneSpellcaster"
+      },
+      "effects.spellEffectsBySpellId/feeblemind/feeblemind:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/feeblemind/0/duration"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1": {
+        "title": "Insanity:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/insanity/0/source"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/suffers": {
+        "title": "Suffers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/suffers"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/suffers/aContinuousConfusionEffect": {
+        "title": "A continuous confusion effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/suffers/aContinuousConfusionEffect"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/outcomes": {
+        "title": "Outcomes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/outcomes"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/outcomes/failed": {
+        "title": "Failed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/outcomes/failed"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/removeCurse": {
+        "title": "Remove curse",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/removeCurse"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/removeCurse/doesNotRemove": {
+        "title": "Does not remove",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/removeCurse/doesNotRemove"
+      },
+      "effects.spellEffectsBySpellId/insanity/insanity:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/insanity/0/duration"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1": {
+        "title": "Mind fog:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/mind-fog/0/source"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces": {
+        "title": "Produces",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces/aBank": {
+        "title": "A bank",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces/aBank"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces/aBank/of": {
+        "title": "Of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces/aBank/of"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces/aBank/of/thinMist": {
+        "title": "Thin mist",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces/aBank/of/thinMist"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces/aBank/of/thinMist/thatWeakens": {
+        "title": "That weakens",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces/aBank/of/thinMist/thatWeakens"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/produces/aBank/of/thinMist/thatWeakens/theMentalResistance": {
+        "title": "The mental resistance",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/produces/aBank/of/thinMist/thatWeakens/theMentalResistance"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/creaturesIn": {
+        "title": "Creatures in",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/creaturesIn"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/creaturesIn/take": {
+        "title": "Take",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/creaturesIn/take"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/creaturesIn/take/aCompetencePenalty": {
+        "title": "A competence penalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/creaturesIn/take/aCompetencePenalty"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/creaturesIn/take/aCompetencePenalty/on": {
+        "title": "On",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/creaturesIn/take/aCompetencePenalty/on"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/aCreatureThatSuccessfullySaves": {
+        "title": "A creature that successfully saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/aCreatureThatSuccessfullySaves"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/aCreatureThatSuccessfullySaves/needNotMake": {
+        "title": "Need not make",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/aCreatureThatSuccessfullySaves/needNotMake"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves": {
+        "title": "Further saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves/evenIf": {
+        "title": "Even if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves/evenIf"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves/evenIf/itRemains": {
+        "title": "It remains",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/aCreatureThatSuccessfullySaves/needNotMake/furtherSaves/evenIf/itRemains"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/affectedCreatures": {
+        "title": "Affected creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/affectedCreatures"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/affectedCreatures/takeThePenalty": {
+        "title": "Take the penalty",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/affectedCreatures/takeThePenalty"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/affectedCreatures/takeThePenalty/asLongAsTheyRemain": {
+        "title": "As long as they remain",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/affectedCreatures/takeThePenalty/asLongAsTheyRemain"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/affectedCreatures/takeThePenalty/andFor": {
+        "title": "And for",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/affectedCreatures/takeThePenalty/andFor"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog": {
+        "title": "The fog",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog/orUntil": {
+        "title": "Or until",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog/orUntil"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog/orUntil/dispersedBy": {
+        "title": "Dispersed by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog/orUntil/dispersedBy"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog/isThin": {
+        "title": "Is thin",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog/isThin"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog/isThin/doesNotSignificantly": {
+        "title": "Does not significantly",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog/isThin/doesNotSignificantly"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/theFog/isThin/doesNotSignificantly/hamper": {
+        "title": "Hamper",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/theFog/isThin/doesNotSignificantly/hamper"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/windDispersal"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/windDispersal/moderate": {
+        "title": "Moderate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/windDispersal/moderate"
+      },
+      "effects.spellEffectsBySpellId/mind-fog/mind-fog:1/windDispersal/strong": {
+        "title": "Strong",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/mind-fog/0/windDispersal/strong"
       },
       "effects.spellEffectsBySpellId/control-undead/control-undead:1": {
         "title": "Control undead:1",
