@@ -3,7 +3,8 @@
 Every pin here is verified against the file's own prose (fail closed): the
 census proves each block's average Hit Points, its Base Attack Bonus (fey
 advance at 1/2 per Hit Die), and its grapple bonus — with the hoary steed's
-Base Attack/Grapple line recorded exactly as transcribed. The SPRITE group's
+Base Attack line recorded exactly as transcribed (its grapple still follows
+the formula from that verbatim BAB). The SPRITE group's
 restated grig/nixie/pixie blocks are stat-identical duplicates and are
 collapsed, not typed twice. The records land in `companions.feyById` and
 resolve the summon lists' fey entries (`summon_creatures`).
@@ -142,7 +143,10 @@ class ProseVerifiedPinsTest(unittest.TestCase):
 
     def test_the_hoary_steed_mount_sub_block(self):
         steed = FEY['hoary-steed']
-        self.assertEqual(steed['classification'], 'Medium Fey (Cold)')
+        self.assertEqual(steed['classification'], 'Large Magical Beast (Cold)')
+        self.assertEqual(steed['sizeId'], 'large')
+        self.assertEqual(steed['typeAfterTemplate'], 'magical beast')
+        self.assertEqual(steed['subtypes'], ['cold'])
         self.assertEqual(steed['attackText'], '—')
         self.assertIsNone(steed['meleeAttack'])
         self.assertEqual(steed['fullAttackText'], '2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee')
@@ -153,17 +157,22 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(steed['hitDiceText'], '12d10+36 (102 hp)')
 
     def test_the_steed_bab_and_grapple_are_recorded_as_transcribed(self):
-        """The steed's '+12/+22' matches no progression from its own stats
-        (fey 1/2 gives +6/+12; its Str 22 gives grapple 12 or 18) — kept
-        verbatim, not recomputed."""
+        """The steed's '+12/+22' is the SRD's own line: the magical-beast
+        progression gives +9, but the SRD (and the transcription) records
+        +12 — kept verbatim. The grapple then follows the formula exactly
+        (BAB +12, Str 22, Large +4)."""
         steed = FEY['hoary-steed']
         self.assertEqual((steed['baseAttackBonus'], steed['grappleBonus']), (12, 22))
         self.assertIn('+12/+22', steed['statBlockText'])
+        self.assertEqual(steed['grappleBonus'],
+                         steed['baseAttackBonus'] + 6 + GRAPPLE_SIZE['large'])
 
 
 class CensusTest(unittest.TestCase):
     """Every block runs: average Hit Points and the fey's 1/2 Base Attack
-    Bonus, with the steed's line as the one recorded exception."""
+    Bonus — with the steed's Base Attack line (a magical beast on the SRD's
+    own +12) as the one recorded exception. Its grapple follows the
+    formula once the verbatim BAB is kept, so it joins the census."""
 
     def test_every_average_hit_point_matches_the_dice(self):
         for creature_id, record in FEY.items():
@@ -182,10 +191,8 @@ class CensusTest(unittest.TestCase):
             self.assertEqual(record['baseAttackBonus'], math.floor(record['hitDice'] / 2),
                              creature_id)
 
-    def test_every_grapple_bonus_follows_the_formula_but_the_steed(self):
+    def test_every_grapple_bonus_follows_the_formula(self):
         for creature_id, record in FEY.items():
-            if creature_id == 'hoary-steed':
-                continue
             expected = (record['baseAttackBonus']
                         + (record['abilityScores']['str'] - 10) // 2
                         + GRAPPLE_SIZE[record['sizeId']])

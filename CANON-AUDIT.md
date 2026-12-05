@@ -1881,6 +1881,61 @@ Features/Traits headers.
 - 1149 tests OK (1098 → 1149: 15 parser tests, 17 animal tests, 19 fey tests), all audits,
   `untyped_entries --check`, `format_canon --check`, and prettier clean.
 
+### ANIMALS.txt and FEY.txt transcription audit against the SRD (2026-12-05)
+
+Every animal and fey block (plus the epic Hoary Hunter/Steed and Leshay tables) was diffed field by
+field against a cloned SRD 3.5 markdown mirror (Obsidian-TTRPG-Community/DnD-3.5-SRD-Markdown: the
+RST `Monsters - Animals.md`, the compendium pipe tables, and the epic RST tables) with a
+purpose-built diff harness; every residual difference was then adjudicated against the official
+_Monster Manual v.3.5_ errata (6/15/04) and the SRD 3.5 document as mirrored by the Fandom/dandwiki
+SRD pages. The verdict, in full:
+
+- **Two transcription corrections applied** (fix rule): ANIMALS.txt's megaraptor `Skills: Hide ++9`
+  → `Hide +9` (the errata's rebuilt megaraptor carries Hide +9; the doubled `+` is a typo), and
+  FEY.txt's Hoary Steed `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` — a copy-paste
+  of the hunter's line; the SRD steed column reads Large Magical Beast (Cold), which explains its
+  d10 Hit Dice, its AC 23 (−1 size, +4 Dex, +10 natural), and its grapple: +12 BAB + Str 22 (+6) +
+  Large (+4) = +22, exactly the printed line. The steed therefore joins the grapple census; its Base
+  Attack Bonus stays the one recorded exception (see below).
+- **The "doubled" skill values and "extra" feats in lizard, monkey, grig, nixie, and pixie are
+  verbatim the official SRD 3.5 document**, not transcription errors. The MM v.3.5 errata's Weapon
+  Finesse Bonus Feat Changes table makes Weapon Finesse a bonus feat and adds one feat per creature
+  — Lizard and Grig → Stealthy, Monkey → Agile, Nixie and Pixie → Alertness — and the SRD document
+  renders the adjusted skills as base-plus-feat pairs (`Hide +10 +12`, `Balance +10 +12`,
+  `Listen +6 +8`, `Listen +8 +10`, `Move Silently +8 +10*`, `Hide +16 +18`) with the `^B` markers.
+  The transcription matches the SRD text exactly (verified against the errata PDF and the
+  Fandom/dandwiki SRD mirrors); d20srd.org silently cleans these to single values, and the cloned
+  mirror dropped the additional feats. Recorded, not changed.
+- **Deinonychus and Megaraptor are the post-errata stat blocks, and the TXT is authoritative.** The
+  MM v.3.5 errata rebuilt both dinosaurs ("four creatures underwent significant change"); the
+  transcription matches the errata line for line (Deinonychus Medium animal, 4d8+16, AC 17 (+2 Dex,
+  +5 natural), talons +7 (1d8+4), advancement 5–8 HD (Medium); Megaraptor Large animal, 8d8+43, AC
+  17 (−1 size, +2 Dex, +6 natural), +6/+15, talons +10 (2d6+5), Hide +9, advancement 9–16 HD
+  (Large); 17–24 HD (Huge)), while the cloned mirror retains the superseded 3.0-era values for both
+  (AC 16, talons 2d6+4, +3/+11; AC 16 (−2 size), +6/+19, Hide +5, Huge/Gargantuan advancement). No
+  size edits; never single-source a dinosaur fix from the mirror.
+- **Everything else the diff surfaced is faithful.** The `Treasure: None` /
+  `Alignment: Always neutral` rows are the 3.5-era table layout (the mirror's Animals file omits
+  them); the leshay and hoary hunter merge the epic tables' separate `Epic Feats` row into the Feats
+  line alphabetically (Leshay: Blinding Speed, Polyglot, Spell Stowaway (heal); hunter: Dire Charge,
+  Epic Weapon Focus, Overwhelming Critical, Superior Initiative); the steed's em-dash Attack line
+  stands (the SRD's Attack column repeats its primary hoof, which the Full Attack carries verbatim);
+  the hunter's Feats/AC/Environment/Level-Adjustment "missing" rows were label synonyms (AC/Armor
+  Class, Climate/Terrain/Environment) and a wrapped `Base Attack/\Grapple:` label, not differences;
+  the satyr's `Shortbow`/`acting`/`aboveground` casing is the transcription's normalization of the
+  mirror's own inconsistent casing.
+- **Parser hardening:** `statblock_fields.size_type` now accepts two-word creature types
+  (`Large Magical Beast (Cold)`) alongside the single-word ones, normalizing whitespace; the
+  elementals/outsiders parses are unchanged.
+- **Test updates:** the steed pins moved to the corrected classification/size/type
+  (`Large Magical Beast (Cold)`, large, magical beast, cold subtypes); the grapple census covers all
+  nine fey again (the steed now follows the formula from its verbatim BAB), and the Base Attack
+  exception is documented as the SRD's own line — a 12-HD magical beast computes +9, the SRD records
+  +12 — superseding the earlier "no progression fits" note (fey 1/2 no longer applies once the type
+  is corrected). The `test_statblock_file` STEED fixture carries the corrected line.
+- 1149 tests OK, all audits and prettier clean; the /tmp diff harness is session-local and not
+  committed.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the

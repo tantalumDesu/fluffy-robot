@@ -17,7 +17,7 @@ REQUIRED_LABELS = ('Size/Type', 'Hit Dice', 'Initiative', 'Speed', 'Armor Class'
                    'Alignment', 'Advancement', 'Level Adjustment')
 
 _SIZE_TYPE = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) '
-                        r'(\w+) \((.+)\)$')
+                        r'([A-Za-z][A-Za-z ]*?)\s*\((.+)\)$')
 
 
 def number(text):
@@ -57,7 +57,8 @@ def size_type(text):
     'Large Outsider (Devil, Extraplanar, Evil, Lawful)' → ('large', 'outsider',
     ['devil', 'extraplanar', 'evil', 'lawful']); the subtype list is kept
     verbatim, whatever it holds (the retriever is 'Huge Construct
-    (Extraplanar)'). Parentheses are optional — the plain animals and fey
+    (Extraplanar)'). The type word may span two words ('Magical Beast').
+    Parentheses are optional — the plain animals and fey
     ('Medium Animal', 'Tiny Fey') carry no subtype list.
     """
     match = _SIZE_TYPE.match(text.strip())
@@ -66,12 +67,12 @@ def size_type(text):
         subtypes = [part.strip().lower() for part in subtype_text.split(',')]
         if not all(subtypes) or len(set(subtypes)) != len(subtypes):
             raise ValueError(f'Unreadable subtype list: {text!r}')
-        return size.lower(), type_word.lower(), subtypes
+        return size.lower(), ' '.join(type_word.split()).lower(), subtypes
     match = re.match(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) '
-                     r'(\w+)$', text.strip())
+                     r'([A-Za-z][A-Za-z ]*?)\s*$', text.strip())
     if not match:
         raise ValueError(f'Unreadable Size/Type: {text!r}')
-    return match.group(1).lower(), match.group(2).lower(), []
+    return match.group(1).lower(), ' '.join(match.group(2).split()).lower(), []
 
 
 def abilities(text):

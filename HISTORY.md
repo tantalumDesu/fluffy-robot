@@ -556,3 +556,22 @@ verification of the present.
   audit scripts rewired, core-poisoning tests isolated with copies —
   `python -m unittest discover -s tools` now runs all 1149 tests in a single process in ~9 s,
   replacing the two-batch workaround. 1149 tests OK.
+
+## ANIMALS.txt and FEY.txt transcription audit against the SRD (2026-12-05)
+
+- All 41 animal/fey/epic blocks diffed field-by-field against a cloned SRD 3.5 markdown mirror and
+  adjudicated against the official MM v.3.5 errata (6/15/04) and the Fandom/dandwiki SRD mirrors.
+- Transcription fixes (fix rule): the megaraptor's `Hide ++9` → `Hide +9`; the Hoary Steed's
+  copy-pasted `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` (SRD steed column;
+  explains its d10 Hit Dice, −1-size AC 23, and grapple +12+6+4 = +22 — the steed rejoins the
+  grapple census).
+- Recorded, not changed: lizard/monkey/grig/nixie/pixie's doubled skill values (`Hide +10 +12`,
+  `Listen +6 +8`, …) and additional feats (Stealthy/Agile/Alertness) are the official SRD's own
+  rendering of the errata's Weapon Finesse bonus-feat table, `^B` markers included — d20srd.org
+  silently cleans them and the mirror dropped the feats; Deinonychus and Megaraptor are the
+  post-errata stat blocks (the cloned mirror retains superseded 3.0-era values for both — TXT is
+  authoritative); Treasure/Alignment rows, Epic-Feats merges, the steed's em-dash Attack line, and
+  the satyr's casing are faithful.
+- `statblock_fields.size_type` accepts two-word creature types (`Magical Beast`). Steed test pins
+  updated; grapple census covers all nine fey; the steed's Base Attack line (+12 vs the
+  magical-beast +9) remains the one recorded BAB exception. 1149 tests OK.

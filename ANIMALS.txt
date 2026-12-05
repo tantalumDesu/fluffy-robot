@@ -846,7 +846,7 @@ Special Attacks:	Pounce
 Special Qualities:	Low-light vision, scent
 Saves:	Fort +10, Ref +8, Will +4
 Abilities:	Str 21, Dex 15, Con 21, Int 2, Wis 15, Cha 10
-Skills:	Hide ++9, Jump +27, Listen +12, Spot +12, Survival +12
+Skills:	Hide +9, Jump +27, Listen +12, Spot +12, Survival +12
 Feats:	Run, Toughness, Track
 Environment:	Warm forests
 Organization:	Solitary, pair, or pack (3–6)

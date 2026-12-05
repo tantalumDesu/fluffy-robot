@@ -295595,7 +295595,7 @@
         "sizeId": "large",
         "sizeRank": null,
         "classification": "Large Animal",
-        "statBlockText": "MEGARAPTOR\nSize/Type:\tLarge Animal\nHit Dice:\t8d8+43 (79 hp)\nInitiative:\t+2\nSpeed:\t60 ft. (12 squares)\nArmor Class:\t17 (-1 size, +2 Dex, +6 natural), touch 11, flat-footed 15\nBase Attack/Grapple:\t+6/+15\nAttack:\tTalons +10 melee (2d6+5)\nFull Attack:\tTalons +10 melee (2d6+5) and 2 foreclaws +5 melee (1d4+2) and bite +5 melee (1d8+2)\nSpace/Reach:\t10 ft./5 ft.\nSpecial Attacks:\tPounce\nSpecial Qualities:\tLow-light vision, scent\nSaves:\tFort +10, Ref +8, Will +4\nAbilities:\tStr 21, Dex 15, Con 21, Int 2, Wis 15, Cha 10\nSkills:\tHide ++9, Jump +27, Listen +12, Spot +12, Survival +12\nFeats:\tRun, Toughness, Track\nEnvironment:\tWarm forests\nOrganization:\tSolitary, pair, or pack (3–6)\nChallenge Rating:\t6\nTreasure:\tNone\nAlignment:\tAlways neutral\nAdvancement:\t9–16 HD (Large); 17–24 HD (Huge)\nLevel Adjustment:\t—\n\nThis creature is a larger version of the deinonychus, standing about 12 feet tall with a total length of 24 feet. It has the same appearance, habits, and abilities of the smaller version.\nCOMBAT\n\nPounce (Ex): If a megaraptor charges, it can make a full attack.\n\nSkills: A megaraptor has a +8 racial bonus on Hide, Jump, Listen, Spot, and Survival checks.",
+        "statBlockText": "MEGARAPTOR\nSize/Type:\tLarge Animal\nHit Dice:\t8d8+43 (79 hp)\nInitiative:\t+2\nSpeed:\t60 ft. (12 squares)\nArmor Class:\t17 (-1 size, +2 Dex, +6 natural), touch 11, flat-footed 15\nBase Attack/Grapple:\t+6/+15\nAttack:\tTalons +10 melee (2d6+5)\nFull Attack:\tTalons +10 melee (2d6+5) and 2 foreclaws +5 melee (1d4+2) and bite +5 melee (1d8+2)\nSpace/Reach:\t10 ft./5 ft.\nSpecial Attacks:\tPounce\nSpecial Qualities:\tLow-light vision, scent\nSaves:\tFort +10, Ref +8, Will +4\nAbilities:\tStr 21, Dex 15, Con 21, Int 2, Wis 15, Cha 10\nSkills:\tHide +9, Jump +27, Listen +12, Spot +12, Survival +12\nFeats:\tRun, Toughness, Track\nEnvironment:\tWarm forests\nOrganization:\tSolitary, pair, or pack (3–6)\nChallenge Rating:\t6\nTreasure:\tNone\nAlignment:\tAlways neutral\nAdvancement:\t9–16 HD (Large); 17–24 HD (Huge)\nLevel Adjustment:\t—\n\nThis creature is a larger version of the deinonychus, standing about 12 feet tall with a total length of 24 feet. It has the same appearance, habits, and abilities of the smaller version.\nCOMBAT\n\nPounce (Ex): If a megaraptor charges, it can make a full attack.\n\nSkills: A megaraptor has a +8 racial bonus on Hide, Jump, Listen, Spot, and Survival checks.",
         "source": {
           "file": "ANIMALS.txt",
           "line": 835
@@ -295651,7 +295651,7 @@
           "wis": 15,
           "cha": 10
         },
-        "skillsText": "Hide ++9, Jump +27, Listen +12, Spot +12, Survival +12",
+        "skillsText": "Hide +9, Jump +27, Listen +12, Spot +12, Survival +12",
         "featsText": "Run, Toughness, Track",
         "environment": "Warm forests",
         "organization": "Solitary, pair, or pack (3–6)",
@@ -296639,15 +296639,15 @@
         "id": "hoary-steed",
         "name": "Hoary Steed",
         "alternateName": null,
-        "sizeId": "medium",
+        "sizeId": "large",
         "sizeRank": null,
-        "classification": "Medium Fey (Cold)",
-        "statBlockText": "Hoary Steed\n\tHoary Steed\nSize/Type:\tMedium Fey (Cold)\nHit Dice:\t12d10+36 (102 hp)\nInitiative:\t+8 (+4 Dex, +4 Improved Initiative)\nSpeed:\t40 ft., fly 90 ft. (good)\nArmor Class:\t23 (–1 size, +4 Dex, +10 natural), touch 13, flat-footed 17\nBase Attack/Grapple:\t+12/+22\nAttack:\t—\nFull Attack:\t2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee\nSpace/Reach:\t10 ft./5 ft.\nSpecial Attacks:\t\nSpecial Qualities:\tCold immunity, fire vulnerability, air walk, astral projection and etherealness, magic circle against good, misty breath, SR 20, DR 5/magic and cold iron, immunities\nSaves:\tFort +11, Ref +12, Will +5\nAbilities:\tStr 22, Dex 18, Con 17, Int 6, Wis 13, Cha 14\nSkills:\tJump +10, Listen +8, Spot +13\nFeats:\tAlertness, Endurance, Flyby Attack, Improved Initiative, Multiattack\nEnvironment:\tAny cold\nOrganization:\tSolitary (with rider)\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\t13–24 HD (Large); 25–36 HD (Huge)\nLevel Adjustment:\t—\n\nA hoary steed’s natural weapons are treated as magic for the purpose of overcoming damage reduction.\nCombat\n\nAir Walk (Su): A hoary steed can ride through the air as well as on the ground, as though affected by a permanent air walk spell.\n\nAstral Projection and Etherealness (Su): These abilities function just like the spells of the same names as cast by a 20th-level caster.\n\nMagic Circle Against Good (Su): This ability continuously duplicates the effects of the spell. A hoary steed cannot suppress this ability.\n\nMisty Breath (Su): The breath of a hoary steed functions like a constant obscuring mist spell.\n\nImmunities (Ex): A hoary steed is immune to all charm and hold spells or abilities.",
+        "classification": "Large Magical Beast (Cold)",
+        "statBlockText": "Hoary Steed\n\tHoary Steed\nSize/Type:\tLarge Magical Beast (Cold)\nHit Dice:\t12d10+36 (102 hp)\nInitiative:\t+8 (+4 Dex, +4 Improved Initiative)\nSpeed:\t40 ft., fly 90 ft. (good)\nArmor Class:\t23 (–1 size, +4 Dex, +10 natural), touch 13, flat-footed 17\nBase Attack/Grapple:\t+12/+22\nAttack:\t—\nFull Attack:\t2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee\nSpace/Reach:\t10 ft./5 ft.\nSpecial Attacks:\t\nSpecial Qualities:\tCold immunity, fire vulnerability, air walk, astral projection and etherealness, magic circle against good, misty breath, SR 20, DR 5/magic and cold iron, immunities\nSaves:\tFort +11, Ref +12, Will +5\nAbilities:\tStr 22, Dex 18, Con 17, Int 6, Wis 13, Cha 14\nSkills:\tJump +10, Listen +8, Spot +13\nFeats:\tAlertness, Endurance, Flyby Attack, Improved Initiative, Multiattack\nEnvironment:\tAny cold\nOrganization:\tSolitary (with rider)\nChallenge Rating:\t9\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\t13–24 HD (Large); 25–36 HD (Huge)\nLevel Adjustment:\t—\n\nA hoary steed’s natural weapons are treated as magic for the purpose of overcoming damage reduction.\nCombat\n\nAir Walk (Su): A hoary steed can ride through the air as well as on the ground, as though affected by a permanent air walk spell.\n\nAstral Projection and Etherealness (Su): These abilities function just like the spells of the same names as cast by a 20th-level caster.\n\nMagic Circle Against Good (Su): This ability continuously duplicates the effects of the spell. A hoary steed cannot suppress this ability.\n\nMisty Breath (Su): The breath of a hoary steed functions like a constant obscuring mist spell.\n\nImmunities (Ex): A hoary steed is immune to all charm and hold spells or abilities.",
         "source": {
           "file": "FEY.txt",
           "line": 130
         },
-        "typeAfterTemplate": "fey",
+        "typeAfterTemplate": "magical beast",
         "subtypes": [
           "cold"
         ],

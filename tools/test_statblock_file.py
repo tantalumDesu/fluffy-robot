@@ -73,7 +73,7 @@ Level Adjustment:\t—
 
 STEED = """Hoary Steed
 \tHoary Steed
-Size/Type:\tMedium Fey (Cold)
+Size/Type:\tLarge Magical Beast (Cold)
 Hit Dice:\t12d10+36 (102 hp)
 Initiative:\t+8 (+4 Dex, +4 Improved Initiative)
 Speed:\t40 ft., fly 90 ft. (good)

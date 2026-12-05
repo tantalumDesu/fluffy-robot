@@ -129,7 +129,7 @@ A critical hit (or the blow that would kill or render a foe unconscious) from th
 Spell-Like At will—discern location, true strike, fog cloud, hold monster, plane shift; 3/day—dimensional anchor, dominate monster, greater dispel magic; 1/day—mage's disjunction, contingent recall and resurrection*. Caster level 23rd; save DC 18 + spell level. *Contingent recall and resurrection is a variation on an epic spell. When slain, the hoary hunter is actually transported, with its mount, back to the fey realm, where it is resurrected. The only way to truly slay the hoary hunter is to defeat it in its home realm after this epic spell has been exhausted for the day.
 Hoary Steed
 	Hoary Steed
-Size/Type:	Medium Fey (Cold)
+Size/Type:	Large Magical Beast (Cold)
 Hit Dice:	12d10+36 (102 hp)
 Initiative:	+8 (+4 Dex, +4 Improved Initiative)
 Speed:	40 ft., fly 90 ft. (good)
