@@ -194189,6 +194189,765 @@
           }
         }
       ],
+      "explosive-runes": [
+        {
+          "operation": "rune-trap",
+          "applicationMode": "adjudicate",
+          "tracedUpon": {
+            "aBookMapScrollOrSimilarObject": {
+              "bearingWrittenInformation": true
+            }
+          },
+          "detonate": {
+            "when": {
+              "read": true
+            }
+          },
+          "damage": {
+            "dice": "6d6",
+            "type": "force"
+          },
+          "readerNextToTheRunes": {
+            "takes": {
+              "fullDamage": true,
+              "noSavingThrow": true
+            }
+          },
+          "otherCreaturesWithin10Ft": {
+            "entitledTo": {
+              "aReflex": {
+                "save": {
+                  "forHalfDamage": true
+                }
+              }
+            }
+          },
+          "writtenObjectTakes": {
+            "fullDamage": true,
+            "noSavingThrow": true
+          },
+          "exemptReaders": {
+            "you": true,
+            "charactersYouSpecificallyInstruct": true
+          },
+          "removal": {
+            "youCan": {
+              "removeWheneverDesired": true
+            },
+            "anotherCreature": {
+              "via": [
+                "a successful dispel magic spell",
+                "an erase spell"
+              ],
+              "failedAttemptTriggers": {
+                "theExplosion": true
+              }
+            }
+          },
+          "magicTrapNote": {
+            "detectedAndDisabledBy": {
+              "aRogueOnly": {
+                "searchSkill": {
+                  "toFind": true
+                },
+                "disableDevice": {
+                  "toThwart": true
+                }
+              }
+            },
+            "dc": "28 (25 + spell level)"
+          },
+          "targetRange": "one touched object weighing no more than 10 lb.",
+          "savingThrowSeeTextNote": "adjacent reader full damage no save; other creatures within 10 ft. reflex half; the written object full damage no save",
+          "spellResistance": true,
+          "id": "explosive-runes:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Explosive Runes"
+          }
+        }
+      ],
+      "fire-trap": [
+        {
+          "operation": "object-trap",
+          "applicationMode": "adjudicate",
+          "wards": {
+            "anyObject": {
+              "thatCanBe": {
+                "openedAndClosed": true
+              }
+            }
+          },
+          "fieryExplosion": {
+            "when": {
+              "someoneOtherThanYou": {
+                "opens": {
+                  "theObject": true
+                }
+              }
+            },
+            "area": {
+              "fiveFtRadiusAround": {
+                "theSpellsCenter": true
+              }
+            }
+          },
+          "damage": {
+            "dice": "1d4 + 1 point per caster level",
+            "maximum": "+20",
+            "type": "fire"
+          },
+          "protectedItem": {
+            "notHarmedBy": {
+              "theExplosion": true
+            }
+          },
+          "noSecondClosureOrWardingSpell": {
+            "onTheItem": true
+          },
+          "knockDoesNotBypass": true,
+          "unsuccessfulDispelMagic": {
+            "doesNotDetonate": true
+          },
+          "underwater": {
+            "dealsHalfDamage": true,
+            "creates": {
+              "aLargeCloudOfSteam": true
+            }
+          },
+          "usableWithoutDischarging": {
+            "by": [
+              "you",
+              "any individual specifically attuned when cast"
+            ]
+          },
+          "attuning": {
+            "usuallyInvolves": {
+              "aPassword": {
+                "youCanShareWithFriends": true
+              }
+            }
+          },
+          "magicTrapNote": {
+            "detectedAndDisabledBy": {
+              "aRogueOnly": {
+                "searchSkill": {
+                  "toFind": true
+                },
+                "disableDevice": {
+                  "toThwart": true
+                }
+              }
+            },
+            "dc": "25 + spell level (DC 27 druid, DC 29 arcane)"
+          },
+          "material": "a half-pound of gold dust (cost 25 gp) sprinkled on the warded object",
+          "saveType": "reflex",
+          "saveMode": "half",
+          "savingThrowSeeTextNote": "see text for the attunement and open-object rules",
+          "spellResistance": true,
+          "id": "fire-trap:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Fire Trap"
+          }
+        }
+      ],
+      "glyph-of-warding": [
+        {
+          "operation": "glyph-ward",
+          "applicationMode": "adjudicate",
+          "inscription": {
+            "harms": {
+              "thoseWho": {
+                "enterPassOrOpen": {
+                  "theWardedAreaOrObject": true
+                }
+              }
+            }
+          },
+          "canGuard": [
+            "a bridge or passage",
+            "a portal",
+            "a chest or box"
+          ],
+          "triggerConditions": {
+            "password": {
+              "youSet": {
+                "whenCastingTheSpell": true
+              },
+              "typicallyAnyCreatureEntering": {
+                "withoutSpeaking": {
+                  "it": true
+                }
+              }
+            },
+            "alternativelyOrInAddition": {
+              "physicalCharacteristics": [
+                "height",
+                "weight"
+              ],
+              "creatureTypeSubtypeOrKind": true,
+              "alignment": [
+                "good",
+                "evil",
+                "law",
+                "chaos"
+              ],
+              "thoseOfYourReligion": true
+            }
+          },
+          "cannotBeSetAccordingTo": {
+            "byClassHitDiceOrLevel": true
+          },
+          "respondToInvisibleCreatures": {
+            "normally": true
+          },
+          "notTriggeredBy": {
+            "thoseWhoTravelPast": {
+              "ethereally": true
+            }
+          },
+          "multipleGlyphs": {
+            "cannotBeCastOn": {
+              "theSameArea": true
+            },
+            "cabinetDrawers": {
+              "separatelyWarded": true
+            }
+          },
+          "tracery": {
+            "faintlyGlowingLines": {
+              "aroundTheWardingSigil": true
+            }
+          },
+          "whenCompleted": {
+            "theGlyphAndTracery": {
+              "becomeNearlyInvisible": true
+            }
+          },
+          "glyphInteraction": {
+            "physicalOrMagicalProbing": {
+              "cannotAffectOrBypass": true
+            },
+            "dispellable": true,
+            "canBeFooledBy": {
+              "magicalEffects": [
+                "mislead",
+                "polymorph",
+                "nondetection"
+              ],
+              "nonmagicalDisguises": false
+            }
+          },
+          "identification": {
+            "readMagic": {
+              "dc13SpellcraftCheck": true,
+              "doesNotDischarge": {
+                "theGlyph": true
+              },
+              "reveals": {
+                "basicNature": [
+                  "version",
+                  "type of damage caused",
+                  "what spell is stored"
+                ]
+              }
+            }
+          },
+          "magicTrapNote": {
+            "detectedAndDisabledBy": {
+              "aRogueOnly": {
+                "searchSkill": {
+                  "toFind": true
+                },
+                "disableDevice": {
+                  "toThwart": true
+                }
+              }
+            },
+            "dc": "28 (25 + spell level)"
+          },
+          "blastGlyph": {
+            "damage": {
+              "dice": "1d8 per two caster levels",
+              "maximum": "5d8",
+              "to": [
+                "the intruder",
+                "all within 5 feet of him or her"
+              ],
+              "type": [
+                "acid",
+                "cold",
+                "fire",
+                "electricity",
+                "sonic"
+              ],
+              "typeChoiceMade": {
+                "atTimeOfCasting": true
+              }
+            },
+            "reflex": {
+              "save": {
+                "forHalfDamage": true
+              }
+            },
+            "spellResistanceApplies": true
+          },
+          "spellGlyph": {
+            "stores": {
+              "anyHarmfulSpell": {
+                "youKnow": {
+                  "ofLevelOrLower": 3
+                }
+              }
+            },
+            "levelDependentFeatures": {
+              "basedOn": {
+                "yourCasterLevel": {
+                  "atGlyphCastingTime": true
+                }
+              }
+            },
+            "targeting": {
+              "aTargetSpell": {
+                "targets": {
+                  "theIntruder": true
+                }
+              },
+              "anAreaOrAmorphousEffect": {
+                "centeredOn": {
+                  "theIntruder": true
+                }
+              },
+              "summonedCreatures": {
+                "appearAsCloseAsPossible": {
+                  "toTheIntruder": true,
+                  "andAttack": true
+                }
+              }
+            },
+            "saves": {
+              "dcBasedOn": {
+                "theLevelOf": {
+                  "theSpellStored": {
+                    "inTheGlyph": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "incense sprinkled with powdered diamond worth at least 200 gp",
+          "targetRange": "object touched or up to 5 sq. ft./level",
+          "savingThrowSeeTextNote": "blast glyph reflex half; spell glyph saves per the stored spell",
+          "spellResistanceSeeTextNote": "no (object) and yes; see text",
+          "id": "glyph-of-warding:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Glyph of Warding"
+          }
+        }
+      ],
+      "glyph-of-warding-greater": [
+        {
+          "operation": "glyph-ward",
+          "applicationMode": "adjudicate",
+          "inscription": {
+            "harms": {
+              "thoseWho": {
+                "enterPassOrOpen": {
+                  "theWardedAreaOrObject": true
+                }
+              }
+            }
+          },
+          "canGuard": [
+            "a bridge or passage",
+            "a portal",
+            "a chest or box"
+          ],
+          "triggerConditions": {
+            "password": {
+              "youSet": {
+                "whenCastingTheSpell": true
+              },
+              "typicallyAnyCreatureEntering": {
+                "withoutSpeaking": {
+                  "it": true
+                }
+              }
+            },
+            "alternativelyOrInAddition": {
+              "physicalCharacteristics": [
+                "height",
+                "weight"
+              ],
+              "creatureTypeSubtypeOrKind": true,
+              "alignment": [
+                "good",
+                "evil",
+                "law",
+                "chaos"
+              ],
+              "thoseOfYourReligion": true
+            }
+          },
+          "cannotBeSetAccordingTo": {
+            "byClassHitDiceOrLevel": true
+          },
+          "respondToInvisibleCreatures": {
+            "normally": true
+          },
+          "notTriggeredBy": {
+            "thoseWhoTravelPast": {
+              "ethereally": true
+            }
+          },
+          "multipleGlyphs": {
+            "cannotBeCastOn": {
+              "theSameArea": true
+            },
+            "cabinetDrawers": {
+              "separatelyWarded": true
+            }
+          },
+          "tracery": {
+            "faintlyGlowingLines": {
+              "aroundTheWardingSigil": true
+            }
+          },
+          "whenCompleted": {
+            "theGlyphAndTracery": {
+              "becomeNearlyInvisible": true
+            }
+          },
+          "glyphInteraction": {
+            "physicalOrMagicalProbing": {
+              "cannotAffectOrBypass": true
+            },
+            "dispellable": true,
+            "canBeFooledBy": {
+              "magicalEffects": [
+                "mislead",
+                "polymorph",
+                "nondetection"
+              ],
+              "nonmagicalDisguises": false
+            }
+          },
+          "identification": {
+            "readMagic": {
+              "dc13SpellcraftCheck": true,
+              "doesNotDischarge": {
+                "theGlyph": true
+              },
+              "reveals": {
+                "basicNature": [
+                  "version",
+                  "type of damage caused",
+                  "what spell is stored"
+                ]
+              }
+            }
+          },
+          "magicTrapNote": {
+            "detectedAndDisabledBy": {
+              "aRogueOnly": {
+                "searchSkill": {
+                  "toFind": true
+                },
+                "disableDevice": {
+                  "toThwart": true
+                }
+              }
+            },
+            "dc": "28 (25 + spell level)"
+          },
+          "blastGlyph": {
+            "damage": {
+              "dice": "1d8 per two caster levels",
+              "maximum": "10d8",
+              "to": [
+                "the intruder",
+                "all within 5 feet of him or her"
+              ],
+              "type": [
+                "acid",
+                "cold",
+                "fire",
+                "electricity",
+                "sonic"
+              ],
+              "typeChoiceMade": {
+                "atTimeOfCasting": true
+              }
+            },
+            "reflex": {
+              "save": {
+                "forHalfDamage": true
+              }
+            },
+            "spellResistanceApplies": true
+          },
+          "spellGlyph": {
+            "stores": {
+              "anyHarmfulSpell": {
+                "youKnow": {
+                  "ofLevelOrLower": 6
+                }
+              }
+            },
+            "levelDependentFeatures": {
+              "basedOn": {
+                "yourCasterLevel": {
+                  "atGlyphCastingTime": true
+                }
+              }
+            },
+            "targeting": {
+              "aTargetSpell": {
+                "targets": {
+                  "theIntruder": true
+                }
+              },
+              "anAreaOrAmorphousEffect": {
+                "centeredOn": {
+                  "theIntruder": true
+                }
+              },
+              "summonedCreatures": {
+                "appearAsCloseAsPossible": {
+                  "toTheIntruder": true,
+                  "andAttack": true
+                }
+              }
+            },
+            "saves": {
+              "dcBasedOn": {
+                "theLevelOf": {
+                  "theSpellStored": {
+                    "inTheGlyph": true
+                  }
+                }
+              }
+            }
+          },
+          "material": "incense sprinkled with powdered diamond worth at least 400 gp",
+          "targetRange": "object touched or up to 5 sq. ft./level",
+          "savingThrowSeeTextNote": "blast glyph reflex half; spell glyph saves per the stored spell",
+          "spellResistanceSeeTextNote": "no (object) and yes; see text",
+          "id": "glyph-of-warding-greater:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "kind": "permanent",
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Glyph of Warding, Greater"
+          }
+        }
+      ],
+      "guards-and-wards": [
+        {
+          "operation": "guards-and-wards",
+          "applicationMode": "adjudicate",
+          "defends": {
+            "yourStronghold": true
+          },
+          "ward": {
+            "protects": "200 square feet per caster level",
+            "height": "up to 20 feet",
+            "shaped": {
+              "asYouDesire": true
+            }
+          },
+          "severalStories": {
+            "byDividing": {
+              "theAreaAmongThem": true
+            }
+          },
+          "youMustBe": {
+            "somewhereWithin": {
+              "theAreaToBeWarded": true
+            }
+          },
+          "fog": {
+            "fills": {
+              "allCorridors": true
+            },
+            "obscures": {
+              "allSight": true,
+              "includingDarkvision": true,
+              "beyondFt": 5
+            },
+            "within5Ft": {
+              "concealment": "20% miss chance"
+            },
+            "farther": {
+              "totalConcealment": "50% miss chance",
+              "attackerCannotUse": {
+                "sightToLocateTheTarget": true
+              }
+            },
+            "save": "none",
+            "spellResistance": "no"
+          },
+          "arcaneLocks": {
+            "allDoors": {
+              "inTheWardedArea": {
+                "areArcaneLocked": true
+              }
+            },
+            "save": "none",
+            "spellResistance": "no"
+          },
+          "webs": {
+            "fill": {
+              "allStairs": {
+                "topToBottom": true
+              }
+            },
+            "identicalWith": {
+              "theWebSpell": true
+            },
+            "regrowIn": "10 minutes",
+            "whenBurnedOrTornAway": {
+              "whileTheSpellLasts": true
+            },
+            "save": "reflex negates; see text for web",
+            "spellResistance": "no"
+          },
+          "confusion": {
+            "whereThereAreChoicesInDirection": [
+              "a corridor intersection",
+              "a side passage"
+            ],
+            "fiftyPercentProbable": {
+              "intrudersBelieve": {
+                "theyAreGoing": {
+                  "oppositeDirection": true
+                }
+              }
+            },
+            "enchantmentMindAffecting": true,
+            "save": "none",
+            "spellResistance": "yes"
+          },
+          "lostDoors": {
+            "oneDoorPerCasterLevel": {
+              "coveredBy": {
+                "aSilentImage": {
+                  "appearAsIf": {
+                    "aPlainWall": true
+                  }
+                }
+              }
+            },
+            "save": "will disbelief (if interacted with)",
+            "spellResistance": "no"
+          },
+          "youPlaceYourChoiceOf": {
+            "oneOfTheFollowingFive": [
+              {
+                "effect": "dancing lights in four corridors",
+                "simpleProgram": {
+                  "lightsRepeat": {
+                    "asLongAsTheSpellLasts": true
+                  }
+                },
+                "save": "none",
+                "spellResistance": "no"
+              },
+              {
+                "effect": "a magic mouth in two places",
+                "save": "none",
+                "spellResistance": "no"
+              },
+              {
+                "effect": "a stinking cloud in two places",
+                "vaporsReturnWithin": "10 minutes if dispersed by wind",
+                "save": "fortitude negates; see text for stinking cloud",
+                "spellResistance": "no"
+              },
+              {
+                "effect": "a gust of wind in one corridor or room",
+                "save": "fortitude negates",
+                "spellResistance": "yes"
+              },
+              {
+                "effect": "a suggestion in one place",
+                "area": "up to 5 feet square",
+                "anyCreatureEntering": {
+                  "receives": {
+                    "theSuggestion": {
+                      "mentally": true
+                    }
+                  }
+                },
+                "save": "will negates",
+                "spellResistance": "yes"
+              }
+            ]
+          },
+          "wholeWardedArea": {
+            "radiates": {
+              "strongMagic": {
+                "ofTheAbjurationSchool": true
+              }
+            }
+          },
+          "dispelMagic": {
+            "onASpecificEffect": {
+              "ifSuccessful": {
+                "removes": {
+                  "onlyThatEffect": true
+                }
+              }
+            }
+          },
+          "magesDisjunction": {
+            "aSuccessful": {
+              "destroys": {
+                "theEntireGuardsAndWardsEffect": true
+              }
+            }
+          },
+          "material": "burning incense, a small measure of brimstone and oil, a knotted string, and a small amount of blood",
+          "focus": "a small silver rod",
+          "id": "guards-and-wards:1",
+          "target": "recipient",
+          "application": "confirmed-by-player",
+          "duration": {
+            "unit": "hour",
+            "perCasterLevel": 2,
+            "dismissible": true
+          },
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "heading": "Guards and Wards"
+          }
+        }
+      ],
       "vision": [
         {
           "operation": "legend-lore",
@@ -388965,6 +389724,1061 @@
         "title": "Or connection with",
         "kind": "reference",
         "corePath": "/effects/spellEffectsBySpellId/mordenkainens-disjunction/0/destroyingArtifactsNote/attracts/theAttentionOf/aPowerfulBeing/withAnInterestIn/orConnectionWith"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1": {
+        "title": "Explosive runes:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/explosive-runes/0/source"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/tracedUpon": {
+        "title": "Traced upon",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/tracedUpon"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/tracedUpon/aBookMapScrollOrSimilarObject": {
+        "title": "A book map scroll or similar object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/tracedUpon/aBookMapScrollOrSimilarObject"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/detonate": {
+        "title": "Detonate",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/detonate"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/detonate/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/detonate/when"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/damage"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/readerNextToTheRunes": {
+        "title": "Reader next to the runes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/readerNextToTheRunes"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/readerNextToTheRunes/takes": {
+        "title": "Takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/readerNextToTheRunes/takes"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/otherCreaturesWithin10Ft": {
+        "title": "Other creatures within10ft",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/otherCreaturesWithin10Ft"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/otherCreaturesWithin10Ft/entitledTo": {
+        "title": "Entitled to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/otherCreaturesWithin10Ft/entitledTo"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/otherCreaturesWithin10Ft/entitledTo/aReflex": {
+        "title": "A reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/otherCreaturesWithin10Ft/entitledTo/aReflex"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/otherCreaturesWithin10Ft/entitledTo/aReflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/otherCreaturesWithin10Ft/entitledTo/aReflex/save"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/writtenObjectTakes": {
+        "title": "Written object takes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/writtenObjectTakes"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/exemptReaders": {
+        "title": "Exempt readers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/exemptReaders"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/removal"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/removal/youCan": {
+        "title": "You can",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/removal/youCan"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/removal/anotherCreature": {
+        "title": "Another creature",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/removal/anotherCreature"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/removal/anotherCreature/failedAttemptTriggers": {
+        "title": "Failed attempt triggers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/removal/anotherCreature/failedAttemptTriggers"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/magicTrapNote": {
+        "title": "Magic trap note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/magicTrapNote"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/magicTrapNote/detectedAndDisabledBy": {
+        "title": "Detected and disabled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/magicTrapNote/detectedAndDisabledBy"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly": {
+        "title": "A rogue only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill": {
+        "title": "Search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice": {
+        "title": "Disable device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice"
+      },
+      "effects.spellEffectsBySpellId/explosive-runes/explosive-runes:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/explosive-runes/0/duration"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1": {
+        "title": "Fire trap:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/fire-trap/0/source"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/wards": {
+        "title": "Wards",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/wards"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/wards/anyObject": {
+        "title": "Any object",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/wards/anyObject"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/wards/anyObject/thatCanBe": {
+        "title": "That can be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/wards/anyObject/thatCanBe"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion": {
+        "title": "Fiery explosion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion/when": {
+        "title": "When",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion/when"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion/when/someoneOtherThanYou": {
+        "title": "Someone other than you",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion/when/someoneOtherThanYou"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion/when/someoneOtherThanYou/opens": {
+        "title": "Opens",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion/when/someoneOtherThanYou/opens"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion/area": {
+        "title": "Area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion/area"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/fieryExplosion/area/fiveFtRadiusAround": {
+        "title": "Five ft radius around",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/fieryExplosion/area/fiveFtRadiusAround"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/damage"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/protectedItem": {
+        "title": "Protected item",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/protectedItem"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/protectedItem/notHarmedBy": {
+        "title": "Not harmed by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/protectedItem/notHarmedBy"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/noSecondClosureOrWardingSpell": {
+        "title": "No second closure or warding spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/noSecondClosureOrWardingSpell"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/unsuccessfulDispelMagic": {
+        "title": "Unsuccessful dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/unsuccessfulDispelMagic"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/underwater": {
+        "title": "Underwater",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/underwater"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/underwater/creates": {
+        "title": "Creates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/underwater/creates"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/usableWithoutDischarging": {
+        "title": "Usable without discharging",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/usableWithoutDischarging"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/attuning": {
+        "title": "Attuning",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/attuning"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/attuning/usuallyInvolves": {
+        "title": "Usually involves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/attuning/usuallyInvolves"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/attuning/usuallyInvolves/aPassword": {
+        "title": "A password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/attuning/usuallyInvolves/aPassword"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/magicTrapNote": {
+        "title": "Magic trap note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/magicTrapNote"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/magicTrapNote/detectedAndDisabledBy": {
+        "title": "Detected and disabled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/magicTrapNote/detectedAndDisabledBy"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly": {
+        "title": "A rogue only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill": {
+        "title": "Search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice": {
+        "title": "Disable device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice"
+      },
+      "effects.spellEffectsBySpellId/fire-trap/fire-trap:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/fire-trap/0/duration"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1": {
+        "title": "Glyph of warding:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/source"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/inscription": {
+        "title": "Inscription",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/inscription"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/inscription/harms": {
+        "title": "Harms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/inscription/harms"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/inscription/harms/thoseWho": {
+        "title": "Those who",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/inscription/harms/thoseWho"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/inscription/harms/thoseWho/enterPassOrOpen": {
+        "title": "Enter pass or open",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/inscription/harms/thoseWho/enterPassOrOpen"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions": {
+        "title": "Trigger conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions/password": {
+        "title": "Password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions/password"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions/password/youSet": {
+        "title": "You set",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions/password/youSet"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions/password/typicallyAnyCreatureEntering": {
+        "title": "Typically any creature entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions/password/typicallyAnyCreatureEntering"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions/password/typicallyAnyCreatureEntering/withoutSpeaking": {
+        "title": "Without speaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions/password/typicallyAnyCreatureEntering/withoutSpeaking"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/triggerConditions/alternativelyOrInAddition": {
+        "title": "Alternatively or in addition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/triggerConditions/alternativelyOrInAddition"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/cannotBeSetAccordingTo": {
+        "title": "Cannot be set according to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/cannotBeSetAccordingTo"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/respondToInvisibleCreatures": {
+        "title": "Respond to invisible creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/respondToInvisibleCreatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/notTriggeredBy": {
+        "title": "Not triggered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/notTriggeredBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/notTriggeredBy/thoseWhoTravelPast": {
+        "title": "Those who travel past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/notTriggeredBy/thoseWhoTravelPast"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/multipleGlyphs": {
+        "title": "Multiple glyphs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/multipleGlyphs"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/multipleGlyphs/cannotBeCastOn": {
+        "title": "Cannot be cast on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/multipleGlyphs/cannotBeCastOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/multipleGlyphs/cabinetDrawers": {
+        "title": "Cabinet drawers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/multipleGlyphs/cabinetDrawers"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/tracery": {
+        "title": "Tracery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/tracery"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/tracery/faintlyGlowingLines": {
+        "title": "Faintly glowing lines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/tracery/faintlyGlowingLines"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/whenCompleted": {
+        "title": "When completed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/whenCompleted"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/whenCompleted/theGlyphAndTracery": {
+        "title": "The glyph and tracery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/whenCompleted/theGlyphAndTracery"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/glyphInteraction": {
+        "title": "Glyph interaction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/glyphInteraction"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/glyphInteraction/physicalOrMagicalProbing": {
+        "title": "Physical or magical probing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/glyphInteraction/physicalOrMagicalProbing"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/glyphInteraction/canBeFooledBy": {
+        "title": "Can be fooled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/glyphInteraction/canBeFooledBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/identification": {
+        "title": "Identification",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/identification"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/identification/readMagic": {
+        "title": "Read magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/identification/readMagic"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/identification/readMagic/doesNotDischarge": {
+        "title": "Does not discharge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/identification/readMagic/doesNotDischarge"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/identification/readMagic/reveals": {
+        "title": "Reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/identification/readMagic/reveals"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/magicTrapNote": {
+        "title": "Magic trap note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/magicTrapNote"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/magicTrapNote/detectedAndDisabledBy": {
+        "title": "Detected and disabled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/magicTrapNote/detectedAndDisabledBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly": {
+        "title": "A rogue only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill": {
+        "title": "Search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice": {
+        "title": "Disable device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/blastGlyph": {
+        "title": "Blast glyph",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/blastGlyph"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/blastGlyph/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/blastGlyph/damage"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/blastGlyph/damage/typeChoiceMade": {
+        "title": "Type choice made",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/blastGlyph/damage/typeChoiceMade"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/blastGlyph/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/blastGlyph/reflex"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/blastGlyph/reflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/blastGlyph/reflex/save"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph": {
+        "title": "Spell glyph",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/stores": {
+        "title": "Stores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/stores"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/stores/anyHarmfulSpell": {
+        "title": "Any harmful spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/stores/anyHarmfulSpell"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/stores/anyHarmfulSpell/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/stores/anyHarmfulSpell/youKnow"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/levelDependentFeatures": {
+        "title": "Level dependent features",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/levelDependentFeatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/levelDependentFeatures/basedOn": {
+        "title": "Based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/levelDependentFeatures/basedOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/levelDependentFeatures/basedOn/yourCasterLevel": {
+        "title": "Your caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/levelDependentFeatures/basedOn/yourCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting": {
+        "title": "Targeting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/aTargetSpell": {
+        "title": "A target spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/aTargetSpell"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/aTargetSpell/targets": {
+        "title": "Targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/aTargetSpell/targets"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/anAreaOrAmorphousEffect": {
+        "title": "An area or amorphous effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/anAreaOrAmorphousEffect"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/anAreaOrAmorphousEffect/centeredOn": {
+        "title": "Centered on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/anAreaOrAmorphousEffect/centeredOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/summonedCreatures": {
+        "title": "Summoned creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/summonedCreatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/targeting/summonedCreatures/appearAsCloseAsPossible": {
+        "title": "Appear as close as possible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/targeting/summonedCreatures/appearAsCloseAsPossible"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/saves"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/saves/dcBasedOn": {
+        "title": "Dc based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/saves/dcBasedOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/saves/dcBasedOn/theLevelOf": {
+        "title": "The level of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/saves/dcBasedOn/theLevelOf"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/spellGlyph/saves/dcBasedOn/theLevelOf/theSpellStored": {
+        "title": "The spell stored",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/spellGlyph/saves/dcBasedOn/theLevelOf/theSpellStored"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding/glyph-of-warding:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding/0/duration"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1": {
+        "title": "Glyph of warding greater:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/source"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/inscription": {
+        "title": "Inscription",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/inscription"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/inscription/harms": {
+        "title": "Harms",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/inscription/harms"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/inscription/harms/thoseWho": {
+        "title": "Those who",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/inscription/harms/thoseWho"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/inscription/harms/thoseWho/enterPassOrOpen": {
+        "title": "Enter pass or open",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/inscription/harms/thoseWho/enterPassOrOpen"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions": {
+        "title": "Trigger conditions",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions/password": {
+        "title": "Password",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions/password"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions/password/youSet": {
+        "title": "You set",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions/password/youSet"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions/password/typicallyAnyCreatureEntering": {
+        "title": "Typically any creature entering",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions/password/typicallyAnyCreatureEntering"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions/password/typicallyAnyCreatureEntering/withoutSpeaking": {
+        "title": "Without speaking",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions/password/typicallyAnyCreatureEntering/withoutSpeaking"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/triggerConditions/alternativelyOrInAddition": {
+        "title": "Alternatively or in addition",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/triggerConditions/alternativelyOrInAddition"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/cannotBeSetAccordingTo": {
+        "title": "Cannot be set according to",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/cannotBeSetAccordingTo"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/respondToInvisibleCreatures": {
+        "title": "Respond to invisible creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/respondToInvisibleCreatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/notTriggeredBy": {
+        "title": "Not triggered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/notTriggeredBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/notTriggeredBy/thoseWhoTravelPast": {
+        "title": "Those who travel past",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/notTriggeredBy/thoseWhoTravelPast"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/multipleGlyphs": {
+        "title": "Multiple glyphs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/multipleGlyphs"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/multipleGlyphs/cannotBeCastOn": {
+        "title": "Cannot be cast on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/multipleGlyphs/cannotBeCastOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/multipleGlyphs/cabinetDrawers": {
+        "title": "Cabinet drawers",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/multipleGlyphs/cabinetDrawers"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/tracery": {
+        "title": "Tracery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/tracery"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/tracery/faintlyGlowingLines": {
+        "title": "Faintly glowing lines",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/tracery/faintlyGlowingLines"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/whenCompleted": {
+        "title": "When completed",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/whenCompleted"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/whenCompleted/theGlyphAndTracery": {
+        "title": "The glyph and tracery",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/whenCompleted/theGlyphAndTracery"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/glyphInteraction": {
+        "title": "Glyph interaction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/glyphInteraction"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/glyphInteraction/physicalOrMagicalProbing": {
+        "title": "Physical or magical probing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/glyphInteraction/physicalOrMagicalProbing"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/glyphInteraction/canBeFooledBy": {
+        "title": "Can be fooled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/glyphInteraction/canBeFooledBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/identification": {
+        "title": "Identification",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/identification"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/identification/readMagic": {
+        "title": "Read magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/identification/readMagic"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/identification/readMagic/doesNotDischarge": {
+        "title": "Does not discharge",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/identification/readMagic/doesNotDischarge"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/identification/readMagic/reveals": {
+        "title": "Reveals",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/identification/readMagic/reveals"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/magicTrapNote": {
+        "title": "Magic trap note",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/magicTrapNote"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/magicTrapNote/detectedAndDisabledBy": {
+        "title": "Detected and disabled by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/magicTrapNote/detectedAndDisabledBy"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly": {
+        "title": "A rogue only",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill": {
+        "title": "Search skill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/searchSkill"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice": {
+        "title": "Disable device",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/magicTrapNote/detectedAndDisabledBy/aRogueOnly/disableDevice"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/blastGlyph": {
+        "title": "Blast glyph",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/blastGlyph"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/blastGlyph/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/blastGlyph/damage"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/blastGlyph/damage/typeChoiceMade": {
+        "title": "Type choice made",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/blastGlyph/damage/typeChoiceMade"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/blastGlyph/reflex": {
+        "title": "Reflex",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/blastGlyph/reflex"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/blastGlyph/reflex/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/blastGlyph/reflex/save"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph": {
+        "title": "Spell glyph",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/stores": {
+        "title": "Stores",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/stores"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/stores/anyHarmfulSpell": {
+        "title": "Any harmful spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/stores/anyHarmfulSpell"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/stores/anyHarmfulSpell/youKnow": {
+        "title": "You know",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/stores/anyHarmfulSpell/youKnow"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/levelDependentFeatures": {
+        "title": "Level dependent features",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/levelDependentFeatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/levelDependentFeatures/basedOn": {
+        "title": "Based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/levelDependentFeatures/basedOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/levelDependentFeatures/basedOn/yourCasterLevel": {
+        "title": "Your caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/levelDependentFeatures/basedOn/yourCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting": {
+        "title": "Targeting",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/aTargetSpell": {
+        "title": "A target spell",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/aTargetSpell"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/aTargetSpell/targets": {
+        "title": "Targets",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/aTargetSpell/targets"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/anAreaOrAmorphousEffect": {
+        "title": "An area or amorphous effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/anAreaOrAmorphousEffect"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/anAreaOrAmorphousEffect/centeredOn": {
+        "title": "Centered on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/anAreaOrAmorphousEffect/centeredOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/summonedCreatures": {
+        "title": "Summoned creatures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/summonedCreatures"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/targeting/summonedCreatures/appearAsCloseAsPossible": {
+        "title": "Appear as close as possible",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/targeting/summonedCreatures/appearAsCloseAsPossible"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/saves"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/saves/dcBasedOn": {
+        "title": "Dc based on",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/saves/dcBasedOn"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/saves/dcBasedOn/theLevelOf": {
+        "title": "The level of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/saves/dcBasedOn/theLevelOf"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/spellGlyph/saves/dcBasedOn/theLevelOf/theSpellStored": {
+        "title": "The spell stored",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/spellGlyph/saves/dcBasedOn/theLevelOf/theSpellStored"
+      },
+      "effects.spellEffectsBySpellId/glyph-of-warding-greater/glyph-of-warding-greater:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/glyph-of-warding-greater/0/duration"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1": {
+        "title": "Guards and wards:1",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0",
+        "sourcePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/source"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/defends": {
+        "title": "Defends",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/defends"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/ward": {
+        "title": "Ward",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/ward"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/ward/shaped": {
+        "title": "Shaped",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/ward/shaped"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/severalStories": {
+        "title": "Several stories",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/severalStories"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/severalStories/byDividing": {
+        "title": "By dividing",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/severalStories/byDividing"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/youMustBe": {
+        "title": "You must be",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/youMustBe"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/youMustBe/somewhereWithin": {
+        "title": "Somewhere within",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/youMustBe/somewhereWithin"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog": {
+        "title": "Fog",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog/fills": {
+        "title": "Fills",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog/fills"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog/obscures": {
+        "title": "Obscures",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog/obscures"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog/within5Ft": {
+        "title": "Within5ft",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog/within5Ft"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog/farther": {
+        "title": "Farther",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog/farther"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/fog/farther/attackerCannotUse": {
+        "title": "Attacker cannot use",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/fog/farther/attackerCannotUse"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/arcaneLocks": {
+        "title": "Arcane locks",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/arcaneLocks"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/arcaneLocks/allDoors": {
+        "title": "All doors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/arcaneLocks/allDoors"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/arcaneLocks/allDoors/inTheWardedArea": {
+        "title": "In the warded area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/arcaneLocks/allDoors/inTheWardedArea"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/webs": {
+        "title": "Webs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/webs"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/webs/fill": {
+        "title": "Fill",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/webs/fill"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/webs/fill/allStairs": {
+        "title": "All stairs",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/webs/fill/allStairs"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/webs/identicalWith": {
+        "title": "Identical with",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/webs/identicalWith"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/webs/whenBurnedOrTornAway": {
+        "title": "When burned or torn away",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/webs/whenBurnedOrTornAway"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/confusion": {
+        "title": "Confusion",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/confusion"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/confusion/fiftyPercentProbable": {
+        "title": "Fifty percent probable",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/confusion/fiftyPercentProbable"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/confusion/fiftyPercentProbable/intrudersBelieve": {
+        "title": "Intruders believe",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/confusion/fiftyPercentProbable/intrudersBelieve"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/confusion/fiftyPercentProbable/intrudersBelieve/theyAreGoing": {
+        "title": "They are going",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/confusion/fiftyPercentProbable/intrudersBelieve/theyAreGoing"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/lostDoors": {
+        "title": "Lost doors",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/lostDoors"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/lostDoors/oneDoorPerCasterLevel": {
+        "title": "One door per caster level",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/lostDoors/oneDoorPerCasterLevel"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/lostDoors/oneDoorPerCasterLevel/coveredBy": {
+        "title": "Covered by",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/lostDoors/oneDoorPerCasterLevel/coveredBy"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/lostDoors/oneDoorPerCasterLevel/coveredBy/aSilentImage": {
+        "title": "A silent image",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/lostDoors/oneDoorPerCasterLevel/coveredBy/aSilentImage"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/lostDoors/oneDoorPerCasterLevel/coveredBy/aSilentImage/appearAsIf": {
+        "title": "Appear as if",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/lostDoors/oneDoorPerCasterLevel/coveredBy/aSilentImage/appearAsIf"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/youPlaceYourChoiceOf": {
+        "title": "You place your choice of",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/youPlaceYourChoiceOf"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/wholeWardedArea": {
+        "title": "Whole warded area",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/wholeWardedArea"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/wholeWardedArea/radiates": {
+        "title": "Radiates",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/wholeWardedArea/radiates"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/wholeWardedArea/radiates/strongMagic": {
+        "title": "Strong magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/wholeWardedArea/radiates/strongMagic"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/dispelMagic": {
+        "title": "Dispel magic",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/dispelMagic"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/dispelMagic/onASpecificEffect": {
+        "title": "On aspecific effect",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/dispelMagic/onASpecificEffect"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/dispelMagic/onASpecificEffect/ifSuccessful": {
+        "title": "If successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/dispelMagic/onASpecificEffect/ifSuccessful"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/dispelMagic/onASpecificEffect/ifSuccessful/removes": {
+        "title": "Removes",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/dispelMagic/onASpecificEffect/ifSuccessful/removes"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/magesDisjunction": {
+        "title": "Mages disjunction",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/magesDisjunction"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/magesDisjunction/aSuccessful": {
+        "title": "A successful",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/magesDisjunction/aSuccessful"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/magesDisjunction/aSuccessful/destroys": {
+        "title": "Destroys",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/magesDisjunction/aSuccessful/destroys"
+      },
+      "effects.spellEffectsBySpellId/guards-and-wards/guards-and-wards:1/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/effects/spellEffectsBySpellId/guards-and-wards/0/duration"
       },
       "effects.spellEffectsBySpellId/vision/vision:1": {
         "title": "Vision:1",

@@ -1058,3 +1058,16 @@ block was clean; two closer miscounts surfaced post-insert (antiplant-shell 6-fo
 chain 5-for-4) and were fixed by counting openers vs closers per chain — both single-paren
 fixes verified by full-file AST parse. Mordenkainen's disjunction uses `exceptFor=` (the scan
 caught the bare `except=`). `tools/test_abjuration_dispel.py` (10 tests). Suite 1605 OK. Gate 0.
+
+## Abjuration slice 3: trap-and-glyph family (2026-12-05)
+
+Five spells: explosive-runes (rune-trap op), fire-trap (object-trap op), the glyph-of-warding
+pair on a new `_glyph_common(blast_max, stored_max, diamond_gp)` helper (greater glyph repeats
+the full prose with three overrides — the dispel-family pattern again), and guards-and-wards
+(one op row carrying the five fixed effects and the pick-one-of-five menu as nested dicts with
+per-effect save/SR strings). Process notes: "Permanent until discharged (D)" auto-derives to
+{'kind': 'permanent', dismissible: True} with no explicit duration arg — same as plain
+Permanent; one closer miscount (youMustBe chain, 3-for-2) caught by AST parse and fixed with a
+single removal; the pre-bake scan stayed clean this slice. guards-and-wards keeps the TXT's
+"Mage's disjunction" rendering verbatim (anomaly recorded, not rewritten).
+`tools/test_abjuration_traps.py` (11 tests). Suite 1616 OK. Gate 0.

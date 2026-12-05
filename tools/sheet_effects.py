@@ -612,6 +612,79 @@ def _dispel_common(maximum, remove_curse=False):
     return effect
 
 
+def _glyph_common(blast_max, stored_max, diamond_gp):
+    """The shared machinery of the glyph-of-warding pair — the TXT gives
+    greater glyph of warding the full glyph of warding prose, overriding
+    only the blast maximum (10d8), the stored spell's level cap (6th), and
+    the diamond (400 gp). Canon: SPELLBOOK.txt."""
+    return dict(
+        operation='glyph-ward', applicationMode='adjudicate',
+        inscription=dict(harms=dict(thoseWho=dict(
+            enterPassOrOpen=dict(theWardedAreaOrObject=True)))),
+        canGuard=['a bridge or passage', 'a portal', 'a chest or box'],
+        triggerConditions=dict(
+            password=dict(youSet=dict(whenCastingTheSpell=True),
+                typicallyAnyCreatureEntering=dict(
+                    withoutSpeaking=dict(it=True))),
+            alternativelyOrInAddition=dict(
+                physicalCharacteristics=['height', 'weight'],
+                creatureTypeSubtypeOrKind=True,
+                alignment=['good', 'evil', 'law', 'chaos'],
+                thoseOfYourReligion=True)),
+        cannotBeSetAccordingTo=dict(byClassHitDiceOrLevel=True),
+        respondToInvisibleCreatures=dict(normally=True),
+        notTriggeredBy=dict(thoseWhoTravelPast=dict(ethereally=True)),
+        multipleGlyphs=dict(cannotBeCastOn=dict(theSameArea=True),
+            cabinetDrawers=dict(separatelyWarded=True)),
+        tracery=dict(faintlyGlowingLines=dict(aroundTheWardingSigil=True)),
+        whenCompleted=dict(theGlyphAndTracery=dict(
+            becomeNearlyInvisible=True)),
+        glyphInteraction=dict(
+            physicalOrMagicalProbing=dict(cannotAffectOrBypass=True),
+            dispellable=True,
+            canBeFooledBy=dict(
+                magicalEffects=['mislead', 'polymorph', 'nondetection'],
+                nonmagicalDisguises=False)),
+        identification=dict(readMagic=dict(
+            dc13SpellcraftCheck=True,
+            doesNotDischarge=dict(theGlyph=True),
+            reveals=dict(basicNature=['version', 'type of damage caused',
+                                      'what spell is stored']))),
+        magicTrapNote=dict(detectedAndDisabledBy=dict(
+            aRogueOnly=dict(searchSkill=dict(toFind=True),
+                             disableDevice=dict(toThwart=True))),
+            dc='28 (25 + spell level)'),
+        blastGlyph=dict(
+            damage=dict(dice='1d8 per two caster levels',
+                        maximum=blast_max,
+                        to=['the intruder',
+                            'all within 5 feet of him or her'],
+                        type=['acid', 'cold', 'fire', 'electricity',
+                              'sonic'],
+                        typeChoiceMade=dict(atTimeOfCasting=True)),
+            reflex=dict(save=dict(forHalfDamage=True)),
+            spellResistanceApplies=True),
+        spellGlyph=dict(
+            stores=dict(anyHarmfulSpell=dict(
+                youKnow=dict(ofLevelOrLower=stored_max))),
+            levelDependentFeatures=dict(basedOn=dict(
+                yourCasterLevel=dict(atGlyphCastingTime=True))),
+            targeting=dict(
+                aTargetSpell=dict(targets=dict(theIntruder=True)),
+                anAreaOrAmorphousEffect=dict(centeredOn=dict(
+                    theIntruder=True)),
+                summonedCreatures=dict(appearAsCloseAsPossible=dict(
+                    toTheIntruder=True, andAttack=True))),
+            saves=dict(dcBasedOn=dict(theLevelOf=dict(
+                theSpellStored=dict(inTheGlyph=True))))),
+        material=f'incense sprinkled with powdered diamond worth at least '
+                 f'{diamond_gp} gp',
+        targetRange='object touched or up to 5 sq. ft./level',
+        savingThrowSeeTextNote='blast glyph reflex half; spell glyph saves '
+                               'per the stored spell',
+        spellResistanceSeeTextNote='no (object) and yes; see text')
+
+
 def catalogs(spells, feats, skills):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
@@ -6247,6 +6320,121 @@ def catalogs(spells, feats, skills):
         targetRange='all magical effects and magic items within a 40-ft.-'
                     'radius burst',
         saveAppliesToObjects=True, spellResistance=False)], duration=False)
+    spell('explosive-runes', [dict(
+        operation='rune-trap', applicationMode='adjudicate',
+        tracedUpon=dict(aBookMapScrollOrSimilarObject=dict(
+            bearingWrittenInformation=True)),
+        detonate=dict(when=dict(read=True)),
+        damage=dict(dice='6d6', type='force'),
+        readerNextToTheRunes=dict(takes=dict(fullDamage=True,
+                                            noSavingThrow=True)),
+        otherCreaturesWithin10Ft=dict(entitledTo=dict(
+            aReflex=dict(save=dict(forHalfDamage=True)))),
+        writtenObjectTakes=dict(fullDamage=True, noSavingThrow=True),
+        exemptReaders=dict(you=True,
+                           charactersYouSpecificallyInstruct=True),
+        removal=dict(youCan=dict(removeWheneverDesired=True),
+            anotherCreature=dict(via=['a successful dispel magic spell',
+                                      'an erase spell'],
+                failedAttemptTriggers=dict(theExplosion=True))),
+        magicTrapNote=dict(detectedAndDisabledBy=dict(
+            aRogueOnly=dict(searchSkill=dict(toFind=True),
+                             disableDevice=dict(toThwart=True))),
+            dc='28 (25 + spell level)'),
+        targetRange='one touched object weighing no more than 10 lb.',
+        savingThrowSeeTextNote='adjacent reader full damage no save; other '
+                               'creatures within 10 ft. reflex half; the '
+                               'written object full damage no save',
+        spellResistance=True)])
+    spell('fire-trap', [dict(
+        operation='object-trap', applicationMode='adjudicate',
+        wards=dict(anyObject=dict(thatCanBe=dict(openedAndClosed=True))),
+        fieryExplosion=dict(when=dict(someoneOtherThanYou=dict(
+            opens=dict(theObject=True))),
+            area=dict(fiveFtRadiusAround=dict(theSpellsCenter=True))),
+        damage=dict(dice='1d4 + 1 point per caster level', maximum='+20',
+                    type='fire'),
+        protectedItem=dict(notHarmedBy=dict(theExplosion=True)),
+        noSecondClosureOrWardingSpell=dict(onTheItem=True),
+        knockDoesNotBypass=True,
+        unsuccessfulDispelMagic=dict(doesNotDetonate=True),
+        underwater=dict(dealsHalfDamage=True,
+            creates=dict(aLargeCloudOfSteam=True)),
+        usableWithoutDischarging=dict(by=['you',
+            'any individual specifically attuned when cast']),
+        attuning=dict(usuallyInvolves=dict(aPassword=dict(
+            youCanShareWithFriends=True))),
+        magicTrapNote=dict(detectedAndDisabledBy=dict(
+            aRogueOnly=dict(searchSkill=dict(toFind=True),
+                             disableDevice=dict(toThwart=True))),
+            dc='25 + spell level (DC 27 druid, DC 29 arcane)'),
+        material='a half-pound of gold dust (cost 25 gp) sprinkled on the '
+                 'warded object',
+        saveType='reflex', saveMode='half',
+        savingThrowSeeTextNote='see text for the attunement and open-object '
+                               'rules',
+        spellResistance=True)])
+    spell('glyph-of-warding', [_glyph_common('5d8', 3, 200)])
+    spell('glyph-of-warding-greater', [_glyph_common('10d8', 6, 400)])
+    spell('guards-and-wards', [dict(
+        operation='guards-and-wards', applicationMode='adjudicate',
+        defends=dict(yourStronghold=True),
+        ward=dict(protects='200 square feet per caster level',
+            height='up to 20 feet', shaped=dict(asYouDesire=True)),
+        severalStories=dict(byDividing=dict(theAreaAmongThem=True)),
+        youMustBe=dict(somewhereWithin=dict(theAreaToBeWarded=True)),
+        fog=dict(fills=dict(allCorridors=True),
+            obscures=dict(allSight=True, includingDarkvision=True,
+                          beyondFt=5),
+            within5Ft=dict(concealment='20% miss chance'),
+            farther=dict(totalConcealment='50% miss chance',
+                attackerCannotUse=dict(sightToLocateTheTarget=True)),
+            save='none', spellResistance='no'),
+        arcaneLocks=dict(allDoors=dict(inTheWardedArea=dict(
+            areArcaneLocked=True)), save='none', spellResistance='no'),
+        webs=dict(fill=dict(allStairs=dict(topToBottom=True)),
+            identicalWith=dict(theWebSpell=True),
+            regrowIn='10 minutes',
+            whenBurnedOrTornAway=dict(whileTheSpellLasts=True),
+            save='reflex negates; see text for web',
+            spellResistance='no'),
+        confusion=dict(whereThereAreChoicesInDirection=[
+            'a corridor intersection', 'a side passage'],
+            fiftyPercentProbable=dict(intrudersBelieve=dict(
+                theyAreGoing=dict(oppositeDirection=True))),
+            enchantmentMindAffecting=True,
+            save='none', spellResistance='yes'),
+        lostDoors=dict(oneDoorPerCasterLevel=dict(coveredBy=dict(
+            aSilentImage=dict(appearAsIf=dict(aPlainWall=True)))),
+            save='will disbelief (if interacted with)',
+            spellResistance='no'),
+        youPlaceYourChoiceOf=dict(oneOfTheFollowingFive=[
+            dict(effect='dancing lights in four corridors',
+                 simpleProgram=dict(lightsRepeat=dict(
+                     asLongAsTheSpellLasts=True)),
+                 save='none', spellResistance='no'),
+            dict(effect='a magic mouth in two places',
+                 save='none', spellResistance='no'),
+            dict(effect='a stinking cloud in two places',
+                 vaporsReturnWithin='10 minutes if dispersed by wind',
+                 save='fortitude negates; see text for stinking cloud',
+                 spellResistance='no'),
+            dict(effect='a gust of wind in one corridor or room',
+                 save='fortitude negates', spellResistance='yes'),
+            dict(effect='a suggestion in one place',
+                 area='up to 5 feet square',
+                 anyCreatureEntering=dict(receives=dict(theSuggestion=dict(
+                     mentally=True))),
+                 save='will negates', spellResistance='yes')]),
+        wholeWardedArea=dict(radiates=dict(strongMagic=dict(
+            ofTheAbjurationSchool=True))),
+        dispelMagic=dict(onASpecificEffect=dict(
+            ifSuccessful=dict(removes=dict(onlyThatEffect=True)))),
+        magesDisjunction=dict(aSuccessful=dict(destroys=dict(
+            theEntireGuardsAndWardsEffect=True))),
+        material='burning incense, a small measure of brimstone and oil, a '
+                 'knotted string, and a small amount of blood',
+        focus='a small silver rod')])
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',

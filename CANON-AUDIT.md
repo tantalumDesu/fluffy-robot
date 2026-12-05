@@ -3166,3 +3166,28 @@ Mordenkainen's disjunction: the carry-or-touch exemption, permanent items' Will 
 possessor's bonus, whichever is higher), the 1%/CL antimagic-field destruction with the
 survivor-shields rule, the artifact 1%/CL with the DC 25 Will-or-lose-all-spellcasting rider
 (unrecoverable even by miracle or wish) and the 95% attention note.
+
+#### Abjuration slice 3: the trap-and-glyph family (2026-12-05)
+
+Five spells. Explosive runes: the reading-triggered 6d6 force detonation, the adjacent reader
+taking full damage without a save, the 10-foot Reflex-half ring, the written object's full
+damage, the instructed-reader exemption, and removal that triggers the explosion on a failed
+dispel or erase (rogue Search/Disable Device at DC 28). Fire trap: the open-object trigger on
+any openable object, the 5-foot blast centered on the chosen point (1d4 +1/level, max +20, the
+protected item unharmed), no second warding spell on the item, knock does not bypass, an
+unsuccessful dispel does not detonate, the underwater half-damage steam cloud, and the password
+attunement (DC 25 + spell level, 27 druidic, 29 arcane; gold dust 25 gp). The glyph-of-warding
+pair on a shared helper: the four trigger families (password, physical characteristics, creature
+type/subtype/kind, alignment or religion) with the class/Hit-Dice/level prohibition, invisible
+creatures triggering normally but the ethereal not, separate cabinet drawers, the probe-proof
+but dispellable sigil, fooling via mislead/polymorph/nondetection but not mundane disguise, the
+DC 13 Spellcraft identification, and the two versions — blast (1d8 per two levels, caster's
+energy choice at casting, Reflex half) and spell glyph (stored spell ≤3rd, level-dependent
+features from the glyph's casting, intruder-centered targeting, DC from the stored spell's
+level). Greater overrides only the blast maximum (10d8), the storage cap (6th), and the diamond
+(400 gp). Guards and wards: 200 sq. ft./level across stories, the five fixed effects (fog with
+its darkvision-obscuring 5-foot line, arcane-locked doors, regrowing webs, the direction
+confusion, lost doors as silent-image walls) plus the pick-one-of-five menu (dancing lights
+program, magic mouths, returning stinking cloud, gust of wind, suggestion), the abjuration
+radiance, and the split removal rule — dispel takes one effect, Mage's disjunction takes the
+whole ward (the TXT's rendering of Mordenkainen's disjunction, kept verbatim).
