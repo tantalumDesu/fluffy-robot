@@ -1627,3 +1627,20 @@ vehicle-load resolution. All five integration stages have now landed
 machine module named by the plan appears in at least one cross-machine test, and the
 per-stage dated entries are recorded above. UNTYPED-ENTRIES.md unchanged by the pass.
 Suite 2104 OK. All --checks 0.
+
+## README and CANON-AUDIT refreshed (2026-12-06)
+
+The standing documents catch up to the delivered state. CANON-AUDIT's prioritization queue
+records the 2026-12-06 machine deliveries and the executed five-stage integration pass, fixes
+the garbled carpet sentence in the milestone item, and corrects the coverage bullet: the spell
+catalog is fully typed (611 of 611, the shadow-family and wish rows adjudicate-only by design)
+and 85 of 127 feats carry no typed effects (42 do) — the stale 532/611 and 92/127 counts are
+gone. README's capability rows now name the checkout-loan machine, the item machines (command
+words, summon items, containers, spell storing, crystal balls, elemental command, the scabbard's
+blade relation), the wired curse triggers and their transactions, and the mount-slot relation;
+the development-direction bullets replace the stale item-family, spell-typing (494), and
+curse-trigger backlog claims with the current tail (92 reference-only on recorded reasons), the
+feat-typing tail (85 of 127), and the delivered later-source machines with the remaining rule
+chapters; the more-detail list links INTEGRATION-PASS.md. README re-padded by the pinned
+Prettier configuration; CANON-AUDIT keeps its established hand-wrapped layout. No code changes;
+the checks and the suite are unaffected.

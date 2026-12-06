@@ -13,8 +13,13 @@ conflict. Previously settled rulings are recorded below rather than re-asked. Re
 after the item-system campaign (ITEM-SYSTEM-AUDIT): the form/template milestone, spell and feat
 families, and item activation/discovery are delivered; the open prioritization now names the
 reference-only item remainder's grouped needs, and the four pinned deferrals are unchanged.
-Refreshed again 2026-12-06 after the vocabulary batch: the generic grant vocabularies landed
-and the tail dropped to 140 entries.
+Refreshed again 2026-12-06 after the vocabulary batch and the machines that closed the item
+tail: the generic grant vocabularies, the prayer-bead, flight/glamer, and mount-slot slices,
+the spell-storing machine, the scabbard's cross-item blade relation, the crystal-ball scrying
+machine, and all four elemental-command rings landed, dropping the tail to 92 entries
+(wondrous 79, artifacts 13). The five-stage all-machines integration pass
+([INTEGRATION-PASS.md](INTEGRATION-PASS.md)) then executed and landed, composing every
+delivered machine on one ledger, clock, effects pipeline, receipt space, and equipment truth.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -23,17 +28,19 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 92 entries (wondrous 79, artifacts
-   13 — every item family's recorded design need is now typed through the 2026-12-06
+   machines; the 2026-12-06 machines — the prayer beads, the flight and glamer powers, the
+   mount-slot relation, the spell-storing store/expend machine, the scabbard's cross-item
+   blade relation, the crystal-ball scrying machine, and the four elemental-command rings
+   closing the rings family; and the five-stage all-machines integration pass (stages 1–5
+   landed 2026-12-06). The remaining reference-only item tail is 92 entries (wondrous 79,
+   artifacts 13 — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
-   gaze, and the artifacts' deliberate profiles). Spell and feat
-   carpet is flagged broken (2026-12-06: a known mistake for this edition — no
-   capacity/speed row is awaited). Spell and feat
-   families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
+   gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
+   families beyond the 42 typed of 127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -413,8 +420,10 @@ exception or policy change requires a new decision.
   bodies against source blocks. It checks race traits, class abilities, and special-ability
   paragraphs against their source files. It does not verify every numeric rule or parser against
   every source.
-- **Typed effects are partial.** The structural audit counts 532 of 611 spells and 92 of 127 feats
-  without typed effects (35 feats carry typed effects). Recently wired common buffs: divine power
+- **Typed spell effects are complete; feat effects are partial.** The structural audit counts 0 of
+  611 spells without typed effects (the registry is fully covered; the shadow-family "See text"
+  rows and the two wish rows stay adjudicate-only by design) and 85 of 127 feats without typed
+  effects (42 feats carry typed effects). Recently wired common buffs: divine power
   (+6 enhancement Str and uncapped 1 temp HP/CL; its "BAB equals character level" and
   turn-undead-as-cleric-2× remain reference-only), expeditious retreat and longstrider (land-speed
   enhancement), jump (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, −1 to foes,
