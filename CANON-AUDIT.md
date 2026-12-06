@@ -3973,3 +3973,36 @@ elemental wild shape are class-level features this engine does not touch; magic 
 natural-weapon sheet numbers wait one step behind as recorded; the wider catalogue
 families (half-*, draconic, vampire and their contextual modes) now have a machine to
 land on and stay unacquired until wanted.
+
+## Form/template remainder closed: perfect self, elemental wild shape (2026-12-05)
+
+**Monk perfect self** joins the class sheet-effect stream: at monk level 20 the stream
+carries a `creature-type-override` row (typeId outsider, scoped verbatim to "spells and
+magical effects", with the revival caveat that she "can still be brought back from the
+dead as if she were a member of her previous creature type") and the DR 10/magic row in
+the sheet's damage-reduction shape. Guards pin the class record's prose ("forevermore
+treated as an outsider", "damage reduction 10/magic"); no subtype is stated in the prose
+and none is invented.
+
+**Druid elemental wild shape** (`tools/wild_shape.py`) — the recorded audit scope: the
+plan reads the ladder off the guarded class record (16th: Small/Medium/Large elemental
+1/day; 18th: 2/day; 20th: 3/day and Huge), the transaction spends a standard action that
+doesn't provoke, expires at 1 hour per druid level, tracks the elemental budget per
+campaign day (in addition to — and separately from — her normal wild shape usage),
+refuses backwards days, and resolves the form's block from
+`companions.summonCreaturesById` (the transcribed elemental stat blocks). The receipt
+carries the prose facts: she gains the elemental's extraordinary, supernatural, and
+spell-like abilities and its feats while maintaining the form, retains her own creature
+type, gear melds nonfunctional, and each use regains hit points as if rested for a
+night. Reverting is a standard action that doesn't provoke and does not refund the
+daily use. Sheet composition over the form's numbers stays caller-side, like the typed
+polymorph forms.
+
+**Magic fang's natural-weapon sheet numbers** — found already wired in the merged tree
+(the typed `natural-weapon-enhancement` rows feed `natural_weapons.attach_sheet_numbers`
+through `derived_stats`, with single-attack and all-attacks modes pinned by
+`tools/test_magic_fang.py`); the recorded "one step behind" note is satisfied and closed.
+
+With this, the audit's form/template milestone candidate (a) is fully delivered: the
+layered template machinery, the polymorph cluster (already typed 2026-12-03), monk
+perfect self, druid elemental wild shape, and magic fang's sheet numbers.

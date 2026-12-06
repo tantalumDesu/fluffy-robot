@@ -177,6 +177,21 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                           if a['id'] == 'diamond-soul'):
         effects.append(dict(id='class-ability:diamond-soul', operation='spell-resistance',
                             amount=10 + monk_level))
+    perfect_self = next(a for a in _class(core, 'monk')['abilities'] if a['id'] == 'perfect-self')
+    if monk_level >= perfect_self['gainedLevel']:
+        if 'forevermore treated as an outsider' not in perfect_self['description'] \
+                or 'damage reduction 10/magic' not in perfect_self['description']:
+            raise ValueError('Perfect self source changed: the type-shift or DR line drifted')
+        # The prose scopes the type shift to "spells and magical effects" and
+        # keeps the revival rules of the previous type; no subtype is stated
+        # and none is invented.
+        effects.append(dict(
+            id='class-ability:perfect-self', operation='creature-type-override',
+            typeId='outsider', appliesTo='spells and magical effects',
+            revival='can still be brought back from the dead as if she were a member of '
+                    'her previous creature type'))
+        effects.append(dict(id='class-ability:perfect-self-dr', operation='damage-reduction',
+                            amount=10, bypassAnyOf=[['magic']]))
     still_mind = next((a for a in _class(core, 'monk')['abilities'] if a['id'] == 'still-mind'), None)
     if still_mind is not None and monk_level >= (still_mind.get('gainedLevel') or 3):
         for effect in still_mind.get('effects') or ():

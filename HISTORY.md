@@ -1354,3 +1354,12 @@ explicit remove/set ability overrides, Undead type, always-NE) are the first fam
 Composition: summed adjustments, greater-of darkvision/resistance, LA summed never as
 HD, verbatim recheck rules. tools/test_creature_templates.py 16 tests.
 Suite 1905 OK. Gate 0. Templates --check 0. Bake --check 0.
+## Form/template remainder: perfect self + elemental wild shape (2026-12-05)
+
+Monk perfect self emits the creature-type-override and DR 10/magic rows into the class
+sheet stream (guards on the record prose; no subtype invented). Druid elemental wild
+shape landed as `tools/wild_shape.py`: the guarded 16/18/20 ladder, size gates, the
+campaign-day elemental budget, expiry at 1 hour/level, blocks resolved from
+summonCreaturesById, revert without refund. Magic fang's sheet numbers found already
+wired in the merge — noted closed. tools/test_form_machinery.py 9 tests.
+Suite 1914 OK. Gate 0. Templates --check 0. Bake --check 0.
