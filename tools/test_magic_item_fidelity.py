@@ -404,7 +404,7 @@ class WondrousFidelityTest(unittest.TestCase):
         items = self.core['inventory']['itemsById']
         reference = [record for record in items.values()
                      if record.get('family') == 'wondrous' and record.get('resolution') != 'supported-workflow']
-        self.assertGreater(len(reference), 100, 'most wondrous items remain prose-only by design')
+        self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
         for record in reference:
             self.assertNotIn('itemGrants', record)
 

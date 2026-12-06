@@ -95,8 +95,9 @@ class WornWondrousGrantsTest(unittest.TestCase):
         item = self.core['inventory']['itemsById']['magic:wondrous:robe-of-blending']
         self.assertNotIn('timedPower', item)
         self.assertNotIn('timedDose', item)
-        state, key = self.carried('magic:wondrous:cloak-of-arachnida')
-        self.assertEqual(self.core['inventory']['itemsById']['magic:wondrous:cloak-of-arachnida']['resolution'],
+        state, key = self.carried('magic:wondrous:ioun-stone-vibrant-purple-prism')
+        self.assertEqual(self.core['inventory']['itemsById']
+                         ['magic:wondrous:ioun-stone-vibrant-purple-prism']['resolution'],
                          'reference-only')
         sheet = self.sheet(state)
         plain = self.sheet(new_inventory())
@@ -106,11 +107,14 @@ class WornWondrousGrantsTest(unittest.TestCase):
         items = self.core['inventory']['itemsById']
         reference = [v for v in items.values()
                      if v.get('family') == 'wondrous' and v.get('resolution') == 'reference-only']
-        # Six worn items, ten pearls, five amulets, and the gap-5 family
-        # slice (gauntlets, circlet, lens, robe of eyes, mantle, pale green
-        # prism; the haversack keeps reference-only with its profile).
-        self.assertEqual(len(reference), 108)
-        self.assertGreater(len(reference), 100, 'most wondrous items remain prose-only by design')
+        # Six worn items, ten pearls, five amulets, the gap-5 family slice
+        # (gauntlets, circlet, lens, robe of eyes, mantle, pale green prism;
+        # the haversack keeps reference-only with its profile), the summon,
+        # container, consumable, and unique slices, and the vocabulary batch
+        # (seven ioun stones, cloak of arachnida, belt of dwarvenkind, robe
+        # of the archmagi, five golem manuals).
+        self.assertEqual(len(reference), 93)
+        self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':

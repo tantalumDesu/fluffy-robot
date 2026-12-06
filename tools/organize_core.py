@@ -52,6 +52,7 @@ if __package__:
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from .vocab_items import link_vocab_items
     from .cursed_items import link_cursed_items
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .intelligent_items import catalog as intelligent_item_catalog
@@ -103,6 +104,7 @@ else:
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from vocab_items import link_vocab_items
     from cursed_items import link_cursed_items
     from specific_cursed_items import catalog as specific_cursed_item_catalog
     from intelligent_items import catalog as intelligent_item_catalog
@@ -1967,6 +1969,7 @@ def build(old):
     link_wondrous_containers(items, lines, source)
     link_wondrous_consumables(items, lines, source)
     link_wondrous_uniques(items, lines, source)
+    link_vocab_items(items, lines, source)
     cursed_items = specific_cursed_item_catalog(lines, source, slug, magic_price_coins)
     for key, curse in cursed_items.items():
         item_id = curse['itemId'] = 'magic:cursed:' + key

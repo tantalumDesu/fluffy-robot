@@ -254615,14 +254615,30 @@
         "name": "Ioun stone, clear spindle",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 768
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Sustains creature without food or water",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "sustenance",
+              "id": "magic:wondrous:ioun-stone-clear-spindle:sustenance",
+              "noFoodOrWater": true
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        }
       },
       "magic:wondrous:restorative-ointment": {
         "id": "magic:wondrous:restorative-ointment",
@@ -255800,13 +255816,46 @@
         "name": "Golem manual, flesh",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 608
         },
         "descriptionFamilyId": "golem-manual",
-        "stayReason": "crafting-context bonus (audit)"
+        "craftingContext": {
+          "golem": "flesh",
+          "craftCheckBonus": {
+            "amount": 5,
+            "bonusType": "competence",
+            "appliesTo": "skill checks made to craft the golem’s body"
+          },
+          "grantsPrerequisiteSpells": true,
+          "grantsCraftConstructFeat": "effectively — during the construction of the golem",
+          "casterLevelBonus": {
+            "amount": 1,
+            "appliesTo": "for the purpose of crafting a flesh golem"
+          },
+          "suppliesXp": {
+            "amount": 780,
+            "note": "the requisite XP are “contained” in the book and “expended” by the book during the creation process"
+          },
+          "costGp": 2050,
+          "costXp": 944,
+          "priceText": "8,000 gp",
+          "creatorCasterLevel": 8,
+          "spellTriggerOnly": "the contained spells require a spell trigger activation and can be activated only to assist in the construction of a golem",
+          "completion": {
+            "consumed": true,
+            "ashes": "when the book’s ashes are sprinkled upon the golem, it becomes fully animated"
+          },
+          "workDays": "not stated in the manual prose — the caller confirms the construction schedule"
+        },
+        "containedSpells": [
+          "animate dead",
+          "bull’s strength",
+          "geas/quest",
+          "limited wish"
+        ]
       },
       "magic:wondrous:hand-of-glory": {
         "id": "magic:wondrous:hand-of-glory",
@@ -256528,14 +256577,30 @@
         "name": "Ioun stone, dark blue rhomboid",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 776
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Alertness (as the feat)",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "feat-grant",
+              "id": "magic:wondrous:ioun-stone-dark-blue-rhomboid:feat-grant",
+              "featId": "alertness"
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        }
       },
       "magic:wondrous:stone-horse-courser": {
         "id": "magic:wondrous:stone-horse-courser",
@@ -256675,13 +256740,46 @@
         "name": "Golem manual, clay",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 608
         },
         "descriptionFamilyId": "golem-manual",
-        "stayReason": "crafting-context bonus (audit)"
+        "craftingContext": {
+          "golem": "clay",
+          "craftCheckBonus": {
+            "amount": 5,
+            "bonusType": "competence",
+            "appliesTo": "skill checks made to craft the golem’s body"
+          },
+          "grantsPrerequisiteSpells": true,
+          "grantsCraftConstructFeat": "effectively — during the construction of the golem",
+          "casterLevelBonus": {
+            "amount": 2,
+            "appliesTo": "for the purpose of crafting a clay golem"
+          },
+          "suppliesXp": {
+            "amount": 1540,
+            "note": "the requisite XP are “contained” in the book and “expended” by the book during the creation process"
+          },
+          "costGp": 2150,
+          "costXp": 1712,
+          "priceText": "12,000 gp",
+          "creatorCasterLevel": 11,
+          "spellTriggerOnly": "the contained spells require a spell trigger activation and can be activated only to assist in the construction of a golem",
+          "completion": {
+            "consumed": true,
+            "ashes": "when the book’s ashes are sprinkled upon the golem, it becomes fully animated"
+          },
+          "workDays": "not stated in the manual prose — the caller confirms the construction schedule"
+        },
+        "containedSpells": [
+          "animate objects",
+          "bless",
+          "commune",
+          "resurrection"
+        ]
       },
       "magic:wondrous:medallion-of-thoughts": {
         "id": "magic:wondrous:medallion-of-thoughts",
@@ -256760,12 +256858,74 @@
         "name": "Cloak of arachnida",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 252
         },
-        "descriptionFamilyId": "cloak-of-arachnida"
+        "descriptionFamilyId": "cloak-of-arachnida",
+        "allowedSlotIds": [
+          "shoulders"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "climb-movement",
+              "climbSpeedFt": 20,
+              "noClimbChecksOnTraversedSurfaces": true,
+              "upsideDownOk": true,
+              "handsFreeRequired": true,
+              "retainsDexBonusToAcWhileClimbing": true,
+              "noOpponentAttackBonusWhileClimbing": true,
+              "cannotRunWhileClimbing": true,
+              "asSpell": "spider-climb",
+              "continuous": "while worn",
+              "id": "magic:wondrous:cloak-of-arachnida:spider-climb"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "immunity",
+              "tags": [
+                "web-entrapment"
+              ],
+              "moveThroughWebsSpeedMultiple": 0.5,
+              "note": "she can actually move in webs at half her normal speed",
+              "id": "magic:wondrous:cloak-of-arachnida:web-immunity"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save:fort",
+              "amount": 2,
+              "bonusType": "luck",
+              "stacking": "highest-same-type",
+              "requires": {
+                "saveAgainst": "poison"
+              },
+              "poisonSource": "spiders",
+              "id": "magic:wondrous:cloak-of-arachnida:spider-poison"
+            }
+          }
+        ],
+        "commandWordPowers": [
+          {
+            "id": "web",
+            "action": "standard",
+            "dailyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "kind": "item-spell",
+              "spellId": "web",
+              "casterLevel": 6,
+              "effectResolution": "the caller applies the typed web effect at CL 6th in the chosen area"
+            }
+          }
+        ]
       },
       "magic:wondrous:stone-horse-destrier": {
         "id": "magic:wondrous:stone-horse-destrier",
@@ -256800,12 +256960,137 @@
         "name": "Belt of dwarvenkind",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 99
         },
-        "descriptionFamilyId": "belt-of-dwarvenkind"
+        "descriptionFamilyId": "belt-of-dwarvenkind",
+        "allowedSlotIds": [
+          "waist"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "language-grant",
+              "languageId": "dwarven",
+              "literacy": true,
+              "id": "magic:wondrous:belt-of-dwarvenkind:dwarven"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "senses",
+              "darkvisionFt": 60,
+              "id": "magic:wondrous:belt-of-dwarvenkind:darkvision"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "trait-grant",
+              "traitId": "stonecunning",
+              "racialTrait": "the dwarven stonecunning trait — a +2 racial bonus on Search checks to notice unusual stonework, the 10-foot automatic-search allowance, stonework traps as a rogue can, and the underground depth sense",
+              "id": "magic:wondrous:belt-of-dwarvenkind:stonecunning"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:con",
+              "amount": 2,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:belt-of-dwarvenkind:ability:con"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": 2,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "requires": {
+                "saveAgainst": "poison"
+              },
+              "id": "magic:wondrous:belt-of-dwarvenkind:save:poison"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": 2,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "requires": {
+                "saveAgainst": "spell"
+              },
+              "id": "magic:wondrous:belt-of-dwarvenkind:save:spell"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": 2,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "requires": {
+                "saveAgainst": "spell-like-ability"
+              },
+              "id": "magic:wondrous:belt-of-dwarvenkind:save:spell-like-ability"
+            },
+            "wearerGate": {
+              "notRaceId": "dwarf"
+            }
+          }
+        ],
+        "charismaInteractionProfile": {
+          "bonusType": "competence",
+          "appliesTo": "Charisma checks and Charisma-based skill checks",
+          "table": [
+            {
+              "dealWith": "dwarves",
+              "amount": 4
+            },
+            {
+              "dealWith": "gnomes",
+              "amount": 2
+            },
+            {
+              "dealWith": "halflings",
+              "amount": 2
+            },
+            {
+              "dealWith": "anyone else",
+              "amount": -2
+            }
+          ],
+          "adjudication": "the caller names the people being dealt with; the table never applies itself"
+        }
       },
       "magic:wondrous:periapt-of-wound-closure": {
         "id": "magic:wondrous:periapt-of-wound-closure",
@@ -257306,14 +257591,30 @@
         "name": "Ioun stone, iridescent spindle",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 778
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Sustains creature without air",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "sustenance",
+              "id": "magic:wondrous:ioun-stone-iridescent-spindle:sustenance",
+              "noAir": true
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        }
       },
       "magic:wondrous:bracelet-of-friends": {
         "id": "magic:wondrous:bracelet-of-friends",
@@ -257376,28 +257677,73 @@
         "name": "Ioun stone, pale lavender ellipsoid",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 779
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Absorbs spells of 4th level or lower1",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "spell-absorption",
+              "id": "magic:wondrous:ioun-stone-pale-lavender-ellipsoid:spell-absorption",
+              "maxSpellLevel": 4,
+              "burnOutAfterSpellLevels": 20,
+              "requiresReadiedAction": true,
+              "cannotEmpower": true,
+              "like": "magic:rods:absorption",
+              "burnOutNote": "After absorbing 20 spell levels, the stone burns out and turns dull gray, forever useless (footnote 1)"
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        },
+        "absorptionProfile": {
+          "maxSpellLevel": 4,
+          "burnOutAfterSpellLevels": 20,
+          "requiresReadiedAction": true,
+          "cannotEmpower": true
+        }
       },
       "magic:wondrous:ioun-stone-pearly-white-spindle": {
         "id": "magic:wondrous:ioun-stone-pearly-white-spindle",
         "name": "Ioun stone, pearly white spindle",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 780
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Regenerate 1 point of damage per hour",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "regeneration",
+              "id": "magic:wondrous:ioun-stone-pearly-white-spindle:regeneration",
+              "hitPointsPerHour": 1,
+              "onlyDamageTakenWhileUsed": true,
+              "like": "a ring of regeneration"
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        }
       },
       "magic:wondrous:portable-hole": {
         "id": "magic:wondrous:portable-hole",
@@ -257578,13 +257924,46 @@
         "name": "Golem manual, stone",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 608
         },
         "descriptionFamilyId": "golem-manual",
-        "stayReason": "crafting-context bonus (audit)"
+        "craftingContext": {
+          "golem": "stone",
+          "craftCheckBonus": {
+            "amount": 5,
+            "bonusType": "competence",
+            "appliesTo": "skill checks made to craft the golem’s body"
+          },
+          "grantsPrerequisiteSpells": true,
+          "grantsCraftConstructFeat": "effectively — during the construction of the golem",
+          "casterLevelBonus": {
+            "amount": 3,
+            "appliesTo": "for the purpose of crafting a stone golem"
+          },
+          "suppliesXp": {
+            "amount": 3400,
+            "note": "the requisite XP are “contained” in the book and “expended” by the book during the creation process"
+          },
+          "costGp": 2500,
+          "costXp": 3600,
+          "priceText": "22,000 gp",
+          "creatorCasterLevel": 14,
+          "spellTriggerOnly": "the contained spells require a spell trigger activation and can be activated only to assist in the construction of a golem",
+          "completion": {
+            "consumed": true,
+            "ashes": "when the book’s ashes are sprinkled upon the golem, it becomes fully animated"
+          },
+          "workDays": "not stated in the manual prose — the caller confirms the construction schedule"
+        },
+        "containedSpells": [
+          "geas/quest",
+          "limited wish",
+          "polymorph any object",
+          "slow"
+        ]
       },
       "magic:wondrous:mask-of-the-skull": {
         "id": "magic:wondrous:mask-of-the-skull",
@@ -258206,14 +258585,30 @@
         "name": "Ioun stone, orange",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 782
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "+1 caster level",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "caster-level-bonus",
+              "id": "magic:wondrous:ioun-stone-orange:caster-level-bonus",
+              "amount": 1
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        }
       },
       "magic:wondrous:ioun-stone-pale-green-prism": {
         "id": "magic:wondrous:ioun-stone-pale-green-prism",
@@ -258441,13 +258836,46 @@
         "name": "Golem manual, iron",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 608
         },
         "descriptionFamilyId": "golem-manual",
-        "stayReason": "crafting-context bonus (audit)"
+        "craftingContext": {
+          "golem": "iron",
+          "craftCheckBonus": {
+            "amount": 5,
+            "bonusType": "competence",
+            "appliesTo": "skill checks made to craft the golem’s body"
+          },
+          "grantsPrerequisiteSpells": true,
+          "grantsCraftConstructFeat": "effectively — during the construction of the golem",
+          "casterLevelBonus": {
+            "amount": 4,
+            "appliesTo": "for the purpose of crafting a iron golem"
+          },
+          "suppliesXp": {
+            "amount": 5600,
+            "note": "the requisite XP are “contained” in the book and “expended” by the book during the creation process"
+          },
+          "costGp": 3500,
+          "costXp": 5880,
+          "priceText": "35,000 gp",
+          "creatorCasterLevel": 16,
+          "spellTriggerOnly": "the contained spells require a spell trigger activation and can be activated only to assist in the construction of a golem",
+          "completion": {
+            "consumed": true,
+            "ashes": "when the book’s ashes are sprinkled upon the golem, it becomes fully animated"
+          },
+          "workDays": "not stated in the manual prose — the caller confirms the construction schedule"
+        },
+        "containedSpells": [
+          "cloudkill",
+          "geas/quest",
+          "limited wish",
+          "polymorph any object"
+        ]
       },
       "magic:wondrous:amulet-of-health-6": {
         "id": "magic:wondrous:amulet-of-health-6",
@@ -258628,7 +259056,7 @@
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Stores three levels of spells, as a ring of spell storing",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "stayReason": "spell storing needs the shared store/expend machine (the three spell-storing rings stay reference with it) — a vocabulary row would be an unowned grant"
       },
       "magic:wondrous:pearl-of-power-6th-level-spell": {
         "id": "magic:wondrous:pearl-of-power-6th-level-spell",
@@ -258718,14 +259146,41 @@
         "name": "Ioun stone, lavender and green ellipsoid",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 783
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Absorbs spells of 8th level or lower2",
-        "stayReason": "orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)"
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "spell-absorption",
+              "id": "magic:wondrous:ioun-stone-lavender-and-green-ellipsoid:spell-absorption",
+              "maxSpellLevel": 8,
+              "burnOutAfterSpellLevels": 50,
+              "requiresReadiedAction": true,
+              "cannotEmpower": true,
+              "like": "magic:rods:absorption",
+              "burnOutNote": "After absorbing 50 spell levels, the stone burns out and turns dull gray, forever useless (footnote 2)"
+            },
+            "requiresAssignment": {
+              "iounOrbitConfirmed": true
+            }
+          }
+        ],
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        },
+        "absorptionProfile": {
+          "maxSpellLevel": 8,
+          "burnOutAfterSpellLevels": 50,
+          "requiresReadiedAction": true,
+          "cannotEmpower": true
+        }
       },
       "magic:wondrous:ring-gates": {
         "id": "magic:wondrous:ring-gates",
@@ -258757,13 +259212,46 @@
         "name": "Golem manual, greater stone",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 608
         },
         "descriptionFamilyId": "golem-manual",
-        "stayReason": "crafting-context bonus (audit)"
+        "craftingContext": {
+          "golem": "greater stone",
+          "craftCheckBonus": {
+            "amount": 5,
+            "bonusType": "competence",
+            "appliesTo": "skill checks made to craft the golem’s body"
+          },
+          "grantsPrerequisiteSpells": true,
+          "grantsCraftConstructFeat": "effectively — during the construction of the golem",
+          "casterLevelBonus": {
+            "amount": 3,
+            "appliesTo": "for the purpose of crafting a greater stone golem"
+          },
+          "suppliesXp": {
+            "amount": 7640,
+            "note": "the requisite XP are “contained” in the book and “expended” by the book during the creation process"
+          },
+          "costGp": 2900,
+          "costXp": 7872,
+          "priceText": "44,000 gp",
+          "creatorCasterLevel": 16,
+          "spellTriggerOnly": "the contained spells require a spell trigger activation and can be activated only to assist in the construction of a golem",
+          "completion": {
+            "consumed": true,
+            "ashes": "when the book’s ashes are sprinkled upon the golem, it becomes fully animated"
+          },
+          "workDays": "not stated in the manual prose — the caller confirms the construction schedule"
+        },
+        "containedSpells": [
+          "geas/quest",
+          "limited wish",
+          "polymorph any object",
+          "slow"
+        ]
       },
       "magic:wondrous:orb-of-storms": {
         "id": "magic:wondrous:orb-of-storms",
@@ -259467,12 +259955,155 @@
         "name": "Robe of the archmagi",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 996
         },
-        "descriptionFamilyId": "robe-of-the-archmagi"
+        "descriptionFamilyId": "robe-of-the-archmagi",
+        "allowedSlotIds": [
+          "body"
+        ],
+        "varietyTable": [
+          {
+            "variety": "white",
+            "rollFrom": 1,
+            "rollThrough": 45,
+            "alignment": "good"
+          },
+          {
+            "variety": "gray",
+            "rollFrom": 46,
+            "rollThrough": 75,
+            "alignment": "neither good nor evil"
+          },
+          {
+            "variety": "black",
+            "rollFrom": 76,
+            "rollThrough": 100,
+            "alignment": "evil"
+          }
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ac",
+              "amount": 5,
+              "bonusType": "armor",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-the-archmagi:ac"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-resistance",
+              "amount": 18,
+              "id": "magic:wondrous:robe-of-the-archmagi:sr"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save:fort",
+              "amount": 4,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-the-archmagi:save:fort"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save:ref",
+              "amount": 4,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-the-archmagi:save:ref"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save:will",
+              "amount": 4,
+              "bonusType": "resistance",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-the-archmagi:save:will"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "caster-level-check-vs-sr",
+              "amount": 2,
+              "bonusType": "enhancement",
+              "stacking": "highest-same-type",
+              "id": "magic:wondrous:robe-of-the-archmagi:cl-vs-sr"
+            },
+            "wearerGate": {
+              "casterTradition": "arcane"
+            }
+          }
+        ],
+        "misalignedWearerProfile": {
+          "negativeLevelsByCase": [
+            {
+              "robeVariety": "white",
+              "wearerAlignment": "evil",
+              "levels": 3
+            },
+            {
+              "robeVariety": "black",
+              "wearerAlignment": "good",
+              "levels": 3
+            },
+            {
+              "robeVariety": "gray",
+              "wearerAlignment": "evil",
+              "levels": 2
+            },
+            {
+              "robeVariety": "gray",
+              "wearerAlignment": "good",
+              "levels": 2
+            },
+            {
+              "robeVariety": "white",
+              "wearerAlignment": "neutral",
+              "levels": 2
+            },
+            {
+              "robeVariety": "black",
+              "wearerAlignment": "neutral",
+              "levels": 2
+            }
+          ],
+          "neverResultsInLostLevels": true,
+          "remainWhileWorn": true,
+          "cannotBeOvercome": "including restoration spells"
+        }
       },
       "magic:wondrous:mantle-of-faith": {
         "id": "magic:wondrous:mantle-of-faith",
@@ -445804,6 +446435,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-clear-spindle",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-clear-spindle/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-clear-spindle/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-clear-spindle/orbitProfile"
+      },
       "inventory.itemsById/magic:wondrous:restorative-ointment": {
         "title": "Restorative ointment",
         "kind": "reference",
@@ -446319,6 +446955,31 @@
         "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh",
         "sourcePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/source"
       },
+      "inventory.itemsById/magic:wondrous:golem-manual-flesh/craftingContext": {
+        "title": "Crafting context",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/craftingContext"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-flesh/craftingContext/craftCheckBonus": {
+        "title": "Craft check bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/craftingContext/craftCheckBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-flesh/craftingContext/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/craftingContext/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-flesh/craftingContext/suppliesXp": {
+        "title": "Supplies xp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/craftingContext/suppliesXp"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-flesh/craftingContext/completion": {
+        "title": "Completion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-flesh/craftingContext/completion"
+      },
       "inventory.itemsById/magic:wondrous:hand-of-glory": {
         "title": "Hand of glory",
         "kind": "reference",
@@ -446701,6 +447362,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-dark-blue-rhomboid",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-dark-blue-rhomboid/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-dark-blue-rhomboid/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-dark-blue-rhomboid/orbitProfile"
+      },
       "inventory.itemsById/magic:wondrous:stone-horse-courser": {
         "title": "Stone horse, courser",
         "kind": "reference",
@@ -446784,6 +447450,31 @@
         "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay",
         "sourcePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/source"
       },
+      "inventory.itemsById/magic:wondrous:golem-manual-clay/craftingContext": {
+        "title": "Crafting context",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/craftingContext"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-clay/craftingContext/craftCheckBonus": {
+        "title": "Craft check bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/craftingContext/craftCheckBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-clay/craftingContext/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/craftingContext/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-clay/craftingContext/suppliesXp": {
+        "title": "Supplies xp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/craftingContext/suppliesXp"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-clay/craftingContext/completion": {
+        "title": "Completion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-clay/craftingContext/completion"
+      },
       "inventory.itemsById/magic:wondrous:medallion-of-thoughts": {
         "title": "Medallion of thoughts",
         "kind": "reference",
@@ -446826,6 +447517,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-arachnida",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cloak-of-arachnida/source"
       },
+      "inventory.itemsById/magic:wondrous:cloak-of-arachnida/commandWordPowers/web": {
+        "title": "Web",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-arachnida/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:cloak-of-arachnida/commandWordPowers/web/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-arachnida/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:stone-horse-destrier": {
         "title": "Stone horse, destrier",
         "kind": "reference",
@@ -446852,6 +447553,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:belt-of-dwarvenkind",
         "sourcePath": "/inventory/itemsById/magic:wondrous:belt-of-dwarvenkind/source"
+      },
+      "inventory.itemsById/magic:wondrous:belt-of-dwarvenkind/charismaInteractionProfile": {
+        "title": "Charisma interaction profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:belt-of-dwarvenkind/charismaInteractionProfile"
       },
       "inventory.itemsById/magic:wondrous:periapt-of-wound-closure": {
         "title": "Periapt of wound closure",
@@ -447044,6 +447750,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-iridescent-spindle",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-iridescent-spindle/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-iridescent-spindle/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-iridescent-spindle/orbitProfile"
+      },
       "inventory.itemsById/magic:wondrous:bracelet-of-friends": {
         "title": "Bracelet of friends",
         "kind": "reference",
@@ -447078,11 +447789,26 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid/orbitProfile"
+      },
+      "inventory.itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid/absorptionProfile": {
+        "title": "Absorption profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid/absorptionProfile"
+      },
       "inventory.itemsById/magic:wondrous:ioun-stone-pearly-white-spindle": {
         "title": "Ioun stone, pearly white spindle",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pearly-white-spindle",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pearly-white-spindle/source"
+      },
+      "inventory.itemsById/magic:wondrous:ioun-stone-pearly-white-spindle/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-pearly-white-spindle/orbitProfile"
       },
       "inventory.itemsById/magic:wondrous:portable-hole": {
         "title": "Portable hole",
@@ -447211,6 +447937,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone",
         "sourcePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/source"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-stone/craftingContext": {
+        "title": "Crafting context",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/craftingContext"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-stone/craftingContext/craftCheckBonus": {
+        "title": "Craft check bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/craftingContext/craftCheckBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-stone/craftingContext/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/craftingContext/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-stone/craftingContext/suppliesXp": {
+        "title": "Supplies xp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/craftingContext/suppliesXp"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-stone/craftingContext/completion": {
+        "title": "Completion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-stone/craftingContext/completion"
       },
       "inventory.itemsById/magic:wondrous:mask-of-the-skull": {
         "title": "Mask of the skull",
@@ -447532,6 +448283,11 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-orange",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-orange/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-orange/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-orange/orbitProfile"
+      },
       "inventory.itemsById/magic:wondrous:ioun-stone-pale-green-prism": {
         "title": "Ioun stone, pale green prism",
         "kind": "reference",
@@ -447598,6 +448354,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron",
         "sourcePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/source"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-iron/craftingContext": {
+        "title": "Crafting context",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/craftingContext"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-iron/craftingContext/craftCheckBonus": {
+        "title": "Craft check bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/craftingContext/craftCheckBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-iron/craftingContext/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/craftingContext/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-iron/craftingContext/suppliesXp": {
+        "title": "Supplies xp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/craftingContext/suppliesXp"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-iron/craftingContext/completion": {
+        "title": "Completion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-iron/craftingContext/completion"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-health-6": {
         "title": "Amulet of health +6",
@@ -447676,6 +448457,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid/orbitProfile"
+      },
+      "inventory.itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid/absorptionProfile": {
+        "title": "Absorption profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-lavender-and-green-ellipsoid/absorptionProfile"
+      },
       "inventory.itemsById/magic:wondrous:ring-gates": {
         "title": "Ring gates",
         "kind": "reference",
@@ -447693,6 +448484,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone",
         "sourcePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/source"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext": {
+        "title": "Crafting context",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/craftCheckBonus": {
+        "title": "Craft check bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/craftCheckBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/suppliesXp": {
+        "title": "Supplies xp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/suppliesXp"
+      },
+      "inventory.itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/completion": {
+        "title": "Completion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:golem-manual-greater-stone/craftingContext/completion"
       },
       "inventory.itemsById/magic:wondrous:orb-of-storms": {
         "title": "Orb of storms",
@@ -448082,6 +448898,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:robe-of-the-archmagi",
         "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-the-archmagi/source"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-the-archmagi/misalignedWearerProfile": {
+        "title": "Misaligned wearer profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-the-archmagi/misalignedWearerProfile"
       },
       "inventory.itemsById/magic:wondrous:mantle-of-faith": {
         "title": "Mantle of faith",

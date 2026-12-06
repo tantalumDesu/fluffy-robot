@@ -1402,3 +1402,21 @@ dominate, 3/day breath, once-per-round powers, gold borrow + possessor dominate)
 intelligent_items.dominance_consequences parses the demands/harsher-measures bullet lists.
 tools/test_artifact_machines.py 16 tests. Suite 1982 OK. All --checks 0.
 Per-artifact machine work from the audit's §7 list: complete.
+## Vocabulary batch: generic grant vocabularies + ioun stones, cloak, belt, robe, golem manuals (2026-12-06)
+
+tools/vocab_items.py links the vocabulary-batch items; derived_stats gains the `wearerGate`
+(notRaceId, casterTradition) grant gate, the feat-grant ride through featEffectsByFeatId, and
+the itemGrantFacts block (sustenance, regeneration with sources, casterLevelBonus,
+spellAbsorption rows, immunities + webMovement, grantedLanguages, grantedTraits). Typed: the
+clear/iridescent spindles (sustenance), pearly white spindle (regeneration, only damage taken
+while used), dark blue rhomboid (Alertness via the feat catalog), orange prism (+1 caster
+level), the pale lavender and lavender-and-green ellipsoids (spell absorption with the 20/50
+burn-out clocks, readied action, no empowering), the cloak of arachnida (continuous
+climb-movement row + web-entrapment immunity + half-speed web movement + 1/day web command
+word + conditional spider-poison luck bonus), the belt of dwarvenkind (Dwarven language for
+any wearer; darkvision/stonecunning/Con/resistance saves behind the notRaceId gate; the
+Charisma table as a fact), the robe of the archmagi (arcane-tradition-gated AC/SR/saves/
+cl-check rows + the six-case misalignment profile), and the five golem manuals
+(craftingContext profiles). The vibrant purple prism stays reference (spell storing awaits
+the shared store/expend machine). UNTYPED 155 → 140 (wondrous 108 → 93).
+tools/test_vocab_items.py 21 tests. Suite 2003 OK. All --checks 0.

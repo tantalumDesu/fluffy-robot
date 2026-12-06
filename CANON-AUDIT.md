@@ -13,6 +13,8 @@ conflict. Previously settled rulings are recorded below rather than re-asked. Re
 after the item-system campaign (ITEM-SYSTEM-AUDIT): the form/template milestone, spell and feat
 families, and item activation/discovery are delivered; the open prioritization now names the
 reference-only item remainder's grouped needs, and the four pinned deferrals are unchanged.
+Refreshed again 2026-12-06 after the vocabulary batch: the generic grant vocabularies landed
+and the tail dropped to 140 entries.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -21,15 +23,15 @@ reference-only item remainder's grouped needs, and the four pinned deferrals are
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 155 entries (wondrous 108, rings 23,
+   machines. The remaining reference-only item tail is 140 entries (wondrous 93, rings 23,
    rods 11, artifacts 13), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the campaign
-   clock's month convention (unblocks the marble elephant and the goat of travail's animate), the
+   clock's month convention (resolved 2026-12-06 as 30 fixed days — the marble-elephant/goat
+   slice applies it), the
    strand of prayer beads' bead inventory (plus typed karma/summons/wind walk), the flight-item
    slice (carpet of flying, wings of flying, horseshoes of a zephyr, slippers of spider climbing —
-   the compared spells are all typed), the crystal ball's scrying sensor, the scabbard of keen
-   edges' cross-item blade relation, and small vocabulary extensions (web immunity, caster-level
-   and feat grants, sustenance/regeneration, wearer-race and wearer-class gates). Spell and feat
+   the compared spells are all typed), the crystal ball's scrying sensor, and the scabbard of keen
+   edges' cross-item blade relation. Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
@@ -478,7 +480,12 @@ exception or policy change requires a new decision.
   consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
   sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
   ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
-  (deck, staff, hammer, book, talismans, orbs). 155 entries stay reference-only with recorded
+  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 vocabulary batch added the
+  generic grant vocabulary (sustenance, regeneration, feat grants, caster-level bonuses, spell
+  absorption with the burn-out clock, immunity with the web-movement exception, language grants,
+  trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
+  arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
+  140 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4161,3 +4168,28 @@ demanded concessions and harsher measures from the prose bullet lists — a domi
 names them; even a dominant owner faces the dedicated power's refusal; the rivalry facts
 ride every receipt. Shadowstaff and moaning-diamond summons stay caller-adjudicated
 creatures; the shield's paladin spellcasting stays a reference profile.
+
+## Vocabulary batch: generic grant vocabularies + 16 items (2026-12-06)
+
+`tools/vocab_items.py` and the `wearerGate`/fact consumption in `tools/derived_stats.py` add
+the grant vocabulary the remaining wondrous prose needed, pinned by
+`tools/test_vocab_items.py` (21 tests). The vocabulary: `sustenance` (no food/water, no air),
+`regeneration` (per-hour rate, only-damage-taken-while-used), `feat-grant` (rides the existing
+`featEffectsByFeatId` rows a chosen feat would), `caster-level-bonus`, `spell-absorption`
+(max spell level, burn-out clock, readied-action requirement, no empowering), `immunity` (tags
+with the web-movement speed exception), `language-grant`, `trait-grant` (the belt's
+stonecunning as a caller-adjudicated fact — stonecunning is not a named racial trait row), and
+`wearerGate` (`notRaceId`, `casterTradition` from the progression classes' spellcasting kinds).
+Conditional save bonuses (the belt's poison/spell resistance rows, the cloak's spider-poison
+luck bonus) follow the existing `requires: saveAgainst` convention and never move flat totals.
+The ioun stones type through their existing table-row anchors (`variantText`) with the shared
+intro/footnote paragraphs guarded; the cloak's continuous spider climb rides the same
+`climb-movement` row the typed spell emits (climb speed 20), its 1/day web is a command-word
+payload like the cape of the mountebank's. The robe's arcane-tradition gate turns its +5 AC,
+SR 18, +4 saves, and caster-level-check rows on only for arcane wearers; its misalignment
+profile records the six negative-level cases as caller-adjudicated data. The five golem manuals
+carry `craftingContext` profiles (the +5 competence craft bonus, the effective Craft Construct
+grant, the caster-level increase, the contained XP, spell-trigger-only activation assisting
+construction only, consumption to ashes animating the golem). The vibrant purple ioun prism
+stays reference — spell storing awaits the shared store/expend machine the spell-storing rings
+also await. UNTYPED-ENTRIES.md regenerated: 155 → 140 (wondrous 108 → 93). Suite 2003 OK.

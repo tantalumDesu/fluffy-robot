@@ -139,8 +139,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 155 stay reference-only across all item
-   families (wondrous 108, rings 23, rods 11, artifacts 13).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 140 stay reference-only across all item
+   families (wondrous 93, rings 23, rods 11, artifacts 13).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -162,22 +162,27 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    specific cursed items, the intelligent-item rules, the fifteen artifacts, and the artifact
    machines (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
    `tools/intelligent_items.py`, `tools/artifacts.py`, `tools/artifact_machines.py`) closed the
-   item sources. See the CANON-AUDIT entries. Deliberately kept reference, with reasons: bracers of archery (competence
-   gated on pre-existing bow proficiency the bracers themselves grant), cloak of arachnida (web
-   immunity untyped), belt of dwarvenkind (wearer-race-conditional), golem manual (crafting-context
-   bonus), salve of slipperiness (per-flask consumption unstated — not invented), unguent of
-   timelessness (object-targeted), robe of the archmagi (wearer-class gate), orange ioun prism (+1
-   caster level has no grant vocabulary), dark blue rhomboid (feat grant), the sustaining/absorbing/
-   pearly-white ioun stones (no sustenance/regeneration vocabulary), and eyes of petrification
-   (untyped petrification gaze). The containers are typed; volume limits, living-creature air, and
+   item sources. The 2026-12-06 vocabulary batch (`tools/vocab_items.py` + the
+   `wearerGate`/fact consumption in `tools/derived_stats.py`) typed seven more ioun stones
+   (clear spindle, iridescent spindle, pearly white spindle, dark blue rhomboid, orange prism,
+   and the two absorbing ellipsoids), the cloak of arachnida, the belt of dwarvenkind, the robe
+   of the archmagi, and the five golem manuals, adding the generic grant vocabulary:
+   sustenance, regeneration, feat grants, caster-level bonuses, spell absorption with the
+   burn-out clock, immunity (with the web-movement exception), language grants, trait grants,
+   and the wearer-race / wearer-tradition gates. See the CANON-AUDIT entries. Deliberately kept reference, with reasons: bracers of archery (competence
+   gated on pre-existing bow proficiency the bracers themselves grant), salve of slipperiness
+   (per-flask consumption unstated — not invented), unguent of timelessness (object-targeted),
+   the vibrant purple ioun prism (spell storing awaits the shared store/expend machine — the
+   spell-storing rings stay reference with it), and eyes of petrification (untyped petrification
+   gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
-   next per-family designs: the prayer beads (a bead inventory; two of four powers typed), the
+   next per-family designs: the prayer beads (type the karma/summons/wind walk spells from
+   SPELLBOOK.txt first, then the beads ride them), the
    scabbard of keen edges (a cross-item blade relation), the flight-item slice (carpet of flying,
    wings of flying, horseshoes of a zephyr, slippers of spider climbing — their compared spells are
-   typed), the crystal ball's scrying sensor, and small vocabulary extensions (web immunity,
-   caster-level and feat grants, sustenance/regeneration, wearer-race and wearer-class gates). The
-   campaign clock's month convention (a pending-rules row) unblocks the marble elephant and the
-   goat of travail's animate.
+   typed), and the crystal ball's scrying sensor. The
+   campaign clock's month convention (resolved 30 fixed days, `day//30`) unblocks the marble
+   elephant and the goat of travail's animate.
 6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by
    `tools/test_scroll_inscriptions.py`, `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, and
    `tools/test_item_checkout.py`): multi-inscription scrolls with the transcribed mishap rules, the
