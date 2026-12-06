@@ -1985,3 +1985,25 @@ stamps (feat_selection.MANEUVER_GRANTS) and flip to pointers naming the consumin
 tail reads 45 of 127. The owner pinned the feat bugcheck sweep: once the transcription closes, every
 typed feat machine is re-probed end to end rather than trusting each slice's own tests. Suite 2300
 OK. All --checks 0.
+## The ranged and mounted machines: nine ranged feats and five mounted feats type (2026-12-06)
+
+Slice four of the feat tail: the ranged and mounted families land. The ranged plan machines
+(tools/ranged_attacks.py) classify each catalogue weapon's delivery from WEAPONS.txt's Thrown
+Weapons and Projectile Weapons prose lists (the comma-name variants reorder to the prose's word
+order; a melee weapon without a range increment can still be hurled as an improvised throw at 10
+feet and −4), then plan the attacks: Far Shot's 1-1/2 projectile and doubled thrown increment
+multipliers, Precise Shot's into-melee −4 removal, Improved Precise Shot's cover/concealment
+ignoring below total plus the chosen-grappled-opponent strike, Rapid Shot's full-attack extra roll
+at −2 across the round, Manyshot's 30-foot two-to-four-arrow single-roll volley (−4, −2 per arrow
+after the second; resistances per arrow, precision once), Shot on the Run's move-before-and-after
+attack action within speed, Deflect Arrows' once-per-round no-action reaction (free hand, aware, not
+flat-footed; massive weapons and spell effects refused), Snatch Arrows' catch with the
+throw-back-or-keep choice, and Quick Draw's free draw with full-rate throwing. The mounted feats
+ride the encounter machinery: Mounted Combat's Ride reaction negates a mount hit once per round when
+the result exceeds the attack roll (the result becomes the mount's effective AC),
+mounted_attack_context consumes Mounted Archery's halved double-move/run ranged penalty and Spirited
+Charge's doubled melee (tripled lance) charge damage, ride_by_charge splits the charge into two
+straight-line legs within double mounted speed with no attack of opportunity from the attacked
+opponent, and Trample bridges into the overrun engine — a mounted overrun may not be avoided, and
+the mount may hoof-attack a knocked-down target at the prone +4. The tail reads 31 of 127. Suite
+2321 OK. All --checks 0.

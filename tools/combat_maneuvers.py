@@ -354,9 +354,21 @@ def resolve_overrun(core, *, attacker, defender, attacker_roll=None, defender_ro
     """
     _verify_size_limit(core, 'overrun', attacker, defender)
     grant = _maneuver_grant(core, attacker, 'overrun')
-    if grant and grant['targetMayNotAvoid']:
+    # Trample: an overrun from a mounted rider may not be avoided, and the
+    # mount may hoof-attack any target the rider knocks down.
+    trample = None
+    if attacker.get('mounted'):
+        for feat_id in attacker.get('featIds') or ():
+            record = core['feats']['byId'].get(feat_id)
+            if record is None:
+                raise ValueError(f'Unknown feat in maneuver facts: {feat_id}')
+            if 'trampleGrant' in record:
+                trample = record['trampleGrant']
+                break
+    if (grant and grant['targetMayNotAvoid']) or (trample and trample['targetMayNotAvoid']):
         avoided = False
-        notes = ['Improved Overrun: the target may not choose to avoid the overrun']
+        source = 'Improved Overrun' if grant and grant['targetMayNotAvoid'] else 'Trample'
+        notes = [f'{source}: the target may not choose to avoid the overrun']
     else:
         if defender_avoided is None:
             return _needs_review(['defender-avoid-or-block-undetermined'])
@@ -381,6 +393,10 @@ def resolve_overrun(core, *, attacker, defender, attacker_roll=None, defender_ro
         receipt['outcome'] = 'knocked-prone'
         receipt['consequences'].append('The defender is knocked prone and the attacker '
                                        'continues the movement')
+        if trample:
+            receipt['consequences'].append(
+                'Trample: the mount may make one hoof attack against the prone target, '
+                'gaining the standard +4 bonus on attack rolls against prone targets')
         return receipt
     receipt['outcome'] = 'held'
     counter_mods = [['size', size_check_modifier(core, defender['sizeId'])]]

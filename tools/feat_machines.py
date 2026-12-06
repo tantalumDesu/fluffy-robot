@@ -12,12 +12,17 @@ the armor and shield proficiencies waive the nonproficiency penalties in
 derived_stats; improved-critical's doubled threat range and rapid reload's
 per-crossbow actions ride their record stamps; spell mastery and familiar
 spell ride their selection grants; improved spell capacity and spell
-knowledge ride the epic casting-feat machines; and the eight opposed
+knowledge ride the epic casting-feat machines; the eight opposed
 maneuver feats (bull rush, disarm, feint, grapple, overrun, sunder, trip,
 unarmed strike) ride the maneuver-attempt machines in combat_maneuvers over
-their maneuverGrant and unarmedStrikeGrant stamps. The sheet-facing feats
-that remain untyped (the declared attack trades and attack-flow feats, the
-ranged and mounted families, the class-support feats) stay
+their maneuverGrant and unarmedStrikeGrant stamps; the nine ranged feats
+(far shot, precise shot, improved precise shot, manyshot, rapid shot, shot
+on the run, deflect arrows, snatch arrows, quick draw) ride the ranged plan
+machines in ranged_attacks over their delivery and reaction stamps; and the
+five mounted feats (mounted combat, mounted archery, ride-by attack,
+spirited charge, trample) ride the mounted encounter machines and the
+overrun engine. The sheet-facing feats that remain untyped (the declared
+attack trades and attack-flow feats, the class-support feats) stay
 automation='reference' until their slice.
 """
 
@@ -100,6 +105,51 @@ FEAT_MACHINES.update({
         'tools/combat_maneuvers.py unarmed_strike_profile (record unarmedStrikeGrant: '
         'armed while unarmed, lethal damage at option; resolve_trip reads the grant\'s '
         'provocation removal for unarmed trip attempts)',
+    'far-shot':
+        'tools/ranged_attacks.py range_increment_ft (record farShotGrant: the projectile '
+        'increment multiplies by 1-1/2, the thrown increment by 2, per WEAPONS.txt)',
+    'precise-shot':
+        'tools/ranged_attacks.py ranged_attack_modifiers (record preciseShotGrant: no -4 '
+        'penalty for shooting or throwing into melee)',
+    'improved-precise-shot':
+        'tools/ranged_attacks.py ranged_attack_modifiers (record improvedPreciseShotGrant: '
+        'ignores cover and concealment below total, strikes the chosen grappled opponent)',
+    'manyshot':
+        'tools/ranged_attacks.py manyshot_plan (record manyshotGrant: standard-action '
+        'volley of two to four arrows on one roll within 30 feet)',
+    'rapid-shot':
+        'tools/ranged_attacks.py rapid_shot_plan (record rapidShotGrant: one extra attack '
+        'at the highest base attack bonus on a full attack, every roll that round -2)',
+    'shot-on-the-run':
+        'tools/ranged_attacks.py shot_on_the_run_plan (record shotOnTheRunGrant: move '
+        'before and after the ranged attack action, total within speed)',
+    'deflect-arrows':
+        'tools/ranged_attacks.py deflect_ranged_attack (record deflectArrowsGrant: once '
+        'per round, no action, free hand, aware and not flat-footed; massive weapons and '
+        'spell effects cannot be deflected)',
+    'snatch-arrows':
+        'tools/ranged_attacks.py snatch_ranged_attack (record snatchArrowsGrant: catch '
+        'instead of deflecting on Deflect Arrows; a caught thrown weapon is thrown back '
+        'at once or kept)',
+    'quick-draw':
+        'tools/ranged_attacks.py draw_plan (record quickDrawGrant: draw as a free action, '
+        'a hidden weapon as a move action, throwing at the full rate of attacks)',
+    'mounted-combat':
+        'tools/mounted_encounter.py negate_mount_hit (record rideNegationGrant: once per '
+        'round, a Ride reaction negating a hit whose result exceeds the attack roll)',
+    'mounted-archery':
+        'tools/mounted_encounter.py mounted_attack_context (record mountedArcheryGrant: '
+        'the ranged penalty for a double-moving or running mount is halved)',
+    'ride-by-attack':
+        'tools/mounted_encounter.py ride_by_charge (record rideByGrant: the charge moves, '
+        'attacks, and continues the straight line within double mounted speed, no attack '
+        'of opportunity from the attacked opponent)',
+    'spirited-charge':
+        'tools/mounted_encounter.py mounted_attack_context (record spiritedChargeGrant: '
+        'double melee charge damage, triple with a lance)',
+    'trample':
+        'tools/combat_maneuvers.py resolve_overrun (record trampleGrant: a mounted overrun '
+        'may not be avoided; the mount may hoof-attack a knocked-down target at +4)',
 })
 
 EXPECTED_TAIL_REDUCTION = len(FEAT_MACHINES)

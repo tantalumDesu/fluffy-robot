@@ -65,13 +65,15 @@ class ManeuverFeatsTest(unittest.TestCase):
                          {'armedWhileUnarmed': True, 'lethalAtOption': True,
                           'keepsAoOAgainstUnarmedAttackers': True})
 
-    def test_the_eight_feats_flip_onto_the_attempt_machines(self):
+    def test_the_nine_feats_flip_onto_the_attempt_machines(self):
+        # The eight Improved maneuvers plus trample, whose mounted overrun
+        # bridges into resolve_overrun.
         self.assertEqual(sorted(key for key in FEATS if 'combat_maneuvers' in
                                 (FEATS[key].get('machine') or '')),
                          sorted((*('improved-' + name for name in MANEUVERS),
-                                 'improved-unarmed-strike')))
+                                 'improved-unarmed-strike', 'trample')))
         for key in (*('improved-' + name for name in MANEUVERS),
-                    'improved-unarmed-strike'):
+                    'improved-unarmed-strike', 'trample'):
             self.assertEqual(FEATS[key]['automation'], 'partial', key)
             self.assertIn('tools/combat_maneuvers.py', FEATS[key]['machine'], key)
 

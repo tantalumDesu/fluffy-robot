@@ -107,17 +107,18 @@ now carries the grant stamp its prose states — leaving the sheet-facing famili
 slices. The third feat slice landed the opposed maneuver machines
 (tools/combat_maneuvers.py): bull rush, disarm, feint, grapple, overrun, sunder, and trip
 resolve from caller-rolled d20s over confirmed facts, consuming the eight Improved feats'
-maneuverGrant and unarmedStrikeGrant stamps, and the tail reads 45. Once the feat
-transcription closes, a feat bugcheck sweep is pinned: re-probe every typed feat machine
-end to end (selection gates, grants, stamps, sheet consumption, stacking and redundancy),
-rather than trusting each slice's own tests.
+maneuverGrant and unarmedStrikeGrant stamps). The ranged and mounted slices landed the
+ranged plan machines (tools/ranged_attacks.py) and the mounted encounter machines — the
+tail reads 31. Once the feat transcription closes, a feat bugcheck sweep is pinned:
+re-probe every typed feat machine end to end (selection gates, grants, stamps, sheet
+consumption, stacking and redundancy), rather than trusting each slice's own tests.
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
    gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
-   families beyond the 82 typed of 127 remain candidate (b) — pick a frequently used
+   families beyond the 96 typed of 127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -4715,3 +4716,25 @@ nonintelligent creatures; the grapple start uses the special size column (Fine �
 after the touch attack, auto-grabbing an already-grappling target. The eight Improved feats carry
 their verbatim benefits as maneuverGrant and unarmedStrikeGrant stamps and flip to pointers naming
 the consuming resolvers; the tail reads 45 of 127. Suite 2300 OK. All --checks 0.
+## The ranged and mounted machines: nine ranged feats and five mounted feats type (2026-12-06)
+
+The ranged plan machines (tools/ranged_attacks.py) classify every catalogue weapon's delivery from
+WEAPONS.txt's Thrown Weapons and Projectile Weapons prose lists, then plan the ranged attack
+patterns: Far Shot multiplies a projectile's range increment by 1-1/2 and a thrown weapon's by 2 (an
+improvised throw of a weapon not designed to be thrown stays at the 10-foot increment with its −4,
+unscaled); Precise Shot removes the −4 for shooting into melee and Improved Precise Shot ignores the
+AC bonus and miss chance of anything less than total cover or concealment and strikes the chosen
+grappled opponent; Rapid Shot adds the full-attack extra roll at −2 across the round; Manyshot fires
+two to four arrows on one roll within 30 feet (−4, then −2 per arrow after the second, −6 and −8;
+resistances apply per arrow, precision damage once); Shot on the Run splits the attack action's
+movement within speed; Deflect Arrows is the once-per-round no-action reaction gated on a free hand,
+awareness, and not being flat-footed, refusing unusually massive weapons and spell-generated
+attacks; Snatch Arrows catches instead, with the thrown-back- at-once or keep choice; Quick Draw
+makes the draw a free action (hidden draws stay move actions) and grants full-rate throwing. The
+mounted feats ride the encounter machinery: Mounted Combat's Ride reaction negates a mount hit whose
+result exceeds the attack roll, once per round; Mounted Archery halves the double-move/run ranged
+penalty in mounted_attack_context; Ride-By Attack splits the charge into two straight-line legs
+within double mounted speed with no attack of opportunity from the attacked opponent; Spirited
+Charge doubles the melee charge damage and triples it with a lance; Trample bridges into the overrun
+engine — a mounted overrun may not be avoided and the mount may hoof-attack a knocked-down target at
+the prone +4. The tail reads 31 of 127. Suite 2321 OK. All --checks 0.

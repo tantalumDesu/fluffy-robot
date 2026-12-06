@@ -148,6 +148,51 @@ def encode_feats(feats, maximum_casting_rows):
         if key == 'improved-unarmed-strike':
             record['unarmedStrikeGrant'] = {'armedWhileUnarmed': True, 'lethalAtOption': True,
                                             'keepsAoOAgainstUnarmedAttackers': True}
+        if key == 'far-shot':
+            record['farShotGrant'] = {'projectileMultiplier': 1.5, 'thrownMultiplier': 2}
+        if key == 'precise-shot':
+            record['preciseShotGrant'] = {'ignoresShootingIntoMeleePenalty': True}
+        if key == 'improved-precise-shot':
+            record['improvedPreciseShotGrant'] = {'ignoresCoverLessThanTotal': True,
+                                                  'ignoresConcealmentLessThanTotal': True,
+                                                  'strikesChosenGrappledOpponent': True}
+        if key == 'manyshot':
+            record['manyshotGrant'] = {'action': 'standard', 'maximumArrows': 4,
+                                       'basePenalty': -4, 'penaltyPerArrowAfterSecond': -2,
+                                       'maximumRangeFt': 30}
+        if key == 'rapid-shot':
+            record['rapidShotGrant'] = {'extraAttacks': 1, 'attackPenaltyPerRoll': -2,
+                                        'action': 'full-round'}
+        if key == 'shot-on-the-run':
+            record['shotOnTheRunGrant'] = {'moveBeforeAndAfter': True}
+        if key == 'deflect-arrows':
+            record['deflectArrowsGrant'] = {'deflectsPerRound': 1, 'requiresFreeHand': True,
+                                            'requiresAwareNotFlatFooted': True,
+                                            'massiveCannotBeDeflected': True,
+                                            'spellEffectsCannotBeDeflected': True}
+        if key == 'snatch-arrows':
+            record['snatchArrowsGrant'] = {'catchesInsteadOfDeflecting': True,
+                                           'thrownMayBeReturnedImmediately': True,
+                                           'requiresFreeHand': True}
+        if key == 'quick-draw':
+            record['quickDrawGrant'] = {'drawAction': 'free', 'hiddenDrawAction': 'move',
+                                        'fullRateThrowing': True}
+        if key == 'mounted-combat':
+            record['rideNegationGrant'] = {'perRound': 1, 'action': 'reaction',
+                                           'negatesWhenRideExceedsAttack': True}
+        if key == 'mounted-archery':
+            record['mountedArcheryGrant'] = {'rangedPenaltyHalved': True}
+        if key == 'ride-by-attack':
+            record['rideByGrant'] = {'continuesTheChargeLine': True,
+                                     'maximumTotalMultiplier': 2,
+                                     'noAoOFromAttackedOpponent': True}
+        if key == 'spirited-charge':
+            record['spiritedChargeGrant'] = {'meleeDamageMultiplier': 2,
+                                             'lanceDamageMultiplier': 3}
+        if key == 'trample':
+            record['trampleGrant'] = {'targetMayNotAvoid': True,
+                                      'mountHoofAttackOnKnockdown': True,
+                                      'proneAttackBonus': 4}
         if key == 'rapid-reload':
             record['reloadByWeaponId'] = {'weapon:crossbow-' + kind: dict(action=action, provokes=True)
                                           for kind, action in (('hand', 'free'), ('light', 'free'), ('heavy', 'move'))}

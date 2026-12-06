@@ -151,9 +151,25 @@ def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace
     return result
 
 
+def _rider_grant(core, feat_ids, stamp):
+    for feat_id in feat_ids or ():
+        row = core['feats']['byId'].get(feat_id)
+        if row is None:
+            raise ValueError(f'Unknown rider feat: {feat_id}')
+        if stamp in row:
+            return row[stamp]
+    return None
+
+
 def mounted_attack_context(core, encounter, rider, projection, *, weapon_id=None, ranged=False,
-                           charge_endpoint_confirmed=False, smaller_target_on_foot=False):
-    """Return supported mounted attack modifiers; does not make or spend an attack."""
+                           charge_endpoint_confirmed=False, smaller_target_on_foot=False,
+                           rider_feat_ids=()):
+    """Return supported mounted attack modifiers; does not make or spend an attack.
+
+    The rider's feats refine the picture: Mounted Archery halves the ranged
+    penalty taken while the mount double-moves or runs, and Spirited Charge
+    doubles the melee charge damage (tripling it with a lance).
+    """
     _turn(encounter, rider)
     mount = _pair(encounter, rider, projection)
     _ready(projection)
@@ -166,13 +182,23 @@ def mounted_attack_context(core, encounter, rider, projection, *, weapon_id=None
     charged = move.get('pace') == 'charge'
     endpoint = charged and charge_endpoint_confirmed and not ranged
     pace = move.get('pace')
+    penalty = attack['rangedPenaltyByPace'].get(pace, 0) if ranged else 0
+    archery = _rider_grant(core, rider_feat_ids, 'mountedArcheryGrant')
+    if ranged and archery and penalty:
+        penalty //= 2
+    spirited = endpoint and _rider_grant(core, rider_feat_ids, 'spiritedChargeGrant')
     return dict(mountId=mount, fullAttackAllowed=ranged or (move.get('distanceFt') or 0) <= 5,
                 meleeAttackBonus=0 if ranged else (attack['higherGroundBonus'] if smaller_target_on_foot else 0)
                 + (attack['chargeAttackBonus'] if endpoint else 0),
                 armorClassAdjustment=attack['chargeArmorAdjustment'] if charged else 0,
-                rangedAttackPenalty=attack['rangedPenaltyByPace'].get(pace, 0) if ranged else 0,
+                rangedAttackPenalty=penalty,
                 rangedAttackAtHalfMovement=ranged and pace in attack['rangedPenaltyByPace'],
-                lanceDamageMultiplier=rules['lanceChargeMultiplier'] if endpoint and weapon_id == 'weapon:lance' else 1)
+                rangedPenaltyHalvedByArchery=bool(ranged and archery and penalty),
+                lanceDamageMultiplier=rules['lanceChargeMultiplier'] if endpoint and weapon_id == 'weapon:lance' else 1,
+                spiritedChargeDamageMultiplier=(spirited.get('lanceDamageMultiplier')
+                                                if spirited and weapon_id == 'weapon:lance'
+                                                else spirited.get('meleeDamageMultiplier'))
+                if spirited else None)
 
 
 def resolve_mount_fall(core, encounter, rider, projection, *, ride_total):
@@ -196,4 +222,91 @@ def spend_mounted_attack(core, encounter, rider, projection, *, full_attack=Fals
         if dc is None or _check(fight_ride_total) < dc:
             raise ValueError('Cannot attack alongside the mount without a successful Ride check')
     result = spend_action(encounter, 'full-round' if full_attack else 'standard')
+    return result, context
+
+
+def negate_mount_hit(core, encounter, rider, projection, *, attack_total, ride_total):
+    """The Mounted Combat reaction: once per round, Ride off a hit on the mount.
+
+    A hit on the mount may be negated by a Ride check (as a reaction) whose
+    result exceeds the opponent's attack roll — the check result becomes the
+    mount's effective Armor Class if it is higher. The attempt costs no
+    action but is spent for the round whether or not it succeeds.
+    """
+    _pair(encounter, rider, projection)
+    _ready(projection)
+    prior = encounter.get('mountHitNegationByRiderId', {}).get(rider, {})
+    if prior.get('round') == encounter['round']:
+        raise ValueError('The Mounted Combat reaction has already been used this round')
+    result = deepcopy(encounter)
+    result.setdefault('mountHitNegationByRiderId', {})[rider] = dict(
+        round=result['round'], mountId=projection['instanceId'])
+    negated = _check(ride_total) > attack_total
+    return result, dict(negated=negated, rideResult=_check(ride_total),
+                        attackTotal=attack_total,
+                        effectiveMountAc=max(_check(ride_total), attack_total) if negated else None)
+
+
+def ride_by_charge(core, encounter, rider, projection, *, leg_one_ft, leg_two_ft,
+                   straight_line_confirmed=False, ride_total=None, weapon_id=None,
+                   smaller_target_on_foot=False, rider_feat_ids=()):
+    """The Ride-By Attack charge: move, attack, and keep moving in a straight line.
+
+    The charge splits across two legs with the attack resolved between them
+    (externally, on the caller's dice). The mount's movement budget carries
+    the whole charge (two movement actions, minimum 10 feet total, at most
+    double the mounted speed); the straight-line continuation is caller
+    confirmed, and the attacked opponent gets no attack of opportunity
+    against rider or mount. The caller resolves the attack at the turn's
+    endpoint with the returned context.
+    """
+    _turn(encounter, rider)
+    mount = _pair(encounter, rider, projection)
+    _ready(projection)
+    _controlled(encounter, rider, projection, True)
+    if projection.get('draftCanPull') is False:
+        raise ValueError('The attached draft load exceeds pulling capacity')
+    if not straight_line_confirmed:
+        raise ValueError('Confirm the straight-line continuation of the charge')
+    if encounter['round'] == 0:
+        raise ValueError('Only a single mounted move is supported in a surprise round')
+    if encounter['actions'].get('blocked') or rider in encounter['pending']:
+        raise ValueError('The rider cannot direct the mount')
+    flags = set(projection.get('conditionFlags', ()))
+    if flags.intersection({'no-actions', 'attention-only', 'mental-actions-only',
+                           'immobile', 'no-charge'}):
+        raise ValueError('The mount cannot charge')
+    grant = _rider_grant(core, rider_feat_ids, 'rideByGrant')
+    if grant is None:
+        raise ValueError('Ride-By Attack requires the ride-by-attack feat')
+    if type(leg_one_ft) not in (int, float) or type(leg_two_ft) not in (int, float) \
+            or leg_one_ft <= 0 or leg_two_ft <= 0:
+        raise ValueError('Supply a positive distance for each charge leg')
+    speed = projection.get('landSpeedFt')
+    if not speed:
+        raise ValueError('This mount has no land speed to charge with')
+    limit = speed * grant.get('maximumTotalMultiplier', 2)
+    if leg_one_ft + leg_two_ft > limit:
+        raise ValueError('The ride-by legs exceed double the mounted speed')
+    if leg_one_ft + leg_two_ft < 10:
+        raise ValueError('A charge must move at least 10 feet')
+    usage = encounter.get('mountMovementByInstanceId', {}).get(mount, {})
+    if (mount in encounter.get('actedActorIdsThisRound', ()) and
+            (usage.get('round') != encounter['round'] or not usage)):
+        raise ValueError('The mount already had its own turn this round')
+    if usage.get('round') == encounter['round'] and usage.get('actions'):
+        raise ValueError('The mount has already spent movement this round')
+    result = deepcopy(encounter)
+    result.setdefault('mountMovementByInstanceId', {})[mount] = dict(
+        round=result['round'], riderId=rider, actions=2, distanceFt=leg_one_ft + leg_two_ft,
+        pace='charge', mode='land', rideByPending=True)
+    context = dict(mountId=mount, legOneFt=leg_one_ft, legTwoFt=leg_two_ft,
+                   totalMovedFt=leg_one_ft + leg_two_ft, speedLimitFt=limit,
+                   meleeAttackBonus=core['mechanics']['mountedCombat']['encounterActions']['chargeAttackBonus'],
+                   armorClassAdjustment=core['mechanics']['mountedCombat']['encounterActions']['chargeArmorAdjustment'],
+                   noAoOFromAttackedOpponent=grant.get('noAoOFromAttackedOpponent', True),
+                   lanceDamageMultiplier=core['mechanics']['mountedCombat']['lanceChargeMultiplier']
+                   if weapon_id == 'weapon:lance' else 1)
+    result.setdefault('rideByByRiderId', {})[rider] = dict(
+        round=result['round'], mountId=mount, legOneFt=leg_one_ft, legTwoFt=leg_two_ft)
     return result, context
