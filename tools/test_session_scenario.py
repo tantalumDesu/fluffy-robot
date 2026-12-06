@@ -230,5 +230,209 @@ class SessionScenarioTest(unittest.TestCase):
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
 
 
+class SessionMachinesCrossingTest(unittest.TestCase):
+    """Integration pass, stage 1 — the acquisition-to-sheet spine.
+
+    INTEGRATION-PASS.md's first stage: one ledger, one clock, one inventory
+    state flows through the economy of loot and identification, the command-
+    word machine (the ram's charge pool), the store/expend machine (a spell
+    into the carried storing ring), and the elemental-command activation
+    machine (the air ring's daily/weekly cadences across the day boundary
+    and the rolling seven-day window), with a typed power landing on the
+    derived sheet and expiring on the same clock. Every fixture is one
+    already pinned by its own slice test; what is new here is the seam.
+    """
+
+    def test_one_ledger_three_machines_and_the_boundaries(self):
+        from tools.blade_relations import command_keen_edge  # noqa: F401 (stage-5 import smoke)
+        from tools.campaign_ledger import campaign_day as day_of
+        from tools.derived_stats import derive_sheet
+        from tools.effect_state import active_effects
+        from tools.elemental_command import activate_ring, cast_power
+        from tools.game_time import new_encounter
+        from tools.item_command_word import speak_command_word
+        from tools.level_history import replay_level_history
+        from tools.spell_storing import store_spell
+
+        catalog = CORE['effects']['spellEffectsBySpellId']
+        ledger = new_campaign_ledger(day_id=1)
+        ledger = add_party_member(ledger, 'hero')
+        ledger['inventory']['balancesCp']['hero'] = 20000
+
+        # The hoard: three rings under plain names, identified the same day.
+        ledger, ram = grant_item(CORE, ledger, 'magic:rings:ram',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='A ring')
+        ledger, air = grant_item(CORE, ledger, 'magic:rings:elemental-command-air',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='Another ring')
+        ledger, storing = grant_item(CORE, ledger, 'magic:rings:spell-storing',
+                                     dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                     apparent_name='A third ring')
+        for instance in (ram, air, storing):
+            ledger = identify_item(CORE, ledger, instance, spell_id='identify')
+        view_rows = {r['instanceId']: r
+                     for r in player_campaign_view(CORE, ledger, 'hero')['inventory']}
+        self.assertEqual(view_rows[ram]['itemId'], 'magic:rings:ram')
+
+        # Two rings worn on the one actor; the storing ring stays carried.
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', ram,
+                                         slotId='ring-left')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', air,
+                                         slotId='ring-right')
+
+        def open_turn():
+            nonlocal ledger
+            ledger, encounter = open_encounter(ledger, ['hero', 'orc'])
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            self.assertTrue(report['turnStarted'])
+            return encounter
+
+        def close(encounter):
+            nonlocal ledger
+            encounter, _ = end_turn(encounter)
+            ledger, report = close_encounter(ledger, encounter,
+                                             end_seconds=ledger['clock']['gameSeconds'])
+            self.assertTrue(report['encounterClosed'])
+
+        # Machine 1 — the command-word transaction spends the ram's pool.
+        encounter = open_turn()
+        ledger['inventory'], spent, receipt = speak_command_word(
+            CORE, ledger['inventory'], encounter, 'hero', ram, attempt_id='ram-1',
+            power_id='ram-blow', caller_action='standard', caller_provokes=False,
+            charge_cost=3)
+        self.assertEqual(receipt['chargesRemaining'], 47)
+        close(encounter)
+
+        # Machine 2 — the store/expend machine records a spell into the
+        # carried storing ring; the storing cast is caller-side.
+        ledger['inventory'], store_receipt = store_spell(
+            CORE, ledger['inventory'], 'hero', storing, attempt_id='store-1',
+            spell_id='bless', storing_cast_confirmed=True)
+        self.assertEqual(store_receipt['storedLevels'], 1)
+
+        # Machine 3 — the elemental-command ring activates and its air
+        # powers run on the day and rolling-week cadences.
+        ledger['inventory'], activation = activate_ring(
+            CORE, ledger['inventory'], 'hero', air, attempt_id='activate-air',
+            condition_confirmed=True)
+        self.assertEqual(activation['masqueradeEnded'], 'ring of feather falling')
+
+        # Gust of wind (2/day): the first cast lives for its round, the
+        # second fires once that instance has expired, the third refuses on
+        # the daily budget, and the next day it is fresh again.
+        encounter = open_turn()
+        ledger['inventory'], spent, live, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='gust-1',
+            power_id='gust-of-wind', day_id=day_of(ledger))
+        self.assertEqual(receipt['status'], 'applied')
+        close(encounter)
+        ledger, _ = grant_time(ledger, 'round', 2, reason='The wind subsides')
+        encounter = open_turn()
+        ledger['inventory'], spent, live, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='gust-2',
+            power_id='gust-of-wind', day_id=day_of(ledger), active_effects=live)
+        self.assertEqual(receipt['status'], 'applied')
+        close(encounter)
+        with self.assertRaisesRegex(ValueError, 'no daily uses remaining'):
+            encounter = open_turn()
+            try:
+                cast_power(CORE, ledger['inventory'], encounter, 'hero', air,
+                           attempt_id='gust-3', power_id='gust-of-wind',
+                           day_id=day_of(ledger), active_effects=live)
+            finally:
+                encounter, _ = end_turn(encounter)
+                ledger, _ = close_encounter(
+                    ledger, encounter,
+                    end_seconds=ledger['clock']['gameSeconds'])
+        ledger, view = grant_time(ledger, 'day', 1, reason='Night passes')
+        self.assertEqual(day_of(ledger), 2)
+        encounter = open_turn()
+        ledger['inventory'], spent, live, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='gust-4',
+            power_id='gust-of-wind', day_id=day_of(ledger), active_effects=live)
+        self.assertEqual(receipt['status'], 'applied')
+        close(encounter)
+
+        # Chain lightning (once per week): refused inside the window, freed
+        # once seven consecutive days have passed.
+        encounter = open_turn()
+        ledger['inventory'], spent, _, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='chain-1',
+            power_id='chain-lightning', now_seconds=ledger['clock']['gameSeconds'])
+        self.assertEqual(receipt['status'], 'instantaneous-caller-side')
+        close(encounter)
+        with self.assertRaisesRegex(ValueError, 'no weekly uses remaining'):
+            encounter = open_turn()
+            try:
+                cast_power(CORE, ledger['inventory'], encounter, 'hero', air,
+                           attempt_id='chain-2', power_id='chain-lightning',
+                           now_seconds=ledger['clock']['gameSeconds'] + 60)
+            finally:
+                encounter, _ = end_turn(encounter)
+                ledger, _ = close_encounter(
+                    ledger, encounter,
+                    end_seconds=ledger['clock']['gameSeconds'])
+        ledger, _ = grant_time(ledger, 'day', 7, reason='A week on the road')
+        encounter = open_turn()
+        ledger['inventory'], spent, _, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='chain-3',
+            power_id='chain-lightning', now_seconds=ledger['clock']['gameSeconds'])
+        self.assertEqual(receipt['status'], 'instantaneous-caller-side')
+        close(encounter)
+
+        # Air walk (once per day, wearer only) — the typed effect lands on
+        # the derived sheet, and expires on the same clock.
+        encounter = open_turn()
+        ledger['inventory'], spent, walking, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='airwalk-1',
+            power_id='air-walk', day_id=day_of(ledger))
+        self.assertEqual(receipt['status'], 'applied')
+        close(encounter)
+        history = replay_level_history(CORE, ['fighter'])
+        sheet = derive_sheet(CORE, history, 'human',
+                             dict(str=14, dex=14, con=12, int=10, wis=10, cha=10),
+                             inventory_state=ledger['inventory'], actor_id='hero',
+                             skill_ranks={},
+                             active_effects=active_effects(
+                                 walking, catalog,
+                                 dict(gameSeconds=ledger['clock']['gameSeconds'] + 1)))
+        self.assertIsNotNone(sheet['aerialModesById'].get('air-walk'))
+        expiry = walking[-1]['expiry']['gameSeconds']
+        pairs = active_effects(walking, catalog, dict(gameSeconds=expiry + 1))
+        self.assertEqual(pairs, [])
+
+        # One state object: all three machines wrote the same inventory.
+        state = ledger['inventory']['itemsByInstanceId']
+        self.assertEqual(state[ram]['state']['remainingCharges'], 47)
+        self.assertEqual(state[storing]['state']['storedSpells'][0]['spellId'], 'bless')
+        usage = state[air]['state']['powerUsageById']
+        self.assertEqual(usage['gust-of-wind'], dict(dayId=2, uses=1))
+        self.assertEqual(len(usage['chain-lightning']['weekUses']), 1)
+        self.assertTrue(state[air]['state']['elementalCommand']['activated'])
+        attempt_ids = list(ledger['inventory'].get('resolvedItemUses', {}))
+        self.assertEqual(len(attempt_ids), len(set(attempt_ids)))
+        self.assertEqual(sorted(attempt_ids),
+                         ['activate-air', 'airwalk-1', 'chain-1', 'chain-3', 'gust-1',
+                          'gust-2', 'gust-4', 'ram-1', 'store-1'])
+
+        # The session's own invariants still hold across the added machines:
+        # the entry counter stays gapless, and the player view stays
+        # allowlisted with nothing DM-side leaking.
+        entry_ids = sorted(record['entryId'] for group in
+                           (ledger['timePassage'], ledger['encounters'], ledger['activations'],
+                            ledger['identifications'], ledger['reveals'], ledger['purchases'],
+                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                           for record in group)
+        self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
+        view = player_campaign_view(CORE, ledger, 'hero')
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+        blob = json.dumps(view)
+        for dm_private in ('gameSeconds', 'deadlinesById', 'timePassage', 'encounters',
+                           'activations', 'identifications', 'rulings', 'purchases',
+                           'sales', 'treasure', 'reveals', 'resolvedItemUses'):
+            self.assertNotIn(dm_private, blob)
+
+
 if __name__ == '__main__':
     unittest.main()
