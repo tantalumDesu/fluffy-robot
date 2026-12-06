@@ -260877,48 +260877,177 @@
         "name": "Bowl of commanding water elementals",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 153
         },
-        "descriptionFamilyId": "bowl-of-commanding-water-elementals"
+        "descriptionFamilyId": "bowl-of-commanding-water-elementals",
+        "elementalVesselProfile": {
+          "kind": "elemental-vessel",
+          "element": "water",
+          "casterLevel": 13,
+          "summoningWords": "The summoning words require 1 full round to speak",
+          "baseMediumId": "fresh-water",
+          "mediumsById": {
+            "fresh-water": {
+              "text": "When the bowl is filled with fresh water, and certain words are spoken, a Large water elemental appears",
+              "summonSpellId": "summon-monster-vi",
+              "creatureId": "water-elemental-large"
+            },
+            "salt-water": {
+              "text": "If salt water is used, the elemental is Huge rather than Large (as if summon monster VII had been cast)",
+              "summonSpellId": "summon-monster-vii",
+              "creatureId": "water-elemental-huge"
+            }
+          },
+          "oneAtATime": true,
+          "newMediumGate": {
+            "requiresFirstGone": true,
+            "reasons": [
+              "dispelled",
+              "dismissed",
+              "slain"
+            ],
+            "text": "A new elemental requires the bowl to be filled with new water, which cannot happen until after the first elemental disappears (is dispelled, dismissed, or slain)"
+          },
+          "appearDelayDice": null,
+          "worldResolution": "caller-side creature from companions.summonCreaturesById"
+        }
       },
       "magic:wondrous:brazier-of-commanding-fire-elementals": {
         "id": "magic:wondrous:brazier-of-commanding-fire-elementals",
         "name": "Brazier of commanding fire elementals",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 175
         },
-        "descriptionFamilyId": "brazier-of-commanding-fire-elementals"
+        "descriptionFamilyId": "brazier-of-commanding-fire-elementals",
+        "elementalVesselProfile": {
+          "kind": "elemental-vessel",
+          "element": "fire",
+          "casterLevel": 13,
+          "summoningWords": "The summoning words require 1 full round to speak",
+          "baseMediumId": "fire",
+          "mediumsById": {
+            "fire": {
+              "text": "When a fire is lit in the brazier and the proper summoning words are spoken, a Large fire elemental appears",
+              "summonSpellId": "summon-monster-vi",
+              "creatureId": "fire-elemental-large"
+            },
+            "brimstone": {
+              "text": "If brimstone is added, the elemental is Huge instead of Large, and the brazier works as a summon monster VII spell",
+              "summonSpellId": "summon-monster-vii",
+              "creatureId": "fire-elemental-huge"
+            }
+          },
+          "oneAtATime": true,
+          "newMediumGate": {
+            "requiresFirstGone": true,
+            "reasons": [
+              "dispelled",
+              "dismissed",
+              "slain"
+            ],
+            "text": "A new elemental requires a new fire, which cannot be lit until after the first elemental disappears (is dispelled, dismissed, or slain)"
+          },
+          "appearDelayDice": null,
+          "worldResolution": "caller-side creature from companions.summonCreaturesById"
+        }
       },
       "magic:wondrous:censer-of-controlling-air-elementals": {
         "id": "magic:wondrous:censer-of-controlling-air-elementals",
         "name": "Censer of controlling air elementals",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 213
         },
-        "descriptionFamilyId": "censer-of-controlling-air-elementals"
+        "descriptionFamilyId": "censer-of-controlling-air-elementals",
+        "elementalVesselProfile": {
+          "kind": "elemental-vessel",
+          "element": "air",
+          "casterLevel": 17,
+          "summoningWords": "The summoning words require 1 full round to speak",
+          "baseMediumId": "incense",
+          "mediumsById": {
+            "incense": {
+              "text": "If it is filled with incense and lit, summoning words spoken over it summon forth a Large air elemental",
+              "summonSpellId": "summon-monster-vi",
+              "creatureId": "air-elemental-large"
+            },
+            "incense-of-meditation": {
+              "text": "If incense of meditation is burned within the censer, the air elemental is an elder air elemental instead (as if summon monster IX had just been cast)",
+              "summonSpellId": "summon-monster-ix",
+              "creatureId": "air-elemental-elder",
+              "crossReferenceItemId": "magic:wondrous:incense-of-meditation"
+            }
+          },
+          "oneAtATime": true,
+          "newMediumGate": {
+            "requiresFirstGone": true,
+            "reasons": [
+              "dispelled",
+              "dismissed",
+              "slain"
+            ],
+            "text": "A new elemental requires a new piece of incense, which cannot be lit until after the first elemental disappears (is dispelled, dismissed, or slain)"
+          },
+          "appearDelayDice": null,
+          "worldResolution": "caller-side creature from companions.summonCreaturesById"
+        }
       },
       "magic:wondrous:stone-of-controlling-earth-elementals": {
         "id": "magic:wondrous:stone-of-controlling-earth-elementals",
         "name": "Stone of controlling earth elementals",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1133
         },
-        "descriptionFamilyId": "stone-of-controlling-earth-elementals"
+        "descriptionFamilyId": "stone-of-controlling-earth-elementals",
+        "elementalVesselProfile": {
+          "kind": "elemental-vessel",
+          "element": "earth",
+          "casterLevel": 13,
+          "summoningWords": "The summoning words require 1 full round to speak",
+          "baseMediumId": "earth-or-stone",
+          "mediumsById": {
+            "earth-or-stone": {
+              "text": "The possessor of such a stone need but utter a few words of summoning, and a Huge earth elemental comes to the summoner",
+              "summonSpellId": "summon-monster-vii",
+              "creatureId": "earth-elemental-huge"
+            },
+            "sand-or-unhewn-stone": {
+              "text": "(If sand or rough, unhewn stone is the summoning medium, the elemental that comes is Large instead, and the stone functions as the summon monster VI spell.)",
+              "summonSpellId": "summon-monster-vi",
+              "creatureId": "earth-elemental-large"
+            }
+          },
+          "oneAtATime": true,
+          "newMediumGate": {
+            "requiresFirstGone": true,
+            "reasons": [
+              "dispelled",
+              "dismissed",
+              "slain"
+            ],
+            "text": "A new elemental requires a new patch of earth or stone, which cannot be accessed until after the first elemental disappears (is dispelled, dismissed, or slain)"
+          },
+          "appearDelayDice": {
+            "dice": "1d4",
+            "unit": "round",
+            "text": "The elemental appears in 1d4 rounds"
+          },
+          "worldResolution": "caller-side creature from companions.summonCreaturesById"
+        }
       },
       "magic:wondrous:manual-of-bodily-health-4": {
         "id": "magic:wondrous:manual-of-bodily-health-4",
@@ -451178,11 +451307,67 @@
         "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/source"
       },
+      "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile": {
+        "title": "Elemental vessel profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile"
+      },
+      "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById": {
+        "title": "Mediums by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById"
+      },
+      "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/fresh-water": {
+        "title": "Fresh water",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/fresh-water",
+        "textPath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/fresh-water/text"
+      },
+      "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/salt-water": {
+        "title": "Salt water",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/salt-water",
+        "textPath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/mediumsById/salt-water/text"
+      },
+      "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/newMediumGate": {
+        "title": "New medium gate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/newMediumGate",
+        "textPath": "/inventory/itemsById/magic:wondrous:bowl-of-commanding-water-elementals/elementalVesselProfile/newMediumGate/text"
+      },
       "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals": {
         "title": "Brazier of commanding fire elementals",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals",
         "sourcePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/source"
+      },
+      "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile": {
+        "title": "Elemental vessel profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile"
+      },
+      "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById": {
+        "title": "Mediums by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById"
+      },
+      "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/fire": {
+        "title": "Fire",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/fire",
+        "textPath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/fire/text"
+      },
+      "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/brimstone": {
+        "title": "Brimstone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/brimstone",
+        "textPath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/mediumsById/brimstone/text"
+      },
+      "inventory.itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/newMediumGate": {
+        "title": "New medium gate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/newMediumGate",
+        "textPath": "/inventory/itemsById/magic:wondrous:brazier-of-commanding-fire-elementals/elementalVesselProfile/newMediumGate/text"
       },
       "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals": {
         "title": "Censer of controlling air elementals",
@@ -451190,11 +451375,73 @@
         "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals",
         "sourcePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/source"
       },
+      "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile": {
+        "title": "Elemental vessel profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile"
+      },
+      "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById": {
+        "title": "Mediums by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById"
+      },
+      "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense": {
+        "title": "Incense",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense",
+        "textPath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense/text"
+      },
+      "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense-of-meditation": {
+        "title": "Incense of meditation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense-of-meditation",
+        "textPath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/mediumsById/incense-of-meditation/text"
+      },
+      "inventory.itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/newMediumGate": {
+        "title": "New medium gate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/newMediumGate",
+        "textPath": "/inventory/itemsById/magic:wondrous:censer-of-controlling-air-elementals/elementalVesselProfile/newMediumGate/text"
+      },
       "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals": {
         "title": "Stone of controlling earth elementals",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals",
         "sourcePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/source"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile": {
+        "title": "Elemental vessel profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById": {
+        "title": "Mediums by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/earth-or-stone": {
+        "title": "Earth or stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/earth-or-stone",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/earth-or-stone/text"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/sand-or-unhewn-stone": {
+        "title": "Sand or unhewn stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/sand-or-unhewn-stone",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/mediumsById/sand-or-unhewn-stone/text"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/newMediumGate": {
+        "title": "New medium gate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/newMediumGate",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/newMediumGate/text"
+      },
+      "inventory.itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/appearDelayDice": {
+        "title": "Appear delay dice",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/appearDelayDice",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-of-controlling-earth-elementals/elementalVesselProfile/appearDelayDice/text"
       },
       "inventory.itemsById/magic:wondrous:manual-of-bodily-health-4": {
         "title": "Manual of bodily health +4",

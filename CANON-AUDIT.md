@@ -20,6 +20,9 @@ machine, and all four elemental-command rings landed, dropping the tail to 92 en
 (wondrous 79, artifacts 13). The five-stage all-machines integration pass
 ([INTEGRATION-PASS.md](INTEGRATION-PASS.md)) then executed and landed, composing every
 delivered machine on one ledger, clock, effects pipeline, receipt space, and equipment truth.
+The reference-only reduction resumed with the elemental commanding vessels (bowl, brazier,
+censer, stone — the vessel machine on the summon machinery's registry), dropping the tail to
+88 entries (wondrous 75, artifacts 13).
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -32,7 +35,7 @@ delivered machine on one ledger, clock, effects pipeline, receipt space, and equ
    mount-slot relation, the spell-storing store/expend machine, the scabbard's cross-item
    blade relation, the crystal-ball scrying machine, and the four elemental-command rings
    closing the rings family; and the five-stage all-machines integration pass (stages 1–5
-   landed 2026-12-06). The remaining reference-only item tail is 92 entries (wondrous 79,
+   landed 2026-12-06). The remaining reference-only item tail is 88 entries (wondrous 75,
    artifacts 13 — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —

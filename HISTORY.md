@@ -1644,3 +1644,20 @@ feat-typing tail (85 of 127), and the delivered later-source machines with the r
 chapters; the more-detail list links INTEGRATION-PASS.md. README re-padded by the pinned
 Prettier configuration; CANON-AUDIT keeps its established hand-wrapped layout. No code changes;
 the checks and the suite are unaffected.
+
+## The reference-only reduction resumes: the elemental commanding vessels type (2026-12-06)
+
+The owner picks the next plan: reduce the reference-only tail, starting with the elemental
+commanding vessels (the slice order runs vessels → consumables → command-word instruments →
+storage and scrying, with the thirteen artifacts' disposition parked until the tail reaches
+them). The four vessels — bowl of commanding water elementals, brazier of commanding fire
+elementals, censer of controlling air elementals, stone of controlling earth elementals —
+type on the new vessel machine (tools/elemental_vessels.py, 16 tests): the consumed medium
+confirmed caller-side (fresh water, fire, incense, earth — with the salt-water, brimstone,
+and incense-of-meditation upgrades changing the equivalence), the summoning words' full-round
+action, the fixed elemental resolved from the summon machinery's registry
+(companions.summonCreaturesById), the summon-monster equivalence landing on the shared
+effects pipeline at the vessel's caster level (bowl and brazier 13th, censer 17th, stone
+13th), the one-at-a-time gate with its new-medium rule (the first elemental must be recorded
+gone — dispelled, dismissed, slain, or its duration ending), and the stone's 1d4-round
+appearance delay. UNTYPED 92 → 88 (wondrous 75, artifacts 13). Suite 2114 OK. All --checks 0.

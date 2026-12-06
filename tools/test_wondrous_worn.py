@@ -122,9 +122,10 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # machine), the no-cadence flight/glamer items (wings of flying,
         # hat of disguise — at-will on each item's own CL duration cap), and
         # the horseshoes pair (the resolved mount-slot relation), the
-        # vibrant purple prism (the shared store/expend machine), and the
-        # five crystal balls (the scrying sensor machine).
-        self.assertEqual(len(reference), 79)
+        # vibrant purple prism (the shared store/expend machine), the
+        # five crystal balls (the scrying sensor machine), and the four
+        # elemental commanding vessels (the vessel machine).
+        self.assertEqual(len(reference), 75)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

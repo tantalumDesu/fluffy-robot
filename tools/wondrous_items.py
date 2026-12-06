@@ -1121,6 +1121,121 @@ def link_summon_items(items, lines, source):
     item['figurineProfile'] = figurine(
         creatureId='elephant', window=dict(uses=4, unit='month'), maxDurationHours=24)
 
+    # --- the elemental commanding vessels ---
+    # Four vessels share the prose shape: a consumed medium, summoning
+    # words that take 1 full round, and a fixed elemental that arrives "in
+    # all ways" as a summon monster equivalence. Only one elemental at a
+    # time, and the new medium cannot be prepared until the first elemental
+    # disappears (dispelled, dismissed, or slain). The stone's elemental
+    # appears in 1d4 rounds. Creature ids resolve from
+    # companions.summonCreaturesById (the summon machinery's registry).
+
+    def vessel(key, name, element, caster_level, base_medium_id, mediums,
+               gate_one, gate_new, *guards, appear_delay=None):
+        item, line = typed(key, name, *guards, span=4)
+        item['elementalVesselProfile'] = dict(
+            kind='elemental-vessel', element=element, casterLevel=caster_level,
+            summoningWords='The summoning words require 1 full round to speak',
+            baseMediumId=base_medium_id, mediumsById=mediums,
+            oneAtATime=True,
+            newMediumGate=dict(requiresFirstGone=True,
+                               reasons=['dispelled', 'dismissed', 'slain'],
+                               text=gate_new),
+            appearDelayDice=appear_delay,
+            worldResolution='caller-side creature from companions.summonCreaturesById')
+
+    fresh_water = dict(text='When the bowl is filled with fresh water, and certain words '
+                            'are spoken, a Large water elemental appears',
+                       summonSpellId='summon-monster-vi', creatureId='water-elemental-large')
+    salt_water = dict(text='If salt water is used, the elemental is Huge rather than Large '
+                           '(as if summon monster VII had been cast)',
+                      summonSpellId='summon-monster-vii', creatureId='water-elemental-huge')
+    vessel('magic:wondrous:bowl-of-commanding-water-elementals',
+           'Bowl of Commanding Water Elementals', 'water', 13, 'fresh-water',
+           {'fresh-water': fresh_water, 'salt-water': salt_water},
+           'Only one elemental can be called at a time',
+           'A new elemental requires the bowl to be filled with new water, which cannot '
+           'happen until after the first elemental disappears (is dispelled, dismissed, '
+           'or slain)',
+           'When the bowl is filled with fresh water, and certain words are spoken, a Large '
+           'water elemental appears', 'The summoning words require 1 full round to speak',
+           'In all ways the bowl functions as the summon monster VI spell',
+           'If salt water is used, the elemental is Huge rather than Large (as if summon '
+           'monster VII had been cast)', 'Only one elemental can be called at a time',
+           'which cannot happen until after the first elemental disappears (is dispelled, '
+           'dismissed, or slain)', 'Strong conjuration; CL 13th')
+
+    fire_medium = dict(text='When a fire is lit in the brazier and the proper summoning '
+                            'words are spoken, a Large fire elemental appears',
+                       summonSpellId='summon-monster-vi', creatureId='fire-elemental-large')
+    brimstone = dict(text='If brimstone is added, the elemental is Huge instead of Large, '
+                          'and the brazier works as a summon monster VII spell',
+                     summonSpellId='summon-monster-vii', creatureId='fire-elemental-huge')
+    vessel('magic:wondrous:brazier-of-commanding-fire-elementals',
+           'Brazier of Commanding Fire Elementals', 'fire', 13, 'fire',
+           {'fire': fire_medium, 'brimstone': brimstone},
+           'Only one elemental can be summoned at a time',
+           'A new elemental requires a new fire, which cannot be lit until after the first '
+           'elemental disappears (is dispelled, dismissed, or slain)',
+           'When a fire is lit in the brazier and the proper summoning words are spoken, a '
+           'Large fire elemental appears', 'The summoning words require 1 full round to speak',
+           'In all ways the brazier functions as the summon monster VI spell',
+           'If brimstone is added, the elemental is Huge instead of Large, and the brazier '
+           'works as a summon monster VII spell', 'Only one elemental can be summoned at a time',
+           'A new elemental requires a new fire, which cannot be lit until after the first '
+           'elemental disappears (is dispelled, dismissed, or slain)',
+           'Strong conjuration; CL 13th')
+
+    incense = dict(text='If it is filled with incense and lit, summoning words spoken over '
+                        'it summon forth a Large air elemental',
+                   summonSpellId='summon-monster-vi', creatureId='air-elemental-large')
+    meditation = dict(text='If incense of meditation is burned within the censer, the air '
+                           'elemental is an elder air elemental instead (as if summon '
+                           'monster IX had just been cast)',
+                      summonSpellId='summon-monster-ix', creatureId='air-elemental-elder',
+                      crossReferenceItemId='magic:wondrous:incense-of-meditation')
+    vessel('magic:wondrous:censer-of-controlling-air-elementals',
+           'Censer of Controlling Air Elementals', 'air', 17, 'incense',
+           {'incense': incense, 'incense-of-meditation': meditation},
+           'Only one elemental can be summoned at a time',
+           'A new elemental requires a new piece of incense, which cannot be lit until after '
+           'the first elemental disappears (is dispelled, dismissed, or slain)',
+           'If it is filled with incense and lit, summoning words spoken over it summon forth '
+           'a Large air elemental', 'The summoning words require 1 full round to speak',
+           'In all ways the censer functions as the summon monster VI spell',
+           'If incense of meditation is burned within the censer, the air elemental is an '
+           'elder air elemental instead (as if summon monster IX had just been cast)',
+           'Only one elemental can be summoned at a time',
+           'A new elemental requires a new piece of incense, which cannot be lit until after '
+           'the first elemental disappears (is dispelled, dismissed, or slain)',
+           'Strong conjuration; CL 17th')
+
+    earth_or_stone = dict(text='The possessor of such a stone need but utter a few words of '
+                               'summoning, and a Huge earth elemental comes to the summoner',
+                          summonSpellId='summon-monster-vii', creatureId='earth-elemental-huge')
+    sand = dict(text='(If sand or rough, unhewn stone is the summoning medium, the elemental '
+                     'that comes is Large instead, and the stone functions as the summon '
+                     'monster VI spell.)',
+                summonSpellId='summon-monster-vi', creatureId='earth-elemental-large')
+    vessel('magic:wondrous:stone-of-controlling-earth-elementals',
+           'Stone of Controlling Earth Elementals', 'earth', 13, 'earth-or-stone',
+           {'earth-or-stone': earth_or_stone, 'sand-or-unhewn-stone': sand},
+           'Only one elemental can be summoned at a time',
+           'A new elemental requires a new patch of earth or stone, which cannot be accessed '
+           'until after the first elemental disappears (is dispelled, dismissed, or slain)',
+           'The possessor of such a stone need but utter a few words of summoning, and a Huge '
+           'earth elemental comes to the summoner',
+           'The summoning words require 1 full round to speak, and in all ways the stone '
+           'functions as the summon monster VII spell',
+           '(If sand or rough, unhewn stone is the summoning medium, the elemental that comes '
+           'is Large instead, and the stone functions as the summon monster VI spell.)',
+           'The elemental appears in 1d4 rounds', 'Only one elemental can be summoned at a time',
+           'A new elemental requires a new patch of earth or stone, which cannot be accessed '
+           'until after the first elemental disappears (is dispelled, dismissed, or slain)',
+           'Strong conjuration; CL 13th',
+           appear_delay=dict(dice='1d4', unit='round',
+                             text='The elemental appears in 1d4 rounds'))
+
 
 def link_wondrous_containers(items, lines, source):
     """Type the portable hole, completing the container family.
