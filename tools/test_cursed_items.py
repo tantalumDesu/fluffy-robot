@@ -324,6 +324,28 @@ class SphereOfAnnihilationTest(unittest.TestCase):
         self.assertNotIn(key, updated['itemsByInstanceId'])
         self.assertIn('deity', receipt['restoration'])
 
+    def test_annihilation_takes_the_container_contents_with_it(self):
+        # The sphere destroys matter; a container's interior goes with the
+        # container (the container family's rupture precedent — the whole
+        # subtree is destroyed, never a dangling custody reference). The
+        # transcribed sphere prose names no container interaction, so no
+        # planar-rift consequence is composed here; the caller adjudicates.
+        from tools.item_containers import place_in_container
+        from tools.item_custody import add_item, new_inventory
+
+        state = {}
+        inventory = new_inventory()
+        inventory, bag = add_item(CORE, inventory, 'magic:wondrous:bag-of-holding-type-ii',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, rope = add_item(CORE, inventory, 'gear:rope-hemp-50-ft',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        inventory, _ = place_in_container(CORE, inventory, rope, bag)
+        state, updated, receipt = annihilate_item(
+            CORE, state, inventory, 'orb-3', bag, attempt_id='s13')
+        self.assertEqual(receipt['destroyedInstanceIds'], sorted([bag, rope]))
+        self.assertEqual(updated['itemsByInstanceId'], {})
+        self.assertNotIn(bag, state['resolvedSphereUses'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -20,6 +20,7 @@ the speeds, and the interaction outcomes.
 from copy import deepcopy
 
 from .game_time import encounter_clock, spend_action
+from .item_custody import _clear_equipment, _subtree
 
 DC = 30
 ESTABLISH_RANGE_FT = 40
@@ -216,16 +217,24 @@ def annihilate_item(core, state, inventory, sphere_id, instance_id, *, attempt_i
 
     Only the direct intervention of a deity can restore an annihilated
     thing — the instance is removed from the ledger inventory, and the
-    receipt marks it unrestorable by mortal magic.
+    receipt marks it unrestorable by mortal magic. A container's contents
+    are destroyed with it (the container machine's rupture precedent: the
+    family destroys the whole subtree, never leaves dangling custody
+    references behind). The transcribed sphere prose names no container
+    interaction, so no planar-rift consequence is composed here — the
+    caller adjudicates any larger consequence; nothing is invented.
     """
     _new_attempt(state, attempt_id)
     if instance_id not in inventory['itemsByInstanceId']:
         raise ValueError('Unknown item instance')
+    destroyed = sorted(_subtree(inventory['itemsByInstanceId'], instance_id))
     updated_state = deepcopy(state)
     updated_inventory = deepcopy(inventory)
-    del updated_inventory['itemsByInstanceId'][instance_id]
+    _clear_equipment(updated_inventory, destroyed)
+    for key in destroyed:
+        del updated_inventory['itemsByInstanceId'][key]
     receipt = dict(attemptId=attempt_id, sphereId=sphere_id,
-                   destroyedInstanceId=instance_id,
+                   destroyedInstanceIds=destroyed,
                    restoration='only the direct intervention of a deity',
                    status='annihilated')
     updated_state.setdefault('resolvedSphereUses', {})[attempt_id] = deepcopy(receipt)

@@ -9,6 +9,7 @@ from tools.campaign_ledger import (add_party_member, adjust_purses, advance_enco
                                    record_ruling, sell_to, share_identification)
 from tools.crafting_jobs import complete_crafting_job, start_crafting_job, work_on_job
 from tools.game_time import end_turn
+from tools.cursed_traps import don_cursed_item
 from tools.item_custody import equip_item
 from tools.magic_item_use import active_wondrous_effects, use_wondrous_timed_power
 from tools.core_cache import load_core
@@ -432,6 +433,242 @@ class SessionMachinesCrossingTest(unittest.TestCase):
                            'activations', 'identifications', 'rulings', 'purchases',
                            'sales', 'treasure', 'reveals', 'resolvedItemUses'):
             self.assertNotIn(dm_private, blob)
+
+
+class SessionCustodyClusterTest(unittest.TestCase):
+    """Integration pass, stage 2 — the storage & custody cluster.
+
+    INTEGRATION-PASS.md's second stage: container nesting, the checkout
+    loan with its clock deadline, the leave-behind with its contents
+    confirmation, the bag/hole rupture pair, a month-window summon drawn
+    from inside a stored container, a cursed don-trap firing on gear
+    retrieved out of a container, and sphere contact — the sphere
+    annihilates a container and its contents as matter (the machine fix
+    this stage pinned at machine level in test_cursed_items), while the
+    transcribed sphere prose names no container interaction beyond that,
+    so no planar-rift consequence is composed and none is invented (the
+    recording lives in the stage's CANON-AUDIT/HISTORY entries).
+    """
+
+    def test_the_storage_and_custody_cluster(self):
+        from tools.campaign_ledger import close_encounter, open_encounter
+        from tools.item_checkout import check_in_item, check_out_item, overdue_loans
+        from tools.item_containers import place_in_container, retrieve_from_container
+        from tools.item_custody import leave_behind, move_item, preview_leave_behind, store_item
+        from tools.item_summons import animate_summon_item
+        from tools.sphere_annihilation import annihilate_item
+
+        def open_turn(first_actor):
+            nonlocal ledger
+            ledger, encounter = open_encounter(ledger, [first_actor])
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            self.assertTrue(report['turnStarted'])
+            return encounter
+
+        def close(encounter):
+            nonlocal ledger
+            encounter, _ = end_turn(encounter)
+            ledger, report = close_encounter(ledger, encounter,
+                                             end_seconds=ledger['clock']['gameSeconds'])
+            self.assertTrue(report['encounterClosed'])
+
+        ledger = new_campaign_ledger(day_id=1)
+        ledger = add_party_member(ledger, 'hero')
+        ledger = add_party_member(ledger, 'ally')
+
+        # Act I — the containers. Two extradimensional bags, one hole, the
+        # mundane pack and chest. Nesting works and the weight accumulates.
+        ledger, bag = grant_item(CORE, ledger, 'magic:wondrous:bag-of-holding-type-ii',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='Bag')
+        ledger, hole = grant_item(CORE, ledger, 'magic:wondrous:portable-hole',
+                                  dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                  apparent_name='Folded cloth')
+        ledger, spare_bag = grant_item(CORE, ledger, 'magic:wondrous:bag-of-holding-type-i',
+                                       dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                       apparent_name='Small bag')
+        ledger, backpack = grant_item(CORE, ledger, 'gear:backpack-empty',
+                                      dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger, rope = grant_item(CORE, ledger, 'gear:rope-hemp-50-ft',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger, chest = grant_item(CORE, ledger, 'gear:chest-empty',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger['inventory'], first = place_in_container(CORE, ledger['inventory'], rope, bag)
+        ledger['inventory'], second = place_in_container(CORE, ledger['inventory'],
+                                                         backpack, bag)
+        self.assertGreater(second['contentWeightLb'], first['contentWeightLb'])
+
+        # Retrieval names the retriever and lands the item in their gear.
+        ledger['inventory'], retrieval = retrieve_from_container(
+            CORE, ledger['inventory'], rope, retriever_id='hero')
+        self.assertEqual(retrieval['action'], 'move')
+
+        # The chest goes to camp, the rope goes into it, and leaving the
+        # chest behind takes its contents with it — previewed first, refused
+        # without confirmation, then confirmed.
+        ledger['inventory'] = store_item(CORE, ledger['inventory'], chest, 'camp',
+                                         access_confirmed=True)
+        # The mundane chest is custody machinery, not a typed container:
+        # its contents move through move_item's container destination.
+        ledger['inventory'] = move_item(CORE, ledger['inventory'], rope,
+                                        dict(kind='container', containerInstanceId=chest),
+                                        access_confirmed=True)
+        preview = preview_leave_behind(CORE, ledger['inventory'], chest)
+        self.assertTrue(preview['requiresContentsConfirmation'])
+        self.assertEqual({row['instanceId'] for row in preview['items']}, {chest, rope})
+        with self.assertRaisesRegex(ValueError, 'Confirm leaving'):
+            leave_behind(ledger['inventory'], chest)
+        ledger['inventory'] = leave_behind(ledger['inventory'], chest, confirm_contents=True)
+        self.assertNotIn(rope, ledger['inventory']['itemsByInstanceId'])
+        self.assertNotIn(chest, ledger['inventory']['itemsByInstanceId'])
+
+        # The checkout loan: the bag physically transfers to the borrower,
+        # its deadline rides the campaign clock, and its nested contents
+        # (the backpack) ride with it.
+        due = ledger['clock']['gameSeconds'] + 86400
+        with self.assertRaisesRegex(ValueError, 'Confirm the physical handoff'):
+            check_out_item(CORE, ledger['inventory'], ledger['clock'], bag,
+                           loan_id='loan-1', borrower_id='ally', keeper_id='hero',
+                           due_game_seconds=due)
+        ledger['inventory'], clock, loan = check_out_item(
+            CORE, ledger['inventory'], ledger['clock'], bag, loan_id='loan-1',
+            borrower_id='ally', keeper_id='hero', due_game_seconds=due,
+            handoff_confirmed=True)
+        ledger['clock'] = clock
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][bag]['location'],
+                         dict(kind='carrier', actorId='ally'))
+        self.assertIn('item-checkout:loan-1', ledger['clock']['deadlinesById'])
+        ledger, view = grant_time(ledger, 'day', 1, reason='The loan comes due')
+        self.assertEqual(ledger['timePassage'][-1]['stoppedAtDeadlineIds'],
+                         ['item-checkout:loan-1'])
+        self.assertEqual(overdue_loans(ledger['inventory'], ledger['clock']),
+                         [dict(loan)])
+        ledger['inventory'], clock, returned = check_in_item(
+            CORE, ledger['inventory'], ledger['clock'], 'loan-1', return_confirmed=True)
+        ledger['clock'] = clock
+        self.assertTrue(returned['returned'])
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][bag]['location'],
+                         dict(kind='carrier', actorId='hero'))
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][backpack]['location'],
+                         dict(kind='container', containerInstanceId=bag))
+        self.assertNotIn('item-checkout:loan-1', ledger['clock']['deadlinesById'])
+
+        # The rupture pair: the hole placed within the bag opens the gate —
+        # both containers and everything nested inside them are destroyed.
+        ledger['inventory'], rupture = place_in_container(CORE, ledger['inventory'],
+                                                          hole, bag)
+        self.assertEqual(rupture['rupture']['effect'], 'gate')
+        self.assertEqual(rupture['rupture']['creaturesDrawn']['radiusFt'], 10)
+        self.assertEqual(rupture['rupture']['destroyedInstanceIds'],
+                         sorted([bag, hole, backpack]))
+
+        # Act II — the month-window summon and the custody seam around it.
+        # The figurine carries no stated weight in the source, so no typed
+        # container accepts it (even the limit-free hole: the incoming weight
+        # itself cannot be computed) — that conservative gate is recorded,
+        # not relaxed. Stored at camp it is out of possession and the
+        # animation refuses; carried, the four-per-month budget runs on the
+        # fixed month boundary.
+        ledger, figurine = grant_item(
+            CORE, ledger, 'magic:wondrous:figurine-of-wondrous-power-marble-elephant',
+            dict(kind='carrier', actorId='ally'), owner_id='ally',
+            apparent_name='Lead elephant')
+        with self.assertRaisesRegex(ValueError, 'a content limit cannot be checked'):
+            place_in_container(CORE, ledger['inventory'], figurine, spare_bag)
+        ledger['inventory'] = store_item(CORE, ledger['inventory'], figurine, 'camp',
+                                         access_confirmed=True)
+        encounter = open_turn('ally')
+        with self.assertRaisesRegex(ValueError, 'possession'):
+            animate_summon_item(CORE, ledger['inventory'], encounter, 'ally', figurine,
+                                attempt_id='eleph-stored', confirmed_action='standard')
+        close(encounter)
+        ledger['inventory'] = move_item(CORE, ledger['inventory'], figurine,
+                                        dict(kind='carrier', actorId='ally'),
+                                        access_confirmed=True)
+        encounter = open_turn('ally')
+        ledger['inventory'], _, receipt = animate_summon_item(
+            CORE, ledger['inventory'], encounter, 'ally', figurine,
+            attempt_id='eleph-1', confirmed_action='standard')
+        close(encounter)
+        self.assertEqual(receipt['monthIndex'], 0)
+        self.assertEqual(receipt['windowUsesRemaining'], 3)
+        self.assertEqual(receipt['creatureId'], 'elephant')
+        ledger, _ = grant_time(ledger, 'day', 1, reason='The elephant serves its day')
+        encounter = open_turn('ally')
+        ledger['inventory'], _, receipt = animate_summon_item(
+            CORE, ledger['inventory'], encounter, 'ally', figurine,
+            attempt_id='eleph-2', confirmed_action='standard')
+        close(encounter)
+        self.assertEqual(receipt['windowUsesRemaining'], 2)
+        ledger, _ = grant_time(ledger, 'day', 30, reason='The month turns')
+        encounter = open_turn('ally')
+        ledger['inventory'], _, receipt = animate_summon_item(
+            CORE, ledger['inventory'], encounter, 'ally', figurine,
+            attempt_id='eleph-3', confirmed_action='standard')
+        close(encounter)
+        self.assertEqual(receipt['monthIndex'], 1)
+        self.assertEqual(receipt['windowUsesRemaining'], 3)
+
+        # Act III — the cursed don-trap. The four typed don-trap items carry
+        # no stated weight in the source either, so none can ride in a
+        # container (the same conservative capacity gate, recorded with the
+        # figurine seam) — the trap composes from a custody handoff instead:
+        # a concealed grant to the ally, moved to the hero, donned with no
+        # save.
+        ledger, necklace = grant_item(CORE, ledger, 'magic:cursed:necklace-of-strangulation',
+                                      dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                      apparent_name='Plain necklace')
+        ledger['inventory'] = move_item(CORE, ledger['inventory'], necklace,
+                                        dict(kind='carrier', actorId='hero'),
+                                        access_confirmed=True)
+        encounter = open_turn('hero')
+        ledger['inventory'], _, don = don_cursed_item(
+            CORE, ledger['inventory'], encounter, 'hero', necklace, attempt_id='don-1')
+        close(encounter)
+        self.assertEqual(don['status'], 'curse-took-hold')
+        self.assertTrue(ledger['inventory']['itemsByInstanceId'][necklace]
+                        ['state']['curseState']['active'])
+        self.assertIn('wish', str(don['curseState']['removal']))
+
+        # Act IV — sphere contact. The annihilated mundane item is gone
+        # outright; the loaded bag is destroyed with its contents (the
+        # rupture precedent); the transcribed prose's larger planar rift is
+        # caller-adjudicated and composed by no machine here.
+        ledger, mirror = grant_item(CORE, ledger, 'gear:mirror-small-steel',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger, spare_rope = grant_item(CORE, ledger, 'gear:rope-hemp-50-ft',
+                                        dict(kind='carrier', actorId='ally'), owner_id='ally')
+        ledger['inventory'], _ = place_in_container(CORE, ledger['inventory'],
+                                                    spare_rope, spare_bag)
+        field = {}
+        field, ledger['inventory'], gone = annihilate_item(
+            CORE, field, ledger['inventory'], 'orb-1', mirror, attempt_id='void-1')
+        self.assertEqual(gone['destroyedInstanceIds'], [mirror])
+        field, ledger['inventory'], gone = annihilate_item(
+            CORE, field, ledger['inventory'], 'orb-1', spare_bag, attempt_id='void-2')
+        self.assertEqual(gone['destroyedInstanceIds'], sorted([spare_bag, spare_rope]))
+        for destroyed in (mirror, spare_bag, spare_rope):
+            self.assertNotIn(destroyed, ledger['inventory']['itemsByInstanceId'])
+
+        # One receipt space: every machine's attempt IDs are unique across
+        # the item ledger and the sphere field, and the session's own
+        # invariants — the gapless entry counter and the allowlisted player
+        # view — survive every write above.
+        item_ids = list(ledger['inventory'].get('resolvedItemUses', {}))
+        field_ids = list(field.get('resolvedSphereUses', {}))
+        self.assertEqual(len(item_ids + field_ids), len(set(item_ids + field_ids)))
+        self.assertEqual(set(item_ids) & set(field_ids), set())
+        entry_ids = sorted(record['entryId'] for group in
+                           (ledger['timePassage'], ledger['encounters'], ledger['activations'],
+                            ledger['identifications'], ledger['reveals'], ledger['purchases'],
+                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                           for record in group)
+        self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
+        view = player_campaign_view(CORE, ledger, 'hero')
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+        rows = {r['instanceId']: r for r in view['inventory']}
+        self.assertEqual(rows[necklace]['name'], 'Plain necklace')
+        self.assertNotIn('itemId', rows[necklace])
 
 
 if __name__ == '__main__':

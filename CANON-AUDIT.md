@@ -4492,3 +4492,40 @@ the five shared substrate seams (one ledger, one clock, one effects pipeline, on
 ledger, one equipment truth), five execution stages with acceptance criteria, and the
 cross-machine interactions explicitly to pin. Nothing executes until the owner says go;
 the plan itself lands as this slice's companion document.
+
+## Integration stages 1–2 executed: the acquisition-to-sheet spine and the storage & custody cluster (2026-12-06)
+
+The owner lifted the hold ("let's go!"), and the pass executes stage by stage per
+[`INTEGRATION-PASS.md`](INTEGRATION-PASS.md). Stage 1 extends `tools/test_session_scenario.py`
+with the acquisition-to-sheet spine: one ledger, one clock, and one inventory state flowing
+through grant/identify, equip, the command-word ram pool, the spell-storing store machine,
+and the elemental-command air ring's day and rolling-week cadences, with a typed air-walk
+effect landing on the derived sheet and expiring on the same clock; the gapless entry
+counter and the allowlisted player view survive every machine write, and `resolvedItemUses`
+attempt IDs stay globally unique across the three machines. A recorded finding: magic items
+carry no `priceCp` on `itemsById` (their prices live in the market tables, while
+`purchase_items` prices via `purchaseRules.priceField`), so the spine acquires magic items
+through the DM grant flow; mundane purchases stay covered by the scenario's existing
+economy act.
+
+Stage 2 composes the storage & custody cluster on the same ledger: container nesting and
+accumulated content weight, the typed-container placement of mundane gear versus the
+custody machinery's container destinations, retrieval naming the retriever, the checkout
+loan with its campaign-clock deadline (the clock stops at the due time, `overdue_loans`
+sees it, check-in cancels the deadline and restores custody with nested contents riding
+along), the leave-behind preview with its contents confirmation, the bag/hole rupture pair
+(the gate outcome destroys both containers and everything nested in them), the
+marble-elephant month window (possession, four uses per fixed 30-day month, the boundary
+aging every recorded use out), the necklace of strangulation's don-trap, and sphere
+contact — `annihilate_item` now destroys the whole subtree (the container family's rupture
+precedent; the loaded bag's contents go with it, never a dangling custody reference),
+while the transcribed sphere prose names no container interaction, so no planar-rift
+consequence is composed and none is invented.
+
+Two seams recorded rather than invented (both conservative capacity gates, not defects):
+figurines of wondrous power and all four typed don-trap items carry no stated weight in
+the source, so no typed container accepts them (even the limit-free hole — the incoming
+weight itself cannot be computed) and the summon machine refuses an item stored at a world
+location as out of possession; the month window is pinned on the carried figurine and the
+don-trap composes from a custody handoff. Suite 2101 OK (the sphere machine test pins the
+subtree destruction at machine level). All --checks 0.

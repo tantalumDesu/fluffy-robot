@@ -1569,3 +1569,21 @@ resist energy rides the prose's item equivalence as an activation-gated grant. T
 companion piece: INTEGRATION-PASS.md, the high-priority all-machines integration pass
 PLANNED and held for execution per the owner's ruling. UNTYPED 96 → 92 (rings 0).
 Suite 2098 OK. All --checks 0.
+
+## Integration stages 1–2 land (2026-12-06)
+
+Execution begins on the all-machines integration pass per the owner's go: stage 1 lands the
+acquisition-to-sheet spine in `tools/test_session_scenario.py` (one ledger, one clock, one
+inventory state through grant/identify, equip, the command-word ram, the spell-storing
+store, and the elemental-command air ring's day and rolling-week cadences, with a typed
+air-walk effect consumed by the derived sheet and expiring on the same clock; attempt-ID
+uniqueness, the gapless entry counter, and the player-view allowlist pinned across all of
+it), and stage 2 composes the storage & custody cluster (container nesting, the checkout
+loan's clock deadline and check-in, the leave-behind, the bag/hole gate rupture, the
+marble-elephant month window across the fixed month boundary, the necklace of
+strangulation's don-trap, and sphere contact — `annihilate_item` fixed to destroy a
+container's contents with it per the rupture precedent, while the prose's larger planar
+rift is recorded as caller-adjudicated and composed by no machine). Recorded seams: no
+stated weight on figurines or the typed don-trap items keeps them out of every typed
+container, and a camp-stored summon refuses as out of possession — conservative gates kept,
+not relaxed. UNTYPED-ENTRIES.md unchanged by the pass. Suite 2101 OK. All --checks 0.
