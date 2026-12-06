@@ -23,12 +23,14 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 96 entries (wondrous 79, rings 4,
-   artifacts 13 — the rods, spell-storing, scabbard, and crystal-ball needs are all typed
-   through the 2026-12-06 machines), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); the only recorded design need left in the
-   tail is the four elemental-command rings' composition (their per-element power sets);
-   the 6-ft-by-9-ft
+   machines. The remaining reference-only item tail is 92 entries (wondrous 79, artifacts
+   13 — every item family's recorded design need is now typed through the 2026-12-06
+   machines, the rings family included), tracked with canon text in
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
+   what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft
+   carpet — a known mistake for this edition, per the owner's ruling — the
+   caller-gated bracers, the flask and unguent consumption questions, the petrification
+   gaze, and the artifacts' deliberate profiles). Spell and feat
    carpet is flagged broken (2026-12-06: a known mistake for this edition — no
    capacity/speed row is awaited). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
@@ -544,8 +546,20 @@ exception or policy change requires a new decision.
   hours, a failed save puts a one-per-target sensor on the target for 10 minutes, and the
   variant powers (see invisibility; detect thoughts DC 13; telepathy with its once-per-day
   suggestion DC 14; true seeing) work through the ball on the target viewed while a sensor
-  is live, resolving caller-side as recorded payloads.
-  96 entries stay reference-only with recorded
+  is live, resolving caller-side as recorded payloads. The four elemental-command rings
+  type on the activation machine (`tools/elemental_command.py`): the masquerade ("appears
+  to be a ring of feather falling / meld into stone / major ring of energy resistance
+  (fire) / water walking") gates everything until the confirmed special condition, the
+  air ring's per-wearer reactivation rule applies to all four, the common properties (the
+  5-ft elemental exclusion with the charm trade-off, the planar attacker −1/+2/+4 and DR
+  bypass, the conversation attitudes, the −2 opposite-element save penalty) are profile
+  payload, the 22 per-element powers cast their typed spells at CL 15th on
+  unlimited/daily/rolling-week cadences (wearer-targeted powers land on the sheet —
+  stoneskin, feather fall, resist energy pinned to electricity, air walk, meld into
+  stone), the fire ring's resist energy rides the item equivalence as an activation-gated
+  grant, and the charm trade-off costs the absolute protection permanently on a failed
+  save.
+  92 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4435,3 +4449,46 @@ gate, and the suggestion's daily budget. The reference-only tail drops to 96 ent
 (wondrous 79, rings 4, artifacts 13); its only recorded design need left is the four
 elemental-command rings' composition. UNTYPED-ENTRIES.md regenerated: 101 → 96
 (wondrous 84 → 79). Suite 2080 OK.
+
+## The four elemental-command rings type; the ring family closes (2026-12-06)
+
+The tail's last recorded design need resolves as the activation machine
+(`tools/elemental_command.py`, 18 tests) — all four elemental-command rings type, and the
+rings family is fully typed (35 of 35). The rings ride `elementalCommandProfile`s stamped
+with verbatim prose guards: the masquerade rows (the ring "appears to be a ring of feather
+falling / meld into stone / major ring of energy resistance (fire) / water walking" until
+"fully activated (by meeting a special condition...)"), the common properties (elementals
+of the attuned plane "can't attack the wearer, or even approach within 5 feet"; the charm
+trade-off "as charm monster, Will DC 17 negates" with absolute protection lost
+permanently on a failed save; the planar attackers' −1 attacks, the wearer's +2 resistance
+saves and +4 morale attacks, weapons bypassing their damage reduction; the conversation
+attitudes; the −2 opposite-element save-penalty table), and the six-per-ring power rows.
+`activate_ring` binds the activation to the confirmed condition and the wearer (the air
+ring's verbatim per-wearer reactivation rule applies to all four); `attempt_charm`
+foregoes the protection for one attempt, losing it permanently on a failure;
+`cast_power` casts the per-element powers as typed spell equivalences at the rings' CL
+15th ("Strong conjuration; CL 15th") through the shared `apply_spell` path —
+unlimited, daily, and rolling-seven-day-week cadences per the prose rows, the air ring's
+resist energy pinned to electricity, and wearer-targeted powers (stoneskin, feather fall,
+air walk, meld into stone) landing on the sheet as consumable active effects (pinned: the
+air-walk effect feeds the sheet's aerial modes). The fire ring's resist energy rides the
+prose's item equivalence ("as a major ring of energy resistance (fire)") as an
+activation-gated energy-resistance grant. The caller applies the common-property
+payload — elementals are world state and no sheet row consumes the conditional bonuses.
+Pinned by the profile stamps (all 24 element spells verified typed), the masquerade and
+reactivation gates, the cadence budgets and their day/week boundaries, the fixed energy
+type, the charm trade-off both ways, and the sheet consumption. The reference-only tail
+drops to 92 entries (wondrous 79, artifacts 13) with no open design need left. UNTYPED-
+ENTRIES.md regenerated: 96 → 92 (rings 4 → 0). Suite 2098 OK.
+
+## Integration pass planned (2026-12-06, high priority — not executed)
+
+Per the owner's ruling, the all-machines integration pass is planned as
+[`INTEGRATION-PASS.md`](INTEGRATION-PASS.md) and held for execution: the machine inventory
+(custody, containers, command words, timed powers, spell trigger/UMD, consumables,
+delayed activation, scrolls, summons, cursed/intelligent/artifact machines, crafting,
+beads, spell storing, blade relations, scrying, elemental command, the mount relation),
+the five shared substrate seams (one ledger, one clock, one effects pipeline, one receipt
+ledger, one equipment truth), five execution stages with acceptance criteria, and the
+cross-machine interactions explicitly to pin. Nothing executes until the owner says go;
+the plan itself lands as this slice's companion document.

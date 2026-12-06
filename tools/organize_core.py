@@ -2027,7 +2027,8 @@ def build(old):
     link_metamagic_rods(accessory_tables, items, lines, source, slug, groups["magic"]["metamagicByFeatId"])
     link_reference_accessories(accessory_tables, items, lines, source, slug)
     link_ring_powers(items, lines, source,
-                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
+                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')],
+                      effects=groups["effects"]["spellEffectsBySpellId"])
     link_rod_powers(items, lines, source)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']

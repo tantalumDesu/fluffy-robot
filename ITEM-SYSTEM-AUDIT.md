@@ -139,9 +139,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 96 stay reference-only across the remaining
-   families (wondrous 79, rings 4, artifacts 13 — the rods, spell-storing, scabbard, and
-   crystal-ball needs are fully typed).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 92 stay reference-only across the remaining
+   families (wondrous 79, artifacts 13 — every family's recorded design need is typed,
+   the rings family fully closed).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -162,8 +162,10 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    action per the ruling); the same day's store/expend machine typed the three
    spell-storing rings and the vibrant purple prism (`tools/spell_storing.py`), the
    scabbard's cross-item blade relation landed (`tools/blade_relations.py` — the 3/day
-   keen-edge cast pins the blade's item instance for the sheet resolver), and the five
-   crystal balls typed on the scrying sensor machine (`tools/crystal_ball.py`); the summon machines
+   keen-edge cast pins the blade's item instance for the sheet resolver), the five
+   crystal balls typed on the scrying sensor machine (`tools/crystal_ball.py`), and the
+   four elemental-command rings closed the rings family on the activation machine
+   (`tools/elemental_command.py`); the summon machines
    (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
    joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
    bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
@@ -189,9 +191,10 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `tools/crystal_ball.py`), and eyes of petrification (untyped petrification
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
-   last per-family design in the tail: the four elemental-command rings' composition (the
-   scrying sensor machine landed 2026-12-06 for the crystal balls; the store/expend machine
-   and the scabbard's blade relation landed the same day). The 6-ft-by-9-ft carpet is
+   rings family closed with the four elemental-command rings on the activation machine
+   (`tools/elemental_command.py`, 2026-12-06 — the scrying sensor, store/expend, and blade
+   relation machines landed the same day). No open design need remains in the tail. The
+   6-ft-by-9-ft carpet is
    flagged broken
    (2026-12-06: a known mistake
    for this edition — the market row carries no capacity/speed row and none is awaited;

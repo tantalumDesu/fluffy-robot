@@ -407,7 +407,7 @@ def wondrous_catalog(lines, source, slug, coins):
                 tiersById=tier_index, priceConflicts=conflicts, resolution='reference-only')
 
 
-def link_ring_powers(items, lines, source, ring_slots):
+def link_ring_powers(items, lines, source, ring_slots, effects=None):
     """Type the ring powers the engine vocabulary supports (audit gap 5).
 
     POTIONS RINGS AND RODS.txt's ring activation paragraph states the family
@@ -880,6 +880,184 @@ def link_ring_powers(items, lines, source, ring_slots):
             impartsStoredNames=True,
             inherits='magic:rings:spell-storing-minor')
         item['source'] = source(file, line=line)
+
+    # ---- the four elemental-command rings: the activation machine ----
+    # (tools/elemental_command.py) Common properties ride the profile (the
+    # 5-ft elemental exclusion with the charm trade-off, the planar attacker
+    # penalties, the DR bypass, the conversation attitudes, the −2
+    # opposite-element save penalty); the per-element powers are typed spell
+    # equivalences cast at the rings' CL 15th on unlimited/daily/rolling-
+    # week cadences, gated on the confirmed activation condition (the ring
+    # masquerades as its lesser cousin until activated, and re-activation is
+    # required per new wearer); the fire ring's resist energy rides the item
+    # equivalence ("as a major ring of energy resistance (fire)") as an
+    # activation-gated payload grant.
+    line, prose = entry('Elemental Command', span=60)
+    for phrase in ('until fully activated (by meeting a special condition',
+                   'can’t attack the wearer, or even approach within 5 feet of him',
+                   'attempt to charm the elemental (as charm monster, Will DC 17 negates)',
+                   'absolute protection is lost and no further attempt at charming can '
+                   'be made',
+                   'take a –1 penalty on their attack rolls',
+                   '+2 resistance bonus',
+                   '+4 morale bonus on all attack rolls',
+                   'bypasses the damage reduction of such creatures',
+                   'takes a saving throw penalty as follows',
+                   'Air\t–2 against earth-based effects',
+                   'Earth\t–2 against air- or electricity-based effects',
+                   'Fire\t–2 against water- or cold-based effects',
+                   'Water\t–2 against fire-based effects'):
+        if phrase not in prose:
+            raise ValueError(f'elemental command source changed: missing {phrase!r}')
+    common = dict(
+        protection=dict(elementalsOfAttunedPlane='cannot attack the wearer or approach '
+                        'within 5 feet', foregoToCharm=True),
+        planarAttackers=dict(attackRollPenalty=-1,
+                             wearerSaveBonus=dict(amount=2, bonusType='resistance',
+                                                  applies='saving throws from the '
+                                                          'extraplanar creature’s attacks'),
+                             wearerAttackBonus=dict(amount=4, bonusType='morale',
+                                                    applies='attack rolls against such '
+                                                            'creatures'),
+                             weaponsBypassDamageReduction=True,
+                             regardlessOfWeaponQualities=True),
+        conversation=dict(recognition='the creatures recognize the ring',
+                          similarAlignments='healthy respect for the wearer',
+                          opposedAlignments='fear the wearer if he is strong; hate and '
+                                            'desire to slay him if he is weak'))
+    elements = {
+        'air': dict(
+            key='magic:rings:elemental-command-air',
+            masquerade='ring of feather falling',
+            savePenalty=dict(amount=-2, against='earth-based effects'),
+            masqueradeRow='The ring appears to be a ring of feather falling until a '
+                          'certain condition is met to activate its full potential',
+            powers=(
+                ('feather-fall', 'Feather fall (unlimited use, wearer only)',
+                 'feather-fall', dict(kind='unlimited'), True, None),
+                ('resist-energy', 'Resist energy (electricity) (unlimited use, wearer '
+                 'only)', 'resist-energy', dict(kind='unlimited'), True, 'electricity'),
+                ('gust-of-wind', 'Gust of wind (twice per day)', 'gust-of-wind',
+                 dict(kind='per-day', amount=2), False, None),
+                ('wind-wall', 'Wind wall (unlimited use)', 'wind-wall',
+                 dict(kind='unlimited'), False, None),
+                ('air-walk', 'Air walk (once per day, wearer only)', 'air-walk',
+                 dict(kind='per-day', amount=1), True, None),
+                ('chain-lightning', 'Chain lightning (once per week)', 'chain-lightning',
+                 dict(kind='per-week', amount=1), False, None)),
+            tailPhrases=('Feather fall (unlimited use, wearer only)',
+                         'Chain lightning (once per week)')),
+        'earth': dict(
+            key='magic:rings:elemental-command-earth',
+            masquerade='ring of meld into stone',
+            savePenalty=dict(amount=-2, against='air- or electricity-based effects'),
+            masqueradeRow='The ring appears to be a ring of meld into stone until the '
+                          'established condition is met',
+            powers=(
+                ('meld-into-stone', 'Meld into stone (unlimited use, wearer only)',
+                 'meld-into-stone', dict(kind='unlimited'), True, None),
+                ('soften-earth-and-stone', 'Soften earth or stone (unlimited use)',
+                 'soften-earth-and-stone', dict(kind='unlimited'), False, None),
+                ('stone-shape', 'Stone shape (twice per day)', 'stone-shape',
+                 dict(kind='per-day', amount=2), False, None),
+                ('stoneskin', 'Stoneskin (once per week, wearer only)', 'stoneskin',
+                 dict(kind='per-week', amount=1), True, None),
+                ('passwall', 'Passwall (twice per week)', 'passwall',
+                 dict(kind='per-week', amount=2), False, None),
+                ('wall-of-stone', 'Wall of stone (once per day)', 'wall-of-stone',
+                 dict(kind='per-day', amount=1), False, None)),
+            tailPhrases=('Meld into stone (unlimited use, wearer only)',
+                         'Wall of stone (once per day)')),
+        'fire': dict(
+            key='magic:rings:elemental-command-fire',
+            masquerade='major ring of energy resistance (fire)',
+            savePenalty=dict(amount=-2, against='water- or cold-based effects'),
+            masqueradeRow='The ring appears to be a major ring of energy resistance '
+                          '(fire) until the established condition is met',
+            powers=(
+                ('burning-hands', 'Burning hands (unlimited use)', 'burning-hands',
+                 dict(kind='unlimited'), False, None),
+                ('flaming-sphere', 'Flaming sphere (twice per day)', 'flaming-sphere',
+                 dict(kind='per-day', amount=2), False, None),
+                ('pyrotechnics', 'Pyrotechnics (twice per day)', 'pyrotechnics',
+                 dict(kind='per-day', amount=2), False, None),
+                ('wall-of-fire', 'Wall of fire (once per day)', 'wall-of-fire',
+                 dict(kind='per-day', amount=1), False, None),
+                ('flame-strike', 'Flame strike (twice per week)', 'flame-strike',
+                 dict(kind='per-week', amount=2), False, None)),
+            tailPhrases=('Resist energy (fire) (as a major ring of energy resistance '
+                         '[fire])',
+                         'Flame strike (twice per week)')),
+        'water': dict(
+            key='magic:rings:elemental-command-water',
+            masquerade='ring of water walking',
+            savePenalty=dict(amount=-2, against='fire-based effects'),
+            masqueradeRow='The ring appears to be a ring of water walking until the '
+                          'established condition is met',
+            powers=(
+                ('water-walk', 'Water walk (unlimited use)', 'water-walk',
+                 dict(kind='unlimited'), False, None),
+                ('create-water', 'Create water (unlimited use)', 'create-water',
+                 dict(kind='unlimited'), False, None),
+                ('water-breathing', 'Water breathing (unlimited use)', 'water-breathing',
+                 dict(kind='unlimited'), False, None),
+                ('wall-of-ice', 'Wall of ice (once per day)', 'wall-of-ice',
+                 dict(kind='per-day', amount=1), False, None),
+                ('ice-storm', 'Ice storm (twice per week)', 'ice-storm',
+                 dict(kind='per-week', amount=2), False, None),
+                ('control-water', 'Control water (twice per week)', 'control-water',
+                 dict(kind='per-week', amount=2), False, None)),
+            tailPhrases=('Water walk (unlimited use)',
+                         'Control water (twice per week)')),
+    }
+    for element, spec in elements.items():
+        item = items[spec['key']]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Ring already typed: {spec["key"]}')
+        for phrase in spec['tailPhrases']:
+            if phrase not in prose:
+                raise ValueError(f'{spec["key"]} source changed: missing {phrase!r}')
+        if spec['masqueradeRow'] not in prose:
+            raise ValueError(f'{spec["key"]} source changed: masquerade missing')
+        powers_by_id = {}
+        for power_id, row_text, spell_id, cadence, wearer_only, energy_type in spec['powers']:
+            if row_text not in prose:
+                raise ValueError(f'{spec["key"]} source changed: missing {row_text!r}')
+            if effects is not None and spell_id not in effects:
+                raise ValueError(f'{spec["key"]} power has no typed effects: {spell_id}')
+            row = dict(spellId=spell_id, cadence=cadence, wearerOnly=wearer_only,
+                       rowText=row_text)
+            if energy_type:
+                row['fixedEnergyType'] = energy_type
+            powers_by_id[power_id] = row
+        profile = dict(
+            element=element, casterLevel=15,
+            activationCondition='a special condition, such as single-handedly slaying an '
+                                'elemental of the appropriate type or exposure to a sacred '
+                                'material of the appropriate element (caller-adjudicated '
+                                'per ring)',
+            masqueradeAs=spec['masquerade'], masqueradeRow=spec['masqueradeRow'],
+            reactivationPerNewWearer=True,
+            charm=dict(spellId='charm-monster', will=dict(dc=17, mode='negates'),
+                       foregoesProtection=True, onFailure='absolute protection is lost '
+                       'and no further attempt at charming can be made'),
+            savePenalty=spec['savePenalty'], common=common,
+            variantPowersById=powers_by_id,
+            source=source(file, line=line))
+        item['elementalCommandProfile'] = profile
+        item['resolution'] = 'supported-workflow'
+        item['allowedSlotIds'] = list(ring_slots)
+        item['weightLb'] = 0
+        item['source'] = source(file, line=line)
+        if element == 'fire':
+            item.setdefault('itemGrants', []).append(dict(
+                scope='worn', activationGated=True,
+                modifier=dict(operation='energy-resistance', amount=20,
+                              energyTypes=['fire'],
+                              energyTypeChosenByCreator=False,
+                              equivalence='as a major ring of energy resistance (fire) — '
+                                          'applies while the ring is fully activated',
+                              id='magic:rings:elemental-command-fire:resistance')))
 
 
 def link_rod_powers(items, lines, source):

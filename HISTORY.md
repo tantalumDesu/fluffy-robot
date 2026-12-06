@@ -1552,3 +1552,20 @@ the telepathy ball's once-per-day suggestion DC 14; true seeing) — recorded pa
 caller adjudicates (targets are world state). UNTYPED 101 → 96 (wondrous 79, rings 4,
 artifacts 13); the tail's only recorded design need left is the four elemental-command
 rings' composition. Suite 2080 OK. All --checks 0.
+
+## The four elemental-command rings type; the ring family closes (2026-12-06)
+
+The tail's last recorded design need resolves: all four elemental-command rings type on
+the activation machine (tools/elemental_command.py, 18 tests), closing the rings family at
+35 of 35. The rings ride elementalCommandProfiles with verbatim prose guards (masquerade
+rows, the common 5-ft exclusion + charm trade-off + planar-attacker bonuses + DR bypass +
+conversation attitudes + the -2 opposite-element save-penalty table). activate_ring binds
+activation to the confirmed condition and the wearer (per-wearer reactivation);
+attempt_charm loses the absolute protection permanently on a failed charm;
+cast_power casts the 22 per-element powers as typed spell equivalences at CL 15th on
+unlimited/daily/rolling-week cadences (air resist energy pinned to electricity;
+wearer-targeted powers land on the sheet as consumable active effects). The fire ring's
+resist energy rides the prose's item equivalence as an activation-gated grant. The
+companion piece: INTEGRATION-PASS.md, the high-priority all-machines integration pass
+PLANNED and held for execution per the owner's ruling. UNTYPED 96 → 92 (rings 0).
+Suite 2098 OK. All --checks 0.

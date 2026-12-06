@@ -934,48 +934,6 @@ _Note: consumption count unstated in prose — not invented (audit)._
 > world the well touches can come through the opening just as easily as from the initiating place.
 > (It is a two-way portal.)
 
-## Rings (4)
-
-### Elemental command (air)
-
-`magic:rings:elemental-command-air` — POTIONS RINGS AND RODS.txt line 72.
-
-> Elemental Command: All four kinds of elemental command rings are very powerful. Each appears to be
-> nothing more than a lesser magic ring until fully activated (by meeting a special condition, such
-> as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material
-> of the appropriate element), but each has certain other powers as well as the following common
-> properties.
-
-### Elemental command (earth)
-
-`magic:rings:elemental-command-earth` — POTIONS RINGS AND RODS.txt line 72.
-
-> Elemental Command: All four kinds of elemental command rings are very powerful. Each appears to be
-> nothing more than a lesser magic ring until fully activated (by meeting a special condition, such
-> as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material
-> of the appropriate element), but each has certain other powers as well as the following common
-> properties.
-
-### Elemental command (fire)
-
-`magic:rings:elemental-command-fire` — POTIONS RINGS AND RODS.txt line 72.
-
-> Elemental Command: All four kinds of elemental command rings are very powerful. Each appears to be
-> nothing more than a lesser magic ring until fully activated (by meeting a special condition, such
-> as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material
-> of the appropriate element), but each has certain other powers as well as the following common
-> properties.
-
-### Elemental command (water)
-
-`magic:rings:elemental-command-water` — POTIONS RINGS AND RODS.txt line 72.
-
-> Elemental Command: All four kinds of elemental command rings are very powerful. Each appears to be
-> nothing more than a lesser magic ring until fully activated (by meeting a special condition, such
-> as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material
-> of the appropriate element), but each has certain other powers as well as the following common
-> properties.
-
 ## Artifacts (13)
 
 _Note: artifacts enter campaigns only by deliberate choice — the source explicitly omits a

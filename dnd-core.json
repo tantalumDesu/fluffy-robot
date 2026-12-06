@@ -284526,7 +284526,116 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 72
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "elementalCommandProfile": {
+          "element": "air",
+          "casterLevel": 15,
+          "activationCondition": "a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element (caller-adjudicated per ring)",
+          "masqueradeAs": "ring of feather falling",
+          "masqueradeRow": "The ring appears to be a ring of feather falling until a certain condition is met to activate its full potential",
+          "reactivationPerNewWearer": true,
+          "charm": {
+            "spellId": "charm-monster",
+            "will": {
+              "dc": 17,
+              "mode": "negates"
+            },
+            "foregoesProtection": true,
+            "onFailure": "absolute protection is lost and no further attempt at charming can be made"
+          },
+          "savePenalty": {
+            "amount": -2,
+            "against": "earth-based effects"
+          },
+          "common": {
+            "protection": {
+              "elementalsOfAttunedPlane": "cannot attack the wearer or approach within 5 feet",
+              "foregoToCharm": true
+            },
+            "planarAttackers": {
+              "attackRollPenalty": -1,
+              "wearerSaveBonus": {
+                "amount": 2,
+                "bonusType": "resistance",
+                "applies": "saving throws from the extraplanar creature’s attacks"
+              },
+              "wearerAttackBonus": {
+                "amount": 4,
+                "bonusType": "morale",
+                "applies": "attack rolls against such creatures"
+              },
+              "weaponsBypassDamageReduction": true,
+              "regardlessOfWeaponQualities": true
+            },
+            "conversation": {
+              "recognition": "the creatures recognize the ring",
+              "similarAlignments": "healthy respect for the wearer",
+              "opposedAlignments": "fear the wearer if he is strong; hate and desire to slay him if he is weak"
+            }
+          },
+          "variantPowersById": {
+            "feather-fall": {
+              "spellId": "feather-fall",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": true,
+              "rowText": "Feather fall (unlimited use, wearer only)"
+            },
+            "resist-energy": {
+              "spellId": "resist-energy",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": true,
+              "rowText": "Resist energy (electricity) (unlimited use, wearer only)",
+              "fixedEnergyType": "electricity"
+            },
+            "gust-of-wind": {
+              "spellId": "gust-of-wind",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Gust of wind (twice per day)"
+            },
+            "wind-wall": {
+              "spellId": "wind-wall",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Wind wall (unlimited use)"
+            },
+            "air-walk": {
+              "spellId": "air-walk",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 1
+              },
+              "wearerOnly": true,
+              "rowText": "Air walk (once per day, wearer only)"
+            },
+            "chain-lightning": {
+              "spellId": "chain-lightning",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 1
+              },
+              "wearerOnly": false,
+              "rowText": "Chain lightning (once per week)"
+            }
+          },
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 72
+          }
+        },
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ]
       },
       "magic:rings:elemental-command-earth": {
         "id": "magic:rings:elemental-command-earth",
@@ -284537,7 +284646,116 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 72
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "elementalCommandProfile": {
+          "element": "earth",
+          "casterLevel": 15,
+          "activationCondition": "a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element (caller-adjudicated per ring)",
+          "masqueradeAs": "ring of meld into stone",
+          "masqueradeRow": "The ring appears to be a ring of meld into stone until the established condition is met",
+          "reactivationPerNewWearer": true,
+          "charm": {
+            "spellId": "charm-monster",
+            "will": {
+              "dc": 17,
+              "mode": "negates"
+            },
+            "foregoesProtection": true,
+            "onFailure": "absolute protection is lost and no further attempt at charming can be made"
+          },
+          "savePenalty": {
+            "amount": -2,
+            "against": "air- or electricity-based effects"
+          },
+          "common": {
+            "protection": {
+              "elementalsOfAttunedPlane": "cannot attack the wearer or approach within 5 feet",
+              "foregoToCharm": true
+            },
+            "planarAttackers": {
+              "attackRollPenalty": -1,
+              "wearerSaveBonus": {
+                "amount": 2,
+                "bonusType": "resistance",
+                "applies": "saving throws from the extraplanar creature’s attacks"
+              },
+              "wearerAttackBonus": {
+                "amount": 4,
+                "bonusType": "morale",
+                "applies": "attack rolls against such creatures"
+              },
+              "weaponsBypassDamageReduction": true,
+              "regardlessOfWeaponQualities": true
+            },
+            "conversation": {
+              "recognition": "the creatures recognize the ring",
+              "similarAlignments": "healthy respect for the wearer",
+              "opposedAlignments": "fear the wearer if he is strong; hate and desire to slay him if he is weak"
+            }
+          },
+          "variantPowersById": {
+            "meld-into-stone": {
+              "spellId": "meld-into-stone",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": true,
+              "rowText": "Meld into stone (unlimited use, wearer only)"
+            },
+            "soften-earth-and-stone": {
+              "spellId": "soften-earth-and-stone",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Soften earth or stone (unlimited use)"
+            },
+            "stone-shape": {
+              "spellId": "stone-shape",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Stone shape (twice per day)"
+            },
+            "stoneskin": {
+              "spellId": "stoneskin",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 1
+              },
+              "wearerOnly": true,
+              "rowText": "Stoneskin (once per week, wearer only)"
+            },
+            "passwall": {
+              "spellId": "passwall",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Passwall (twice per week)"
+            },
+            "wall-of-stone": {
+              "spellId": "wall-of-stone",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 1
+              },
+              "wearerOnly": false,
+              "rowText": "Wall of stone (once per day)"
+            }
+          },
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 72
+          }
+        },
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ]
       },
       "magic:rings:elemental-command-fire": {
         "id": "magic:rings:elemental-command-fire",
@@ -284548,7 +284766,124 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 72
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "elementalCommandProfile": {
+          "element": "fire",
+          "casterLevel": 15,
+          "activationCondition": "a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element (caller-adjudicated per ring)",
+          "masqueradeAs": "major ring of energy resistance (fire)",
+          "masqueradeRow": "The ring appears to be a major ring of energy resistance (fire) until the established condition is met",
+          "reactivationPerNewWearer": true,
+          "charm": {
+            "spellId": "charm-monster",
+            "will": {
+              "dc": 17,
+              "mode": "negates"
+            },
+            "foregoesProtection": true,
+            "onFailure": "absolute protection is lost and no further attempt at charming can be made"
+          },
+          "savePenalty": {
+            "amount": -2,
+            "against": "water- or cold-based effects"
+          },
+          "common": {
+            "protection": {
+              "elementalsOfAttunedPlane": "cannot attack the wearer or approach within 5 feet",
+              "foregoToCharm": true
+            },
+            "planarAttackers": {
+              "attackRollPenalty": -1,
+              "wearerSaveBonus": {
+                "amount": 2,
+                "bonusType": "resistance",
+                "applies": "saving throws from the extraplanar creature’s attacks"
+              },
+              "wearerAttackBonus": {
+                "amount": 4,
+                "bonusType": "morale",
+                "applies": "attack rolls against such creatures"
+              },
+              "weaponsBypassDamageReduction": true,
+              "regardlessOfWeaponQualities": true
+            },
+            "conversation": {
+              "recognition": "the creatures recognize the ring",
+              "similarAlignments": "healthy respect for the wearer",
+              "opposedAlignments": "fear the wearer if he is strong; hate and desire to slay him if he is weak"
+            }
+          },
+          "variantPowersById": {
+            "burning-hands": {
+              "spellId": "burning-hands",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Burning hands (unlimited use)"
+            },
+            "flaming-sphere": {
+              "spellId": "flaming-sphere",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Flaming sphere (twice per day)"
+            },
+            "pyrotechnics": {
+              "spellId": "pyrotechnics",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Pyrotechnics (twice per day)"
+            },
+            "wall-of-fire": {
+              "spellId": "wall-of-fire",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 1
+              },
+              "wearerOnly": false,
+              "rowText": "Wall of fire (once per day)"
+            },
+            "flame-strike": {
+              "spellId": "flame-strike",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Flame strike (twice per week)"
+            }
+          },
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 72
+          }
+        },
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "activationGated": true,
+            "modifier": {
+              "operation": "energy-resistance",
+              "amount": 20,
+              "energyTypes": [
+                "fire"
+              ],
+              "energyTypeChosenByCreator": false,
+              "equivalence": "as a major ring of energy resistance (fire) — applies while the ring is fully activated",
+              "id": "magic:rings:elemental-command-fire:resistance"
+            }
+          }
+        ]
       },
       "magic:rings:elemental-command-water": {
         "id": "magic:rings:elemental-command-water",
@@ -284559,7 +284894,115 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 72
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "elementalCommandProfile": {
+          "element": "water",
+          "casterLevel": 15,
+          "activationCondition": "a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element (caller-adjudicated per ring)",
+          "masqueradeAs": "ring of water walking",
+          "masqueradeRow": "The ring appears to be a ring of water walking until the established condition is met",
+          "reactivationPerNewWearer": true,
+          "charm": {
+            "spellId": "charm-monster",
+            "will": {
+              "dc": 17,
+              "mode": "negates"
+            },
+            "foregoesProtection": true,
+            "onFailure": "absolute protection is lost and no further attempt at charming can be made"
+          },
+          "savePenalty": {
+            "amount": -2,
+            "against": "fire-based effects"
+          },
+          "common": {
+            "protection": {
+              "elementalsOfAttunedPlane": "cannot attack the wearer or approach within 5 feet",
+              "foregoToCharm": true
+            },
+            "planarAttackers": {
+              "attackRollPenalty": -1,
+              "wearerSaveBonus": {
+                "amount": 2,
+                "bonusType": "resistance",
+                "applies": "saving throws from the extraplanar creature’s attacks"
+              },
+              "wearerAttackBonus": {
+                "amount": 4,
+                "bonusType": "morale",
+                "applies": "attack rolls against such creatures"
+              },
+              "weaponsBypassDamageReduction": true,
+              "regardlessOfWeaponQualities": true
+            },
+            "conversation": {
+              "recognition": "the creatures recognize the ring",
+              "similarAlignments": "healthy respect for the wearer",
+              "opposedAlignments": "fear the wearer if he is strong; hate and desire to slay him if he is weak"
+            }
+          },
+          "variantPowersById": {
+            "water-walk": {
+              "spellId": "water-walk",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Water walk (unlimited use)"
+            },
+            "create-water": {
+              "spellId": "create-water",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Create water (unlimited use)"
+            },
+            "water-breathing": {
+              "spellId": "water-breathing",
+              "cadence": {
+                "kind": "unlimited"
+              },
+              "wearerOnly": false,
+              "rowText": "Water breathing (unlimited use)"
+            },
+            "wall-of-ice": {
+              "spellId": "wall-of-ice",
+              "cadence": {
+                "kind": "per-day",
+                "amount": 1
+              },
+              "wearerOnly": false,
+              "rowText": "Wall of ice (once per day)"
+            },
+            "ice-storm": {
+              "spellId": "ice-storm",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Ice storm (twice per week)"
+            },
+            "control-water": {
+              "spellId": "control-water",
+              "cadence": {
+                "kind": "per-week",
+                "amount": 2
+              },
+              "wearerOnly": false,
+              "rowText": "Control water (twice per week)"
+            }
+          },
+          "source": {
+            "file": "POTIONS RINGS AND RODS.txt",
+            "line": 72
+          }
+        },
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ]
       },
       "magic:rings:spell-storing-major": {
         "id": "magic:rings:spell-storing-major",
@@ -464879,11 +465322,243 @@
         "corePath": "/inventory/itemsById/magic:rings:elemental-command-air",
         "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-air/source"
       },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile": {
+        "title": "Elemental command profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile",
+        "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/charm": {
+        "title": "Charm",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/charm"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/charm/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/charm/will"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/savePenalty": {
+        "title": "Save penalty",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/savePenalty"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common": {
+        "title": "Common",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/protection": {
+        "title": "Protection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/protection"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers": {
+        "title": "Planar attackers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers/wearerSaveBonus": {
+        "title": "Wearer save bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers/wearerSaveBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers/wearerAttackBonus": {
+        "title": "Wearer attack bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/planarAttackers/wearerAttackBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/conversation": {
+        "title": "Conversation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/common/conversation"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/feather-fall": {
+        "title": "Feather fall",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/feather-fall"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/feather-fall/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/feather-fall/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/resist-energy": {
+        "title": "Resist energy",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/resist-energy"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/resist-energy/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/resist-energy/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/gust-of-wind": {
+        "title": "Gust of wind",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/gust-of-wind"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/gust-of-wind/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/gust-of-wind/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/wind-wall": {
+        "title": "Wind wall",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/wind-wall"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/wind-wall/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/wind-wall/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/air-walk": {
+        "title": "Air walk",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/air-walk"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/air-walk/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/air-walk/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/chain-lightning": {
+        "title": "Chain lightning",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/chain-lightning"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/chain-lightning/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-air/elementalCommandProfile/variantPowersById/chain-lightning/cadence"
+      },
       "inventory.itemsById/magic:rings:elemental-command-earth": {
         "title": "Elemental command (earth)",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth",
         "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-earth/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile": {
+        "title": "Elemental command profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile",
+        "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/charm": {
+        "title": "Charm",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/charm"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/charm/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/charm/will"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/savePenalty": {
+        "title": "Save penalty",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/savePenalty"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common": {
+        "title": "Common",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/protection": {
+        "title": "Protection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/protection"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers": {
+        "title": "Planar attackers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers/wearerSaveBonus": {
+        "title": "Wearer save bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers/wearerSaveBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers/wearerAttackBonus": {
+        "title": "Wearer attack bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/planarAttackers/wearerAttackBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/conversation": {
+        "title": "Conversation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/common/conversation"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/meld-into-stone": {
+        "title": "Meld into stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/meld-into-stone"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/meld-into-stone/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/meld-into-stone/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/soften-earth-and-stone": {
+        "title": "Soften earth and stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/soften-earth-and-stone"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/soften-earth-and-stone/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/soften-earth-and-stone/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stone-shape": {
+        "title": "Stone shape",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stone-shape"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stone-shape/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stone-shape/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stoneskin": {
+        "title": "Stoneskin",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stoneskin"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stoneskin/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/stoneskin/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/passwall": {
+        "title": "Passwall",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/passwall"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/passwall/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/passwall/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/wall-of-stone": {
+        "title": "Wall of stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/wall-of-stone"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/wall-of-stone/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-earth/elementalCommandProfile/variantPowersById/wall-of-stone/cadence"
       },
       "inventory.itemsById/magic:rings:elemental-command-fire": {
         "title": "Elemental command (fire)",
@@ -464891,11 +465566,233 @@
         "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire",
         "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-fire/source"
       },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile": {
+        "title": "Elemental command profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile",
+        "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/charm": {
+        "title": "Charm",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/charm"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/charm/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/charm/will"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/savePenalty": {
+        "title": "Save penalty",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/savePenalty"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common": {
+        "title": "Common",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/protection": {
+        "title": "Protection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/protection"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers": {
+        "title": "Planar attackers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers/wearerSaveBonus": {
+        "title": "Wearer save bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers/wearerSaveBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers/wearerAttackBonus": {
+        "title": "Wearer attack bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/planarAttackers/wearerAttackBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/conversation": {
+        "title": "Conversation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/common/conversation"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/burning-hands": {
+        "title": "Burning hands",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/burning-hands"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/burning-hands/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/burning-hands/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flaming-sphere": {
+        "title": "Flaming sphere",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flaming-sphere"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flaming-sphere/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flaming-sphere/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/pyrotechnics": {
+        "title": "Pyrotechnics",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/pyrotechnics"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/pyrotechnics/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/pyrotechnics/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/wall-of-fire": {
+        "title": "Wall of fire",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/wall-of-fire"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/wall-of-fire/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/wall-of-fire/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flame-strike": {
+        "title": "Flame strike",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flame-strike"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flame-strike/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-fire/elementalCommandProfile/variantPowersById/flame-strike/cadence"
+      },
       "inventory.itemsById/magic:rings:elemental-command-water": {
         "title": "Elemental command (water)",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:elemental-command-water",
         "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-water/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile": {
+        "title": "Elemental command profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile",
+        "sourcePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/source"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/charm": {
+        "title": "Charm",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/charm"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/charm/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/charm/will"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/savePenalty": {
+        "title": "Save penalty",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/savePenalty"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common": {
+        "title": "Common",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/protection": {
+        "title": "Protection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/protection"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers": {
+        "title": "Planar attackers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers/wearerSaveBonus": {
+        "title": "Wearer save bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers/wearerSaveBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers/wearerAttackBonus": {
+        "title": "Wearer attack bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/planarAttackers/wearerAttackBonus"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/conversation": {
+        "title": "Conversation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/common/conversation"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-walk": {
+        "title": "Water walk",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-walk"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-walk/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-walk/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/create-water": {
+        "title": "Create water",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/create-water"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/create-water/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/create-water/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-breathing": {
+        "title": "Water breathing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-breathing"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-breathing/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/water-breathing/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/wall-of-ice": {
+        "title": "Wall of ice",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/wall-of-ice"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/wall-of-ice/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/wall-of-ice/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/ice-storm": {
+        "title": "Ice storm",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/ice-storm"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/ice-storm/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/ice-storm/cadence"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/control-water": {
+        "title": "Control water",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/control-water"
+      },
+      "inventory.itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/control-water/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:elemental-command-water/elementalCommandProfile/variantPowersById/control-water/cadence"
       },
       "inventory.itemsById/magic:rings:spell-storing-major": {
         "title": "Spell storing, major",
