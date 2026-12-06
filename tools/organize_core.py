@@ -54,6 +54,8 @@ if __package__:
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
     from .cursed_items import link_cursed_items
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
+    from .intelligent_items import catalog as intelligent_item_catalog
+    from .artifacts import catalog as artifact_catalog
     from .spellcasting import metamagic_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
@@ -103,6 +105,8 @@ else:
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
     from cursed_items import link_cursed_items
     from specific_cursed_items import catalog as specific_cursed_item_catalog
+    from intelligent_items import catalog as intelligent_item_catalog
+    from artifacts import catalog as artifact_catalog
     from spellcasting import metamagic_catalog
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
@@ -1971,6 +1975,14 @@ def build(old):
         if 'weightLb' in curse:
             items[item_id]['weightLb'] = curse['weightLb']
     link_cursed_items(items, lines, source)
+    intelligent_rules = intelligent_item_catalog(lines, source)
+    artifact_records = artifact_catalog(lines, source)
+    for key, artifact_record in artifact_records.items():
+        item_id = artifact_record['itemId']
+        if item_id not in items:
+            items[item_id] = dict(id=item_id, name=artifact_record['name'], kind='magic-accessory',
+                                  family='artifact', artifactId=key, tier=artifact_record['tier'],
+                                  source=artifact_record['source'], resolution='reference-only')
 
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)
@@ -2143,7 +2155,7 @@ def build(old):
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
-                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,

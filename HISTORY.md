@@ -1378,3 +1378,15 @@ rod of cancellation's mutual negation. Loot presents the named masquerade,
 else Unidentified item (tools/loot_visibility.py + campaign_ledger).
 tools/test_cursed_items.py 22 tests. Suite 1936 OK. UNTYPED 172 -> 142
 (cursed section gone). Untyped --check 0. Bake --check 0.
+## Intelligent items and artifacts (2026-12-05)
+
+User re-supplied INTELLIGENT & ARTIFACTS.txt (untracked by owner instruction, .gitignore
+entry added). tools/intelligent_items.py: the d% tables parse verbatim at bake time into
+inventory.intelligentItemRules; the machine scores ego from the parsed table, resolves
+generation rolls (count + duplicate checks), carries misalignment pickup levels (1/2/3 by
+ego band, starred-portion correspondence) and the Will-DC-equals-ego dominance contest.
+tools/artifacts.py: artifactsById with all 15 artifacts — 13 minted artifact:* items
+(reference-only profiles), sphere + talisman-of-the-sphere cross-referenced to their
+machines. tools/test_intelligent_items.py 13 tests, tools/test_artifacts.py 17 tests.
+Suite 1966 OK. UNTYPED 142 -> 155 (new Artifacts (13) section). Untyped --check 0.
+Bake --check 0.

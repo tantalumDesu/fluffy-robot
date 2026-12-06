@@ -184,3 +184,19 @@ magical items list proceeds on the typed-family recipe, with the reference-only 
 [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). The whole composition — ledger custody and the clock,
 crafting on granted days, activation transactions, the player boundary — is pinned end to end by
 `tools/test_session_scenario.py`.
+7. **Intelligent items and artifacts** — **rules and catalogue landed 2026-12-05; machines per
+   item.** `inventory.intelligentItemRules` transcribes the user-supplied INTELLIGENT &
+   ARTIFACTS source (deliberately not committed; the owner supplies it — `.gitignore` records
+   this): the alignment/capabilities/lesser/greater/purpose/dedicated d% tables parse from the
+   file at bake time, the prose rules are verbatim-guarded, and the machine
+   (`tools/intelligent_items.py`) scores ego from the parsed point table, resolves generation
+   rolls with count and duplicate-power checks, and carries the misalignment pickup levels
+   (1/2/3 by ego band, exact or starred-portion correspondence) and the dominance check
+   (Will DC = ego). `inventory.artifactsById` holds the fifteen artifacts; thirteen mint as
+   `artifact:*` items (reference-only profiles), while the sphere of annihilation and the
+   talisman of the sphere cross-reference their existing machines. Remaining machine work,
+   per artifact: the deck of many things (announce/draw/replacement state machine), staff of
+   the magi (charge economy + retributive strike), hammer of thunderbolts (belt/gauntlet
+   stacking), the book of infinite spells (page turning), the talismans' crack attacks, the
+   orbs' dominate/bestowal grants, and the intelligent-item dominance consequences (the
+   demands and harsher measures list stay prose — receipts name the facts).

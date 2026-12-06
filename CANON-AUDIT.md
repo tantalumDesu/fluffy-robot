@@ -4064,3 +4064,43 @@ prose masquerade when one is named, else Unidentified item (DM override
 still wins). UNTYPED-ENTRIES.md drops the specific-cursed section —
 172 reference-only entries become 142 (wondrous 108, rings 23, rods 11).
 tools/test_cursed_items.py 22 tests.
+
+## Intelligent items and artifacts typed (2026-12-05)
+
+The user re-supplied INTELLIGENT & ARTIFACTS.txt (kept out of the repository by owner
+instruction; `.gitignore` records it). The intelligent-item generation rules land as
+`inventory.intelligentItemRules` (`tools/intelligent_items.py`): the d% tables — nine
+alignment rows with the four starred nonneutral-portion rows, eight capability rows from
+"Two at 12, one at 10 / Empathy / one lesser power" through the d100 row of three greater
+powers — parse verbatim from the source at bake time, with the six communication
+footnotes; the lesser (22), greater (22, including the source's own 91 overlap recorded
+and resolved to the first range), purpose (11, ending in Choose one), and dedicated (17)
+power tables; and the eleven-attribute ego point table, from which the machine scores ego.
+The prose rules are guarded verbatim: only permanent items can be intelligent, constructs,
+owner's-turn activation, the pickup negative level that never results in actual level loss
+and cannot be overcome (including restoration), Common plus one language per Intelligence
+bonus, powers activating as the item's standard action, the special-purpose footnote, the
+Will save DC = ego dominance contest lasting one day or until a critical situation, the
+60-foot rivalry, and the never-totally-silenced clause.
+
+The machine: `ego_score` sums weights read from the parsed table; `resolve_generation`
+resolves the caller's d100 rolls (refusing wrong power counts against the capabilities row
+and duplicate powers — "roll again"); `misaligned_wielder_levels` grants one level, two
+for ego 20–29, three for ego 30+, only when exact correspondence fails or the item's row
+is unstarred (a starred row admits any character sharing the item's nonneutral portion);
+`dominance_check` sets the possessor or the item dominant.
+
+`inventory.artifactsById` holds all fifteen artifacts (`tools/artifacts.py`): ten minor
+(book of infinite spells with its four page-turn chances, the 22-card deck of many things
+with per-card effects verbatim and the fool/jester discard rule, hammer of thunderbolts
+with the belt/gauntlet full effect and the 90-foot stun, philosopher's stone with its
+24-hour quicksilver and oil of life, staff of the magi with its 6/10/3 charge lists, SR 23,
+absorption, and the 8/6/4 retributive strike bands, the pure-good/ultimate-evil talisman
+pair with 6 charges and the DC 19 crack save, the reluctant-wishes talisman with its DC 15
+Charisma touch and the loadstone masquerade) and five major (moaning diamond, orbs of
+dragonkind with the ten keyed powers and the gold orb's once-per-day borrowing, saint's
+mace, shadowstaff with its four powers, shield of the sun with the four negative levels for
+evil-or-chaotic wielders). Thirteen mint as `artifact:*` reference-only items; the sphere
+of annihilation and the talisman of the sphere point at their existing machines
+(supported-workflow). UNTYPED-ENTRIES.md grows an Artifacts section — 142 reference-only
+entries become 155. tools/test_intelligent_items.py + tools/test_artifacts.py 30 tests.

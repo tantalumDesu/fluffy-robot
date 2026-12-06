@@ -31,7 +31,14 @@ KIND_SECTIONS = [
     ('magic:rings:', 'Rings', None),
     ('magic:rods:', 'Rods', None),
     ('magic:cursed:', 'Specific cursed items', None),
+    ('artifact:', 'Artifacts', None),
 ]
+# Per-section stay reasons, summarised from ITEM-SYSTEM-AUDIT.md (section 5).
+SECTION_NOTES = {
+    'Artifacts': 'artifacts enter campaigns only by deliberate choice — the source explicitly '
+                 'omits a generation table; the profiles carry the prose facts and machines land '
+                 'per item (audit)',
+}
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
@@ -127,6 +134,8 @@ def build_document(core):
         if not group:
             continue
         out += [f'## {title} ({len(group)})', '']
+        if title in SECTION_NOTES:
+            out += _wrap(100)(f'_Note: {SECTION_NOTES[title]}._') + ['']
         families = defaultdict(list)
         for item_id, item in group.items():
             families[item.get('descriptionFamilyId') or 'other'].append((item_id, item))
