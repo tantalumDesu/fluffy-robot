@@ -4550,3 +4550,24 @@ from three different delivery machines — the ring's cast-out, the staff's dela
 use, and the wand's spell-trigger use (Bull's Strength's +4 enhancement and Enlarge
 Person's +2 size adjustment compose to 18 Strength and a large size on one sheet; Bear's
 Endurance's +4 lands on the UMD user's sheet). Suite 2102 OK. All --checks 0.
+
+## Integration stage 4 executed: the hostile-item cluster (2026-12-06)
+
+The fourth stage composes the hostile machines on the same ledger, clock, and receipt
+space: an intelligent item's ego and dominance contest resolved at the moment of a
+command-word activation (the ego scored from the parsed point table, the contest both ways
+— the dominant item's demanded concessions and harsher measures, the dedicated power's
+refusal even under a dominant owner, the rivalry — and the misaligned wielder's negative
+levels by ego band), the helm of opposite alignment's don-trap firing mid-scenario (failed
+Will, the curse obliterating itself after functioning, the realignment running through the
+alignment machinery, the wish-tier restoration with its atonement note recorded, the
+once-only trap refusing a re-don), and the artifact machines: the staff of the magi's
+charge economy (a zero-level power costing no charge, a 1st-level power draining one,
+spell levels absorbed into the pool, the deliberate retributive strike releasing every
+charge with the d% plane-travel band and the distance-scaled damage), the deck of many
+things' announced draws (the Fool's mandatory redraw recorded on the deck state, the
+verbatim effect text riding the receipt), and the orb of dragonkind's attunement (the
+keyed variety, the breath weapon's daily budget, the individual power at 10th caster
+level). Attempt-ID uniqueness across the intelligent, cursed, and artifact machines, the
+gapless entry counter, and the player-view allowlist all hold. Suite 2103 OK. All
+--checks 0.

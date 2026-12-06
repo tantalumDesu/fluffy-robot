@@ -926,5 +926,208 @@ class SessionCastingClusterTest(unittest.TestCase):
         self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
 
 
+class SessionHostileClusterTest(unittest.TestCase):
+    """Integration pass, stage 4 — the hostile-item cluster.
+
+    INTEGRATION-PASS.md's fourth stage: an intelligent item's ego and
+    dominance contest resolved at the moment of a command-word activation,
+    a cursed don-trap firing mid-scenario with its recorded removal path,
+    and the artifact machines — the staff of the magi's charge economy
+    ending in a retributive strike, the deck of many things' announced
+    draws and their consequences, and the orb of dragonkind's attunement —
+    all sharing the same clock and the same receipt space.
+    """
+
+    def test_the_hostile_item_cluster(self):
+        from tools.alignment_change import change_character_alignment
+        from tools.artifact_machines import (absorb_spell_levels, activate_staff_power,
+                                             announce_deck_draws, attune_orb_of_dragonkind,
+                                             draw_from_deck_of_many_things,
+                                             invoke_orb_power, retributive_strike,
+                                             use_orb_breath_weapon)
+        from tools.campaign_ledger import close_encounter, open_encounter
+        from tools.cursed_traps import don_cursed_item
+        from tools.intelligent_items import (dominance_consequences, ego_score,
+                                             misaligned_wielder_levels)
+        from tools.item_command_word import speak_command_word
+
+        def open_turn(first_actor):
+            nonlocal ledger
+            ledger, encounter = open_encounter(ledger, [first_actor])
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            self.assertTrue(report['turnStarted'])
+            return encounter
+
+        def close(encounter):
+            nonlocal ledger
+            encounter, _ = end_turn(encounter)
+            ledger, report = close_encounter(ledger, encounter,
+                                             end_seconds=ledger['clock']['gameSeconds'])
+            self.assertTrue(report['encounterClosed'])
+
+        ledger = new_campaign_ledger(day_id=1)
+        ledger = add_party_member(ledger, 'hero')
+        ledger = add_party_member(ledger, 'ally')
+
+        # Act I — the ego and dominance contest at the moment of a command
+        # word. The ram's activation is the critical situation the prose
+        # names; the caller resolves the contest with the wielder's facts.
+        ledger, ram = grant_item(CORE, ledger, 'magic:rings:ram',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='A battered ring')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', ram,
+                                         slotId='ring-left')
+        encounter = open_turn('hero')
+        ledger['inventory'], spent, receipt = speak_command_word(
+            CORE, ledger['inventory'], encounter, 'hero', ram, attempt_id='ram-1',
+            power_id='ram-blow', caller_action='standard', caller_provokes=False,
+            charge_cost=3)
+        self.assertEqual(receipt['chargesRemaining'], 47)
+        ego = ego_score(CORE, enhancement_bonus=5, lesser_powers=2, greater_powers=1,
+                        telepathy=True, read_languages=True, read_magic=True,
+                        intelligence_bonus=2, wisdom_bonus=2, charisma_bonus=2,
+                        special_purpose=True)
+        self.assertTrue(ego['total'] >= 20)
+        contested = dominance_consequences(CORE, item_ego=ego['total'],
+                                           will_save_total=ego['total'] - 2)
+        self.assertTrue(contested['itemDominant'])
+        self.assertTrue(contested['demandsIfItemDominant'])
+        self.assertTrue(contested['harsherMeasuresIfItemDominant'])
+        held = dominance_consequences(CORE, item_ego=ego['total'],
+                                      will_save_total=ego['total'] + 5)
+        self.assertFalse(held['itemDominant'])
+        self.assertTrue(held['dedicatedPowerRefusalEvenWhenOwnerDominant'])
+        self.assertTrue(contested['rivalry'])
+        misaligned = misaligned_wielder_levels(CORE, item_alignment='CE',
+                                               character_alignment='CG', ego=ego['total'])
+        # Ego 20-29 costs a misaligned wielder two effective levels.
+        self.assertEqual(misaligned['negativeLevels'], 2)
+        self.assertTrue(misaligned['remainsWhileItemInHand'])
+        close(encounter)
+
+        # Act II — the cursed don-trap mid-scenario and its removal path:
+        # the helm takes hold on a failed Will, obliterates itself, and the
+        # victim's realignment runs through the alignment machinery with the
+        # wish-tier restoration and the atonement note recorded.
+        ledger, helm = grant_item(CORE, ledger, 'magic:cursed:helm-of-opposite-alignment',
+                                  dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                  apparent_name='An imposing helm')
+        encounter = open_turn('ally')
+        ledger['inventory'], _, don = don_cursed_item(
+            CORE, ledger['inventory'], encounter, 'ally', helm,
+            attempt_id='helm-don-1', save_succeeded=False)
+        close(encounter)
+        self.assertEqual(don['status'], 'curse-took-hold')
+        helm_state = ledger['inventory']['itemsByInstanceId'][helm]['state']
+        self.assertTrue(helm_state['nonmagical'])
+        self.assertTrue(helm_state['curseState']['functioned'])
+        # The helm's recorded removal path: the restoration block on the
+        # typed don-trigger (the curse obliterates itself, so the curseState
+        # carries no ongoing removal requirement).
+        restoration = (CORE['inventory']['itemsById']
+                       ['magic:cursed:helm-of-opposite-alignment']
+                       ['curseProfile']['donTrigger']['restoration'])
+        self.assertEqual(restoration['means'], ['wish', 'miracle'])
+        self.assertIn('atonement', restoration['atonementNote'])
+        victim = dict(alignment='LG', classChoices=['fighter'])
+        changed = change_character_alignment(CORE, victim, 'CE',
+                                             at_seconds=ledger['clock']['gameSeconds'])
+        self.assertEqual(changed['character']['alignment'], 'CE')
+        encounter = open_turn('ally')
+        with self.assertRaisesRegex(ValueError, 'The curse only works once'):
+            don_cursed_item(CORE, ledger['inventory'], encounter, 'ally', helm,
+                            attempt_id='helm-don-2', save_succeeded=False)
+        close(encounter)
+
+        # Act III — the artifact machines on the same clock and receipts.
+        # The staff of the magi: one charge spent, spell levels absorbed,
+        # and the deliberate retributive strike releasing every charge.
+        ledger, magi = grant_item(CORE, ledger, 'artifact:staff-of-the-magi',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                  apparent_name='A black staff')
+        ledger['inventory']['itemsByInstanceId'][magi]['state']['charges'] = 48
+        encounter = open_turn('hero')
+        ledger['inventory'], activated = activate_staff_power(
+            CORE, ledger['inventory'], encounter, 'hero', magi,
+            attempt_id='staff-power-1', power='Light')
+        # A zero-level power costs no charge (the receipt still records it);
+        # a 1st-level power drains one.
+        self.assertEqual(activated['chargeCost'], 0)
+        self.assertEqual(activated['chargesRemaining'], 48)
+        ledger['inventory'], free = activate_staff_power(
+            CORE, ledger['inventory'], encounter, 'hero', magi,
+            attempt_id='staff-power-2', power='Fireball (10d6 damage, Reflex DC 17 half )')
+        self.assertEqual(free['chargeCost'], 1)
+        self.assertEqual(free['chargesRemaining'], 47)
+        close(encounter)
+        ledger['inventory'], absorbed = absorb_spell_levels(
+            CORE, ledger['inventory'], magi, attempt_id='absorb-1', spell_levels=2,
+            breaker_roll_percent=40)
+        self.assertEqual(absorbed['chargesRecorded'], 49)
+        encounter = open_turn('hero')
+        ledger['inventory'], strike = retributive_strike(
+            CORE, ledger['inventory'], encounter, 'hero', magi, attempt_id='strike-1',
+            roll_percent=40, reflex_save_succeeded=False)
+        close(encounter)
+        self.assertEqual(strike['status'], 'broken')
+        self.assertEqual(strike['explosion']['damageByDistance'][0]['hitPointsDamage'],
+                         49 * strike['explosion']['damageByDistance'][0]['band']['multiplier'])
+        self.assertEqual(strike['explosion']['breaker']['outcome'],
+                         'travels to another plane')
+
+        # The deck of many things: announced draws, the Fool's mandatory
+        # redraw, and the verbatim effect text riding the receipt.
+        ledger, deck = grant_item(CORE, ledger, 'artifact:deck-of-many-things',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                  apparent_name='An ornate deck')
+        announced = announce_deck_draws(CORE, ledger['inventory'], deck, count=2)
+        self.assertEqual(announced['announced'], 2)
+        ledger['inventory'], fool = draw_from_deck_of_many_things(
+            CORE, ledger['inventory'], deck, attempt_id='draw-1', card_id='Fool',
+            now_seconds=ledger['clock']['gameSeconds'])
+        self.assertTrue(fool['deck']['mandatoryRedraw'])
+        ledger['inventory'], second = draw_from_deck_of_many_things(
+            CORE, ledger['inventory'], deck, attempt_id='draw-2', card_id='Comet',
+            now_seconds=ledger['clock']['gameSeconds'])
+        self.assertEqual(second['drawnOfAnnounced'], 2)
+        self.assertTrue(second['effect']['text'])
+
+        # The orb of dragonkind: attunement keys the variety; the breath
+        # weapon runs its daily budget and the individual power fires at
+        # 10th caster level.
+        ledger, orb = grant_item(CORE, ledger, 'artifact:orbs-of-dragonkind',
+                                 dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                 apparent_name='A scaled disc')
+        attunement = attune_orb_of_dragonkind(CORE, ledger['inventory'], orb,
+                                              variety='red')
+        self.assertTrue(attunement['individualPower'])
+        encounter = open_turn('ally')
+        ledger['inventory'], breath = use_orb_breath_weapon(
+            CORE, ledger['inventory'], encounter, 'ally', orb, attempt_id='breath-1',
+            day_id=campaign_day(ledger))
+        self.assertEqual(breath['usesUsedToday'], 1)
+        ledger['inventory'], invoked = invoke_orb_power(
+            CORE, ledger['inventory'], encounter, 'ally', orb, attempt_id='orb-power-1')
+        self.assertEqual(invoked['casterLevel'], 10)
+        close(encounter)
+
+        # One receipt space across the intelligent, cursed, and artifact
+        # machines, and the session's own invariants, unchanged.
+        attempt_ids = list(ledger['inventory'].get('resolvedItemUses', {}))
+        self.assertEqual(len(attempt_ids), len(set(attempt_ids)))
+        self.assertEqual(sorted(attempt_ids),
+                         ['absorb-1', 'breath-1', 'draw-1', 'draw-2', 'helm-don-1',
+                          'orb-power-1', 'ram-1', 'staff-power-1', 'staff-power-2',
+                          'strike-1'])
+        entry_ids = sorted(record['entryId'] for group in
+                           (ledger['timePassage'], ledger['encounters'], ledger['activations'],
+                            ledger['identifications'], ledger['reveals'], ledger['purchases'],
+                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                           for record in group)
+        self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
+        view = player_campaign_view(CORE, ledger, 'hero')
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+
+
 if __name__ == '__main__':
     unittest.main()

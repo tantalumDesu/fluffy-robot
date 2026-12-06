@@ -1601,3 +1601,14 @@ lockout against the raging barbarian's barred Use Magic Device skill. The accept
 typed spell effects land on the derived sheet from three different delivery machines — the
 ring's cast-out, the staff's delayed trigger use, and the wand's spell-trigger use.
 Suite 2102 OK. All --checks 0.
+
+## Integration stage 4 lands (2026-12-06)
+
+The hostile-item cluster composes on one ledger: the intelligent item's ego and dominance
+contest resolved during a command-word activation (both dominance outcomes, the demanded
+concessions, the rivalry, the misalignment bands), the helm of opposite alignment's don
+trap with its recorded wish/atonement removal path and the realignment through the
+alignment machinery, and the artifact machines — the staff of the magi's charge economy
+ending in a retributive strike, the deck of many things' announced draws with the Fool's
+mandatory redraw, and the orb of dragonkind attuned, breathing, and invoking — all sharing
+the same clock and the same receipt space. Suite 2103 OK. All --checks 0.
