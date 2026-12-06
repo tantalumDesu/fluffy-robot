@@ -2047,3 +2047,17 @@ transaction in place; eschew-materials, improved-familiar, and improved-natural-
 machinery that already consumed them. The audit's feat count reads 0 of 127. The feat bugcheck sweep
 — pinned by the owner at the transcription's start — now runs across every typed feat machine. Suite
 2354 OK. All --checks 0.
+## The feat bugcheck sweep closes the transcription (2026-12-06)
+
+The sweep pinned at the transcription's start has run across every typed feat machine family,
+composed end to end through the real entry points: creation jobs into custody, the proficiency gates
+and grants, finesse and the two-weapon routine's penalty table, the metamagic catalog through
+plan_cast (including improved-metamagic's shave and extend's finite-duration gate), the declared
+trades, the cleave and whirlwind chains, dodge and mobility's denied-Dex loss, the ranged family's
+gates and ladders, the opposed maneuver stamps with Improved Trip's free attack and the unarmed
+profile, the sheet feats (focus, specialization, improved critical's doubled 19–20, toughness,
+saves, initiative, alertness), Spell Mastery and Eschew Materials' gates, the mounted family
+(negation, ride-by, spirited charge's lance tripling, mounted archery's halved penalty, rapid
+reload), and the registry union: 77 machines, 85 machine stamps, and the effect rows cover all 127
+feats with zero reference automation. The sweep corrected seven of its own probe expectations
+against the engine and found no engine defect. Suite 2354 OK. All --checks 0.

@@ -122,7 +122,7 @@ consumption, stacking and redundancy), rather than trusting each slice's own tes
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
    gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
-   all 127 feats are typed (candidate (b) is exhausted for feats) — pick a frequently used
+   all 127 feats are typed (candidate (b) is exhausted for feats); the bugcheck sweep found no engine defects — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -4788,3 +4788,34 @@ complete the new machines; Improved Elemental Wild Shape expands the wild-shape 
 Eschew Materials, Improved Familiar, and Improved Natural Attack point at the machinery that already
 consumed them. The audit's feat count reads 0: all 127 feats are typed. The feat bugcheck sweep
 follows. Suite 2354 OK. All --checks 0.
+## The feat bugcheck sweep closes the transcription (2026-12-06)
+
+The pinned sweep re-probed every typed feat machine family end to end through the real entry points,
+not the unit fixtures: creation quotes, jobs, and custody (potion 15000/7500/6 XP over one day; mend
+halving the ring's costs; scroll and wand prices), the proficiency gates and whole-category grants,
+Weapon Finesse's sheet swap with the shield penalty riding the finesse bucket, the two-weapon
+routine across the light and one-handed penalty table (−2/−2 and −4/−4 with the feat; −4/−8 and
+−6/−10 without), Greater Two-Weapon Fighting's third off-hand at BAB 11, Improved Shield Bash's
+retained shield AC while bashing, the metamagic catalog's slot increases through plan_cast (silent
+and still +1, widen +3, empower +2, maximize +3, quicken +4 with the free action the source's own
+prose states, heighten's raised effective level, improved-metamagic's one-level shave, extend's
+finite-duration gate), the declared trades (Power Attack's two-handed doubling and natural-weapon
+1:1, Combat Expertise's min(5, BAB) cap), Cleave's once-per-round chain, Great Cleave's unlimited
+chain, Whirlwind's full-BAB strike at every opponent in reach, Spring Attack's both-sides movement
+and the attacked foe's lost AoO, Dodge and Mobility with the denied-Dex loss both feats share, the
+ranged family (Point-Blank's 30-foot gate, Far Shot's multipliers, Precise and Improved Precise
+Shot, Rapid Shot, Manyshot's arrow ladder and 30-feet-per-arrow cap, Shot on the Run, Deflect and
+Snatch Arrows' gates), the opposed maneuvers (Improved Bull Rush, Disarm, Grapple, Trip with its
+immediate free attack, Feint, Overrun's no-avoid, Sunder's slashing-or- bludgeoning gate, Improved
+Unarmed Strike's armed-lethal-no-AoO profile), the sheet feats (Weapon Focus and Specialization,
+Improved Critical's doubled 19–20, Toughness's stacking HP, Iron Will, Improved Initiative,
+Alertness, Dodge's declared-opponent binding, Combat Reflexes' typed row, Spell Focus's sheet
+grants), the spell-adjacent gates (Spell Mastery's exact-Int-modifier known-wizard count, Eschew
+Materials' pouch waiver and priced-material refusal), the mounted family (Mounted Combat's Ride-19
+negation, Ride-By Attack's gated two-leg charge, Spirited Charge's lance tripling, Mounted Archery's
+halved −4, Rapid Reload's typed reload), and the registry itself: 77 machine pointers, 85 baked
+machine stamps, and the effect-row feats together cover all 127 feats with zero reference
+automation. The sweep corrected seven of its own probe expectations against the engine (the light
+off-hand table, the fighter's native armor proficiency, the dodge opponent parameter, the heighten
+stacking, the charge-pace precondition, the double-move pace name, and the plain-ranged comparison)
+and found no engine defect. Suite 2354 OK. All --checks 0.
