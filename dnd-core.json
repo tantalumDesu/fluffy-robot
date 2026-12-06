@@ -260532,8 +260532,22 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 141
         },
-        "resolution": "reference-only",
-        "weightLb": 0
+        "resolution": "supported-workflow",
+        "weightLb": 0,
+        "curseProfile": {
+          "activation": "control-check",
+          "machine": "tools/sphere_annihilation.py",
+          "contact": {
+            "outcome": "instantly sucked into the void, gone, utterly destroyed",
+            "restoration": "only the direct intervention of a deity"
+          },
+          "movement": "static until controlled by mental effort",
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 141
+          }
+        }
       },
       "magic:cursed:incense-of-obsession": {
         "id": "magic:cursed:incense-of-obsession",
@@ -260545,7 +260559,19 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 73
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "burning-during-meditation-and-prayer",
+          "effect": {
+            "obsession": "total confidence in her spell ability; uses spells at every opportunity",
+            "endsWhen": "all spells have been used or cast, or 24 hours elapse"
+          },
+          "masqueradeAs": "Incense of meditation",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 73
+          }
+        }
       },
       "magic:cursed:ring-of-clumsiness": {
         "id": "magic:cursed:ring-of-clumsiness",
@@ -260557,7 +260583,32 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 111
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "worn",
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 111
+          },
+          "arcaneSpellFailure": {
+            "percent": 20,
+            "appliesTo": "arcane spells with a somatic component",
+            "stacks": true
+          },
+          "worksAs": "ring of feather falling"
+        },
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:dex",
+              "amount": -4,
+              "id": "magic:cursed:ring-of-clumsiness:dex"
+            }
+          }
+        ]
       },
       "magic:cursed:amulet-of-inescapable-location": {
         "id": "magic:cursed:amulet-of-inescapable-location",
@@ -260569,7 +260620,33 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 7
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "worn",
+          "removal": "the curse rides the item; a remove curse is the general curse remedy the corpus states elsewhere",
+          "masqueradeAs": "Amulet of proof against detection and location",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 7
+          }
+        },
+        "allowedSlotIds": [
+          "throat"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "save",
+              "amount": -10,
+              "requires": {
+                "saveAgainst": "school:divination"
+              },
+              "id": "magic:cursed:amulet-of-inescapable-location:save"
+            }
+          }
+        ]
       },
       "magic:cursed:stone-of-weight-loadstone": {
         "id": "magic:cursed:stone-of-weight-loadstone",
@@ -260581,7 +260658,22 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 123
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "picked-up",
+          "effect": {
+            "baseLandSpeedMultiplier": "one-half"
+          },
+          "disposal": {
+            "nonmagical": "impossible — it reappears somewhere on the possessor’s person",
+            "after": "remove curse: discard normally"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 123
+          }
+        }
       },
       "magic:cursed:bracers-of-defenselessness": {
         "id": "magic:cursed:bracers-of-defenselessness",
@@ -260593,7 +260685,23 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 31
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "attacked-in-anger-by-enemy-with-cr-equal-or-greater-than-level",
+          "masqueradeWorksUntil": "the activation trigger fires",
+          "activatedEffect": {
+            "acPenalty": 5
+          },
+          "removal": {
+            "spell": "remove-curse",
+            "after": "activation"
+          },
+          "masqueradeAs": "Bracers of armor +5",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 31
+          }
+        }
       },
       "magic:cursed:gauntlets-of-fumbling": {
         "id": "magic:cursed:gauntlets-of-fumbling",
@@ -260605,7 +260713,30 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 63
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "under-attack-or-life-and-death-situation",
+          "activatedEffect": {
+            "dropChancePercentPerRound": 50,
+            "dexterityPenalty": 2
+          },
+          "removal": {
+            "after": "activation",
+            "means": [
+              "remove curse",
+              "wish",
+              "miracle"
+            ]
+          },
+          "masqueradeAs": [
+            "Gloves of Dexterity",
+            "Gauntlets of ogre power"
+          ],
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 63
+          }
+        }
       },
       "magic:cursed:2-sword-cursed": {
         "id": "magic:cursed:2-sword-cursed",
@@ -260617,7 +260748,35 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 127
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "used-against-an-opponent-in-combat",
+          "effect": {
+            "attackPenalty": -2,
+            "damagePenalty": -2,
+            "damageMinimum": 1
+          },
+          "compulsion": {
+            "after": {
+              "unit": "week",
+              "amount": 1,
+              "unitNote": "in the character’s possession"
+            },
+            "effect": "the character always employs the sword; it is drawn automatically even when another weapon was meant"
+          },
+          "disposal": {
+            "means": [
+              "limited wish",
+              "wish",
+              "miracle"
+            ]
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 127
+          }
+        }
       },
       "magic:cursed:armor-of-rage": {
         "id": "magic:cursed:armor-of-rage",
@@ -260629,7 +260788,33 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 15
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "worn",
+          "masqueradeAs": "Armor of command",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 15
+          },
+          "foeAura": {
+            "radiusFt": 300,
+            "moraleBonus": 1,
+            "appliesTo": "attack rolls against the wearer",
+            "targets": "unfriendly characters",
+            "unnoticed": true
+          }
+        },
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:cha",
+              "amount": -4,
+              "id": "magic:cursed:armor-of-rage:cha"
+            }
+          }
+        ]
       },
       "magic:cursed:medallion-of-thought-projection": {
         "id": "magic:cursed:medallion-of-thought-projection",
@@ -260641,7 +260826,26 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 81
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "used",
+          "effect": {
+            "thoughtsAreFigments": true,
+            "sortOut": {
+              "kind": "Will",
+              "dc": 15
+            },
+            "broadcastsWearerThoughts": {
+              "to": "creatures in the path of the beam",
+              "effect": "alerts them"
+            }
+          },
+          "masqueradeAs": "Medallion of thoughts",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 81
+          }
+        }
       },
       "magic:cursed:flask-of-curses": {
         "id": "magic:cursed:flask-of-curses",
@@ -260653,7 +260857,31 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 59
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "first-unstoppered",
+          "effect": {
+            "radiusFt": 30,
+            "save": {
+              "kind": "Will",
+              "dc": 17
+            },
+            "penalty": {
+              "amount": -2,
+              "appliesTo": [
+                "attack rolls",
+                "saving throws",
+                "skill checks"
+              ],
+              "lastsUntil": "a remove curse spell is cast upon them"
+            }
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 59
+          }
+        }
       },
       "magic:cursed:dust-of-sneezing-and-choking": {
         "id": "magic:cursed:dust-of-sneezing-and-choking",
@@ -260665,7 +260893,39 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 55
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "thrown-into-air",
+          "effect": {
+            "radiusFt": 20,
+            "saves": [
+              {
+                "kind": "Fortitude",
+                "dc": 15,
+                "timing": "immediate",
+                "failure": "2d6 Constitution damage"
+              },
+              {
+                "kind": "Fortitude",
+                "dc": 15,
+                "timing": "1 minute later",
+                "failure": "1d6 Constitution damage"
+              }
+            ],
+            "evenOnSuccess": {
+              "condition": "disabled by choking (treat as stunned)",
+              "duration": {
+                "dice": "5d4",
+                "unit": "rounds"
+              }
+            }
+          },
+          "masqueradeAs": "Dust of appearance",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 55
+          }
+        }
       },
       "magic:cursed:helm-of-opposite-alignment": {
         "id": "magic:cursed:helm-of-opposite-alignment",
@@ -260677,7 +260937,33 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 67
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "donned",
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 67
+          },
+          "donTrigger": {
+            "save": {
+              "kind": "Will",
+              "dc": 15,
+              "mode": "negates"
+            },
+            "failure": "alignment radically altered to an alignment as different as possible (good↔evil, chaotic↔lawful, neutral → an extreme commitment); mental as well as moral — the victim approves of the new outlook",
+            "success": "can keep wearing the helmet; a later re-donning requires a new save",
+            "oncePerWearer": true,
+            "itemDiesAfterFunctioning": true,
+            "restoration": {
+              "means": [
+                "wish",
+                "miracle"
+              ],
+              "atonementNote": "a class with an alignment requirement also needs atonement for the curse to be obliterated"
+            }
+          }
+        }
       },
       "magic:cursed:potion-of-poison": {
         "id": "magic:cursed:potion-of-poison",
@@ -260689,7 +260975,31 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 97
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "imbibed",
+          "effect": {
+            "saves": [
+              {
+                "kind": "Fortitude",
+                "dc": 16,
+                "timing": "on drinking",
+                "failure": "1d10 Constitution damage"
+              },
+              {
+                "kind": "Fortitude",
+                "dc": 16,
+                "timing": "one minute later",
+                "failure": "1d10 Constitution damage"
+              }
+            ]
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 97
+          }
+        }
       },
       "magic:cursed:broom-of-animated-attack": {
         "id": "magic:cursed:broom-of-animated-attack",
@@ -260701,7 +261011,40 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 35
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "command-spoken",
+          "resolution": "caller-adjudicated-creature",
+          "riderFall": {
+            "dice": "1d4+5",
+            "feetOffGround": true,
+            "fallingDamage": false
+          },
+          "attacks": [
+            {
+              "end": "straw",
+              "attacksPerRound": 2,
+              "attackBonus": 5,
+              "effect": "blinded 1 round on hit"
+            },
+            {
+              "end": "handle",
+              "attacksPerRound": 2,
+              "attackBonus": 5,
+              "damage": "1d6"
+            }
+          ],
+          "defenses": {
+            "ac": 13,
+            "hitPoints": 18,
+            "hardness": 4
+          },
+          "masqueradeAs": "Broom of flying",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 35
+          }
+        }
       },
       "magic:cursed:robe-of-powerlessness": {
         "id": "magic:cursed:robe-of-powerlessness",
@@ -260713,7 +261056,56 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 101
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "donned",
+          "donTrigger": {
+            "noSave": true,
+            "immediate": {
+              "strengthPenalty": 10,
+              "intelligencePenalty": 10,
+              "memoryLoss": "forgets spells and magic knowledge accordingly"
+            }
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 101
+          },
+          "memoryLoss": {
+            "effect": "forgets spells and magic knowledge accordingly",
+            "restoration": {
+              "sequence": [
+                "remove curse",
+                "heal"
+              ],
+              "removal": "easy"
+            }
+          }
+        },
+        "allowedSlotIds": [
+          "body"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:str",
+              "amount": -10,
+              "id": "magic:cursed:robe-of-powerlessness:str"
+            }
+          },
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ability:int",
+              "amount": -10,
+              "id": "magic:cursed:robe-of-powerlessness:int"
+            }
+          }
+        ]
       },
       "magic:cursed:vacuous-grimoire": {
         "id": "magic:cursed:vacuous-grimoire",
@@ -260725,7 +261117,31 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 137
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "opened-and-read",
+          "effect": {
+            "twoSaves": {
+              "kind": "Will",
+              "dc": 15
+            },
+            "first": {
+              "failure": "1 point of permanent Intelligence drain"
+            },
+            "second": {
+              "failure": "2 points of permanent Wisdom drain"
+            }
+          },
+          "destruction": {
+            "ritual": "burn it while casting remove curse"
+          },
+          "appearanceMimicry": "conforms instantly to the look of nearby books",
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 137
+          }
+        }
       },
       "magic:cursed:spear-cursed-backbiter": {
         "id": "magic:cursed:spear-cursed-backbiter",
@@ -260737,7 +261153,20 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 119
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "natural-1-in-melee-or-hurled",
+          "effect": {
+            "weapon": "+2 shortspear",
+            "meleeFailure": "damage to the wielder, automatically",
+            "hurledFailure": "damage to the hurler, doubled"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 119
+          }
+        }
       },
       "magic:cursed:armor-of-arrow-attraction": {
         "id": "magic:cursed:armor-of-arrow-attraction",
@@ -260749,7 +261178,30 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 11
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "fired-upon-in-earnest",
+          "masqueradeNote": "magical analysis indicates a normal suit of +3 full plate; melee works normally",
+          "masqueradeAs": "Full plate +3",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 11
+          }
+        },
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "modifier",
+              "statId": "ac",
+              "amount": -15,
+              "requires": {
+                "attackKind": "ranged"
+              },
+              "id": "magic:cursed:armor-of-arrow-attraction:ac"
+            }
+          }
+        ]
       },
       "magic:cursed:net-of-snaring": {
         "id": "magic:cursed:net-of-snaring",
@@ -260761,7 +261213,25 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 89
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "underwater-use",
+          "effect": {
+            "attackBonus": 3,
+            "underwaterOnly": true,
+            "command": {
+              "shootForth": {
+                "maxDistanceFt": 30,
+                "purpose": "to trap a creature"
+              }
+            }
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 89
+          }
+        }
       },
       "magic:cursed:bag-of-devouring": {
         "id": "magic:cursed:bag-of-devouring",
@@ -260773,7 +261243,38 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 19
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "on-contact",
+          "resolution": "caller-adjudicated-creature",
+          "holds": {
+            "capacityCuFt": 30,
+            "actsAs": "bag-of-holding-type-i"
+          },
+          "grappleBonus": 8,
+          "ignoreInitialIntrusionPercent": 90,
+          "grabOnLivingFleshPercent": 60,
+          "bodyDestroyed": true,
+          "resurrection": {
+            "chancePercent": 50,
+            "spells": [
+              "wish",
+              "miracle",
+              "true resurrection"
+            ],
+            "note": "check once per destroyed creature; on a failure the creature cannot be brought back by mortal magic"
+          },
+          "hourlySwallow": {
+            "chancePercent": 5,
+            "cumulative": true
+          },
+          "cannotBeCreated": true,
+          "masqueradeAs": "Bag of holding",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 19
+          }
+        }
       },
       "magic:cursed:mace-of-blood": {
         "id": "magic:cursed:mace-of-blood",
@@ -260785,7 +261286,27 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 77
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "possessed",
+          "upkeep": {
+            "dailyBloodCoating": true,
+            "lapse": "the +3 bonus fades until coated again"
+          },
+          "dailyRisk": {
+            "save": {
+              "kind": "Will",
+              "dc": 13
+            },
+            "on": "every day of possession",
+            "failure": "becomes chaotic evil"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 77
+          }
+        }
       },
       "magic:cursed:robe-of-vermin": {
         "id": "magic:cursed:robe-of-vermin",
@@ -260797,7 +261318,25 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 105
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "concentration-and-action-against-hostile-opponents",
+          "masqueradeNote": "appears to offer great magical defense as a cloak of protection +4; which robes it mimics by analysis is not stated and not invented",
+          "activatedEffect": {
+            "initiativePenalty": -5,
+            "attackSaveSkillPenalty": -2,
+            "bites": "a multitude of insect bites; the wearer must cease other activities to scratch and shift the robe",
+            "casting": {
+              "concentrationDcFormula": "20 + spell level",
+              "failure": "lose the spell"
+            }
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 105
+          }
+        }
       },
       "magic:cursed:periapt-of-foul-rotting": {
         "id": "magic:cursed:periapt-of-foul-rotting",
@@ -260809,7 +261348,37 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 93
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "possessed-more-than-24-hours",
+          "affliction": {
+            "permanentlyDrains": {
+              "perWeek": 1,
+              "abilities": [
+                "Dexterity",
+                "Constitution",
+                "Charisma"
+              ]
+            }
+          },
+          "removal": {
+            "sequence": [
+              "remove curse",
+              "cure disease",
+              "heal, miracle, limited wish, or wish"
+            ],
+            "counter": {
+              "item": "periapt of health",
+              "action": "crush and sprinkle the dust (a full-round action)",
+              "also": "the periapt of foul rotting crumbles to dust"
+            }
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 93
+          }
+        }
       },
       "magic:cursed:sword-berserking": {
         "id": "magic:cursed:sword-berserking",
@@ -260821,7 +261390,20 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 133
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "used-in-battle",
+          "effect": {
+            "rage": "the barbarian’s rage ability, benefits and drawbacks alike",
+            "targeting": "attacks the nearest creature, fighting until unconscious or dead or until no living thing remains within 30 feet",
+            "resolution": "caller-adjudicated; the rage machinery supplies the barbarian’s numbers"
+          },
+          "masqueradeAs": "+2 greatsword",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 133
+          }
+        }
       },
       "magic:cursed:boots-of-dancing": {
         "id": "magic:cursed:boots-of-dancing",
@@ -260833,7 +261415,24 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 27
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "in-or-fleeing-melee-combat",
+          "masqueradeNote": "appears and functions as one of the other kinds of magic boots — which kind is unspecified and not invented",
+          "effect": {
+            "comparableTo": "ottos-irresistible-dance",
+            "trigger": "the wearer is in (or fleeing from) melee combat"
+          },
+          "removal": {
+            "spell": "remove-curse",
+            "note": "only once the true nature is revealed"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 27
+          }
+        }
       },
       "magic:cursed:crystal-hypnosis-ball": {
         "id": "magic:cursed:crystal-hypnosis-ball",
@@ -260845,7 +261444,31 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 49
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "attempted-scrying-use",
+          "useTrigger": {
+            "fascinated": {
+              "dice": "1d6",
+              "unit": "minutes"
+            },
+            "suggestion": {
+              "save": {
+                "kind": "Will",
+                "dc": 19,
+                "mode": "negates"
+              },
+              "implantedBy": "a powerful wizard, lich, or some power or being from another plane"
+            }
+          },
+          "perUseEscalation": true,
+          "cannotBeCreated": true,
+          "masqueradeAs": "Crystal ball",
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 49
+          }
+        }
       },
       "magic:cursed:necklace-of-strangulation": {
         "id": "magic:cursed:necklace-of-strangulation",
@@ -260857,7 +261480,37 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 85
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "donned",
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 85
+          },
+          "donTrigger": {
+            "immediate": {
+              "damagePerRound": 6,
+              "removalRequirement": [
+                "limited wish",
+                "wish",
+                "miracle"
+              ],
+              "persistsAfterDeath": true,
+              "loosens": {
+                "after": {
+                  "unit": "month",
+                  "amount": 1,
+                  "note": "when the victim has decayed to a dry skeleton"
+                },
+                "then": "ready for another victim"
+              }
+            }
+          }
+        },
+        "allowedSlotIds": [
+          "throat"
+        ]
       },
       "magic:cursed:cloak-of-poisonousness": {
         "id": "magic:cursed:cloak-of-poisonousness",
@@ -260869,7 +261522,33 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 43
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "donned",
+          "donTrigger": {
+            "save": {
+              "kind": "Fortitude",
+              "dc": 28,
+              "failure": "killed instantly"
+            }
+          },
+          "removal": {
+            "sequence": [
+              "remove curse (destroys the cloak’s magic)",
+              "neutralize poison",
+              "raise dead or resurrection"
+            ],
+            "note": "revival is possible only in that order"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 43
+          }
+        },
+        "allowedSlotIds": [
+          "shoulders"
+        ]
       },
       "magic:cursed:scarab-of-death": {
         "id": "magic:cursed:scarab-of-death",
@@ -260881,7 +261560,41 @@
           "file": "SPECIFIC CURSED ITEMS.txt",
           "line": 115
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "curseProfile": {
+          "activation": "held-over-1-round-or-carried-1-minute",
+          "effect": {
+            "beetle": {
+              "reachesHeartIn": {
+                "unit": "round",
+                "amount": 1
+              },
+              "outcome": "death"
+            },
+            "escape": {
+              "save": {
+                "kind": "Reflex",
+                "dc": 25
+              },
+              "outcome": "tear it away, still take 3d6 damage"
+            }
+          },
+          "safeStorage": {
+            "containers": [
+              "wood",
+              "ceramic",
+              "bone",
+              "ivory",
+              "metal"
+            ],
+            "effect": "prevents the transformation; allows long-term storage"
+          },
+          "masqueradeAs": null,
+          "source": {
+            "file": "SPECIFIC CURSED ITEMS.txt",
+            "line": 115
+          }
+        }
       },
       "magic:ring-protection-1": {
         "id": "magic:ring-protection-1",
@@ -444960,11 +445673,33 @@
         "corePath": "/inventory/itemsById/magic:cursed:sphere-of-annihilation",
         "sourcePath": "/inventory/itemsById/magic:cursed:sphere-of-annihilation/source"
       },
+      "inventory.itemsById/magic:cursed:sphere-of-annihilation/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:sphere-of-annihilation/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:sphere-of-annihilation/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:sphere-of-annihilation/curseProfile/contact": {
+        "title": "Contact",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:sphere-of-annihilation/curseProfile/contact"
+      },
       "inventory.itemsById/magic:cursed:incense-of-obsession": {
         "title": "Incense of Obsession",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:incense-of-obsession",
         "sourcePath": "/inventory/itemsById/magic:cursed:incense-of-obsession/source"
+      },
+      "inventory.itemsById/magic:cursed:incense-of-obsession/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:incense-of-obsession/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:incense-of-obsession/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:incense-of-obsession/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:incense-of-obsession/curseProfile/effect"
       },
       "inventory.itemsById/magic:cursed:ring-of-clumsiness": {
         "title": "Ring of Clumsiness",
@@ -444972,11 +445707,28 @@
         "corePath": "/inventory/itemsById/magic:cursed:ring-of-clumsiness",
         "sourcePath": "/inventory/itemsById/magic:cursed:ring-of-clumsiness/source"
       },
+      "inventory.itemsById/magic:cursed:ring-of-clumsiness/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:ring-of-clumsiness/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:ring-of-clumsiness/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:ring-of-clumsiness/curseProfile/arcaneSpellFailure": {
+        "title": "Arcane spell failure",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:ring-of-clumsiness/curseProfile/arcaneSpellFailure"
+      },
       "inventory.itemsById/magic:cursed:amulet-of-inescapable-location": {
         "title": "Amulet of Inescapable Location",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:amulet-of-inescapable-location",
         "sourcePath": "/inventory/itemsById/magic:cursed:amulet-of-inescapable-location/source"
+      },
+      "inventory.itemsById/magic:cursed:amulet-of-inescapable-location/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:amulet-of-inescapable-location/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:amulet-of-inescapable-location/curseProfile/source"
       },
       "inventory.itemsById/magic:cursed:stone-of-weight-loadstone": {
         "title": "Stone of Weight (Loadstone)",
@@ -444984,11 +445736,43 @@
         "corePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone",
         "sourcePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone/source"
       },
+      "inventory.itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile/disposal": {
+        "title": "Disposal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:stone-of-weight-loadstone/curseProfile/disposal"
+      },
       "inventory.itemsById/magic:cursed:bracers-of-defenselessness": {
         "title": "Bracers of Defenselessness",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness",
         "sourcePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness/source"
+      },
+      "inventory.itemsById/magic:cursed:bracers-of-defenselessness/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:bracers-of-defenselessness/curseProfile/activatedEffect": {
+        "title": "Activated effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness/curseProfile/activatedEffect"
+      },
+      "inventory.itemsById/magic:cursed:bracers-of-defenselessness/curseProfile/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bracers-of-defenselessness/curseProfile/removal"
       },
       "inventory.itemsById/magic:cursed:gauntlets-of-fumbling": {
         "title": "Gauntlets of Fumbling",
@@ -444996,11 +445780,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling",
         "sourcePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling/source"
       },
+      "inventory.itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile/activatedEffect": {
+        "title": "Activated effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile/activatedEffect"
+      },
+      "inventory.itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:gauntlets-of-fumbling/curseProfile/removal"
+      },
       "inventory.itemsById/magic:cursed:2-sword-cursed": {
         "title": "–2 Sword, Cursed",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed",
         "sourcePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/source"
+      },
+      "inventory.itemsById/magic:cursed:2-sword-cursed/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:2-sword-cursed/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:2-sword-cursed/curseProfile/compulsion": {
+        "title": "Compulsion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile/compulsion"
+      },
+      "inventory.itemsById/magic:cursed:2-sword-cursed/curseProfile/compulsion/after": {
+        "title": "After",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile/compulsion/after"
+      },
+      "inventory.itemsById/magic:cursed:2-sword-cursed/curseProfile/disposal": {
+        "title": "Disposal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:2-sword-cursed/curseProfile/disposal"
       },
       "inventory.itemsById/magic:cursed:armor-of-rage": {
         "title": "Armor of Rage",
@@ -445008,11 +445834,43 @@
         "corePath": "/inventory/itemsById/magic:cursed:armor-of-rage",
         "sourcePath": "/inventory/itemsById/magic:cursed:armor-of-rage/source"
       },
+      "inventory.itemsById/magic:cursed:armor-of-rage/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:armor-of-rage/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:armor-of-rage/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:armor-of-rage/curseProfile/foeAura": {
+        "title": "Foe aura",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:armor-of-rage/curseProfile/foeAura"
+      },
       "inventory.itemsById/magic:cursed:medallion-of-thought-projection": {
         "title": "Medallion of Thought Projection",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection",
         "sourcePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/source"
+      },
+      "inventory.itemsById/magic:cursed:medallion-of-thought-projection/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect/sortOut": {
+        "title": "Sort out",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect/sortOut"
+      },
+      "inventory.itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect/broadcastsWearerThoughts": {
+        "title": "Broadcasts wearer thoughts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:medallion-of-thought-projection/curseProfile/effect/broadcastsWearerThoughts"
       },
       "inventory.itemsById/magic:cursed:flask-of-curses": {
         "title": "Flask of Curses",
@@ -445020,11 +445878,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:flask-of-curses",
         "sourcePath": "/inventory/itemsById/magic:cursed:flask-of-curses/source"
       },
+      "inventory.itemsById/magic:cursed:flask-of-curses/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:flask-of-curses/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:flask-of-curses/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:flask-of-curses/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:flask-of-curses/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:flask-of-curses/curseProfile/effect/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:flask-of-curses/curseProfile/effect/save"
+      },
+      "inventory.itemsById/magic:cursed:flask-of-curses/curseProfile/effect/penalty": {
+        "title": "Penalty",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:flask-of-curses/curseProfile/effect/penalty"
+      },
       "inventory.itemsById/magic:cursed:dust-of-sneezing-and-choking": {
         "title": "Dust of Sneezing and Choking",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking",
         "sourcePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/source"
+      },
+      "inventory.itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect/evenOnSuccess": {
+        "title": "Even on success",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect/evenOnSuccess"
+      },
+      "inventory.itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect/evenOnSuccess/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:dust-of-sneezing-and-choking/curseProfile/effect/evenOnSuccess/duration"
       },
       "inventory.itemsById/magic:cursed:helm-of-opposite-alignment": {
         "title": "Helm of Opposite Alignment",
@@ -445032,11 +445932,43 @@
         "corePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment",
         "sourcePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/source"
       },
+      "inventory.itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger": {
+        "title": "Don trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger"
+      },
+      "inventory.itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger/save"
+      },
+      "inventory.itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger/restoration": {
+        "title": "Restoration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:helm-of-opposite-alignment/curseProfile/donTrigger/restoration"
+      },
       "inventory.itemsById/magic:cursed:potion-of-poison": {
         "title": "Potion of Poison",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:potion-of-poison",
         "sourcePath": "/inventory/itemsById/magic:cursed:potion-of-poison/source"
+      },
+      "inventory.itemsById/magic:cursed:potion-of-poison/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:potion-of-poison/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:potion-of-poison/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:potion-of-poison/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:potion-of-poison/curseProfile/effect"
       },
       "inventory.itemsById/magic:cursed:broom-of-animated-attack": {
         "title": "Broom of Animated Attack",
@@ -445044,11 +445976,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack",
         "sourcePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack/source"
       },
+      "inventory.itemsById/magic:cursed:broom-of-animated-attack/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:broom-of-animated-attack/curseProfile/riderFall": {
+        "title": "Rider fall",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack/curseProfile/riderFall"
+      },
+      "inventory.itemsById/magic:cursed:broom-of-animated-attack/curseProfile/defenses": {
+        "title": "Defenses",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:broom-of-animated-attack/curseProfile/defenses"
+      },
       "inventory.itemsById/magic:cursed:robe-of-powerlessness": {
         "title": "Robe of Powerlessness",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness",
         "sourcePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/source"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-powerlessness/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-powerlessness/curseProfile/donTrigger": {
+        "title": "Don trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile/donTrigger"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-powerlessness/curseProfile/donTrigger/immediate": {
+        "title": "Immediate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile/donTrigger/immediate"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-powerlessness/curseProfile/memoryLoss": {
+        "title": "Memory loss",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile/memoryLoss"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-powerlessness/curseProfile/memoryLoss/restoration": {
+        "title": "Restoration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-powerlessness/curseProfile/memoryLoss/restoration"
       },
       "inventory.itemsById/magic:cursed:vacuous-grimoire": {
         "title": "Vacuous Grimoire",
@@ -445056,11 +446030,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire",
         "sourcePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/source"
       },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/twoSaves": {
+        "title": "Two saves",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/twoSaves"
+      },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/first": {
+        "title": "First",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/first"
+      },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/second": {
+        "title": "Second",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/effect/second"
+      },
+      "inventory.itemsById/magic:cursed:vacuous-grimoire/curseProfile/destruction": {
+        "title": "Destruction",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:vacuous-grimoire/curseProfile/destruction"
+      },
       "inventory.itemsById/magic:cursed:spear-cursed-backbiter": {
         "title": "Spear, Cursed Backbiter",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:spear-cursed-backbiter",
         "sourcePath": "/inventory/itemsById/magic:cursed:spear-cursed-backbiter/source"
+      },
+      "inventory.itemsById/magic:cursed:spear-cursed-backbiter/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:spear-cursed-backbiter/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:spear-cursed-backbiter/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:spear-cursed-backbiter/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:spear-cursed-backbiter/curseProfile/effect"
       },
       "inventory.itemsById/magic:cursed:armor-of-arrow-attraction": {
         "title": "Armor of Arrow Attraction",
@@ -445068,11 +446084,38 @@
         "corePath": "/inventory/itemsById/magic:cursed:armor-of-arrow-attraction",
         "sourcePath": "/inventory/itemsById/magic:cursed:armor-of-arrow-attraction/source"
       },
+      "inventory.itemsById/magic:cursed:armor-of-arrow-attraction/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:armor-of-arrow-attraction/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:armor-of-arrow-attraction/curseProfile/source"
+      },
       "inventory.itemsById/magic:cursed:net-of-snaring": {
         "title": "Net of Snaring",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:net-of-snaring",
         "sourcePath": "/inventory/itemsById/magic:cursed:net-of-snaring/source"
+      },
+      "inventory.itemsById/magic:cursed:net-of-snaring/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:net-of-snaring/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:net-of-snaring/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:net-of-snaring/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:net-of-snaring/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:net-of-snaring/curseProfile/effect/command": {
+        "title": "Command",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:net-of-snaring/curseProfile/effect/command"
+      },
+      "inventory.itemsById/magic:cursed:net-of-snaring/curseProfile/effect/command/shootForth": {
+        "title": "Shoot forth",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:net-of-snaring/curseProfile/effect/command/shootForth"
       },
       "inventory.itemsById/magic:cursed:bag-of-devouring": {
         "title": "Bag of Devouring",
@@ -445080,11 +446123,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:bag-of-devouring",
         "sourcePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/source"
       },
+      "inventory.itemsById/magic:cursed:bag-of-devouring/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:bag-of-devouring/curseProfile/holds": {
+        "title": "Holds",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/curseProfile/holds"
+      },
+      "inventory.itemsById/magic:cursed:bag-of-devouring/curseProfile/resurrection": {
+        "title": "Resurrection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/curseProfile/resurrection"
+      },
+      "inventory.itemsById/magic:cursed:bag-of-devouring/curseProfile/hourlySwallow": {
+        "title": "Hourly swallow",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:bag-of-devouring/curseProfile/hourlySwallow"
+      },
       "inventory.itemsById/magic:cursed:mace-of-blood": {
         "title": "Mace of Blood",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:mace-of-blood",
         "sourcePath": "/inventory/itemsById/magic:cursed:mace-of-blood/source"
+      },
+      "inventory.itemsById/magic:cursed:mace-of-blood/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:mace-of-blood/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:mace-of-blood/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:mace-of-blood/curseProfile/upkeep": {
+        "title": "Upkeep",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:mace-of-blood/curseProfile/upkeep"
+      },
+      "inventory.itemsById/magic:cursed:mace-of-blood/curseProfile/dailyRisk": {
+        "title": "Daily risk",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:mace-of-blood/curseProfile/dailyRisk"
+      },
+      "inventory.itemsById/magic:cursed:mace-of-blood/curseProfile/dailyRisk/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:mace-of-blood/curseProfile/dailyRisk/save"
       },
       "inventory.itemsById/magic:cursed:robe-of-vermin": {
         "title": "Robe of Vermin",
@@ -445092,11 +446177,53 @@
         "corePath": "/inventory/itemsById/magic:cursed:robe-of-vermin",
         "sourcePath": "/inventory/itemsById/magic:cursed:robe-of-vermin/source"
       },
+      "inventory.itemsById/magic:cursed:robe-of-vermin/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-vermin/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:robe-of-vermin/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-vermin/curseProfile/activatedEffect": {
+        "title": "Activated effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-vermin/curseProfile/activatedEffect"
+      },
+      "inventory.itemsById/magic:cursed:robe-of-vermin/curseProfile/activatedEffect/casting": {
+        "title": "Casting",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:robe-of-vermin/curseProfile/activatedEffect/casting"
+      },
       "inventory.itemsById/magic:cursed:periapt-of-foul-rotting": {
         "title": "Periapt of Foul Rotting",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting",
         "sourcePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/source"
+      },
+      "inventory.itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/affliction": {
+        "title": "Affliction",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/affliction"
+      },
+      "inventory.itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/affliction/permanentlyDrains": {
+        "title": "Permanently drains",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/affliction/permanentlyDrains"
+      },
+      "inventory.itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/removal"
+      },
+      "inventory.itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/removal/counter": {
+        "title": "Counter",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:periapt-of-foul-rotting/curseProfile/removal/counter"
       },
       "inventory.itemsById/magic:cursed:sword-berserking": {
         "title": "Sword, Berserking",
@@ -445104,11 +446231,38 @@
         "corePath": "/inventory/itemsById/magic:cursed:sword-berserking",
         "sourcePath": "/inventory/itemsById/magic:cursed:sword-berserking/source"
       },
+      "inventory.itemsById/magic:cursed:sword-berserking/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:sword-berserking/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:sword-berserking/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:sword-berserking/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:sword-berserking/curseProfile/effect"
+      },
       "inventory.itemsById/magic:cursed:boots-of-dancing": {
         "title": "Boots of Dancing",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:boots-of-dancing",
         "sourcePath": "/inventory/itemsById/magic:cursed:boots-of-dancing/source"
+      },
+      "inventory.itemsById/magic:cursed:boots-of-dancing/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:boots-of-dancing/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:boots-of-dancing/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:boots-of-dancing/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:boots-of-dancing/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:boots-of-dancing/curseProfile/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:boots-of-dancing/curseProfile/removal"
       },
       "inventory.itemsById/magic:cursed:crystal-hypnosis-ball": {
         "title": "Crystal Hypnosis Ball",
@@ -445116,11 +446270,63 @@
         "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball",
         "sourcePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/source"
       },
+      "inventory.itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger": {
+        "title": "Use trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger"
+      },
+      "inventory.itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/fascinated": {
+        "title": "Fascinated",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/fascinated"
+      },
+      "inventory.itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/suggestion": {
+        "title": "Suggestion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/suggestion"
+      },
+      "inventory.itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/suggestion/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:crystal-hypnosis-ball/curseProfile/useTrigger/suggestion/save"
+      },
       "inventory.itemsById/magic:cursed:necklace-of-strangulation": {
         "title": "Necklace of Strangulation",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation",
         "sourcePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/source"
+      },
+      "inventory.itemsById/magic:cursed:necklace-of-strangulation/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger": {
+        "title": "Don trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger"
+      },
+      "inventory.itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate": {
+        "title": "Immediate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate"
+      },
+      "inventory.itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate/loosens": {
+        "title": "Loosens",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate/loosens"
+      },
+      "inventory.itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate/loosens/after": {
+        "title": "After",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:necklace-of-strangulation/curseProfile/donTrigger/immediate/loosens/after"
       },
       "inventory.itemsById/magic:cursed:cloak-of-poisonousness": {
         "title": "Cloak of Poisonousness",
@@ -445128,11 +446334,68 @@
         "corePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness",
         "sourcePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/source"
       },
+      "inventory.itemsById/magic:cursed:cloak-of-poisonousness/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/donTrigger": {
+        "title": "Don trigger",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/donTrigger"
+      },
+      "inventory.itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/donTrigger/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/donTrigger/save"
+      },
+      "inventory.itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/removal": {
+        "title": "Removal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:cloak-of-poisonousness/curseProfile/removal"
+      },
       "inventory.itemsById/magic:cursed:scarab-of-death": {
         "title": "Scarab of Death",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death",
         "sourcePath": "/inventory/itemsById/magic:cursed:scarab-of-death/source"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile": {
+        "title": "Curse profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile",
+        "sourcePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/source"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/effect"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/effect/beetle": {
+        "title": "Beetle",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/effect/beetle"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/effect/beetle/reachesHeartIn": {
+        "title": "Reaches heart in",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/effect/beetle/reachesHeartIn"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/effect/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/effect/escape"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/effect/escape/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/effect/escape/save"
+      },
+      "inventory.itemsById/magic:cursed:scarab-of-death/curseProfile/safeStorage": {
+        "title": "Safe storage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/safeStorage"
       },
       "inventory.itemsById/magic:ring-protection-1": {
         "title": "Ring of protection +1",

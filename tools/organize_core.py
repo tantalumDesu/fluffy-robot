@@ -52,6 +52,7 @@ if __package__:
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from .cursed_items import link_cursed_items
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .spellcasting import metamagic_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
@@ -100,6 +101,7 @@ else:
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from cursed_items import link_cursed_items
     from specific_cursed_items import catalog as specific_cursed_item_catalog
     from spellcasting import metamagic_catalog
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
@@ -1968,6 +1970,7 @@ def build(old):
                               specificCursedItemId=key, source=curse['source'], resolution='reference-only')
         if 'weightLb' in curse:
             items[item_id]['weightLb'] = curse['weightLb']
+    link_cursed_items(items, lines, source)
 
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)

@@ -4006,3 +4006,61 @@ through `derived_stats`, with single-attack and all-attacks modes pinned by
 With this, the audit's form/template milestone candidate (a) is fully delivered: the
 layered template machinery, the polymorph cluster (already typed 2026-12-03), monk
 perfect self, druid elemental wild shape, and magic fang's sheet numbers.
+
+## Specific cursed items typed (2026-12-05)
+
+All thirty entries of SPECIFIC CURSED ITEMS.txt type via
+`tools/cursed_items.py`: each `magic:cursed:*` item gains a `curseProfile`
+carrying the prose mechanics verbatim-guarded (guard phrases pinned against
+the source), the masquerade the prose names (`masqueradeAs` — amulet of
+inescapable location presents as an amulet of proof against detection and
+location, armor of arrow attraction as full plate +3, armor of rage as armor
+of command, bag of devouring as a bag of holding, bracers of defenselessness
+as bracers of armor +5, broom of animated attack as a broom of flying, the
+crystal hypnosis ball as a crystal ball, dust of sneezing and choking as dust
+of appearance, the gauntlets of fumbling as either gloves of Dexterity or
+gauntlets of ogre power, incense of obsession as incense of meditation, the
+medallion of thought projection as a medallion of thoughts, the berserking
+sword as a +2 greatsword), and `resolution` moves to `supported-workflow`.
+Masquerades the prose leaves ambiguous (boots of dancing, the cloak of
+poisonousness, the flask of curses, the helm of opposite alignment, the
+mace of blood, the necklace of strangulation, the net of snaring, the periapt
+of foul rotting, the potion of poison, the robe of powerlessness, the robe of
+vermin, the scarab of death, the loadstone, the vacuous grimoire, the
+backbiting spear, the sphere of annihilation, the −2 sword) present as the
+plain Unidentified item instead of an invented mask.
+
+Sheet-consumed penalties ride `itemGrants` where the prose states a number:
+the amulet's −10 on saves against divination (`saveAgainst: school:divination`),
+the arrow-attraction armor's −15 AC against ranged attacks
+(`attackKind: ranged`), the rage armor's −4 Charisma, the robe of
+powerlessness's −10 Strength and Intelligence; the ring of clumsiness's
+stacking 20% arcane spell failure stays in its profile. The bag of devouring
+and the broom of animated attack resolve as caller-adjudicated creatures, the
+same shape as the transcribed summon blocks.
+
+The trap transactions live in `tools/cursed_traps.py`: donning (the
+necklace's no-save grip with its limited wish/wish/miracle removal list and
+its persistence after death, the cloak's Fort 28 death save, the helm's
+once-per-wearer Will 15 flip that kills the item, the robe of powerlessness's
+no-save bite), consumption (the potion's Fort 16 ladder of 1d10 Constitution
+damage, the dust's 20-foot choke with its two failed saves and 5d4 rounds of
+choking even on success, the flask's Will 17 30-foot −2 cloud), reading (the
+crystal ball's 1d6-minute fascination escalating per use with the DC 19
+suggestion, the vacuous grimoire's two Will 15 drains of permanent
+Intelligence and Wisdom, the periapt's affliction starting after 24 hours of
+possession and draining Dex/Con/Cha permanently once a week).
+`tools/sphere_annihilation.py` carries the sphere's control machine: the DC 30
+check to establish control (40-foot free-action move, extended by caster
+level, speed 10 plus 5 per full 5 points over DC), per-round maintenance,
+opposed contests that slide the sphere toward the lowest roller when neither
+side succeeds, the gate gamble (1–50 destroys it, 51–85 does nothing,
+86–100 opens a 180-foot-rimmed gap that eats whatever is within 10 feet),
+the rod of cancellation's mutual negation with its 2d6×10 damage within 60
+feet, and the annihilation transaction whose only restoration is divine.
+
+Loot presentation rides the masquerade: `grant_cursed_loot` presents the
+prose masquerade when one is named, else Unidentified item (DM override
+still wins). UNTYPED-ENTRIES.md drops the specific-cursed section —
+172 reference-only entries become 142 (wondrous 108, rings 23, rods 11).
+tools/test_cursed_items.py 22 tests.

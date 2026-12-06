@@ -1363,3 +1363,18 @@ campaign-day elemental budget, expiry at 1 hour/level, blocks resolved from
 summonCreaturesById, revert without refund. Magic fang's sheet numbers found already
 wired in the merge — noted closed. tools/test_form_machinery.py 9 tests.
 Suite 1914 OK. Gate 0. Templates --check 0. Bake --check 0.
+## Specific cursed items typed (2026-12-05)
+
+All 30 SPECIFIC CURSED ITEMS.txt entries gain curseProfiles
+(tools/cursed_items.py): verbatim prose guards, prose masquerades recorded,
+resolution -> supported-workflow, sheet-consumed penalties as itemGrants
+(amulet -10 vs divination saves, arrow-attraction -15 AC vs ranged, rage -4
+Cha, robe of powerlessness -10 Str/Int). tools/cursed_traps.py runs the don/
+consumable/read transactions (necklace grip, cloak Fort 28 death, helm
+once-per-wearer, potion/dust/flask ladders, crystal ball escalation,
+vacuous grimoire drains, periapt 24-hour clock). tools/sphere_annihilation.py
+runs the sphere's DC 30 control machine, contests, the gate gamble, and the
+rod of cancellation's mutual negation. Loot presents the named masquerade,
+else Unidentified item (tools/loot_visibility.py + campaign_ledger).
+tools/test_cursed_items.py 22 tests. Suite 1936 OK. UNTYPED 172 -> 142
+(cursed section gone). Untyped --check 0. Bake --check 0.

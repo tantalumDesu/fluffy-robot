@@ -16,11 +16,32 @@ def set_loot_appearance(state, instance_id, apparent_name):
     return updated
 
 
-def grant_cursed_loot(core, state, cursed_id, location, *, owner_id=None, apparent_name='Unidentified item'):
-    """DM operation: register the true catalogue ID using ordinary item custody."""
+def _apparent_name(core, item_id, apparent_name):
+    """The presented name: the caller's choice, else the prose masquerade.
+
+    The cursed-item profiles record the masquerade the prose names ('This
+    fine dust appears to be dust of appearance'); an ambiguous or
+    unspecified masquerade presents as the plain Unidentified item.
+    """
+    if apparent_name is not None:
+        return apparent_name
+    masquerade = (core['inventory']['itemsById'].get(item_id, {})
+                  .get('curseProfile', {}).get('masqueradeAs'))
+    if isinstance(masquerade, str) and masquerade.strip():
+        return masquerade.strip()
+    return 'Unidentified item'
+
+
+def grant_cursed_loot(core, state, cursed_id, location, *, owner_id=None, apparent_name=None):
+    """DM operation: register the true catalogue ID using ordinary item custody.
+
+    Without an explicit apparent name the item presents its prose masquerade
+    when the source names one specific item, else Unidentified item."""
     definition = core['inventory']['specificCursedItemsById'][cursed_id]
     updated, key = add_item(core, state, definition['itemId'], location, owner_id=owner_id)
-    return set_loot_appearance(updated, key, apparent_name), key
+    return set_loot_appearance(updated, key,
+                               _apparent_name(core, definition['itemId'],
+                                              apparent_name)), key
 
 
 def reveal_loot(state, instance_id, *, confirmed=False, observers=None):
