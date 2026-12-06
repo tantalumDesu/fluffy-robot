@@ -9,25 +9,31 @@ This queue is ordered by expected value to routine play and implementation. **Op
 choice that can be made now; **optional** has a working fallback; **deferred** was explicitly pinned
 for later and is not a request to revisit it now. The queue separates policy choices from
 per-character or per-encounter facts, and does not treat unimplemented automation as a rules
-conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-03
-after the base-class ability sweep and the bonus-spell migration: the milestone choice stands with
-sharper candidates, and the four pinned deferrals are unchanged.
+conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-05
+after the item-system campaign (ITEM-SYSTEM-AUDIT): the form/template milestone, spell and feat
+families, and item activation/discovery are delivered; the open prioritization now names the
+reference-only item remainder's grouped needs, and the four pinned deferrals are unchanged.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
-   to develop. The recent audits sharpen what each candidate would unblock: (a) form/template
-   machinery clears the polymorph cluster judged ambiguous for sheet effects (righteous might, iron
-   body, transformation, alter self), lycanthropy/undead templates, monk perfect self's type shift,
-   and druid elemental wild shape — with magic fang waiting one step behind on natural-weapon sheet
-   numbers; (b) a named, frequently used spell or feat family clears one of the remaining ambiguous
-   clusters — expenditure-driven one-shots (true strike, guidance), dice-based ability damage and
-   curses, or spell-level selection immunities (spell immunity, globe of invulnerability); or (c)
-   item activation, crafting/creation jobs, discovery, and later item-source additions, where the
-   known gap is now concrete: command-word activation has no timing entry in
-   `inventory.magicAccessoryTables.activationTimingByMethodId` (spell-trigger, spell-completion and
-   consumable are timed), and rage's typed restrictions already reference command-word. These are
-   candidates, not a request to implement all at once. Existing source-backed mechanics and
-   deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next) ·
-   [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
+   to develop. Delivered since the last refresh: the form/template machinery and its remainder
+   (polymorph cluster, monk perfect self, druid elemental wild shape, magic fang's sheet numbers);
+   the item-activation and discovery chain (command-word and use-activated timing, the identification
+   chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
+   machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
+   specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
+   machines. The remaining reference-only item tail is 155 entries (wondrous 108, rings 23,
+   rods 11, artifacts 13), tracked with canon text in
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the campaign
+   clock's month convention (unblocks the marble elephant and the goat of travail's animate), the
+   strand of prayer beads' bead inventory (plus typed karma/summons/wind walk), the flight-item
+   slice (carpet of flying, wings of flying, horseshoes of a zephyr, slippers of spider climbing —
+   the compared spells are all typed), the crystal ball's scrying sensor, the scabbard of keen
+   edges' cross-item blade relation, and small vocabulary extensions (web immunity, caster-level
+   and feat grants, sustenance/regeneration, wearer-race and wearer-class gates). Spell and feat
+   families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
+   family, not by raw missing counts. These are candidates, not a request to implement all at
+   once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
+   [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
 2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
@@ -242,11 +248,13 @@ The following are implementation suggestions, not additional decisions.
 | **Medium — transformations**          | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The standalone catalogue still does not apply templates or automate full form changes.                             | Integrate lycanthropy and undead separately; see [template design](template-design.md).                                                                                      |
 | **Medium — targeted effect coverage** | Many spells and feats lack entries in the checked effect catalogs. That does not mean every one needs automation: targeting, forced behavior, and other non-sheet effects may deliberately stay with the table. | Pick a frequently used spell or feat family and compare the source to its sheet and encounter behavior before adding effects. Do not prioritize by raw missing counts alone. |
 
-**Prior focus: connect timing, activation and discovery.** Passive rings and immediate spell items
-are already wired. Wondrous rows link to definitions and prose, and specific cursed items can be
-granted as masked loot. Prioritize source-backed trigger and timing gaps over treating a catalogue
-entry as an automatic grant. The concrete known gap is command-word activation timing. See
-[activation design](magic-item-activation-design.md) and
+**Prior focus: the reference-only item tail, by grouped need.** Timing, activation and discovery
+are connected: command-word and use-activated items are timed, the identification chain runs, the
+campaign clock owns durations, and the summon/container/cursed/artifact machines run their
+transactions. The remaining work is the 155-entry tail in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md)
+— each entry carries its canon text and a per-family stay note; group them by the machinery they
+need (the list in decision 1) rather than treating a catalogue entry as an automatic grant. See
+[ITEM-SYSTEM-AUDIT](ITEM-SYSTEM-AUDIT.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
 
 **~~Pinned by the user (2026-12-03): audit the item system before extending the magical items list
@@ -463,6 +471,16 @@ exception or policy change requires a new decision.
   deployment. The whole composition — grants, identification and sharing, the delayed augury, an
   encounter on the clock, the economy, crafting on granted days, a timed power, and the boundary —
   is pinned end to end by `tools/test_session_scenario.py`.
+- **Item system:** The typed-family recipe has consumed the named-item sources: rings (12 of 35),
+  rods (7 of 18), wondrous powers, the summon family (figurines, stone horses, bags of tricks —
+  the marble elephant alone stays reference for its monthly window), the container family
+  (bags of holding, haversack, portable hole, efficient quiver with the bag/hole rupture pair),
+  consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
+  sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
+  ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
+  (deck, staff, hammer, book, talismans, orbs). 155 entries stay reference-only with recorded
+  reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
+  inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.

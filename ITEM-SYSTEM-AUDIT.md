@@ -139,7 +139,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 171 stay reference-only.** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 155 stay reference-only across all item
+   families (wondrous 108, rings 23, rods 11, artifacts 13).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -154,18 +155,29 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `UNTYPED-ENTRIES.md`. The rings family typed in the 2026-12-05 ring-powers slice (12 of
    the 35 reference-only rings, through the at-will timed-power mode and payload grants) and
    the rods family in the 2026-12-05 rod-powers slice (7 of 18, under a new transcribed 'rod'
-   command-word policy with caller-confirmed actions and payload powers); see the CANON-AUDIT
-   entries. Deliberately kept reference, with reasons: bracers of archery (competence
+   command-word policy with caller-confirmed actions and payload powers); the summon machines
+   (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant stays
+   reference for its monthly window), the container family (`tools/item_containers.py`, the
+   bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
+   specific cursed items, the intelligent-item rules, the fifteen artifacts, and the artifact
+   machines (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
+   `tools/intelligent_items.py`, `tools/artifacts.py`, `tools/artifact_machines.py`) closed the
+   item sources. See the CANON-AUDIT entries. Deliberately kept reference, with reasons: bracers of archery (competence
    gated on pre-existing bow proficiency the bracers themselves grant), cloak of arachnida (web
    immunity untyped), belt of dwarvenkind (wearer-race-conditional), golem manual (crafting-context
    bonus), salve of slipperiness (per-flask consumption unstated — not invented), unguent of
    timelessness (object-targeted), robe of the archmagi (wearer-class gate), orange ioun prism (+1
    caster level has no grant vocabulary), dark blue rhomboid (feat grant), the sustaining/absorbing/
-   pearly-white ioun stones (no sustenance/regeneration vocabulary), and the containers (efficient
-   quiver, handy haversack, bags of holding — container weight aggregation is separate work). The
-   next per-family designs: figurines, stone horses, and the bag of tricks (a summoned-creature
-   state machine plus the recorded week-window decision), the prayer beads (a bead inventory; two of
-   four powers typed), and the scabbard of keen edges (a cross-item blade relation).
+   pearly-white ioun stones (no sustenance/regeneration vocabulary), and eyes of petrification
+   (untyped petrification gaze). The containers are typed; volume limits, living-creature air, and
+   overload piercing stay caller-adjudicated by design (recorded in the container slice). The
+   next per-family designs: the prayer beads (a bead inventory; two of four powers typed), the
+   scabbard of keen edges (a cross-item blade relation), the flight-item slice (carpet of flying,
+   wings of flying, horseshoes of a zephyr, slippers of spider climbing — their compared spells are
+   typed), the crystal ball's scrying sensor, and small vocabulary extensions (web immunity,
+   caster-level and feat grants, sustenance/regeneration, wearer-race and wearer-class gates). The
+   campaign clock's month convention (a pending-rules row) unblocks the marble elephant and the
+   goat of travail's animate.
 6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by
    `tools/test_scroll_inscriptions.py`, `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, and
    `tools/test_item_checkout.py`): multi-inscription scrolls with the transcribed mishap rules, the

@@ -42,9 +42,7 @@ SECTION_NOTES = {
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
-    'figurines-of-wondrous-power': 'needs a summoned-creature state machine and a week-window convention the source never defines (audit)',
-    'stone-horse': 'needs the same summoned-creature state machine as the figurines (audit)',
-    'bag-of-tricks': 'needs the same summoned-creature state machine as the figurines (audit)',
+    'figurines-of-wondrous-power': 'the marble elephant alone stays reference — its four-times-per-month window awaits the campaign-clock month convention (pending rules; the transform machine exists)',
     'strand-of-prayer-beads': 'needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)',
     'crystal-ball': 'scrying is untyped (audit)',
     'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
@@ -57,8 +55,6 @@ FAMILY_NOTES = {
     'belt-of-dwarvenkind': 'wearer-race-conditional bonuses (audit)',
 }
 FLIGHT_NOTES = {
-    'Broom of flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
-    'Boots of levitation': 'compared spell (levitate) is typed; awaiting its item slice (audit)',
     'Horseshoes of a zephyr': 'compared spell (air walk) is typed; awaiting its item slice (audit)',
     'Wings of flying': 'compared spell (fly) is typed; awaiting its item slice (audit)',
     'Slippers of spider climbing': 'compared spell (spider climb) is typed; awaiting its item slice (audit)',

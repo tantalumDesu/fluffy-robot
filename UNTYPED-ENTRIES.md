@@ -655,8 +655,8 @@ _Note: web immunity has no typed vocabulary; the at-will spider climb can now ri
 > wearer. They allow her to use a petrification gaze attack (Fortitude DC 19 negates) for 10 rounds
 > per day. Both lenses must be worn for the magic to be effective.
 
-_Note: needs a summoned-creature state machine and a week-window convention the source never defines
-(audit)._
+_Note: the marble elephant alone stays reference — its four-times-per-month window awaits the
+campaign-clock month convention (pending rules; the transform machine exists)._
 
 #### Figurine of wondrous power, marble elephant
 
