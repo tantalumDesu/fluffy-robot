@@ -160,7 +160,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    remainder batch closed both (rings 28 of 35 on the family baseline; rods 18 of 18, with
    prose-stated actions riding verbatim and physical manipulations defaulting to a move
    action per the ruling); the same day's store/expend machine typed the three
-   spell-storing rings and the vibrant purple prism (`tools/spell_storing.py`); the summon machines
+   spell-storing rings and the vibrant purple prism (`tools/spell_storing.py`) and the
+   scabbard's cross-item blade relation landed (`tools/blade_relations.py` — the 3/day
+   keen-edge cast pins the blade's item instance for the sheet resolver); the summon machines
    (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
    joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
    bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
@@ -185,10 +187,11 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `tools/spell_storing.py`), and eyes of petrification (untyped petrification
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
-   next per-family designs: the
-   scabbard of keen edges (a cross-item blade relation) and the crystal ball's scrying
-   sensor (the spell-storing store/expend machine landed 2026-12-06 — the three rings and
-   the vibrant purple prism type on it). The 6-ft-by-9-ft carpet is flagged broken
+   next per-family design: the
+   crystal ball's scrying sensor (the spell-storing store/expend machine landed 2026-12-06
+   with the three rings and the vibrant purple prism; the scabbard's cross-item blade
+   relation landed the same day, `tools/blade_relations.py`). The 6-ft-by-9-ft carpet is
+   flagged broken
    (2026-12-06: a known mistake
    for this edition — the market row carries no capacity/speed row and none is awaited;
    the mount-slot relation resolved the same day and the horseshoes pair typed on it). The

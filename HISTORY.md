@@ -1520,3 +1520,19 @@ confirm caller-side), applies the typed effects at the stored level componentles
 (no components/XP, no ASF), and expends the stored spell on use. The rings and prism leave
 the stays: UNTYPED 105 → 101 (wondrous 84, rings 4, artifacts 13). tools/test_spell_storing.py
 13 tests. Suite 2057 OK. All --checks 0.
+
+## The scabbard of keen edges' cross-item blade relation (2026-12-06)
+
+The last recorded cross-item need lands as a runtime machine (tools/blade_relations.py,
+11 tests) on the already-typed scabbard. The definition gains a bladeProfile (typed
+keen-edge spell at CL 5th, 3/day on the commandWordPowers row's usage slot, fits text,
+piercing/slashing gate via the weapon's typed physicalDamage ids, exotic "similar" shapes
+caller-confirmed). place_blade records the one-blade relation (receipt names any replaced
+blade); draw_blade clears it (no after-draw clause in the corpus entry — a live effect
+persists to its own expiry); command_keen_edge casts on the placed blade with the blade's
+instance pinned as the effect's itemInstanceId (50 minutes; double-active refuses with the
+spell system's choose-which-to-keep rule and spends no budget; the day gate resets at the
+day boundary). Sheet consumption was already owned: the held weapon's threat range doubles
+while the instance is live (longsword 19-20 → 17-20), never past doubled, piercing/slashing
+only, reverting at expiry. UNTYPED unchanged at 101 (the scabbard never carried a stay).
+Suite 2068 OK. All --checks 0.

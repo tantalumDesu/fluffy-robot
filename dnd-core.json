@@ -257598,7 +257598,20 @@
             "comparableTo": "keen-edge",
             "target": "any blade placed within the scabbard"
           }
-        ]
+        ],
+        "bladeProfile": {
+          "spellId": "keen-edge",
+          "rowId": "keen-edge",
+          "casterLevel": 5,
+          "usesPerDay": 3,
+          "fits": "any knife, dagger, sword, or similar weapon up to and including a greatsword",
+          "bladeDamageTypes": [
+            "Piercing",
+            "Slashing"
+          ],
+          "similarShapes": "caller-adjudicated for exotic blades (confirmed per placement)",
+          "oneBladeAtATime": true
+        }
       },
       "magic:wondrous:figurine-of-wondrous-power-golden-lions": {
         "id": "magic:wondrous:figurine-of-wondrous-power-golden-lions",
@@ -448973,6 +448986,11 @@
         "title": "Keen edge",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:scabbard-of-keen-edges/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:scabbard-of-keen-edges/bladeProfile": {
+        "title": "Blade profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:scabbard-of-keen-edges/bladeProfile"
       },
       "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-golden-lions": {
         "title": "Figurine of wondrous power, golden lions",

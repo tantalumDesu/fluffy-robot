@@ -1677,11 +1677,25 @@ def link_wondrous_uniques(items, lines, source):
                        'It can shrink or enlarge to accommodate any knife, dagger, sword, '
                        'or similar weapon up to and including a greatsword',
                        'Up to three times per day on command, the scabbard casts keen edge '
-                       'on any blade placed within it', span=5)
+                       'on any blade placed within it',
+                       'Faint transmutation; CL 5th', span=5)
     item['weightLb'] = 1
     powers(item, line, dict(
         id='keen-edge', action=None, activation='on-command', dailyLimit=3,
         comparableTo='keen-edge', target='any blade placed within the scabbard'))
+    # The cross-item blade relation (tools/blade_relations.py): the machine
+    # places one bladed weapon, and the 3/day command cast applies the typed
+    # keen-edge spell (10 min./level at the scabbard's CL 5th) with the
+    # blade's instance pinned as the effect's itemInstanceId — the sheet
+    # resolver doubles that weapon's threat range while the instance is live,
+    # never past doubled, only piercing or slashing. The entry carries no
+    # after-draw clause, so the spell's own duration governs.
+    item['bladeProfile'] = dict(
+        spellId='keen-edge', rowId='keen-edge', casterLevel=5, usesPerDay=3,
+        fits='any knife, dagger, sword, or similar weapon up to and including a greatsword',
+        bladeDamageTypes=['Piercing', 'Slashing'],
+        similarShapes='caller-adjudicated for exotic blades (confirmed per placement)',
+        oneBladeAtATime=True)
 
     item, line = typed('magic:wondrous:cloak-of-displacement-major',
                        'Cloak of Displacement, Major',

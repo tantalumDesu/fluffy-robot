@@ -26,10 +26,10 @@ and the tail dropped to 140 entries.
    machines. The remaining reference-only item tail is 101 entries (wondrous 84, rings 4,
    artifacts 13 — the rings and rods families are typed through the 2026-12-06 remainder
    batch and the store/expend machine), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the
-   crystal ball's scrying sensor and the scabbard of keen
-   edges' cross-item blade relation (the spell-storing store/expend machine landed
-   2026-12-06 with the three rings and the vibrant purple ioun prism). The 6-ft-by-9-ft
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped need is concrete: the
+   crystal ball's scrying sensor (the scabbard's cross-item blade relation landed
+   2026-12-06; the spell-storing store/expend machine landed the same day with the three
+   rings and the vibrant purple ioun prism). The 6-ft-by-9-ft
    carpet is flagged broken (2026-12-06: a known mistake for this edition — no
    capacity/speed row is awaited). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
@@ -530,7 +530,14 @@ exception or policy change requires a new decision.
   effects at that level with no components, no XP, and no arcane spell failure, expends the
   stored spell, and rides the stored spell's casting time with a minimum of 1 standard
   action; longer casting times confirm caller-side). The four elemental-command
-  compositions stay reference on their recorded needs.
+  compositions stay reference on their recorded needs. The scabbard of keen edges' cross-item
+  blade relation landed the same day (`tools/blade_relations.py`): the scabbard holds one
+  bladed weapon (gated on the weapon's typed piercing/slashing damage ids, exotic "similar"
+  shapes caller-confirmed) and its 3/day command cast applies the typed keen-edge spell at
+  the scabbard's CL 5th with the blade's item instance pinned as the effect's itemInstanceId
+  — the sheet doubles that weapon's threat range while the instance is live, never past
+  doubled, only piercing or slashing; the entry carries no after-draw clause, so the spell's
+  own duration governs.
   101 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
@@ -4376,3 +4383,23 @@ the machine tests (capacity refusals, the wearer and orbit gates, the standard m
 long-cast confirmation, the componentless receipt, the expenditure). The rings and prism
 leave the stays: UNTYPED-ENTRIES.md regenerated 105 → 101 (wondrous 85 → 84, rings 7 → 4).
 Suite 2057 OK.
+
+## The scabbard of keen edges' cross-item blade relation (2026-12-06)
+
+The last of the recorded cross-item needs lands as a runtime machine (`tools/blade_relations.py`,
+11 tests) on the already-typed scabbard: the definition gains a `bladeProfile` (the typed
+keen-edge spell at the scabbard's CL 5th, three casts per day on the commandWordPowers row's
+usage slot, the fits text, the piercing/slashing blade gate, exotic "similar" shapes
+caller-confirmed per placement). `place_blade` records the blade relation (one blade at a
+time; the receipt names any replaced blade); `draw_blade` clears it — the corpus entry
+carries no after-draw clause, so a live keen edge persists to its own expiry;
+`command_keen_edge` casts on the placed blade, applying the typed spell with the blade's
+instance pinned as the effect's itemInstanceId (50 minutes at CL 5th; a second active
+keen-edge refuses with the spell system's choose-which-to-keep rule and spends no budget;
+the day gate resets at the day boundary). The sheet resolver already owned the consumption:
+the held weapon's threat range doubles while the instance is live (longsword 19–20 →
+17–20), never past doubled, only piercing or slashing. Pinned end to end: the profile
+stamp, the placement gates, the draw bookkeeping, the confirmation gates, the daily budget,
+the double-active refusal, and the sheet consumption with its expiry revert. The scabbard
+stays typed (it never carried a stay); UNTYPED-ENTRIES.md is unchanged at 101 entries.
+Suite 2068 OK.
