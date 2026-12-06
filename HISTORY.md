@@ -1587,3 +1587,17 @@ rift is recorded as caller-adjudicated and composed by no machine). Recorded sea
 stated weight on figurines or the typed don-trap items keeps them out of every typed
 container, and a camp-stored summon refuses as out of possession — conservative gates kept,
 not relaxed. UNTYPED-ENTRIES.md unchanged by the pass. Suite 2101 OK. All --checks 0.
+
+## Integration stage 3 lands (2026-12-06)
+
+The casting-side cluster composes on one ledger: the minor ring's scroll path, the normal
+ring's trigger-rule cast-out (wearer-gated, stored spell expended, componentless), a staff
+power's delayed activation on the campaign clock (the immediate path's long-activation
+refusal, the grant stopping at the reserved deadline, the completion debiting the charge
+and applying the effect at the staff's caster level), a wand's UMD use for a track-less
+wielder, the Extend rod riding a real slot on the stored spell's re-cast (rod use and slot
+both spent on the shared inventory, daily reset pinned), and the UMD natural-1 24-hour
+lockout against the raging barbarian's barred Use Magic Device skill. The acceptance holds:
+typed spell effects land on the derived sheet from three different delivery machines — the
+ring's cast-out, the staff's delayed trigger use, and the wand's spell-trigger use.
+Suite 2102 OK. All --checks 0.

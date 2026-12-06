@@ -4529,3 +4529,24 @@ weight itself cannot be computed) and the summon machine refuses an item stored 
 location as out of possession; the month window is pinned on the carried figurine and the
 don-trap composes from a custody handoff. Suite 2101 OK (the sphere machine test pins the
 subtree destruction at machine level). All --checks 0.
+
+## Integration stage 3 executed: the casting-side cluster (2026-12-06)
+
+The third stage composes the casting-side machines on the same ledger and clock: the minor
+ring's scroll path (the storing scroll expended caller-side, the spell recorded at its
+minimum caster level — resist energy stores at 1st, the ranger's entry, not the sorcerer's
+2nd), the normal ring's store/cast-out through the trigger rule (only the wearer casts; the
+stored spell is expended on use, componentless, no XP cost, no arcane spell failure), a
+staff power's delayed trigger (the immediate workflow refuses the long casting time, the
+reservation rides the campaign clock and the grant stops at its deadline, the completion
+debits one charge and applies the typed effect at the staff's own caster level), a wand
+under Use Magic Device for a character with no caster track (the rolled DC 20 check, the
+typed effect at the registered caster level), the metamagic rod on the stored spell's
+re-cast (Extend without a slot surcharge, the daily rod use and the caster's real slot both
+spent on the shared inventory), and the UMD natural-1 lockout composing with the raging
+barbarian's barred skill list (two machines gating the same attempt; the lock expires after
+its recorded 24 hours). Acceptance pinned: typed spell effects land on the derived sheet
+from three different delivery machines — the ring's cast-out, the staff's delayed trigger
+use, and the wand's spell-trigger use (Bull's Strength's +4 enhancement and Enlarge
+Person's +2 size adjustment compose to 18 Strength and a large size on one sheet; Bear's
+Endurance's +4 lands on the UMD user's sheet). Suite 2102 OK. All --checks 0.

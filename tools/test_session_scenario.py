@@ -671,5 +671,260 @@ class SessionCustodyClusterTest(unittest.TestCase):
         self.assertNotIn('itemId', rows[necklace])
 
 
+class SessionCastingClusterTest(unittest.TestCase):
+    """Integration pass, stage 3 — the casting-side cluster.
+
+    INTEGRATION-PASS.md's third stage: the minor ring's scroll path stores a
+    spell, the normal ring stores and casts out through the trigger rule,
+    a staff power reserves its long activation on the campaign clock, a
+    wand works under Use Magic Device for a character with no caster track
+    (the natural-1 lockout composing with the raging barbarian's blocked
+    skill list), and the metamagic rod rides a real slot on the stored
+    spell's re-cast. Acceptance: typed spell effects land on the derived
+    sheet from three different delivery machines — the storing ring's
+    cast-out, the staff's delayed trigger use, and the wand's spell-trigger
+    use — all on one shared inventory state.
+    """
+
+    def test_the_casting_side_cluster(self):
+        from tools.campaign_ledger import close_encounter, open_encounter
+        from tools.class_abilities import rage_blocked_skill_ids
+        from tools.derived_stats import derive_sheet
+        from tools.effect_state import active_effects
+        from tools.encounter_conditions import change_conditions
+        from tools.item_custody import unequip_item
+        from tools.item_delayed import begin_delayed_trigger_use, complete_delayed_use
+        from tools.level_history import replay_level_history
+        from tools.magic_item_use import (begin_rod_cast, metamagic_rod_for,
+                                          preview_trigger, register_trigger_loot,
+                                          use_trigger)
+        from tools.spell_storing import cast_stored_spell, store_spell
+        from tools.spellcasting import new_slots, plan_cast, slot_budget
+
+        def open_turn(first_actor):
+            nonlocal ledger
+            ledger, encounter = open_encounter(ledger, [first_actor])
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            self.assertTrue(report['turnStarted'])
+            return encounter
+
+        def close(encounter):
+            nonlocal ledger
+            encounter, _ = end_turn(encounter)
+            ledger, report = close_encounter(ledger, encounter,
+                                             end_seconds=ledger['clock']['gameSeconds'])
+            self.assertTrue(report['encounterClosed'])
+
+        ledger = new_campaign_ledger(day_id=1)
+        ledger = add_party_member(ledger, 'hero')
+        ledger = add_party_member(ledger, 'ally')
+        hero_effects = []
+        ally_effects = []
+
+        # Act I — the minor ring's scroll path: the storing scroll is
+        # expended caller-side and the machine records the spell at its
+        # minimum caster level.
+        ledger, minor = grant_item(CORE, ledger, 'magic:rings:spell-storing-minor',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                   apparent_name='Thin ring')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', minor,
+                                         slotId='ring-left')
+        ledger['inventory'], stored_minor = store_spell(
+            CORE, ledger['inventory'], 'hero', minor, attempt_id='store-minor-1',
+            spell_id='resist-energy', via_scroll=True)
+        self.assertEqual(stored_minor['storedLevels'], 1)
+        self.assertEqual(stored_minor['capacityLevels'], 3)
+        self.assertTrue(stored_minor['stored']['viaScroll'])
+        # The minimum caster level needed to cast it (the ranger's 1st-level
+        # entry, not the sorcerer's 2nd).
+        self.assertEqual(stored_minor['stored']['casterLevel'], 1)
+
+        # Act II — the normal ring stores a spell-castable buff and casts it
+        # out through the trigger rule — but only the wearer casts.
+        ledger, normal = grant_item(CORE, ledger, 'magic:rings:spell-storing',
+                                    dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                    apparent_name='Plain gold band')
+        ledger['inventory'], stored = store_spell(
+            CORE, ledger['inventory'], 'hero', normal, attempt_id='store-normal-1',
+            spell_id='bulls-strength', storing_cast_confirmed=True)
+        self.assertEqual(stored['storedSpellNames'], ['Bull’s Strength'])
+        encounter = open_turn('hero')
+        with self.assertRaisesRegex(ValueError, 'The wearer casts the stored spells'):
+            cast_stored_spell(CORE, ledger['inventory'], encounter, 'hero', normal,
+                              attempt_id='carried-refusal', spell_id='bulls-strength',
+                              confirmed_action='standard', caller_provokes=False)
+        close(encounter)
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', normal,
+                                         slotId='ring-right')
+        encounter = open_turn('hero')
+        ledger['inventory'], _, effects, cast_out = cast_stored_spell(
+            CORE, ledger['inventory'], encounter, 'hero', normal,
+            attempt_id='castout-normal-1', spell_id='bulls-strength',
+            confirmed_action='standard', caller_provokes=False)
+        close(encounter)
+        self.assertEqual(cast_out['status'], 'applied')
+        self.assertEqual(cast_out['casterLevel'], 2)
+        self.assertTrue(cast_out['componentless'] and cast_out['noXpCost'])
+        hero_effects.extend(effects)
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][normal]
+                         ['state']['storedSpells'], [])
+
+        # Act III — the staff's delayed trigger: the immediate workflow
+        # refuses the long casting time, the reservation rides the campaign
+        # clock, and the completion debits the charge and applies the typed
+        # effect at the staff's own caster level.
+        ledger, staff = grant_item(CORE, ledger, 'magic:staff-size-alteration',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                   apparent_name='Polished rod')
+        ledger['inventory']['itemsByInstanceId'][staff]['state']['remainingCharges'] = 50
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', staff,
+                                         hand='primary', held=True)
+        plan = preview_trigger(CORE, ledger['inventory'], 'hero', staff,
+                               spell_list_ids=('sorcerer-wizard',),
+                               game_seconds=ledger['clock']['gameSeconds'],
+                               target_confirmed=True, power_id='enlarge-person')
+        self.assertEqual(plan['blockerIds'],
+                         ['long-or-manual-activation-not-implemented'])
+        ledger['inventory'], ledger['clock'], reservation = begin_delayed_trigger_use(
+            CORE, ledger['inventory'], ledger['clock'], 'hero', staff,
+            attempt_id='staff-delay-1', target_id='hero', target_confirmed=True,
+            power_id='enlarge-person', spell_list_ids=('sorcerer-wizard',))
+        self.assertEqual(reservation['completesAtGameSeconds'],
+                         ledger['clock']['gameSeconds'] + 6)
+        ledger, view = grant_time(ledger, 'round', 1, reason='The round completes')
+        self.assertEqual(ledger['timePassage'][-1]['stoppedAtDeadlineIds'],
+                         ['item-activation:staff-delay-1'])
+        ledger['inventory'], ledger['clock'], effects, completion = complete_delayed_use(
+            CORE, ledger['inventory'], ledger['clock'], attempt_id='staff-delay-1',
+            roll_die=lambda sides: 3, outcome='applied')
+        self.assertEqual(completion['status'], 'applied')
+        self.assertEqual(completion['casterLevel'], 8)
+        hero_effects.extend(effects)
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][staff]
+                         ['state']['remainingCharges'], 49)
+        ledger['inventory'] = unequip_item(ledger['inventory'], 'hero', staff)
+
+        # Two of the three deliveries read off one sheet: Bull's Strength
+        # (the ring's stored minimum level) and Enlarge Person (the staff's
+        # own caster level) are both live here.
+        catalog = CORE['effects']['spellEffectsBySpellId']
+        history = replay_level_history(CORE, ['sorcerer'])
+        hero_sheet = derive_sheet(CORE, history, 'human',
+                                  dict(str=12, dex=12, con=12, int=10, wis=10, cha=10),
+                                  inventory_state=ledger['inventory'], actor_id='hero',
+                                  skill_ranks={},
+                                  active_effects=active_effects(
+                                      hero_effects, catalog,
+                                      dict(gameSeconds=ledger['clock']['gameSeconds'] + 1)))
+        # Bull's Strength's +4 enhancement plus Enlarge Person's +2 size
+        # adjustment land together on the same score.
+        self.assertEqual(hero_sheet['abilityScores']['str'], 18)
+        self.assertEqual(hero_sheet['size'], 'large')
+
+        # Act IV — the wand under Use Magic Device: no caster track, a
+        # rolled check at DC 20, and the typed effect at the registered
+        # caster level.
+        ledger['inventory'], wand = register_trigger_loot(
+            CORE, ledger['inventory'], 'ally', 'magic:wands:bear-s-endurance',
+            remaining_charges=50, spell_level=2, caster_level=4)
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'ally', wand,
+                                         hand='primary', held=True)
+        encounter = open_turn('ally')
+        ledger['inventory'], _, effects, wand_receipt = use_trigger(
+            CORE, ledger['inventory'], encounter, 'ally', wand, attempt_id='wand-1',
+            target_id='ally', roll_die=lambda sides: 3, spell_list_ids=(),
+            target_confirmed=True, umd_roll=(20, 20))
+        close(encounter)
+        self.assertEqual(wand_receipt['status'], 'applied')
+        self.assertEqual(wand_receipt['casterLevel'], 4)
+        ally_effects.extend(effects)
+        ledger['inventory'] = unequip_item(ledger['inventory'], 'ally', wand)
+        ally_sheet = derive_sheet(CORE, replay_level_history(CORE, ['barbarian']), 'human',
+                                  dict(str=14, dex=12, con=12, int=10, wis=10, cha=12),
+                                  inventory_state=ledger['inventory'], actor_id='ally',
+                                  skill_ranks={},
+                                  active_effects=active_effects(
+                                      ally_effects, catalog,
+                                      dict(gameSeconds=ledger['clock']['gameSeconds'] + 1)))
+        self.assertEqual(ally_sheet['abilityScores']['con'], 16)
+
+        # Act V — the metamagic rod on the stored spell's re-cast: the rod
+        # supplies Extend without a slot surcharge, spending its daily use
+        # and the caster's real slot on the shared inventory.
+        ledger, rod = grant_item(CORE, ledger, 'magic:rod-metamagic-extend-lesser',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='Short scepter')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', rod,
+                                         hand='primary', held=True)
+        rod_plan = metamagic_rod_for(CORE, ledger['inventory'], 'hero', rod, day_id=1)
+        plan = plan_cast(CORE, 'sorcerer', 'resist-energy', 14, metamagic_rod=rod_plan)
+        self.assertEqual((plan['requiredSlotLevel'],
+                          plan['transforms']['durationMultiplier']), (2, 2))
+        slots = new_slots('sorcerer', slot_budget(CORE, 'sorcerer', 5, 14))
+        encounter = open_turn('hero')
+        ledger['inventory'], _, used_slots, _ = begin_rod_cast(
+            CORE, ledger['inventory'], encounter, 'hero', slots, 'regular:2:0',
+            plan, day_id=1, known_spell_ids={'resist-energy'})
+        close(encounter)
+        self.assertTrue(used_slots['slots']['regular:2:0']['expended'])
+        self.assertEqual(metamagic_rod_for(CORE, ledger['inventory'], 'hero', rod,
+                                           day_id=1)['used'], 1)
+        self.assertEqual(metamagic_rod_for(CORE, ledger['inventory'], 'hero', rod,
+                                           day_id=2)['used'], 0)
+
+        # Act VI — the UMD lockout and the rage gate on one actor's day: a
+        # natural 1 locks the staff away for 24 hours, and while raging the
+        # Use Magic Device skill itself is barred — two machines gating the
+        # same attempt.
+        ledger, charming = grant_item(CORE, ledger, 'magic:staff-charming',
+                                      dict(kind='carrier', actorId='ally'),
+                                      owner_id='ally', apparent_name='Carved staff')
+        ledger['inventory']['itemsByInstanceId'][charming]['state']['remainingCharges'] = 10
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'ally', charming,
+                                         hand='primary', held=True)
+        encounter = open_turn('ally')
+        ledger['inventory'], _, _, failed = use_trigger(
+            CORE, ledger['inventory'], encounter, 'ally', charming,
+            attempt_id='umd-fail-1', target_id='ally', roll_die=lambda sides: 3,
+            spell_list_ids=(), target_confirmed=True, power_id='charm-person',
+            umd_roll=(1, 1), manual_outcome='negated-by-table')
+        self.assertEqual(failed['status'], 'activation-check-failed')
+        self.assertTrue(ledger['inventory']['itemsByInstanceId'][charming]
+                        ['state']['triggerLockUntilByActorId']['ally'])
+        locked = preview_trigger(CORE, ledger['inventory'], 'ally', charming,
+                                 spell_list_ids=(),
+                                 game_seconds=ledger['clock']['gameSeconds'],
+                                 target_confirmed=True, power_id='charm-person',
+                                 manual_outcome='negated-by-table')
+        self.assertEqual(locked['blockerIds'], ['umd-lockout'])
+        encounter = change_conditions(CORE, encounter, 'ally', machine='rage',
+                                      event='rage-started')
+        self.assertEqual(encounter['actorConditions']['ally']['rage']['id'], 'raging')
+        self.assertIn('use-magic-device', rage_blocked_skill_ids(CORE))
+        close(encounter)
+        ledger, _ = grant_time(ledger, 'day', 1, reason='The lockout runs its day')
+        unlocked = preview_trigger(CORE, ledger['inventory'], 'ally', charming,
+                                   spell_list_ids=(),
+                                   game_seconds=ledger['clock']['gameSeconds'],
+                                   target_confirmed=True, power_id='charm-person',
+                                   manual_outcome='negated-by-table')
+        self.assertEqual(unlocked['blockerIds'], [])
+
+        # One state object and the session's own invariants, unchanged.
+        attempt_ids = list(ledger['inventory'].get('resolvedItemUses', {}))
+        self.assertEqual(len(attempt_ids), len(set(attempt_ids)))
+        self.assertEqual(sorted(attempt_ids),
+                         ['castout-normal-1', 'staff-delay-1', 'store-minor-1',
+                          'store-normal-1', 'umd-fail-1', 'wand-1'])
+        entry_ids = sorted(record['entryId'] for group in
+                           (ledger['timePassage'], ledger['encounters'], ledger['activations'],
+                            ledger['identifications'], ledger['reveals'], ledger['purchases'],
+                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                           for record in group)
+        self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
+        view = player_campaign_view(CORE, ledger, 'hero')
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+
+
 if __name__ == '__main__':
     unittest.main()
