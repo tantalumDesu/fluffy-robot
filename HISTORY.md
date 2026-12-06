@@ -1916,3 +1916,25 @@ Sandbox note: the recycle dropped the sandbox-local tools/__init__.py that made
 `unittest discover -s tools` import the tests in package mode; the suite runs with
 `python -m unittest discover -s tools -t .` (top level = the repository root), and the
 untracked tools/__init__.py stays out of Git per the standing rule.
+
+## The machine-consumed feats flip: twenty-four pointers, the feat tail reads 53 (2026-12-06)
+
+Slice two of the feat tail: the feats the typed machinery already consumes flip to
+automation='partial' with a pointer naming the consuming function (tools/feat_machines.py
+owns the flip table, fail-closed on already-typed or missing records). The ten metamagic
+feats (empower, enlarge, extend, heighten, improved metamagic, maximize, quicken, silent,
+still, widen) point at spellcasting.metamagic_catalog — the slot increases are
+regex-verified against each feat's own prose, quicken's free-action/once-per-round economy
+is consumed by game_time.schedule_cast, and improved metamagic's reduction by plan_cast.
+The three weapon proficiencies point at feat_grants.weapon_proficiency_grants over the
+records' weaponProficiencyGrant stamps — and simple-weapon-proficiency now carries the
+grant stamp its prose states ("You make attack rolls with simple weapons normally"; druids,
+monks, rogues, and wizards are the characters who need the feat), joining martial and
+exotic. The five armor/shield proficiencies point at derived_stats' proficiency waivers;
+improved-critical's doubled threat range and rapid-reload's per-crossbow actions point at
+their record stamps; spell-mastery's intelligence-scaled choice and familiar-spell's daily
+familiar casting point at their selection grants; improved-spell-capacity's extra slot and
+spell-knowledge's two learned spells point at the epic casting-feat machines
+(epic_slot_grants / epic_known_levels). The audit's feat count reads 53 (was 77): the
+remaining feats are the sheet-facing families — maneuvers, ranged, mounted, class-support —
+awaiting their slices. Suite 2269 OK. All --checks 0.

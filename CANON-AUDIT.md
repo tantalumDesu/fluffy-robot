@@ -99,7 +99,12 @@ new machines — leaving the reference-only tail at exactly three wondrous recor
    the crafting-job machinery and the new item-creation jobs (tools/item_creation_jobs.py),
    whose potion/scroll/wand quotes follow the feats' verbatim formulas and whose rod/staff/
    ring/wondrous quotes join the accessory and wondrous tables' own rows (484 priced items);
-   the audit's feat count now tracks automation=='reference'.
+   the audit's feat count now tracks automation=='reference'. The second feat slice flipped the
+twenty-four machine-consumed feats (metamagic ×10, weapon/armor/shield proficiencies ×8,
+improved-critical, rapid-reload, spell-mastery, familiar-spell, improved-spell-capacity,
+spell-knowledge) to machine pointers via tools/feat_machines.py — simple-weapon-proficiency
+now carries the grant stamp its prose states — leaving the sheet-facing families for their
+slices.
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft

@@ -123,7 +123,11 @@ def encode_feats(feats, maximum_casting_rows):
                                    stacksWithSelf=stack if not repeat_evidence or stack or distinct else None,
                                    distinctChoice=distinct, choiceKey=CHOICES.get(key), evidence=repeat_evidence,
                                    choiceNeedsReview=key in CHOICE_REVIEW)
-        if key in ('exotic-weapon-proficiency', 'martial-weapon-proficiency'):
+        if key in ('simple-weapon-proficiency', 'exotic-weapon-proficiency',
+                   'martial-weapon-proficiency'):
+            # Simple's prose grants the whole category ("You make attack rolls with
+            # simple weapons normally"); druids, monks, rogues, and wizards are the
+            # characters who need the feat.
             record['weaponProficiencyGrant'] = {'category': key.split('-', 1)[0]}
         if key == 'rapid-reload':
             record['reloadByWeaponId'] = {'weapon:crossbow-' + kind: dict(action=action, provokes=True)

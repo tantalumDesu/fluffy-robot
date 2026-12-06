@@ -54,6 +54,7 @@ if __package__:
     from .timing_audit import catalog as timing_audit_catalog, usage_index
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
     from .artifact_links import link_artifacts
+    from .feat_machines import link_feat_machines
     from .item_creation_feats import link_item_creation_feats
     from .vocab_items import link_vocab_items
     from .prayer_beads import link_strand_profiles
@@ -110,6 +111,7 @@ else:
     from timing_audit import catalog as timing_audit_catalog, usage_index
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
     from artifact_links import link_artifacts
+    from feat_machines import link_feat_machines
     from item_creation_feats import link_item_creation_feats
     from vocab_items import link_vocab_items
     from prayer_beads import link_strand_profiles
@@ -1832,6 +1834,7 @@ def build(old):
     groups['effects']['featEffectsByFeatId'] = feat_effects
     for key in feat_effects:
         feat_records[key]['automation'] = 'partial'
+    link_feat_machines(feat_records)
     for entries in (*spell_effects.values(), *feat_effects.values(),
                     *(rule['modifiers'] for rule in policies.values())):
         annotate(entries)
