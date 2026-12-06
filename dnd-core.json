@@ -259744,12 +259744,42 @@
         "name": "Cube of frost resistance",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 329
         },
-        "descriptionFamilyId": "cube-of-frost-resistance"
+        "descriptionFamilyId": "cube-of-frost-resistance",
+        "commandWordPowers": [
+          {
+            "id": "press",
+            "action": null,
+            "activation": "command word",
+            "togglePower": true,
+            "payload": {
+              "area": {
+                "cubeFt": 10,
+                "centeredOn": "the possessor, or the cube itself if placed on a surface"
+              },
+              "temperature": {
+                "minFahrenheit": 65
+              },
+              "absorbs": "all cold-based attacks",
+              "collapse": {
+                "when": "more than 50 points of cold damage in 1 round",
+                "form": "portable",
+                "lockout": {
+                  "unit": "hour",
+                  "amount": 1
+                }
+              },
+              "destroyed": {
+                "when": "more than 100 points of cold damage in a 10-round period"
+              },
+              "worldResolution": "caller-side field"
+            }
+          }
+        ]
       },
       "magic:wondrous:helm-of-telepathy": {
         "id": "magic:wondrous:helm-of-telepathy",
@@ -261540,12 +261570,50 @@
         "name": "Robe of stars",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1040
         },
-        "descriptionFamilyId": "robe-of-stars"
+        "descriptionFamilyId": "robe-of-stars",
+        "commandWordPowers": [
+          {
+            "id": "astral-travel",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "travelsTo": "the Astral Plane",
+              "physically": true,
+              "carries": "all that she is wearing or carrying",
+              "asSpell": "astral-projection",
+              "worldResolution": "caller-side planar travel"
+            }
+          },
+          {
+            "id": "star-shuriken",
+            "action": null,
+            "activation": "command word",
+            "usesEver": 6,
+            "payload": {
+              "shuriken": {
+                "equivalent": "+5 shuriken",
+                "count": "up to six embroidered stars"
+              },
+              "proficiencyGranted": true,
+              "disappearsAfterUse": true
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "luckBonus": {
+              "statId": "saves",
+              "amount": 1,
+              "kind": "luck"
+            },
+            "text": "It gives its wearer a +1 luck bonus on all saving throws"
+          }
+        ]
       },
       "magic:wondrous:carpet-of-flying-10-ft-by-10-ft": {
         "id": "magic:wondrous:carpet-of-flying-10-ft-by-10-ft",
@@ -261604,12 +261672,70 @@
         "name": "Cube of force",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 305
         },
-        "descriptionFamilyId": "cube-of-force"
+        "descriptionFamilyId": "cube-of-force",
+        "cubeOfForceProfile": {
+          "chargesPerDay": 36,
+          "damageDrain": {
+            "threshold": 30,
+            "chargesPer": "10 points beyond 30"
+          },
+          "spellsCannotCross": "cannot be cast into or out of the cube",
+          "spellDrainsById": {
+            "horn-of-blasting": 6,
+            "wall-of-fire": 2,
+            "passwall": 3,
+            "disintegrate": 6,
+            "phase-door": 5,
+            "prismatic-spray": 7
+          },
+          "facesById": [
+            {
+              "face": 1,
+              "chargeCost": 1,
+              "maxSpeed": "30 ft.",
+              "effect": "Keeps out gases, wind, etc."
+            },
+            {
+              "face": 2,
+              "chargeCost": 2,
+              "maxSpeed": "20 ft.",
+              "effect": "Keeps out nonliving matter"
+            },
+            {
+              "face": 3,
+              "chargeCost": 3,
+              "maxSpeed": "15 ft.",
+              "effect": "Keeps out living matter"
+            },
+            {
+              "face": 4,
+              "chargeCost": 4,
+              "maxSpeed": "10 ft.",
+              "effect": "Keeps out magic"
+            },
+            {
+              "face": 5,
+              "chargeCost": 6,
+              "maxSpeed": "10 ft.",
+              "effect": "Keeps out all things"
+            },
+            {
+              "face": 6,
+              "chargeCost": 0,
+              "maxSpeed": "As normal",
+              "effect": "Deactivates"
+            }
+          ],
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 305
+          }
+        }
       },
       "magic:wondrous:bracers-of-armor-8": {
         "id": "magic:wondrous:bracers-of-armor-8",
@@ -262050,12 +262176,24 @@
         "name": "Well of many worlds",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1214
         },
-        "descriptionFamilyId": "well-of-many-worlds"
+        "descriptionFamilyId": "well-of-many-worlds",
+        "wellProfile": {
+          "casts": "anything placed within it",
+          "destination": "a parallel world, another planet, or a different plane (chosen randomly)",
+          "rerolls": "If the well is moved, the random factor again comes into play",
+          "handling": "It can be picked up, folded, or rolled, just as a portable hole can be",
+          "twoWay": true,
+          "worldResolution": "caller-side travel and arrivals",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1214
+          }
+        }
       },
       "magic:wondrous:manual-of-bodily-health-3": {
         "id": "magic:wondrous:manual-of-bodily-health-3",
@@ -262248,12 +262386,34 @@
         "name": "Apparatus of the crab",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 35
         },
-        "descriptionFamilyId": "apparatus-of-the-crab"
+        "descriptionFamilyId": "apparatus-of-the-crab",
+        "apparatusProfile": {
+          "barrel": {
+            "searchDC": 20,
+            "opens": "a hatch in one end"
+          },
+          "levers": 10,
+          "leversUnlabeled": true,
+          "vehicle": {
+            "hitPoints": 200,
+            "hardness": 15,
+            "landSpeedFt": 20,
+            "swimSpeedFt": 20,
+            "armorClass": 20,
+            "armorClassComponents": "–1 size, +11 natural",
+            "attack": "Atk +12 melee (2d8, 2 pincers)"
+          },
+          "leverEffects": "the ten levers’ functions resolve caller-side from the table",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 35
+          }
+        }
       },
       "magic:wondrous:mantle-of-spell-resistance": {
         "id": "magic:wondrous:mantle-of-spell-resistance",
@@ -262285,12 +262445,30 @@
         "name": "Mirror of opposition",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 898
         },
-        "descriptionFamilyId": "mirror-of-opposition"
+        "descriptionFamilyId": "mirror-of-opposition",
+        "commandWordPowers": [
+          {
+            "id": "oppose",
+            "action": null,
+            "activation": "command word",
+            "togglePower": true,
+            "dailyLimit": 4,
+            "payload": {
+              "duplicate": {
+                "exact": true,
+                "possessions": "all the possessions and powers of its original (including magic)",
+                "immediatelyAttacks": "the original",
+                "disappearsWhen": "upon the defeat or destruction of either the duplicate or the original",
+                "worldResolution": "caller-side duplicate and combat"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:strand-of-prayer-beads-greater": {
         "id": "magic:wondrous:strand-of-prayer-beads-greater",
@@ -262884,12 +263062,92 @@
         "name": "Helm of brilliance",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 660
         },
-        "descriptionFamilyId": "helm-of-brilliance"
+        "descriptionFamilyId": "helm-of-brilliance",
+        "commandWordPowers": [
+          {
+            "id": "prismatic-spray-diamond",
+            "action": null,
+            "activation": "command word",
+            "usesEver": 10,
+            "payload": {
+              "asSpell": "prismatic-spray",
+              "save": {
+                "kind": "Will",
+                "dc": 20
+              },
+              "gem": "diamond"
+            }
+          },
+          {
+            "id": "wall-of-fire-ruby",
+            "action": null,
+            "activation": "command word",
+            "usesEver": 20,
+            "payload": {
+              "asSpell": "wall-of-fire",
+              "gem": "ruby"
+            }
+          },
+          {
+            "id": "fireball-fire-opal",
+            "action": null,
+            "activation": "command word",
+            "usesEver": 30,
+            "payload": {
+              "asSpell": "fireball",
+              "damage": "10d6",
+              "save": {
+                "kind": "Reflex",
+                "dc": 20,
+                "mode": "half"
+              },
+              "gem": "fire opal"
+            }
+          },
+          {
+            "id": "daylight-opal",
+            "action": null,
+            "activation": "command word",
+            "usesEver": 40,
+            "payload": {
+              "asSpell": "daylight",
+              "gem": "opal"
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "undeadLight": {
+              "radiusFt": 30,
+              "damage": "1d6",
+              "per": "round",
+              "text": "emanates a bluish light when undead are within 30 feet, causing 1d6 points of damage per round to all such creatures within that range"
+            },
+            "flamingWeapon": {
+              "takes": "1 round to take effect",
+              "inAddition": "whatever abilities the weapon may already have, unless it already is a flaming weapon"
+            },
+            "fireResistance": {
+              "amount": 30,
+              "doesNotStack": true
+            },
+            "overload": {
+              "trigger": "damaged by magical fire (after the fire protection is taken into account) and fails an additional DC 15 Will save",
+              "diamonds": "prismatic sprays that each randomly target a creature within range (possibly the wearer)",
+              "rubies": "straight-line walls of fire extending outward in a random direction",
+              "fireOpals": "fireballs centered on the helm wearer",
+              "opalsAndHelm": "destroyed",
+              "resolution": "caller-side detonation"
+            },
+            "depletion": "Once all its jewels have lost their magic, the helm loses its powers and the gems turn to worthless powder; removing a jewel destroys it",
+            "oneUsePerRound": "The helm may be used once per round, but each gem can perform its spell-like power just once"
+          }
+        ]
       },
       "magic:wondrous:manual-of-bodily-health-5": {
         "id": "magic:wondrous:manual-of-bodily-health-5",
@@ -263248,24 +263506,188 @@
         "name": "Cubic gate",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 333
         },
-        "descriptionFamilyId": "cubic-gate"
+        "descriptionFamilyId": "cubic-gate",
+        "commandWordPowers": [
+          {
+            "id": "press-open",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "opens": "a gate to a random point on the plane keyed to that side",
+              "oneGateOnly": "It is impossible to open more than one gate at a time",
+              "outsiderChance": {
+                "chancePct": 10,
+                "per": "minute",
+                "determine": "randomly"
+              },
+              "gateResolution": "caller-side gate"
+            }
+          },
+          {
+            "id": "press-close",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "closes": "the gate (pressing the side a second time)"
+            }
+          },
+          {
+            "id": "press-twice-transport",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "transports": "the character to a random point on the other plane",
+              "carries": "all creatures in adjacent squares",
+              "escape": {
+                "kind": "Will",
+                "dc": 23,
+                "mode": "avoids this fate"
+              },
+              "travelResolution": "caller-side"
+            }
+          }
+        ]
       },
       "magic:wondrous:iron-flask": {
         "id": "magic:wondrous:iron-flask",
         "name": "Iron flask",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 797
         },
-        "descriptionFamilyId": "iron-flask"
+        "descriptionFamilyId": "iron-flask",
+        "flaskProfile": {
+          "save": {
+            "kind": "Will",
+            "dc": 19,
+            "mode": "forces the creature in on a failure"
+          },
+          "rangeText": "The range of this effect is 60 feet",
+          "dailyLimit": 1,
+          "oneCaptiveText": "Only one creature at a time can be so contained",
+          "freeing": {
+            "byCommandWord": "forced to serve for 1 hour",
+            "withoutIt": "the creature acts according to its natural inclinations (usually attacks the user)"
+          },
+          "secondAttempt": {
+            "saveBonus": 2,
+            "hostile": true
+          },
+          "contentsTable": [
+            {
+              "d100": "01–50",
+              "contents": "Empty"
+            },
+            {
+              "d100": "51–54",
+              "contents": "Large air elemental"
+            },
+            {
+              "d100": "55–58",
+              "contents": "Arrowhawk"
+            },
+            {
+              "d100": "59–62",
+              "contents": "Large earth elemental"
+            },
+            {
+              "d100": "63–66",
+              "contents": "Xorn"
+            },
+            {
+              "d100": "67–70",
+              "contents": "Large fire elemental"
+            },
+            {
+              "d100": "71–74",
+              "contents": "Salamander"
+            },
+            {
+              "d100": "75–78",
+              "contents": "Large water elemental"
+            },
+            {
+              "d100": "79–82",
+              "contents": "Adult tojanida"
+            },
+            {
+              "d100": "83–84",
+              "contents": "Chaos Beast"
+            },
+            {
+              "d100": "85–86",
+              "contents": "Formian taskmaster"
+            },
+            {
+              "d100": "87",
+              "contents": "Demon (vrock)"
+            },
+            {
+              "d100": "88",
+              "contents": "Demon (hezrou)"
+            },
+            {
+              "d100": "89",
+              "contents": "Demon (glabrezu)"
+            },
+            {
+              "d100": "90",
+              "contents": "Demon (succubus)"
+            },
+            {
+              "d100": "91",
+              "contents": "Devil (osyluth)"
+            },
+            {
+              "d100": "92",
+              "contents": "Devil (barbazu)"
+            },
+            {
+              "d100": "93",
+              "contents": "Devil (erinyes)"
+            },
+            {
+              "d100": "94",
+              "contents": "Devil (cornugon)"
+            },
+            {
+              "d100": "95",
+              "contents": "Celestial (avoral)"
+            },
+            {
+              "d100": "96",
+              "contents": "Celestial (ghaele)"
+            },
+            {
+              "d100": "97",
+              "contents": "Formian myrmarch"
+            },
+            {
+              "d100": "98",
+              "contents": "Arrowhawk, elder"
+            },
+            {
+              "d100": "99",
+              "contents": "Rakshasa"
+            },
+            {
+              "d100": "100",
+              "contents": "Demon (balor) or devil (pit fiend)—equal chance for either"
+            }
+          ],
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 797
+          }
+        }
       },
       "magic:wondrous:mirror-of-mental-prowess": {
         "id": "magic:wondrous:mirror-of-mental-prowess",
@@ -263341,12 +263763,39 @@
         "name": "Mirror of life trapping",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 878
         },
-        "descriptionFamilyId": "mirror-of-life-trapping"
+        "descriptionFamilyId": "mirror-of-life-trapping",
+        "mirrorProfile": {
+          "cellsCount": 15,
+          "trap": {
+            "radiusFt": 30,
+            "save": {
+              "kind": "Will",
+              "dc": 23,
+              "mode": "trapped"
+            },
+            "immune": [
+              "constructs",
+              "undead",
+              "inanimate objects and other nonliving matter"
+            ],
+            "gazeText": "drops to 50% if the creature is aware that the mirror traps life and seeks to avoid looking at it (treat as a gaze attack)"
+          },
+          "reflectionChance": {
+            "unaware": 100,
+            "aware": 50
+          },
+          "equipmentRemainsBehind": true,
+          "perPrisonerCommandWordsText": "Each pair of command words is specific to each prisoner",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 878
+          }
+        }
       },
       "magic:cursed:sphere-of-annihilation": {
         "id": "magic:cursed:sphere-of-annihilation",
@@ -453515,6 +453964,41 @@
         "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/source"
       },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press": {
+        "title": "Press",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload/area": {
+        "title": "Area",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload/area"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload/temperature": {
+        "title": "Temperature",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload/temperature"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload/collapse": {
+        "title": "Collapse",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload/collapse"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload/collapse/lockout": {
+        "title": "Lockout",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload/collapse/lockout"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/press/payload/destroyed": {
+        "title": "Destroyed",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-frost-resistance/commandWordPowers/0/payload/destroyed"
+      },
       "inventory.itemsById/magic:wondrous:helm-of-telepathy": {
         "title": "Helm of telepathy",
         "kind": "reference",
@@ -454521,6 +455005,31 @@
         "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars",
         "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/source"
       },
+      "inventory.itemsById/magic:wondrous:robe-of-stars/commandWordPowers/astral-travel": {
+        "title": "Astral travel",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-stars/commandWordPowers/astral-travel/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-stars/commandWordPowers/star-shuriken": {
+        "title": "Star shuriken",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-stars/commandWordPowers/star-shuriken/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-stars/commandWordPowers/star-shuriken/payload/shuriken": {
+        "title": "Shuriken",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-stars/commandWordPowers/1/payload/shuriken"
+      },
       "inventory.itemsById/magic:wondrous:carpet-of-flying-10-ft-by-10-ft": {
         "title": "Carpet of flying, 10 ft. by 10 ft.",
         "kind": "reference",
@@ -454548,6 +455057,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:cube-of-force",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cube-of-force/source"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile": {
+        "title": "Cube of force profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile/damageDrain": {
+        "title": "Damage drain",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile/damageDrain"
+      },
+      "inventory.itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile/spellDrainsById": {
+        "title": "Spell drains by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cube-of-force/cubeOfForceProfile/spellDrainsById"
       },
       "inventory.itemsById/magic:wondrous:bracers-of-armor-8": {
         "title": "Bracers of armor +8",
@@ -454745,6 +455270,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:well-of-many-worlds",
         "sourcePath": "/inventory/itemsById/magic:wondrous:well-of-many-worlds/source"
       },
+      "inventory.itemsById/magic:wondrous:well-of-many-worlds/wellProfile": {
+        "title": "Well profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:well-of-many-worlds/wellProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:well-of-many-worlds/wellProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:manual-of-bodily-health-3": {
         "title": "Manual of bodily health +3",
         "kind": "reference",
@@ -454907,6 +455438,22 @@
         "corePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab",
         "sourcePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab/source"
       },
+      "inventory.itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile": {
+        "title": "Apparatus profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile/barrel": {
+        "title": "Barrel",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile/barrel"
+      },
+      "inventory.itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile/vehicle": {
+        "title": "Vehicle",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:apparatus-of-the-crab/apparatusProfile/vehicle"
+      },
       "inventory.itemsById/magic:wondrous:mantle-of-spell-resistance": {
         "title": "Mantle of spell resistance",
         "kind": "reference",
@@ -454918,6 +455465,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-opposition",
         "sourcePath": "/inventory/itemsById/magic:wondrous:mirror-of-opposition/source"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/oppose": {
+        "title": "Oppose",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/oppose/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/oppose/payload/duplicate": {
+        "title": "Duplicate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-opposition/commandWordPowers/0/payload/duplicate"
       },
       "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater": {
         "title": "Strand of prayer beads, greater",
@@ -455334,6 +455896,56 @@
         "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance",
         "sourcePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/source"
       },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/prismatic-spray-diamond": {
+        "title": "Prismatic spray diamond",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/prismatic-spray-diamond/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/prismatic-spray-diamond/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/wall-of-fire-ruby": {
+        "title": "Wall of fire ruby",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/wall-of-fire-ruby/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/fireball-fire-opal": {
+        "title": "Fireball fire opal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/fireball-fire-opal/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/fireball-fire-opal/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/2/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/daylight-opal": {
+        "title": "Daylight opal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/3"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/daylight-opal/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-brilliance/commandWordPowers/3/payload"
+      },
       "inventory.itemsById/magic:wondrous:manual-of-bodily-health-5": {
         "title": "Manual of bodily health +5",
         "kind": "reference",
@@ -455590,11 +456202,72 @@
         "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cubic-gate/source"
       },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-open": {
+        "title": "Press open",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-open/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-open/payload/outsiderChance": {
+        "title": "Outsider chance",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/0/payload/outsiderChance"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-close": {
+        "title": "Press close",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-close/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-twice-transport": {
+        "title": "Press twice transport",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-twice-transport/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:cubic-gate/commandWordPowers/press-twice-transport/payload/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cubic-gate/commandWordPowers/2/payload/escape"
+      },
       "inventory.itemsById/magic:wondrous:iron-flask": {
         "title": "Iron flask",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:iron-flask",
         "sourcePath": "/inventory/itemsById/magic:wondrous:iron-flask/source"
+      },
+      "inventory.itemsById/magic:wondrous:iron-flask/flaskProfile": {
+        "title": "Flask profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-flask/flaskProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:iron-flask/flaskProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:iron-flask/flaskProfile/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-flask/flaskProfile/save"
+      },
+      "inventory.itemsById/magic:wondrous:iron-flask/flaskProfile/freeing": {
+        "title": "Freeing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-flask/flaskProfile/freeing"
+      },
+      "inventory.itemsById/magic:wondrous:iron-flask/flaskProfile/secondAttempt": {
+        "title": "Second attempt",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-flask/flaskProfile/secondAttempt"
       },
       "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess": {
         "title": "Mirror of mental prowess",
@@ -455663,6 +456336,27 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping",
         "sourcePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/source"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile": {
+        "title": "Mirror profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/trap": {
+        "title": "Trap",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/trap"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/trap/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/trap/save"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/reflectionChance": {
+        "title": "Reflection chance",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/reflectionChance"
       },
       "inventory.itemsById/magic:cursed:sphere-of-annihilation": {
         "title": "Sphere of Annihilation",

@@ -129,9 +129,14 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # hand, helm, orb, bands, rope, scarab, phylacteries, periapt,
         # titans, shackles, bracelet, deck), and the wearable slice (the
         # monk's belt, archery bracers, darkskull, druid's vestment, hand
-        # of glory, ring gates, the eyes, cloak, lyre, mask).
-        self.assertEqual(len(reference), 13)
-        self.assertGreater(len(reference), 10, 'a large wondrous corpus remains prose-only by design')
+        # of glory, ring gates, the eyes, cloak, lyre, mask), and the
+        # big-machine slice (iron flask, cube of force, mirror of life
+        # trapping, robe of stars, helm of brilliance, mirror of
+        # opposition, cubic gate, frost cube, the well, apparatus). The
+        # wondrous tail is the three recorded stays: the flagged carpet
+        # row, universal solvent, and the unguent.
+        self.assertEqual(len(reference), 3)
+        self.assertGreater(len(reference), 1, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':

@@ -1778,3 +1778,33 @@ building (the once-per-day protection song and the once-per-week construction st
 DC 18 Perform gate), and the mask of the skull (the once-per-day fly-out after an hour worn,
 the finger-of-death save, the 3d6+13 saved effect, the mask's own body). UNTYPED 39 → 26
 (wondrous 13, artifacts 13). Suite 2200 OK. All --checks 0.
+
+## The big-machine slice types: ten items, the wondrous tail is three recorded stays (2026-12-06)
+
+The reduction's seventh slice lands the big-machine wondrous items on three new machines and
+a stamp batch. The iron flask machine (tools/iron_flask.py, 6 tests): capture_creature
+confirms the DC 19 Will failure, gates the once-per-day command word on the campaign day,
+holds one captive, records the second attempt's +2 save bonus and hostility (and refuses a
+second attempt without the prior captive), and free_creature frees with or without the
+command word (the forced 1-hour service or the natural inclinations recorded); the verbatim
+25-row d% contents table rides the profile. The cube of force machine (tools/cube_of_force.py,
+5 tests): the 36-charge pool renews each campaign day, pressing a face drains its per-minute
+cost and records the speed cap, face 6 or the active face deactivates free, drain_charges
+records damage and spell drains against the pool, and a still-active screen honestly persists
+across a day boundary. The mirror of life trapping machine (tools/mirror_life_trapping.py,
+4 tests): trap_creature records the confirmed save into a cell (constructs, undead, and
+nonliving matter refused; the unaware-100%/aware-50% reflection chances recorded; equipment
+left behind), call_prisoner brings the powerless reflection to the surface, free_prisoner
+empties the cell. Stamps: the robe of stars (astral travel, six +5 shuriken on a uses-ever
+pool with granted proficiency, the +1 luck saves passive), the helm of brilliance (four gem
+pools of 10/20/30/40 with their spells, the undead light, the flaming weapon, fire resistance
+30, the magical-fire overload detonation recorded), the mirror of opposition (the 4-per-day
+toggle whose duplicate resolves caller-side), the cubic gate (open/close/twice-press
+transport with the 10%-per-minute outsider chance and the DC 23 saves), the cube of frost
+resistance (the toggle with its 50-point collapse lockout and 100-point destruction), the
+well of many worlds (the two-way random-destination profile), and the apparatus of the crab
+(the vehicle frame: hp 200, hardness 15, AC 20, the pincers, ten unlabeled levers resolved
+caller-side). UNTYPED 26 → 16: three wondrous recorded stays (the flagged 6-ft-by-9-ft
+carpet row, universal solvent, the unguent of timelessness) and the thirteen artifacts, whose
+typing the owner now directs — type where machinery exists, build new machines where needed,
+another integration pass afterwards if needs be. Suite 2221 OK. All --checks 0.

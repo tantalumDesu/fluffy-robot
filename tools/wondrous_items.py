@@ -3025,6 +3025,362 @@ def link_wondrous_oddballs(items, lines, source):
         source=source(PROSE, line=line))
     item['resolution'] = 'supported-workflow'
 
+    # --- slice 7: the big-machine items' stamps ---
+
+    item, line = typed('magic:wondrous:robe-of-stars', 'Robe of Stars',
+                       'travel physically to the Astral Plane, along with all that '
+                       'she is wearing or carrying',
+                       'It gives its wearer a +1 luck bonus on all saving throws',
+                       'use up to six of the embroidered stars on the chest portion '
+                       'of the robe as +5 shuriken',
+                       'The robe grants its wearer proficiency with such weapons',
+                       'Each shuriken disappears after it is used',
+                       span=8)
+    powers(item, line,
+           dict(id='astral-travel', action=None, activation='command word',
+                payload=dict(travelsTo='the Astral Plane',
+                             physically=True,
+                             carries='all that she is wearing or carrying',
+                             asSpell='astral-projection',
+                             worldResolution='caller-side planar travel')),
+           dict(id='star-shuriken', action=None, activation='command word',
+                usesEver=6,
+                payload=dict(shuriken=dict(equivalent='+5 shuriken',
+                                           count='up to six embroidered stars'),
+                             proficiencyGranted=True,
+                             disappearsAfterUse=True)))
+    passive(item, line, dict(
+        luckBonus=dict(statId='saves', amount=1, kind='luck'),
+        text='It gives its wearer a +1 luck bonus on all saving throws'))
+
+    item, line = typed('magic:wondrous:helm-of-brilliance', 'Helm of Brilliance',
+                       'ten diamonds, twenty rubies, thirty fire opals, and forty '
+                       'opals',
+                       'Diamond: Prismatic spray (save DC 20)',
+                       'Ruby: Wall of fire',
+                       'Fire opal: Fireball (10d6, Reflex DC 20 half )',
+                       'Opal: Daylight',
+                       'The helm may be used once per round, but each gem can perform '
+                       'its spell-like power just once',
+                       'It emanates a bluish light when undead are within 30 feet',
+                       'This light causes 1d6 points of damage per round',
+                       'command any weapon he wields to become a flaming weapon',
+                       'The command takes 1 round to take effect',
+                       'The helm provides resistance to fire 30',
+                       'does not stack with similar protection from other sources',
+                       'the helm loses its powers and the gems turn to worthless '
+                       'powder',
+                       'Removing a jewel destroys it',
+                       'If a creature wearing the helm is damaged by magical fire (after the fire '
+                       'protection is taken into account) and fails an additional '
+                       'DC 15 Will save',
+                       'the remaining gems on the helm overload and detonate',
+                       span=20)
+    powers(item, line,
+           dict(id='prismatic-spray-diamond', action=None, activation='command word',
+                usesEver=10,
+                payload=dict(asSpell='prismatic-spray', save=dict(kind='Will', dc=20),
+                             gem='diamond')),
+           dict(id='wall-of-fire-ruby', action=None, activation='command word',
+                usesEver=20,
+                payload=dict(asSpell='wall-of-fire', gem='ruby')),
+           dict(id='fireball-fire-opal', action=None, activation='command word',
+                usesEver=30,
+                payload=dict(asSpell='fireball', damage='10d6',
+                             save=dict(kind='Reflex', dc=20, mode='half'),
+                             gem='fire opal')),
+           dict(id='daylight-opal', action=None, activation='command word',
+                usesEver=40,
+                payload=dict(asSpell='daylight', gem='opal')))
+    passive(item, line, dict(
+        undeadLight=dict(radiusFt=30, damage='1d6',
+                         per='round', text='emanates a bluish light when undead are '
+                                           'within 30 feet, causing 1d6 points of '
+                                           'damage per round to all such creatures '
+                                           'within that range'),
+        flamingWeapon=dict(takes='1 round to take effect',
+                           inAddition='whatever abilities the weapon may already '
+                                      'have, unless it already is a flaming weapon'),
+        fireResistance=dict(amount=30,
+                            doesNotStack=True),
+        overload=dict(trigger='damaged by magical fire (after the fire protection is '
+                              'taken into account) and fails an additional DC 15 '
+                              'Will save',
+                      diamonds='prismatic sprays that each randomly target a creature '
+                               'within range (possibly the wearer)',
+                      rubies='straight-line walls of fire extending outward in a '
+                             'random direction',
+                      fireOpals='fireballs centered on the helm wearer',
+                      opalsAndHelm='destroyed',
+                      resolution='caller-side detonation'),
+        depletion='Once all its jewels have lost their magic, the helm loses its '
+                  'powers and the gems turn to worthless powder; removing a jewel '
+                  'destroys it',
+        oneUsePerRound='The helm may be used once per round, but each gem can '
+                       'perform its spell-like power just once'))
+
+    item, line = typed('magic:wondrous:mirror-of-opposition',
+                       'Mirror of Opposition',
+                       'activated by speaking a command word',
+                       'The same command word deactivates the mirror',
+                       'If a creature sees its reflection in the mirror’s surface, '
+                       'an exact duplicate of that creature comes into being',
+                       'This opposite immediately attacks the original',
+                       'The duplicate has all the possessions and powers of its '
+                       'original (including magic)',
+                       'Upon the defeat or destruction of either the duplicate or the '
+                       'original, the duplicate and her items disappear completely',
+                       'The mirror functions up to four times per day')
+    powers(item, line, dict(
+        id='oppose', action=None, activation='command word', togglePower=True,
+        dailyLimit=4,
+        payload=dict(duplicate=dict(exact=True,
+                                    possessions='all the possessions and powers of '
+                                                'its original (including magic)',
+                                    immediatelyAttacks='the original',
+                                    disappearsWhen='upon the defeat or destruction of '
+                                                   'either the duplicate or the '
+                                                   'original',
+                                    worldResolution='caller-side duplicate and '
+                                                    'combat'))))
+
+    item, line = typed('magic:wondrous:cubic-gate', 'Cubic Gate',
+                       'Each of the six sides of the cube is keyed to a plane, one of '
+                       'which is the Material Plane',
+                       'If a side of the cubic gate is pressed once, it opens a gate '
+                       'to a random point on the plane keyed to that side',
+                       'There is a 10% chance per minute that an outsider from that '
+                       'plane (determine randomly) comes through it',
+                       'Pressing the side a second time closes the gate',
+                       'It is impossible to open more than one gate at a time',
+                       'If a side is pressed twice in quick succession, the character '
+                       'so doing is transported to a random point on the other plane, '
+                       'along with all creatures in adjacent squares',
+                       'The other creatures may avoid this fate by succeeding on '
+                       'DC 23 Will saves')
+    powers(item, line,
+           dict(id='press-open', action=None, activation='command word',
+                payload=dict(opens='a gate to a random point on the plane keyed to '
+                                   'that side',
+                             oneGateOnly='It is impossible to open more than one '
+                                         'gate at a time',
+                             outsiderChance=dict(chancePct=10, per='minute',
+                                                 determine='randomly'),
+                             gateResolution='caller-side gate')),
+           dict(id='press-close', action=None, activation='command word',
+                payload=dict(closes='the gate (pressing the side a second time)')),
+           dict(id='press-twice-transport', action=None, activation='command word',
+                payload=dict(transports='the character to a random point on the '
+                                        'other plane',
+                             carries='all creatures in adjacent squares',
+                             escape=dict(kind='Will', dc=23, mode='avoids this fate'),
+                             travelResolution='caller-side')))
+
+    item, line = typed('magic:wondrous:cube-of-frost-resistance',
+                       'Cube of Frost Resistance',
+                       'activated or deactivated by pressing one side',
+                       'creates a cube-shaped area 10 feet on a side centered on the '
+                       'possessor',
+                       'The temperature within this area is always at least 65°F',
+                       'The field absorbs all cold-based attacks',
+                       'subjected to more than 50 points of cold damage in 1 round',
+                       'it collapses into its portable form and cannot be reactivated '
+                       'for 1 hour',
+                       'If the field absorbs more than 100 points of cold damage in '
+                       'a 10-round period, the cube is destroyed')
+    powers(item, line, dict(
+        id='press', action=None, activation='command word', togglePower=True,
+        payload=dict(area=dict(cubeFt=10, centeredOn='the possessor, or the cube '
+                                                  'itself if placed on a surface'),
+                     temperature=dict(minFahrenheit=65),
+                     absorbs='all cold-based attacks',
+                     collapse=dict(when='more than 50 points of cold damage in 1 '
+                                        'round',
+                                   form='portable',
+                                   lockout=dict(unit='hour', amount=1)),
+                     destroyed=dict(when='more than 100 points of cold damage in a '
+                                         '10-round period'),
+                     worldResolution='caller-side field')))
+
+    item, line = typed('magic:wondrous:well-of-many-worlds',
+                       'Well of Many Worlds',
+                       'Anything placed within it is immediately cast to another '
+                       'world—a parallel world, another planet, or a different plane '
+                       '(chosen randomly)',
+                       'If the well is moved, the random factor again comes into '
+                       'play',
+                       'It can be picked up, folded, or rolled, just as a portable '
+                       'hole can be',
+                       'Objects from the world the well touches can come through the '
+                       'opening just as easily as from the initiating place',
+                       '(It is a two-way portal.)')
+    item['wellProfile'] = dict(
+        casts='anything placed within it',
+        destination='a parallel world, another planet, or a different plane (chosen '
+                    'randomly)',
+        rerolls='If the well is moved, the random factor again comes into play',
+        handling='It can be picked up, folded, or rolled, just as a portable hole '
+                 'can be',
+        twoWay=True,
+        worldResolution='caller-side travel and arrivals',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:iron-flask', 'Iron Flask',
+                       'he can force any creature from another plane into the '
+                       'container, provided that creature fails a DC 19 Will save',
+                       'The range of this effect is 60 feet',
+                       'Only one creature at a time can be so contained',
+                       'Loosing the stopper frees the captured creature',
+                       'The command word can be given only once per day',
+                       'the creature can be forced to serve for 1 hour',
+                       'If freed without the command word, the creature acts '
+                       'according to its natural inclinations',
+                       'provides it a +2 bonus on its saving throw and makes it '
+                       'hostile',
+                       '01–50\tEmpty\t89\tDemon (glabrezu)',
+                       '51–54\tLarge air elemental\t90\tDemon (succubus)',
+                       '100\tDemon (balor) or devil (pit fiend)—equal chance for '
+                       'either',
+                       span=20)
+    item['flaskProfile'] = dict(
+        save=dict(kind='Will', dc=19, mode='forces the creature in on a failure'),
+        rangeText='The range of this effect is 60 feet',
+        dailyLimit=1, oneCaptiveText='Only one creature at a time can be so contained',
+        freeing=dict(byCommandWord='forced to serve for 1 hour',
+                     withoutIt='the creature acts according to its natural '
+                               'inclinations (usually attacks the user)'),
+        secondAttempt=dict(saveBonus=2, hostile=True),
+        contentsTable=[
+            dict(d100='01–50', contents='Empty'),
+            dict(d100='51–54', contents='Large air elemental'),
+            dict(d100='55–58', contents='Arrowhawk'),
+            dict(d100='59–62', contents='Large earth elemental'),
+            dict(d100='63–66', contents='Xorn'),
+            dict(d100='67–70', contents='Large fire elemental'),
+            dict(d100='71–74', contents='Salamander'),
+            dict(d100='75–78', contents='Large water elemental'),
+            dict(d100='79–82', contents='Adult tojanida'),
+            dict(d100='83–84', contents='Chaos Beast'),
+            dict(d100='85–86', contents='Formian taskmaster'),
+            dict(d100='87', contents='Demon (vrock)'),
+            dict(d100='88', contents='Demon (hezrou)'),
+            dict(d100='89', contents='Demon (glabrezu)'),
+            dict(d100='90', contents='Demon (succubus)'),
+            dict(d100='91', contents='Devil (osyluth)'),
+            dict(d100='92', contents='Devil (barbazu)'),
+            dict(d100='93', contents='Devil (erinyes)'),
+            dict(d100='94', contents='Devil (cornugon)'),
+            dict(d100='95', contents='Celestial (avoral)'),
+            dict(d100='96', contents='Celestial (ghaele)'),
+            dict(d100='97', contents='Formian myrmarch'),
+            dict(d100='98', contents='Arrowhawk, elder'),
+            dict(d100='99', contents='Rakshasa'),
+            dict(d100='100', contents='Demon (balor) or devil (pit fiend)—equal '
+                                      'chance for either')],
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:cube-of-force', 'Cube of Force',
+                       'The cube has 36 charges, which are renewed each day',
+                       'presses one face of the cube to activate a particular type of '
+                       'screen or to deactivate the device',
+                       'Each effect costs a certain number of charges to maintain for '
+                       'every minute (or portion of a minute) it is in operation',
+                       'the possessor’s speed is limited to the maximum value given '
+                       'on the table',
+                       'attacks dealing more than 30 points of damage drain 1 charge '
+                       'for every 10 points of damage beyond 30',
+                       'These spells (given in the list below) cannot be cast into or '
+                       'out of the cube',
+                       '1\t1\t30 ft.\tKeeps out gases, wind, etc.',
+                       '2\t2\t20 ft.\tKeeps out nonliving matter',
+                       '3\t3\t15 ft.\tKeeps out living matter',
+                       '4\t4\t10 ft.\tKeeps out magic',
+                       '5\t6\t10 ft.\tKeeps out all things',
+                       '6\t0\tAs normal\tDeactivates',
+                       'Horn of blasting\t6',
+                       'Wall of fire\t2', 'Passwall\t3', 'Disintegrate\t6',
+                       'Phase door\t5', 'Prismatic spray\t7',
+                       span=24)
+    item['cubeOfForceProfile'] = dict(
+        chargesPerDay=36,
+        damageDrain=dict(threshold=30, chargesPer='10 points beyond 30'),
+        spellsCannotCross='cannot be cast into or out of the cube',
+        spellDrainsById={'horn-of-blasting': 6, 'wall-of-fire': 2, 'passwall': 3,
+                         'disintegrate': 6, 'phase-door': 5, 'prismatic-spray': 7},
+        facesById=[
+            dict(face=1, chargeCost=1, maxSpeed='30 ft.',
+                 effect='Keeps out gases, wind, etc.'),
+            dict(face=2, chargeCost=2, maxSpeed='20 ft.',
+                 effect='Keeps out nonliving matter'),
+            dict(face=3, chargeCost=3, maxSpeed='15 ft.',
+                 effect='Keeps out living matter'),
+            dict(face=4, chargeCost=4, maxSpeed='10 ft.',
+                 effect='Keeps out magic'),
+            dict(face=5, chargeCost=6, maxSpeed='10 ft.',
+                 effect='Keeps out all things'),
+            dict(face=6, chargeCost=0, maxSpeed='As normal',
+                 effect='Deactivates')],
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:mirror-of-life-trapping',
+                       'Mirror of Life Trapping',
+                       'activated by giving a command word',
+                       'The same command word deactivates the mirror',
+                       'fifteen nonspatial extradimensional compartments',
+                       'Any creature coming within 30 feet of the device and looking '
+                       'at its own reflection must make a DC 23 Will save',
+                       'A creature not aware of the nature of the device always sees '
+                       'its own reflection',
+                       'drops to 50% if the creature is aware that the mirror traps '
+                       'life',
+                       'constructs and undead are not trapped',
+                       'nor are inanimate objects and other nonliving matter',
+                       'A victim’s equipment (including clothing and anything being '
+                       'carried) remains behind',
+                       'he can call the reflection of any creature trapped within to '
+                       'its surface and engage his powerless prisoner in conversation',
+                       'Another command word frees the trapped creature',
+                       'Each pair of command words is specific to each prisoner',
+                       span=14)
+    item['mirrorProfile'] = dict(
+        cellsCount=15,
+        trap=dict(radiusFt=30, save=dict(kind='Will', dc=23, mode='trapped'),
+                  immune=['constructs', 'undead', 'inanimate objects and other '
+                          'nonliving matter'],
+                  gazeText='drops to 50% if the creature is aware that the mirror '
+                           'traps life and seeks to avoid looking at it (treat as a '
+                           'gaze attack)'),
+        reflectionChance=dict(unaware=100, aware=50),
+        equipmentRemainsBehind=True,
+        perPrisonerCommandWordsText='Each pair of command words is specific to each '
+                                    'prisoner',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:apparatus-of-the-crab',
+                       'Apparatus of the Crab',
+                       'This item appears to be a large, sealed iron barrel',
+                       'a secret catch (Search DC 20 to locate) that opens a hatch',
+                       'Anyone who crawls inside finds ten (unlabeled) levers',
+                       'hp 200; hardness 15; Spd 20 ft., swim 20 ft.',
+                       'AC 20 (–1 size, +11 natural)',
+                       'Atk +12 melee (2d8, 2 pincers)',
+                       span=10)
+    item['apparatusProfile'] = dict(
+        barrel=dict(searchDC=20, opens='a hatch in one end'),
+        levers=10, leversUnlabeled=True,
+        vehicle=dict(hitPoints=200, hardness=15,
+                     landSpeedFt=20, swimSpeedFt=20,
+                     armorClass=20, armorClassComponents='–1 size, +11 natural',
+                     attack='Atk +12 melee (2d8, 2 pincers)'),
+        leverEffects='the ten levers’ functions resolve caller-side from the table',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+
     item, line = typed('magic:wondrous:vestment-druid-s', 'Vestment, Druid’s',
                        'When this item is worn by a character with the wild shape '
                        'ability, the character can use that ability one additional '
