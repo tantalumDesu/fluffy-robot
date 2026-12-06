@@ -36,6 +36,7 @@ if __package__:
     from . import animals
     from . import fey
     from . import vermin
+    from . import undead
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -89,6 +90,7 @@ else:
     import animals
     import fey
     import vermin
+    import undead
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2170,6 +2172,14 @@ def build(old):
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
     summon_shared, summon_sections, summon_creatures = elementals.catalog(lines)
+    undead_creatures = undead.robe_figures(lines)
+    robe_definitions = [items['magic:wondrous:robe-of-bones']]
+    for definition in robe_definitions:
+        missing = [figure_id for figure_id in
+                   definition.get('figureProfile', {}).get('figuresById', {})
+                   if figure_id not in undead_creatures]
+        if missing:
+            raise ValueError(f'Robe figures missing from undeadCreaturesById: {missing}')
     outsider_shared, outsider_sections, outsider_creatures = outsiders.catalog(lines)
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
@@ -2191,6 +2201,7 @@ def build(old):
                             'summonTemplatesById': summon_templates.catalog(),
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
                             'summonCreaturesById': summon_creatures,
+                            'undeadCreaturesById': undead_creatures,
                             'outsiderSharedTraits': outsider_shared, 'outsiderSectionsById': outsider_sections,
                             'outsidersById': outsider_creatures,
                             'animalSharedTraits': animal_shared, 'animalSectionsById': animal_sections,

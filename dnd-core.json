@@ -253033,13 +253033,38 @@
         "name": "Dust of tracelessness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 430
         },
         "descriptionFamilyId": "dust-of-tracelessness",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "dust-chamber": {
+              "text": "Tossing a handful of this dust into the air causes a chamber of up to 100 square feet of floor space to become as dusty, dirty, and cobweb-laden as if it had been abandoned and disused for a decade",
+              "floorSpaceSqFt": 100,
+              "appearanceText": "as dusty, dirty, and cobweb-laden as if it had been abandoned and disused for a decade",
+              "instantaneous": true
+            },
+            "obliterate-trail": {
+              "text": "A handful of dust sprinkled along a trail causes evidence of the passage of as many as a dozen men and horses to be obliterated for 250 feet back into the distance",
+              "creaturesLimitText": "as many as a dozen men and horses",
+              "lengthFt": 250,
+              "trackingDCIncrease": 20,
+              "instantaneous": true,
+              "noLingeringAura": true
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 430
+          }
+        }
       },
       "magic:wondrous:elixir-of-hiding": {
         "id": "magic:wondrous:elixir-of-hiding",
@@ -253338,13 +253363,42 @@
         "name": "Dust of dryness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 420
         },
         "descriptionFamilyId": "dust-of-dryness",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "dehydrate-water": {
+              "text": "If it is thrown into water, a volume of as much as 100 gallons is instantly transformed to nothingness",
+              "gallonsUpTo": 100,
+              "pelletText": "the dust becomes a marble-sized pellet, floating or resting where it was thrown",
+              "releaseText": "If this pellet is hurled down, it breaks and releases the same volume of water",
+              "affectsOnlyText": "The dust affects only water (fresh, salt, alkaline), not other liquids"
+            },
+            "attack-water-elemental": {
+              "text": "If the dust is employed against an elemental with the water subtype, the creature must make a DC 18 Fortitude save or be destroyed",
+              "requiresSubtype": "water",
+              "save": {
+                "kind": "Fortitude",
+                "dc": 18,
+                "mode": "destroyed"
+              },
+              "damageText": "5d6",
+              "damageEvenOnSaveSuccess": true
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 420
+          }
+        }
       },
       "magic:wondrous:bag-of-tricks-gray": {
         "id": "magic:wondrous:bag-of-tricks-gray",
@@ -253500,12 +253554,45 @@
         "name": "Salve of slipperiness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1091
         },
-        "descriptionFamilyId": "salve-of-slipperiness"
+        "descriptionFamilyId": "salve-of-slipperiness",
+        "powderProfile": {
+          "modesById": {
+            "anoint-self": {
+              "text": "This substance provides a +20 competence bonus on all Escape Artist checks",
+              "duration": {
+                "unit": "hour",
+                "amount": 8
+              },
+              "facts": {
+                "escapeArtistBonus": {
+                  "total": 20,
+                  "kind": "competence"
+                },
+                "websDontAffect": true,
+                "magicRopesNoAvail": true,
+                "wearOffText": "The salve requires 8 hours to wear off normally, or it can be wiped off with an alcohol solution (even wine)"
+              }
+            },
+            "smear-area": {
+              "text": "If it is smeared on a floor or on steps, the area should be treated as a long-lasting grease spell",
+              "asSpell": "grease",
+              "longLasting": true
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1091
+          }
+        }
       },
       "magic:wondrous:elixir-of-fire-breath": {
         "id": "magic:wondrous:elixir-of-fire-breath",
@@ -253560,13 +253647,40 @@
         "name": "Dust of illusion",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 426
         },
         "descriptionFamilyId": "dust-of-illusion",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "apply": {
+              "text": "Put dust of illusion on a creature, and that creature is affected as if by a disguise self glamer",
+              "duration": {
+                "unit": "hour",
+                "amount": 2
+              },
+              "facts": {
+                "asSpell": "disguise-self",
+                "envisioner": "the individual who sprinkles the dust",
+                "unwillingSave": {
+                  "kind": "Reflex",
+                  "dc": 11,
+                  "mode": "negates"
+                }
+              }
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 426
+          }
+        }
       },
       "magic:wondrous:goggles-of-minute-seeing": {
         "id": "magic:wondrous:goggles-of-minute-seeing",
@@ -253667,13 +253781,47 @@
         "name": "Dust of appearance",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 408
         },
         "descriptionFamilyId": "dust-of-appearance",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "fling": {
+              "text": "A single handful of this substance flung into the air coats objects within a 10-foot radius",
+              "radiusFt": 10,
+              "duration": {
+                "unit": "minute",
+                "amount": 5
+              },
+              "facts": {
+                "makesInvisibleVisible": true,
+                "asSpell": "faerie-fire",
+                "negates": [
+                  "blur",
+                  "displacement"
+                ],
+                "reveals": [
+                  "figments",
+                  "mirror images",
+                  "projected images"
+                ],
+                "hidePenalty": -30,
+                "hidePenaltyText": "takes a –30 penalty on its Hide checks"
+              }
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 408
+          }
+        }
       },
       "magic:wondrous:hat-of-disguise": {
         "id": "magic:wondrous:hat-of-disguise",
@@ -253887,12 +254035,49 @@
         "name": "Robe of bones",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1011
         },
-        "descriptionFamilyId": "robe-of-bones"
+        "descriptionFamilyId": "robe-of-bones",
+        "figureProfile": {
+          "figuresById": {
+            "goblin-skeleton-small": {
+              "creatureId": "goblin-skeleton-small",
+              "prose": "Small goblin skeleton"
+            },
+            "human-commoner-skeleton-medium": {
+              "creatureId": "human-commoner-skeleton-medium",
+              "prose": "Medium human commoner skeleton"
+            },
+            "wolf-skeleton-medium": {
+              "creatureId": "wolf-skeleton-medium",
+              "prose": "Medium wolf skeleton"
+            },
+            "goblin-zombie-small": {
+              "creatureId": "goblin-zombie-small",
+              "prose": "Small goblin zombie"
+            },
+            "human-commoner-zombie-medium": {
+              "creatureId": "human-commoner-zombie-medium",
+              "prose": "Medium human commoner zombie"
+            },
+            "wolf-zombie-medium": {
+              "creatureId": "wolf-zombie-medium",
+              "prose": "Medium wolf zombie"
+            }
+          },
+          "eachCount": 2,
+          "detachAction": "free",
+          "onePerRound": true,
+          "controlText": "The skeleton or zombie is not under the control of the wearer of the robe, but may be subsequently commanded, rebuked, turned, or destroyed",
+          "spawnResolution": "caller-side creature from companions.undeadCreaturesById",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1011
+          }
+        }
       },
       "magic:wondrous:sovereign-glue": {
         "id": "magic:wondrous:sovereign-glue",
@@ -254419,13 +254604,44 @@
         "name": "Dust of disappearance",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 414
         },
         "descriptionFamilyId": "dust-of-disappearance",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "apply": {
+              "text": "A creature or object touched by it becomes invisible (as greater invisibility)",
+              "duration": {
+                "unit": "round",
+                "dice": "2d6"
+              },
+              "facts": {
+                "asSpell": "greater-invisibility",
+                "undetectableByMagic": [
+                  "see invisibility",
+                  "invisibility purge"
+                ],
+                "revealedBy": "magic:wondrous:dust-of-appearance",
+                "otherDetection": [
+                  "sound",
+                  "smell"
+                ],
+                "endText": "The invisible creature doesn’t know when the duration will end"
+              }
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 414
+          }
+        }
       },
       "magic:wondrous:lens-of-detection": {
         "id": "magic:wondrous:lens-of-detection",
@@ -254866,13 +255082,34 @@
         "name": "Stone salve",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1153
         },
         "descriptionFamilyId": "stone-salve",
-        "stayReason": "per-item dose counts are unstated in prose — the salve-of-slipperiness ruling (not invented) holds"
+        "powderProfile": {
+          "modesById": {
+            "restore-petrified": {
+              "text": "If an ounce of it is applied to the flesh of a petrified creature, it returns the creature to flesh as the stone to flesh spell",
+              "asSpell": "stone-to-flesh",
+              "targetText": "the flesh of a petrified creature"
+            },
+            "protect": {
+              "text": "If an ounce of it is applied to the flesh of a nonpetrified creature, it protects the creature as a stoneskin spell",
+              "asSpell": "stoneskin",
+              "targetText": "the flesh of a nonpetrified creature"
+            }
+          },
+          "consumes": true,
+          "delivery": "apply",
+          "actionPolicy": "table-confirmed",
+          "countRuling": "one purchased item is one dose — the item-as-unit ruling (2026-12-06) supersedes the earlier unstated-count stay",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1153
+          }
+        }
       },
       "magic:wondrous:necklace-of-fireballs-type-iii": {
         "id": "magic:wondrous:necklace-of-fireballs-type-iii",
@@ -257643,12 +257880,24 @@
         "name": "Chime of interruption",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 230
         },
-        "descriptionFamilyId": "chime-of-interruption"
+        "descriptionFamilyId": "chime-of-interruption",
+        "chimeInterruptionProfile": {
+          "cooldownMinutes": 10,
+          "resonanceMinutes": 3,
+          "radiusFt": 30,
+          "concentrationDCBase": 15,
+          "concentrationDCPlusSpellLevel": true,
+          "gateText": "no spell requiring a verbal component can be cast within a 30-foot radius of it unless the caster can make a Concentration check (DC 15 + the spell’s level)",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 230
+          }
+        }
       },
       "magic:wondrous:broom-of-flying": {
         "id": "magic:wondrous:broom-of-flying",
@@ -326363,6 +326612,620 @@
         }
       }
     },
+    "undeadCreaturesById": {
+      "goblin-skeleton-small": {
+        "id": "goblin-skeleton-small",
+        "name": "Goblin Skeleton, Small",
+        "template": "skeleton",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "classification": "Small Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "1d12 (6 hp)",
+        "hitDice": 1,
+        "hitDieSize": 12,
+        "hitDiceBonus": null,
+        "averageHitPoints": 6,
+        "hitDiceFraction": null,
+        "initiative": 7,
+        "landSpeedFt": 30,
+        "flySpeedFt": null,
+        "swimSpeedFt": null,
+        "burrowSpeedFt": null,
+        "climbSpeedFt": null,
+        "hover": null,
+        "perfectManeuverability": null,
+        "armorClass": 15,
+        "armorClassComponents": "+1 size, +3 Dex, +1 natural",
+        "touchAc": 14,
+        "flatFootedAc": 12,
+        "armorClassText": "15 (+1 size, +3 Dex, +1 natural), touch 14, flat-footed 12",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 0,
+        "grappleBonus": -1,
+        "attackText": "2 claws +0 melee (1d3)",
+        "fullAttackText": "2 claws +0 melee (1d3)",
+        "meleeAttack": [
+          {
+            "count": 2,
+            "name": "claws",
+            "attackBonus": 0,
+            "damageText": "1d3"
+          }
+        ],
+        "fullAttack": [
+          {
+            "count": 2,
+            "name": "claws",
+            "attackBonus": 0,
+            "damageText": "1d3"
+          }
+        ],
+        "attackAlternatives": false,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Damage reduction 5/bludgeoning",
+          "darkvision 60 ft.",
+          "immunity to cold",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "bludgeoning"
+        },
+        "energyResistance": {},
+        "immunities": [
+          "cold"
+        ],
+        "vulnerabilities": [],
+        "fort": 0,
+        "ref": 3,
+        "will": 2,
+        "abilityScores": {
+          "str": 11,
+          "dex": 17,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Improved Initiative",
+        "environment": "Any",
+        "organization": "Any",
+        "challengeRating": "1/3",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "—",
+        "levelAdjustment": null,
+        "statBlockText": null,
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 59
+        },
+        "derivation": {
+          "template": "skeleton",
+          "templateTableLine": 59,
+          "base": "the SRD goblin (Warrior 1st): Small humanoid (goblinoid), 1 HD (1d8), Str 11, Dex 15, Con 10, 30 ft.",
+          "hitDiceNote": null,
+          "naturalArmorBySize": "Small +1, Medium +2",
+          "damageBySize": "claw Small 1d3, Medium 1d4",
+          "challengeRatingByHD": "1 HD → 1/3, 2–3 HD → 1",
+          "saves": "Fort +1/3 HD, Ref +1/3 HD, Will +1/2 HD + 2, with the ability modifiers",
+          "retainedWeaponsNote": null,
+          "note": "Derived by the UNDEAD.txt template tables from the base creature; the verbatim sample blocks (wolf skeleton, human commoner zombie) pin the same derivations at Medium size."
+        },
+        "figureOf": "robe-of-bones"
+      },
+      "human-commoner-skeleton-medium": {
+        "id": "human-commoner-skeleton-medium",
+        "name": "Human Commoner Skeleton, Medium",
+        "template": "skeleton",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "classification": "Medium Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "1d12 (6 hp)",
+        "hitDice": 1,
+        "hitDieSize": 12,
+        "hitDiceBonus": null,
+        "averageHitPoints": 6,
+        "hitDiceFraction": null,
+        "initiative": 5,
+        "landSpeedFt": 30,
+        "flySpeedFt": null,
+        "swimSpeedFt": null,
+        "burrowSpeedFt": null,
+        "climbSpeedFt": null,
+        "hover": null,
+        "perfectManeuverability": null,
+        "armorClass": 13,
+        "armorClassComponents": "+1 Dex, +2 natural",
+        "touchAc": 11,
+        "flatFootedAc": 12,
+        "armorClassText": "13 (+1 Dex, +2 natural), touch 11, flat-footed 12",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 0,
+        "grappleBonus": 0,
+        "attackText": "2 claws +0 melee (1d4)",
+        "fullAttackText": "2 claws +0 melee (1d4)",
+        "meleeAttack": [
+          {
+            "count": 2,
+            "name": "claws",
+            "attackBonus": 0,
+            "damageText": "1d4"
+          }
+        ],
+        "fullAttack": [
+          {
+            "count": 2,
+            "name": "claws",
+            "attackBonus": 0,
+            "damageText": "1d4"
+          }
+        ],
+        "attackAlternatives": false,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Damage reduction 5/bludgeoning",
+          "darkvision 60 ft.",
+          "immunity to cold",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "bludgeoning"
+        },
+        "energyResistance": {},
+        "immunities": [
+          "cold"
+        ],
+        "vulnerabilities": [],
+        "fort": 0,
+        "ref": 1,
+        "will": 2,
+        "abilityScores": {
+          "str": 10,
+          "dex": 12,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Improved Initiative",
+        "environment": "Any",
+        "organization": "Any",
+        "challengeRating": "1/3",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "—",
+        "levelAdjustment": null,
+        "statBlockText": null,
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 59
+        },
+        "derivation": {
+          "template": "skeleton",
+          "templateTableLine": 59,
+          "base": "the human commoner behind the file’s own Human Commoner Zombie block (Str 12 −2, Dex 8 +2, Wis 10)",
+          "hitDiceNote": null,
+          "naturalArmorBySize": "Small +1, Medium +2",
+          "damageBySize": "claw Small 1d3, Medium 1d4",
+          "challengeRatingByHD": "1 HD → 1/3, 2–3 HD → 1",
+          "saves": "Fort +1/3 HD, Ref +1/3 HD, Will +1/2 HD + 2, with the ability modifiers",
+          "retainedWeaponsNote": null,
+          "note": "Derived by the UNDEAD.txt template tables from the base creature; the verbatim sample blocks (wolf skeleton, human commoner zombie) pin the same derivations at Medium size."
+        },
+        "figureOf": "robe-of-bones"
+      },
+      "wolf-skeleton-medium": {
+        "id": "wolf-skeleton-medium",
+        "name": "Wolf Skeleton",
+        "template": "skeleton",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "classification": "Medium Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "2d12 (13 hp)",
+        "hitDice": 2,
+        "hitDieSize": 12,
+        "hitDiceBonus": null,
+        "averageHitPoints": 13,
+        "hitDiceFraction": null,
+        "initiative": 7,
+        "landSpeedFt": 50,
+        "armorClass": 15,
+        "armorClassComponents": "+3 Dex, +2 natural",
+        "touchAc": 13,
+        "flatFootedAc": 12,
+        "armorClassText": "15 (+3 Dex, +2 natural), touch 13, flat-footed 12",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 1,
+        "grappleBonus": 2,
+        "attackText": "Bite +2 melee (1d6+1)",
+        "fullAttackText": "Bite +2 melee (1d6+1)",
+        "meleeAttack": {
+          "count": 1,
+          "name": "bite",
+          "attackBonus": 2,
+          "damageText": "1d6+1"
+        },
+        "fullAttack": {
+          "count": 1,
+          "name": "bite",
+          "attackBonus": 2,
+          "damageText": "1d6+1"
+        },
+        "attackAlternatives": false,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Damage reduction 5/bludgeoning",
+          "darkvision 60 ft.",
+          "immunity to cold",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "bludgeoning"
+        },
+        "energyResistance": {},
+        "immunities": [
+          "cold"
+        ],
+        "vulnerabilities": [],
+        "fort": 0,
+        "ref": 3,
+        "will": 3,
+        "abilityScores": {
+          "str": 13,
+          "dex": 17,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Improved Initiative",
+        "environment": "Temperate forests",
+        "organization": "Any",
+        "challengeRating": "1",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "3 HD (Medium); 4–6 HD (Large)",
+        "levelAdjustment": null,
+        "statBlockText": "WOLF SKELETON\n\tWolf Skeleton\nSize/Type:\tMedium Undead\nHit Dice:\t2d12 (13 hp)\nInitiative:\t+7\nSpeed:\t50 ft. (10 squares)\nArmor Class:\t15 (+3 Dex, +2 natural), touch 13, flat-footed 12\nBase Attack/Grapple:\t+1/+2\nAttack:\tBite +2 melee (1d6+1)\nFull Attack:\tBite +2 melee (1d6+1)\nSpace/Reach:\t5 ft./5 ft.\nSpecial Attacks:\t—\nSpecial Qualities:\tDamage reduction 5/bludgeoning, darkvision 60 ft., immunity to cold, undead traits\nSaves:\tFort +0, Ref +3, Will +3\nAbilities:\tStr 13, Dex 17, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tImproved Initiative\nEnvironment:\tTemperate forests\nOrganization:\tAny\nChallenge Rating:\t1\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\t3 HD (Medium); 4–6 HD (Large)\nLevel Adjustment:\t—",
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 108
+        },
+        "figureOf": "robe-of-bones"
+      },
+      "goblin-zombie-small": {
+        "id": "goblin-zombie-small",
+        "name": "Goblin Zombie, Small",
+        "template": "zombie",
+        "sizeId": "small",
+        "sizeRank": "small",
+        "classification": "Small Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "2d12+3 (16 hp)",
+        "hitDice": 2,
+        "hitDieSize": 12,
+        "hitDiceBonus": "+3",
+        "averageHitPoints": 16,
+        "hitDiceFraction": null,
+        "initiative": 1,
+        "landSpeedFt": 30,
+        "flySpeedFt": null,
+        "swimSpeedFt": null,
+        "burrowSpeedFt": null,
+        "climbSpeedFt": null,
+        "hover": null,
+        "perfectManeuverability": null,
+        "armorClass": 13,
+        "armorClassComponents": "+1 size, +1 Dex, +1 natural",
+        "touchAc": 12,
+        "flatFootedAc": 12,
+        "armorClassText": "13 (+1 size, +1 Dex, +1 natural), touch 12, flat-footed 12",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 1,
+        "grappleBonus": 1,
+        "attackText": "Slam +2 melee (1d4+1)",
+        "fullAttackText": "Slam +2 melee (1d4+1)",
+        "meleeAttack": [
+          {
+            "count": 1,
+            "name": "slam",
+            "attackBonus": 2,
+            "damageText": "1d4+1"
+          }
+        ],
+        "fullAttack": [
+          {
+            "count": 1,
+            "name": "slam",
+            "attackBonus": 2,
+            "damageText": "1d4+1"
+          }
+        ],
+        "attackAlternatives": false,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Single actions only",
+          "Damage reduction 5/slashing",
+          "darkvision 60 ft.",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "slashing"
+        },
+        "energyResistance": {},
+        "immunities": [],
+        "vulnerabilities": [],
+        "fort": 0,
+        "ref": 1,
+        "will": 3,
+        "abilityScores": {
+          "str": 13,
+          "dex": 13,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Toughness",
+        "environment": "Any",
+        "organization": "Any",
+        "challengeRating": "1/2",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "—",
+        "levelAdjustment": null,
+        "statBlockText": null,
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 400
+        },
+        "derivation": {
+          "template": "zombie",
+          "templateTableLine": 400,
+          "base": "the SRD goblin (Warrior 1st): Small humanoid (goblinoid), 1 HD (1d8), Str 11, Dex 15, Con 10, 30 ft.",
+          "hitDiceNote": "the zombie template doubles the base creature’s Hit Dice",
+          "naturalArmorBySize": "Small +1, Medium +2",
+          "damageBySize": "slam Small 1d4, Medium 1d6",
+          "challengeRatingByHD": "1 HD → 1/4 (doubled 2 HD → 1/2), 4 HD → 1",
+          "saves": "Fort +1/3 HD, Ref +1/3 HD, Will +1/2 HD + 2, with the ability modifiers",
+          "retainedWeaponsNote": null,
+          "note": "Derived by the UNDEAD.txt template tables from the base creature; the verbatim sample blocks (wolf skeleton, human commoner zombie) pin the same derivations at Medium size."
+        },
+        "figureOf": "robe-of-bones"
+      },
+      "human-commoner-zombie-medium": {
+        "id": "human-commoner-zombie-medium",
+        "name": "Human Commoner Zombie",
+        "template": "zombie",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "classification": "Medium Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "2d12+3 (16 hp)",
+        "hitDice": 2,
+        "hitDieSize": 12,
+        "hitDiceBonus": "+3",
+        "averageHitPoints": 16,
+        "hitDiceFraction": null,
+        "initiative": -1,
+        "landSpeedFt": 30,
+        "armorClass": 11,
+        "armorClassComponents": "–1 Dex, +2 natural",
+        "touchAc": 9,
+        "flatFootedAc": 11,
+        "armorClassText": "11 (–1 Dex, +2 natural), touch 9, flat-footed 11",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 1,
+        "grappleBonus": 2,
+        "attackText": "Slam+2 melee (1d6+1) or club +2 melee (1d6+1)",
+        "fullAttackText": "Slam+2 melee, (1d6+1) or club +2 melee (1d6+1)",
+        "meleeAttack": null,
+        "fullAttack": null,
+        "attackAlternatives": true,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Single actions only",
+          "damage reduction 5/slashing",
+          "darkvision 60 ft.",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "slashing"
+        },
+        "energyResistance": {},
+        "immunities": [],
+        "vulnerabilities": [],
+        "fort": 0,
+        "ref": -1,
+        "will": 3,
+        "abilityScores": {
+          "str": 12,
+          "dex": 8,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Toughness",
+        "environment": "Any",
+        "organization": "Any",
+        "challengeRating": "1/2",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "None",
+        "levelAdjustment": null,
+        "statBlockText": "HUMAN ZOMBIE\n\tHuman Commoner Zombie\nSize/Type:\tMedium Undead\nHit Dice:\t2d12+3 (16 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares; can’t run)\nArmor Class:\t11 (–1 Dex, +2 natural), touch 9, flat-footed 11\nBase Attack/Grapple:\t+1/+2\nAttack:\tSlam+2 melee (1d6+1) or club +2 melee (1d6+1)\nFull Attack:\tSlam+2 melee, (1d6+1) or club +2 melee (1d6+1)\nSpace/Reach:\t5 ft./5 ft\nSpecial Attacks:\t—\nSpecial Qualities:\tSingle actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits\nSaves:\tFort +0, Ref –1, Will +3\nAbilities:\tStr 12, Dex 8, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tToughness\nEnvironment:\tAny\nOrganization:\tAny\nChallenge Rating:\t1/2\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\tNone\nLevel Adjustment:\t—",
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 448
+        },
+        "figureOf": "robe-of-bones"
+      },
+      "wolf-zombie-medium": {
+        "id": "wolf-zombie-medium",
+        "name": "Wolf Zombie, Medium",
+        "template": "zombie",
+        "sizeId": "medium",
+        "sizeRank": "medium",
+        "classification": "Medium Undead",
+        "typeAfterTemplate": "undead",
+        "subtypes": [],
+        "hitDiceText": "4d12+3 (29 hp)",
+        "hitDice": 4,
+        "hitDieSize": 12,
+        "hitDiceBonus": "+3",
+        "averageHitPoints": 29,
+        "hitDiceFraction": null,
+        "initiative": 1,
+        "landSpeedFt": 50,
+        "flySpeedFt": null,
+        "swimSpeedFt": null,
+        "burrowSpeedFt": null,
+        "climbSpeedFt": null,
+        "hover": null,
+        "perfectManeuverability": null,
+        "armorClass": 13,
+        "armorClassComponents": "+1 Dex, +2 natural",
+        "touchAc": 11,
+        "flatFootedAc": 12,
+        "armorClassText": "13 (+1 Dex, +2 natural), touch 11, flat-footed 12",
+        "alternateArmorClass": null,
+        "baseAttackBonus": 2,
+        "grappleBonus": 4,
+        "attackText": "Bite +4 melee (1d6+2) or slam +4 melee (1d6+2)",
+        "fullAttackText": "Bite +4 melee (1d6+2) or slam +4 melee (1d6+2)",
+        "meleeAttack": [
+          {
+            "count": 1,
+            "name": "bite",
+            "attackBonus": 4,
+            "damageText": "1d6+2"
+          },
+          {
+            "count": 1,
+            "name": "slam",
+            "attackBonus": 4,
+            "damageText": "1d6+2"
+          }
+        ],
+        "fullAttack": [
+          {
+            "count": 1,
+            "name": "bite",
+            "attackBonus": 4,
+            "damageText": "1d6+2"
+          },
+          {
+            "count": 1,
+            "name": "slam",
+            "attackBonus": 4,
+            "damageText": "1d6+2"
+          }
+        ],
+        "attackAlternatives": true,
+        "fullAttackMultiweapon": false,
+        "spaceFt": 5,
+        "reachFt": 5,
+        "spaceReachNote": null,
+        "specialAttackNames": [],
+        "specialQualityNames": [
+          "Single actions only",
+          "Damage reduction 5/slashing",
+          "darkvision 60 ft.",
+          "undead traits"
+        ],
+        "spellResistance": null,
+        "damageReduction": {
+          "amount": 5,
+          "damageType": "slashing"
+        },
+        "energyResistance": {},
+        "immunities": [],
+        "vulnerabilities": [],
+        "fort": 1,
+        "ref": 2,
+        "will": 4,
+        "abilityScores": {
+          "str": 15,
+          "dex": 13,
+          "con": null,
+          "int": null,
+          "wis": 10,
+          "cha": 1
+        },
+        "skillsText": "—",
+        "featsText": "Toughness",
+        "environment": "Any",
+        "organization": "Any",
+        "challengeRating": "1",
+        "treasure": "None",
+        "alignmentText": "Always neutral evil",
+        "advancementText": "—",
+        "levelAdjustment": null,
+        "statBlockText": null,
+        "source": {
+          "file": "UNDEAD.txt",
+          "line": 400
+        },
+        "derivation": {
+          "template": "zombie",
+          "templateTableLine": 400,
+          "base": "companions.creaturesById wolf: Medium animal, 2 HD (2d8+4), Str 13, Dex 15, Con 15, 50 ft.",
+          "hitDiceNote": "the zombie template doubles the base creature’s Hit Dice",
+          "naturalArmorBySize": "Small +1, Medium +2",
+          "damageBySize": "slam Small 1d4, Medium 1d6",
+          "challengeRatingByHD": "1 HD → 1/4 (doubled 2 HD → 1/2), 4 HD → 1",
+          "saves": "Fort +1/3 HD, Ref +1/3 HD, Will +1/2 HD + 2, with the ability modifiers",
+          "retainedWeaponsNote": "The bite is the wolf’s retained natural weapon (1d6+2).",
+          "note": "Derived by the UNDEAD.txt template tables from the base creature; the verbatim sample blocks (wolf skeleton, human commoner zombie) pin the same derivations at Medium size."
+        },
+        "figureOf": "robe-of-bones"
+      }
+    },
     "outsiderSharedTraits": {
       "file": "OUTSIDERS.txt",
       "introText": "OUTSIDERS\n\nAn outsider is at least partially composed of the essence (but not necessarily the material) of some plane other than the Material Plane. Some creatures start out as some other type and become outsiders when they attain a higher (or lower) state of spiritual existence.",
@@ -339767,6 +340630,9 @@
     },
     "TIMING.txt": {
       "file": "TIMING.txt"
+    },
+    "UNDEAD.txt": {
+      "file": "UNDEAD.txt"
     },
     "UNUSUAL MOUNTS.txt": {
       "file": "UNUSUAL MOUNTS.txt"
@@ -447503,6 +448369,29 @@
         "corePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/source"
       },
+      "inventory.itemsById/magic:wondrous:dust-of-tracelessness/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/dust-chamber": {
+        "title": "Dust chamber",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/dust-chamber",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/dust-chamber/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/obliterate-trail": {
+        "title": "Obliterate trail",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/obliterate-trail",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-tracelessness/powderProfile/modesById/obliterate-trail/text"
+      },
       "inventory.itemsById/magic:wondrous:elixir-of-hiding": {
         "title": "Elixir of hiding",
         "kind": "reference",
@@ -447730,6 +448619,34 @@
         "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/source"
       },
+      "inventory.itemsById/magic:wondrous:dust-of-dryness/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/dehydrate-water": {
+        "title": "Dehydrate water",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/dehydrate-water",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/dehydrate-water/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/attack-water-elemental": {
+        "title": "Attack water elemental",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/attack-water-elemental",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/attack-water-elemental/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/attack-water-elemental/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-dryness/powderProfile/modesById/attack-water-elemental/save"
+      },
       "inventory.itemsById/magic:wondrous:bag-of-tricks-gray": {
         "title": "Bag of tricks, gray",
         "kind": "reference",
@@ -447787,6 +448704,44 @@
         "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness",
         "sourcePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/source"
       },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self": {
+        "title": "Anoint self",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self",
+        "textPath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/text"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/duration"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/facts"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/facts/escapeArtistBonus": {
+        "title": "Escape artist bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/anoint-self/facts/escapeArtistBonus"
+      },
+      "inventory.itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/smear-area": {
+        "title": "Smear area",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/smear-area",
+        "textPath": "/inventory/itemsById/magic:wondrous:salve-of-slipperiness/powderProfile/modesById/smear-area/text"
+      },
       "inventory.itemsById/magic:wondrous:elixir-of-fire-breath": {
         "title": "Elixir of fire breath",
         "kind": "reference",
@@ -447825,6 +448780,38 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply": {
+        "title": "Apply",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/duration"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/facts"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/facts/unwillingSave": {
+        "title": "Unwilling save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-illusion/powderProfile/modesById/apply/facts/unwillingSave"
       },
       "inventory.itemsById/magic:wondrous:goggles-of-minute-seeing": {
         "title": "Goggles of minute seeing",
@@ -447872,6 +448859,33 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-appearance/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling": {
+        "title": "Fling",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling/duration"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-appearance/powderProfile/modesById/fling/facts"
       },
       "inventory.itemsById/magic:wondrous:hat-of-disguise": {
         "title": "Hat of disguise",
@@ -447960,6 +448974,47 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones",
         "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/source"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile": {
+        "title": "Figure profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById": {
+        "title": "Figures by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/goblin-skeleton-small": {
+        "title": "Goblin skeleton small",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/goblin-skeleton-small"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/human-commoner-skeleton-medium": {
+        "title": "Human commoner skeleton medium",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/human-commoner-skeleton-medium"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/wolf-skeleton-medium": {
+        "title": "Wolf skeleton medium",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/wolf-skeleton-medium"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/goblin-zombie-small": {
+        "title": "Goblin zombie small",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/goblin-zombie-small"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/human-commoner-zombie-medium": {
+        "title": "Human commoner zombie medium",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/human-commoner-zombie-medium"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/wolf-zombie-medium": {
+        "title": "Wolf zombie medium",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-bones/figureProfile/figuresById/wolf-zombie-medium"
       },
       "inventory.itemsById/magic:wondrous:sovereign-glue": {
         "title": "Sovereign glue",
@@ -448273,6 +449328,33 @@
         "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/source"
       },
+      "inventory.itemsById/magic:wondrous:dust-of-disappearance/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply": {
+        "title": "Apply",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply",
+        "textPath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply/text"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply/duration"
+      },
+      "inventory.itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply/facts": {
+        "title": "Facts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dust-of-disappearance/powderProfile/modesById/apply/facts"
+      },
       "inventory.itemsById/magic:wondrous:lens-of-detection": {
         "title": "Lens of detection",
         "kind": "reference",
@@ -448437,6 +449519,29 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:stone-salve",
         "sourcePath": "/inventory/itemsById/magic:wondrous:stone-salve/source"
+      },
+      "inventory.itemsById/magic:wondrous:stone-salve/powderProfile": {
+        "title": "Powder profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:stone-salve/powderProfile/modesById": {
+        "title": "Modes by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/modesById"
+      },
+      "inventory.itemsById/magic:wondrous:stone-salve/powderProfile/modesById/restore-petrified": {
+        "title": "Restore petrified",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/modesById/restore-petrified",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/modesById/restore-petrified/text"
+      },
+      "inventory.itemsById/magic:wondrous:stone-salve/powderProfile/modesById/protect": {
+        "title": "Protect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/modesById/protect",
+        "textPath": "/inventory/itemsById/magic:wondrous:stone-salve/powderProfile/modesById/protect/text"
       },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iii": {
         "title": "Necklace of fireballs type III",
@@ -449673,6 +450778,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:chime-of-interruption",
         "sourcePath": "/inventory/itemsById/magic:wondrous:chime-of-interruption/source"
+      },
+      "inventory.itemsById/magic:wondrous:chime-of-interruption/chimeInterruptionProfile": {
+        "title": "Chime interruption profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chime-of-interruption/chimeInterruptionProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:chime-of-interruption/chimeInterruptionProfile/source"
       },
       "inventory.itemsById/magic:wondrous:broom-of-flying": {
         "title": "Broom of flying",
@@ -490227,6 +491338,167 @@
         "kind": "reference",
         "corePath": "/companions/summonCreaturesById/thoqqua/abilityScores"
       },
+      "companions.undeadCreaturesById": {
+        "title": "Companions.undead creatures by id",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById"
+      },
+      "companions.undeadCreaturesById/goblin-skeleton-small": {
+        "title": "Goblin Skeleton, Small",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-skeleton-small",
+        "sourcePath": "/companions/undeadCreaturesById/goblin-skeleton-small/source"
+      },
+      "companions.undeadCreaturesById/goblin-skeleton-small/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-skeleton-small/damageReduction"
+      },
+      "companions.undeadCreaturesById/goblin-skeleton-small/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-skeleton-small/energyResistance"
+      },
+      "companions.undeadCreaturesById/goblin-skeleton-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-skeleton-small/abilityScores"
+      },
+      "companions.undeadCreaturesById/goblin-skeleton-small/derivation": {
+        "title": "Derivation",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-skeleton-small/derivation"
+      },
+      "companions.undeadCreaturesById/human-commoner-skeleton-medium": {
+        "title": "Human Commoner Skeleton, Medium",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium",
+        "sourcePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium/source"
+      },
+      "companions.undeadCreaturesById/human-commoner-skeleton-medium/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium/damageReduction"
+      },
+      "companions.undeadCreaturesById/human-commoner-skeleton-medium/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium/energyResistance"
+      },
+      "companions.undeadCreaturesById/human-commoner-skeleton-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium/abilityScores"
+      },
+      "companions.undeadCreaturesById/human-commoner-skeleton-medium/derivation": {
+        "title": "Derivation",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-skeleton-medium/derivation"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium": {
+        "title": "Wolf Skeleton",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium",
+        "sourcePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/source"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium/meleeAttack": {
+        "title": "bite",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/meleeAttack"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium/fullAttack": {
+        "title": "bite",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/fullAttack"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/damageReduction"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/energyResistance"
+      },
+      "companions.undeadCreaturesById/wolf-skeleton-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-skeleton-medium/abilityScores"
+      },
+      "companions.undeadCreaturesById/goblin-zombie-small": {
+        "title": "Goblin Zombie, Small",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-zombie-small",
+        "sourcePath": "/companions/undeadCreaturesById/goblin-zombie-small/source"
+      },
+      "companions.undeadCreaturesById/goblin-zombie-small/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-zombie-small/damageReduction"
+      },
+      "companions.undeadCreaturesById/goblin-zombie-small/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-zombie-small/energyResistance"
+      },
+      "companions.undeadCreaturesById/goblin-zombie-small/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-zombie-small/abilityScores"
+      },
+      "companions.undeadCreaturesById/goblin-zombie-small/derivation": {
+        "title": "Derivation",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/goblin-zombie-small/derivation"
+      },
+      "companions.undeadCreaturesById/human-commoner-zombie-medium": {
+        "title": "Human Commoner Zombie",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-zombie-medium",
+        "sourcePath": "/companions/undeadCreaturesById/human-commoner-zombie-medium/source"
+      },
+      "companions.undeadCreaturesById/human-commoner-zombie-medium/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-zombie-medium/damageReduction"
+      },
+      "companions.undeadCreaturesById/human-commoner-zombie-medium/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-zombie-medium/energyResistance"
+      },
+      "companions.undeadCreaturesById/human-commoner-zombie-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/human-commoner-zombie-medium/abilityScores"
+      },
+      "companions.undeadCreaturesById/wolf-zombie-medium": {
+        "title": "Wolf Zombie, Medium",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-zombie-medium",
+        "sourcePath": "/companions/undeadCreaturesById/wolf-zombie-medium/source"
+      },
+      "companions.undeadCreaturesById/wolf-zombie-medium/damageReduction": {
+        "title": "Damage reduction",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-zombie-medium/damageReduction"
+      },
+      "companions.undeadCreaturesById/wolf-zombie-medium/energyResistance": {
+        "title": "Energy resistance",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-zombie-medium/energyResistance"
+      },
+      "companions.undeadCreaturesById/wolf-zombie-medium/abilityScores": {
+        "title": "Ability scores",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-zombie-medium/abilityScores"
+      },
+      "companions.undeadCreaturesById/wolf-zombie-medium/derivation": {
+        "title": "Derivation",
+        "kind": "reference",
+        "corePath": "/companions/undeadCreaturesById/wolf-zombie-medium/derivation"
+      },
       "companions.outsiderSharedTraits": {
         "title": "Companions.outsider shared traits",
         "kind": "reference",
@@ -494492,6 +495764,12 @@
         "kind": "reference",
         "corePath": "/sources/TIMING.txt",
         "sourcePath": "/sources/TIMING.txt/file"
+      },
+      "canon/UNDEAD.txt": {
+        "title": "UNDEAD.txt",
+        "kind": "reference",
+        "corePath": "/sources/UNDEAD.txt",
+        "sourcePath": "/sources/UNDEAD.txt/file"
       },
       "canon/UNUSUAL MOUNTS.txt": {
         "title": "UNUSUAL MOUNTS.txt",

@@ -1289,16 +1289,21 @@ def link_wondrous_containers(items, lines, source):
 
 
 def link_wondrous_consumables(items, lines, source):
-    """Type the one-use consumables and record the unstated-count stays.
+    """Type the one-use consumables; the powders ride the item-as-unit ruling.
 
     Typed: three elixirs (timed doses with their compulsion facts), six
     feather tokens, the elemental gem, the bead of force, both candles (the
     invocation candle's 4-hour burn pool and gate, the truth candle's
-    snuff-ruin rule), incense of meditation, sovereign glue, silversheen, and
-    marvelous pigments. Stays: the five dusts, universal solvent, and stone
-    salve state no per-item dose count in prose — the salve-of-slipperiness
-    ruling (per-item consumption unstated is not invented) holds, and each
-    stay carries that reason. Canon: WONDROUS ITEMS.txt.
+    snuff-ruin rule), incense of meditation, sovereign glue, silversheen,
+    and marvelous pigments; then the reduction's consumable slice — the five
+    dusts, the salve of slipperiness, and the stone salve (the owner's
+    item-as-unit ruling: one purchased item is one dose, superseding the
+    earlier unstated-count stays), the robe of bones (its six registered
+    undead figures detach as real, uncontrolled creatures), and the chime of
+    interruption (the strike transaction with its once-per-10-minutes
+    cooldown and 3-minute resonance window). Universal solvent keeps its
+    recorded stay (per-item dose count unstated is not invented). Canon:
+    WONDROUS ITEMS.txt.
     """
     file = 'WONDROUS ITEMS.txt'
 
@@ -1570,26 +1575,234 @@ def link_wondrous_consumables(items, lines, source):
         source=source(PROSE, line=line), resolution='supported-workflow')
     item['resolution'] = 'supported-workflow'
 
-    # --- stays: no per-item dose count is stated in prose ---
+    # --- slice 2: the powders and salves type as item-as-unit consumables ---
+    def powder(key, name, modes, *phrases, span=6):
+        item, line = typed(key, name, *phrases, span=span)
+        item['powderProfile'] = dict(
+            modesById=modes, consumes=True, delivery='apply',
+            actionPolicy='table-confirmed',
+            countRuling='one purchased item is one dose — the item-as-unit ruling '
+                        '(2026-12-06) supersedes the earlier unstated-count stay',
+            source=source(PROSE, line=line))
+        item['resolution'] = 'supported-workflow'
+
+    powder('magic:wondrous:dust-of-appearance', 'Dust of Appearance',
+           {'fling': dict(
+               text='A single handful of this substance flung into the air coats '
+                    'objects within a 10-foot radius',
+               radiusFt=10, duration=dict(unit='minute', amount=5),
+               facts=dict(makesInvisibleVisible=True, asSpell='faerie-fire',
+                          negates=['blur', 'displacement'],
+                          reveals=['figments', 'mirror images', 'projected images'],
+                          hidePenalty=-30,
+                          hidePenaltyText='takes a –30 penalty on its Hide checks'))},
+           'A single handful of this substance flung into the air coats objects '
+           'within a 10-foot radius',
+           'making them visible even if they are invisible',
+           'It likewise negates the effects of blur and displacement',
+           'it works just like the faerie fire spell',
+           'reveals figments, mirror images, and projected images for what they are',
+           'takes a –30 penalty on its Hide checks',
+           'The dust’s effect lasts for 5 minutes')
+
+    powder('magic:wondrous:dust-of-disappearance', 'Dust of Disappearance',
+           {'apply': dict(
+               text='A creature or object touched by it becomes invisible (as '
+                    'greater invisibility)',
+               duration=dict(unit='round', dice='2d6'),
+               facts=dict(asSpell='greater-invisibility',
+                          undetectableByMagic=['see invisibility', 'invisibility purge'],
+                          revealedBy='magic:wondrous:dust-of-appearance',
+                          otherDetection=['sound', 'smell'],
+                          endText='The invisible creature doesn’t know when the '
+                                  'duration will end'))},
+           'A creature or object touched by it becomes invisible (as greater '
+           'invisibility)',
+           'nor can they be detected by magical means, including see invisibility '
+           'or invisibility purge',
+           'Dust of appearance, however, does reveal people and objects made '
+           'invisible by dust of disappearance',
+           'such as sound and smell, also allow possible detection',
+           'lasts for 2d6 rounds',
+           'The invisible creature doesn’t know when the duration will end')
+
+    powder('magic:wondrous:dust-of-dryness', 'Dust of Dryness',
+           {'dehydrate-water': dict(
+               text='If it is thrown into water, a volume of as much as 100 gallons '
+                    'is instantly transformed to nothingness',
+               gallonsUpTo=100,
+               pelletText='the dust becomes a marble-sized pellet, floating or '
+                          'resting where it was thrown',
+               releaseText='If this pellet is hurled down, it breaks and releases '
+                           'the same volume of water',
+               affectsOnlyText='The dust affects only water (fresh, salt, alkaline), '
+                               'not other liquids'),
+            'attack-water-elemental': dict(
+                text='If the dust is employed against an elemental with the water '
+                     'subtype, the creature must make a DC 18 Fortitude save or be '
+                     'destroyed',
+                requiresSubtype='water',
+                save=dict(kind='Fortitude', dc=18, mode='destroyed'),
+                damageText='5d6', damageEvenOnSaveSuccess=True)},
+           'a volume of as much as 100 gallons is instantly transformed to nothingness',
+           'the dust becomes a marble-sized pellet, floating or resting where it '
+           'was thrown',
+           'If this pellet is hurled down, it breaks and releases the same volume '
+           'of water',
+           'The dust affects only water (fresh, salt, alkaline), not other liquids',
+           'the creature must make a DC 18 Fortitude save or be destroyed',
+           'The dust deals 5d6 points of damage to the creature even if its saving '
+           'throw succeeds')
+
+    powder('magic:wondrous:dust-of-illusion', 'Dust of Illusion',
+           {'apply': dict(
+               text='Put dust of illusion on a creature, and that creature is '
+                    'affected as if by a disguise self glamer',
+               duration=dict(unit='hour', amount=2),
+               facts=dict(asSpell='disguise-self',
+                          envisioner='the individual who sprinkles the dust',
+                          unwillingSave=dict(kind='Reflex', dc=11, mode='negates')))},
+           'Put dust of illusion on a creature, and that creature is affected as '
+           'if by a disguise self glamer',
+           'with the individual who sprinkles the dust envisioning the illusion '
+           'desired',
+           'An unwilling target is allowed a DC 11 Reflex save to avoid the dust',
+           'The glamer lasts for 2 hours')
+
+    powder('magic:wondrous:dust-of-tracelessness', 'Dust of Tracelessness',
+           {'dust-chamber': dict(
+               text='Tossing a handful of this dust into the air causes a chamber '
+                    'of up to 100 square feet of floor space to become as dusty, '
+                    'dirty, and cobweb-laden as if it had been abandoned and '
+                    'disused for a decade',
+               floorSpaceSqFt=100,
+               appearanceText='as dusty, dirty, and cobweb-laden as if it had been '
+                              'abandoned and disused for a decade',
+               instantaneous=True),
+            'obliterate-trail': dict(
+                text='A handful of dust sprinkled along a trail causes evidence of '
+                     'the passage of as many as a dozen men and horses to be '
+                     'obliterated for 250 feet back into the distance',
+                creaturesLimitText='as many as a dozen men and horses',
+                lengthFt=250, trackingDCIncrease=20,
+                instantaneous=True, noLingeringAura=True)},
+           'a chamber of up to 100 square feet of floor space to become as dusty, '
+           'dirty, and cobweb-laden as if it had been abandoned and disused for '
+           'a decade',
+           'evidence of the passage of as many as a dozen men and horses to be '
+           'obliterated for 250 feet back into the distance',
+           'The results of the dust are instantaneous',
+           'no magical aura lingers afterward from this use of the dust',
+           'Survival checks made to track a quarry across an area affected by this '
+           'dust have a DC 20 higher than normal')
+
+    powder('magic:wondrous:salve-of-slipperiness', 'Salve of Slipperiness',
+           {'anoint-self': dict(
+               text='This substance provides a +20 competence bonus on all Escape '
+                    'Artist checks',
+               duration=dict(unit='hour', amount=8),
+               facts=dict(escapeArtistBonus=dict(total=20, kind='competence'),
+                          websDontAffect=True, magicRopesNoAvail=True,
+                          wearOffText='The salve requires 8 hours to wear off '
+                                      'normally, or it can be wiped off with an '
+                                      'alcohol solution (even wine)')),
+            'smear-area': dict(
+                text='If it is smeared on a floor or on steps, the area should be '
+                     'treated as a long-lasting grease spell',
+                asSpell='grease', longLasting=True)},
+           'provides a +20 competence bonus on all Escape Artist checks',
+           'almost impossible to grapple such a character or to tie or chain him up',
+           'such obstructions as webs (magical or otherwise) do not affect an '
+           'anointed individual',
+           'Magic ropes and the like do not avail against this salve',
+           'If it is smeared on a floor or on steps, the area should be treated as '
+           'a long-lasting grease spell',
+           'The salve requires 8 hours to wear off normally, or it can be wiped off '
+           'with an alcohol solution (even wine)',
+           'Salve of slipperiness is needed to coat the inside of a container that '
+           'is meant to hold sovereign glue')
+
+    powder('magic:wondrous:stone-salve', 'Stone Salve',
+           {'restore-petrified': dict(
+               text='If an ounce of it is applied to the flesh of a petrified '
+                    'creature, it returns the creature to flesh as the stone to '
+                    'flesh spell',
+               asSpell='stone-to-flesh',
+               targetText='the flesh of a petrified creature'),
+            'protect': dict(
+                text='If an ounce of it is applied to the flesh of a nonpetrified '
+                     'creature, it protects the creature as a stoneskin spell',
+                asSpell='stoneskin',
+                targetText='the flesh of a nonpetrified creature')},
+           'If an ounce of it is applied to the flesh of a petrified creature, it '
+           'returns the creature to flesh as the stone to flesh spell',
+           'If an ounce of it is applied to the flesh of a nonpetrified creature, '
+           'it protects the creature as a stoneskin spell',
+           'Price 4,000 gp per ounce')
+
+    # --- the remaining unstated-count stays ---
     unstated = ('per-item dose counts are unstated in prose — the '
                 'salve-of-slipperiness ruling (not invented) holds')
-    stayed('magic:wondrous:dust-of-appearance', 'Dust of Appearance', unstated,
-           'A single handful of this substance flung into the air coats objects '
-           'within a 10-foot radius')
-    stayed('magic:wondrous:dust-of-disappearance', 'Dust of Disappearance', unstated,
-           'A creature or object touched by it becomes invisible (as greater '
-           'invisibility)')
-    stayed('magic:wondrous:dust-of-dryness', 'Dust of Dryness', unstated,
-           'a volume of as much as 100 gallons is instantly transformed to nothingness')
-    stayed('magic:wondrous:dust-of-illusion', 'Dust of Illusion', unstated,
-           'affected as if by a disguise self glamer')
-    stayed('magic:wondrous:dust-of-tracelessness', 'Dust of Tracelessness', unstated,
-           'evidence of the passage of as many as a dozen men and horses to be '
-           'obliterated for 250 feet back into the distance')
     stayed('magic:wondrous:universal-solvent', 'Universal Solvent', unstated,
            'able to dissolve sovereign glue and tanglefoot bags')
-    stayed('magic:wondrous:stone-salve', 'Stone Salve', unstated,
-           'it returns the creature to flesh as the stone to flesh spell')
+
+    # --- the robe of bones: registered undead figures detach as real undead ---
+    robe, line = typed(
+        'magic:wondrous:robe-of-bones', 'Robe of Bones',
+        'Only the wearer of the robe can see the embroidery and recognize them '
+        'for the creatures they become, and detach them',
+        'One figure can be detached each round',
+        'Detaching a figure causes it to become an actual undead creature (see '
+        'the list below)',
+        'The skeleton or zombie is not under the control of the wearer of the '
+        'robe, but may be subsequently commanded, rebuked, turned, or destroyed',
+        'A newly created robe of bones always has two embroidered figures of each '
+        'of the following undead',
+        'Small goblin skeleton', 'Medium human commoner skeleton',
+        'Medium wolf skeleton', 'Small goblin zombie',
+        'Medium human commoner zombie', 'Medium wolf zombie',
+        span=10)
+    robe['figureProfile'] = dict(
+        figuresById={
+            'goblin-skeleton-small': dict(
+                creatureId='goblin-skeleton-small', prose='Small goblin skeleton'),
+            'human-commoner-skeleton-medium': dict(
+                creatureId='human-commoner-skeleton-medium',
+                prose='Medium human commoner skeleton'),
+            'wolf-skeleton-medium': dict(
+                creatureId='wolf-skeleton-medium', prose='Medium wolf skeleton'),
+            'goblin-zombie-small': dict(
+                creatureId='goblin-zombie-small', prose='Small goblin zombie'),
+            'human-commoner-zombie-medium': dict(
+                creatureId='human-commoner-zombie-medium',
+                prose='Medium human commoner zombie'),
+            'wolf-zombie-medium': dict(
+                creatureId='wolf-zombie-medium', prose='Medium wolf zombie')},
+        eachCount=2, detachAction='free', onePerRound=True,
+        controlText='The skeleton or zombie is not under the control of the wearer '
+                    'of the robe, but may be subsequently commanded, rebuked, '
+                    'turned, or destroyed',
+        spawnResolution='caller-side creature from companions.undeadCreaturesById',
+        source=source(PROSE, line=line))
+    robe['resolution'] = 'supported-workflow'
+
+    # --- the chime of interruption: the strike transaction and its windows ---
+    chime, line = typed(
+        'magic:wondrous:chime-of-interruption', 'Chime of Interruption',
+        'This instrument can be struck once every 10 minutes',
+        'its resonant tone lasts for 3 full minutes',
+        'no spell requiring a verbal component can be cast within a 30-foot radius '
+        'of it',
+        'unless the caster can make a Concentration check (DC 15 + the spell’s '
+        'level)')
+    chime['chimeInterruptionProfile'] = dict(
+        cooldownMinutes=10, resonanceMinutes=3, radiusFt=30, concentrationDCBase=15,
+        concentrationDCPlusSpellLevel=True,
+        gateText='no spell requiring a verbal component can be cast within a '
+                 '30-foot radius of it unless the caster can make a Concentration '
+                 'check (DC 15 + the spell’s level)',
+        source=source(PROSE, line=line))
+    chime['resolution'] = 'supported-workflow'
 
 
 def link_wondrous_uniques(items, lines, source):

@@ -1661,3 +1661,35 @@ effects pipeline at the vessel's caster level (bowl and brazier 13th, censer 17t
 13th), the one-at-a-time gate with its new-medium rule (the first elemental must be recorded
 gone — dispelled, dismissed, slain, or its duration ending), and the stone's 1d4-round
 appearance delay. UNTYPED 92 → 88 (wondrous 75, artifacts 13). Suite 2114 OK. All --checks 0.
+
+## The consumable slice types: powders, salves, the robe of bones, the chime of interruption (2026-12-06)
+
+The reduction's second slice lands nine items, with two owner rulings steering it. The first:
+the five dusts, the salve of slipperiness, and the stone salve carried recorded stays from the
+earlier phase (per-item dose counts unstated — the salve-of-slipperiness ruling), but the
+reduction plan buckets them as machinery-ready; the owner resolves the conflict with the
+item-as-unit ruling — one purchased item is one dose, spent whole per use exactly like the bead
+of force and the feather tokens, superseding the stays. Each use confirms its mode from the
+item's prose through the powder machine (tools/consumable_powders.py, 11 tests): the dust of
+appearance's flung 10-foot radius (as faerie fire, blur and displacement negated, Hide −30,
+5 minutes), the dust of disappearance's touched greater invisibility (2d6 rounds confirmed,
+magic-undetectable, revealed by the dust of appearance), the dust of dryness's two uses (100
+gallons to a marble-sized pellet, or the water-subtype elemental's DC 18 Fortitude destroy
+with 5d6 even on a success), the dust of illusion's disguise-self glamer (2 hours, unwilling
+DC 11 Reflex), the dust of tracelessness's chamber and trail (instantaneous, tracking DC +20),
+the salve of slipperiness's anointment (+20 competence Escape Artist, 8 hours) and floor smear
+(long-lasting grease), and the stone salve's two targets (stone to flesh on the petrified,
+stoneskin on the living). The second ruling: asked how the robe of bones' six undead figures
+could spawn without registered creatures, the owner added UNDEAD.txt to the source corpus —
+the skeleton and zombie templates with their sample blocks. tools/undead.py parses it into
+companions.undeadCreaturesById: the wolf skeleton and the human commoner zombie are verbatim
+sample blocks; the goblin skeleton, human commoner skeleton, goblin zombie, and wolf zombie
+derive from the templates' own tables applied to their base creatures, each derivation recorded
+with no fabricated stat-block text. The robe machine (tools/robe_of_bones.py, 8 tests) types
+the detachment: only the wearer, one figure each round, two of each kind per robe, the figure
+becoming a real undead that is not under the wearer's control, the spawn itself caller-side.
+The chime of interruption (tools/instruments.py, 5 tests) types the strike transaction: the
+once-per-10-minutes cooldown gates against the game clock, the 3-minute resonance window and
+its 30-foot verbal-component field (Concentration DC 15 + the spell's level) record on the
+receipt, the silencing caller-side. UNTYPED 88 → 79 (wondrous 66, artifacts 13). Suite 2145 OK.
+All --checks 0.

@@ -123,9 +123,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # hat of disguise — at-will on each item's own CL duration cap), and
         # the horseshoes pair (the resolved mount-slot relation), the
         # vibrant purple prism (the shared store/expend machine), the
-        # five crystal balls (the scrying sensor machine), and the four
-        # elemental commanding vessels (the vessel machine).
-        self.assertEqual(len(reference), 75)
+        # five crystal balls (the scrying sensor machine), the four
+        # elemental commanding vessels (the vessel machine), and the
+        # consumable slice (the five dusts, the salve of slipperiness, the
+        # stone salve, the robe of bones, the chime of interruption).
+        self.assertEqual(len(reference), 66)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

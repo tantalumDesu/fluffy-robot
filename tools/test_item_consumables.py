@@ -27,8 +27,9 @@ TYPED = ('elixir-of-fire-breath', 'elixir-of-love', 'elixir-of-truth',
          'feather-token-swan-boat', 'feather-token-tree', 'feather-token-whip',
          'elemental-gem', 'bead-of-force', 'candle-of-invocation', 'candle-of-truth',
          'incense-of-meditation', 'sovereign-glue', 'silversheen', 'marvelous-pigments')
-STAYED = ('dust-of-appearance', 'dust-of-disappearance', 'dust-of-dryness',
-          'dust-of-illusion', 'dust-of-tracelessness', 'universal-solvent', 'stone-salve')
+STAYED = ('universal-solvent',)
+POWDERS = ('dust-of-appearance', 'dust-of-disappearance', 'dust-of-dryness',
+           'dust-of-illusion', 'dust-of-tracelessness', 'stone-salve')
 
 
 def clock(seconds=1000):
@@ -51,7 +52,8 @@ def in_hand(item_id, actor_id='hero'):
 
 
 class ConsumableTypingTest(unittest.TestCase):
-    """Seventeen consumables type; seven stay on unstated dose counts."""
+    """Seventeen consumables type plus the item-as-unit powders; universal
+    solvent stays on its unstated dose count."""
 
     def test_the_typed_set(self):
         for slug in TYPED:
@@ -64,6 +66,12 @@ class ConsumableTypingTest(unittest.TestCase):
             item = ITEMS['magic:wondrous:' + slug]
             self.assertEqual(item['resolution'], 'reference-only', slug)
             self.assertIn('salve-of-slipperiness', item['stayReason'], slug)
+
+    def test_the_powders_type_on_the_item_as_unit_ruling(self):
+        for slug in POWDERS:
+            item = ITEMS['magic:wondrous:' + slug]
+            self.assertEqual(item['resolution'], 'supported-workflow', slug)
+            self.assertIn('item-as-unit', item['powderProfile']['countRuling'], slug)
 
 
 class DoseTest(unittest.TestCase):
