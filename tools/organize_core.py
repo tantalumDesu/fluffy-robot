@@ -13,10 +13,11 @@ if __package__:
     from .item_skill_tools import catalog as skill_tool_catalog
     from .item_weapon_rules import catalog as item_weapon_catalog
     from .magic_item_catalog import catalog as magic_item_creation_catalog
-    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges
+    from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from .magic_item_prices import _coins as magic_price_coins
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
+    from .carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
     from .spellbooks import spellbook_catalog
     from .equipment_slots import equipment_rules
     from .weapon_focus import spell_attack_profile
@@ -34,6 +35,7 @@ if __package__:
     from . import outsiders
     from . import animals
     from . import fey
+    from . import vermin
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -49,7 +51,7 @@ if __package__:
     from .progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
-    from .wondrous_items import link_wondrous
+    from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
     from .spellcasting import metamagic_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
@@ -59,10 +61,11 @@ else:
     from item_skill_tools import catalog as skill_tool_catalog
     from item_weapon_rules import catalog as item_weapon_catalog
     from magic_item_catalog import catalog as magic_item_creation_catalog
-    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges
+    from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from magic_item_prices import _coins as magic_price_coins
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
+    from carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
     from spellbooks import spellbook_catalog
     from equipment_slots import equipment_rules
     from weapon_focus import spell_attack_profile
@@ -80,6 +83,7 @@ else:
     import outsiders
     import animals
     import fey
+    import vermin
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -95,7 +99,7 @@ else:
     from progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
-    from wondrous_items import link_wondrous
+    from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
     from specific_cursed_items import catalog as specific_cursed_item_catalog
     from spellcasting import metamagic_catalog
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
@@ -1457,6 +1461,63 @@ def trade_catalog():
                           rounding=rounding, excludedCategories=[excluded], source=source(file, line=line)))
 
 
+def validate_summon_creature_rows(spell_effects, **registries):
+    """Every summon-creature row's creatureChoices entry resolves in its
+    named registry, and every awaitingTranscription name stays absent from
+    all creature registries: a newly transcribed block must be promoted into
+    the choice list, not left silently awaiting (fail closed)."""
+    for spell_id, rows in spell_effects.items():
+        for row in rows:
+            for choice in row.get('creatureChoices', ()):
+                registry = registries.get(choice.get('registry'))
+                if registry is None or choice.get('creatureId') not in registry:
+                    raise ValueError(f'summon-creature row for {spell_id} has an '
+                                     f'unresolvable creature choice: {choice!r}')
+            for awaiting in row.get('awaitingTranscription', ()):
+                for registry in registries.values():
+                    if any(record.get('name', '').casefold() == awaiting.casefold()
+                           for record in registry.values()):
+                        raise ValueError(
+                            f'{spell_id}: {awaiting!r} has a transcribed block \u2014 promote '
+                            'it into the summon-creature choice list')
+
+
+def apply_derived_carrying_capacity(all_definitions, capacity_table, size_categories):
+    """Type a derived carryingCapacity for every mount-flagged creature whose
+    source prints no capacity prose (tools/carrying_capacity.py; engine extra,
+    re-derived by the mount audit). Fails closed on table drift: a flagged
+    creature without prose or a limb-class row, or a limb-class row whose
+    creature is unflagged or prose-typed, is a bake error.
+    """
+    try:
+        from .carrying_capacity import HEAVY_LOAD_LB as capacity_heavy, QUADRUPED_SIZE_MULTIPLIERS, BIPED_SIZE_MULTIPLIERS
+    except ImportError:
+        from carrying_capacity import HEAVY_LOAD_LB as capacity_heavy, QUADRUPED_SIZE_MULTIPLIERS, BIPED_SIZE_MULTIPLIERS
+    sourced_heavy = {row['strength']: row['heavyLb'] for row in capacity_table}
+    if sourced_heavy != capacity_heavy:
+        raise ValueError('carrying_capacity.HEAVY_LOAD_LB drifted from the sourced RULES.txt table')
+    for size_id, multipliers in (('quadruped', QUADRUPED_SIZE_MULTIPLIERS), ('biped', BIPED_SIZE_MULTIPLIERS)):
+        for kind, multiplier in multipliers.items():
+            sourced = size_categories[kind]['carryMultipliers'][size_id]
+            if float(sourced) != multiplier:
+                raise ValueError(f'carrying_capacity {size_id} {kind} multiplier {multiplier} '
+                                 f'drifted from the sourced size category ({sourced})')
+    flagged = {key: value for key, value in all_definitions.items()
+               if {'mount', 'beast-of-burden'}.intersection(value.get('roleFlags', ()))}
+    for definition_id, definition in sorted(flagged.items()):
+        if 'carryingCapacity' in definition:
+            continue
+        if definition_id not in CAPACITY_LIMB_CLASS:
+            raise ValueError(f'Mount-flagged creature without capacity prose or limb class: {definition_id}')
+        limb_class, limb_reason = CAPACITY_LIMB_CLASS[definition_id]
+        definition['carryingCapacity'] = derived_carrying_capacity(
+            definition_id, definition['abilityScores'], definition['sizeId'], limb_class, limb_reason)
+    stale = sorted(key for key, (limb_class, _reason) in CAPACITY_LIMB_CLASS.items()
+                   if key not in flagged or 'derived' not in flagged[key].get('carryingCapacity', {}))
+    if stale:
+        raise ValueError(f'Stale carrying-capacity limb-class rows: {stale}')
+
+
 def build(old):
     meta = old['meta'].copy()
     if old.get('schemaVersion') == 2:
@@ -1895,6 +1956,11 @@ def build(old):
     equipment_slots = equipment_rules(items, lines, source)
     wondrous_tables = wondrous_catalog(lines, source, slug, magic_price_coins)
     link_wondrous(wondrous_tables, items, lines, source, slug)
+    link_wondrous_powers(items, lines, source)
+    link_summon_items(items, lines, source)
+    link_wondrous_containers(items, lines, source)
+    link_wondrous_consumables(items, lines, source)
+    link_wondrous_uniques(items, lines, source)
     cursed_items = specific_cursed_item_catalog(lines, source, slug, magic_price_coins)
     for key, curse in cursed_items.items():
         item_id = curse['itemId'] = 'magic:cursed:' + key
@@ -1915,6 +1981,9 @@ def build(old):
     link_spell_stock(accessory_tables, items)
     link_metamagic_rods(accessory_tables, items, lines, source, slug, groups["magic"]["metamagicByFeatId"])
     link_reference_accessories(accessory_tables, items, lines, source, slug)
+    link_ring_powers(items, lines, source,
+                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
+    link_rod_powers(items, lines, source)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']
     gauntlet['arcaneSpellFailurePercent'] = None  # Hand restriction, not a blanket caster penalty.
@@ -2049,6 +2118,7 @@ def build(old):
                        if field not in definition]
             if missing:
                 raise ValueError(f'Mount-capable Improved Familiar {definition_id} lacks typed {missing}')
+    apply_derived_carrying_capacity(all_definitions, capacity, groups['mechanics']['sizeCategoriesById'])
     feat_records['improved-familiar']['acquisition'] = dict(
         optionsPath='/companions/improvedFamiliarOptionsById', source=source('IMPROVED FAMILIARS.txt'),
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
@@ -2057,6 +2127,15 @@ def build(old):
     outsider_shared, outsider_sections, outsider_creatures = outsiders.catalog(lines)
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
+    vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
+    validate_summon_creature_rows(spell_effects,
+                                  creaturesById=companions,
+                                  verminById=vermin_creatures,
+                                  animalsById=animal_creatures,
+                                  feyById=fey_creatures,
+                                  summonCreaturesById=summon_creatures,
+                                  improvedFamiliarOptionsById=improved_familiars,
+                                  outsidersById=outsider_creatures)
     result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
@@ -2072,6 +2151,8 @@ def build(old):
                             'animalsById': animal_creatures,
                             'feySharedTraits': fey_shared, 'feySectionsById': fey_sections,
                             'feyById': fey_creatures,
+                            'verminSharedTraits': vermin_shared, 'verminSectionsById': vermin_sections,
+                            'verminById': vermin_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,

@@ -21,7 +21,7 @@ import unittest
 
 from tools.core_cache import load_core
 from tools.organize_core import PATH
-from tools.summon_creatures import resolve_summon_list
+from tools.summon_creatures import resolve_summon_entry, resolve_summon_list
 
 CORE = load_core()
 COMPANIONS = CORE['companions']
@@ -68,25 +68,43 @@ def every_summon_option():
     return options
 
 
+class SeaCatFootnoteEntryTest(unittest.TestCase):
+    """The summon lists carry the sea cat with the aquatic-environment
+    footnote digit (`Sea cat1`, `Celestial sea cat1`); the footnote
+    marker must never leak into the creature lookup."""
+
+    def test_the_footnoted_entries_resolve_to_the_sea_cat(self):
+        plain = resolve_summon_entry(CORE, 'Sea cat1')
+        self.assertEqual([(o['registry'], o['creatureId'], o['templateId'])
+                          for o in plain['options']],
+                         [('animalsById', 'sea-cat', None)])
+        celestial = resolve_summon_entry(CORE, 'Celestial sea cat1')
+        self.assertEqual(celestial['options'][0]['templateId'], 'celestial-creature')
+        self.assertEqual(celestial['options'][0]['creatureId'], 'sea-cat')
+
+
 class SummonListResolutionTest(unittest.TestCase):
     """All 18 lists resolve as far as the transcription goes; nothing is
     invented for the entries still awaiting blocks."""
 
-    def test_every_list_resolves_and_the_frontier_is_184_of_208(self):
+    def test_every_list_resolves_and_the_frontier_is_closed(self):
         resolved, missing = 0, set()
         for roman in 'i ii iii iv v vi vii viii ix'.split():
             for family in ('summon-monster', 'summon-natures-ally'):
                 out = resolve_summon_list(CORE, f'{family}-{roman}')
                 resolved += len(out['resolved'])
                 missing |= set(out['missing'])
-        self.assertEqual(resolved, 184)
-        self.assertEqual(len(missing), 24)
-        # The remaining frontier is exactly the vermin/girallon/sea-cat/unicorn
-        # entries whose blocks the DM has not transcribed yet.
-        for name in ('Fiendish monstrous centipede, Large', 'Celestial giant bee',
-                     'Girallon', 'Sea cat1', 'Unicorn [CG]',
-                     'Unicorn, celestial charger'):
-            self.assertIn(name, missing)
+        self.assertEqual(resolved, 208)
+        self.assertEqual(missing, set())
+        # The girallon transcription (ANIMALS.txt, 2026-12-05) closed the
+        # frontier: the vermin resolve through VERMIN.txt, the animals
+        # through ANIMALS.txt, and the unicorn entries through UNUSUAL
+        # MOUNTS.txt.
+        for name in ('Fiendish girallon', 'Girallon',
+                     'Fiendish monstrous centipede, Large', 'Celestial giant bee',
+                     'Celestial giant bombardier beetle', 'Fiendish giant praying mantis',
+                     'Fiendish monstrous spider, Colossal'):
+            self.assertNotIn(name, missing)
         for name in ('Vrock (demon)', 'Elemental, Small (any)', 'Mephit (any)',
                      'Invisible stalker', 'Thoqqua', 'Celestial dog',
                      'Roc', 'Monkey (animal)', 'Whale, baleen1', 'Whale, cachalot1 (animal)',

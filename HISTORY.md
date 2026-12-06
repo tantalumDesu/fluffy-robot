@@ -575,3 +575,782 @@ verification of the present.
 - `statblock_fields.size_type` accepts two-word creature types (`Magical Beast`). Steed test pins
   updated; grapple census covers all nine fey; the steed's Base Attack line (+12 vs the
   magical-beast +9) remains the one recorded BAB exception. 1149 tests OK.
+
+## Summon-directed spells and the summoned-mount edge (2026-12-05)
+
+- Swept all 80 summon/planar-relevant spells against the typed-effect registry (39 already typed);
+  newly typed: dismissal (own save DC formula, 20% wrong-plane chance), banishment (2 HD/level
+  budget, +1 CL check / +2 DC per opposed object), dimensional lock (and the shared
+  summoned-creatures-still-fade carve-out on dimensional anchor), antimagic field (summons wink out,
+  SR check, time counts against the conjuration, reappear in place), and the mount spell (a light
+  horse or pony arriving tacked).
+- `mounted.summoned_mount_projection`: riding a summon now runs the mount projection with
+  summoned-mount review notes (summoner-direction adjudication, estimated capacity, bareback);
+  templated summons fail closed; `project_mount` gained the `acquisitionMode='summoned'` mode and
+  tolerates definitions without roleFlags.
+- Recorded, not changed: summons carry no equipment (nothing to strip when they fade; custody stays
+  purchase-side); 41 summon-relevant spells remain untyped (planar binding/ally family, gate, maze,
+  invisibility/polymorph/charm families, cures, shadow-conjuration mimics); the efreeti's wish SLA
+  stays verbatim prose pending SLA typing.
+- 1161 tests OK (12 new in test_summon_edges.py); UNTYPED-ENTRIES.md regenerated.
+
+## Second summon-edge pass: wound family, summon control, Augment Summoning (2026-12-05)
+
+- Wound family typed (18 spells): cure/inflict mirror rows, minor pair flat 1 point, dice + 1/level
+  capped 5/10/15/20 (mass 25/30/35/40); heal/harm 10-per-level cap 150, each inverting on undead,
+  heal's 15-condition end list verbatim, harm's floor of 1 hp.
+- Summon control typed: charm monster, dominate monster, baleful polymorph, flesh to stone
+  (`petrified` condition), slow (with −1 attack/AC/Reflex modifiers).
+- Duration parser: "One day/level" normalizes to elapsed 1 day/level (19 spells); scroll
+  inscriptions tolerate instantaneous typed spells.
+- `resolve_summon_entry` / `resolve_summon_list` accept `augment_summoning=True` — the +4 Str/Con
+  enhancement overlay derived fail-closed from the feat's typed rows, HP/Fort following the
+  Constitution math, carried on every option including elementals and mephits, composing with the
+  celestial/fiendish templates.
+- Summon-relevant untyped frontier 41 → 36. 1177 tests OK.
+
+## SRD cross-audit tool: every monster file vs the SRD mirror (2026-12-05)
+
+- `tools/srd_audit.py` committed: every transcribed monster block (ELEMENTALS/OUTSIDERS/ANIMALS/ FEY
+  — new Monster Manual files join FILES on landing) diffs field-by-field against the cloned Obsidian
+  SRD 3.5 markdown mirror; `--check` exits 1 on any unadjudicated diff or unmatchable block, 2
+  without a mirror. The standing intake gate for the rest of the Monster Manual.
+- Parser hardening over the session-local prototype: RST last column open-ended (no clipping),
+  compendium pipe name row carries Size/Type, escaped pipes inside wiki links survive the cell
+  split, wiki links reduce to display text, `---`→em dash / `--`→en dash placeholders, footnote
+  asterisk unescape (`\*`→`*`), Skills/Feats token sets ignore mirror semicolons.
+- Adjudication protocol in the module docstring: a pending diff is a question, never an error; fix
+  only genuine transcription errors, record mirror artifacts in EXPECTED_DIFFS with reasons; the two
+  committed adjudications (post-errata dinosaurs) are honored and pinned by tests.
+- Coverage at commit: 68 of 127 blocks matched (all FEY); the elemental/devil/angel/salamander/
+  xorn/tojanida/arrowhawk family sub-cells and the comma-inverted animals await matcher probes;
+  pending diffs on matched blocks are the adjudication work list. 1199 tests OK (22 new).
+- Matcher rebuilt same day and the batch driven to closure: compendium family tables parse one entry
+  per creature column (name row + per-column Size/Type row, bold labels), wrapped values join their
+  row, mirror trees ranked best-first with a completeness tiebreak (stubs and `Feats:` placeholder
+  cells lose to whole renderings), and cosmetic drift (dash classes, case, hyphenation, emphasis
+  asterisks, `<sup>`/`^B^` markers, empty-display wiki links, the `\uf0d7` glyph, missing `touch`
+  comma, subtype-list subsets, reordered attack tags, epic-feats merge into the Feats line)
+  normalizes — drops, duplicates, and value changes still flag.
+- TXT fixes verified against the official SRD text before editing: chaos beast (_Ever-Changing Chaos
+  of Limbo_), lillend (_A chaos-aligned plane_), elder arrowhawk Full Attack (+20; Attack is +21),
+  elder air elemental (15 ft./15 ft.), hoary steed Attack (_Hoof +17 melee (3d6+6)_), djinni CR (_5
+  (noble 8)_), the three broken tojanida Special Qualities lines, and the twelve `,, touch`
+  armor-class artifacts; the parser pin that recorded them is rewritten.
+- EXPECTED_DIFFS now carries the full adjudicated residue with reasons: the dinosaurs' MM v.3.5
+  errata rebuilds (all fields), the errata's Weapon Finesse bonus-feat companions (grig/lizard
+  Stealthy, nixie/pixie Alertness, monkey Agile), the doubled skill bonuses the mirror strips,
+  lemure's mirrored `mindless` duplicate, and the epic feys' computed touch/flat-footed ACs.
+- Closed state: `--check` exits 0 — 127/127 blocks accounted for (126 matched, crysmal recorded
+  absent), zero unmatched, zero pending. 1218 tests OK (35 audit tests).
+- Sea cat intake (DM transcription, same day): the SRD's Large Magical Beast filed in ANIMALS.txt at
+  MM print order (between roc and squid); matched the mirror field-for-field on first pass (audit
+  stays at `--check` exit 0, 127 → 128 blocks accounted for, 127 matched). Typed into
+  `companions.animalsById`; its summon entries `Sea cat1`/`Celestial sea cat1` (aquatic-environment
+  footnote digit) already resolve through the existing footnote-suffix alias — frontier pins move
+  184 → 186 of 208 (22 entries left, vermin + girallon + unicorn). Pins: classification, HP, the
+  magical-beast 1:1 BAB census exception (filed beside the animal 3/4 census), claw/bite attacks,
+  Rend, saves, swim speed; suite 1222 OK (40 audit + 2 sea-cat tests added).
+- Unicorn + celestial charger intake (same day, DM transcription): both sheets joined the
+  mount-sheet file UNUSUAL MOUNTS.txt at the DM's routing and are processed as able to be mounted.
+  The audit gate now covers the mount-sheet format too (a dedicated sheet reader; FILES grew to
+  five; `--check` stays exit 0 at 135 blocks — 127 statblock + 8 sheets). Two genuine transcription
+  errors fixed after web verification: griffon fly 50 → **80 ft.** and giant wasp sting 1d8+4 →
+  **1d3+6** (both match d20srd); the sheets' systematic elisions (AC bonus breakdowns, climate
+  prefixes, (cohort) notes, (N squares) paces, name-list Special Qualities, folded Special Attacks,
+  omitted Advancement/Space-Reach/Skills rows) are adjudicated in EXPECTED_DIFFS as classes. The
+  matcher gained a comma-variant prefix pass for leveled-sample sub-names
+  (`Celestial Charger, 7th-Level Cleric`). Typed: unicorn and celestial charger land in
+  `creaturesById` with mount + paladin-mount role flags (DM approval per the campaign ruling),
+  standard saddle family, needs-review suitability, no purchase prices and no training prose
+  (fail-closed — acquisition/training are DM rulings). `Unicorn [CG]` and
+  `Unicorn, celestial charger` resolve (bracket strip + new alias) — frontier 186 → 188 of 208 (20
+  left: vermin + girallon). Suite 1231 OK (10 mount tests added).
+
+## Mount-system audit: role flags, acquisition, paladin service, and the beast sheets (2026-12-05)
+
+With every mount-family sheet transcribed and wired, the mount system itself got the same treatment
+the summon system received: a dedicated coherence audit, `tools/mount_audit.py`, run over the
+organized core in the same fail-closed style as `srd_audit` — findings are questions, contradictions
+block (`--check` exits 1), and intended absences are recorded gaps with reasons that never rot
+silently. Nine checks cover the mount wiring end to end: role-flag coherence (paladin-mount implies
+mount; flagged creatures fully typed), acquisition coverage against the recorded DM-only set,
+purchase records vs the sheets' price prose, ruling deferral for sheet creatures without mount
+eligibility, the training policy (war stock trains combat-riding, riding stock riding, working stock
+— donkey, mule, ox — untrained; purchase never grants combat training), carrying-capacity typing vs
+the custody saddlebags rule, barding and saddle-family coverage, the paladin mount service, and a
+fail-closed sheet-number census re-deriving BAB, grapple, hp, and armor from each sheet's own
+progressions.
+
+The gate side grew first: `srd_audit` now also transcribes-audits `BEASTS OF BURDEN.txt` and
+`WAR MOUNTS.txt` (seven files total), behind the shared `pack_animals` name tuples. The warpony
+resolves through a mirror alias (`Pony, War`), the ox is recorded `SRD_ABSENT` (no mirror section;
+the sheet stands as transcribed, unverified), and the sheet-row CR decimals (0.17 vs 1/6, 0.5 vs
+1/2) joined the elision classes. The gate census reached 142 blocks with zero unmatched blocks, zero
+pending diffs, and zero value errors.
+
+The audit's first run raised eight contradictions; every one was adjudicated as an audit-expectation
+bug rather than a canon bug, and each adjudication is now pinned. The hippogriff egg and young
+purchase records sit on an improved-familiar option, not a catalog creature — the flagged-creature
+map now includes the standalone improved-familiar definitions, whose sheet prints carrying-capacity
+prose. The barding size-gap set gained `tiny` (hawk and owl are the only tiny mount-flagged
+creatures, and the barding table prices Medium and Large armor only — surfaced as recorded gap
+findings alongside small and huge). The paladin service's `hoursPerPaladinLevel` is 2, verified
+verbatim against the SRD mirror ("remains for 2 hours per paladin level"). The celestial charger's
+155 hp is the official document's own d10-average-up arithmetic (8x6 + 7x4.5 + 75) and sits in the
+census as a recorded document-verbatim exception. And the paladin-service check now reads the
+CREATURE ROLES.txt rows for their three semantics instead of demanding one flag shape: a `yes`
+paladin column is a default choice with no DM gate (the heavy warhorse and warpony, the SRD's
+"usually" mounts), `approval` demands DM approval (the light warhorse, and the ruling's unusual
+mounts), and a plain mount row gains the paladin path with both the approval flag and the
+advancement-review flag.
+
+Final state: `--check` exit 0, zero contradictions, 63 recorded gaps — 60 creatures whose sources
+print no carrying-capacity prose (the custody saddlebags rule keeps their bags empty, fail closed,
+until the DM states a load) plus the three barding size gaps. `tools/test_mount_audit.py` pins all
+of it in 17 tests: the committed batch's coherence, the census's fail-closed behavior under
+corrupted records, the roles-row approval semantics, the training policy, the ox's recorded absence,
+and the warpony's mirror alias. Suite 1248 OK.
+
+## Carrying-capacity derivation: the custody gaps closed from Strength (2026-12-05)
+
+The mount audit's 60 fail-closed capacity gaps (mount-flagged creatures whose sources print no
+carrying-capacity prose, so saddlebags stayed empty) asked one question: can capacity be
+extrapolated from Strength? The SRD answer is fully specified — Table: Carrying Capacity, the
+biped/quadruped size multipliers ("any creature with four or more motive limbs can carry a load as a
+quadruped"), and Tremendous Strength above 29 — and it validates: every official printed capacity
+line that follows the rules derives exactly from the entry's own Strength and size (donkey 50/150 at
+Str 10 Medium x1-1/2; griffon, hippogriff, pegasus, giant eagle, giant owl, and nightmare 300/900 at
+Str 18 Large x3, proving wings are motive limbs; ox 400/1200; howler 460/1380 at Str 21 via the
+tremendous-strength row family), and drag is exactly five times heavy everywhere it prints. The
+official exceptions are recorded rather than copied: the heavy and light horse stat blocks are Str
+16 and 14 but print the Str-15 and Str-13 rows, the spider eater and cauchemar use biped
+multipliers, and the chimera/dragonne thirds sit one pound low.
+
+`tools/carrying_capacity.py` now types a derived `carryingCapacity` for every mount-flagged creature
+without prose — 60 records across `creaturesById` and the standalone improved-familiar options, each
+carrying its rule Strength, size, limb class, and judgment-call reason (45 quadrupeds including
+spiders, cephalopods, winged fliers, and the horse-form unicorn and celestial charger; 15 bipeds:
+theropods, snakes, finned swimmers). The bake asserts the module's heavy table and multipliers equal
+the sourced RULES.txt table and size categories before typing, fails closed on limb-class drift in
+either direction, and the mount audit re-derives every typed record (contradiction on mismatch, the
+two horse prose quirks recorded as gaps). Custody resolves everywhere: the "carrying capacity
+estimated from size and Strength" summoned-mount review note is retired because the capacity is
+typed, and the four-creature body-plan note now names the typed limb class. Audit state: zero
+contradictions, five recorded gaps (two horse prose quirks, three barding size gaps). New
+`tools/test_carrying_capacity.py` (10 tests) pins the table, the tremendous-strength rule, the
+official corpus, the half-up thirds convention, the judgment calls, and re-derivation of all 60
+baked records; the audit's capacity-custody suite gained the fail- closed corruption tests. Suite
+1269 OK.
+
+## VERMIN.txt intake: the summon frontier reaches 206 of 208 (2026-12-05)
+
+The DM uploaded VERMIN.txt to the main repo — the vermin type's Features and Vermin Traits header,
+the giant ant group (worker, soldier, queen with the group prose and Combat sections), the giant bee
+and beetle family (bombardier, fire, stag, devastation), the four swarms (centipede, locust, ruin,
+spider), the giant praying mantis, and the monstrous centipede/scorpion/spider size ladders (tiny
+through colossal, each ladder closed by its devastation variant): 37 stat blocks through the shared
+`statblock_file` parser. Four parser extensions carried the file's transcription conventions, each
+recorded rather than silently rewritten: the traits heading is the labeled 'Vermin Traits:' prose
+form; high-HD entries carry thousands separators ('128d8+2,304') and en-dash minus signs ('6d8–6');
+the swarms write 'no grapple' as an em dash (typed None) and annotate squares inside the Space
+figure ('10 ft (4 squares)./5 ft.'); and the epic devastation quartet prints its Armor Class without
+the touch/flat-footed suffix (the parser now returns None for the unprinted figures). The 'immune to
+weapon damage' clause joined the typed immunity tags.
+
+The gate adjudication verified every deviation against the official d20srd.org text. Three genuine
+sheet errors were fixed: the devastation beetle's Fortitude (+82 → the official +84), its Jump skill
+(+41 → +31), and its grapple (+126 → +128, where the official page and the formula agree — BAB +96,
+Str 42 +16, Colossal +16; the sheet's +126 had come from a third-party SRD copy that also carries
+wrong derived touch/flat-footed figures, which were dropped since the official epic section prints
+none). The third-party copy also prefixed 'Vermin Traits,' onto the devastation SQ rows; the
+official rows carry no prefix, so the prefix came off. The mirror's own artifacts were recorded as
+classes: the MM bonus-feat footnote letters ('TrackB', 'Weapon Finesse (B)') on twelve blocks, the
+epic quartet's Attacks:/Damage: row split against the sheet's standard Attack:/Full Attack: format
+(d20srd.org's own Full Attack rows carry the same bonuses and dice), the dropped spider-swarm
+weapon-damage immunity (the sheet matches the official swarm listing), and the beetle grapple where
+the mirror's md disagrees with the page it copies. The ant blocks resolve through new display-name
+aliases ('Giant Ant Worker' → 'Giant Ant, Worker' under the mirror's inverted heading). The census
+stands at 177 matched blocks with zero unmatched and zero pending.
+
+The records land in `companions.verminById` (with `verminSharedTraits` and the giant-ant group in
+`verminSectionsById`), and `summon_creatures` grew the vermin registry plus the inverted size-ladder
+aliases. The summon frontier moves 188 → 206 of 208: every vermin entry resolves (the fiendish
+colossal centipede's template application exercises the mindless Int floor to 3 and pins the smite
+damage at the typed +20 maximum — a latent cap-omission in the template applier that no pre-vermin
+creature could surface, now fixed). The girallon pair alone remains awaiting transcription.
+`tools/test_vermin.py` (21 tests) pins the shape, the web-verified beetle pins, the swarm traits,
+the scorpion improved-grab grapple rule (better of Str/Dex, so the ladder is exempt from the
+Str-formula census), and the template applications. Suite 1290 OK.
+
+## Girallon intake: the summon frontier closes at 208 of 208 (2026-12-05)
+
+The DM supplied the girallon stat block and directed it into ANIMALS.txt, and the summon lists' last
+untranscribed entries resolved. The block joins the file's general animals between the giant
+crocodile and the lion — the file's second magical beast beside the sea cat, and the census treats
+it the same way: the 1:1 magical-beast BAB (+7 on 7 HD) sits in the animals' BAB-exception set with
+its own pin, while hit points, grapple (+7, Str +6, Large +4), and defense emptiness all follow the
+standard census. The sheet's prose and Combat sections (the conceal-and-carry behavior, Rend, the
+Climb racial note) are transcribed verbatim into the block text, and the gate matched it against the
+mirror with zero diffs — the sheet is a faithful transcription of the official entry.
+
+No CREATURE ROLES.txt row accompanies it: the roles table governs the creaturesById custody and
+mount catalog, and ANIMALS.txt creatures resolve summons through animalsById (the giant wasp's row
+targets its UNUSUAL MOUNTS.txt sheet record, not its VERMIN.txt record — the same split). The
+girallon and fiendish girallon entries therefore resolve through animalsById with no role flags, and
+the fiendish template application exercises the Int floor (2 → 3), SR (7 HD + 5 = 12), and the smite
+damage at the HD total (7, under the typed +20 cap). The frontier tests moved to their closed form —
+208 of 208, `missing` empty — and the resolver's never-invent fail-closed behavior now pins on a
+name no registry carries. Suite 1292 OK.
+
+## Summoning-school typing: six spells, fail-closed creature references (2026-12-05)
+
+The closed creature frontier (208 of 208) paid its first dividend: the remaining creature-summoning
+spells typed against the complete registries. `summon-swarm`, `insect-plague`, and `creeping-doom`
+resolve their swarms through registry-qualified `creatureChoices` (the spider, locust, and centipede
+swarms in `companions.verminById`), with the prose's count schedules (per-three-levels maximum six,
+per-two-levels maximum ten), placement rules (contiguous vs non-adjacent), and behavior flags
+(stationary, share-area, the no-control swarm, the standard-action command range) on the rows.
+`elemental-swarm` carries its three waves (2d4 Large, 1d4 Huge after ten minutes, one greater after
+twenty) against the twelve large/huge/greater elemental blocks in `summonCreaturesById`, the druid's
+plane choice and the cleric's domain portal, maximum hit points per Hit Die, and the
+explicit-obedience rules. `summon-instrument` types the school's one object summon;
+`storm-of-vengeance` types its five-stage concentrated round schedule as an adjudicate-only row (the
+schedule carries the timing).
+
+The bake grew `validate_summon_creature_rows`: every `creatureChoices` entry must resolve in its
+named registry, and every `awaitingTranscription` name must stay absent from all creature registries
+— so the bat and rat swarms summon swarm awaits cannot silently appear (a transcribed block fails
+the bake until it is promoted into the choice list). The pass itself caught an id bug in the first
+elemental-wave draft (`air-large` vs `air-elemental-large`) before any test could. Three
+Summoning-school spells stay deliberately untyped with recorded reasons (Drawmij's instant summons
+and Leomund's secret chest await the item-custody transfer machinery; trap the soul awaits
+soul-imprisonment semantics), pinned by a school-accounting test: every Conjuration (Summoning)
+spell is either typed or carries its stay reason. The Conjuration (Calling) family and the Creation
+neighbors (phantom steed, shambler, unseen servant) remain the summon-system's next slices.
+`tools/test_summon_spells.py` (16 tests). Suite 1308 OK.
+
+## Calling family closed; Creation neighbors landed; shambling mound transcribed (2026-12-05)
+
+The DM supplied the Shambling Mound stat block, transcribed verbatim into ANIMALS.txt (the file's
+first typed-defense creature: electricity immunity + fire resistance 10; the census test carves it
+out). `animalsById['shambling-mound']`: Large Plant, 8d8+24 (60 hp), BAB +6 / grapple +15
+formula-exact, AC 20 (touch 9, flat-footed 20), CR 6, LA +6.
+
+Ten more spells typed. The Conjuration (Calling) family is closed: gate (two modes — planar travel,
+and the 1,000-XP calling whose HD control rules pin the caster-level thresholds), the planar binding
+trio (shared trap/escape/service machinery pinned identical across tiers except the Hit Dice maxima
+6/12/18; SR does not prevent the call; three escape methods once per day; the opposed-Charisma
+bargain; natural 1 breaks the binding; open-ended tasks cap at 1 day/level), and the planar ally
+trio (deity-sent vassals, 100/500/1,000 gp per HD by task length, XP 100/250/500, up to
+one/two/three same-kind creatures). The planar binding/ally helpers
+(`_planar_binding_rules`/`_planar_ally_rules`) keep the shared machinery in one place. The Creation
+neighbors: phantom steed (the CL 8/10/12/14 power ladder), shambler (the first summon-creature row
+against an ANIMALS.txt plant — the spell's 11-HD override recorded with its 11d8+33 advancement
+derivation, fail-closed through the bake's registry validator), and unseen servant. Adjudicate-only
+rows carry `duration=False`; phantom steed and unseen servant derive their 1 hour/level.
+`tools/test_calling_creation_spells.py` (20 tests). Suite 1329 OK.
+
+## Creation school closes: 24 spells in one slice (2026-12-05)
+
+The largest spell slice: fog-cloud, solid-fog, acid-fog (the shared `fog-area` operation with the
+per-spell divergence), cloudkill (Hit-Dice-staged poison bands; the source's 6-HD band overlap
+transcribed as printed), incendiary-cloud, sleet-storm, web, evards-black-tentacles, acid-splash +
+melfs-acid-arrow (the engine's first `damage-delivery` rows — ranged touch), create-water,
+create-food-and-water, minor-creation, major-creation (the per-material duration table),
+wall-of-iron, wall-of-stone, wall-of-thorns (the `wall` operation with hp/hardness/break DCs),
+leomunds-secure-shelter, mordenkainens-faithful-hound, mordenkainens-magnificent-mansion,
+phase-door, sepia-snake-sigil, and fire-seeds. Adjudicate-only rows (`duration=False`) where the
+registry's timing is manual or the duration lives in row data; the rest derive. The
+school-accounting test pins the exact remaining Conjuration frontier: Healing 13, Teleportation 10,
+the three deliberate Summoning stays. A sandbox recycle mid-slice required a hard reset to the
+remote tip (all prior work already pushed; tree clean after). Suite 1357 OK.
+
+## Healing family closes: 13 spells (2026-12-05)
+
+Delay poison and neutralize poison typed as distinct immunity stagings (postponed vs save-free); the
+removal quartet rides the healing operation with explicit removal lists (remove blindness/deafness,
+remove disease, remove paralysis's reroll ladder, heal mount); the restoration trio shares one
+machinery across its three tiers (the one-day and one-week level- restoration windows, the 100 gp /
+500 XP costs); regenerate types regrowth timing and the 4d8 +1/level cure; the raise-dead trio
+shares `_raise_dead_machinery` — the coming-back ordeal with its unrepaired level loss, 50%
+spell/slot losses, and creature-type exclusions — and ladders raise dead (one day/CL, body whole) →
+resurrection (10 years/CL, any body portion, one level still lost) → true resurrection (no remains,
+no loss, elementals/outsiders return). The trio's material costs pin at 5,000/10,000/25,000 gp; the
+true-resurrection price verified against d20srd.org (a false alarm mid-slice: the TXT's 25,000 was
+correct — the probe had matched resurrection's 10,000 line instead). The Creation-slice accounting
+test updated to the new frontier: Teleportation (10) + the three Summoning stays.
+`tools/test_healing_spells.py` (17 tests). Suite 1374 OK. Gate 0 diffs.
+
+## Teleportation family closes: the Conjuration school is complete (2026-12-05)
+
+The teleport row's d% table and party rules extracted into shared helpers; greater teleport,
+teleport object, and dimension door typed as `teleport-travel` tiers overriding them (no range/no
+off-target with the reliable-description rule; object-only with the Ethereal retrieval point; the
+exact-arrival shunt ladder 1d6/100 ft → +2d6/1,000 ft → +4d6 and fail). Teleportation circle, plane
+shift, refuge, transport via plants, tree stride, word of recall, and maze typed as their own
+operations — the circle's trap DC 34 and permanency re-arm, the 5d%-mile plane-shift scatter, the
+broken-item refuge token and its altered casting, the plant network's range table and
+slain-if-the-tree-falls rule, the sanctuary's 10-by-10 arrival area, and maze's DC 20 Intelligence
+escape with the 10-minute expiry. Tree stride's unstated save/SR recorded as a source note. The
+Creation-slice accounting test retired in favor of the final school accounting: Conjuration's only
+untyped spells are the three deliberate Summoning stays. The spell-typing frontier now moves beyond
+Conjuration. `tools/test_teleportation_spells.py` (18 tests). Suite 1387 OK. Gate 0 diffs.
+
+## Evocation energy-blast family: 33 spells (2026-12-05)
+
+The `_energy_blast` helper carries the shared shape (energy, dice schedule, save, area, SR) and 33
+spells type through it or as fixture-shaped strays: fireball, delayed-blast-fireball,
+lightning-bolt, chain-lightning, burning-hands, cone-of-cold, ice-storm, meteor-swarm,
+scorching-ray, searing-light, polar-ray, ray-of-frost, shocking-grasp, magic-missile, produce-flame,
+flame-blade, flame-strike, fire-storm, call-lightning, call-lightning-storm, shatter, sunbeam,
+sunburst, flaming-sphere, chaos-hammer, holy-sword, sympathetic-vibration, whirlwind, blade-barrier,
+fire-shield, gust-of-wind, wind-wall, wall-of-fire. Two rosters slips (magic-missile, wall-of-fire)
+caught by the remainder-accounting test before landing. The Evocation remainder is pinned: the
+force-object family, the light family, and the odd fixtures (contingency, miracle, sending, imbue
+with spell ability, helping hand, earthquake). `tools/test_evocation_blasts.py` (29 tests). Suite
+1415 OK. Gate 0 diffs.
+
+## Evocation force-object family: 14 spells (2026-12-05)
+
+The five Bigby's hands share `_bigby_hand` (interposing-hand base machinery; tiers differ only in
+offense: interpose cover, the +14/+16/+15/+18 bull-rush ladder, the grasping grapple, the clenched
+fist's stun, the crushing hand's lethal constrict). Spiritual weapon and Mordenkainen's sword typed
+as self-striking force weapons with the first-strike SR check (resistance dispels the spell) and the
+return-and-hover rules; Tenser's floating disk carries its 100-lb/level load. The Otiluke's spheres
+typed as one damage-immune trap machinery (resilient + telekinetic variants) with the freezing
+sphere riding `_energy_blast` (water-freezing escape DCs, held-charge rules). Forcecage, wall of
+force, and wall of ice typed with their immunity, destroyers, and bypass lists. Wall of force's
+manual timing needed the explicit 1-round/level dismissible duration. The Evocation remainder
+updated to the light family + odd fixtures. `tools/test_force_objects.py` (20 tests). Suite 1434 OK.
+Gate 0 diffs.
+
+## Evocation school closes: the light family and the odd fixtures (2026-12-05)
+
+The light/darkness auras share one operation (darkness 20 ft, deeper darkness 60 ft, daylight 60
+
+- 60 dim; the concealment-even-for-darkvision rule, the counters/dispels ladder, the mutual
+  negation). Dancing lights, continual flame, faerie fire, and invisibility purge (unstated save/SR
+  as a source note) type the rest of the family. The fixtures: contingency, earthquake (the full
+  terrain table with the grinding fissures and the pinned-rubble clock), helping hand (the seven-row
+  locate table), imbue with spell ability (the HD table + the slot lock), Leomund's tiny hut,
+  miracle (the XP tiers and the save-DC rule), and sending. The Evocation school is fully typed: 61
+  spells across three slices. `tools/test_evocation_lights_fixtures.py` (15 tests). Suite 1449 OK.
+  Gate 0 diffs.
+
+## Transmutation opens: polymorph family + personal buffs (2026-12-05)
+
+Nineteen spells: the polymorph family on the form-assumption operation (polymorph, shapechange
+with its recorded source self-contradiction, animal-shapes, reduce-animal) plus polymorph any
+object as its own operation (duration-factor tables), then the personal buffs (blink, darkvision,
+feather-fall, gaseous-form, glibness, pass-without-trace, water-walk, wind-walk, the ethereal
+pair, time-stop, meld-into-stone, statue, tree-shape). Lesson: the spell() wrapper overwrites a
+row's `target` key with 'recipient' — custom target text must use another field name (the PAO
+row uses `targetLimit`). `tools/test_transmutation_forms.py` (21 tests). Suite 1468 OK. Gate 0
+diffs.
+
+## Transmutation continues: plant/wood family (2026-12-05)
+
+Seventeen spells: the entangle/spike ground effects (the spike pair typed as magic traps with
+rogue-only Search DCs), the command/control plant pair (control plants drops SR to No as
+printed), animate plants with its entangle-duplicating alternative usage, the growth pair with
+their mutual counters, liveoak + changestaff, spellstaff (the first kind=permanent row — the
+wrapper bakes {'kind': 'permanent'} from the registry when the row passes no duration kwarg),
+ironwood, warp wood, wood shape, goodberry, quench, and giant vermin. Registry timing kinds
+drove the duration kwarg decisions: elapsed rows take the registry's derived duration (with the
+registry's own dismissible flag where the raw carries (D)), only animate-plants' manual
+"1 round/level or 1 hour/level; see text" needed an explicit dict (animated usage rides the row
+duration; the entangle usage carries its own hour/level). `tools/test_transmutation_plant_family.py`
+(18 tests). Suite 1486 OK. Gate 0 diffs.
+
+## Transmutation continues: object/cantrip utilities (2026-12-05)
+
+Fifteen spells: mage-hand (first concentration-kind row — duration rides as {'kind':
+'concentration'} from the explicit kwarg), open-close, mending + make-whole (the make-whole block
+repeats the mending prose before its override paragraph; override transcribed as operative),
+erase + secret-page, animate-rope + rope-trick, animate-objects + fabricate + shrink-item, and
+message + whispering-wind (the two manual-kind registry durations rode as explicit dicts —
+shrink-item day/level, whispering-wind hour/level with noMoreThan + untilDischarged flags). The
+spell() 'target' overwrite bit again (mage-hand) — custom target text stays on 'targetRange'.
+`tools/test_transmutation_utilities.py` (16 tests). Suite 1502 OK. Gate 0 diffs.
+
+## Transmutation continues: stone/earth/metal family (2026-12-05)
+
+Fourteen spells: soften-earth-and-stone + move-earth, the transmute trio (mud-to-rock and
+rock-to-mud countering each other; metal-to-wood with its decay rules), the chill-metal /
+heat-metal pair sharing one temperature-metal operation (the seven-round ladders, the
+point-for-point negation, the underwater asymmetry), stone-shape, rusting-grasp (manual see-text
+duration → duration=False with the 1-round/level attack cadence captured in the row), repel-wood,
+passwall (nearest-vs-far-exit ejection split), reverse-gravity, stone-to-flesh (DC 15 Fortitude
+survival save), and awaken (caster-side Will save to succeed, 24-hour casting, 250 XP). Lesson
+re-hit: a row with a trailing duration kwarg closes `)])` — repel-wood's heredoc insert needed
+the same closer repair as feather-fall in slice 1. `tools/test_transmutation_stone_family.py`
+(16 tests). Suite 1518 OK. Gate 0 diffs.
+
+## Transmutation school closes: misc tail (2026-12-05)
+
+Seventeen spells close the school — all 82 Transmutation spells typed, the third closed school
+(after Evocation and Conjuration). The tail: bless-water + purify-food-and-drink, control-water +
+control-weather + control-winds, corrupt-weapon + disrupting-weapon + flame-arrow + magic-stone,
+disintegrate + temporal-stasis + reincarnate (the d% table's TXT-print lost + prefixes on
+positive Con entries — restored from d20srd.org, anomalyNote on the row), the slot utilities,
+snare + pyrotechnics (both duration=False — until-triggered and two-version effects live in the
+rows), telekinesis (three usage dicts on one concentration-kind row), and temporal-stasis
+(permanent-kind bake). Two new contract lessons: **Python reserved words can't be keyword-argument
+names** — `class=True` and `for=[...]` in the reincarnate/telekinesis rows had to become
+`characterClass=`/`forManeuvers=`; and deep dict-nesting closers in one row (telekinesis's
+three-usage block) warranted a rebuild — the tokenize-based per-row depth scan locates imbalances
+fast. `tools/test_transmutation_tail.py` (20 tests, including the school-closure accounting test
+asserting zero untyped Transmutation spells). Suite 1538 OK. Gate 0 diffs.
+
+## Divination opens: detect + scry/locate families (2026-12-05)
+
+Twenty-one spells with a new module-level helper `_alignment_detect` powering the detect
+alignment quartet (detect good/law/chaos carry detect evil's body verbatim plus overrides in the
+TXT — the borrowed-body structure noted per row). Heavier-than-usual fix cycle: three closer
+imbalances (detect-thoughts, clairaudience's early row close, find-the-path's cascade plus one
+false repair reverted after the scan showed the original was right) and **four more
+reserved-word kwargs** — `except=`, `as=`, `not=`, `for=` renamed to `exceptFor=`/`asIf=`/
+`notObjects=`/`lasting=`; the reserved-word scan is now run over the whole new section before
+baking. One finder lesson: Greater Scrying's TXT heading is "Scrying, Greater" (comma form).
+`tools/test_divination_detection.py` (22 tests). Suite 1562 OK. Gate 0 diffs.
+
+## Divination school closes: divination chain + utilities (2026-12-05)
+
+Twenty-one spells close the school — all 42 Divination spells typed, the fourth closed school
+(after Evocation, Conjuration, and Transmutation). The tail: the divination chain (augury/
+divination/commune/commune-with-nature/contact-other-plane with its full 7-row plane table, plus
+legend-lore and its vision override — the borrowed-body pattern again), analyze-dweomer +
+identify, arcane-sight + its greater override, comprehend-languages + read-magic + tongues
+(language-comprehension op), prying-eyes + greater (shared op, override pattern), the beast-speech
+trio (speak-with-animals/plants/stone-tell), and rarys-telepathic-bond. Manual kinds: legend-lore
+("See text" — the casting-time tiers live in the row) and vision likewise → duration=False;
+prying-eyes pair rode explicit hour/level + orUntil dicts. Fix cycle heaviest yet: six closer
+imbalances (legend-lore's deep rule-of-thumb chain, stone-tell's perspective chain — rebuilt flat
+— and discern-lies' youKnow chain — rebuilt flat), **six more reserved-word kwargs** (as, for,
+in, or, not, yield → action/forHours/inItsAura/orAs/butNot/yielding; the scan kept catching them
+one bake at a time until clean), and a duplicate-key error (comprehend-languages carried two
+doesNot dicts → alsoDoesNot). Lesson locked in: the reserved-word scan runs over the whole new
+section BEFORE the first bake, not after each failure. `tools/test_divination_chain.py` (21
+tests, incl. the no-untyped-Divination closure test). Suite 1583 OK. Gate 0 diffs.
+
+## Abjuration opens: wards-and-barriers slice (2026-12-05)
+
+Fourteen spells: alarm, the portal-lock pair (hold-portal + arcane-lock on one op), the
+energy-protection family via a new `_energy_protection` helper (five rows; frost/thunder carry
+name-vs-damage-type notes), the perception-hiding pair, sanctuary, remove-fear (manual registry
+kind → explicit 10-minute dict), and the divination-concealment pair. Process notes: the
+reserved-word scan is now pre-bake (caught `for=` and `if=` in the heredoc before insertion) —
+but `if=` still slipped into the printed heredoc once and was caught by the scan immediately
+after; two deep closer cascades (sanctuary, hide-from-animals) were rebuilt flat per the
+standing lesson rather than repaired paren-by-paren; hold-portal was dropped from the first
+heredoc batch and inserted separately. `tools/test_abjuration_wards.py` (14 tests). Suite 1597
+OK. Gate 0 diffs.
+
+## Abjuration slice 2: dispel-and-repulsion family (2026-12-05)
+
+Eight spells: dispel-magic + dispel-magic-greater on a new `_dispel_common` helper (the TXT
+repeats the full prose; greater overrides maximum +10 → +20 and adds the remove-curse clause),
+the hedge-barrier pair (antilife-shell, antiplant-shell), repel-metal-or-stone (mirroring the
+repel-wood row's shape), repel-vermin, repulsion, and mordenkainens-disjunction. Process notes:
+the pre-bake reserved-word scan caught `for=` in the helper (`forRounds='1d4'`) and the draft
+block was clean; two closer miscounts surfaced post-insert (antiplant-shell 6-for-5, repel
+chain 5-for-4) and were fixed by counting openers vs closers per chain — both single-paren
+fixes verified by full-file AST parse. Mordenkainen's disjunction uses `exceptFor=` (the scan
+caught the bare `except=`). `tools/test_abjuration_dispel.py` (10 tests). Suite 1605 OK. Gate 0.
+
+## Abjuration slice 3: trap-and-glyph family (2026-12-05)
+
+Five spells: explosive-runes (rune-trap op), fire-trap (object-trap op), the glyph-of-warding
+pair on a new `_glyph_common(blast_max, stored_max, diamond_gp)` helper (greater glyph repeats
+the full prose with three overrides — the dispel-family pattern again), and guards-and-wards
+(one op row carrying the five fixed effects and the pick-one-of-five menu as nested dicts with
+per-effect save/SR strings). Process notes: "Permanent until discharged (D)" auto-derives to
+{'kind': 'permanent', dismissible: True} with no explicit duration arg — same as plain
+Permanent; one closer miscount (youMustBe chain, 3-for-2) caught by AST parse and fixed with a
+single removal; the pre-bake scan stayed clean this slice. guards-and-wards keeps the TXT's
+"Mage's disjunction" rendering verbatim (anomaly recorded, not rewritten).
+`tools/test_abjuration_traps.py` (11 tests). Suite 1616 OK. Gate 0.
+
+## Abjuration slice 4: liberty-and-prison slice (2026-12-05)
+
+Five spells: freedom (movement-liberation), freedom-of-movement (movement-freedom), globe-of-
+invulnerability-lesser (spell-globe), imprisonment (imprisonment), and spell-turning with the
+d100 resonating-field table and the source's unstated save/SR carried as explicit
+not-stated flags. Process notes: the spell-turning heredoc row defeated three single-paren
+fixes — the depth-scan (tokenize strings, track openers/closers) pinpointed the divide chain
+closing `partiallyTurned` out of order, and the row was rebuilt flat per the standing lesson
+(the rebuild landed first try); the KWPRE scan caught `in=` (→ `inside=`) and `from=` (→
+`from_=`→ `minimum`/`maximum` in the flat rebuild) pre-bake. Registry note: spell-turning's
+"Until expended or 10 min./level" is kind=manual → explicit {'unit':'minute','perCasterLevel':10}
+with the until-expended semantics riding the row. `tools/test_abjuration_liberty.py` (12
+tests). Suite 1623 OK. Gate 0.
+
+## Abjuration closes: seals-and-sanctuary slice (2026-12-05)
+
+Final five: atonement, forbiddance, mind-blank, mordenkainens-private-sanctum, sequester —
+**school closed at 78 typed** (AbjurationSchoolClosureTest pins the full-school count and the
+closed-school regression). Process notes: the forbiddance heredoc row failed three hand-closer
+fixes — the depth-scan showed the row dict closing itself early on the first chain line — and
+the row was rebuilt programmatically (dict built in Python, pformatted into the file; balance
+guaranteed by construction, first try). The KWPRE scan caught `with=` (→ `via=`), `as=` (→
+`like=`), and an earlier `in=` (→ `inside=`) pre-bake. Registry: mind-blank's flat "24 hours"
+derives to {'unit':'hour','amount':24} with no dismissible flag; the sanctum's "24 hours (D)"
+adds one. Atonement's XP machinery carries as explicit `xp`/`xpCost` fields (500 XP). Test
+first-run fixes per the standing rule (read baked JSON): restoreClass's `mayHave` is a sibling
+of `aPaladin`; the school total is 78, not the 37-spell slice-start untyped count.
+`tools/test_abjuration_seals.py` (9 tests). Suite 1632 OK. Gate 0. spellEffectsBySpellId 497.
+
+## Abjuration closed (2026-12-05)
+
+Five slices: wards-and-barriers (14), dispel-and-repulsion (8), trap-and-glyph (5),
+liberty-and-prison (5), seals-and-sanctuary (5). Schools closed to date: Evocation,
+Conjuration (incl. Creation/Healing/Calling/Teleportation), Transmutation, Divination,
+Abjuration. Remaining untyped schools: Necromancy (34), Enchantment (Compulsion 26, Charm 5),
+Illusion (Glamer 17, Figment 10+1, Shadow 8, Phantasm 5), Universal (5).
+
+## Necromancy opens: undead-command slice (2026-12-05)
+
+Eight spells: animate-dead (undead-animation), chill-touch + disrupt-undead on the Evocation
+`_energy_blast` helper (damage-delivery; negative/positive energy with touch/ray attacks), the
+command/control pair (undead-command / undead-control), halt-undead (undead-hold), spectral-
+hand, and vampiric-touch. Process notes: the heredoc block needed four balance repairs — the
+chill-touch tail had a stray `duration=False` inside the `_energy_blast` call (removed; the
+registry auto-derives instantaneous), command-undead and the halt/spectral pair were rebuilt
+flat or programmatically (pformat body already closes `}]`, so the spell-call tail is a bare
+`)`), and the KWPRE scan caught `if=`×2/`not=` (→ `when=`, `butNot=`). The pformat rebuild is
+now the standard for wide rows: build the dict in Python, format, append `)`.
+`tools/test_necromancy_command.py` (10 tests, one first-run fix — `corpseOrSkeleton` typo read
+from baked JSON). Suite 1642 OK. Gate 0.
+
+## Necromancy slice 2: death-dealers (2026-12-05)
+
+Ten spells, built entirely by generator (dicts in Python → pformat into sheet_effects.py) —
+enervation/energy-drain share a `negative_level_ray(levels_dice, undead_temp_multiplier)`
+helper. Process notes: the generator itself needed the full discipline loop (KWPRE scan
+caught `if=`, `as=`, `from=`, `for=`, `with=`, `except=` in the generator source; the
+depth-scan-over-each-append diagnostic caught three chain imbalances at once), and the
+first-run test caught finger-of-death's `target=` field being overwritten by spell() →
+renamed `theTarget=` (the standing caveat, now with a pformatted-source wrinkle: the
+replacement string is `'target': {...}` not `target=dict(...)`). All 10 rows instantaneous →
+registry auto-derivation. `tools/test_necromancy_death.py` (12 tests). Suite 1654 OK. Gate 0.
+
+## Necromancy slice 3: creation-and-symbols slice (2026-12-05)
+
+Eight spells: create-undead + create-greater-undead on a tier-table helper (undead-creation
+op), curse-water (unholy-water), gentle-repose (corpse-preservation), and the four symbol runes
+on a `_symbol_common(effect, hp_budget, rogue_dc, material, save_type, active_window)` helper —
+the biggest shared-prose family in the TXT so far. Process notes: after two failed surgical
+patch attempts on the first generator, sheet_effects.py was reverted to HEAD and the generator
+was rewritten cleanly from scratch (KWPRE pre-scan on the generator source caught `and=`,
+`if=`×2, `or=`, `for=`×2, `with=`; the depth-scan-over-each-append diagnostic caught the
+remaining chain imbalances). Lesson reinforced: never patch a failed generator piecemeal —
+revert to HEAD and regenerate with the scan baked in. Symbol rows are kind=manual →
+duration=False emitted by the generator itself (no post-hoc tail surgery).
+`tools/test_necromancy_creation.py` (11 tests, first run clean). Suite 1666 OK. Gate 0.
+
+## Necromancy slice 4: soul utilities — school closure (2026-12-05)
+
+Eight spells; Necromancy seals at 34/34. Process notes: after two splice-and-mangle cycles on
+dict-var generators (each re-verified clean and reverted before any row landed), the final
+generator was assembled from JSON-serialized rows — strictly parsed, KWPRE-scanned, pformatted
+one-row-per-spell — and spliced by line number after the symbol-of-weakness tail. Lesson:
+JSON-serialize complex rows and splice by exact line, never by heredoc-anchor matching.
+Astral projection and magic jar are kind=manual → duration=False emitted in the splice.
+`tools/test_necromancy_soul.py` (12 tests, 2 first-run fixes: a multi-line subscript chain in
+the test itself silently split into a no-op statement, and magic jar's "leaving your body
+lifeless" nests under youPlace). The closure test pins Conjuration's known summoning trio as
+the exact remaining untyped set. Suite 1677 OK. Gate 0.
+
+## The Conjuration summoning trio — full school closure (2026-12-05)
+
+Three spells; the recorded Summoning stays lifted as adjudicate rows and Conjuration seals,
+closing all six schools. Process notes: the slice-4 JSON-splice pattern worked first try
+(rows serialized → KWPRE-scanned → pformatted → spliced by line number after the
+undeath-to-death tail; drawmijs and trap-the-soul auto-derived kind=permanent, secret chest's
+kind=manual → duration=False). Four older closure pins that expected the trio to stay untyped
+(test_summon_spells StayUntypedTest, test_creation_spells, test_teleportation_spells
+ConjurationSchoolClosedTest) were updated to assert full closure; the stay reasons remain
+recorded in CANON-AUDIT.md with the lift noted. `tools/test_conjuration_summons.py` (8 tests,
+first run clean — the two-version trap-the-soul split into its own methods). Suite 1686 OK.
+Gate 0.
+
+## Enchantment slice 1: the Charm family (2026-12-05)
+
+Five spells; Enchantment opens (5/31 — the Charm subtotal closes). Process notes: charm rows
+modeled on charm-monster's baked condition-delivery shape; symbol-of-persuasion was built by
+deep-copying the baked symbol-of-weakness row from core_cache and overriding (effect, DC,
+material, save type, source) — the strongest shared-prose fidelity guarantee so far, and the
+pattern for the three remaining Compulsion symbols in the closing slice. The JSON-splice ran
+first try. `tools/test_enchantment_charm.py` (11 tests, 1 first-run fix: an assertion on a
+nested dict literal instead of its boolean leaf). Suite 1697 OK. Gate 0.
+
+## Enchantment slice 2: the Compulsion opener (2026-12-05)
+
+Ten spells (Enchantment 15/31). Row shapes reused from baked precedents: deep slumber on
+sleep's condition-delivery shape (hitDicePool 10), hold animal on hold-person's shape
+(escapeSave machinery), the command pair sharing the five-command choices list. New ops:
+animal-errand, calming (×2), verbal-command (×2), mental-domination, drowsiness, truth-zone.
+Calm emotions and lullaby carry registry concentration durations (dismissible auto-added).
+JSON-splice first try. `tools/test_enchantment_compulsion_opener.py` (11 tests, 1 first-run
+fix: the recurring multi-line subscript-chain split). Suite 1710 OK. Gate 0.
+
+## Enchantment slice 3: the mind-majors (2026-12-05)
+
+Eight spells (Enchantment 23/31). suggestion/suggestion-mass share one JSON shape with a
+mass-override; dominate-person expands the dominate-animal mental-domination shape; insanity
+rides the already-typed confusion condition (behaviorRidesCondition, continuous). Four
+kind=manual rows → duration=False (suggestion, suggestion-mass, demand, geas-quest, mind-fog).
+JSON-splice first try; test first run clean. `tools/test_enchantment_mind_majors.py` (9
+tests). Suite 1720 OK. Gate 0.
+
+## Enchantment slice 4: the Compulsion closer — school closure (2026-12-05)
+
+Eight spells; Enchantment seals at 31/31. Antipathy/sympathy share the named-kind-or-alignment
+shape on mirrored ops (countersAndDispels cross-referencing each other); binding carries the
+six-version array with per-version save-DC adjustments; the three symbol rows were deep-copied
+from the baked shared prose — insanity and sleep from symbol-of-weakness (both carrying the
+no-limit variant), stunning from symbol-of-fear because the TXT records no no-limit sentence
+for it, so the 150-HP budget stands. JSON-splice first try; test first run clean.
+`tools/test_enchantment_compulsion_closer.py` (12 tests). Suite 1735 OK. Gate 0.
+
+## Illusion slice 1: the Figment family (2026-12-05)
+
+Eleven spells; Illusion opens (11/42). The six-spell image family was built on one deep-copied
+JSON base with per-spell sensory deltas — the symbol-family pattern applied to Figments.
+First splice attempt tripped the bake gate: silent image's registry duration is
+kind=concentration, which spell() cannot derive (standing lesson now extended: concentration
+rows pass duration={'kind': 'concentration'} explicitly). Reverted to HEAD and re-spliced
+clean. One closer fix during row authoring (the attackResolution chain caught by the JSON
+parse itself — the strict parser is itself a depth-scan). `tools/test_illusion_figment.py`
+(13 tests, 1 first-run fix: a nesting level in mislead's double). Suite 1749 OK. Gate 0.
+
+## Illusion slice 2: the Glamer opener (2026-12-05)
+
+Eight spells (Illusion 19/42). The four-spell invisibility family deep-copied invisibility's
+base with per-spell deltas — the first Glamer shared-prose family. JSON-splice first try;
+test first run clean. `tools/test_illusion_glamer_1.py` (12 tests). Suite 1760 OK. Gate 0.
+
+## Illusion slice 3: the Glamer closer (2026-12-05)
+
+Nine spells; Glamer seals at 17/17 (Illusion 28/42). mirage-arcana deep-copies
+hallucinatory-terrain's row with a delta dict; seeming deep-copies the disguise-self base.
+Row-authoring this slice hit the closer wall three times in the heredoc phase (magic-mouth's
+seven-closer over-close collapsing the row dict, seeming's update parens, a `{True}` set
+literal in screen) — all diagnosed mechanically on a file-based draft and rebuilt with
+sub-var chains; the file-based draft then ran clean. Also caught: `class=True` inside a
+dict() call is a syntax error — reserved-word keys must use dict literals. JSON-splice first
+try. `tools/test_illusion_glamer_2.py` (11 tests, first run clean). Suite 1773 OK. Gate 0.
+
+## Illusion slices 4–5: Shadow + Phantasm, Universal — SPELLBOOK COMPLETE (2026-12-05)
+
+Thirteen + five spells; **the SPELLBOOK is fully transcribed and typed** — 611 spell effects,
+all nine schools closed. The shadow family rode two deep-copied bases (conjuration
+3/6/8-level ladder at 20/60/80%, evocation 4/7 at 20/60%); five registry kind=manual rows
+took duration=False with durationNotes. Permanency's three tables went in as pinned
+dictionaries (7 + 6 + 26 entries). Wish's twelve-effect list is structured end to end,
+including the reroll-may-be-worse clause and the full XP rules. Row authoring needed the
+depth-scan loop three times (arcane-mark, nightmare ×2) — the file-based draft plus the
+string-masked brace scanner caught every over/under-close mechanically. One stale pin
+("only Universal remains") flipped to completion semantics per the standing pattern.
+tools/test_illusion_shadow_phantasm.py (14) + tools/test_universal_spellbook_complete.py
+(11). Suite 1797 OK. Gate 0.
+
+## Item slice: ring powers (2026-12-05)
+
+Twelve of the 35 reference-only rings typed on the family baseline split (command word vs
+continual). Engine grew two small, pinned pieces: the `atWill` timed-power mode for on-command
+rings with no transcribed cap, and `spellLevelOverride` passthrough for spell turning's fixed
+nine levels. Payload grants (energy resistance, movement freedom, mind-shielding immunity
+tags) carry structured shapes for typed consumers per the vorpal precedent. Prose guards are
+window-based (the TXT entries span the heading line plus the construction line). Stale counts
+in `test_untyped_entries.py` updated (254→242, Rings 35→23) — the standing flip-stale-pin
+pattern. tools/test_ring_powers.py (11 tests, first run clean). Suite 1808 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Item slice: rod powers (2026-12-05)
+
+Seven of the 18 reference-only rods typed on a new transcribed 'rod' family policy (the
+command-word engine's caller-confirmed mode, extended from wondrous). Two possessed grants
+(splendor's Charisma, alertness's initiative) and five commandWordPowers payload sets with
+verbatim prose guards; wonder's 22-row random table transcribes verbatim for caller
+adjudication; the immovable rod uses the existing toggle counters. Week-window powers stay
+unwired in place with review text (the pending pending-rules decision now blocks three
+more powers). Row-anchoring lesson: the wonder table's 1-based line numbers needed an
+explicit 0-based slice (the +1 slice silently shifted the window and leaked the
+construction line; the verbatim first/last row assertions caught it). Stale counts flipped
+(242→235, Rods 18→11). tools/test_rod_powers.py (13 tests). Suite 1821 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Item slice: wondrous powers II (2026-12-05)
+
+Eleven items typed across the three existing engines (at-will and pooled-budget timed powers,
+command-word payloads, immunity grants) with verbatim prose guards; the amulet of the planes'
+mishap table and the wind fan's tear risk ride payloads for caller adjudication. Four stays
+recorded with reasons — the discipline held on hat of disguise and wings of flying, whose
+prose states no cadence or cap (a second entry-name case slip — 'against' lowercase in
+'Periapt of Proof against Poison' — was caught by the not-enough-values unpack, the standing
+guard). Stale counts flipped (171→160 wondrous, 235→224 total).
+tools/test_wondrous_powers_2.py (10 tests, first run clean). Suite 1831 OK. Gate 0.
+UNTYPED-ENTRIES.md regenerated and pinned.
+
+## Campaign ruling: rolling week windows (2026-12-05)
+
+The table resolved the week-window question: rolling seven-day windows, per-use timestamps,
+no canonical boundary. Engine: `weekly_limit` on the command-word transaction (plan prunes
+elapsed records and surfaces the blocker; speak records the timestamp and refuses backwards
+clocks). Two rod powers unblocked and wired (splendor's palatial tent, thunder-and-lightning's
+combo) with their stay text corrected. Stale "week-window stays unwired" pin flipped.
+tools/test_rod_powers.py 13→17 tests. Suite 1835 OK. Gate 0.
+## Summon machines: figurines, stone horses, bags of tricks (2026-12-05)
+
+The transform machine landed (`tools/item_summons.py`): animate/revert for figurine
+summons with rolling windows, per-use caps, pooled budgets, cooldowns, death locks, and
+a destruction counter that flips the item nonmagical; bag draws with one-animal-at-a-time
+custody and a ten-draw weekly budget. `prune_window_uses` generalized in
+`tools/item_command_word.py`. Thirteen items typed in `tools/wondrous_items.py`
+(`link_summon_items`, verbatim prose guards); marble elephant stays on the monthly
+ruling. tools/test_item_summons.py 14 tests. UNTYPED 224→211 (wondrous 160→147).
+Suite 1849 OK. Gate 0. Bake --check 0.
+## Container family: bags, haversack, hole, quiver (2026-12-05)
+
+The container machine landed (`tools/item_containers.py`): placement with stated weight
+limits (compartment-scoped) and count limits, retrieval plans (bag's backpack-comparable
+full-round gate, haversack's never-provoking move, quiver/hole comparables), the
+inside-out spill with its put-right reuse gate, and the bag/hole rupture pair (rift into
+the void; gate that also draws creatures within 10 feet). Seven items typed — four bags
+of holding, handy haversack, portable hole, efficient quiver — upgrading the existing
+reference-only profiles in `tools/wondrous_items.py` and stamping the hole in the new
+`link_wondrous_containers`. tools/test_item_containers.py 13 tests. UNTYPED 211→204
+(wondrous 147→140). Suite 1862 OK. Gate 0. Bake --check 0.
+## Consumables: doses, tokens, candles, incense, glue, coatings (2026-12-05)
+
+The dose machine gained rolled durations and fact-bearing receipts; use_consumable fires
+tokens/gems/beads; the candle machine tracks invocation burn pools across sessions with
+gate consumption and truth-candle snuff-ruin; incense owns its 8-hour meditation and
+24-hour effect; glue pours by the recorded ounce; silversheen and pigments consume on
+one use. Seventeen items typed in `link_wondrous_consumables`; seven stays on the
+unstated-dose-count ruling (five dusts, universal solvent, stone salve).
+tools/test_item_consumables.py 15 tests. UNTYPED 204→187 (wondrous 140→123).
+Suite 1877 OK. Gate 0. Bake --check 0.
+## Wondrous uniques: command-word tools and continual defenses (2026-12-05)
+
+Fifteen uniques typed in `link_wondrous_uniques` on existing machines: carpets ×3,
+broom, decanter, rope of climbing, instant fortress, folding boat, scabbard of keen
+edges (command-word activations with confirmed timing), displacement cloaks (grant +
+pooled timed power), amulet of proof (fixed-DC divination defense), brooch of shielding
+(new absorption machine in magic_item_use), efreeti bottle, bottle of air. The 6×9
+carpet stays (no transcribed row). The remaining ~85-item tail stays by grouped audit
+need (recorded in CANON-AUDIT). tools/test_wondrous_uniques.py 12 tests.
+UNTYPED 187→172 (wondrous 123→108). Suite 1889 OK. Gate 0. Bake --check 0.
+## Form/template machinery: layered override model (2026-12-05)
+
+`tools/creature_templates.py` implements template-design.md's proposed override model as
+an active runtime: read-time composition over the standalone catalogue (never written
+onto a build; costs charge once at the recorded acquisition event; one active form per
+form group in character state). Lycanthropy (base-animal one-size gate, the three-form
+group, animal/hybrid physical scores from the base animal) and undead (skeleton/zombie
+explicit remove/set ability overrides, Undead type, always-NE) are the first families.
+Composition: summed adjustments, greater-of darkvision/resistance, LA summed never as
+HD, verbatim recheck rules. tools/test_creature_templates.py 16 tests.
+Suite 1905 OK. Gate 0. Templates --check 0. Bake --check 0.

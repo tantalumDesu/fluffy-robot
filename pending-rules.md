@@ -13,7 +13,17 @@ dropped.
 | Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.                                                                                             |
 | Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                                                                                                                  |
 | Encounter membership mechanics           | Deferred             | What encounter membership means for custody availability, shared party state, and per-actor availability windows; initiative already resolves on the campaign clock. |
-| Figurine and summoning week windows      | Deferred             | "Twice per week" needs a week-window convention (rolling vs calendar) the source never defines; no convention is invented.                                           |
+| Monthly item windows                     | Deferred             | "Four times per month" (marble elephant figurine) and "once per month" (goat of travail) need the rolling-window convention extended to months — how many days is a month on the campaign clock? The engine refuses monthly windows until ruled. |
+
+**Resolved (2026-12-05): figurine and summoning week windows run on a rolling seven-day
+window.** "Twice per week"-style limits track each use's campaign-clock position; a use is
+available again once seven consecutive days (604,800 game seconds) have passed since that
+use. No canonical week boundary is asserted — the source never defines one. Implemented in
+`tools/item_command_word.py` (`weekly_limit` on `command_word_plan`/`speak_command_word`), which
+unblocked the rod of splendor's palatial tent and the rod of thunder and lightning's combined
+power. Items whose blockers were only partly the window (figurines, stone horse, bag of
+tricks, djinni calling, elemental command rings, shooting stars) still wait on their remaining
+family machinery — the summon state machine and activation conditions.
 
 **Resolved:** Flight modes stay separate; Haste applies to each under its cap; a still-usable
 alternative can prevent descent/falling. See

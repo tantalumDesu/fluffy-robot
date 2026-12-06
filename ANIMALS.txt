@@ -382,6 +382,41 @@ These huge creatures usually live in salt water and can be more than 20 feet lon
 
 Giant crocodiles fight and behave like their smaller cousins.
 
+GIRALLON
+Size/Type:	Large Magical Beast
+Hit Dice:	7d10+20 (58 hp)
+Initiative:	+3
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	16 (–1 size, +3 Dex, +4 natural), touch 12, flat-footed 15
+Base Attack/Grapple:	+7/+17
+Attack:	Claw +12 melee (1d4+6)
+Full Attack:	4 claws +12 melee (1d4+6) and bite +7 melee (1d8+3)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Rend 2d4+9
+Special Qualities:	Darkvision 60 ft., low-light vision, scent
+Saves:	Fort +7, Ref +8, Will +5
+Abilities:	Str 22, Dex 17, Con 14, Int 2, Wis 12, Cha 7
+Skills:	Climb +14, Move Silently +8, Spot +6
+Feats:	Iron Will, Toughness (2)
+Environment:	Warm forests
+Organization:	Solitary or company (5–8)
+Challenge Rating:	6
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	8–10 HD (Large); 11–21 HD (Huge)
+Level Adjustment:	—
+
+Girallons are savage, magical cousins of the gorilla. When moving on the ground, a girallon walks on its legs and lower arms. An adult girallon is about 8 feet tall, broad-chested, and covered in thick, pure white fur. It weighs about 800 pounds.
+
+COMBAT
+
+A solitary girallon usually conceals itself in the branches of a tree or under a pile of leaves and brush, with only its nose showing. When it spots or scents prey, it charges to the attack. A girallon picks up prey that is small enough to carry and withdraws, often vanishing into the trees before the victim’s companions can do anything to retaliate. Against larger foes, a girallon seeks to tear a single opponent to bits as quickly as it can.
+
+Rend (Ex): A girallon that hits with two or more claw attacks latches onto the opponent’s body and tears the flesh. This attack automatically deals an extra 2d4+9 points of damage.
+
+Skills: A girallon has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened.
+
+
 LION
 Size/Type:	Large Animal
 Hit Dice:	5d8+10 (32 hp)
@@ -683,6 +718,41 @@ COMBAT
 A roc attacks from the air, swooping earthward to snatch prey in its powerful talons and carry it off for itself and its young to devour. A solitary roc is typically hunting and will attack any Medium or larger creature that appears edible. A mated pair of rocs attack in concert, fighting to the death to defend their nests or hatchlings.
 
 Skills: Rocs have a +4 racial bonus on Spot checks.
+
+SEA CAT
+Size/Type:	Large Magical Beast
+Hit Dice:	6d10+18 (51 hp)
+Initiative:	+1
+Speed:	10 ft. (2 squares), swim 40 ft.
+Armor Class:	18 (–1 size, +1 Dex, +8 natural), touch 10, flat-footed 17
+Base Attack/Grapple:	+6/+14
+Attack:	Claw +9 melee (1d6+4)
+Full Attack:	2 claws +9 melee (1d6+4) and bite +4 melee (1d8+2)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Rend 2d6+6
+Special Qualities:	Darkvision 60 ft., hold breath, low-light vision, scent
+Saves:	Fort +8, Ref +6, Will +5
+Abilities:	Str 19, Dex 12, Con 17, Int 2, Wis 13, Cha 10
+Skills:	Listen +8, Spot +7, Swim +12
+Feats:	Alertness, Endurance, Iron Will
+Environment:	Temperate aquatic
+Organization:	Solitary, pair, or pride (5–12)
+Challenge Rating:	4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	7–9 HD (Large); 10–18 HD (Huge)
+Level Adjustment:	—
+
+A typical sea cat is 12 feet long and weighs 800 pounds.
+COMBAT
+
+Sea cats attack on sight, either for food or to defend their territory, and use both claws and teeth to grab and rend their prey. They display tremendous courage, always fighting to the death, even against creatures many times their size. Pairs and prides of sea cats attack in concert, trying to wear the opponent down until one beast can dispatch it.
+
+Hold Breath (Ex): A sea cat can hold its breath for a number of rounds equal to 6 x its Constitution score before it risks drowning.
+
+Rend (Ex): A sea cat that hits with both claw attacks latches onto the opponent’s body and tears the flesh. This automatically deals an extra 2d6+6 points of damage.
+
+Skills: A sea cat has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 SQUID
 Size/Type:	Medium Animal (Aquatic)
@@ -1170,3 +1240,44 @@ Keen Scent (Ex): A shark can notice creatures by scent in a 180-foot radius and 
 
 Skills: A shark has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
+SHAMBLING MOUND
+Size/Type:	Large Plant
+Hit Dice:	8d8+24 (60 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares), swim 20 ft.
+Armor Class:	20 (–1 size, +11 natural), touch 9, flat-footed 20
+Base Attack/Grapple:	+6/+15
+Attack:	Slam +11 melee (2d6+5)
+Full Attack:	2 slams +11 melee (2d6+5)
+Space/Reach:	10 ft./10 ft.
+Special Attacks:	Improved grab, constrict 2d6+7
+Special Qualities:	Darkvision 60 ft., immunity to electricity, low-light vision, plant traits, resistance to fire 10
+Saves:	Fort +9, Ref +2, Will +4
+Abilities:	Str 21, Dex 10, Con 17, Int 7, Wis 10, Cha 9
+Skills:	Hide +3*, Listen +8, Move Silently +8
+Feats:	Iron Will, Power Attack, Weapon Focus (slam)
+Environment:	Temperate marshes
+Organization:	Solitary
+Challenge Rating:	6
+Treasure:	1/10th coins; 50% goods; 50% items
+Alignment:	Usually neutral
+Advancement:	9–12 HD (Large); 13–24 HD (Huge)
+Level Adjustment:	+6
+
+Shambling mounds, also called shamblers, appear to be heaps of rotting vegetation. They are actually intelligent, carnivorous plants.
+
+A shambler’s brain and sensory organs are located in its upper body.
+
+A shambler’s body has an 8-foot girth and is about 6 feet tall when the creature stands erect. It weighs about 3,800 pounds.
+
+COMBAT
+
+A shambling mound batters or constricts its opponents with two huge, armlike appendages.
+
+Improved Grab (Ex): To use this ability, a shambler must hit with both slam attacks. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
+
+Constrict (Ex): A shambler deals 2d6+7 points of damage with a successful grapple check.
+
+Immunity to Electricity (Ex): Shamblers take no damage from electricity. Instead, any electricity attack used against a shambler temporarily grants it 1d4 points of Constitution. The shambler loses these points at the rate of 1 per hour.
+
+Skills: Shamblers have a +4 racial bonus on Hide, Listen, and Move Silently checks. *They have a +12 racial bonus on Hide checks when in a swampy or forested area.

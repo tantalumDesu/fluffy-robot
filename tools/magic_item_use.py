@@ -330,8 +330,14 @@ def begin_rod_cast(core, inventory, encounter, actor_id, spell_slots, slot_id, p
 
 
 def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
-                      confirmed_action):
-    """Drink a supported elixir; action timing not specified by its text is confirmed."""
+                      confirmed_action, duration_amount=None):
+    """Drink a supported elixir; action timing not specified by its text is confirmed.
+
+    A dose whose duration is rolled (the elixir of love's 1d3 hours) carries
+    `dice` instead of `amount`; the caller rolls it and confirms the amount.
+    The receipt surfaces the dose's recorded facts (the elixir of fire
+    breath's blasts, the love/truth compulsion saves) next to the modifier.
+    """
     from .game_time import expiry_at
 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
@@ -346,9 +352,19 @@ def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, atte
     if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
         raise ValueError('Confirm the action spent drinking the elixir')
     spent = spend_action(encounter, confirmed_action)
-    expiry = expiry_at(encounter_clock(encounter), **dose['duration'])
+    duration = dose['duration']
+    if duration.get('dice'):
+        if duration_amount is None:
+            raise ValueError(f"Roll {duration['dice']} and confirm the duration amount")
+        expiry = expiry_at(encounter_clock(encounter), duration['unit'], duration_amount)
+    else:
+        expiry = expiry_at(encounter_clock(encounter), **duration)
     effect = dict(itemId=item['itemId'], itemInstanceId=instance_id, activationId=attempt_id,
                   recipientId=actor_id, expiry=expiry)
+    if dose.get('facts'):
+        effect['facts'] = deepcopy(dose['facts'])
+    if dose.get('modifier'):
+        effect['modifier'] = deepcopy(dose['modifier'])
     updated = deepcopy(inventory)
     updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
     updated.setdefault('resolvedItemUses', {})[attempt_id] = dict(effect, status='applied')
@@ -640,7 +656,15 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
     and passes it to the sheet via active_wondrous_effects. The activation
     action follows the prose where the item states one (boots of speed: free)
     and is caller-confirmed otherwise; command-word-activated items are
-    blocked while raging.
+    blocked while raging. At-will command powers (rings whose prose states
+    on-command activation with no daily cap — blinking, invisibility,
+    telekinesis, animal friendship, the chameleon's disguise self) skip the
+    daily budget and per-day use checks; only the per-activation
+    spell-duration cap applies, and per-day usage is still recorded for the
+    audit trail. A profile's spellLevelOverride (ring of spell turning: a
+    fixed nine levels where the compared spell rolls 1d4+6) rides the effect
+    and receipt so the adjudicator applies the item's number, not the
+    spell's roll.
     """
     from .game_time import expiry_at
     from .item_command_word import _rage_blocks_activation
@@ -682,6 +706,10 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
         remaining = budget['amount'] - usage.get('consumed', 0)
         if duration > remaining:
             raise ValueError(f'Only {remaining} {budget["unit"]} remain in the daily budget')
+    elif profile.get('atWill'):
+        if duration > profile['maxDurationPerUse']:
+            raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
+                             f'{profile["unit"]}')
     else:
         if duration > profile['maxDurationPerUse']:
             raise ValueError(f'A single activation lasts at most {profile["maxDurationPerUse"]} '
@@ -703,6 +731,9 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
                    usage=updated['itemsByInstanceId'][instance_id]['state']['timedPowerUsage'],
                    noConcentrationRequired=profile.get('noConcentrationRequired', False),
                    status='activated')
+    if profile.get('spellLevelOverride') is not None:
+        effect['spellLevelOverride'] = profile['spellLevelOverride']
+        receipt['spellLevelOverride'] = profile['spellLevelOverride']
     updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
     return updated, spent, effect, receipt
 
@@ -759,3 +790,391 @@ def study_wondrous_book(core, inventory, actor_id, instance_id, *, start_seconds
         benefit = dict(itemId=item['itemId'], itemInstanceId=instance_id, recipientId=actor_id,
                        modifier=deepcopy(profile['benefit']))
     return updated, benefit
+
+
+def _consumable_profile(core, inventory, instance_id):
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    return item, definition, definition.get('consumableProfile')
+
+
+def _carried_by(item, actor_id):
+    if item['location'] != dict(kind='carrier', actorId=actor_id):
+        raise ValueError('The item must be carried by the activating actor')
+
+
+def use_consumable(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                   confirmed_action=None, attunement_id=None):
+    """Fire a one-use consumable: feather token, elemental gem, bead of force.
+
+    Canon (WONDROUS ITEMS.txt): each feather token "is usable once" and the
+    feather becomes its payload (the immobile craft, the message bird, the
+    fan's wind, the swan boat, the great oak, the dancing whip); the bead of
+    force explodes "upon sharp impact" and "the explosion completely consumes
+    the bead"; the elemental gem is "crushed, smashed, or broken (a standard
+    action)" and a Large elemental appears "as if summoned by a summon
+    nature's ally spell", attuned by coloration to one of the four planes and
+    "under the control of the creature that broke the gem". The gem's stated
+    standard action is spent directly; token and bead timing is unstated and
+    confirmed. The world effects themselves — the summoned elemental, the
+    sphere of force, the created boat or oak — stay caller-side; the receipt
+    carries the recorded payload.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the activating actor’s turn')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or item['state'].get('consumed'):
+        raise ValueError('A supported, unconsumed one-use item is required')
+    _carried_by(item, actor_id)
+    kind = profile['kind']
+    if kind == 'gem':
+        if confirmed_action is not None:
+            raise ValueError('The gem states its activation: crushing (a standard action)')
+        attunements = {a['attunementId']: a for a in profile['attunements']}
+        attunement = attunements.get(attunement_id)
+        if not attunement:
+            raise ValueError('Confirm the gem’s attunement from its coloration')
+        spent = spend_action(encounter, 'standard')
+        payload = dict(deepcopy(profile['payload']), attunement=deepcopy(attunement))
+    elif kind == 'token':
+        if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+            raise ValueError('Confirm the action spent using the token')
+        spent = spend_action(encounter, confirmed_action)
+        payload = deepcopy(profile['payload'])
+    elif kind == 'bead':
+        if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+            raise ValueError('Confirm the action spent hurling the bead')
+        spent = spend_action(encounter, confirmed_action)
+        payload = dict(deepcopy(profile['payload']),
+                       range=dict(feet=profile['rangeFt'], rangePenalties=False))
+    else:
+        raise ValueError('use_consumable types tokens, gems, and beads; '
+                         'candles and incense have their own machines')
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   action=confirmed_action if kind != 'gem' else 'standard', kind=kind,
+                   payload=payload, status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def light_candle(core, inventory, now_seconds, actor_id, instance_id, *, attempt_id,
+                 alignment_id=None):
+    """Light a candle of invocation or truth; the burn runs on the campaign clock.
+
+    Canon: a candle of invocation is "dedicated to one of the nine
+    alignments" and "a candle burns for 4 hours" — blowing it out pauses the
+    burn, so the pool survives across sessions; while it burns, characters of
+    the same alignment within 30 feet gain the +2 morale aura and a matching
+    cleric operates as if two levels higher for spells per day. The candle of
+    truth calls a zone of truth (Will DC 13 negates, 5-foot radius) that
+    lasts 1 hour as the candle burns. The candle's alignment is confirmed at
+    first light and does not change.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'candle' or item['state'].get('consumed') \
+            or item['state'].get('ruined'):
+        raise ValueError('A supported, unspent candle is required')
+    _carried_by(item, actor_id)
+    state = item['state']
+    if state.get('lit'):
+        raise ValueError('The candle is already lit')
+    alignment = state.get('alignmentId')
+    if 'alignmentAura' in profile:
+        if alignment_id is None and not alignment:
+            raise ValueError('Confirm the candle’s dedicated alignment')
+        if alignment_id and alignment and alignment_id != alignment:
+            raise ValueError('The candle’s alignment does not change')
+        alignment = alignment or alignment_id
+    updated = deepcopy(inventory)
+    state = updated['itemsByInstanceId'][instance_id].setdefault('state', {})
+    state['lit'] = True
+    state['litAtSeconds'] = now_seconds
+    if alignment:
+        state['alignmentId'] = alignment
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   litAtSeconds=now_seconds)
+    if 'alignmentAura' in profile:
+        receipt['alignmentAura'] = deepcopy(profile['alignmentAura'])
+        receipt['clericalBoost'] = deepcopy(profile['clericalBoost'])
+    if 'zone' in profile:
+        receipt['zone'] = dict(deepcopy(profile['zone']),
+                               lastsSeconds=profile['burnSeconds'])
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt
+
+
+def snuff_candle(core, inventory, now_seconds, actor_id, instance_id, *, attempt_id):
+    """Blow out a candle: invocation pauses its burn pool; truth ruins itself.
+
+    Canon: the invocation candle can be extinguished "simply by blowing it
+    out", preserving the remaining 4-hour pool. The truth candle's zone is
+    canceled by an early snuff "and the candle ruined".
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'candle':
+        raise ValueError('A supported candle is required')
+    if not item['state'].get('lit'):
+        raise ValueError('The candle is not lit')
+    burned = now_seconds - item['state']['litAtSeconds']
+    updated = deepcopy(inventory)
+    state = updated['itemsByInstanceId'][instance_id]['state']
+    state['lit'] = False
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   burnedSeconds=burned)
+    if 'burnPoolSeconds' in profile:
+        total = state.get('burnedSeconds', 0) + burned
+        state['burnedSeconds'] = total
+        receipt['burnPoolSecondsRemaining'] = max(profile['burnPoolSeconds'] - total, 0)
+        if total >= profile['burnPoolSeconds']:
+            state['consumed'] = True
+            receipt['burnedOut'] = True
+    if 'zone' in profile:
+        state['ruined'] = True
+        receipt['zone'] = 'canceled — the candle is ruined'
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt
+
+
+def cast_gate_from_candle(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                          confirmed_action):
+    """Cast gate through a burning candle of invocation; the taper is consumed.
+
+    Canon: "burning a candle also allows the owner to cast a gate spell, the
+    respondent being of the same alignment as the candle, but the taper is
+    immediately consumed in the process." The candle must still be burning —
+    a pool spent before the gate refuses — and the gate's action timing is
+    unstated, so the caller confirms it. The respondent arrives caller-side.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the activating actor’s turn')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'candle' or 'gate' not in profile:
+        raise ValueError('This candle cannot open a gate')
+    if item['state'].get('consumed') or item['state'].get('ruined'):
+        raise ValueError('The candle is spent')
+    if not item['state'].get('lit'):
+        raise ValueError('Light the candle before casting the gate')
+    now = encounter_clock(encounter)['gameSeconds']
+    total = item['state'].get('burnedSeconds', 0) + (now - item['state']['litAtSeconds'])
+    if total >= profile['burnPoolSeconds']:
+        raise ValueError('The candle has burned out')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent casting the gate')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   action=confirmed_action, gate=dict(deepcopy(profile['gate']),
+                   alignmentId=item['state'].get('alignmentId')), status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def light_incense_of_meditation(core, inventory, now_seconds, actor_id, instance_id, *,
+                                attempt_id, divine_spellcaster_confirmed):
+    """Light a block of incense of meditation; the 8-hour meditation begins.
+
+    Canon: "when a divine spellcaster lights a block of incense of meditation
+    and then spends 8 hours praying and meditating nearby," the block lets him
+    "prepare all his spells as though affected by the Maximize Spell feat" at
+    "their normal level, not at three levels higher". While burning the smoke
+    is recognizable on a DC 15 Spellcraft check. The divinity confirmation is
+    the caller's fact.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if not divine_spellcaster_confirmed:
+        raise ValueError('Only a divine spellcaster’s meditation lights the block’s power')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'incense' or item['state'].get('consumed'):
+        raise ValueError('A supported, unburned incense block is required')
+    _carried_by(item, actor_id)
+    if item['state'].get('lit'):
+        raise ValueError('The block is already lit')
+    updated = deepcopy(inventory)
+    state = updated['itemsByInstanceId'][instance_id].setdefault('state', {})
+    state['lit'] = True
+    state['litAtSeconds'] = now_seconds
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   meditate=dict(deepcopy(profile['meditation'])),
+                   spellcraftReveal=deepcopy(profile['spellcraftCheck']))
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt
+
+
+def complete_incense_meditation(core, inventory, now_seconds, actor_id, instance_id, *,
+                                attempt_id):
+    """Consume the block after its 8-hour meditation; the maximize effect lasts 24 hours.
+
+    Canon: "each block of incense burns for 8 hours, and the effects persist
+    for 24 hours" — the receipt's effect expiry is the completion moment plus
+    24 hours, and the preparation session's maximize ruling (spells at normal
+    level) stays caller-side with the prepared list.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'incense' or not item['state'].get('lit'):
+        raise ValueError('A lit block of incense of meditation is required')
+    elapsed = now_seconds - item['state']['litAtSeconds']
+    required = profile['meditation']['amount'] * 3600
+    if elapsed < required:
+        raise ValueError(f'The meditation is short of {profile["meditation"]["amount"]} hours')
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    updated['itemsByInstanceId'][instance_id]['state']['lit'] = False
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   effect=deepcopy(profile['effect']),
+                   effectExpirySeconds=now_seconds + profile['persistsHours'] * 3600,
+                   status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt
+
+
+def pour_sovereign_glue(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                        confirmed_action):
+    """Pour one ounce of sovereign glue; the application sets in 1 round.
+
+    Canon: "one ounce of this adhesive covers 1 square foot of surface,
+    bonding virtually any two substances together in a permanent union"; "the
+    glue takes 1 round to set. If the objects are pulled apart (a move action)
+    before that time has elapsed, that application of the glue loses its
+    stickiness and is worthless"; only universal solvent dissolves a set bond.
+    A flask "holds anywhere from 1 to 7 ounces of the stuff (1d8–1, minimum
+    1)" — the rolled ounces are recorded in the item state at the find, and
+    the flask's salve-of-slipperiness coating requirement rides the profile.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the pouring actor’s turn')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'glue' or item['state'].get('consumed'):
+        raise ValueError('A supported flask of sovereign glue is required')
+    _carried_by(item, actor_id)
+    ounces = item['state'].get('ounces')
+    if ounces is None:
+        raise ValueError('Record the flask’s rolled ounces (1d8–1, minimum 1) at the find')
+    if ounces < 1:
+        raise ValueError('The flask holds no glue')
+    if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
+        raise ValueError('Confirm the action spent pouring the glue')
+    spent = spend_action(encounter, confirmed_action)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['ounces'] = ounces - 1
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   action=confirmed_action, ouncesRemaining=ounces - 1,
+                   application=dict(deepcopy(profile['ounce'])),
+                   flaskCoating=profile['flaskCoating'], status='poured')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def apply_silversheen(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
+                      target_instance_id):
+    """Coat one weapon or 20 ammunition units; the vial is consumed.
+
+    Canon: "this substance can be applied to a weapon as a standard action.
+    It will give the weapon the properties of alchemical silver for 1 hour,
+    replacing the properties of any other special material it might have. One
+    vial will coat a single melee weapon or 20 units of ammunition." The
+    coating's expiry and the ammunition count stay caller-side.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
+        raise ValueError('Not the applying actor’s turn')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'coating' or item['state'].get('consumed'):
+        raise ValueError('A supported, unopened vial of silversheen is required')
+    _carried_by(item, actor_id)
+    if target_instance_id not in inventory['itemsByInstanceId']:
+        raise ValueError('Unknown target instance')
+    if target_instance_id == instance_id:
+        raise ValueError('The vial cannot coat itself')
+    spent = spend_action(encounter, 'standard')
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   action='standard', targetInstanceId=target_instance_id,
+                   coating=deepcopy(profile['coating']),
+                   covers=deepcopy(profile['covers']), status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, spent, receipt
+
+
+def paint_with_pigments(core, inventory, now_seconds, actor_id, instance_id, *, attempt_id,
+                        craft_check_passed):
+    """Consume the pot on one creation; the depicted object is caller-side.
+
+    Canon: "one pot of marvelous pigments is sufficient to create a
+    1,000-cubic-foot object by depicting it two-dimensionally over a
+    100-square-foot surface"; "it takes 10 minutes and a DC 15 Craft
+    (painting) check"; only normal inanimate objects of up to 2,000 gp value,
+    and "objects of value depicted by the pigments — precious metals, gems,
+    jewelry, ivory, and so on — appear to be valuable but are really made of
+    tin, lead, paste, brass, bone, and other such inexpensive materials". The
+    check is confirmed caller-side; the object itself is world state.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if not craft_check_passed:
+        raise ValueError('Confirm the DC 15 Craft (painting) check')
+    item, definition, profile = _consumable_profile(core, inventory, instance_id)
+    if not profile or profile.get('kind') != 'pigments' or item['state'].get('consumed'):
+        raise ValueError('A supported, unused pot of marvelous pigments is required')
+    _carried_by(item, actor_id)
+    updated = deepcopy(inventory)
+    updated['itemsByInstanceId'][instance_id]['state']['consumed'] = True
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   creation=deepcopy(profile['creation']),
+                   limits=deepcopy(profile['limits']), status='applied')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt
+
+
+def absorb_magic_missile_damage(core, inventory, instance_id, *, attempt_id, points):
+    """Absorb magic-missile damage into a brooch of shielding; it melts when spent.
+
+    Canon: the brooch "can absorb magic missiles of the sort generated by
+    spell or spell-like ability. A brooch can absorb up to 101 points of
+    damage from magic missiles before it melts and becomes useless." The
+    pool starts at the profile's capacity, drains by the absorbed damage,
+    and the brooch becomes nonmagical when the pool is spent. The incoming
+    damage and its spell provenance are the caller's facts.
+    """
+    if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
+        raise ValueError('A new attempt ID is required')
+    if type(points) is not int or points < 0:
+        raise ValueError('Confirm the nonnegative magic-missile damage absorbed')
+    item = inventory['itemsByInstanceId'][instance_id]
+    definition = core['inventory']['itemsById'][item['itemId']]
+    profile = definition.get('absorptionProfile')
+    if not profile:
+        raise ValueError('A supported absorption brooch is required')
+    if item['state'].get('melted'):
+        raise ValueError('The brooch has melted and is useless')
+    absorbed = item['state'].get('absorbedPoints', 0)
+    capacity = profile['capacityPoints']
+    remaining = max(capacity - absorbed - points, 0)
+    melted = absorbed + points >= capacity
+    updated = deepcopy(inventory)
+    state = updated['itemsByInstanceId'][instance_id].setdefault('state', {})
+    state['absorbedPoints'] = min(absorbed + points, capacity)
+    if melted:
+        state['melted'] = True
+    receipt = dict(attemptId=attempt_id, itemInstanceId=instance_id,
+                   absorbedPoints=state['absorbedPoints'],
+                   capacityPoints=capacity, melted=melted, status='absorbed')
+    updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
+    return updated, receipt

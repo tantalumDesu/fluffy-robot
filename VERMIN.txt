@@ -1,6 +1,6 @@
 VERMIN
 
-These creatures operate on instinct, driven by simple needs such as food and reproduction. Except where noted, vermin attack only when hungry or threatened. This type includes insects, arachnids, other arthropods, worms, and similar invertebrates. 
+These creatures operate on instinct, driven by simple needs such as food and reproduction. Except where noted, vermin attack only when hungry or threatened. This type includes insects, arachnids, other arthropods, worms, and similar invertebrates.
 
 Features
 
@@ -26,64 +26,64 @@ Acid Sting (Ex): A giant soldier ant has a stinger and an acid-producing gland i
 
 Improved Grab (Ex): To use this ability, a giant ant must hit with its bite attack. A giant soldier ant that wins the ensuing grapple check establishes a hold and can sting.
 
-Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened. 
+Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened.
 
 GIANT ANT WORKER
 	Giant Ant, Worker
-Size/Type: 	Medium Vermin
-Hit Dice: 	2d8 (9 hp)
-Initiative: 	+0
-Speed: 	50 ft. (10 squares), climb 20 ft.
-Armor Class: 	17 (+7 natural),, touch 10, flat-footed 17
-Base Attack/Grapple: 	+1/+1
-Attack: 	Bite +1 melee (1d6)
-Full Attack: 	Bite +1 melee (1d6)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Improved grab
-Special Qualities: 	Scent, vermin traits
-Saves: 	Fort +3, Ref +0, Will +0
-Abilities: 	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 9
-Skills: 	Climb +8
-Feats: 	Track
-Environment: 	Temperate plains
-Organization: 	Gang (2–6) or crew (6–11 plus 1 giant ant soldier)
-Challenge Rating: 	1
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	3–4 HD (Medium); 5–6 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	2d8 (9 hp)
+Initiative:	+0
+Speed:	50 ft. (10 squares), climb 20 ft.
+Armor Class:	17 (+7 natural),, touch 10, flat-footed 17
+Base Attack/Grapple:	+1/+1
+Attack:	Bite +1 melee (1d6)
+Full Attack:	Bite +1 melee (1d6)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Improved grab
+Special Qualities:	Scent, vermin traits
+Saves:	Fort +3, Ref +0, Will +0
+Abilities:	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 9
+Skills:	Climb +8
+Feats:	Track
+Environment:	Temperate plains
+Organization:	Gang (2–6) or crew (6–11 plus 1 giant ant soldier)
+Challenge Rating:	1
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	3–4 HD (Medium); 5–6 HD (Large)
+Level Adjustment:	—
 
 Giant ants are among the hardiest and most adaptable vermin. Workers are about 6 feet long.
 COMBAT
 
 Improved Grab (Ex): To use this ability, a giant ant must hit with its bite attack.
 
-Skills: Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened. 
+Skills: Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened.
 
 GIANT ANT SOLDIER
 	Giant Ant, Soldier
-Size/Type: 	Medium Vermin
-Hit Dice: 	2d8+2 (11 hp)
-Initiative: 	+0
-Speed: 	50 ft. (10 squares), climb 20 ft.
-Armor Class: 	17 (+7 natural),, touch 10, flat-footed 17
-Base Attack/Grapple: 	+1/+3
-Attack: 	Bite +3 melee (2d4+3)
-Full Attack: 	Bite +3 melee (2d4+3)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Improved grab, acid sting
-Special Qualities: 	Scent, vermin traits
-Saves: 	Fort +4, Ref +0, Will +1
-Abilities: 	Str 14, Dex 10, Con 13, Int —, Wis 13, Cha 11
-Skills: 	Climb +10
-Feats: 	Track
-Environment: 	Temperate plains
-Organization: 	Solitary or gang (2–4)
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	3–4 HD (Medium); 5–6 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	2d8+2 (11 hp)
+Initiative:	+0
+Speed:	50 ft. (10 squares), climb 20 ft.
+Armor Class:	17 (+7 natural),, touch 10, flat-footed 17
+Base Attack/Grapple:	+1/+3
+Attack:	Bite +3 melee (2d4+3)
+Full Attack:	Bite +3 melee (2d4+3)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Improved grab, acid sting
+Special Qualities:	Scent, vermin traits
+Saves:	Fort +4, Ref +0, Will +1
+Abilities:	Str 14, Dex 10, Con 13, Int —, Wis 13, Cha 11
+Skills:	Climb +10
+Feats:	Track
+Environment:	Temperate plains
+Organization:	Solitary or gang (2–4)
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	3–4 HD (Medium); 5–6 HD (Large)
+Level Adjustment:	—
 
 Giant ants are among the hardiest and most adaptable vermin. Soldiers and workers are about 6 feet long, while queens can grow to a length of 9 feet.
 COMBAT
@@ -92,207 +92,207 @@ Acid Sting (Ex): A giant soldier ant has a stinger and an acid-producing gland i
 
 Improved Grab (Ex): To use this ability, a giant ant must hit with its bite attack. A giant soldier ant that wins the ensuing grapple check establishes a hold and can sting.
 
-Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened. 
+Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened.
 
 GIANT ANT QUEEN
 	Giant Ant, Queen
-Size/Type: 	Large Vermin
-Hit Dice: 	4d8+4 (22 hp)
-Initiative: 	–1
-Speed: 	40 ft. (8 squares)
-Armor Class: 	17 (–1 size, –1 Dex, +9 natural),, touch 8, flat-footed 17
-Base Attack/Grapple: 	+3/+10
-Attack: 	Bite +5 melee (2d6+4)
-Full Attack: 	Bite +5 melee (2d6+4)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Improved grab
-Special Qualities: 	Scent, vermin traits
-Saves: 	Fort +5, Ref +0, Will +2
-Abilities: 	Str 16, Dex 9, Con 13, Int —, Wis 13, Cha 11
-Skills: 	—
-Feats: 	Track
-Environment: 	Temperate plains
-Organization: 	Hive (1 plus 10–100 workers and 5–20 soldiers)
-Challenge Rating: 	2
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	5–6 HD (Large); 7–8 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	4d8+4 (22 hp)
+Initiative:	–1
+Speed:	40 ft. (8 squares)
+Armor Class:	17 (–1 size, –1 Dex, +9 natural),, touch 8, flat-footed 17
+Base Attack/Grapple:	+3/+10
+Attack:	Bite +5 melee (2d6+4)
+Full Attack:	Bite +5 melee (2d6+4)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Improved grab
+Special Qualities:	Scent, vermin traits
+Saves:	Fort +5, Ref +0, Will +2
+Abilities:	Str 16, Dex 9, Con 13, Int —, Wis 13, Cha 11
+Skills:	—
+Feats:	Track
+Environment:	Temperate plains
+Organization:	Hive (1 plus 10–100 workers and 5–20 soldiers)
+Challenge Rating:	2
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	5–6 HD (Large); 7–8 HD (Huge)
+Level Adjustment:	—
 
 Giant ants are among the hardiest and most adaptable vermin. Soldiers and workers are about 6 feet long, while queens can grow to a length of 9 feet.
 COMBAT
 
 Improved Grab (Ex): To use this ability, a giant ant must hit with its bite attack.
 
-Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened. 
+Skills: *Giant ants have a +4 racial bonus on Survival checks when tracking by scent and a +8 racial bonus on Climb checks. A giant ant can always choose to take 10 on Climb checks, even if rushed or threatened.
 
 GIANT BEE
-Size/Type: 	Medium Vermin
-Hit Dice: 	3d8 (13 hp)
-Initiative: 	+2
-Speed: 	20 ft. (4 squares), fly 80 ft. (good)
-Armor Class: 	14 (+2 Dex, +2 natural), touch 12, flat-footed 12
-Base Attack/Grapple: 	+2/+2
-Attack: 	Sting +2 melee (1d4 plus poison)
-Full Attack: 	Sting +2 melee (1d4 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +3, Ref +3, Will +2
-Abilities: 	Str 11, Dex 14, Con 11, Int —, Wis 12, Cha 9
-Skills: 	Spot +5, Survival +1*
-Feats: 	—
-Environment: 	Temperate plains
-Organization: 	Solitary, buzz (2–5), or hive (11–20)
-Challenge Rating: 	1
-Treasure: 	No coins; 1/4 goods (honey only); no items
-Alignment: 	Always neutral
-Advancement: 	4–6 HD (Medium); 7–9 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	3d8 (13 hp)
+Initiative:	+2
+Speed:	20 ft. (4 squares), fly 80 ft. (good)
+Armor Class:	14 (+2 Dex, +2 natural), touch 12, flat-footed 12
+Base Attack/Grapple:	+2/+2
+Attack:	Sting +2 melee (1d4 plus poison)
+Full Attack:	Sting +2 melee (1d4 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +3, Ref +3, Will +2
+Abilities:	Str 11, Dex 14, Con 11, Int —, Wis 12, Cha 9
+Skills:	Spot +5, Survival +1*
+Feats:	—
+Environment:	Temperate plains
+Organization:	Solitary, buzz (2–5), or hive (11–20)
+Challenge Rating:	1
+Treasure:	No coins; 1/4 goods (honey only); no items
+Alignment:	Always neutral
+Advancement:	4–6 HD (Medium); 7–9 HD (Large)
+Level Adjustment:	—
 
 Although many times larger, growing to a length of about 5 feet, giant bees behave generally the same as their smaller cousins. Giant bees are usually not aggressive except when defending themselves or their hive.
 
 Poison (Ex): Injury, Fortitude DC 11, initial and secondary damage 1d4 Con. The save DC is Constitution-based. A giant bee that successfully stings another creature pulls away, leaving its stinger in the creature. The bee then dies.
 
-Skills: *Giant bees have a +4 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves. 
+Skills: *Giant bees have a +4 racial bonus on Spot checks. *They also have a +4 racial bonus on Survival checks to orient themselves.
 
 GIANT BOMBARDIER BEETLE
-Size/Type: 	Medium Vermin
-Hit Dice: 	2d8+4 (13 hp)
-Initiative: 	+0
-Speed: 	30 ft. (6 squares)
-Armor Class: 	16 (+6 natural), touch 10, flat-footed 16
-Base Attack/Grapple: 	+1/+2
-Attack: 	Bite +2 melee (1d4+1)
-Full Attack: 	Bite +2 melee (1d4+1)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Acid spray
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +5, Ref +0, Will +0
-Abilities: 	Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 9
-Skills: 	—
-Feats: 	—
-Environment: 	Warm forests
-Organization: 	Cluster (2–5) or click (6–11)
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	3–4 HD (Medium); 5–6 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	2d8+4 (13 hp)
+Initiative:	+0
+Speed:	30 ft. (6 squares)
+Armor Class:	16 (+6 natural), touch 10, flat-footed 16
+Base Attack/Grapple:	+1/+2
+Attack:	Bite +2 melee (1d4+1)
+Full Attack:	Bite +2 melee (1d4+1)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Acid spray
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +5, Ref +0, Will +0
+Abilities:	Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 9
+Skills:	—
+Feats:	—
+Environment:	Warm forests
+Organization:	Cluster (2–5) or click (6–11)
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	3–4 HD (Medium); 5–6 HD (Large)
+Level Adjustment:	—
 
 These creatures feed primarily on carrion and offal, gathering heaps of the stuff in which to build nests and lay eggs. A giant bombardier beetle is about 6 feet long. Giant bombardier beetles normally attack only to defend themselves, their nests, or their eggs.
 
-Acid Spray (Ex): When attacked or disturbed, the creature can release a 10-foot cone of acidic vapor once per round. Those within the cone must succeed on a DC 13 Fortitude save or take 1d4+2 points of acid damage. The save DC is Constitution-based. 
+Acid Spray (Ex): When attacked or disturbed, the creature can release a 10-foot cone of acidic vapor once per round. Those within the cone must succeed on a DC 13 Fortitude save or take 1d4+2 points of acid damage. The save DC is Constitution-based.
 
 DEVASTATION BEETLE
 	Devastation Beetle
-Size/Type: 	Colossal Vermin
-Hit Dice: 	128d8+2,304 (2,880 hp)
-Initiative: 	+10 (Dex)
-Speed: 	70 ft.
-Armor Class: 	72 (–8 size, +10 Dex, +60 natural), touch 12, flat-footed 60
-Base Attack/Grapple: 	+96/+126
-Attack: 	Bite +104 (25d10+24) melee
-Full Attack: 	Bite +104 (25d10+24) melee
-Space/Reach: 	50 ft./40 ft.
-Special Attacks: 	Trample 30d10+24, acid cloud
-Special Qualities: 	Vermin Traits, Darkvision 300 ft., SR 60, DR 20/–
-Saves: 	Fort +82, Ref +52, Will +42
-Abilities: 	Str 42, Dex 31, Con 46, Int –, Wis 10, Cha 9
-Skills: 	Jump +41, Listen +0, Spot +0
-Feats: 	—
-Environment: 	Any land
-Organization: 	Solitary or cluster (2–5)
-Challenge Rating: 	50
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	128d8+2,304 (2,880 hp)
+Initiative:	+10 (Dex)
+Speed:	70 ft.
+Armor Class:	72 (–8 size, +10 Dex, +60 natural)
+Base Attack/Grapple:	+96/+128
+Attack:	Bite +104 (25d10+24) melee
+Full Attack:	Bite +104 (25d10+24) melee
+Space/Reach:	50 ft./40 ft.
+Special Attacks:	Trample 30d10+24, acid cloud
+Special Qualities:	Darkvision 300 ft., SR 60, DR 20/–
+Saves:	Fort +84, Ref +52, Will +42
+Abilities:	Str 42, Dex 31, Con 46, Int –, Wis 10, Cha 9
+Skills:	Jump +31, Listen +0, Spot +0
+Feats:	—
+Environment:	Any land
+Organization:	Solitary or cluster (2–5)
+Challenge Rating:	50
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 
 
 Vermin Traits: Immune to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
 
 Trample (Ex): A devastation beetle can trample Gargantuan and smaller creatures for 30d10+24 points of damage. Opponents who do not make attacks of opportunity against the devastation beetle can attempt a Reflex save (DC 90) to halve the damage.
 
-Acid Cloud (Ex): A devastation beetle exudes a constant vapor that radiates outward in every direction for 60 feet. This vapor deals 6d6 points of acid damage each round to anyone caught in the cloud. 
+Acid Cloud (Ex): A devastation beetle exudes a constant vapor that radiates outward in every direction for 60 feet. This vapor deals 6d6 points of acid damage each round to anyone caught in the cloud.
 
 GIANT FIRE BEETLE
-Size/Type: 	Small Vermin
-Hit Dice: 	1d8 (4 hp)
-Initiative: 	+0
-Speed: 	30 ft. (6 squares)
-Armor Class: 	16 (+1 size, +5 natural), touch 11, flat-footed 16
-Base Attack/Grapple: 	+0/–4
-Attack: 	Bite +1 melee (2d4)
-Full Attack: 	Bite +1 melee (2d4)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	—
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +2, Ref +0, Will +0
-Abilities: 	Str 10, Dex 11, Con 11, Int —, Wis 10, Cha 7
-Skills: 	—
-Feats: 	—
-Environment: 	Warm plains
-Organization: 	Cluster (2–5) or colony (6–11)
-Challenge Rating: 	1/3
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	2–3 HD (Small)
-Level Adjustment: 	—
+Size/Type:	Small Vermin
+Hit Dice:	1d8 (4 hp)
+Initiative:	+0
+Speed:	30 ft. (6 squares)
+Armor Class:	16 (+1 size, +5 natural), touch 11, flat-footed 16
+Base Attack/Grapple:	+0/–4
+Attack:	Bite +1 melee (2d4)
+Full Attack:	Bite +1 melee (2d4)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	—
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +2, Ref +0, Will +0
+Abilities:	Str 10, Dex 11, Con 11, Int —, Wis 10, Cha 7
+Skills:	—
+Feats:	—
+Environment:	Warm plains
+Organization:	Cluster (2–5) or colony (6–11)
+Challenge Rating:	1/3
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	2–3 HD (Small)
+Level Adjustment:	—
 
-These luminous nocturnal insects are prized by miners and adventurers. They have two glands, one above each eye, that produce a red glow. The glands’ luminosity persists for 1d6 days after removal from the beetle, illuminating a roughly circular area with a 10-foot radius. Giant fire beetles are about 2 feet long. 
+These luminous nocturnal insects are prized by miners and adventurers. They have two glands, one above each eye, that produce a red glow. The glands’ luminosity persists for 1d6 days after removal from the beetle, illuminating a roughly circular area with a 10-foot radius. Giant fire beetles are about 2 feet long.
 
 GIANT STAG BEETLE
-Size/Type: 	Large Vermin
-Hit Dice: 	7d8+21 (52 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares)
-Armor Class: 	19 (–1 size, +10 natural), touch 9, flat-footed 19
-Base Attack/Grapple: 	+5/+15
-Attack: 	Bite +10 melee (4d6+9)
-Full Attack: 	Bite +10 melee (4d6+9)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Trample 2d8+3
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +8, Ref +2, Will +2
-Abilities: 	Str 23, Dex 10, Con 17, Int —, Wis 10, Cha 9
-Skills: 	—
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Cluster (2–5) or mass (6–11)
-Challenge Rating: 	4
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	8–10 HD (Large); 11–21 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	7d8+21 (52 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares)
+Armor Class:	19 (–1 size, +10 natural), touch 9, flat-footed 19
+Base Attack/Grapple:	+5/+15
+Attack:	Bite +10 melee (4d6+9)
+Full Attack:	Bite +10 melee (4d6+9)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Trample 2d8+3
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +8, Ref +2, Will +2
+Abilities:	Str 23, Dex 10, Con 17, Int —, Wis 10, Cha 9
+Skills:	—
+Feats:	—
+Environment:	Temperate forests
+Organization:	Cluster (2–5) or mass (6–11)
+Challenge Rating:	4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	8–10 HD (Large); 11–21 HD (Huge)
+Level Adjustment:	—
 
 These creatures are serious pests that greedily devour cultivated crops. A single beetle can strip an entire farm in short order. An adult giant stag beetle is about 10 feet long.
 
-Trample (Ex): Reflex half DC 19. The save DC is Strength-based. 
+Trample (Ex): Reflex half DC 19. The save DC is Strength-based.
 
 CENTIPEDE SWARM
-Size/Type: 	Diminutive Vermin (Swarm)
-Hit Dice: 	9d8–9 (31 hp)
-Initiative: 	+4
-Speed: 	20 ft. (4 squares), climb 20 ft.
-Armor Class: 	18 (+4 size, +4 Dex), touch 18, flat-footed 14
-Base Attack/Grapple: 	+6/—
-Attack: 	Swarm (2d6 plus poison)
-Full Attack: 	Swarm (2d6 plus poison)
-Space/Reach: 	10 ft./0 ft.
-Special Attacks: 	Distraction, poison
-Special Qualities: 	Darkvision 60 ft., immune to weapon damage, swarm traits, tremorsense 30 ft., vermin traits
-Saves: 	Fort +5, Ref +7, Will +3
-Abilities: 	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
-Skills: 	Climb +12, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Underground
-Organization: 	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
-Challenge Rating: 	4
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Diminutive Vermin (Swarm)
+Hit Dice:	9d8–9 (31 hp)
+Initiative:	+4
+Speed:	20 ft. (4 squares), climb 20 ft.
+Armor Class:	18 (+4 size, +4 Dex), touch 18, flat-footed 14
+Base Attack/Grapple:	+6/—
+Attack:	Swarm (2d6 plus poison)
+Full Attack:	Swarm (2d6 plus poison)
+Space/Reach:	10 ft./0 ft.
+Special Attacks:	Distraction, poison
+Special Qualities:	Darkvision 60 ft., immune to weapon damage, swarm traits, tremorsense 30 ft., vermin traits
+Saves:	Fort +5, Ref +7, Will +3
+Abilities:	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
+Skills:	Climb +12, Spot +4
+Feats:	Weapon Finesse
+Environment:	Underground
+Organization:	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
+Challenge Rating:	4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 COMBAT
 
 A centipede swarm seeks to surround and attack any living prey it encounters. A swarm deals 2d6 points of damage to any creature whose space it occupies at the end of its move.
@@ -301,293 +301,293 @@ Distraction (Ex): Any living creature that begins its turn with a centipede swar
 
 Poison (Ex): Injury, Fortitude DC 13, initial and secondary damage 1d4 Dex. The save DC is Constitution-based.
 
-Skills: A centipede swarm has a +4 racial bonus on Spot checks and a +8 racial bonus on Climb checks, and uses its Dexterity modifier instead of its Strength modifier for Climb checks. A centipede swarm has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened. 
+Skills: A centipede swarm has a +4 racial bonus on Spot checks and a +8 racial bonus on Climb checks, and uses its Dexterity modifier instead of its Strength modifier for Climb checks. A centipede swarm has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened.
 
 TINY MONSTROUS CENTIPEDE
 	Monstrous Centipede, Tiny
-Size/Type: 	Tiny Vermin
-Hit Dice: 	1/4 d8 (1 hp)
-Initiative: 	+2
-Speed: 	20 ft. (4 squares), climb 20 ft.
-Armor Class: 	14 (+2 size, +2 Dex), touch 14, flat-footed 12
-Base Attack/Grapple: 	+0/–13
-Attack: 	Bite +4 melee (1d3–5 plus poison)
-Full Attack: 	Bite +4 melee (1d3–5 plus poison)
-Space/Reach: 	2-1/2 ft./0 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +2, Ref +2, Will +0
-Abilities: 	Str 1, Dex 15, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +10, Hide +18, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Underground
-Organization: 	Colony (8–16)
-Challenge Rating: 	1/8
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Tiny Vermin
+Hit Dice:	1/4 d8 (1 hp)
+Initiative:	+2
+Speed:	20 ft. (4 squares), climb 20 ft.
+Armor Class:	14 (+2 size, +2 Dex), touch 14, flat-footed 12
+Base Attack/Grapple:	+0/–13
+Attack:	Bite +4 melee (1d3–5 plus poison)
+Full Attack:	Bite +4 melee (1d3–5 plus poison)
+Space/Reach:	2-1/2 ft./0 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +2, Ref +2, Will +0
+Abilities:	Str 1, Dex 15, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +10, Hide +18, Spot +4
+Feats:	Weapon Finesse
+Environment:	Underground
+Organization:	Colony (8–16)
+Challenge Rating:	1/8
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Tiny 	10 	1 Dex
+Size	Fort DC	Damage
+Tiny	10	1 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 SMALL MONSTROUS CENTIPEDE
 	Monstrous Centipede, Small
-Size/Type: 	Small Vermin
-Hit Dice: 	1/2 d8 (2 hp)
-Initiative: 	+2
-Speed: 	30 ft. (6 squares), climb 30 ft.
-Armor Class: 	14 (+1 size, +2 Dex, +1 natural),, touch 13, flat-footed 12
-Base Attack/Grapple: 	+0/–7
-Attack: 	Bite +3 melee (1d4–3 plus poison)
-Full Attack: 	Bite +3 melee (1d4–3 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +2, Ref +2, Will +0
-Abilities: 	Str 5, Dex 15, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +10, Hide +14, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Underground
-Organization: 	Colony (2–5) or swarm (6–11)
-Challenge Rating: 	1/4
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Small Vermin
+Hit Dice:	1/2 d8 (2 hp)
+Initiative:	+2
+Speed:	30 ft. (6 squares), climb 30 ft.
+Armor Class:	14 (+1 size, +2 Dex, +1 natural),, touch 13, flat-footed 12
+Base Attack/Grapple:	+0/–7
+Attack:	Bite +3 melee (1d4–3 plus poison)
+Full Attack:	Bite +3 melee (1d4–3 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +2, Ref +2, Will +0
+Abilities:	Str 5, Dex 15, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +10, Hide +14, Spot +4
+Feats:	Weapon Finesse
+Environment:	Underground
+Organization:	Colony (2–5) or swarm (6–11)
+Challenge Rating:	1/4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Small 	10 	1d2 Dex
+Size	Fort DC	Damage
+Small	10	1d2 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 MEDIUM MONSTROUS CENTIPEDE
 	Monstrous Centipede, Medium
-Size/Type: 	Medium Vermin
-Hit Dice: 	1d8 (4 hp)
-Initiative: 	+2
-Speed: 	40 ft. (8 squares), climb 40 ft.
-Armor Class: 	14 (+2 Dex, +2 natural), touch 12, flat-footed 12
-Base Attack/Grapple: 	+0/–1
-Attack: 	Bite +2 melee (1d6–1 plus poison)
-Full Attack: 	Bite +2 melee (1d6–1 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +2, Ref +2, Will +0
-Abilities: 	Str 9, Dex 15, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +10, Hide +10, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Underground
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	1/2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	1d8 (4 hp)
+Initiative:	+2
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	14 (+2 Dex, +2 natural), touch 12, flat-footed 12
+Base Attack/Grapple:	+0/–1
+Attack:	Bite +2 melee (1d6–1 plus poison)
+Full Attack:	Bite +2 melee (1d6–1 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +2, Ref +2, Will +0
+Abilities:	Str 9, Dex 15, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +10, Hide +10, Spot +4
+Feats:	Weapon Finesse
+Environment:	Underground
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	1/2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Medium 	10 	1d3 Dex
+Size	Fort DC	Damage
+Medium	10	1d3 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 LARGE MONSTROUS CENTIPEDE
 	Monstrous Centipede, Large
-Size/Type: 	Large Vermin
-Hit Dice: 	3d8 (13 hp)
-Initiative: 	+2
-Speed: 	40 ft. (8 squares), climb 40 ft.
-Armor Class: 	14 (–1 size, +2 Dex, +3 natural), touch 11, flat-footed 12
-Base Attack/Grapple: 	+2/+7
-Attack: 	Bite +3 melee (1d8+1 plus poison)
-Full Attack: 	Bite +3 melee (1d8+1 plus poison)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +3, Ref +3, Will +1
-Abilities: 	Str 13, Dex 15, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +10, Hide +6, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Underground
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	1
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	4–5 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	3d8 (13 hp)
+Initiative:	+2
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	14 (–1 size, +2 Dex, +3 natural), touch 11, flat-footed 12
+Base Attack/Grapple:	+2/+7
+Attack:	Bite +3 melee (1d8+1 plus poison)
+Full Attack:	Bite +3 melee (1d8+1 plus poison)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +3, Ref +3, Will +1
+Abilities:	Str 13, Dex 15, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +10, Hide +6, Spot +4
+Feats:	Weapon Finesse
+Environment:	Underground
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	1
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	4–5 HD (Large)
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Large 	11 	1d4 Dex
+Size	Fort DC	Damage
+Large	11	1d4 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 HUGE MONSTROUS CENTIPEDE
 	Monstrous Centipede, Huge
-Size/Type: 	Huge Vermin
-Hit Dice: 	6d8+6 (33 hp)
-Initiative: 	+2
-Speed: 	40 ft. (8 squares), climb 40 ft.
-Armor Class: 	16 (–2 size, +2 Dex, +6 natural),, touch 10, flat-footed 14
-Base Attack/Grapple: 	+4/+15
-Attack: 	Bite +5 melee (2d6+4 plus poison)
-Full Attack: 	Bite +5 melee (2d6+4 plus poison)
-Space/Reach: 	15 ft./10 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +6, Ref +4, Will +2
-Abilities: 	Str 17, Dex 15, Con 12, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Hide +2, Spot +4
-Feats: 	—
-Environment: 	Underground
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	7–11 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Huge Vermin
+Hit Dice:	6d8+6 (33 hp)
+Initiative:	+2
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	16 (–2 size, +2 Dex, +6 natural),, touch 10, flat-footed 14
+Base Attack/Grapple:	+4/+15
+Attack:	Bite +5 melee (2d6+4 plus poison)
+Full Attack:	Bite +5 melee (2d6+4 plus poison)
+Space/Reach:	15 ft./10 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +6, Ref +4, Will +2
+Abilities:	Str 17, Dex 15, Con 12, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Hide +2, Spot +4
+Feats:	—
+Environment:	Underground
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	7–11 HD (Huge)
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Huge 	14 	1d6 Dex
+Size	Fort DC	Damage
+Huge	14	1d6 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 GARGANTUAN MONSTROUS CENTIPEDE
 	Monstrous Centipede, Gargantuan
-Size/Type: 	Gargantuan Vermin
-Hit Dice: 	12d8+12 (66 hp)
-Initiative: 	+2
-Speed: 	40 ft. (8 squares), climb 40 ft.
-Armor Class: 	18 (–4 size, +2 Dex, +10 natural), touch 8, flat-footed 16
-Base Attack/Grapple: 	+9/+27
-Attack: 	Bite +11 melee (2d8+9 plus poison)
-Full Attack: 	Bite +11 melee (2d8+9 plus poison)
-Space/Reach: 	20 ft./15 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +9, Ref +6, Will +4
-Abilities: 	Str 23, Dex 15, Con 12, Int —, Wis 10, Cha 2
-Skills: 	Climb +14, Hide –2, Spot +4
-Feats: 	—
-Environment: 	Underground
-Organization: 	Solitary
-Challenge Rating: 	6
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	17–23 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Gargantuan Vermin
+Hit Dice:	12d8+12 (66 hp)
+Initiative:	+2
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	18 (–4 size, +2 Dex, +10 natural), touch 8, flat-footed 16
+Base Attack/Grapple:	+9/+27
+Attack:	Bite +11 melee (2d8+9 plus poison)
+Full Attack:	Bite +11 melee (2d8+9 plus poison)
+Space/Reach:	20 ft./15 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +9, Ref +6, Will +4
+Abilities:	Str 23, Dex 15, Con 12, Int —, Wis 10, Cha 2
+Skills:	Climb +14, Hide –2, Spot +4
+Feats:	—
+Environment:	Underground
+Organization:	Solitary
+Challenge Rating:	6
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	17–23 HD (Gargantuan)
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Gargantuan 	17 	1d8 Dex
+Size	Fort DC	Damage
+Gargantuan	17	1d8 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 COLOSSAL MONSTROUS CENTIPEDE
 	Monstrous Centipede, Colossal
-Size/Type: 	Colossal Vermin
-Hit Dice: 	24d8+24 (132 hp)
-Initiative: 	+1
-Speed: 	40 ft. (8 squares), climb 40 ft.
-Armor Class: 	20 (–8 size, +2 Dex, +16 natural), touch 4, flat-footed 18
-Base Attack/Grapple: 	+18/+42
-Attack: 	Bite +18 melee (4d6+12 plus poison)
-Full Attack: 	Bite +18 melee (4d6+12 plus poison)
-Space/Reach: 	30 ft./20 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +15, Ref +9, Will +8
-Abilities: 	Str 27, Dex 13, Con 12, Int —, Wis 10, Cha 2
-Skills: 	Climb +16, Hide –7, Spot +4
-Feats: 	—
-Environment: 	Underground
-Organization: 	Solitary
-Challenge Rating: 	9
-Treasure: 	None
-Alignment: 	Always Neutral
-Advancement: 	25–48 HD (Colossal)
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	24d8+24 (132 hp)
+Initiative:	+1
+Speed:	40 ft. (8 squares), climb 40 ft.
+Armor Class:	20 (–8 size, +2 Dex, +16 natural), touch 4, flat-footed 18
+Base Attack/Grapple:	+18/+42
+Attack:	Bite +18 melee (4d6+12 plus poison)
+Full Attack:	Bite +18 melee (4d6+12 plus poison)
+Space/Reach:	30 ft./20 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +15, Ref +9, Will +8
+Abilities:	Str 27, Dex 13, Con 12, Int —, Wis 10, Cha 2
+Skills:	Climb +16, Hide –7, Spot +4
+Feats:	—
+Environment:	Underground
+Organization:	Solitary
+Challenge Rating:	9
+Treasure:	None
+Alignment:	Always Neutral
+Advancement:	25–48 HD (Colossal)
+Level Adjustment:	—
 
 Monstrous centipedes tend to attack anything that resembles food, biting with their jaws and injecting their poison.
-Size 	Fort DC 	Damage
-Colossal 	23 	2d6 Dex
+Size	Fort DC	Damage
+Colossal	23	2d6 Dex
 
 Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
-Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted. 
+Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
 DEVASTATION CENTIPEDE
 	Devastation Centipede
-Size/Type: 	Colossal Vermin
-Hit Dice: 	128d8+1,152 (1,728 hp)
-Initiative: 	+13 (Dex)
-Speed: 	80 ft.
-Armor Class: 	55 (–8 size, +13 Dex, +40 natural), touch 15, flat-footed 42
-Base Attack/Grapple: 	+96/+128
-Attack: 	Bite +99 (20d10+16 plus poison) melee
-Full Attack: 	Bite +99 (20d10+16 plus poison) melee
-Space/Reach: 	50 ft./40 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Vermin Traits, Darkvision 300 ft., SR 50, DR 10/–
-Saves: 	Fort +75, Ref +55, Will +42
-Abilities: 	Str 33, Dex 37, Con 29, Int –, Wis 10, Cha 2
-Skills: 	Climb +19, Hide +1, Jump +31, Spot +8
-Feats: 	—
-Environment: 	Any land
-Organization: 	Solitary or cluster (2–5)
-Challenge Rating: 	39
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	128d8+1,152 (1,728 hp)
+Initiative:	+13 (Dex)
+Speed:	80 ft.
+Armor Class:	55 (–8 size, +13 Dex, +40 natural)
+Base Attack/Grapple:	+96/+128
+Attack:	Bite +99 (20d10+16 plus poison) melee
+Full Attack:	Bite +99 (20d10+16 plus poison) melee
+Space/Reach:	50 ft./40 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
+Saves:	Fort +75, Ref +55, Will +42
+Abilities:	Str 33, Dex 37, Con 29, Int –, Wis 10, Cha 2
+Skills:	Climb +19, Hide +1, Jump +31, Spot +8
+Feats:	—
+Environment:	Any land
+Organization:	Solitary or cluster (2–5)
+Challenge Rating:	39
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 
 Vermin Traits: Immune to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
 
 Poison (Ex): Bite, Fortitude save (DC 93); initial and secondary damage 2d12 temporary Dex.
 
-Skills: Devastation centipedes receive a +8 racial bonus on Climb, Hide, and Spot checks. 
+Skills: Devastation centipedes receive a +8 racial bonus on Climb, Hide, and Spot checks.
 
 LOCUST SWARM
-Size/Type: 	Diminutive Vermin (Swarm)
-Hit Dice: 	6d8–6 (21 hp)
-Initiative: 	+4
-Speed: 	10 ft. (2 squares), fly 30 ft. (poor)
-Armor Class: 	18 (+4 size, +4 Dex), touch 18, flat-footed 14
-Base Attack/Grapple: 	+4/—
-Attack: 	Swarm (2d6)
-Full Attack: 	Swarm (2d6)
-Space/Reach: 	10 ft./0 ft.
-Special Attacks: 	Distraction
-Special Qualities: 	Darkvision 60 ft., immune to weapon damage, swarm traits, vermin traits
-Saves: 	Fort +4, Ref +6, Will +2
-Abilities: 	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
-Skills: 	Listen +4, Spot +4
-Feats: 	—
-Environment: 	Temperate plains
-Organization: 	Solitary, cloud (2–7 swarms), or plague (11–20 swarms)
-Challenge Rating: 	3
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Diminutive Vermin (Swarm)
+Hit Dice:	6d8–6 (21 hp)
+Initiative:	+4
+Speed:	10 ft. (2 squares), fly 30 ft. (poor)
+Armor Class:	18 (+4 size, +4 Dex), touch 18, flat-footed 14
+Base Attack/Grapple:	+4/—
+Attack:	Swarm (2d6)
+Full Attack:	Swarm (2d6)
+Space/Reach:	10 ft./0 ft.
+Special Attacks:	Distraction
+Special Qualities:	Darkvision 60 ft., immune to weapon damage, swarm traits, vermin traits
+Saves:	Fort +4, Ref +6, Will +2
+Abilities:	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
+Skills:	Listen +4, Spot +4
+Feats:	—
+Environment:	Temperate plains
+Organization:	Solitary, cloud (2–7 swarms), or plague (11–20 swarms)
+Challenge Rating:	3
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 
 A locust swarm is a cloud of thousands of winged vermin that devours any organic material in its path.
 COMBAT
@@ -596,61 +596,61 @@ A locust swarm surrounds and attacks any living prey it encounters. A swarm deal
 
 Distraction (Ex): Any living creature that begins its turn with a locust swarm in its space must succeed on a DC 12 Fortitude save or be nauseated for 1 round. The save DC is Constitution-based.
 
-Skills: A locust swarm has a +4 racial bonus on Listen and Spot checks. 
+Skills: A locust swarm has a +4 racial bonus on Listen and Spot checks.
 
 GIANT PRAYING MANTIS
-Size/Type: 	Large Vermin
-Hit Dice: 	4d8+8 (26 hp)
-Initiative: 	–1
-Speed: 	20 ft. (4 squares), fly 40 ft. (poor)
-Armor Class: 	14 (–1 size, –1 Dex, +6 natural), touch 8, flat-footed 14
-Base Attack/Grapple: 	+3/+11
-Attack: 	Claws +6 melee (1d8+4)
-Full Attack: 	Claws +6 melee (1d8+4) and bite +1 melee (1d6+2)
-Space/Reach: 	10 ft (4 squares)./5 ft.
-Special Attacks: 	Improved grab
-Special Qualities: 	Darkvision 60 ft., vermin traits
-Saves: 	Fort +6, Ref +0, Will +3
-Abilities: 	Str 19, Dex 8, Con 15, Int —, Wis 14, Cha 11
-Skills: 	Hide –1*, Spot +6
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Solitary
-Challenge Rating: 	3
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	5–8 HD (Large); 9–12 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	4d8+8 (26 hp)
+Initiative:	–1
+Speed:	20 ft. (4 squares), fly 40 ft. (poor)
+Armor Class:	14 (–1 size, –1 Dex, +6 natural), touch 8, flat-footed 14
+Base Attack/Grapple:	+3/+11
+Attack:	Claws +6 melee (1d8+4)
+Full Attack:	Claws +6 melee (1d8+4) and bite +1 melee (1d6+2)
+Space/Reach:	10 ft (4 squares)./5 ft.
+Special Attacks:	Improved grab
+Special Qualities:	Darkvision 60 ft., vermin traits
+Saves:	Fort +6, Ref +0, Will +3
+Abilities:	Str 19, Dex 8, Con 15, Int —, Wis 14, Cha 11
+Skills:	Hide –1*, Spot +6
+Feats:	—
+Environment:	Temperate forests
+Organization:	Solitary
+Challenge Rating:	3
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	5–8 HD (Large); 9–12 HD (Huge)
+Level Adjustment:	—
 
 This patient carnivore remains completely still as it waits for prey to come near.
 
 Improved Grab (Ex): To use this ability, a giant praying mantis must hit with its claws attack. If it wins the ensuing grapple check, it establishes a hold and makes a bite attack as a primary attack (at its full +6 attack bonus).
 
-Skills: A giant praying mantis has a +4 racial bonus on Hide and Spot checks. *Because of its camouflage, the Hide bonus increases to +12 when a mantis is surrounded by foliage. 
+Skills: A giant praying mantis has a +4 racial bonus on Hide and Spot checks. *Because of its camouflage, the Hide bonus increases to +12 when a mantis is surrounded by foliage.
 
 RUIN SWARM
-Size/Type: 	Tiny Vermin (Swarm)
-Hit Dice: 	50d8+500 (725 hp)
-Initiative: 	+16
-Speed: 	20 ft., climb 20 ft., fly 90 ft. (perfect)
-Armor Class: 	30 (+2 size, +16 Dex, +2 natural), touch 28, flat-footed 14
-Base Attack/Grapple: 	+37/—
-Attack: 	Swarm (5d6)
-Full Attack: 	Swarm (5d6)
-Space/Reach: 	10 ft./0 ft.
-Special Attacks: 	Blinding, distraction (DC 45)
-Special Qualities: 	Blindsense, fast healing 15, swarm traits, vermin traits
-Saves: 	Fort +37, Ref +34, Will +22
-Abilities: 	Str 3, Dex 42, Con 30, Int —, Wis 23, Cha 32
-Skills: 	—
-Feats: 	—
-Environment: 	Any
-Organization: 	Solitary, cloud (2–4 swarms), or plague (5–8 swarms)
-Challenge Rating: 	23
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Tiny Vermin (Swarm)
+Hit Dice:	50d8+500 (725 hp)
+Initiative:	+16
+Speed:	20 ft., climb 20 ft., fly 90 ft. (perfect)
+Armor Class:	30 (+2 size, +16 Dex, +2 natural), touch 28, flat-footed 14
+Base Attack/Grapple:	+37/—
+Attack:	Swarm (5d6)
+Full Attack:	Swarm (5d6)
+Space/Reach:	10 ft./0 ft.
+Special Attacks:	Blinding, distraction (DC 45)
+Special Qualities:	Blindsense, fast healing 15, swarm traits, vermin traits
+Saves:	Fort +37, Ref +34, Will +22
+Abilities:	Str 3, Dex 42, Con 30, Int —, Wis 23, Cha 32
+Skills:	—
+Feats:	—
+Environment:	Any
+Organization:	Solitary, cloud (2–4 swarms), or plague (5–8 swarms)
+Challenge Rating:	23
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 COMBAT
 
 Blinding (Ex): Any living creature that begins its turn with a ruin swarm in its space must make a fortitude save (DC 51) or be blinded for one round. The save DC is Dexterity-based.
@@ -667,32 +667,32 @@ A swarm is immune to any spell or effect that targets a specific number of creat
 
 A swarm rendered unconscious by means of nonlethal damage becomes disorganized and dispersed, and does not re-form until its hit points exceed its nonlethal damage.
 
-Vermin Traits: A ruin swarm is immune to all mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects). It also has darkvision (60-foot range). 
+Vermin Traits: A ruin swarm is immune to all mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects). It also has darkvision (60-foot range).
 
 TINY MONSTROUS SCORPION
 	Monstrous Scorpion, Tiny
-Size/Type: 	Tiny Vermin
-Hit Dice: 	1/2 d8+2 (4 hp)
-Initiative: 	+0
-Speed: 	20 ft. (4 squares)
-Armor Class: 	14 (+2 size, +2 natural),, touch 12, flat-footed 14
-Base Attack/Grapple: 	+0/–8
-Attack: 	Claw +2 melee (1d2–4)
-Full Attack: 	2 claws +2 melee (1d2–4) and sting –3 melee (1d2–4 plus poison)
-Space/Reach: 	2-1/2 ft./0 ft.
-Special Attacks: 	Constrict 1d2–4, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +4, Ref +0, Will +0
-Abilities: 	Str 3, Dex 10, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +0, Hide +12, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Warm deserts
-Organization: 	Colony (8–16)
-Challenge Rating: 	1/4
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Tiny Vermin
+Hit Dice:	1/2 d8+2 (4 hp)
+Initiative:	+0
+Speed:	20 ft. (4 squares)
+Armor Class:	14 (+2 size, +2 natural),, touch 12, flat-footed 14
+Base Attack/Grapple:	+0/–8
+Attack:	Claw +2 melee (1d2–4)
+Full Attack:	2 claws +2 melee (1d2–4) and sting –3 melee (1d2–4 plus poison)
+Space/Reach:	2-1/2 ft./0 ft.
+Special Attacks:	Constrict 1d2–4, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +4, Ref +0, Will +0
+Abilities:	Str 3, Dex 10, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +0, Hide +12, Spot +4
+Feats:	Weapon Finesse
+Environment:	Warm deserts
+Organization:	Colony (8–16)
+Challenge Rating:	1/4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -701,35 +701,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Tiny 	12 	1 Con
+Size	Fort DC	Damage
+Tiny	12	1 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 SMALL MONSTROUS SCORPION
 	Monstrous Scorpion, Small
-Size/Type: 	Small Vermin
-Hit Dice: 	1d8+2 (6 hp)
-Initiative: 	+0
-Speed: 	30 ft. (6 squares)
-Armor Class: 	14 (+1 size, +3 natural),, touch 11, flat-footed 14
-Base Attack/Grapple: 	+0/–4
-Attack: 	Claw +1 melee (1d3–1)
-Full Attack: 	2 claws +1 melee (1d3–1) and sting –4 melee (1d3–1 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Constrict 1d3–1, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +4, Ref +0, Will +0
-Abilities: 	Str 9, Dex 10, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +3, Hide +8, Spot +4
-Feats: 	Weapon Finesse
-Environment: 	Warm deserts
-Organization: 	Colony (2–5) or swarm (6–11)
-Challenge Rating: 	1/2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Small Vermin
+Hit Dice:	1d8+2 (6 hp)
+Initiative:	+0
+Speed:	30 ft. (6 squares)
+Armor Class:	14 (+1 size, +3 natural),, touch 11, flat-footed 14
+Base Attack/Grapple:	+0/–4
+Attack:	Claw +1 melee (1d3–1)
+Full Attack:	2 claws +1 melee (1d3–1) and sting –4 melee (1d3–1 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Constrict 1d3–1, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +4, Ref +0, Will +0
+Abilities:	Str 9, Dex 10, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +3, Hide +8, Spot +4
+Feats:	Weapon Finesse
+Environment:	Warm deserts
+Organization:	Colony (2–5) or swarm (6–11)
+Challenge Rating:	1/2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -738,35 +738,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Small 	12 	1d2 Con
+Size	Fort DC	Damage
+Small	12	1d2 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 MEDIUM MONSTROUS SCORPION
 	Monstrous Scorpion, Medium
-Size/Type: 	Medium Vermin
-Hit Dice: 	2d8+4 (13 hp)
-Initiative: 	+0
-Speed: 	40 ft. (8 squares)
-Armor Class: 	14 (+4 natural), touch 10, flat-footed 14
-Base Attack/Grapple: 	+1/+2
-Attack: 	Claw +2 melee (1d4+1)
-Full Attack: 	2 claws +2 melee (1d4+1) and sting –3 melee (1d4 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Constrict 1d4+1, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +5, Ref +0, Will +0
-Abilities: 	Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +5, Hide +4, Spot +4
-Feats: 	—
-Environment: 	Warm deserts
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	1
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	3–4 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	2d8+4 (13 hp)
+Initiative:	+0
+Speed:	40 ft. (8 squares)
+Armor Class:	14 (+4 natural), touch 10, flat-footed 14
+Base Attack/Grapple:	+1/+2
+Attack:	Claw +2 melee (1d4+1)
+Full Attack:	2 claws +2 melee (1d4+1) and sting –3 melee (1d4 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Constrict 1d4+1, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +5, Ref +0, Will +0
+Abilities:	Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +5, Hide +4, Spot +4
+Feats:	—
+Environment:	Warm deserts
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	1
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	3–4 HD (Medium)
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -775,35 +775,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Medium 	13 	1d3 Con
+Size	Fort DC	Damage
+Medium	13	1d3 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 LARGE MONSTROUS SCORPION
 	Monstrous scorpion, Large
-Size/Type: 	Large Vermin
-Hit Dice: 	5d8+10 (32 hp)
-Initiative: 	+0
-Speed: 	50 ft. (10 squares)
-Armor Class: 	16 (–1 size, +7 natural),, touch 9, flat-footed 16
-Base Attack/Grapple: 	+3/+11
-Attack: 	Claw +6 melee (1d6+4)
-Full Attack: 	2 claws +6 melee (1d6+4) and sting +1 melee (1d6+2 plus poison)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Constrict 1d6+4, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +6, Ref +1, Will +1
-Abilities: 	Str 19, Dex 10, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +8, Hide +0, Spot +4
-Feats: 	—
-Environment: 	Warm deserts
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	3
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	6–9 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	5d8+10 (32 hp)
+Initiative:	+0
+Speed:	50 ft. (10 squares)
+Armor Class:	16 (–1 size, +7 natural),, touch 9, flat-footed 16
+Base Attack/Grapple:	+3/+11
+Attack:	Claw +6 melee (1d6+4)
+Full Attack:	2 claws +6 melee (1d6+4) and sting +1 melee (1d6+2 plus poison)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Constrict 1d6+4, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +6, Ref +1, Will +1
+Abilities:	Str 19, Dex 10, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +8, Hide +0, Spot +4
+Feats:	—
+Environment:	Warm deserts
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	3
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	6–9 HD (Large)
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -812,35 +812,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Large 	14 	1d4 Con
+Size	Fort DC	Damage
+Large	14	1d4 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 HUGE MONSTROUS SCORPION
 	Monstrous Scorpion, Huge
-Size/Type: 	Huge Vermin
-Hit Dice: 	10d8+30 (75 hp)
-Initiative: 	+0
-Speed: 	50 ft. (10 squares)
-Armor Class: 	20 (–2 size, +12 natural),, touch 8, flat-footed 20
-Base Attack/Grapple: 	+7/+21
-Attack: 	Claw +11 melee (1d8+6)
-Full Attack: 	2 claws +11 melee (1d8+6) and sting +6 melee (2d4+3 plus poison)
-Space/Reach: 	15 ft./10 ft.
-Special Attacks: 	Constrict 1d8+6, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +10, Ref +3, Will +3
-Abilities: 	Str 23, Dex 10, Con 16, Int —, Wis 10, Cha 2
-Skills: 	Climb +10, Hide –4, Spot +4
-Feats: 	—
-Environment: 	Warm deserts
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	7
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	11–19 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Huge Vermin
+Hit Dice:	10d8+30 (75 hp)
+Initiative:	+0
+Speed:	50 ft. (10 squares)
+Armor Class:	20 (–2 size, +12 natural),, touch 8, flat-footed 20
+Base Attack/Grapple:	+7/+21
+Attack:	Claw +11 melee (1d8+6)
+Full Attack:	2 claws +11 melee (1d8+6) and sting +6 melee (2d4+3 plus poison)
+Space/Reach:	15 ft./10 ft.
+Special Attacks:	Constrict 1d8+6, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +10, Ref +3, Will +3
+Abilities:	Str 23, Dex 10, Con 16, Int —, Wis 10, Cha 2
+Skills:	Climb +10, Hide –4, Spot +4
+Feats:	—
+Environment:	Warm deserts
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	7
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	11–19 HD (Huge)
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -849,35 +849,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Huge 	18 	1d6 Con
+Size	Fort DC	Damage
+Huge	18	1d6 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 GARGANTUAN MONSTROUS SCORPION
 	Monstrous Scorpion, Gargantuan
-Size/Type: 	Gargantuan Vermin
-Hit Dice: 	20d8+60 (150 hp)
-Initiative: 	+0
-Speed: 	50 ft. (10 squares)
-Armor Class: 	24 (–4 size, +18 natural),, touch 6, flat-footed 24
-Base Attack/Grapple: 	+15/+37
-Attack: 	Claw +21 melee (2d6+10)
-Full Attack: 	2 claws +21 melee (2d6+10) and sting +16 melee (2d6+5 plus poison)
-Space/Reach: 	20 ft./15 ft.
-Special Attacks: 	Constrict 2d6+10, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +15, Ref +6, Will +6
-Abilities: 	Str 31, Dex 10, Con 16, Int —, Wis 10, Cha 2
-Skills: 	Climb +14, Hide –8, Spot +4
-Feats: 	—
-Environment: 	Warm deserts
-Organization: 	Solitary
-Challenge Rating: 	10
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always Neutral
-Advancement: 	21–39 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Gargantuan Vermin
+Hit Dice:	20d8+60 (150 hp)
+Initiative:	+0
+Speed:	50 ft. (10 squares)
+Armor Class:	24 (–4 size, +18 natural),, touch 6, flat-footed 24
+Base Attack/Grapple:	+15/+37
+Attack:	Claw +21 melee (2d6+10)
+Full Attack:	2 claws +21 melee (2d6+10) and sting +16 melee (2d6+5 plus poison)
+Space/Reach:	20 ft./15 ft.
+Special Attacks:	Constrict 2d6+10, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +15, Ref +6, Will +6
+Abilities:	Str 31, Dex 10, Con 16, Int —, Wis 10, Cha 2
+Skills:	Climb +14, Hide –8, Spot +4
+Feats:	—
+Environment:	Warm deserts
+Organization:	Solitary
+Challenge Rating:	10
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always Neutral
+Advancement:	21–39 HD (Gargantuan)
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -886,35 +886,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Gargantuan 	23 	1d8 Con
+Size	Fort DC	Damage
+Gargantuan	23	1d8 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 COLOSSAL MONSTROUS SCORPION
 	Monstrous Scorpion, Colossal
-Size/Type: 	Colossal Vermin
-Hit Dice: 	40d8+120 (300 hp)
-Initiative: 	–1
-Speed: 	50 ft. (10 squares)
-Armor Class: 	26 (–8 size, –1 Dex, +25 natural), touch 1, flat-footed 26
-Base Attack/Grapple: 	+30/+58
-Attack: 	Claw +34 melee (2d8+12)
-Full Attack: 	2 claws +34 melee (2d8+12) and sting +29 melee (2d8+6 plus poison)
-Space/Reach: 	40 ft./30 ft.
-Special Attacks: 	Constrict 2d8+12, improved grab, poison
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +25, Ref +12, Will +13
-Abilities: 	Str 35, Dex 8, Con 16, Int —, Wis 10, Cha 2
-Skills: 	Climb +16, Hide –12, Spot +4
-Feats: 	—
-Environment: 	Warm deserts
-Organization: 	Solitary
-Challenge Rating: 	12
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	41–60 HD (Colossal)
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	40d8+120 (300 hp)
+Initiative:	–1
+Speed:	50 ft. (10 squares)
+Armor Class:	26 (–8 size, –1 Dex, +25 natural), touch 1, flat-footed 26
+Base Attack/Grapple:	+30/+58
+Attack:	Claw +34 melee (2d8+12)
+Full Attack:	2 claws +34 melee (2d8+12) and sting +29 melee (2d8+6 plus poison)
+Space/Reach:	40 ft./30 ft.
+Special Attacks:	Constrict 2d8+12, improved grab, poison
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +25, Ref +12, Will +13
+Abilities:	Str 35, Dex 8, Con 16, Int —, Wis 10, Cha 2
+Skills:	Climb +16, Hide –12, Spot +4
+Feats:	—
+Environment:	Warm deserts
+Organization:	Solitary
+Challenge Rating:	12
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	41–60 HD (Colossal)
+Level Adjustment:	—
 
 Monstrous scorpions are likely to attack any creature that approaches, and they usually charge when attacking prey.
 
@@ -923,35 +923,35 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
 Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Colossal 	33 	1d10 Con
+Size	Fort DC	Damage
+Colossal	33	1d10 Con
 
-Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: A monstrous scorpion has a +4 racial bonus on Climb, Hide, and Spot checks.
 
 DEVASTATION SCORPION
 	Devastation Scorpion
-Size/Type: 	Colossal Vermin
-Hit Dice: 	128d8+1,408 (1,984 hp)
-Initiative: 	+12 (Dex)
-Speed: 	100 ft.
-Armor Class: 	60 (–8 size, +12 Dex, +46 natural), touch 14, flat-footed 48
-Base Attack/Grapple: 	+96/+126
-Attack: 	Claw +102 (10d10+14) melee
-Full Attack: 	2 Claws +102 (10d10+14) melee and Sting +97 (8d10+7 plus poison) melee
-Space/Reach: 	50 ft./40 ft.
-Special Attacks: 	Improved grab, squeeze, poison
-Special Qualities: 	Vermin Traits, Darkvision 300 ft., SR 50, DR 15/–
-Saves: 	Fort +77, Ref +54, Will +42
-Abilities: 	Str 38, Dex 35, Con 32, Int –, Wis 10, Cha 2
-Skills: 	Climb +22, Hide +4, Jump +42, Spot +8
-Feats: 	—
-Environment: 	Any land
-Organization: 	Solitary or cluster (2–5)
-Challenge Rating: 	42
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	128d8+1,408 (1,984 hp)
+Initiative:	+12 (Dex)
+Speed:	100 ft.
+Armor Class:	60 (–8 size, +12 Dex, +46 natural)
+Base Attack/Grapple:	+96/+126
+Attack:	Claw +102 (10d10+14) melee
+Full Attack:	2 Claws +102 (10d10+14) melee and Sting +97 (8d10+7 plus poison) melee
+Space/Reach:	50 ft./40 ft.
+Special Attacks:	Improved grab, squeeze, poison
+Special Qualities:	Darkvision 300 ft., SR 50, DR 15/–
+Saves:	Fort +77, Ref +54, Will +42
+Abilities:	Str 38, Dex 35, Con 32, Int –, Wis 10, Cha 2
+Skills:	Climb +22, Hide +4, Jump +42, Spot +8
+Feats:	—
+Environment:	Any land
+Organization:	Solitary or cluster (2–5)
+Challenge Rating:	42
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 
 Vermin Traits: Immune to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
 
@@ -961,31 +961,31 @@ Squeeze (Ex): A devastation scorpion that gets a hold on a Gargantuan or smaller
 
 Poison (Ex): Sting, Fortitude save (DC 95); initial and secondary damage 2d12 temporary Str.
 
-Skills: Devastation scorpions receive a +4 racial bonus on Climb, Hide, and Spot checks. 
+Skills: Devastation scorpions receive a +4 racial bonus on Climb, Hide, and Spot checks.
 
 SPIDER SWARM
-Size/Type: 	Diminutive Vermin (Swarm)
-Hit Dice: 	2d8 (9 hp)
-Initiative: 	+3
-Speed: 	20 ft. (4 squares), climb 20 ft.
-Armor Class: 	17 (+4 size, +3 Dex), touch 17, flat-footed 14
-Base Attack/Grapple: 	+1/—
-Attack: 	Swarm (1d6 plus poison)
-Full Attack: 	Swarm (1d6 plus poison)
-Space/Reach: 	10 ft./0 ft.
-Special Attacks: 	Distraction, poison
-Special Qualities: 	Darkvision 60 ft., immune to weapon damage, swarm traits, tremorsense 30 ft., vermin traits
-Saves: 	Fort +3, Ref +3, Will +0
-Abilities: 	Str 1, Dex 17, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Listen +4, Spot +4
-Feats: 	—
-Environment: 	Warm forests
-Organization: 	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
-Challenge Rating: 	1
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Diminutive Vermin (Swarm)
+Hit Dice:	2d8 (9 hp)
+Initiative:	+3
+Speed:	20 ft. (4 squares), climb 20 ft.
+Armor Class:	17 (+4 size, +3 Dex), touch 17, flat-footed 14
+Base Attack/Grapple:	+1/—
+Attack:	Swarm (1d6 plus poison)
+Full Attack:	Swarm (1d6 plus poison)
+Space/Reach:	10 ft./0 ft.
+Special Attacks:	Distraction, poison
+Special Qualities:	Darkvision 60 ft., immune to weapon damage, swarm traits, tremorsense 30 ft., vermin traits
+Saves:	Fort +3, Ref +3, Will +0
+Abilities:	Str 1, Dex 17, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Listen +4, Spot +4
+Feats:	—
+Environment:	Warm forests
+Organization:	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
+Challenge Rating:	1
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 COMBAT
 
 A spider swarm seeks to surround and attack any living prey it encounters. A swarm deals 1d6 points of damage to any creature whose space it occupies at the end of its move.
@@ -994,347 +994,347 @@ Distraction (Ex): Any living creature that begins its turn with a spider swarm i
 
 Poison (Ex): Injury, Fortitude DC 11, initial and secondary damage 1d3 Str. The save DC is Constitution-based.
 
-Skills: A spider swarm has a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. It uses its Dexterity modifier instead of its Strength modifier for Climb checks. It can always choose to take 10 on a Climb check, even if rushed or threatened. 
+Skills: A spider swarm has a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. It uses its Dexterity modifier instead of its Strength modifier for Climb checks. It can always choose to take 10 on a Climb check, even if rushed or threatened.
 
 TINY MONSTROUS SPIDER
 	Monstrous Spider, Tiny
-Size/Type: 	Tiny Vermin
-Hit Dice: 	1/2 d8 (2 hp)
-Initiative: 	+3
-Speed: 	20 ft. (4 squares), climb 10 ft.
-Armor Class: 	15 (+2 size, +3 Dex),, touch 15, flat-footed 12
-Base Attack/Grapple: 	+0/–12
-Attack: 	Bite +5 melee (1d3–4 plus poison)
-Full Attack: 	Bite +5 melee (1d3–4 plus poison)
-Space/Reach: 	2-1/2 ft./0 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +2, Ref +3, Will +0
-Abilities: 	Str 3, Dex 17, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Hide +15*, Jump –4*, Spot +4*
-Feats: 	Weapon Finesse
-Environment: 	Temperate forests
-Organization: 	Colony (8–16)
-Challenge Rating: 	1/4
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Tiny Vermin
+Hit Dice:	1/2 d8 (2 hp)
+Initiative:	+3
+Speed:	20 ft. (4 squares), climb 10 ft.
+Armor Class:	15 (+2 size, +3 Dex),, touch 15, flat-footed 12
+Base Attack/Grapple:	+0/–12
+Attack:	Bite +5 melee (1d3–4 plus poison)
+Full Attack:	Bite +5 melee (1d3–4 plus poison)
+Space/Reach:	2-1/2 ft./0 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +2, Ref +3, Will +0
+Abilities:	Str 3, Dex 17, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Hide +15*, Jump –4*, Spot +4*
+Feats:	Weapon Finesse
+Environment:	Temperate forests
+Organization:	Colony (8–16)
+Challenge Rating:	1/4
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Tiny 	10 	1d2 Str
+Size	Fort DC	Damage
+Tiny	10	1d2 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Tiny 	10 	14 	2
+Size	Escape Artist DC	Break DC	Hit Points
+Tiny	10	14	2
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 SMALL MONSTROUS SPIDER
 	Monstrous Spider, Small
-Size/Type: 	Small Vermin
-Hit Dice: 	1d8 (4 hp)
-Initiative: 	+3
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	14 (+1 size, +3 Dex),, touch 14, flat-footed 11
-Base Attack/Grapple: 	+0/–6
-Attack: 	Bite +4 melee (1d4–2 plus poison)
-Full Attack: 	Bite +4 melee (1d4–2 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +2, Ref +3, Will +0
-Abilities: 	Str 7, Dex 17, Con 10, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Hide +11*, Jump –2*, Spot +4*
-Feats: 	Weapon Finesse
-Environment: 	Temperate forests
-Organization: 	Colony (2–5) or swarm (6–11)
-Challenge Rating: 	1/2
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	—
-Level Adjustment: 	—
+Size/Type:	Small Vermin
+Hit Dice:	1d8 (4 hp)
+Initiative:	+3
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	14 (+1 size, +3 Dex),, touch 14, flat-footed 11
+Base Attack/Grapple:	+0/–6
+Attack:	Bite +4 melee (1d4–2 plus poison)
+Full Attack:	Bite +4 melee (1d4–2 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +2, Ref +3, Will +0
+Abilities:	Str 7, Dex 17, Con 10, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Hide +11*, Jump –2*, Spot +4*
+Feats:	Weapon Finesse
+Environment:	Temperate forests
+Organization:	Colony (2–5) or swarm (6–11)
+Challenge Rating:	1/2
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	—
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Small 	10 	1d3 Str
+Size	Fort DC	Damage
+Small	10	1d3 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Small 	10 	14 	4
+Size	Escape Artist DC	Break DC	Hit Points
+Small	10	14	4
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 MEDIUM MONSTROUS SPIDER
 	Monstrous Spider, Medium
-Size/Type: 	Medium Vermin
-Hit Dice: 	2d8+2 (11 hp)
-Initiative: 	+3
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	14 (+3 Dex, +1 natural),, touch 13, flat-footed 11
-Base Attack/Grapple: 	+1/+1
-Attack: 	Bite +4 melee (1d6 plus poison)
-Full Attack: 	Bite +4 melee (1d6 plus poison)
-Space/Reach: 	5 ft./5 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +4, Ref +3, Will +0
-Abilities: 	Str 11, Dex 17, Con 12, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Hide +7*, Jump +0*, Spot +4*
-Feats: 	Weapon Finesse
-Environment: 	Temperate forests
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	1
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	3 HD (Medium)
-Level Adjustment: 	—
+Size/Type:	Medium Vermin
+Hit Dice:	2d8+2 (11 hp)
+Initiative:	+3
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	14 (+3 Dex, +1 natural),, touch 13, flat-footed 11
+Base Attack/Grapple:	+1/+1
+Attack:	Bite +4 melee (1d6 plus poison)
+Full Attack:	Bite +4 melee (1d6 plus poison)
+Space/Reach:	5 ft./5 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +4, Ref +3, Will +0
+Abilities:	Str 11, Dex 17, Con 12, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Hide +7*, Jump +0*, Spot +4*
+Feats:	Weapon Finesse
+Environment:	Temperate forests
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	1
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	3 HD (Medium)
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Medium 	12 	1d4 Str
+Size	Fort DC	Damage
+Medium	12	1d4 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Medium 	12 	16 	6
+Size	Escape Artist DC	Break DC	Hit Points
+Medium	12	16	6
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 LARGE MONSTROUS SPIDER
 	Monstrous Spider, Large
-Size/Type: 	Large Vermin
-Hit Dice: 	4d8+4 (22 hp)
-Initiative: 	+3
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	14 (–1 size, +3 Dex, +2 natural),, touch 12, flat-footed 11
-Base Attack/Grapple: 	+3/+9
-Attack: 	Bite +4 melee (1d8+3 plus poison)
-Full Attack: 	Bite +4 melee (1d8+3 plus poison)
-Space/Reach: 	10 ft./5 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +5, Ref +4, Will +1
-Abilities: 	Str 15, Dex 17, Con 12, Int —, Wis 10, Cha 2
-Skills: 	Climb +11, Hide +3*, Jump +2*, Spot +4*
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	2
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	5–7 HD (Large)
-Level Adjustment: 	—
+Size/Type:	Large Vermin
+Hit Dice:	4d8+4 (22 hp)
+Initiative:	+3
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	14 (–1 size, +3 Dex, +2 natural),, touch 12, flat-footed 11
+Base Attack/Grapple:	+3/+9
+Attack:	Bite +4 melee (1d8+3 plus poison)
+Full Attack:	Bite +4 melee (1d8+3 plus poison)
+Space/Reach:	10 ft./5 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +5, Ref +4, Will +1
+Abilities:	Str 15, Dex 17, Con 12, Int —, Wis 10, Cha 2
+Skills:	Climb +11, Hide +3*, Jump +2*, Spot +4*
+Feats:	—
+Environment:	Temperate forests
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	2
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	5–7 HD (Large)
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Large 	13 	1d6 Str
+Size	Fort DC	Damage
+Large	13	1d6 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Large 	13 	17 	12
+Size	Escape Artist DC	Break DC	Hit Points
+Large	13	17	12
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 HUGE MONSTROUS SPIDER
 	Monstrous Spider, Huge
-Size/Type: 	Huge Vermin
-Hit Dice: 	8d8+16 (52 hp)
-Initiative: 	+3
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	16 (–2 size, +3 Dex, +5 natural),, touch 11, flat-footed 13
-Base Attack/Grapple: 	+6/+18
-Attack: 	Bite +9 melee (2d6+6 plus poison)
-Full Attack: 	Bite +9 melee (2d6+6 plus poison)
-Space/Reach: 	15 ft./10 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +8, Ref +5, Will +2
-Abilities: 	Str 19, Dex 17, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +12, Hide –1*, Jump +4*, Spot +4*
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Solitary or colony (2–5)
-Challenge Rating: 	5
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	9–15 HD (Huge)
-Level Adjustment: 	—
+Size/Type:	Huge Vermin
+Hit Dice:	8d8+16 (52 hp)
+Initiative:	+3
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	16 (–2 size, +3 Dex, +5 natural),, touch 11, flat-footed 13
+Base Attack/Grapple:	+6/+18
+Attack:	Bite +9 melee (2d6+6 plus poison)
+Full Attack:	Bite +9 melee (2d6+6 plus poison)
+Space/Reach:	15 ft./10 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +8, Ref +5, Will +2
+Abilities:	Str 19, Dex 17, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +12, Hide –1*, Jump +4*, Spot +4*
+Feats:	—
+Environment:	Temperate forests
+Organization:	Solitary or colony (2–5)
+Challenge Rating:	5
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	9–15 HD (Huge)
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Huge 	16 	1d8 Str
+Size	Fort DC	Damage
+Huge	16	1d8 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Huge 	16 	20 	14
+Size	Escape Artist DC	Break DC	Hit Points
+Huge	16	20	14
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 GARGANTUAN MONSTROUS SPIDER
 	Monstrous Spider, Gargantuan
-Size/Type: 	Gargantuan Vermin
-Hit Dice: 	16d8+32 (104 hp)
-Initiative: 	+3
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	19 (–4 size, +3 Dex, +10 natural),, touch 9, flat-footed 16
-Base Attack/Grapple: 	+12/+31
-Attack: 	Bite +15 melee (2d8+10 plus poison)
-Full Attack: 	Bite +15 melee (2d8+10 plus poison)
-Space/Reach: 	20 ft./15 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +12, Ref +8, Will +5
-Abilities: 	Str 25, Dex 17, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +14, Hide –5*, Jump +7*, Spot +4*
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Solitary
-Challenge Rating: 	8
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	17–31 HD (Gargantuan)
-Level Adjustment: 	—
+Size/Type:	Gargantuan Vermin
+Hit Dice:	16d8+32 (104 hp)
+Initiative:	+3
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	19 (–4 size, +3 Dex, +10 natural),, touch 9, flat-footed 16
+Base Attack/Grapple:	+12/+31
+Attack:	Bite +15 melee (2d8+10 plus poison)
+Full Attack:	Bite +15 melee (2d8+10 plus poison)
+Space/Reach:	20 ft./15 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +12, Ref +8, Will +5
+Abilities:	Str 25, Dex 17, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +14, Hide –5*, Jump +7*, Spot +4*
+Feats:	—
+Environment:	Temperate forests
+Organization:	Solitary
+Challenge Rating:	8
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	17–31 HD (Gargantuan)
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Gargantuan 	20 	2d6 Str
+Size	Fort DC	Damage
+Gargantuan	20	2d6 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Gargantuan 	20 	24 	16
+Size	Escape Artist DC	Break DC	Hit Points
+Gargantuan	20	24	16
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 COLOSSAL MONSTROUS SPIDER
 	Monstrous Spider, Colossal
-Size/Type: 	Colossal Vermin
-Hit Dice: 	32d8+64 (208 hp)
-Initiative: 	+2
-Speed: 	30 ft. (6 squares), climb 20 ft.
-Armor Class: 	22 (–8 size, +2 Dex, +18 natural),, touch 4, flat-footed 20
-Base Attack/Grapple: 	+24/+50
-Attack: 	Bite +26 melee (4d6+15 plus poison)
-Full Attack: 	Bite +26 melee (4d6+15 plus poison)
-Space/Reach: 	40 ft./30 ft.
-Special Attacks: 	Poison, web
-Special Qualities: 	Darkvision 60 ft., tremorsense 60 ft., vermin traits
-Saves: 	Fort +20, Ref +12, Will +10
-Abilities: 	Str 31, Dex 15, Con 14, Int —, Wis 10, Cha 2
-Skills: 	Climb +16, Hide –10*, Jump +10*, Spot +7*
-Feats: 	—
-Environment: 	Temperate forests
-Organization: 	Solitary
-Challenge Rating: 	11
-Treasure: 	1/10 coins; 50% goods; 50% items
-Alignment: 	Always neutral
-Advancement: 	33–60 HD (Colossal)
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	32d8+64 (208 hp)
+Initiative:	+2
+Speed:	30 ft. (6 squares), climb 20 ft.
+Armor Class:	22 (–8 size, +2 Dex, +18 natural),, touch 4, flat-footed 20
+Base Attack/Grapple:	+24/+50
+Attack:	Bite +26 melee (4d6+15 plus poison)
+Full Attack:	Bite +26 melee (4d6+15 plus poison)
+Space/Reach:	40 ft./30 ft.
+Special Attacks:	Poison, web
+Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
+Saves:	Fort +20, Ref +12, Will +10
+Abilities:	Str 31, Dex 15, Con 14, Int —, Wis 10, Cha 2
+Skills:	Climb +16, Hide –10*, Jump +10*, Spot +7*
+Feats:	—
+Environment:	Temperate forests
+Organization:	Solitary
+Challenge Rating:	11
+Treasure:	1/10 coins; 50% goods; 50% items
+Alignment:	Always neutral
+Advancement:	33–60 HD (Colossal)
+Level Adjustment:	—
 
 All monstrous spiders are aggressive predators that use their poisonous bites to subdue or kill prey.
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
 Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
-Size 	Fort DC 	Damage
-Colossal 	28 	2d8 Str
+Size	Fort DC	Damage
+Colossal	28	2d8 Str
 
 Web (Ex): Both types of monstrous spiders often wait in their webs or in trees, then lower themselves silently on silk strands and leap onto prey passing beneath. A single strand is strong enough to support the spider and one creature of the same size. Web-spinners can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets up to one size category larger than the spider. An entangled creature can escape with a successful Escape Artist check or burst it with a Strength check. Both are standard actions whose DCs are given in the table below. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus.
 
 Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, depending on the size of the spider. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web; otherwise they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has the hit points given on the table, and sheet webs have damage reduction 5/—.
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
-Size 	Escape Artist DC 	Break DC 	Hit Points
-Colossal 	28 	32 	18
+Size	Escape Artist DC	Break DC	Hit Points
+Colossal	28	32	18
 
 Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
 
-Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs. 
+Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
 DEVASTATION SPIDER
 	Devastation Spider
-Size/Type: 	Colossal Vermin
-Hit Dice: 	128d8+1,280 (1,856 hp)
-Initiative: 	+14 (Dex)
-Speed: 	60 ft., climb 40 ft. (80 ft., climb 40 ft.)
-Armor Class: 	58 (–8 size, +14 Dex, +42 natural), touch 16, flat-footed 44
-Base Attack/Grapple: 	+96/+125
-Attack: 	Bite +101 (18d10+19 plus poison) melee
-Full Attack: 	Bite +101 (18d10+19 plus poison) melee
-Space/Reach: 	50 ft./40 ft.
-Special Attacks: 	Poison
-Special Qualities: 	Vermin Traits, Darkvision 300 ft., SR 50, DR 10/–
-Saves: 	Fort +76, Ref +56, Will +42
-Abilities: 	Str 37, Dex 39, Con 30, Int –, Wis 10, Cha 2
-Skills: 	Climb +21, Hide +2 (-2), Jump +25 (+39), Move Silently +14, Spot +8 (+12)
-Feats: 	—
-Environment: 	Any land
-Organization: 	Solitary or cluster (2–5)
-Challenge Rating: 	41
-Treasure: 	None
-Alignment: 	Always neutral
-Advancement: 	None
-Level Adjustment: 	—
+Size/Type:	Colossal Vermin
+Hit Dice:	128d8+1,280 (1,856 hp)
+Initiative:	+14 (Dex)
+Speed:	60 ft., climb 40 ft. (80 ft., climb 40 ft.)
+Armor Class:	58 (–8 size, +14 Dex, +42 natural)
+Base Attack/Grapple:	+96/+125
+Attack:	Bite +101 (18d10+19 plus poison) melee
+Full Attack:	Bite +101 (18d10+19 plus poison) melee
+Space/Reach:	50 ft./40 ft.
+Special Attacks:	Poison
+Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
+Saves:	Fort +76, Ref +56, Will +42
+Abilities:	Str 37, Dex 39, Con 30, Int –, Wis 10, Cha 2
+Skills:	Climb +21, Hide +2 (-2), Jump +25 (+39), Move Silently +14, Spot +8 (+12)
+Feats:	—
+Environment:	Any land
+Organization:	Solitary or cluster (2–5)
+Challenge Rating:	41
+Treasure:	None
+Alignment:	Always neutral
+Advancement:	None
+Level Adjustment:	—
 
 Vermin Traits: Immune to mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
 
@@ -1342,4 +1342,4 @@ Poison (Ex): Bite, Fortitude save (DC 94); initial and secondary damage 2d12 tem
 
 Web (Ex): A single web strand is strong enough to support the spider and one creature of Gargantuan size. Web-spinning devastation spiders can cast a web eight times per day. This is similar to an attack with a net but has a maximum range of 150 feet, with a range increment of 30 feet, and is effective against targets of up to Gargantuan size. The web anchors the target in place, allowing no movement. An entangled creature can escape with a successful Escape Artist check (DC 38) or burst it with a Strength check (DC 44). Both are standard actions. Web-spinning spiders often create sheets of sticky webbing about 1,000 feet square. They usually position these sheets to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed at a Spot check (DC 20) to notice a web; otherwise, they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing gain a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot section has 24 hit points, and sheet webs have damage reduction 20/fire. A devastation spider can move across its own sheet web at its climb speed and can determine the exact location of any creature caught in the web.
 
-Skills: Web-spinning devastation spiders receive a +4 racial bonus on Hide and Spot checks. Hunting spiders receive a +6 racial bonus on Jump checks and a +8 racial bonus on Spot checks (using the modifiers given in parentheses). *All devastation spiders gain a +8 competence bonus on Hide and Move Silently checks when using their webs. 
+Skills: Web-spinning devastation spiders receive a +4 racial bonus on Hide and Spot checks. Hunting spiders receive a +6 racial bonus on Jump checks and a +8 racial bonus on Spot checks (using the modifiers given in parentheses). *All devastation spiders gain a +8 competence bonus on Hide and Move Silently checks when using their webs.

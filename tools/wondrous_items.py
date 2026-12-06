@@ -362,7 +362,9 @@ def link_wondrous(catalogue, items, lines, source, slug):
                     dict(compartmentId='javelin', shape='javelin', contentsCountLimit=18),
                     dict(compartmentId='bow', shape='bow', contentsCountLimit=6)],
                 contentsCountTowardCarriedWeight=False,
-                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
+                retrieval=dict(comparableTo='a regular quiver or scabbard'),
+                source=source(PROSE, line=headings[section][0]), resolution='supported-workflow')
+            item['resolution'] = 'supported-workflow'
         elif section == 'robe-of-useful-items':
             # The twelve standard patches map to exact catalog items where one
             # exists; the robe's special mirror and every rolled extra patch
@@ -456,7 +458,12 @@ def link_wondrous(catalogue, items, lines, source, slug):
                     dict(compartmentId='pouch-right', contentsWeightLimitLb=20, contentsVolumeLimitCuFt=2),
                     dict(compartmentId='main', contentsWeightLimitLb=80, contentsVolumeLimitCuFt=8)],
                 contentsCountTowardCarriedWeight=False,
-                source=source(PROSE, line=headings[section][0]), resolution='reference-only')
+                retrieval=dict(action='move', alwaysOnTop=True, provokesAttackOfOpportunity=False,
+                               text='Retrieving any specific item from a haversack is a move '
+                                    'action, but it does not provoke the attacks of '
+                                    'opportunity that retrieving a stored item usually does'),
+                source=source(PROSE, line=headings[section][0]), resolution='supported-workflow')
+            item['resolution'] = 'supported-workflow'
         elif section == 'bracers-of-armor':
             grant('ac', amount, 'armor', 'arms')
             item['itemGrants'][0]['modifier']['appliesAgainstIncorporeal'] = True
@@ -634,6 +641,1087 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 raise ValueError('Review Talisman maintenance cadence')
         elif section == 'bag-of-holding':
             i, weight, limit, volume = bags[key.removeprefix('bag-of-holding-')]
-            item.update(weightLb=weight, containerProfile=dict(contentsWeightLimitLb=limit,
-                        contentsVolumeLimitCuFt=volume, contentsCountTowardCarriedWeight=False,
-                        source=source(PROSE, line=i), resolution='reference-only'))
+            item.update(weightLb=weight, containerProfile=dict(
+                contentsWeightLimitLb=limit, contentsVolumeLimitCuFt=volume,
+                contentsCountTowardCarriedWeight=False,
+                retrieval=dict(action='move', ordinaryBackpackComparable='gear:backpack-empty',
+                               fullRoundWhenContentWeightExceedsComparable=True,
+                               text='Retrieving a specific item from a bag of holding is a '
+                                    'move action—unless the bag contains more than an '
+                                    'ordinary backpack would hold, in which case retrieving '
+                                    'a specific item is a full-round action'),
+                livingCreatures=dict(surviveMinutes=10, then='suffocate'),
+                overloadRupture=dict(
+                    statement='If the bag is overloaded, or if sharp objects pierce it '
+                              '(from inside or outside), the bag ruptures and is ruined. '
+                              'All contents are lost forever',
+                    engineBehavior='the engine refuses placements over the stated limit; '
+                                   'piercing and overload stay caller-adjudicated'),
+                turnInsideOut=dict(contents='spill out, unharmed', unusableUntilPutRight=True),
+                rupture=dict(pairedItemId='magic:wondrous:portable-hole',
+                             whenPairedItemPlacedWithin=dict(
+                                 effect='gate', radiusFt=10,
+                                 text='The hole, the bag, and any creatures within a 10-foot '
+                                      'radius are drawn there, destroying the portable hole '
+                                      'and bag of holding in the process'),
+                             whenPlacedWithinPairedItem=dict(
+                                 effect='rift',
+                                 text='Bag and hole alike are sucked into the void and '
+                                      'forever lost')),
+                source=source(PROSE, line=i), resolution='supported-workflow'))
+            item['resolution'] = 'supported-workflow'
+
+
+def link_wondrous_powers(items, lines, source):
+    """Type the wondrous powers the engine vocabulary supports (audit gap 5).
+
+    Second slice over the 171-item adjudication tail: twelve items whose
+    prose maps onto the timed-power transaction, command-word payloads, or
+    immunity grants. Items without a transcribed activation cadence or
+    duration cap (hat of disguise, wings of flying) and mount equipment
+    without a hooves slot (horseshoes of speed/zephyr) stay reference-only
+    with the reason recorded; UNTYPED-ENTRIES.md remains the adjudication
+    list. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=4):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=4):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        return item, line
+
+    def power(power_id, action, *, daily=None, **payload):
+        return dict(id=power_id, action=action, dailyLimit=daily,
+                    activation='command-word', payload=payload)
+
+    # At-will command: boots of levitation — on command, levitate as the
+    # spell; the per-activation cap is the spell's duration cap at CL 3rd
+    # (3 minutes).
+    item, line = typed('magic:wondrous:boots-of-levitation', 'Boots of Levitation',
+                       'On command, these leather boots allow the wearer to levitate as if '
+                       'she had cast levitate on herself', 'CL 3rd')
+    item['allowedSlotIds'] = ['feet']
+    item['timedPower'] = dict(spellId='levitate', atWill=True, unit='minute',
+                              maxDurationPerUse=3, source=source(file, line=line))
+
+    # Pooled daily budget: slippers of spider climbing — spider climb
+    # equivalence for 10 minutes per day, split as the wearer chooses.
+    item, line = typed('magic:wondrous:slippers-of-spider-climbing',
+                       'Slippers of Spider Climbing',
+                       'enable movement on vertical surfaces or even upside down along '
+                       'ceilings, leaving the wearer’s hands free', 'Her speed is 20 feet',
+                       'Severely slippery surfaces', 'The slippers can be used for 10 '
+                       'minutes per day, split up as the wearer chooses', 'CL 4th')
+    item['allowedSlotIds'] = ['feet']
+    item['timedPower'] = dict(spellId='spider-climb', action='free',
+                              budget=dict(unit='minute', amount=10, per='day'),
+                              consecutiveRequired=False,
+                              slipperySurfacesDefeat=True,
+                              source=source(file, line=line))
+
+    # Daily command powers with instantaneous world effects: the activation
+    # transaction records the use and the caller resolves the travel/blast
+    # through the typed travel and damage paths (the thunderclap precedent).
+    item, line = typed('magic:wondrous:cape-of-the-mountebank', 'Cape of the Mountebank',
+                       'allows the wearer to use the magic of the dimension door spell once '
+                       'per day', 'he leaves behind a cloud of smoke', 'CL 9th')
+    item['allowedSlotIds'] = ['shoulders']
+    item['commandWordPowers'] = [power(
+        'dimension-door', 'standard', daily=1, comparableTo='dimension-door',
+        smokeCloud=True, travelResolution='caller-adjudicated')]
+
+    item, line = typed('magic:wondrous:boots-of-teleportation', 'Boots of Teleportation',
+                       'may teleport three times per day, exactly as if he had cast the '
+                       'spell of the same name', 'CL 9th')
+    item['allowedSlotIds'] = ['feet']
+    item['commandWordPowers'] = [power(
+        'teleport', 'standard', daily=3, comparableTo='teleport',
+        travelResolution='caller-adjudicated')]
+
+    item, line = typed('magic:wondrous:helm-of-teleportation', 'Helm of Teleportation',
+                       'may teleport three times per day, exactly as if he had cast the '
+                       'spell of the same name', 'CL 9th')
+    item['allowedSlotIds'] = ['head']
+    item['commandWordPowers'] = [power(
+        'teleport', 'standard', daily=3, comparableTo='teleport',
+        travelResolution='caller-adjudicated')]
+
+    # Amulet of the planes: no use cap; the DC 15 Intelligence check is the
+    # activation gate and the failure table rides the payload.
+    item, line = typed('magic:wondrous:amulet-of-the-planes', 'Amulet of the Planes',
+                       'The amulet allows its wearer to utilize plane shift',
+                       'The user must make a DC 15 Intelligence check',
+                       'the amulet transports her and all those traveling with her to a '
+                       'random location on that plane (01–60 on d%) or to a random plane '
+                       '(61–100)', 'CL 15th', span=6)
+    item['allowedSlotIds'] = ['throat']
+    item['commandWordPowers'] = [power(
+        'plane-shift', 'standard', comparableTo='plane-shift',
+        activationCheck=dict(ability='int', dc=15),
+        onFailure=dict(roll='d%', randomLocationOnIntendedPlane='01–60',
+                       randomPlane='61–100'),
+        travelResolution='caller-adjudicated')]
+
+    # Lantern of revealing: while lit (a toggle), the area reveals
+    # invisibility as the purge spell within 25 feet.
+    item, line = typed('magic:wondrous:lantern-of-revealing', 'Lantern of Revealing',
+                       'operates as a normal hooded lantern', 'While it is lit, it also '
+                       'reveals all invisible creatures and objects within 25 feet of it, '
+                       'just like the spell invisibility purge', 'CL 5th')
+    item['commandWordPowers'] = [power(
+        'lit', 'standard', toggle=True, comparableTo='invisibility-purge',
+        revealInvisibleRadiusFt=25, requiresLit=True)]
+
+    # Stone of alarm: affixes to an object and screeches when a stranger
+    # touches it — the typed alarm operation, custom trigger.
+    item, line = typed('magic:wondrous:stone-of-alarm', 'Stone of Alarm',
+                       'when given the command word, affixes itself to any object',
+                       'If that object is touched thereafter by anyone who does not first '
+                       'speak that same command word, the stone emits a piercing screech '
+                       'for 1 hour that can be heard up to a quarter-mile away',
+                       'CL 3rd')
+    item['commandWordPowers'] = [power(
+        'affix', 'standard', comparableTo='alarm', affixesToObject=True,
+        trigger=dict(anyoneTouchesExceptCommandWordSpeaker=True),
+        screech=dict(duration=dict(unit='hour', amount=1), audibleRadius='quarter-mile'))]
+
+    # Wind fan: gust of wind once per day safely; extra uses carry the
+    # transcribed cumulative tear risk, which stays caller-adjudicated.
+    item, line = typed('magic:wondrous:wind-fan', 'Wind Fan',
+                       'causes the fan to generate air movement duplicating a gust of wind '
+                       'spell', 'The fan can be used once per day with no risk',
+                       'there is a 20% cumulative chance per usage during that day that '
+                       'the device tears into useless, nonmagical tatters', 'CL 5th')
+    item['commandWordPowers'] = [power(
+        'gust', 'standard', daily=1, comparableTo='gust-of-wind',
+        riskProfile=dict(extraUseTearChancePercentPerUse=20,
+                         outcome='tears into useless, nonmagical tatters'),
+        riskResolution='caller-adjudicated')]
+
+    # Immunity grants: the two periapts on the throat slot; the effect tags
+    # mirror the typed condition families.
+    item, line = typed('magic:wondrous:periapt-of-health', 'Periapt of Health',
+                       'immune to disease, including supernatural diseases', 'CL 5th')
+    item['allowedSlotIds'] = ['throat']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='immunity', effectTag='disease',
+                                    includesSupernatural=True,
+                                    id='magic:wondrous:periapt-of-health:immunity')))
+
+    item, line = typed('magic:wondrous:periapt-of-proof-against-poison',
+                       'Periapt of Proof against Poison',
+                       'The wearer is immune to poison, although poisons still active when '
+                       'the periapt is first donned still run their course', 'CL 5th')
+    item['allowedSlotIds'] = ['throat']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='immunity', effectTag='poison',
+                                    note='poisons already in the wearer’s system when '
+                                         'donned still run their course',
+                                    id='magic:wondrous:periapt-of-proof-against-poison:'
+                                       'immunity')))
+
+    # Recorded stays: no transcribed cadence or cap (hat of disguise, wings
+    # of flying) and no hooves slot for mount footwear.
+    for key, name, reason in (
+            ('magic:wondrous:hat-of-disguise', 'Hat of Disguise',
+             'the prose states no activation cadence and no duration cap for the '
+             'disguise self equivalence'),
+            ('magic:wondrous:wings-of-flying', 'Wings of Flying',
+             'the prose states the fly speed and maneuverability but no duration '
+             'cap or use limit'),
+            ('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
+             'mount footwear: no hooves slot exists; the +30 ft enhancement '
+             'needs a mount-equipment relation'),
+            ('magic:wondrous:horseshoes-of-a-zephyr', 'Horseshoes of a Zephyr',
+             'mount footwear: no hooves slot exists; the no-touch flight needs '
+             'a mount-equipment relation')):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Stay already typed: {key}')
+        item['stayReason'] = reason
+        if item.get('descriptionFamilyId') is None:
+            line, prose = entry(name, span=4)
+            item['stayReasonSource'] = source(file, line=line)
+
+
+def link_summon_items(items, lines, source):
+    """Type the figurine, stone horse, and bag-of-tricks summon machines.
+
+    The engine's transform machine (tools/item_summons.py) owns the
+    statue/creature state, rolling-window budgets on the resolved ruling,
+    per-use caps, the goats' cooldown, the lions' death lock, the owl's
+    destruction counter, and the bag's ten-draw weekly budget. Creature
+    ids validate against companions.creaturesById; the ebony fly names the
+    hippogriff statistics it borrows (not in the registry). The marble
+    elephant and the goat of travail carry monthly windows, which await a
+    table ruling — the elephant stays reference-only with that reason and
+    the trio types with travail's function blocked at animate time.
+    Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=4):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=4):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['resolution'] = 'supported-workflow'
+        return item, line
+
+    def figurine(**spec):
+        return dict(kind='figurine', **spec)
+
+    creatures = set()
+    from .core_cache import load_core  # noqa: F401  (companions read via core passed in? keep local)
+    # Creature validation happens at animate time; profiles carry ids verbatim.
+
+    W = _WEEK_SECONDS = 604800
+
+    # --- figurines of wondrous power (the shared prose) ---
+    typed('magic:wondrous:figurine-of-wondrous-power-bronze-griffon', 'Bronze Griffon',
+          'acts in all ways like a normal griffon under the command of its possessor',
+          'used twice per week for up to 6 hours per use', 'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-bronze-griffon']['figurineProfile'] = figurine(
+        creatureId='griffon', window=dict(uses=2, seconds=W), maxDurationHours=6,
+        understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-ebony-fly', 'Ebony Fly',
+          'the size of a pony and has all the statistics of a hippogriff but can make no '
+          'attacks', 'used three times per week for up to 12 hours per use', 'CL 11th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-ebony-fly']['figurineProfile'] = figurine(
+        statsFrom='hippogriff (not in the creature registry — the caller supplies the '
+                  'statistics)', noAttacks=True, ponySized=True,
+        window=dict(uses=3, seconds=W), maxDurationHours=12, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-golden-lions', 'Golden Lions',
+          'come in pairs', 'become normal adult male lions',
+          'cannot be brought back from statuette form for one full week',
+          'used once per day for up to 1 hour', 'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-golden-lions']['figurineProfile'] = figurine(
+        creatureId='lion', pairCount=2, window=dict(uses=1, unit='day', seconds=86400),
+        maxDurationHours=1, deathLockSeconds=W, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-onyx-dog', 'Onyx Dog',
+          'the same properties as a riding dog', 'endowed with an Intelligence of 8, can '
+          'communicate in Common', 'has the scent ability and adds +4 to its Spot and '
+          'Search checks', 'It has 60-foot darkvision, and it can see invisibility',
+          'used once per week for up to 6 hours', 'It obeys only its owner',
+          'CL 11th', span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-onyx-dog']['figurineProfile'] = figurine(
+        creatureId='dog-riding', window=dict(uses=1, seconds=W), maxDurationHours=6,
+        creatureFacts=dict(intelligence=8, speaksCommon=True, scent=True,
+                           spotSearchBonus=4, darkvisionFt=60, seesInvisibility=True,
+                           obeysOnlyItsOwner=True))
+    typed('magic:wondrous:figurine-of-wondrous-power-obsidian-steed', 'Obsidian Steed',
+          'Treat it as a heavy warhorse with the following additional powers usable once '
+          'per round at will: overland flight, plane shift, and ethereal jaunt',
+          'if the rider is of good alignment, the steed is 10% likely per use to carry him '
+          'to the lower planes and then return to its statuette form',
+          'used once per week for one continuous period of up to 24 hours',
+          'its rider and his gear follow suit', 'CL 15th', span=6)
+    items['magic:wondrous:figurine-of-wondrous-power-obsidian-steed']['figurineProfile'] = figurine(
+        creatureId='warhorse-heavy', window=dict(uses=1, seconds=W), maxDurationHours=24,
+        continuousOnly=True,
+        atWillPowers=['overland flight', 'plane shift', 'ethereal jaunt'],
+        atWillPowersPerRound=True, riderAndGearFollowSuit=True,
+        goodRiderMishap=dict(chancePercentPerUse=10, outcome='carried to the lower planes '
+                             'and returns to its statuette form'))
+    typed('magic:wondrous:figurine-of-wondrous-power-serpentine-owl', 'Serpentine Owl',
+          'either a normal-sized horned owl or a giant owl according to the command word '
+          'used', 'The transformation can take place once per day, with a maximum duration '
+          'of 8 continuous hours',
+          'after three transformations into giant owl form, the statuette loses all its '
+          'magical properties',
+          'communicates with its owner by telepathic means', 'CL 11th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-serpentine-owl']['figurineProfile'] = figurine(
+        window=dict(uses=1, unit='day', seconds=86400), maxDurationHours=8,
+        forms=dict(normal='owl', giant='owl-giant'), destruction=dict(form='giant-owl',
+                                                                      limit=3),
+        telepathicBondWithOwner=True, understandsCommon=True)
+    typed('magic:wondrous:figurine-of-wondrous-power-silver-raven', 'Silver Raven',
+          'turns into a raven on command (but it retains its metallic consistency, which '
+          'gives it hardness 10)', 'bearing a message just like a creature affected by an '
+          'animal messenger spell',
+          'It can maintain its nonfigurine status for only 24 hours per week, but the '
+          'duration need not be continuous', 'CL 6th',
+          span=4)
+    items['magic:wondrous:figurine-of-wondrous-power-silver-raven']['figurineProfile'] = figurine(
+        creatureId='raven', pooled=dict(hours=24, windowSeconds=W), maxDurationHours=24,
+        metallicConsistency=dict(hardness=10), messageFlightComparableTo='animal-messenger',
+        understandsCommon=True)
+
+    # --- ivory goats: the trio — travail stays blocked on months ---
+    item, line = typed('magic:wondrous:figurine-of-wondrous-power-ivory-goats',
+                       'Ivory Goats', 'come in threes',
+                       'a speedy and enduring mount equal to that of a heavy horse in every '
+                       'way except appearance',
+                       'The goat can travel for a maximum of one day each week—continuously '
+                       'or in any combination of periods totaling 24 hours',
+                       'it returns to its statuette form for not less than one day before '
+                       'it can again be used', 'CL 11th', span=8)
+    item['figurineProfile'] = figurine(functionsById={
+        'goat-of-traveling': dict(
+            creatureId='horse-heavy', appearsAs='a heavy horse, goat-shaped',
+            pooled=dict(hours=24, windowSeconds=W), maxDurationHours=24,
+            cooldownSeconds=86400, understandsCommon=True),
+        'goat-of-travail': dict(
+            window=dict(uses=1, unit='month'), maxDurationHours=12,
+            statsFrom='nightmare (not in the creature registry — the caller supplies the '
+                      'statistics) plus a pair of horns (1d8+4 each)',
+            creatureFacts=dict(largerThanABull=True, hornsDamage='1d8+4',
+                               chargeHornsOnly=dict(extraDamagePerAttack=6)),
+            monthlyStay='the once-per-month window awaits the rolling-window ruling '
+                        'extension to months'),
+        'goat-of-terror': dict(
+            creatureId='warhorse-light', appearsAs='a destrier-like mount',
+            window=dict(uses=1, seconds=2 * W), maxDurationHours=3,
+            riderWeapons=['+3 heavy lance', '+5 longsword'],
+            fearAura=dict(comparableTo='fear', radiusFt=30,
+                          will=dict(dc=16, mode='partial'), when='ridden in an attack'),
+            understandsCommon=True)})
+
+    # --- stone horses: animate once, no revert cycle, repair profile ---
+    for slug, name, creature, price in (('stone-horse-courser', 'Courser',
+                                         'horse-heavy', '10,000 gp'),
+                                        ('stone-horse-destrier', 'Destrier',
+                                         'warhorse-heavy', '14,800 gp')):
+        typed('magic:wondrous:' + slug, name,
+              'the statistics of a heavy ' + ('horse' if slug.endswith('courser')
+                                             else 'warhorse'),
+              'hardness 10', 'CL 14th', span=4)
+        items['magic:wondrous:' + slug]['figurineProfile'] = figurine(
+            creatureId=creature, noRevertCycle=True, hardnessWhenAnimated=10,
+            carriesLbTirelessly=1000, neverRestsOrFeeds=True,
+            repair=dict(stoneToFleshThenHealNormally=True,
+                        gemFeeding=dict(inStoneForm=True, hitPointsPer=1, gpPerPoint=50)))
+
+    # --- bags of tricks ---
+    tables = {
+        'gray': [(1, 30, 'bat'), (31, 60, 'rat'), (61, 75, 'cat'), (76, 90, 'weasel'),
+                 (91, 100, 'badger')],
+        'rust': [(1, 30, 'wolverine'), (31, 60, 'wolf'), (61, 85, 'boar'),
+                 (86, 100, 'bear-black')],
+        'tan': [(1, 30, 'bear-brown'), (31, 60, 'lion'), (61, 80, 'warhorse-heavy'),
+                (81, 90, 'tiger'), (91, 100, 'rhinoceros')],
+    }
+    # One shared entry carries all three kinds: the construction line lists
+    # each CL and price parenthetically.
+    for kind, cl_guard, price_guard in (('gray', 'CL 3rd (gray)', '900 gp (gray)'),
+                                        ('rust', '5th (rust)', '3,000 gp (rust)'),
+                                        ('tan', '9th (tan)', '6,300 gp (tan)')):
+        item, line = typed('magic:wondrous:bag-of-tricks-' + kind, 'Bag of Tricks',
+                           'anyone reaching into the bag feels a small, fuzzy ball',
+                           'tossed up to 20 feet away, it turns into an animal',
+                           'serves the character who drew it from the bag for 10 minutes '
+                           '(or until slain or ordered back into the bag), at which point '
+                           'it disappears',
+                           'only one may exist at a time',
+                           'Up to ten animals can be drawn from the bag each week',
+                           cl_guard, price_guard, span=10)
+        rows = [dict(min=lo, max=hi, creatureId=cid) for lo, hi, cid in tables[kind]]
+        known = [r['creatureId'] for r in rows]
+        item['bagProfile'] = dict(
+            kind=kind, table=rows, tossRangeFt=20,
+            fixedDurationSeconds=600, window=dict(uses=10, seconds=604800),
+            obeysHandleAnimalCommands=True,
+            note='the heavy warhorse appears with harness and tack and accepts the drawer '
+                 'as a rider' if 'warhorse-heavy' in known else None)
+
+    # Marble elephant: four uses per month — the resolved rolling convention
+    # covers weeks; months await the table ruling. The stay carries the
+    # transcribed facts so the extension lands as one edit.
+    item = items['magic:wondrous:figurine-of-wondrous-power-marble-elephant']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Stay already typed: marble elephant')
+    line, prose = entry('Marble Elephant', span=4)
+    for phrase in ('grows to the size and specifications of a true elephant',
+                   'fully obedient to the figurine’s owner, serving as a beast of burden, '
+                   'a mount, or a combatant',
+                   'used four times per month for up to 24 hours at a time'):
+        if phrase not in prose:
+            raise ValueError(f'marble elephant source changed: missing {phrase!r}')
+    item['stayReason'] = ('the once-per-month window awaits the rolling-window ruling '
+                          'extension to months (the engine refuses monthly windows)')
+
+
+def link_wondrous_containers(items, lines, source):
+    """Type the portable hole, completing the container family.
+
+    The bags of holding, handy haversack, and efficient quiver typed in
+    link_wondrous; the hole closes the family with its space, air, and the
+    rupture pair shared with the bag. The cloth's own weight is unstated in
+    prose and its contents add none ("the cloth does not accumulate weight
+    even if its hole is filled"), so the hole stamps weight 0. Volume limits
+    and creature air stay caller facts — no ledger item carries volume data
+    and creatures are not ledger items. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+    prefix = 'Portable Hole:'
+    line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+    prose = ' '.join(lines(file)[line - 1:line + 5])
+    for phrase in ('When opened fully, a portable hole is 6 feet in diameter',
+                   'it causes an extradimensional space 10 feet deep to come into being',
+                   'It contains enough air to supply one Medium creature or two Small '
+                   'creatures for 10 minutes',
+                   'The cloth does not accumulate weight even if its hole is filled',
+                   'Each portable hole opens on its own particular nondimensional space',
+                   'Both the bag and the cloth are sucked into the void and forever lost',
+                   'The hole, the bag, and any creatures within a 10-foot radius are '
+                   'drawn there'):
+        if phrase not in prose:
+            raise ValueError(f'portable hole source changed: missing {phrase!r}')
+    item = items['magic:wondrous:portable-hole']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Item already typed: portable hole')
+    item['weightLb'] = 0
+    item['containerProfile'] = dict(
+        space=dict(diameterFt=6, depthFt=10, foldsTo='as small as a pocket handkerchief'),
+        pickedUpFromInsideOrOut=True, entranceDisappearsContentsRemain=True,
+        opensOnItsOwnNondimensionalSpace=True,
+        air=dict(oneMediumOrTwoSmallCreaturesForMinutes=10),
+        contentsCountTowardCarriedWeight=False,
+        clothWeight=dict(ownWeightUnstated=True, contentsAddNoWeight=True),
+        rupture=dict(pairedItemId='magic:wondrous:bag-of-holding',
+                     whenPairedItemPlacedWithin=dict(
+                         effect='rift',
+                         text='Both the bag and the cloth are sucked into the void and '
+                              'forever lost'),
+                     whenPlacedWithinPairedItem=dict(
+                         effect='gate', radiusFt=10,
+                         text='The hole, the bag, and any creatures within a 10-foot radius '
+                              'are drawn there, the portable hole and bag of holding being '
+                              'destroyed in the process')),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+
+def link_wondrous_consumables(items, lines, source):
+    """Type the one-use consumables and record the unstated-count stays.
+
+    Typed: three elixirs (timed doses with their compulsion facts), six
+    feather tokens, the elemental gem, the bead of force, both candles (the
+    invocation candle's 4-hour burn pool and gate, the truth candle's
+    snuff-ruin rule), incense of meditation, sovereign glue, silversheen, and
+    marvelous pigments. Stays: the five dusts, universal solvent, and stone
+    salve state no per-item dose count in prose — the salve-of-slipperiness
+    ruling (per-item consumption unstated is not invented) holds, and each
+    stay carries that reason. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def stayed(key, name, reason, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        item['stayReason'] = reason
+
+    def dose(key, name, duration, facts, *phrases, span=6):
+        item, line = typed(key, name, *phrases, span=span)
+        item['timedDose'] = dict(duration=duration, facts=facts, delivery='drink',
+                                 consumes=True, actionPolicy='table-confirmed',
+                                 source=source(PROSE, line=line))
+        item['resolution'] = 'supported-workflow'
+
+    dose('magic:wondrous:elixir-of-fire-breath', 'Elixir of Fire Breath',
+         dict(unit='hour', amount=1),
+         dict(blasts=3, damage='4d6', rangeFt=25,
+              save=dict(kind='Reflex', dc=13, mode='half'),
+              unusedBlasts='dissipate 1 hour after the liquid is consumed'),
+         'He can breathe fire up to three times',
+         'dealing 4d6 points of fire damage to a single target up to 25 feet away',
+         'DC 13 Reflex save for half damage',
+         'Unused blasts dissipate 1 hour after the liquid is consumed')
+    dose('magic:wondrous:elixir-of-love', 'Elixir of Love',
+         dict(unit='hour', dice='1d3'),
+         dict(spellEquivalent='charm-person',
+              target='the first creature the drinker sees after consuming the draft',
+              drinkerLimit='humanoid of Medium or smaller size',
+              save=dict(kind='Will', dc=14, mode='negates')),
+         'become charmed with the first creature she sees after consuming the draft '
+         '(as charm person—the drinker must be a humanoid of Medium or smaller size, '
+         'Will DC 14 negates)',
+         'The charm effects wear off in 1d3 hours')
+    dose('magic:wondrous:elixir-of-truth', 'Elixir of Truth',
+         dict(unit='minute', amount=10),
+         dict(spellComparable='zone-of-truth',
+              save=dict(kind='Will', dc=13, mode='negates'),
+              secondarySave=dict(kind='Will', dc=13, per='question', keepsCompulsion=True),
+              maxQuestionsPerRound=1, subtype='mind-affecting compulsion enchantment'),
+         'forces the individual drinking it to say nothing but the truth for 10 '
+         'minutes (Will DC 13 negates)',
+         'with each question she is free to make a separate DC 13 Will save',
+         'No more than one question can be asked each round',
+         'This is a mind-affecting compulsion enchantment')
+
+    # --- feather tokens: one family heading, one payload per token ---
+    line, prose = entry('Feather Token', span=16)
+    for phrase in ('Each token is usable once',):
+        if phrase not in prose:
+            raise ValueError(f'feather token source changed: missing {phrase!r}')
+    tokens = {
+        'anchor': 'magic:wondrous:feather-token-anchor',
+        'bird': 'magic:wondrous:feather-token-bird',
+        'fan': 'magic:wondrous:feather-token-fan',
+        'swan-boat': 'magic:wondrous:feather-token-swan-boat',
+        'tree': 'magic:wondrous:feather-token-tree',
+        'whip': 'magic:wondrous:feather-token-whip',
+    }
+    guards = {
+        'anchor': 'moor a craft in water so as to render it immobile for up to one day',
+        'bird': 'deliver a small written message unerringly to a designated target as '
+                'would a carrier pigeon',
+        'fan': 'propel one ship (about 25 mph)',
+        'swan-boat': 'swanlike boat capable of moving on water at a speed of 60 feet',
+        'tree': 'great oak to spring into being',
+        'whip': 'wields itself against any opponent desired just like a dancing weapon',
+    }
+    payloads = {
+        'anchor': dict(effect='renders the moored craft immobile', duration=dict(unit='day', amount=1)),
+        'bird': dict(effect='carries a small written message unerringly to a designated '
+                            'target, as a carrier pigeon', duration='as long as it takes '
+                            'to carry the message'),
+        'fan': dict(effect='a huge flapping fan: a breeze propelling one ship at about '
+                           '25 mph, not cumulative with existing wind; can lessen '
+                           'existing winds into relative calm (wave size unaffected)',
+                    duration=dict(unit='hour', amount=8), doesNotFunctionOnLand=True),
+        'swan-boat': dict(effect='a swanlike boat moving on water at 60 feet; carries '
+                                 'eight horses and gear or thirty-two Medium characters '
+                                 'or any equivalent combination',
+                          duration=dict(unit='day', amount=1)),
+        'tree': dict(effect='a great oak springs into being: 5-foot diameter trunk, '
+                            '60-foot height, 40-foot top diameter',
+                     duration='instantaneous'),
+        'whip': dict(effect='a huge leather whip wielding itself like a dancing weapon: '
+                            '+10 base attack bonus, 1d6+1 damage, +1 enhancement on '
+                            'attack and damage, a free grapple attack (+15 attack bonus) '
+                            'on a hit',
+                     duration=dict(unit='hour', amount=1, maximum=True)),
+    }
+    window = lines(file)[line:line + 16]
+    for slug, key in tokens.items():
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {key}')
+        name = {'swan-boat': 'Swan Boat'}.get(slug, slug.replace('-', ' ').capitalize())
+        offsets = [i for i, row in enumerate(window) if row.startswith(name + ':')]
+        if not offsets or guards[slug] not in ' '.join(window):
+            raise ValueError(f'{key} source changed: missing {guards[slug]!r}')
+        item['consumableProfile'] = dict(kind='token', usableOnce=True,
+                                         payload=payloads[slug],
+                                         source=source(PROSE, line=line + offsets[0] + 1))
+        item['resolution'] = 'supported-workflow'
+
+    # --- elemental gem, bead of force ---
+    item, line = typed('magic:wondrous:elemental-gem', 'Elemental Gem',
+                       'attuned to a specific Elemental Plane (Air, Earth, Fire, or Water)',
+                       'When the gem is crushed, smashed, or broken (a standard action), '
+                       'a Large elemental appears as if summoned by a summon nature’s '
+                       'ally spell',
+                       'The elemental is under the control of the creature that broke '
+                       'the gem', span=8)
+    item['consumableProfile'] = dict(
+        kind='gem', payload=dict(size='Large', appearance='as if summoned by a summon '
+                                 'nature’s ally spell', comparableTo='summon-natures-ally-v',
+                                 control='under the control of the creature that broke the gem'),
+        attunements=[dict(attunementId='air', coloration='transparent'),
+                     dict(attunementId='earth', coloration='light brown'),
+                     dict(attunementId='fire', coloration='reddish orange'),
+                     dict(attunementId='water', coloration='blue-green')],
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:bead-of-force', 'Bead of Force',
+                       'You can throw it up to 60 feet with no range penalties',
+                       'deals 5d6 points of force damage to all creatures within a '
+                       '10-foot radius',
+                       'It functions like a resilient sphere spell (Reflex DC 16 negates) '
+                       'with a radius of 10 feet and a duration of 10 minutes',
+                       'The explosion completely consumes the bead, making this a '
+                       'one-use item', span=6)
+    item['consumableProfile'] = dict(
+        kind='bead', rangeFt=60,
+        payload=dict(forceDamage='5d6', radiusFt=10,
+                     sphere=dict(spellEquivalent='resilient-sphere',
+                                 save=dict(kind='Reflex', dc=16, mode='negates'),
+                                 radiusFt=10, duration=dict(unit='minute', amount=10),
+                                 facts='impervious to all damage except a rod of '
+                                       'cancellation, a rod of negation, disintegrate, or '
+                                       'a targeted dispel magic; nothing passes through, '
+                                       'inside or out; the subject breathes normally; the '
+                                       'globe cannot be physically moved'),
+                     oneUse=True),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- candles ---
+    item, line = typed('magic:wondrous:candle-of-invocation', 'Candle of Invocation',
+                       'dedicated to one of the nine alignments',
+                       'add a +2 morale bonus on attack rolls, saving throws, and skill '
+                       'checks while within 30 feet of the flame',
+                       'operates as if two levels higher for purposes of determining '
+                       'spells per day',
+                       'cast a gate spell, the respondent being of the same alignment as '
+                       'the candle, but the taper is immediately consumed in the process',
+                       'extinguish the candle simply by blowing it out',
+                       'a candle burns for 4 hours', span=10)
+    item['consumableProfile'] = dict(
+        kind='candle', burnPoolSeconds=4 * 3600,
+        alignmentAura=dict(moraleBonus=2, radiusFt=30,
+                           appliesTo=['attack rolls', 'saving throws', 'skill checks'],
+                           requires='same alignment as the burning candle'),
+        clericalBoost=dict(effectiveLevels=2, appliesTo='spells per day during or just '
+                           'prior to spell preparation; normal spells of the higher '
+                           'level become castable while the candle burns'),
+        gate=dict(consumesCandle=True, respondent='of the same alignment as the candle'),
+        extinguishableByBlowing=True,
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:candle-of-truth', 'Candle of Truth',
+                       'calls into place a zone of truth spell (Will DC 13 negates) in a '
+                       '5-foot radius centered on the candle',
+                       'The zone lasts for 1 hour, as the candle burns',
+                       'If the candle is snuffed before that time, the effect is canceled '
+                       'and the candle ruined', span=6)
+    item['consumableProfile'] = dict(
+        kind='candle', burnSeconds=3600,
+        zone=dict(spellEquivalent='zone-of-truth', radiusFt=5,
+                  save=dict(kind='Will', dc=13, mode='negates')),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- incense, glue, silversheen, pigments ---
+    item, line = typed('magic:wondrous:incense-of-meditation', 'Incense of Meditation',
+                       'When a divine spellcaster lights a block of incense of meditation '
+                       'and then spends 8 hours praying and meditating nearby',
+                       'prepare all his spells as though affected by the Maximize Spell '
+                       'feat', 'at their normal level, not at three levels higher',
+                       'Each block of incense burns for 8 hours, and the effects persist '
+                       'for 24 hours', span=8)
+    item['consumableProfile'] = dict(
+        kind='incense', requires='divine spellcaster',
+        meditation=dict(unit='hour', amount=8),
+        effect=dict(maximizeSpellAtNormalLevel=True,
+                    note='spells prepared during the meditation are maximized at their '
+                         'normal level, not three levels higher'),
+        persistsHours=24, burnHours=8,
+        spellcraftCheck=dict(dc=15, reveals='the special fragrance and pearly-hued '
+                             'smoke while it burns'),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:sovereign-glue', 'Sovereign Glue',
+                       'holds anywhere from 1 to 7 ounces of the stuff (1d8–1, minimum 1)',
+                       'One ounce of this adhesive covers 1 square foot of surface, '
+                       'bonding virtually any two substances together in a permanent union',
+                       'The glue takes 1 round to set',
+                       'If the objects are pulled apart (a move action) before that time '
+                       'has elapsed, that application of the glue loses its stickiness '
+                       'and is worthless',
+                       'except when universal solvent is applied to the bond', span=8)
+    item['consumableProfile'] = dict(
+        kind='glue', ouncesRolled='1d8–1, minimum 1',
+        ounce=dict(coversSqFt=1, setsInRounds=1, bond='permanent',
+                   pullApartBeforeSet=dict(action='move', wastesApplication=True),
+                   dissolvedBy='universal solvent'),
+        flaskCoating='contained only in a flask coated with 1 ounce of salve of '
+                     'slipperiness, renewed within 1 round of each pour',
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:silversheen', 'Silversheen',
+                       'applied to a weapon as a standard action',
+                       'give the weapon the properties of alchemical silver for 1 hour, '
+                       'replacing the properties of any other special material it might have',
+                       'One vial will coat a single melee weapon or 20 units of ammunition',
+                       span=6)
+    item['consumableProfile'] = dict(
+        kind='coating',
+        coating=dict(specialMaterial='alchemical silver',
+                     duration=dict(unit='hour', amount=1),
+                     replacesOtherSpecialMaterial=True),
+        covers=dict(meleeWeapon=1, ammunitionUnits=20),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:marvelous-pigments', 'Marvelous Pigments',
+                       'One pot of marvelous pigments is sufficient to create a '
+                       '1,000-cubic-foot object by depicting it two-dimensionally over a '
+                       '100-square-foot surface',
+                       'It takes 10 minutes and a DC 15 Craft (painting) check',
+                       'whose value does not exceed 2,000 gp', span=10)
+    item['consumableProfile'] = dict(
+        kind='pigments',
+        creation=dict(volumeCuFt=1000, depictionSurfaceSqFt=100,
+                      time=dict(unit='minute', amount=10),
+                      check=dict(skill='Craft (painting)', dc=15)),
+        limits=dict(onlyNormalInanimateObjects=True, noCreatures=True,
+                    noMagicItems=True, valueGpLimit=2000,
+                    valuableMaterialsAppearAs='tin, lead, paste, brass, bone, and other '
+                                              'such inexpensive materials',
+                    instantaneous=True),
+        source=source(PROSE, line=line), resolution='supported-workflow')
+    item['resolution'] = 'supported-workflow'
+
+    # --- stays: no per-item dose count is stated in prose ---
+    unstated = ('per-item dose counts are unstated in prose — the '
+                'salve-of-slipperiness ruling (not invented) holds')
+    stayed('magic:wondrous:dust-of-appearance', 'Dust of Appearance', unstated,
+           'A single handful of this substance flung into the air coats objects '
+           'within a 10-foot radius')
+    stayed('magic:wondrous:dust-of-disappearance', 'Dust of Disappearance', unstated,
+           'A creature or object touched by it becomes invisible (as greater '
+           'invisibility)')
+    stayed('magic:wondrous:dust-of-dryness', 'Dust of Dryness', unstated,
+           'a volume of as much as 100 gallons is instantly transformed to nothingness')
+    stayed('magic:wondrous:dust-of-illusion', 'Dust of Illusion', unstated,
+           'affected as if by a disguise self glamer')
+    stayed('magic:wondrous:dust-of-tracelessness', 'Dust of Tracelessness', unstated,
+           'evidence of the passage of as many as a dozen men and horses to be '
+           'obliterated for 250 feet back into the distance')
+    stayed('magic:wondrous:universal-solvent', 'Universal Solvent', unstated,
+           'able to dissolve sovereign glue and tanglefoot bags')
+    stayed('magic:wondrous:stone-salve', 'Stone Salve', unstated,
+           'it returns the creature to flesh as the stone to flesh spell')
+
+
+def link_wondrous_uniques(items, lines, source):
+    """Type the command-word uniques and the continual-defense wearables.
+
+    Typed: three carpets of flying (the transcribed capacity table's three
+    sizes — the 6-ft-by-9-ft carpet has no row in the canon table and stays),
+    the broom of flying, the decanter of endless water, the rope of climbing,
+    the instant fortress, the folding boat, the scabbard of keen edges, both
+    cloaks of displacement (the minor's continual 20% miss chance rides the
+    defensive-concealment grant; the major's 15-rounds-per-day displacement
+    rides the pooled timed power), the amulet of proof against detection and
+    location (a fixed-DC divination-defense grant), the brooch of shielding
+    (the magic-missile absorption pool), the efreeti bottle (a once-per-day
+    opening against its d% outcomes), and the bottle of air. The command-word
+    transaction machines these activations: the caller confirms the action
+    and provocation from each item's prose each use. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def powers(item, line, *power_list):
+        item['commandWordPowers'] = list(power_list)
+        item['resolution'] = 'supported-workflow'
+
+    # --- carpets: one heading, a three-size table; the 6x9 has no row ---
+    line, prose = entry('Carpet of Flying', span=10)
+    for phrase in ('fly through the air as if affected by an overland flight spell of '
+                   'unlimited duration',
+                   'its own command word to activate it',
+                   'whether the speaker is on the rug or not',
+                   'controlled by spoken directions',
+                   'carry up to double its capacity, but doing so reduces its speed to '
+                   '30 feet',
+                   'average maneuverability', 'can still hover'):
+        if phrase not in prose:
+            raise ValueError(f'carpet source changed: missing {phrase!r}')
+    rows = {'5-ft-by-5-ft': (200, 40, 8), '5-ft-by-10-ft': (400, 40, 15),
+            '10-ft-by-10-ft': (800, 40, 10)}
+    carpet_line = line
+    for slug, (capacity, speed, weight) in rows.items():
+        item = items['magic:wondrous:carpet-of-flying-' + slug]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed: {item["id"]}')
+        item['weightLb'] = weight
+        item['commandWordPowers'] = [dict(
+            id='deploy', action=None, activation='command-word',
+            payload=dict(spellComparable='overland-flight', maneuverability='average',
+                         duration='unlimited', control='spoken directions',
+                         activationRange='voice range, whether the speaker is on the rug '
+                                         'or not',
+                         capacityLb=capacity, speedFt=speed,
+                         doubleCapacitySpeedFt=30, canHover=True,
+                         carryingResolution='caller-adjudicated'))]
+        item['resolution'] = 'supported-workflow'
+    item = items['magic:wondrous:carpet-of-flying-6-ft-by-9-ft']
+    if item.get('resolution') != 'reference-only':
+        raise ValueError('Item already typed: 6x9 carpet')
+    item['stayReason'] = ('the transcribed capacity table lists three sizes; the '
+                          '6-ft-by-9-ft carpet has no capacity/speed row in the canon '
+                          'table — its stats await a source that carries it')
+
+    item, line = typed('magic:wondrous:broom-of-flying', 'Broom of Flying',
+                       'up to 9 hours per day (split up as its owner desires)',
+                       'carry 200 pounds and fly at a speed of 40 feet, or up to 400 '
+                       'pounds at a speed at 30 feet',
+                       'comes to its owner from as far away as 300 yards when she speaks '
+                       'the command word',
+                       'speed of 40 feet when it has no rider', span=6)
+    item['weightLb'] = 3
+    powers(item, line,
+           dict(id='fly', action=None, activation='command-word',
+                payload=dict(spellComparable='overland-flight', maneuverability='average',
+                             pooledPerDay=dict(unit='hour', amount=9,
+                                               splitAsOwnerDesires=True,
+                                               trackedBy='caller'),
+                             capacityBySpeed=[dict(capacityLb=200, speedFt=40),
+                                              dict(capacityLb=400, speedFt=30)],
+                             unladenSpeedFt=40)),
+           dict(id='recall', action=None, activation='command-word',
+                payload=dict(distanceFt=900, distanceNote='300 yards',
+                             soloTravel='travels alone to any destination the owner '
+                                        'names and knows the location and layout of')))
+
+    item, line = typed('magic:wondrous:decanter-of-endless-water',
+                       'Decanter of Endless Water',
+                       'Separate command words determine the type as well as the volume '
+                       'and velocity',
+                       ' pours out 1 gallon per round',
+                       'produces a 5-foot-long stream at 5 gallons per round',
+                       'produces a 20-foot-long, 1-foot-wide stream at 30 gallons per '
+                       'round',
+                       'DC 12 Strength check to avoid being knocked down',
+                       'deals 1d4 points of damage but can only affect one target per '
+                       'round',
+                       'The command word must be spoken to stop it', span=10)
+    powers(item, line,
+           dict(id='stream', action=None, activation='command-word',
+                payload=dict(gallonsPerRound=1, water='fresh or salt, chosen at activation')),
+           dict(id='fountain', action=None, activation='command-word',
+                payload=dict(streamLengthFt=5, gallonsPerRound=5,
+                             water='fresh or salt, chosen at activation')),
+           dict(id='geyser', action=None, activation='command-word',
+                payload=dict(streamLengthFt=20, streamWidthFt=1, gallonsPerRound=30,
+                             backPressure=dict(save=dict(kind='Strength', dc=12,
+                                                         failure='knocked down')),
+                             damage=dict(dice='1d4', targetsPerRound=1),
+                             water='fresh or salt, chosen at activation'),
+                stopsOnCommandWord=True))
+
+    item, line = typed('magic:wondrous:rope-of-climbing', 'Rope of Climbing',
+                       'no thicker than a wand, but it is strong enough to support '
+                       '3,000 pounds',
+                       'the rope snakes forward, upward, downward, or in any other '
+                       'direction at 10 feet per round',
+                       'It can unfasten itself and return in the same manner',
+                       'commanded to knot or unknot itself',
+                       'Knotting shortens the rope to a 50-foot length until the knots '
+                       'are untied but lowers the DC of Climb checks while using it by 10',
+                       'A creature must hold one end of the rope when its magic is invoked',
+                       span=8)
+    item['weightLb'] = 3
+    powers(item, line,
+           dict(id='animate', action=None, activation='on-command',
+                payload=dict(lengthFt=60, movementFtPerRound=10, supportsLb=3000,
+                             attaches='securely wherever its owner desires',
+                             requires='a creature holds one end while its magic is invoked')),
+           dict(id='unfasten-and-return', action=None, activation='on-command',
+                payload=dict(requires='a creature holds one end while its magic is invoked')),
+           dict(id='knot-or-unknot', action=None, activation='on-command', toggle=True,
+                payload=dict(knotted=dict(lengthFt=50, climbCheckDcChange=-10),
+                             unknots=dict(lengthFt=60, climbCheckDcChange=0))))
+
+    item, line = typed('magic:wondrous:instant-fortress', 'Instant Fortress',
+                       'speaking a command word it grows to form a tower 20 feet square '
+                       'and 30 feet high',
+                       'arrow slits on all sides and a crenellated battlement atop it',
+                       'extend 10 feet into the ground, rooting it to the spot and '
+                       'preventing it from being tipped over',
+                       'a small door that opens only at the command of the owner of the '
+                       'fortress—even knock spells can’t open the door', span=6)
+    powers(item, line, dict(
+        id='deploy', action=None, activation='command-word',
+        payload=dict(tower=dict(footprintFt=20, heightFt=30), wallsExtendFtIntoGround=10,
+                     features='arrow slits on all sides, a crenellated battlement',
+                     door='opens only at the owner’s command; knock spells cannot open it',
+                     deploymentResolution='caller-adjudicated')))
+
+    item, line = typed('magic:wondrous:boat-folding', 'Boat, Folding',
+                       'a command word is given, however, the box unfolds itself to form '
+                       'a boat 10 feet long, 4 feet wide, and 2 feet in depth',
+                       'A second command word causes it to unfold to a ship 24 feet long, '
+                       '8 feet wide, and 6 feet deep',
+                       'Any objects formerly stored in the box now rest inside the boat '
+                       'or ship',
+                       'A third word of command causes the boat or ship to fold itself '
+                       'into a box once again',
+                       'The boat can hold four people comfortably, while the ship '
+                       'carries fifteen with ease', span=10)
+    powers(item, line,
+           dict(id='unfold-boat', action=None, activation='command-word',
+                payload=dict(form='boat', dimensionsFt=dict(length=10, width=4, depth=2),
+                             capacity='four people comfortably',
+                             fittings='one pair of oars, an anchor, a mast, a lateen sail',
+                             contentsTransfer='objects formerly stored in the box rest '
+                                              'inside'),
+                replacesForms=['ship']),
+           dict(id='unfold-ship', action=None, activation='command-word',
+                payload=dict(form='ship', dimensionsFt=dict(length=24, width=8, depth=6),
+                             capacity='fifteen with ease',
+                             fittings='a deck, single rowing seats, five sets of oars, a '
+                                      'steering oar, an anchor, a deck cabin, a mast with '
+                                      'a square sail',
+                             contentsTransfer='objects formerly stored in the box rest '
+                                              'inside'),
+                replacesForms=['boat']),
+           dict(id='fold-to-box', action=None, activation='command-word',
+                payload=dict(form='box', dimensionsInches=dict(length=12, width=6, depth=6),
+                             stores='items like any other box'),
+                replacesForms=['boat', 'ship']))
+
+    item, line = typed('magic:wondrous:scabbard-of-keen-edges', 'Scabbard of Keen Edges',
+                       'It can shrink or enlarge to accommodate any knife, dagger, sword, '
+                       'or similar weapon up to and including a greatsword',
+                       'Up to three times per day on command, the scabbard casts keen edge '
+                       'on any blade placed within it', span=5)
+    item['weightLb'] = 1
+    powers(item, line, dict(
+        id='keen-edge', action=None, activation='on-command', dailyLimit=3,
+        comparableTo='keen-edge', target='any blade placed within the scabbard'))
+
+    item, line = typed('magic:wondrous:cloak-of-displacement-major',
+                       'Cloak of Displacement, Major',
+                       'on command its magical properties distort and warp light waves',
+                       'works just like the displacement spell and lasts for a total of '
+                       '15 rounds per day, which the wearer can divide up as she sees fit',
+                       span=5)
+    item['allowedSlotIds'] = ['shoulders']
+    item['timedPower'] = dict(
+        spellId='displacement', budget=dict(unit='round', amount=15, per='day'),
+        consecutiveRequired=False, action=None,
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+    item, line = typed('magic:wondrous:cloak-of-displacement-minor',
+                       'Cloak of Displacement, Minor',
+                       'only grants a 20% miss chance on attacks against the wearer',
+                       'It functions continually', span=5)
+    item['allowedSlotIds'] = ['shoulders']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='defensive-concealment', applicationMode='adjudicate',
+                                    missChancePercent=20, suppressedByTrueSeeing=True,
+                                    totalConcealmentLike=False, targetableNormally=True,
+                                    id='magic:wondrous:cloak-of-displacement-minor:concealment')))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:amulet-of-proof-against-detection-and-location',
+                       'Amulet of Proof against Detection and Location',
+                       'protects the wearer from scrying and magical location just as a '
+                       'nondetection spell does',
+                       'the caster of the divination must succeed on a caster level check '
+                       '(1d20 + caster level) against a DC of 19 '
+                       '(as if the caster had cast nondetection on herself )', span=5)
+    item['allowedSlotIds'] = ['throat']
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='divination-defense', applicationMode='adjudicate',
+                                    casterLevelCheckDcFixed=19,
+                                    blocksDetectionBy=['scrying', 'magical location'],
+                                    spellComparable='nondetection',
+                                    id='magic:wondrous:amulet-of-proof-against-detection-and-location:defense')))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:brooch-of-shielding', 'Brooch of Shielding',
+                       'absorb magic missiles of the sort generated by spell or '
+                       'spell-like ability',
+                       'absorb up to 101 points of damage from magic missiles before it '
+                       'melts and becomes useless', span=5)
+    item['allowedSlotIds'] = ['throat']
+    item['absorptionProfile'] = dict(
+        capacityPoints=101, absorbs='magic missiles generated by spell or spell-like '
+        'ability', meltedState='useless', source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    # The four audit-noted families keep their recorded needs.
+    stays = {
+        'crystal-ball': 'scrying is untyped (audit)',
+        'golem-manual': 'crafting-context bonus (audit)',
+        'ioun-stones': 'orbit-confirmed grants stay recorded with the remaining stones '
+                       'kept reference (audit)',
+        'strand-of-prayer-beads': 'needs a bead inventory; bless and remove '
+                                  'blindness/deafness are typed, karma/summons/wind walk '
+                                  'are not (audit)',
+    }
+    for family, reason in stays.items():
+        for key, definition in items.items():
+            if key.startswith('magic:wondrous:') \
+                    and definition.get('descriptionFamilyId') == family \
+                    and definition.get('resolution') == 'reference-only':
+                definition['stayReason'] = reason
+
+    item, line = typed('magic:wondrous:efreeti-bottle', 'Efreeti Bottle',
+                       'The bottle can be opened once per day',
+                       '10% chance (01–10 on d%) that the efreeti is insane and attacks '
+                       'immediately upon being released',
+                       '10% chance (91–100) that the efreeti of the bottle grants three '
+                       'wishes',
+                       'the efreeti afterward disappears forever',
+                       'the inhabitant of the bottle loyally serves the character for up '
+                       'to 10 minutes per day (or until the efreeti’s death), doing as '
+                       'she commands',
+                       'Roll each day the bottle is opened for that day’s effect', span=8)
+    item['weightLb'] = 1
+    powers(item, line, dict(
+        id='open-bottle', action=None, activation='open', dailyLimit=1,
+        payload=dict(d100=[dict(min=1, max=10, outcome='an insane efreeti attacks '
+                                'immediately, then disappears forever'),
+                           dict(min=11, max=90, outcome='the efreeti loyally serves for '
+                                'up to 10 minutes per day (or until slain), rolling each '
+                                'day the bottle is opened'),
+                           dict(min=91, max=100, outcome='the efreeti grants three '
+                                'wishes, then disappears forever')],
+                    serviceResolution='caller-adjudicated')))
+
+    item, line = typed('magic:wondrous:bottle-of-air', 'Bottle of Air',
+                       'retains air within it at all times, continually renewing its '
+                       'contents',
+                       'a character can draw air out of the bottle to breathe',
+                       'shared by multiple characters who pass it around',
+                       'Breathing out of the bottle is a standard action, but a character '
+                       'so doing can then act for as long as she can hold her breath',
+                       span=5)
+    item['weightLb'] = 2
+    powers(item, line, dict(
+        id='draw-air', action='standard', activation='use',
+        payload=dict(renewsAirContinually=True, shareable=True,
+                     afterDrawing='the character can act for as long as she can hold '
+                                  'her breath')))

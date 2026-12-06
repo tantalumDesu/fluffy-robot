@@ -1936,6 +1936,115 @@ SRD pages. The verdict, in full:
 - 1149 tests OK, all audits and prettier clean; the /tmp diff harness is session-local and not
   committed.
 
+### Summon-directed spells and the summoned-mount edge (2026-12-05)
+
+The audit a player actually runs: a balor just appeared, what can I do to it, can I sit on my
+summon, and can it carry my loot. The corpus answered more than expected; the gaps found are typed
+below, and everything not implemented is listed with its reason.
+
+**Summon-directed spell coverage was swept, not assumed.** Every spell whose text mentions
+summoning, extraplanar travel, or native planes was enumerated (80 of the 611 records) and checked
+against the typed-effect registry: 39 were already typed — the summon lists themselves with their
+shared prose rules, the eight alignment wards with the summoned-contact clause, magic fang, hold
+monster, dimensional anchor, the alignment dispels, the stat buffs, animal growth. Newly typed:
+
+- **Dismissal** (`extraplanar-return`): its own save formula — DC = the spell's save DC − the
+  creature's Hit Dice + the caster's level — plus the 20% wrong-plane chance. Banishment budgets 2
+  Hit Dice of creatures per caster level and gains +1 on the caster level check and +2 on the save
+  DC per presented object the target hates, fears, or opposes, rare items doubling both.
+- **Dimensional lock** (and the same carve-out added to dimensional anchor): barred travel forms
+  match, but the spells do **not** prevent summoned creatures from disappearing at the end of the
+  summoning — the carve-out is now a field, not folklore.
+- **Antimagic field** (`antimagic-area`): suppression not dispelling; summoned creatures of any type
+  (and incorporeal undead) wink out, reappear in the same spot when the field ends, and winked-out
+  time counts against the maintaining conjuration's duration; a field cast on a summoned creature's
+  space needs a caster level check against its spell resistance; constructs, elementals, outsiders,
+  and corporeal undead function unless themselves summoned; instantaneous conjuration results are
+  unaffected.
+- **Mount** (`summon-creature`): a light horse or a pony, arriving tacked (bit, bridle, riding
+  saddle), serving only the summoner for 2 hours/level — the one summon a player is expected to sit
+  on. Both choices resolve against mount-flagged, capacity-typed records, so the existing mount
+  projection works on them unchanged.
+
+Summon-relevant spells remaining untyped (41 → recorded frontier, listed in UNTYPED-ENTRIES.md): the
+planar binding/ally family (calling, with its payment and ethos rules), gate, forbiddance, maze, the
+invisibility family, the polymorph family (baleful polymorph, polymorph), charm/domin­ate monster,
+the cure/heal family, flesh to stone, slow, and the shadow-conjuration mimics of the summoning
+spells.
+
+**Riding a summon works, fail-open into review.** The summon lists are full of mount-shaped
+creatures (the dire ape, the celestial griffon, the fiendish giant wasp, the dire bear, even the
+vrock) and nothing forbids sitting on one. `mounted.summoned_mount_projection` resolves any summon
+entry, builds the mount definition, and runs the standard projection with the summoned-mount review
+notes: confirm the summoner can direct the creature while ridden (shared language or telepathy),
+carrying capacity estimated from size and Strength (no block prose), no tack guarantee (bareback −5
+applies), the mount-size gate and Ride DCs unchanged. A Small rider on a Large summon projects at
+light load; a too-small mount still blocks. **Templated summons (the celestial griffon) fail
+closed** — the celestial/fiendish overlay math on a mount projection is recorded, not implemented,
+until `template_overlay` support lands. The mount spell's horse needs none of this: it projects as a
+normal trained mount, capacity 150 lb light.
+
+**Can summons take inventory?** No summonable record carries equipment — the SRD's summoned
+creatures arrive with what their kind carries and none of the 145 typed blocks list anything — so
+there is nothing to strip when the summon fades. The corpus's custody machinery (`item_custody`,
+pack animals, saddlebags) remains character- and purchase-side; handing a summoned creature an item
+is caller adjudication, and the projection will keep flagging the estimated capacity. Recorded, not
+changed.
+
+**Other edges checked and already answered by the corpus:** a summoned monster cannot summon/conjure
+another creature, cannot use teleportation or planar travel, and needs an environment that can
+support it — pinned on all 18 summon-list effect rows (the vrock cannot call friends); summoned
+creatures wink out of antimagic but their time still runs; dimensional anchor and dimensional lock
+trap them in place without ending the summoning; protection and magic circle wards block the
+summoned creature's touch and end on the warded creature attacking; the efreeti's 3/day wish SLA is
+verbatim in its stat block text but SLA typing is a recorded frontier; a called creature dies when
+killed while a summoned one does not (the planar binding prose records the distinction).
+
+- 1161 tests OK (1149 → 1161: 12 new in `tools/test_summon_edges.py`), all audits and prettier
+  clean; UNTYPED-ENTRIES.md regenerated (39 → 44 typed of the summon-relevant set).
+
+### Second summon-edge pass: the wound family, summon control, and Augment Summoning (2026-12-05)
+
+The follow-up passes over the same frontier: what heals a summon, what takes it over, and the feat
+every summoner takes.
+
+- **The wound family is typed (18 spells), and it mirrors exactly.** Cure and inflict share one
+  `healing` row shape: positive energy heals the living and wounds the undead, negative energy
+  reverses it (the undead-cure path matters for called undead services); the minor pair moves a flat
+  point; the rest roll dice + 1 point per caster level, capped 5/10/15/20 single-target and
+  25/30/35/40 mass (one creature per caster level). Heal and harm carry the 10-points-per-level /
+  150-cap math and each inverts on the other creature kind; heal ends the SRD's fifteen-condition
+  list verbatim while keeping negative levels and permanent drains; harm's save cannot reduce the
+  target below 1 hp. All verified against the TXT's "as cure light wounds, except…" override pattern
+  — including cure minor's 1-point override, which the base description alone would misstate. The
+  corpus was faithful; the typing made the overrides explicit.
+- **The summon-control spells are typed:** charm monster (friendly, not obedient — orders need an
+  opposed Charisma check, the +5 save when threatened, the break-on-threat clause), dominate monster
+  (the telepathic link, full commands in a shared language, the four basic commands otherwise,
+  standard-action re-commands, Sense Motive 15), baleful polymorph (the retention list — hit points,
+  alignment, normal Hit Dice for HD-based effects, language comprehension — the +4 fatal-form save
+  bonus, the 24-hour Will save, incorporeal/gaseous immunity, the shapechanger revert), flesh to
+  stone (the corpus's `petrified` condition, carried gear turns with the subject, damage persists
+  through restoration), and slow (the action-economy squeeze plus −1 attack/AC/Reflex as
+  once-per-effect modifiers and the haste counter).
+- **A duration-parser gap closed at the source:** 19 spells said "One day/level" and parsed as
+  manual — `game_time.duration_timing` now normalizes the leading spelled-out numeral, so those 19
+  carry real `elapsed` timing (charm monster and dominate monster among them). "Once per…"
+  untouched. One downstream accommodation: `scroll_inscriptions` no longer marks an effect instance
+  that instantaneously-delivered typed spells (the wound family) correctly don't create.
+- **Augment Summoning rides the summon resolver.** `resolve_summon_entry` and `resolve_summon_list`
+  accept `augment_summoning=True`; the overlay is derived from the feat's typed rows (fail closed on
+  shape change): +4 Str / +4 Con enhancements with +2 hit points per Hit Die and +2 Fortitude
+  following the Constitution math (melee attack, damage, and grapple follow the Strength adjustment
+  through the normal math). Every option carries it — including the four elemental sizes and the ten
+  mephits — and it composes with the celestial/fiendish template math unchanged (the vrock's
+  SRD-exact Str 23 / 10d8+70 / Fort +14 → 27, +20 hp, Fort +16 under the feat).
+- Summon-relevant untyped frontier: 41 → **36** (the planar binding/ally family, gate, forbiddance,
+  maze, invisibility family, binding, elemental swarm/shambler/summon swarm/creeping doom/insect
+  plague, dispel magic pair, and the shadow-conjuration mimics remain).
+- 1177 tests OK (1161 → 1177: 15 wound-family pins, 5 summon-control pins, 6 Augment Summoning
+  tests), all audits and prettier clean.
+
 ### Animal followers: companions, paladin mounts, familiars as mounts, purchased beasts
 
 The follower stack was audited end to end: animal companions with their alternative options, the
@@ -2394,3 +2503,1473 @@ creature baselines require caller confirmation when a movement effect is active;
 speed overlays remain pending. Mounted movement consumes confirmed mount condition flags and the
 per-turn mount-control failure lock survives condition refresh. Grid paths, tactical terrain, aerial
 maneuvering, rider restrictions and many encounter condition operations remain manual.
+
+### SRD cross-audit tool: the standing Monster Manual intake gate (2026-12-05)
+
+The ANIMALS/FEY audit harness (previously session-local) is now a committed tool,
+`tools/srd_audit.py`, pointed at every transcribed monster file: each block is diffed field by field
+against the cloned Obsidian SRD 3.5 markdown mirror, and `python -m tools.srd_audit --check` fails
+on any unadjudicated difference or block the SRD side cannot be found for (exit 2 without a mirror —
+clone it, never vendor it). The protocol is in the module docstring and it is binding: a pending
+diff is a question, not an error — fix only genuine transcription errors in the TXT, record every
+mirror artifact in EXPECTED_DIFFS with its reason, and never bulk-edit a monster file from the
+report. A new Monster Manual file joins FILES the moment it lands, and its `--check` failures become
+the intake work list.
+
+At commit: 68 of 127 blocks matched (FEY complete, 22 parser/diff tests green in
+`tools/test_srd_audit.py`); the family matcher probes for the nested SRD sections (elementals,
+devils, angels, salamander, tojanida, xorn, arrowhawk), the comma-inverted animals, and Hellcat's
+parenthetical alias are the next step, after which the pending diffs on the elementals and outsiders
+are the adjudication queue. The two dinosaur adjudications are committed in EXPECTED_DIFFS and
+pinned by test.
+
+#### Matcher upgrade and the closed 2026-12-05 batch (same day)
+
+The matcher was rebuilt and the whole corpus driven to a closed batch —
+`python -m tools.srd_audit --check` exits 0 with **127 of 127 corpus blocks accounted for** (126
+matched, crysmal recorded in SRD_ABSENT with its reason), **zero unmatched blocks, and zero pending
+diffs**: every remaining difference is either fixed in the TXT or adjudicated in EXPECTED_DIFFS. 35
+tests in `tools/test_srd_audit.py`; full suite 1218 OK.
+
+What the matcher now does (each piece pinned by test):
+
+- **Compendium family tables parse per column.** The mirror's elemental/celestial tables carry one
+  creature per column — a name row (`| |Earth Elemental, Huge …| |Earth Elemental, Greater …|`) with
+  values in the same cell positions, a follow-up empty-label row carrying the per-column Size/Type,
+  and bold labels. `_pipe_fields` yields one `(name_cells, fields)` entry per creature.
+- **Wrapped values join their row.** A continuation row (its predecessor ends mid-value: dangling
+  comma or unbalanced parenthesis) appends instead of opening a new table — the Ghaele Size/Type
+  wrap is the working case, and a family name row after a table is never mistaken for a tail.
+- **Mirror trees are ranked, stubs lose.** The same monster renders in several trees (per-letter
+  compendium, the merged compendium file, the d20srd tree, epic); `srd_index` keeps the best-ranked
+  source per key and `_find_block` picks the rendering with the most real statblock labels, so a
+  truncated stub (Ghaele/Hound Archon) or a block whose Feats cell degenerated to a literal `Feats:`
+  placeholder (elder arrowhawk) never beats a whole one. Placeholder cells are dropped at index
+  time; broken label-bleed keys from the d20srd tree lose to the clean compendium columns.
+- **Cosmetic drift never flags.** Wiki links with empty display (`[[3.5 Skill List#\|]]`),
+  `<sup>B</sup>` and `^B^` bonus-feat markers, emphasis asterisks (`*+1 vorpal longsword*`), the
+  `\uf0d7` ×/x glyph, `<a>` anchors, dash classes (ASCII `-`, en `–`, em `—` compared as one), the
+  dropped comma before `touch`, letter case, hyphenation (`lowlight`/`low-light`), stray spacing
+  (`10 ft./ 10 ft.`), subtype lists as order-free subsets (the compendium drops the Tanar'ri/Baatezu
+  family subtype), and reordered attack tags (`Hoof +17 melee (3d6+6)` vs `Hoof +17 (3d6+6) melee`)
+  all normalize — while drops, duplicates (lemure's doubled `mindless`), and value changes still
+  flag. Feats/Skills compare as spelling-insensitive token sets, and the corpus's epic-feats merge
+  into its Feats line matches the epic tables' split rows.
+
+TXT fixes the audit surfaced (each verified against the official SRD text before editing): chaos
+beast Environment → _Ever-Changing Chaos of Limbo_; lillend Environment → _A chaos-aligned plane_;
+elder arrowhawk Full Attack bite +21 → +20 (the official Attack line is +21, Full Attack +20); elder
+air elemental Space/Reach → 15 ft./15 ft.; hoary steed Attack `—` → _Hoof +17 melee (3d6+6)_; djinni
+Challenge Rating → _5 (noble 8)_; the three tojanida Special Qualities lines (one truncated, one
+missing _resistance to_, one duplicated). The twelve `,, touch` armor-class artifacts in the
+earth/water elementals and three outsiders are fixed to the official single comma, and the parser
+pin that recorded them is rewritten.
+
+Adjudicated into EXPECTED_DIFFS with reasons (never edited): the dinosaurs' full errata rebuilds
+(mirror keeps the superseded first-print rows; the MM v.3.5 errata of 6/15/04 rebuilt deinonychus
+and megaraptor; TXT matches the errata block by block), the errata's Weapon Finesse bonus-feat
+companions (grig/lizard Stealthy, nixie/pixie Alertness, monkey Agile — added _alongside_ the now
+bonus Weapon Finesse), the doubled skill bonuses the official SRD prints verbatim and the
+d20srd-family mirror strips, lemure's mirrored `mindless` duplicate, and the epic feys' computed
+touch/flat-footed ACs the official line does not print (kept as engine-useful extras — note the
+hoary steed's `flat-footed 17` looks arithmetically off vs 19; transcription, not arithmetic, is
+what the audit judges).
+
+#### The mount sheets join the gate (2026-12-05, unicorn + celestial charger intake)
+
+The DM's mount-sheet file `UNUSUAL MOUNTS.txt` now sits in the audit's FILES behind a dedicated
+sheet reader (label + indented-value format; the sheet name list lives in
+`pack_animals.UNUSUAL_MOUNT_NAMES`, shared with the block slicer). Coverage: 135 blocks accounted
+for — 127 statblock blocks plus the eight mount sheets — with `--check` at exit 0. Two transcription
+errors were fixed after web verification against the official SRD text: the griffon's fly speed is
+80 ft. (the sheet said 50) and the giant wasp's sting is 1d3+6 (the sheet said 1d8+4). The sheets'
+systematic elisions are adjudicated in EXPECTED_DIFFS as classes with shared reasons: AC bonus
+breakdowns dropped, climate prefixes trimmed, (cohort) notes and (N squares) pace annotations
+elided, Special Qualities recorded as ability-name lists, Special Attacks folded into those lists,
+and Advancement/Space-Reach/Skills rows omitted where the detail lives in the sheet prose. The
+matcher gained a comma-variant prefix pass so leveled-sample sub-names
+(`Celestial Charger, 7th-Level Cleric`) match their sheet name. The newly transcribed unicorn and
+celestial charger sheets matched the mirror's own lines except for those elision classes.
+
+#### The mount-system audit (2026-12-05)
+
+The mount system's internal coherence is now audited by `tools/mount_audit.py` (nine checks, fail
+closed) alongside the gate's cross-audit of all three mount-sheet files. Canon decisions the audit
+pins: the CREATURE ROLES.txt paladin column carries three meanings — `yes` is a default choice with
+no DM gate (warpony, heavy warhorse: the SRD's "usually" mounts), `approval` demands DM approval
+(light warhorse; the ruling's unusual mounts), and a plain mount row gains the paladin path with
+both `paladinMountRequiresApproval` and `paladinMountAdvancementNeedsReview`. The paladin service
+constants are verified against the SRD mirror: called once per day as a full-round action, remaining
+2 hours per paladin level, death lockout 30 days. The celestial charger's 155 hp is the official
+document's own arithmetic (d10 averages rounded up), recorded as a document-verbatim census
+exception. The hippogriff (egg, young, adult) participates through the improved-familiar registry —
+its sheet prints carrying-capacity prose, so it is the one improved-familiar mount outside the
+custody gap list. Working stock (donkey, mule, ox) is typed without training purposes; purchase
+never grants combat training. The ox sheet stands as transcribed but unverified (no mirror section —
+recorded `SRD_ABSENT`). Recorded gaps, 63 at audit time: 60 mount-flagged creatures whose sources
+print no carrying-capacity prose (custody keeps their saddlebags empty until the DM states a load)
+and the three barding size gaps (small, tiny, huge — the equipment table prices Medium and Large
+armor only).
+
+#### The carrying-capacity derivation closes the custody gaps (2026-12-05)
+
+The SRD fully specifies carrying capacity from a creature's own numbers: Table: Carrying Capacity
+(Strength 1-29, heavy column authoritative), size multipliers with a separate quadruped set (Medium
+x1-1/2, Large x3, Huge x6 — "any creature with four or more motive limbs can carry a load as a
+quadruped"), and the Tremendous Strength rule above 29 (same ones-digit row x4 per ten points).
+Validated against every capacity line the SRD mirror prints: the equids, camel, riding dog, ox, and
+the Large Str-18 fliers (griffon, hippogriff, pegasus, giant eagle, giant owl, nightmare — wings are
+motive limbs) derive exactly under max-based thirds (light = heavy/3, medium = 2/3, rounded
+half-up), and drag is exactly five times heavy on every entry that prints it. The official data
+deviates from its own rules in recorded places: the heavy and light horse entries are Str 16 and 14
+but print the Str-15 and Str-13 rows (the transcribed prose stands, recorded as prose-vs-rules
+quirks by the audit), the spider eater and cauchemar use biped multipliers, and the chimera/dragonne
+light-medium figures sit one pound below the thirds.
+
+`tools/carrying_capacity.py` implements the derivation plus the limb-class judgment table: the 60
+mount-flagged creatures whose sources print no capacity prose are typed 45 quadruped (canids,
+felids, bears, pachyderms, spiders and cephalopods under the four-or-more rule, birds and the dire
+bat whose wings count, horse-form unicorn and celestial charger, elasmosaurus by four flippers) and
+15 biped (theropod dinosaurs, limbless snakes, and the finned swimmers). The bake types a derived
+`carryingCapacity` for each — lightLb/mediumLb/heavyLb, dragLb = 5x heavy, and a `derived` block
+carrying the rule Strength, size, limb class, reason, and convention. These are engine extras, not
+transcriptions: prose keeps precedence (the 15 prose-typed records are cross-checked through
+`PROSE_LIMB_CLASS`), the module's heavy table and multipliers are asserted equal to the sourced
+RULES.txt table and size categories at bake time (fail closed on drift), and the mount audit
+re-derives every derived record and every prose record, contradiction on any mismatch except the
+recorded quirks. The custody saddlebags rule now resolves for every mount-flagged creature (wolf 75
+lb, unicorn 400 lb, elephant 3,200 lb) where it previously kept bags empty fail closed; the audit's
+capacity check reports zero contradictions, and its recorded gaps reduce to the two horse prose
+quirks plus the three barding size gaps. The summoned-mount "carrying capacity estimated" review
+note is gone — summoned mounts carry typed capacity, and the body-plan review note now names the
+typed limb class.
+
+#### VERMIN.txt joins the gate; the summon frontier closes (2026-12-05)
+
+VERMIN.txt (37 blocks: giant ant group, bees and beetles, four swarms, the mantis, and the three
+monstrous size ladders with their devastation variants) sits in the gate behind the shared statblock
+parser; `companions.verminById` resolves the summon lists. Canon decisions the intake pins: the
+file's transcription conventions (labeled 'Vermin Traits:' heading, thousands separators and en-dash
+minuses, swarm no-grapple em dashes typed None, squares annotations inside the Space figure, epic AC
+rows without touch/flat-footed typed None, 'immune to weapon damage' as a typed immunity) parse
+without rewriting; the sheet's value errors follow the official d20srd.org text (devastation beetle
+Fort +84, Jump +31, grapple +96/+128; no touch/flat-footed on the epic AC rows; no 'Vermin Traits,'
+prefix on the devastation SQ rows), while the mirror's own artifacts are recorded classes
+(bonus-feat footnote letters, the epic Attacks:/Damage: row split, the dropped spider-swarm
+immunity, the beetle grapple where the mirror disagrees with its page). The devastation centipede's
+'+96/+128' is the SRD's own off-by-one grapple line, kept verbatim. The monstrous-scorpion ladder's
+grapples follow the improved-grab better-of-Str/Dex rule (the tiny scorpion's +0/–8 uses Dex +0 over
+Str –4), exempting it from the Str-formula census. The fiendish/celestial template applier now
+applies its typed smite maximum (+20; the 24-HD colossus was the first creature that could reach
+it). Summon frontier: closed at 208 of 208 — the DM's girallon transcription (filed in ANIMALS.txt
+beside the sea cat as the file's second magical beast, with its own BAB exception pin) completed it
+the same day.
+
+#### The Summoning school completes its typing (2026-12-05)
+
+With the creature registries complete, the remaining creature-summoning spells typed: `summon-swarm`
+(one bat/rat/spider swarm — the spider swarm resolves through `companions.verminById`, the bat and
+rat swarms recorded `awaitingTranscription`), `insect-plague` (one locust swarm per three caster
+levels, maximum six at 18th, contiguous placement, stationary), `creeping-doom` (one centipede swarm
+per two caster levels, maximum ten at 20th, non-adjacent placement, stationary unless commanded as a
+standard action within 100 feet), `elemental-swarm` (three waves — 2d4 Large at completion, 1d4 Huge
+ten minutes later, one greater ten minutes after that, at maximum hit points per Hit Die, with the
+druid's plane choice and the cleric's domain-matched portal, explicit obedience, and dismissal
+singly or in groups; all twelve elementals resolve through `summonCreaturesById`),
+`summon-instrument` (the one object summon: a handheld instrument of the caster's choice that plays
+only for the summoner), and `storm-of-vengeance` (the staged concentrated-rounds schedule: deafening
+thunder, acid, six caster-directed lightning bolts, hail, and the rounds-5-10 visibility, speed,
+ranged-attack, and spell-disruption rules). Creature references are registry-qualified
+(`creatureChoices`), and the bake validates them fail closed in both directions: an unresolvable
+choice is a bake error, and a transcribed block left in `awaitingTranscription` is a bake error
+demanding promotion into the choice list. Three Summoning-school spells stay deliberately untyped
+for lack of their machinery — Drawmij's instant summons and Leomund's secret chest (both need the
+item-custody transfer machinery: mark-paired anchors, ethereal relocation, retrieval conditions) and
+trap the soul (soul-imprisonment semantics: the HD-priced gem vessel and the trigger-object
+auto-capture) — with this paragraph as their recorded stay reason. The Conjuration (Calling) family
+(gate, the planar binding and planar ally trios) and the Creation neighbors (phantom steed,
+shambler, unseen servant) remain the summon-system's next slices.
+
+#### The Conjuration (Calling) family closes; the Creation neighbors land (2026-12-05)
+
+The DM supplied the Shambling Mound stat block (Large Plant, 8d8+24, BAB +6 grapple +15
+formula-exact, AC 20 touch 9 flat-footed 20, electricity immunity, fire resistance 10, CR 6, LA +6),
+transcribed into ANIMALS.txt — the plant the shambler spell summons at 11 Hit Dice (the block
+advances 9–12 HD with Constitution +3 per HD, so the spell row records the 11-HD override and its
+11d8+33 derivation). The first animal-file creature with a typed defense line: the no-typed-defenses
+census now carves out the mound explicitly. The Conjuration (Calling) family is fully typed and
+closed — gate (the two-mode portal: planar travel and the 1,000-XP calling with the HD control
+rules), the planar binding trio (one trap-and-service machinery pinned identical across tiers, Hit
+Dice maxima 6/12/18; Will save, SR does not prevent the call, three escape methods once per day
+each, the opposed-Charisma bargain with its natural-1 break-free), and the planar ally trio (the
+deity's vassals: Hit Dice maxima 6/12/18, up to one/two/three same-kind creatures, the 100/500/1,000
+gp-per-HD payment schedule, XP 100/250/500) — all adjudicate-only rows. The Creation neighbors:
+phantom steed (quasi-real mount, AC 18, 7 hp +1/level, speed 20 ft/level to 240, the CL 8/10/12/14
+power ladder), shambler (the summon-creature row against `animalsById['shambling-mound']`, 1d4+2
+mounds at 11 HD, seven days or seven months guard duty), and unseen servant (Str 2 force, the
+20/100-pound limits, DC-10 untrained-skill ceiling, no attack rolls ever, dissipates on 6 points of
+area damage). The Creation school's remainder (the fog walls, the object-creation pair,
+Mordenkainen's faithful hound and mansion, phase door, and friends) is the next slice.
+
+#### The Conjuration (Creation) school closes (2026-12-05)
+
+The largest spell slice yet: all 24 untyped Creation spells typed, closing the school. The fog
+family shares the `fog-area` operation — a 20-foot-radius, 20-foot-high bank obscuring sight beyond
+5 feet (20% / total concealment), with wind dispersal per the prose (fog cloud: moderate 4 rounds /
+strong 1; solid fog and acid fog: severe only) — that solid fog thickens into a movement barrier
+(5-foot speed, −2 melee attack and damage, no ranged weapons but magic rays, no 5-foot step, falling
+damage reduced 1d6 per 10 feet) and acid fog adds 2d6 acid on the caster's turn to every creature
+and object within. Cloudkill stages its poison by Hit Dice (≤3 auto-kill no save; 4–6 slain unless
+Fortitude — success means 1d4 Con damage each round; 6+ takes 1d4 Con damage each round, Fort
+halves; the source's 6-HD overlap transcribed as printed) and rolls forward 10 feet per round;
+incendiary cloud burns 4d6 fire (Reflex half each round) and moves up to 60 feet per round under
+concentration. Sleet storm (40-foot cylinder, DC 10 Balance at half speed, extinguishes torches),
+web (anchoring, the DC 20 Strength / DC 25 Escape Artist escape ladder, 5-feet-cover /
+20-feet-total-cover, 2d4 fire to creatures within burning webs), and Evard's black tentacles
+(grapple modifier caster level +8 as a Large Str-19 attacker, 1d6+4 crushing, immune to all damage)
+type the area hazards. Acid splash and Melf's acid arrow are the engine's first `damage-delivery`
+rows (ranged touch). The object creations ride `create-object`: create water (2 gallons/level, the
+8-lb-gallon weights), create food and water (three humans or one horse per level for 24 hours; decay
+and purify-freshness rules), minor creation (1 cu ft/level of vegetable matter; using a created
+object as a material component fails the spell), and major creation with its per-material duration
+table (vegetable 2 hr/level → stone 1 hr/level → precious 20 min/level → gems 10 min/level → rare
+metals 1 round/level, no cold iron). The wall trio rides `wall` with per-square hit points,
+hardness, and break DCs (iron 30 hp/inch hardness 10 DC 25+2; stone 15 hp/inch hardness 8 DC 20+2;
+iron's topple crush 10d6 Large-or-smaller), and wall of thorns deals 25-minus-AC per round of
+movement (Dexterity and dodge excluded). The refuges and guards are their own operations: Leomund's
+secure shelter (arcane-locked, alarmed, unseen-servant staffed), Mordenkainen's faithful hound
+(30-foot bark, +10 bite 2d6+3, the 1-hour → 1-round duration flip, 100-foot leash), the magnificent
+mansion (two servants per level as visible unseen servants), phase door (usage-counted,
+observable-actions-only trigger conditions), sepia snake sigil (suspended animation without spell
+recovery), and fire seeds (the 20d6 acorn pool and the eight-berry command-detonated bombs). The
+Conjuration frontier is now exactly accounted: Healing (13) and Teleportation (10) remain their own
+coherent slices, plus the three deliberate Summoning stays with recorded reasons.
+
+#### The Conjuration (Healing) family closes (2026-12-05)
+
+The poison pair stages its immunity differently, transcribed verbatim: delay poison postpones any
+poison in the system or encountered during the duration until after it (and cures nothing), while
+neutralize poison ends temporary effects, grants save-free immunity for its 10 minutes/level, and
+carries the alternative detoxify-a-poisonous-creature-or-object use. The removal quartet rides the
+healing operation with explicit removal lists: remove blindness/deafness (cures one of the pair,
+normal or magical, repairs but does not replace lost organs, counters and dispels both spells),
+remove disease (all diseases, parasites including green slime, the special-disease caveat, no
+reinfection prevention), remove paralysis (the reroll ladder — negated at one creature, +4
+resistance at two, +2 at three or four), and heal mount (heal's machinery narrowed to the paladin's
+special mount). The restoration trio ladders: lesser (dispel one ability penalty or cure 1d4 damage
+to one score; exhausted improves to fatigued), restoration (plus one level restored within one day
+per caster level of the casting, all temporary damage, one ability's permanent drain, 100 gp diamond
+dust), greater (all negative levels within one week per caster level, all abilities,
+insanity/confusion removal, 500 XP). Regenerate types limb regrowth (1 round if members present,
+2d10 otherwise), 4d8 +1/level (max +35), and all nonlethal damage. The raise-dead trio shares its
+ordeal machinery (soul free and willing, level/HD loss unrepaired, the 50% prepared-spell and
+spontaneous-slot losses, hit points equal to current Hit Dice, the whole-body requirement, the
+creature-type and old-age exclusions) and ladders its mercy: raise dead (one day per caster level,
+body whole, 5,000 gp), resurrection (10 years per caster level, any small portion of the body, full
+hit points with no spell loss but still one level, 10,000 gp), true resurrection (no remains needed
+given unambiguous identification, no level loss at all, elementals and outsiders may return, 25,000
+gp — the trio's material costs pinned at 5,000/10,000/25,000 with the true-resurrection price
+verified against d20srd.org). The Conjuration frontier is now exactly the Teleportation family (10)
+plus the three deliberate Summoning stays.
+
+#### The Conjuration (Teleportation) family closes — the school is complete (2026-12-05)
+
+The teleport row's d% familiarity table and the carried-objects/willing-creature party rules moved
+into shared helpers (`_teleport_familiarity_table`, `_teleport_party_rules`) that the whole family
+now reuses. Greater teleport overrides the base machinery: no range limit, no off-target chance, an
+unseen destination requires a reliable description, and insufficient or misleading information
+deposits the caster back where they started. Teleport object moves an object (never creatures or
+magical forces) on the same d% table with the Ethereal-Plane option — the origin point stays faintly
+magical until the item is retrieved, and a targeted dispel magic brings it back. Dimension door
+trades the table for an exact arrival with the three-step shunt ladder (1d6 and 100 feet, +2d6 and
+1,000 feet, +4d6 and the spell fails). The fixtures and banishments are their own operations:
+teleportation circle (a nearly-invisible 5-foot circle teleporting as greater teleport to a fixed
+destination, the rogue-only Search/Disable Device DC 34 trap rules, permanency with the 10-minute
+re-arm), plane shift (up to eight willing hand-linkers, the 5d%-mile arrival scatter,
+instantaneous-then-ends), refuge (the willingly-given escape token broken with its command word, or
+the altered casting that pulls the caster to within 10 feet of the possessor with no choice to
+refuse), transport via plants and tree stride (the druids' plant network — same-kind living plants,
+the five-band transport-range table, one entry per caster level, the slain-if-the-tree-falls rule),
+word of recall (the sanctuary designated at preparation, arriving in its 10-by-10 area, the
+possession-blocking Will save), and maze (the DC 20 Intelligence escape each round, the 10-minute
+expiry, teleport and dimension door useless but plane shift an exit, minotaurs immune). Tree
+stride's unstated saving throw and spell resistance are recorded as a source note (review), not
+invented. **The Conjuration school is complete**: every spell typed except Drawmij's instant
+summons, Leomund's secret chest, and trap the soul, whose recorded stay reasons are unchanged. The
+spell-typing frontier moves to the school of the user's choosing.
+
+#### The Evocation energy-blast family closes (2026-12-05)
+
+The largest spell family slice: 33 Evocation spells typed — the damage-delivery core through the
+shared `_energy_blast` helper (energy, the dice schedule, the save, the area, spell resistance) plus
+the fixture-shaped strays. The blasts: fireball and delayed blast fireball (the bead rules — ranged
+touch through narrow passages, the 5-round delay, the 25% handle-detonation chance), lightning bolt
+and chain lightning (the arc targeting: secondaries = caster level max 20, half damage, 30 feet of
+the primary, no repeats), burning hands, cone of cold, ice storm (the one no-save blast, 3d6
+bludgeoning + 2d6 cold, −4 Listen, half-speed ground), meteor swarm (four spheres; targeted = ranged
+touch with 2d6 bludgeoning no save and no save vs fire; separate saves per sphere), scorching ray
+(rays 1 + 1 per four levels beyond 3rd, max 3), searing light (the four-row per-target damage table
+with the light-vulnerable-undead tier), polar ray, ray of frost, shocking grasp (+3 vs metal), magic
+missile (unerring force; two at 3rd through five at 9th), produce flame and flame blade (dual
+touch/thrown delivery, per-attack duration costs), flame strike (half fire, half divine power immune
+to fire resistance), fire storm (the plant-creature exclusion), call lightning and call lightning
+storm (3d6/5d6 bolts, 3d10/5d10 stormy outdoors, max 10/15 bolts), shatter (area, targeted, and
+crystalline-creature forms), sunbeam and sunburst (blindness with the undead 1d6/level tiers and the
+destruction clause, fungi/mold/oozes/slimes treated as undead, sunburst's darkness-dispelling),
+flaming sphere (the directed rolling ball), chaos hammer (the lawful/neutral/chaotic damage split
+with the slow rider), blade barrier (force damage with the cover bonus), fire shield (warm/chill
+retaliation split, the source's unstated save/SR recorded as a review note), gust of wind (the size
+ladder, Fortitude negates as printed), wind wall (the ranged-deflection rules), wall of fire (the
+radiant bands, pass-through damage, cold extinguishing), whirlwind (the two-save pickup ladder),
+holy sword (+5 holy, magic circle emission), and sympathetic vibration (structure-only, hardness
+ignored). The Evocation remainder is the force-object family (the five Bigby's hands, Mordenkainen's
+sword, spiritual weapon, Tenser's floating disk, Otiluke's spheres, forcecage, wall of force, wall
+of ice), the light family (dancing lights, continual flame, darkness, deeper darkness, daylight,
+faerie fire, invisibility purge), and the odd fixtures (contingency, miracle, sending, imbue with
+spell ability, helping hand, earthquake).
+
+#### The Evocation force-object family closes (2026-12-05)
+
+Fourteen spells typed. The five Bigby's hands share `_bigby_hand` — the interposing-hand base
+machinery (a Large hand with the caster's undamaged hit points, AC 20 (−1 size, +11 natural), saves
+as the caster, no attacks of opportunity, blocked by antimagic fields but not by prismatic walls,
+destroyed by disintegrate or dispel magic, the 2,000-pound push-past slowdown, move-action
+retargeting) — and differ only in offense: interposing (cover +4, never pursues), forceful (the +14
+bull rush with its always-on charging bonus and no speed limit), grasping (contact +10 / grapple
+with +4-for-Large, holds without harming, +16 bull rush), clenched fist (moves 60 feet, 1d8+11,
+Fortitude or stunned 1 round, +15 bull rush), and crushing (grapple +12 for Strength 35, 2d6+12
+lethal per check, +18 bull rush). The floating weapons strike on their own: spiritual weapon (1d8 +1
+per three levels max +5, BAB + Wisdom, strikes as a spell so damage reduction doesn't help, force so
+incorporeal miss chances don't apply, the first-strike spell-resistance check that dispels on
+resistance, move-action redirection, touch AC 12) and Mordenkainen's sword (CLA +3 enhancement,
+4d6+3 force, 19–20/×2, standard-action redirection, AC 13). Tenser's floating disk carries the
+100-lb-per-level load and the wink-out conditions. The Otiluke's spheres trap: resilient sphere's
+damage-immune globe with its four destroyers (rods of cancellation and negation, disintegrate,
+targeted dispel magic — all without harm to the subject), the telekinetic variant's one-sixteenth
+weightlessness with the 5,000-pound lift and the harmless 60-foot fall, and the freezing sphere's
+water-freezing rules with the DC 25 Strength/Escape Artist escape and the held-charge burst on the
+caster. The force walls: forcecage (barred 20-foot cube vs windowless 10-foot cell,
+ethereal-blocking walls, resists dispel magic), wall of force (immune to all damage, the four
+destroyers, gaze attacks operate through it), and wall of ice (3 hp/inch, break DC 15 + caster
+level, the no-save frigid air after a breach, the hemisphere without it, the disruption save that
+fails the spell). Evocation's remainder is now exactly the light family (7) and the odd fixtures
+(contingency, earthquake, helping hand, imbue with spell ability, miracle, sending) plus Leomund's
+tiny hut.
+
+#### The Evocation school closes (2026-12-05)
+
+The final 14 spells: the light family shares the `light-and-darkness` operation — darkness (20-ft
+radius), deeper darkness (60-ft, counters including daylight and light), and daylight (60 bright +
+60 dim, and explicitly _not_ true daylight for light-vulnerable creatures), each carrying the
+20%-concealment-even-for-darkvision rule, the lightproof-covering block, the mutual temporary
+negation when brought together, and the counters/dispels ladder. Dancing lights (the three versions,
+the 10-foot mutual radius, permanency), continual flame (heatless, coverable not smotherable),
+faerie fire (the concealment-negation list including the 2nd-level-or-higher darkness carve-out),
+and invisibility purge (its unstated save/SR recorded as a review note) type the rest of the family.
+The fixtures are their own operations: contingency (the one-third-caster- level max-6th companion,
+the 10-minute minimum combined casting, the one-at-a-time dispel, the 1,500-gp statuette),
+earthquake (the full terrain table — cave collapse, cliffs, open ground with the 25% fissure roll
+and the grinding-shut kill, structures at 100 unhalved damage, the quicksand marsh, the
+pinned-rubble minute clock), helping hand (the seven-row locate table, the outstretched-palm
+failure, the closest-match-only rule), imbue with spell ability (the HD table, the caster-level
+variable characteristics, the 4th-level slot lock), Leomund's tiny hut (the 70° interior with its
+1-degree-for-1 rule, the hurricane threshold, the total-concealment occupants), miracle (the four
+XP-free standard requests, the 5,000-XP powerful requests, the 9th-level save DCs, the >100-gp
+component pass-through, the refusal clause), and sending (the 25-word limit, the 5% cross-plane
+failure). **The Evocation school is fully typed** — 61 spells typed across three slices (the
+energy-blast core, the force-object family, and the lights and fixtures). The spell-typing frontier
+now stands at 264 untyped spells, led by Transmutation (82), Divination (39+3), and Abjuration (37).
+
+#### Transmutation opens: the polymorph family and the personal buffs (2026-12-05)
+
+Nineteen spells typed. The polymorph family rides the `form-assumption` operation alter self
+established: polymorph (same type, one size step, HD cap 5, the physical-qualities gains list,
+the 120/60 movement caps) keeps its own supernatural and spell-like abilities except those
+needing a body part the new form lacks — its defining difference from alter self; shapechange
+(any nonunique creature, Fine to Colossal, HD cap 25, incorporeal and gaseous forms allowed)
+grants all extraordinary and supernatural abilities of the form and takes its type — with the
+source's self-contradiction between its alter-self-derived body text (Ex attacks only) and its
+override paragraph (all Ex and Su) transcribed as printed with an anomaly note and the override
+marked operative; animal shapes is the mass tier (one willing creature per caster level within 30
+feet, all the same animal kind, HD cap 20, the alternate-form special ability, individual
+full-round opt-out); polymorph any object is its own operation with the duration-factor increase
+list and the seven-row duration table (pebble-to-human 20 minutes through manticore-to-shrew
+permanent), the granted Intelligence, the barred valuable materials and cold-iron reproduction,
+and the seven-spell duplicate list; reduce animal rides the size-change operation with the
+natural-attack damage reduction. The personal buffs: blink's two-plane defense and offense
+ladder (50/20/0 miss chances by attacker capability, the +2 invisible strike, the 1d6-per-5-feet
+shunt), darkvision (permanency), feather fall (the free-action-even-off-turn casting, the size
+equivalences), gaseous form (DR 10/magic, the armor-worthless list, perfect 10-foot flight),
+glibness (+30 Bluff with the caster-level-check lie shield), pass without trace, water walk (even
+lava — heat still applies), wind walk (10-ft perfect or 600-ft poor flight, the 5-round form
+changes, the 600-ft warning descent), the ethereal pair (one shared base state, etherealness
+adding the hand-linked companions), time stop (1d4+1 apparent rounds, the invulnerability rule,
+the antimagic-field bar), meld into stone (the spell-interaction table: stone shape 3d6 without
+expulsion, passwall without damage), statue (hardness 8, the free-action flicker), and tree shape
+(+10 natural armor, Dex and speed 0, critical immunity). Transmutation's remainder: the plant
+family, the object-transformation utilities, the telekinesis family, and the rest of the
+buffs.
+
+#### Transmutation continues: the plant/wood family (2026-12-05)
+
+Seventeen spells. The ground effects: entangle (40-ft.-radius spread, the full-round DC 20
+Strength/Escape Artist break-free, the Reflex-partial not-entangled-but-half-speed outcome, the
+each-round re-entangle attempts, and the plants'-nature note) and the spike pair typed as magic
+traps — spike growth (1d4 piercing per 5 feet on foot, appearance unchanged, the outdoor-setting
+exclusion list, the Reflex-partial foot/leg injuries that halve land speed for 24 hours or until
+a cure spell with the 10-minute Heal-check dressing alternative, rogue-only Search DC 28 or 27
+for a ranger) and spike stones (half speed through the area as the base impediment, 1d8 piercing
+per 5 feet, the same injury machinery, Search DC 29). The plant-creature control pair: command
+plants sways (attitude friendly, opposed-Charisma check for anything the plant wouldn't
+ordinarily do, retries not allowed, no suicidal orders) while control plants commands outright
+by voice in any language, ignores suicidal commands — and drops spell resistance to No where
+command plants carries Yes; transcribed as printed. Animate plants rides the animated-object
+statistics (one Large or smaller plant per three caster levels with the Huge/Gargantuan/Colossal
+equivalences, move-action retargeting, no plant creatures or nonliving vegetable matter) with
+its alternative usage duplicating entangle at spell-resistance-bypassing strength for 1
+hour/level. The growth pair carry their two versions (overgrowth 5-ft speed — 10 for Large+
+against enrich-one-third-above; prune to one-third size against stunt one-third-below) and
+counter each other by name. The treant-makers: liveoak (healthy Huge oak, placement limits,
+one-word-per-level trigger phrase, dispel vs release rooting) and changestaff (the 28-day
+ash/oak/yew preparation, crumbles-to-powder staff destruction, always-at-full-strength
+respawning). The utilities: spellstaff (permanent until discharged, one spell, stored
+components), ironwood (steel equivalence, metal-spells-blanket with the wood-spells carve-out
+and the does-not-burn clause, the half-amount +1 enhancement path), warp wood (the size
+equivalences, the unwarp mode, make-whole's uselessness against it), wood shape (the 30%
+moving-parts failure), goodberry (2d4 berries, the 8-hp/24-hour cap), quench (nonmagical fire
+extinguishing, the +15-capped dispel check, 15d6-capped fire-elemental damage, the artifact-
+immune magic-item targeting), and giant vermin (the CL-to-size ladder Medium through Colossal,
+simple commands only). Transmutation's remainder: the object-transmutation utilities, the
+telekinesis family, and the rest of the buffs.
+
+#### Transmutation continues: the object/cantrip utilities (2026-12-05)
+
+Fifteen spells. The pocket toolkit: mage hand (5-lb. unattended telekinesis, move-action 15-foot
+propulsion, range-exceeded ending, the school's first concentration-kind duration riding as
+{'kind': 'concentration'}) and open/close (the 30-pound cap, the anything-resists failure, the
+brass key). The repair pair: mending's full text (small breaks, the one-break weld list, rejoined
+ceramic/wood/leather, magic items repaired but not restored, no rods/staffs/wands, no creatures
+including constructs) and make whole — whose printed block repeats the mending prose before an
+override paragraph that removes the small-breaks and one-break limits entirely (any substance,
+multiple breaks, as strong as new); the override transcribed as operative with the borrowed-intro
+structure noted in the row. The writing utilities: erase (the removable list vs illusory script
+and symbol spells, the 90% unheld nonmagical chance, the DC 15 caster-level check with the
+natural-1-or-2 always-fail clause and the activate-instead failure on explosive runes/glyph/sepia
+snake sigil — the registry's "See text" saving throw carries a prose-defines-no-save note) and
+secret page (the special-word reveal with at-will re-hiding and double-repetition removal,
+detect magic's dim-magic-only, true seeing's presence-not-contents unless combined with
+comprehend languages, the erase vulnerability). The rope pair: animate rope (the 50-ft.+5/level
+length with the thickness/diameter adjustments, the six-command vocabulary at one move-action
+command per round, the 1-foot enwrap radius via ranged touch, the 2-HP/AC-10/DC-23-burst hempen
+statistics, the bound-spellcaster DC 15 Concentration check, the +2 Use Rope bonus) and rope
+trick (the extradimensional space outside the multiverse of extradimensional spaces, the
+eight-creature cap with the rope-counts-as-one rule, 16,000-pound support, the invisible
+see-only-out window, the interface blocks spells and area effects, the everything-drops-out
+ending, the nesting hazard note). The movers and makers: animate objects (one Small/CL with the
+five-step equivalence ladder, permanency), fabricate (same-material conversion, minerals at
+one-tenth volume, the Craft-check clause, casting time 1 round per 10 cu. ft.), and shrink item
+(1/16 per dimension ≈ 1/4,000 volume/mass, four size categories, the clothlike option, the
+toss-or-command restore that ends the spell, shrinking even burning fire, the permanency
+caster-only clause; the registry's manual "One day/level; see text" rode as an explicit
+day/level dict). The messaging pair: message (the four-item barrier list, the non-straight
+open-path circumvention, sound-not-meaning, the lip-reading note, copper-wire focus) and
+whispering wind (delivery-whether-or-not-anyone-listens, the 25-word/1-round-sounds/faint-stirring
+payload options, the 1-mph to 1-mile-per-10-minutes speed band, the swirl-and-wait delivery, the
+no-verbal-components rule shared with magic mouth; the registry's manual "No more than 1
+hour/level or until discharged" rode as an explicit hour/level dict with noMoreThan and
+untilDischarged flags). Transmutation's remainder: the stone/earth/metal family and the misc
+tail.
+
+#### Transmutation continues: the stone/earth/metal family (2026-12-05)
+
+Fourteen spells. The terrain reshapers: soften earth and stone (the mud/sand/clay triad, the
+1-to-4-foot depth by ground toughness, the Reflex-caught 1d2-rounds mud trap vs the half-speed
+success, the loose-dirt floor rules, cavern ceilings and cliff faces with their moderate
+collapses, and the settle-damage clause for manufactured structures) and move earth (dirt only —
+the no-rock-formations bar, the 10-minutes-per-150-foot-square casting scale peaking at 4 hours
+10 minutes for the 750-foot maximum, the glacierlike fluidity, the no-tunneling and no-burying
+bars). The transmute trio: transmute mud to rock (the escape-before-hardening Reflex, countering
+rock to mud) and transmute rock to mud (magical stone untouched, the 10-foot mud depth, the
+hip/chest-deep sink with 5-foot speed and the −2 attack/AC, the brush bridge, the ceiling
+casting's 8d6 cave-in halved on Reflex, the worked-stone immunity gradient from castles to small
+buildings, the dispel/mud-to-rock restore and the days-long evaporation) — plus transmute metal
+to wood (the area burst, the 20+CL magic-object SR, artifact immunity, the −2 weapons and the
+splinter-on-natural-1-or-2 rule, the armor's strike-driven decay on natural 19–20, and
+wish-class restoration only). The metal-bane pair share a temperature-metal operation: chill
+metal and heat metal (the no-save unattended nonmagical metal vs magical saves, the one-fifth-
+weight full-damage rule with the 1–2-point minimum, the seven-round warm/hot/searing ladder,
+the point-for-point cold/fire negation, and the underwater asymmetry — chill freezes and floats,
+heat half-damages and boils). Stone shape transcribes as wood shape's stone twin (the 30%
+moving-parts failure, soft-clay material). The targeted destroyers: rusting grasp (touch
+destruction of iron, the 3-foot-radius oversized rule, metal magic-item immunity, the 1d6-AC
+combat corrosion, the AoO-provoking weapon strikes, 3d6+CL against ferrous creatures, the
+manual see-text duration riding as 1 round/level touch attacks), repel wood (the set-path wave,
+the 3-inch fixed/loose split, the 40-feet-per-round repulsion, the shield loosed as a move
+action, magic items repelled but antimagic blocks), passwall (10 + 5-per-three-levels depth to
+the 25-foot cap, the niche rule for thick walls, the nearest-vs-far-exit ejection split between
+natural expiry and dispel), reverse gravity (the upward fall, the top-of-area oscillation, the
+Reflex secure-itself needing a hold), stone to flesh (the petrification cure with the DC 15
+Fortitude survival save, the inert-flesh rule with the stone-golem-to-flesh-golem example, the
+1-to-3-foot cylinder), and awaken (the 24-hour casting with the caster's Will save at 10 + HD
+to succeed, the animated-object tree with 3d6 ability scores and the plant type, the animal's
+3d6 Int/+1d3 Cha/+2 HD becoming magical beast (augmented animal) barred from companion roles,
+the language grant, and the 250 XP cost). Transmutation's remainder: the misc tail.
+
+#### Transmutation school closes: the misc tail (2026-12-05)
+
+Seventeen spells close the school. The creation/consumption pair: bless water (the 25-gp
+powdered-silver component, Will-negates-object) and purify food and drink (the spoils-unholy-water
+clause, the no-subsequent-decay bar, the 8-pounds-per-gallon note). The elemental-control quartet:
+control water (lower's whirlpool-on-the-deep-ocean rule and its slow-on-water-creatures effect,
+raise's spill-over-onto-land, the reshape-a-dimension rule), control weather (the season table
+Spring through Late winter, the 10-minute manifestation cadence, the standard-action
+redesignation, the druid's doubled duration and 3-mile radius, 4d12 hours), and control winds
+(the four wind patterns, the eye of calm, the per-three-levels strength step, the
+Fortitude-each-round exposure, and the five-step wind ladder from strong-sailing to
+tornado-destroys-nonfortified). The weapon rites: corrupt weapon (bless weapon's evil
+counterpart — the not-actual-enhancement bypass rule, the alignment-override, the
+projectiles-don't-confer clause, every threat against good a critical, keen/vorpal exempt),
+disrupting weapon (the HD-capped destruction on a Will save with SR not applying to it), flame
+arrow (fifty touching projectiles, +1d6 fire, ignites objects not creatures), and magic stone
+(hurled-20/slung-50 range increments, 1d6+1 or 2d6+2 against undead, the 30-minute-or-discharged
+life). The death machinery: disintegrate (the 2d6/CL ray capped at 40d6, the fine-dust
+disintegration with equipment unaffected, the force-object interaction vs globes and antimagic,
+the 5d6 partial-save path, one target per casting), temporal stasis (the untouchable suspended
+animation until dispel or freedom, the 5,000-gp dust), and reincarnate (the willing-soul gate,
+the 1-hour new young adult body, the unchanged class/BAB/saves/HP, the level-or-Con loss that
+cannot be repaired, the fifteen-row humanoid d% table — whose TXT print dropped the + prefixes
+on positive Con entries, restored from d20srd.org with the anomaly recorded in the row, and the
+other-race, unreturnable-type, and no-old-age bars). The slot utilities: mordenkainen's
+lucubration (recall one ≤5th-level spell cast within 24 hours, components must be re-provided)
+and rary's mnemonic enhancer (prepare three levels with cantrips as halves, or retain a
+just-cast ≤3rd, both fading after 24 hours uncast). The snare (Search DC 23 with trapfinding,
+the tree-snap 1d6 lift vs the entangling fallback, DC 23 Escape Artist or Strength as a
+full-round action, AC 7 / 5 hp, until-triggered-or-broken riding as adjudicate-only).
+Pyrotechnics (fireworks' 120-foot Will-negated blindness vs smoke's darkvision-defeating cloud
+with the −4 Str/Dex and the after-leaving persistence, SR split between the versions, the
+magical-fire source damage). Telekinesis's three modes: sustained force (25 lb/CL at 20
+ft/round, the one-hand manipulation with Intelligence-check delicate work, ends on dropped
+concentration or range-forcing), the combat maneuver (bull rush/disarm/grapple/trip without AoOs,
+CL for BAB, Int or Cha for Str/Dex, no reactive attempts, no save but SR applies), and the
+violent thrust (one object or creature per CL hurled by attack rolls, weapons as standard damage
+with arrows as daggers, creatures negating by Will, the fall-as-10-feet impact). Transmutation
+is closed: all 82 spells typed, the largest school in the book, following Evocation and
+Conjuration.
+
+#### Divination opens: the detect and scry/locate families (2026-12-05)
+
+Twenty-one spells. The alignment quartet rides a shared `_alignment_detect` helper: the
+three-round study ladder (presence, count-and-strongest, power-and-location with direction-only
+outside line of sight), the overwhelming-aura stun rule (opposite-aligned caster, source HD or
+level at least twice character level, stunned 1 round and the spell ends), the five-row aura
+power table (evil creature / undead / evil outsider / evil-deity cleric / evil item or spell HD
+and level bands), the four-row lingering-aura table (dim auras from 1d6 rounds to 1d6 days), and
+the standard barrier list. The TXT prints detect good and detect law with detect evil's body
+verbatim plus override paragraphs (and detect chaos likewise) — the borrowed-body structure noted
+in each row with the override machinery transcribed per alignment; detect good's extra note that
+healing potions, antidotes, and similar beneficial items are not good is captured. Detect magic
+carries the Spellcraft-check third round (one check per aura, DC 15 + spell level or 15 + half
+caster level for a nonspell effect), the two-row spell/item power table, the distortion note, and
+permanency. Detect animals or plants brings the four condition categories (normal 90%+ through
+weak/terminal) with the weaker-category rule; detect snares and pits transcribes its hazard
+detections (quicksand the snare, sinkhole the pit, unsafe natural rock the deadfall) against its
+complex/magic/safe-trap exclusions; detect thoughts adds the Int-26-overwhelming stun, the
+location limit, and the Will-negated third round with animal-intelligence instinctual thoughts;
+detect undead gets its own four-row HD strength table and the good-aligned stun. Detect scrying
+types the opposed-caster-level-check scrier vision; the sensor family spans arcane eye (the
+30/10-foot speeds, the 1-inch gap, the inert-without-concentration rule), clairaudience/
+clairvoyance (the known-locale gate, the enhanced-senses block, the lighting asymmetry), and
+greater scrying — with the full knowledge/connection save-modifier tables, the 5%-per-level
+through-sensor spell list, the 24-hour retry bar, and the learn/return/break anti-scrier task
+list (DCs 30/50/opposed, the 21st-level floor). Locate object and locate creature split the
+shared direction-sensing operation (the latter's printed block carries locate object's body
+verbatim with the override noted); discern location's nothing-short-of list, find the path's
+maze-exit-in-a-single-round clause and the recipient-only keying, find traps' half-caster-level
+insight bonus capped at +10 with the no-disable note, and know direction's get-lost-again
+clause. Divination's remainder: the augury/commune divination chain, the legend-lore family,
+the language and telepathy utilities, and the sight enhancements.
+
+#### Divination school closes: the divination chain and the utilities (2026-12-05)
+
+Twenty-one spells close the school. The divination chain: augury (the 70% + 1%-per-level chance
+capped at 90%, the secretly-made roll, the four-result ladder Weal/Woe/Weal-and-woe/Nothing, the
+half-an-hour foresight horizon, and the shared-dice rule for repeated castings on the same topic),
+divination (the same chance machinery at one-week horizon with the false-information exception),
+commune (one yes-or-no question per caster level with "Unclear" legitimate and the five-word
+phrase escape hatch, the entity-purpose caveat, the 100 XP cost), commune with nature (three
+facts from the nine-subject list, the mile-per-level outdoor vs 100-feet-per-level underground
+radii, the no-dungeons-or-towns bar), contact other plane (the full seven-row plane table with
+the parenthesized appropriate-Elemental column, the Int/Cha-to-8 decrease machinery, one question
+per two caster levels, the four answer results), legend lore (the three knowledge tiers
+1d4×10-minutes/1d10-days/2d6-weeks with the recursive better-next-time clauses, the 11th-level
+rule of thumb), and vision — printed with legend lore's body verbatim (plus the lesser-spells
+preamble) and the override paragraph operative: the CL-check-with-maximum-+25 machinery and the
+100 XP cost. The item-analysis pair: analyze dweomer (free-action-per-round examination, the
+attended object's Will save with the 24-hour immunity, artifacts excluded) and identify (the
+100-gp pearl infusion, artifact exclusion). The sight pair: arcane sight (the no-concentration
+detect-magic analogue at 120 feet, the standard-action creature probe registering spell-like as
+arcane, permanency) with its greater override (automatic spell/effect identification, no item
+identification, no permanency — the borrowed body noted). The language utilities: comprehend
+languages (touch-gated, literal-meaning-only, the 250-word page rate, secret-page/illusory-script
+foiling, permanency), read magic (the thereafter-reads-free clause, the glyph/symbol Spellcraft
+DCs 13/16/10+level, permanency), and tongues (one language at a time with several understood, the
+voice-range limit, permanency). The eyes: prying eyes (1d4+CL Fine-construct scouts with the full
+stat block — 1 hp, AC 18, fly 30 perfect, +16 Hide, CL-capped +15 Spot — the 25-word command, the
+1-round-per-hour replay rate, the 1-mile range cutoff with the can't-tell-why-it-died clause, the
+per-eye dispel rolls) with its greater override (true seeing at 120 feet, full-speed darkened
+navigation, +25 Spot cap). The beast-speech trio shares one operation: speak with animals, speak
+with plants (the regular plant's limited surroundings), and stone tell (who-touched-them and
+what-is-hidden revelations with the perspective caveat). Rary's telepathic bond (Int 3+
+willing creatures, leave-yourself-out option, any-distance-not-cross-plane, the two-creatures-
+per-permanency limit). Divination is closed: all 42 spells typed.
+
+#### Abjuration opens: the wards-and-barriers slice (2026-12-05)
+
+Fourteen spells. The alarm ward (Tiny-or-larger trigger with the password exemption, the mental
+variant's one-mile single-ping that wakes from sleep without breaking concentration vs the
+audible hand-bell with its 10-feet-per-door and 20-feet-per-wall reductions, the 180-foot faint
+hearing, ethereal and astral creatures exempt, permanency). The portal-lock pair on one
+operation: hold portal (wood/metal/stone, negated by knock or dispel, +5 break DC) and arcane
+lock (+10 break DC, the owner-passes-freely rule, knock suppresses for 10 minutes without
+removing, gold-dust material, permanent). The energy-protection family on a shared helper —
+protection from acid/fire/frost/lightning/thunder (the 12-points-per-caster-level pool capped at
+120 at 10th, the resist-energy overlap-and-no-stack note) with the frost/cold and thunder/sonic
+name-vs-damage-type splits noted in the rows. The perception-hiding pair: hide from animals
+(all sensory capabilities excluded, ends on touch or attack) and hide from undead (the
+nonintelligent-auto-affected vs intelligent-single-Will split, the turn-or-command trigger).
+Sanctuary's attack-refusing Will gate with the lost-action consequence and the subject-breaks-by-
+attacking rule. Remove fear (the +4 morale bonus, the suppression of an active fear effect,
+countering cause fear — its manual "10 minutes; see text" riding as an explicit 10-minute dict).
+The divination-concealment pair: undetectable alignment (24 hours, all forms of divination) and
+obscure object (8 hours, the targeted-vs-nearby failure split). Abjuration's remainder: the
+dispel family, the shell/globe/repulsion family, the glyph/trap family, and the great banishments.
+
+#### Abjuration slice 2: the dispel-and-repulsion family (2026-12-05)
+
+Eight spells. The dispel family on a shared helper (the TXT gives greater dispel magic the full
+dispel magic prose and overrides only the check): three modes — the targeted dispel (1d20 + CL,
+maximum +10 vs +20, DC 11 + spell level, the conjured-object check that ends the conjuring
+spell, magic items suppressed 1d4 rounds with interdimensional interfaces closed, artifacts and
+deities untouched, automatic success on your own spells), the area dispel (20-ft. radius,
+highest-level spell first with progressive fallback, overlapping areas end only in the overlap,
+conjured creatures returned whence they came), and the counterspell (a dispel check rather than
+a true counter). Greater adds the remove-curse clause. Instantaneous-duration effects cannot be
+dispelled; spell-like effects can be dispelled but not countered. The hedge-barrier pair:
+antilife shell (the eleven hedged creature types and the construct/elemental/outsider/undead
+exemption, defensive-only use, forcing collapses the barrier) and antiplant shell (attacks by
+plant creatures and animated plants, forcing strains and collapses). Repel metal or stone
+mirrors repel wood's wave line with the 500-pound loose-object threshold and the
+armor-drags-bearer rule. Repel vermin: the one-third-hit-dice gate, the Will-save crossing with
+2d6 damage, the pressing pain. Repulsion: the size-at-casting field, the failed save's no-
+movement rule, the otherwise-unrestricted actions, the move-closer nothing-happens clause.
+Mordenkainen's disjunction: the carry-or-touch exemption, permanent items' Will save (own or
+possessor's bonus, whichever is higher), the 1%/CL antimagic-field destruction with the
+survivor-shields rule, the artifact 1%/CL with the DC 25 Will-or-lose-all-spellcasting rider
+(unrecoverable even by miracle or wish) and the 95% attention note.
+
+#### Abjuration slice 3: the trap-and-glyph family (2026-12-05)
+
+Five spells. Explosive runes: the reading-triggered 6d6 force detonation, the adjacent reader
+taking full damage without a save, the 10-foot Reflex-half ring, the written object's full
+damage, the instructed-reader exemption, and removal that triggers the explosion on a failed
+dispel or erase (rogue Search/Disable Device at DC 28). Fire trap: the open-object trigger on
+any openable object, the 5-foot blast centered on the chosen point (1d4 +1/level, max +20, the
+protected item unharmed), no second warding spell on the item, knock does not bypass, an
+unsuccessful dispel does not detonate, the underwater half-damage steam cloud, and the password
+attunement (DC 25 + spell level, 27 druidic, 29 arcane; gold dust 25 gp). The glyph-of-warding
+pair on a shared helper: the four trigger families (password, physical characteristics, creature
+type/subtype/kind, alignment or religion) with the class/Hit-Dice/level prohibition, invisible
+creatures triggering normally but the ethereal not, separate cabinet drawers, the probe-proof
+but dispellable sigil, fooling via mislead/polymorph/nondetection but not mundane disguise, the
+DC 13 Spellcraft identification, and the two versions — blast (1d8 per two levels, caster's
+energy choice at casting, Reflex half) and spell glyph (stored spell ≤3rd, level-dependent
+features from the glyph's casting, intruder-centered targeting, DC from the stored spell's
+level). Greater overrides only the blast maximum (10d8), the storage cap (6th), and the diamond
+(400 gp). Guards and wards: 200 sq. ft./level across stories, the five fixed effects (fog with
+its darkvision-obscuring 5-foot line, arcane-locked doors, regrowing webs, the direction
+confusion, lost doors as silent-image walls) plus the pick-one-of-five menu (dancing lights
+program, magic mouths, returning stinking cloud, gust of wind, suggestion), the abjuration
+radiance, and the split removal rule — dispel takes one effect, Mage's disjunction takes the
+whole ward (the TXT's rendering of Mordenkainen's disjunction, kept verbatim).
+
+#### Abjuration slice 4: liberty and prison, the globe and the turning (2026-12-05)
+
+Five spells. Freedom: the thirteen-item restriction list (binding through web) with the
+imprisonment/maze carve-out — you must know the subject's name and background and cast at the
+entombment spot. Freedom of movement: the standing move-and-attack-normally ward (paralysis,
+solid fog, slow, web named), automatic success on grapple checks to resist and to escape, and
+the underwater clause (slashing and bludgeoning weapons wielded in hand, not hurled; no water
+breathing; the leather-thong material). Lesser globe of invulnerability: the 3rd-level-or-lower
+exclusion that swallows area and effect spells but lets anything be cast through or out, the
+4th-and-higher and already-in-effect exemptions, the targeted-not-area dispel rule, the
+suppressed-not-disrupted note, and the class-varying spell level rule (glass-bead material).
+Imprisonment: suspended animation in a sphere far beneath the earth, freedom-only release at
+the original locale, the divination carve-outs (crystal ball and locate object fail, discern
+location works, wish/miracle reveal but do not free), and the -4 save penalty for knowing the
+target's name and life facts. Spell turning: the 1d4+6 secretly rolled pool, the
+partially-turned fraction math for higher-level incoming spells (damage split, nondamaging
+proportional chance), the both-warded resonating field with its four-band d100 table (01-70
+drain, 71-80 both affected, 81-97 both nonfunctional 1d4 minutes, 98-100 rift into another
+plane, silver-mirror material) — with the row recording that the source states no saving throw
+or spell resistance.
+
+#### Abjuration closes: the seals-and-sanctuary slice (2026-12-05)
+
+The last five spells close the school (78 total, all typed). Atonement: the burden-remover with
+the repentance requirement, the unwitting/compelled no-cost path, the 500 XP divine
+intercession for deliberate misdeeds (the quest-or-penance precedent noted), and the four
+purposes — reverse magical alignment change (no XP), restore a paladin's class, restore cleric
+or druid spell powers (intentional transgression costs the casting cleric 500 XP,
+unintentional costs nothing), and redemption or temptation (the subject's free choice, no
+duress or magical influence, outsiders and alignment-locked creatures excluded; prayer beads
+worth 500 gp in addition to the holy symbol). Forbiddance: the planar seal that auto-fails all
+teleportation, plane shifting, astral and ethereal travel, and summoning; the two-axis
+alignment damage (6d6 one axis, 12d6 both, Will halves, SR applies), the exit-and-reenter rule
+for creatures inside at casting, the optional entry password selected at casting, the
+dispeller-must-match-level rule, and the no-overlap boundary rule (holy water and rare
+incenses, 1,500 gp plus 1,500 gp per 60-foot cube; 1,000 gp more for a password). Mind blank:
+protection from everything that detects, influences, or reads emotions or thoughts, the limited
+wish/miracle/wish foil, and the scrying split — area scrying works but doesn't detect the
+subject, targeted scrying fails outright (24 hours). Mordenkainen's private sanctum (the TXT's
+own heading): the one-way privacy ward — outsiders see a dark foggy mass darkvision cannot
+penetrate, no sound escapes, insiders see out normally, scrying perceives nothing within,
+detect thoughts is foiled, speech is blocked by the sound barrier but sending/message/telepathy
+are not, movement passes freely, permanency applies (lead sheet, opaque glass, cotton, powdered
+chrysolite). Sequester: divination-proof and invisible to any form of sight, tactile and device
+discovery excepted, the comatose suspended animation, and the save split — an attended or
+magical object Will-negates being sequestered, but there is no save to see or detect it (the
+basilisk-eyelash material). With this slice Abjuration joins Evocation, Conjuration, and
+Transmutation as a closed school; the test pins all 78 typed with the closed-school regression
+check.
+
+#### Necromancy opens: the undead-command slice (2026-12-05)
+
+Eight spells. Animate dead: the skeleton/zombie creator with its HD economy — twice caster
+level in undead HD created per casting (desecrate doubles the limit), only 4 HD per caster
+level controlled indefinitely with the excess-release rule (you choose which creatures are
+freed), the cleric command/rebuke exemption, the skeleton's must-have-bones corpse rule (the
+flesh falls off), the zombie's true-anatomy rule, and the black-onyx gems (25 gp per HD, burned
+out by the magic). Chill touch: the two-sided touch — 1d6 negative energy plus 1 Strength
+damage (Fort partial) against the living up to one touch per level, but an undead touched
+takes no damage and instead Will-saves or flees panicked (1d4 rounds +1 round/CL). The
+command/control pair: command undead grants favorable perception (friendly attitude), opposed
+Charisma checks for orders (no retries, no suicidal orders for intelligent subjects, basic
+commands only for nonintelligent, which get no save), threatening acts break it, commands are
+audible not telepathic; control undead is voice-based (understood in any language, works even
+without vocal communication, reverts at spell's end, intelligent undead remember). Disrupt
+undead: the 1d6 positive-energy ray. Halt undead: up to three undead immobilized like hold
+person, broken if they are attacked or take damage, nonintelligent subjects get no save.
+Spectral hand: the life-force stake (1d4 hp lent, returned when the spell ends even if
+dispelled, lost if the hand is destroyed), 4th-level-or-lower touch delivery at +2, strikes
+from your direction and cannot flank, incorporeal with improved evasion, your save bonuses, AC
+22+ with Int-as-Dex, 1-4 hp. Vampiric touch: 1d6 per two caster levels (max 10d6), temporary
+hit points equal to damage dealt, capped at the subject's current hp +10, gone after 1 hour.
+
+#### Necromancy slice 2: the death-dealers (2026-12-05)
+
+Ten spells. Blight: the single-plant wither with the creature/non-creature split (1d6/level max
+15d6 with Fort half against plant creatures; a non-creature plant gets no save and dies, and
+the soil is untouched). Circle of death: the HD-budget instant kill — 1d4 HD per caster level
+(max 20d4), fewest-HD first then closest, the 9-HD ceiling, and wasted Hit Dice (crushed black
+pearl, 500 gp). Death knell: the dying creature's life force harvested for 1d8 temporary hit
+points, +2 Strength, and +1 effective caster level (no additional spell access) for 10 minutes
+per HD of the subject. Destruction: the slay-and-consume (equipment spared) whose failed save
+can only be reversed by true resurrection, a carefully worded wish followed by resurrection, or
+miracle; the successful save's 10d6 fallback. The negative-level ray pair on one helper:
+enervation's 1d4 short-lived levels (no save, they never last long enough to drain
+permanently) versus energy drain's 2d4 (they last longer — no save to gain, but 24 hours later
+a Fort save per level whose failure permanently drains a character level; both rays pay
+undead-struck temporary hit points, 1d4×5 and 2d4×5 for 1 hour). Finger of death and slay
+living: the death-touch pair whose successful saves deal 3d6 +1/level (finger caps the bonus
+at +25). Horrid wilting: 1d6/level (max 20d6), upgraded to 1d8/level (max 20d8) against water
+elementals and plant creatures. Wail of the banshee: the scream that kills one living creature
+per level in a 40-foot spread, closest first, yourself excepted.
+
+#### Necromancy slice 3: undead creation and the symbol family (2026-12-05)
+
+Eight spells. The create-undead pair on one helper — create undead's caster-level tier table
+(11th-or-lower ghouls, 12th–14th ghasts, 15th–17th mummies, 18th-or-higher mohrgs) and create
+greater undead's override table (15th-or-lower shadows, 16th–17th wraiths, 18th–19th spectres,
+20th-or-higher devourers), with the shared machinery: more potent than animate dead, you may
+create less powerful undead than your level allows, the creations are not automatically
+controlled (command as they form if you can command undead), night-only casting, and the clay
+pots of grave dirt and brackish water with 50-gp-per-HD black onyx gems burned to worthless
+shells. Curse water: the 1-pint flask inverted to unholy water that damages good outsiders the
+way holy water damages undead and evil outsiders (5 pounds of powdered silver, 25 gp). Gentle
+repose: the decay suspension that extends the raise-dead clock (days under the spell don't
+count), works on severed parts, a copper piece for each eye. The four symbol runes on a shared
+helper — the scribed potent rune visible and legible at 60 feet, the 150-hit-point combined
+budget (death and fear; pain and weakness drop the budget and simply remain active 10 minutes
+per caster level), closest-first skipping, the once-per-save-while-inside rule with the
+leave-and-return re-save, plain-sight placement with the cover/hiding nullification, the five
+default triggers with the beyond-60-feet bar and the unchangeable post-casting conditions,
+offensive-use prohibitions, name/identity/alignment special triggers with the intangibles
+exclusion, the password immunity, the attunement scale (1–2 negligible, up to ten an hour, up
+to twenty-five a day, larger proportionately; the caster auto-attuned), the DC 19 Spellcraft
+identification that triggers a read-set symbol, dispel-only removal (erase is useless, surface
+destruction destroys and triggers), the permanency reactivation cycle, and the rogue trap DCs
+(33 death, 31 fear, 30 pain, 32 weakness). Per-symbol overrides: death slays within its budget;
+fear panics for 1 round per caster level (Will negates); pain imposes a -4 penalty on attack
+rolls, skill checks, and ability checks lasting an hour after leaving the radius; weakness
+deals 3d6 Strength damage. Symbol rows are kind=manual (See text) → duration=False with the
+active window carried in the row data.
+
+#### Necromancy slice 4: soul utilities — SCHOOL CLOSED (2026-12-05)
+
+Eight spells, closing Necromancy at 34/34. Astral projection: the spirit freed onto the
+Astral Plane with linked-circle fellow travelers (stranded wherever left if something happens
+to you), the physical body in suspended animation, and the silvery cord — broken, you are
+killed astrally and physically; astral form or second body slain, the cord returns and revives
+you; the spell ends on desire or outside means (dispel on either body or form, cord break,
+body destruction — which kills you); jacinth 1,000 gp plus 5 gp silver bars. Clone: the inert
+duplicate receiving the slain original's free and willing soul (remains go permanently inert,
+natural-death cloning fails), the 1-cubic-inch flesh sample (not hair, nails, or scales),
+2d4 months of laboratory growth, raised-from-dead treatment including one level or two
+Constitution points (a 0-Constitution clone fails), the died-lower one-level-below rule,
+body-and-mind-not-equipment, and the soulless rotting flesh grown while the original lives
+(1,000 gp supplies, 500 gp equipment). Deathwatch: the five-way census (dead / fragile 3-or-
+fewer HP / fighting off death 4-or-more / undead / neither alive nor dead) that sees through
+feigned death, cone-shaped emanation. Magic jar: soul into the gem, the full-round possession
+attempt blocked by protection from evil, failed-attempt automatic target saves, 10 ft/level
+life-force sensing with the 4-HD difference and positive/negative discernment, the
+you-keep/body-retains split, host-slain geography (beyond range, both die), dispellable at jar
+or host, 100 gp gem — kind=manual → duration=False. Mark of justice: the indelible
+behavior-triggered bestow-curse twin, willing-or-restrained only, not dispellable but
+removable by break enchantment / limited wish / miracle / remove curse / wish (remove curse
+only at equal or higher caster level), restrictions regardless of activation. Soul bind: the
+newly dead soul (1 round/CL window) in the black sapphire, unreturnable through clone, raise
+dead, reincarnation, resurrection, true resurrection, miracle, and wish, freed only by gem
+destruction or dispelling (then still dead), 1,000 gp per HD. Speak with dead: one question
+per two caster levels from the imprinted knowledge (not the departed soul), brief cryptic
+repetitive answers, Will save when alignments differ, week-recency failure, mostly-intact-with-
+a-mouth, cannot learn or remember being questioned, undead corpses unaffected. Undeath to
+death: circle of death's slaying machinery pointed at the undead (1d4 HD per level, max 20d4,
+fewest-first closest-first, 9+ HD immune, wasted dice, crushed diamond 500 gp).
+
+#### NECROMANCY SCHOOL CLOSED — 34/34 typed (2026-12-05)
+
+Slices: 8 command/animation (0d9d163), 10 death-dealers (cf5a5bd), 8 creation-and-symbols
+(1f831c1), 8 soul utilities (this commit). Registry anomalies held: astral projection and
+magic jar are kind=manual (See text) → duration=False with end conditions riding the row;
+undeath-to-death shares circle of death's prose and operation. Conjuration deliberately keeps
+its known summoning trio (drawmijs instant summons, Leomund's secret chest, trap the soul) —
+pinned as the exact remainder in the closure test.
+
+#### The Conjuration summoning trio lands — the school fully closes (2026-12-05)
+
+The three deliberate stays from the Summoning slice are lifted: drawmijs-instant-summons,
+leomunds-secret-chest, and trap-the-soul typed as adjudicate rows, with the machinery demands
+(item-custody transfer, ethereal relocation, soul-imprisonment semantics) staying recorded —
+the prose now rides the rows rather than waiting on engine machinery. Drawmij's instant
+summons: the arcane-marked item beaconed to your hand by speaking the word set at casting and
+crushing the inscribed sapphire (1,000 gp; invisible and unreadable except by read magic to
+anyone but you); possessed-by-another fails but names the possessor and rough location;
+cross-planar only if no other creature claimed ownership; permanent until discharged.
+Leomund's secret chest: ethereal storage for up to sixty days (kind=manual → duration=False),
+1 cubic foot per level, the 75% living-creatures failure, the 5,000 gp master-crafted chest and
+50 gp perfect replica (one pair only, even wish won't allow more), retrieval at will by
+concentrating, the cumulative 5%-per-day loss after sixty days, replica-lost = no recall (not
+even wish; an extraplanar expedition might find it), inhabitants eat/sleep/age normally.
+Trap the soul: life force and material body into the gem, held indefinitely until broken (the
+body reforms; freed extraplanar powers can owe a service); spell-completion version (standard
+action, SR + Will, name-spoken ignores SR and adds +2 DC, successful save or SR shatters the
+gem) and the insidious trigger-object version (name + trigger word inscribed at enspelling,
+sympathy optional, acceptance auto-transfers with no save and no SR); 1,000 gp per Hit Die
+gem, under-valued gems shatter. **The Conjuration school is fully closed** — and with it all
+six spell schools: Abjuration, Conjuration, Divination, Evocation, Necromancy, Transmutation.
+
+#### Enchantment slice 1: the Charm family opens the school (2026-12-05)
+
+Five spells. The charm trio on charm-monster's row shape — charm person (one humanoid, 1 hour/
+level), charm animal (the animal-type override, 1 hour/level), and charm monster, mass (not
+restricted by type or size; combined HD not exceeding twice your level or at least one creature
+regardless of HD; more potential targets than you can affect → choose one at a time until you
+choose a creature with too many HD; verbal-only; one day/level) — all carrying the shared
+outcomes: attitude friendly, the +5 threatened-or-attacked save bonus, orders via opposed
+Charisma check with no retries, suicidal or obviously harmful orders never obeyed, threat by
+the caster or allies breaks the spell, commands require a shared language. Enthrall: the
+captivation performance (op captivation, kind=manual → duration=False) — 1 full round of
+uninterrupted speaking or singing, undivided attention ignoring surroundings at friendly, +4
+save for unfriendly race or religion, 4+ HD or Wisdom 16+ stay aware and indifferent with a
+new save on witnessing opposed actions, lasts while you speak or sing to a 1-hour maximum, the
+1d3-round daze after, late entrants save too, the speech ends (delay still applies) on lost
+concentration or non-speaking action, the collective heckling Charisma check (highest-Cha
+bonus, assisted) that ends the spell once per use, and the overtly-hostile-act ending that
+turns previously enthralled members immediately unfriendly (4+ HD or Wis 16+ hostile).
+Symbol of persuasion: built by deep-copying the baked symbol-of-weakness shared prose and
+overriding — the charm override (all creatures within the radius become charmed as charm
+monster for 1 hour per caster level), no hit-point limit (simply remains active 10 minutes per
+caster level), rogue DC 31, Will negates, the 5,000-gp material.
+
+#### Enchantment slice 2: the Compulsion opener (2026-12-05)
+
+Ten spells. Animal messenger: the compelled Tiny courier (not one tamed or trained by someone
+else — familiars and animal companions included), food-lured, mentally impressed with a place
+well known to you or an obvious landmark (directions must be simple — the animal depends on
+your knowledge and can't find a destination on its own), carries a small item or note, waits at
+the spot until the duration expires, lets others remove what it carries, and the recipient
+gains no special ability to communicate with it. The calming pair: calm animals (2d4 + caster
+level HD pool of ordinary animals — Int 1 or 2 — all of the same kind within 30 feet; dire or
+attack/guard-trained animals save, others don't; they stay put without attacking or fleeing,
+not helpless, defending normally; any threat breaks the spell on the threatened) and calm
+emotions (no control, no violence or destruction though defense is allowed; any aggressive act
+or damage against a calmed creature breaks it on all of them; automatically suppresses — not
+dispels — the bless/good hope/rage morale bonuses, negates bardic inspire courage and barbarian
+rage, suppresses fear, removes confused; suppressed effects resume when the spell ends if their
+own duration hasn't expired). The verbal-command pair: command's five words (approach, drop,
+fall, flee, halt — each with its round-long behavior; automatic failure if the subject can't
+comply on its next turn) and command, greater (one creature per level, activities beyond one
+round, a fresh Will save at the start of each commanded creature's action after the first, all
+must receive the same command). Deep slumber on sleep's row shape with the 10-HD pool (fewest-
+first, closest-first, wasted remainder, constructs/undead excluded, unconscious refused, wake
+on damage or by standard action). Dominate animal: the mental link, silent commands while in
+range, no sensory input but you know what it experiences, your intelligence lets it act beyond
+its comprehension, exclusive concentration only for what it normally couldn't do, and
+instruction changes costing a move action as spell redirection; suicidal or self-destructive
+orders (including attacking a creature two or more size categories larger) simply ignored.
+Hold animal on hold-person's shape (each-round full-round escape save, winged falls, swimmers
+drown, iron piece focus). Lullaby: −5 Listen/Spot, −2 Will vs sleep, concentration plus up to
+1 round/level. Zone of truth: no deliberate lies in the 20-foot emanation, save on cast or
+first entry, awareness permits evasion within the boundaries of the truth, leaving frees the
+tongue.
+
+#### Enchantment slice 3: the mind-majors (2026-12-05)
+
+Eight spells. The suggestion pair on one shared shape (op suggestion-compulsion, kind=manual →
+duration=False): a course of activity limited to a sentence or two, worded to sound reasonable
+(an obviously harmful act auto-negates), running the whole 1 hour/level or ending early when
+the subject finishes, conditional triggers unperformed if unmet before expiry, very reasonable
+wording saving at −1 or −2, snake's tongue and honeycomb or sweet oil; mass adds one creature/
+level, the same suggestion to all. Dominate person (op mental-domination, the dominate-animal
+shape fully expanded): telepathic control of any humanoid, common language vs basic-commands-
+only, Sense Motive DC 15 (not 25) betrays the enchantment, command changes as spell
+redirection (move action), full-concentration standard action for interpreted sensory input
+(never see through the subject's eyes), forced-against-nature re-saves at +2, self-destructive
+orders not carried out, unlimited range same-plane, no seeing required, the daily
+1-round-concentration upkeep or a new save throws it off, and protection from evil blocking
+exercise of control without preventing establishment or dispelling. Demand (op
+sending-suggestion, kind=manual → duration=False, Will partial): a familiar-creature sending of
+twenty-five words or less including the suggestion (understood at Int 1, reply immediate), the
+5% cross-planar arrival failure, the successful Will save negating the suggestion but not the
+contact, impossible-or-meaningless messages understood but the suggestion ineffective, copper
+wire plus a piece of the subject. Geas/quest (op quest-geas, kind=manual → duration=False
+dismissible): any HD, no save, 3d6 damage each day the geas is not attempted plus a daily Fort
+or sickened (both ending 24 hours after resumption attempts), remove curse only at CL +2,
+break enchantment useless, limited wish/miracle/wind end it; bards call it geas, clerics quest.
+Feeblemind (op feeblemind): Int and Cha to 1, no Int/Cha skills or spells or language or
+coherent communication, but it knows its friends; heal/limited wish/miracle/wish cancel; −4
+save for arcane casters; instantaneous. Insanity: continuous confusion riding the typed
+confusion condition (behaviorRidesCondition), remove curse useless, greater restoration/heal/
+limited wish/miracle/wish restore. Mind fog (op mind-fog, kind=manual → duration=False): −10
+competence on Wis checks and Will saves while in the thin stationary 30-minute fog (moderate
+wind disperses in 4 rounds, strong in 1), successful savers immune to further saves, the
+penalty lingering 2d6 rounds after leaving.
+
+#### Enchantment slice 4: the Compulsion closer — SCHOOL CLOSED (2026-12-05)
+
+Eight spells, closing Enchantment at 31/31. Antipathy and sympathy on mirrored projection ops —
+the repel/attract pair demanding a specifically named creature kind (subtypes insufficient) or a
+named alignment; antipathy's compulsion abandons, shuns, and never willingly returns, with the
+successful save staying put at a distracting −4 Dexterity discomfort; sympathy's overpowering
+stay-or-touch urge, the successful save releasing with a re-save 1d6×10 minutes later (failure
+compels the return); each counters and dispels the other; alum-in-vinegar vs crushed pearls and
+honey. Binding: the six-version imprisonment array — chaining (antipathy-generating restraints,
+one year/CL), slumber (comatose, no eat/drink/age, DC −1), bound slumber (chaining+slumber, one
+month/CL, DC −2), hedged prison (unwanderable confinement, permanent, DC −3), metamorphosis
+(gaseous-form-in-a-jar, permanent, DC −4), minimus containment (1-inch gem prisoner, permanent,
+DC −4) — with the initial save only at HD ≥ half caster level, as many as six assistants
+(suggestion +1 CL each; dominate trio +⅓ assistant level; assistant saves/SR irrelevant),
+release triggers with the intangibles exclusion and the +2 DC cost, the prolongation re-save
+that breaks all bindings on success, dispel immunity (antimagic field and Mage's disjunction
+affect it normally; bound extraplanar creatures can't be sent home), 500 gp props plus 500 gp/
+HD opals plus the vellum or statuette, kind=manual → duration=False (D). Modify memory: the
+five-minute rewrite in four modes (eliminate — never against charm/geas/quest/suggestion,
+perfect recall, change details, implant), the 5-minute visualization lost on disturbed
+concentration or range exit, illogical memories dismissed as bad dreams or wine-muddied
+recollections; permanent. Song of discord: the 50%-per-round nearest-target attack engine (roll
+at the start of each creature's turn, non-attackers act freely, forced attackers use everything
+including their deadliest spells, unconscious spared). Symbol trio on the deep-copied shared
+prose: insanity (permanently insane as the insanity spell, no HP limit, DC 33), sleep (10 HD or
+less into 3d6×10-minute catatonic slumber unawakenable by nonmagical means, no HP limit, DC
+30), and stunning (stunned 1d6 rounds — the one rune that keeps the 150-hit-point budget, DC
+32; the TXT carries no no-limit sentence for it, and that absence is recorded here rather than
+corrected).
+
+#### ENCHANTMENT SCHOOL CLOSED — 31/31 typed (2026-12-05)
+
+Slices: 5 Charm-family (c9762ab), 10 Compulsion opener (cec28c3), 8 mind-majors (ede8547), 8
+Compulsion closer (this commit). Six of the seven spell schools are now sealed; the spellbook
+frontier is Illusion (42 across Glamer/Figment/Shadow/Phantasm) plus Universal (5).
+
+#### Illusion slice 1: the Figment family (2026-12-05)
+
+Eleven spells. The image family on one shared figment base (op figment — the visual illusion of
+an object, creature, or force as visualized by you; no sound, smell, texture, or temperature;
+movement within the effect's size; bit-of-fleece focus; Will disbelief if interacted with; SR
+no) with per-spell sensory deltas: silent image (registry kind=concentration → explicit
+duration), minor image (+minor sounds, no understandable speech; concentration + 2 rounds),
+major image (+sound, smell, thermal; disappears when struck unless you make it react;
+concentration + 3 rounds), programmed image (activates on a set condition — audible, tactile,
+olfactory, or visual triggers only, never sense-invisible qualities like alignment, see magic
+mouth; intelligible speech; jade dust 25 gp; permanent until triggered, then 1 round/level),
+persistent image (follows your script without concentration; intelligible speech optional;
+fleece + grains of sand), permanent image (all four elements, permanent, static while you're
+not concentrating; powdered jade 100 gp). Ghost sound (op sound-figment): volume rising,
+receding, approaching, or fixed; type fixed at casting; four humans' worth of noise per caster
+level (max twenty) with the rat/lion/dire-tiger volume examples; enhances silent image;
+permanency. Ventriloquism (op voice-throw): your voice (or any vocal sound) from someplace
+else in any language you know; successful savers recognize the illusion but still hear it.
+Illusory wall (op false-surface): the absolutely-real-looking wall/floor/ceiling anything can
+pass through; non-sight detection works normally on hidden pits, traps, and doors; touch or
+probing search reveals without dispelling; permanent. Mirror image (op decoy-duplicates): 1d4
++1 per three caster levels (max eight) in a 5-foot cluster, mimicking your actions; random
+target selection, any successful hit destroys an image (image AC 10 + size + Dex), area spells
+faked convincingly, merge/split confounds, and the invisible-you-or-shut-eyes no-effect rule;
+the TXT omits save and SR (recorded as the standing review note). Mislead (op
+invisibility-plus-double, kind=manual → duration=False): improved invisibility (glamer) plus a
+major-image double that talks and gestures, can't attack or cast (can pretend), continues its
+activity after concentration ends plus 3 rounds, while the invisibility runs 1 round/level
+regardless; somatic-only.
+
+#### Illusion slice 2: the Glamer opener — the invisibility family (2026-12-05)
+
+Eight spells. The invisibility family on invisibility's shared base (op invisibility-glamer —
+vanishing from sight even from darkvision, gear too; dropped items visible, picked-up items
+invisible when tucked away; light never invisible though its source can be; anything extending
+more than 10 feet visible; detectable by puddles and the like; the attack-ends rule with its
+full definition — any spell targeting or area-including a foe as the invisible character
+perceives them, unattended-object actions and indirect harm excluded, the bless exception, the
+open-doors-and-release-the-dogs examples; permanency on objects only; the eyelash-in-gum-arabic
+component) with three deltas: invisibility sphere (all creatures within 10 feet, mobile center,
+mutual visibility, out-is-visible in-is-not, others' attacks negate only for themselves,
+recipient's attack ends the sphere), greater invisibility (doesn't end on attack, 1 round/
+level), and mass invisibility (one creature per level within 180 feet). Disguise self: ±1 foot
+of height, no body-type change, no borrowed abilities or mannerisms, tactile and audible
+properties unaltered, +10 Disguise, Will save on interaction; the TXT omits save and SR
+(review note). Misdirection (op aura-redirect): the aura-detection swap (detect evil, detect
+magic, discern lies) with no save for either subject, the detection caster's Will save for the
+truth, and the augury/detect-thoughts exclusion. Nystul's magic aura (op aura-falsification):
+the three registrations (nonmagical, specified kind, subject of a specified spell), the
+identify examination's Will save, artifact auras defeating it, the masterwork note, silk focus.
+Silence (op silence-zone): complete silence — no conversation, no verbal components, no sound
+in or out; point-in-space stationary or creature/object-mobile; unwilling creatures save and
+use SR; possessed and sound-emitting items get saves and SR while unattended objects and
+points don't; defense against sonic and language-based attacks.
+
+#### Illusion slice 3: the Glamer closer — Glamer family complete (2026-12-05)
+
+Nine spells, closing Glamer at 17/17. False vision (op scry-falsifier): scrying into the area
+receives a major-image false image defined at casting, concentration-flexible, static
+otherwise, ground jade 250 gp. The terrain-glamer pair: hallucinatory terrain (natural terrain
+looks/sounds/smells like other natural terrain; structures, equipment, and creatures not
+hidden; stone-twig-plant; 2 hours/level (D)) and mirage arcana deep-copied on that base with
+the delta — any area appears as something else with all four sensory elements, structures
+altered or added, creatures never disguised/concealed/added, concentration + 1 hour/level (D).
+Leomund's trap (op false-trap): the lock/hinge/hasp/cork/cap/ratchet illusion that reads 100%
+real to any trap detection, springs into nothing, frightens thieves, fails within 50 feet of
+another active Leomund's trap, iron pyrite + 50 gp dust; permanent (D). Magic mouth (op
+triggered-mouth): the 25-word message on a specified event, delivered over 10 minutes, unable
+to utter verbal components or command words or activate magic but moving with the words; the
+full trigger grammar — visual and audible only, reacting to appearances (disguises and
+illusions fool them; normal darkness doesn't defeat a visual trigger but magical darkness or
+invisibility does; silent movement or magical silence defeats audible), 15-ft-per-level trigger
+range, and the no-alignment/level/HD/class rule except by garb; Will negates (object), SR
+(object); honeycomb and 10 gp jade dust. Screen (op scry-screen): the dictated general-terms
+illusion over scrying (auto-detect of the stated image, no save) and direct observation (save
+only on cause to disbelieve; entering doesn't cancel), 24 hours. Seeming and veil on the
+group-appearance-glamer shape: seeming deep-copies the disguise-self base (other people
+changed, one per two levels, 12 hours (D), unwilling targets negate via Will or SR), veil
+builds its own (anything you wish; look, feel, and smell like the creature; Disguise check to
+duplicate a specific individual at +10; interactors' Will disbelief where SR doesn't help;
+concentration + 1 hour/level (D)). Zone of silence (op sound-manipulation-zone): the private
+5-foot-radius conversation that keeps voices, language-dependent effects, and sonic effects
+from crossing outward, moving with you, entrants subject, lip-reading still works; save/SR
+omitted in the TXT (review note). **Glamer is closed; Illusion stands at 28/42 with Shadow (8)
+and Phantasm (5) remaining.**
+
+#### Illusion slice 4: Shadow + Phantasm — Illusion school complete (2026-12-05)
+
+Thirteen spells. The shadow family (op shadow-illusion, five rows on two deep-copied bases
+with per-spell deltas): shadow conjuration mimics sorcerer/wizard conjuration (summoning) or
+(creation) of 3rd or lower at one-fifth strength — believers affected at full strength,
+disbelievers 20% damage, simulated saves still allowed but DC set at this spell's level, SR
+applies even when the simulated spell doesn't, objects auto-succeed, shadow creatures one-fifth
+HP/AC-bonuses with recognizer-limited abilities; greater (6th, 60% to nonbelievers) and shades
+(8th, 80%) deepen the fraction; shadow evocation mirrors the shape for evocation ≤4th with
+nondamaging effects null against disbelievers, greater ≤7th at 60% recognized. All five carry
+kind=manual "See text" durations → duration=False adjudicate-only rows. Shadow walk (op
+shadow-travel): 50 mph through the Plane of Shadow, arrival shunted 1d10×100 ft (×10 into
+solid, then nearest empty space + fatigue no save), 1d4-hour transit to other bordering planes,
+unwilling companions Will negates, scouting/spying useless. Project image (op
+projected-image): the intangible double you see/hear through (body blinded+deafened while
+doing so), redirects touch-or-greater spells, line-of-effect broken by dimension
+door/teleport/plane shift ends it, doll focus 5 gp. Simulacrum (op partial-duplicate): ice-and-snow
+copy at half levels/HD, capped at 2×CL, Spot-vs-Disguise or DC 20 Sense Motive detection,
+absolute command, melts to nothing at 0 HP, 24h+100 gp/HP repair, 100 XP/HD (min 1,000).
+Phantasmal killer (op phantasmal-killer): Will disbelief then Fortitude partial — death on
+failure, 3d6 on success — with the helm-of-telepathy turn-upon-you clause; weird extends it
+to any number of creatures ≤30 ft apart, adding stun 1 round + 1d4 Str damage on a successful
+Fort save. Dream (op dream-message): one-way, trance-defenseless messenger, non-dreamers
+(elves, not half-elves) immune; manual duration → duration=False. Nightmare (op
+nightmare-vision): 1d10 damage, fatigue, no arcane spells 24h, the full save-modifier tables
+(knowledge +10/+5/0/−5, connection −2/−4/−10), dispel-evil backblast (stun 10 min/CL).
+Illusory script (op illusory-writing): designated-readers-only script whose unauthorized
+readers save or take a 30-minute suggestion; dispel removes script and message; true seeing
+plus read magic/comprehend languages reads the hidden text; lead-based ink ≥50 gp.
+**Illusion is closed: 42/42 across Figment (11), Glamer (17), Shadow (8), Phantasm (5),
+plus mislead's cross-listing — only Universal remained.**
+
+#### Illusion slice 5 / finale: Universal — SPELLBOOK COMPLETE (2026-12-05)
+
+Five spells close the book. Arcane mark (op personal-rune): ≤6 characters, visible or
+invisible, etched without harm; detect magic glows an invisible mark (visible but not
+necessarily understandable), see invisibility/true seeing/gem of seeing/robe of eyes reveal
+it, read magic reveals words, cannot be dispelled (caster or erase removes), fades in ~a
+month on living beings, and is the prerequisite inscribed before Drawmij's instant summons;
+permanent. Limited wish (op reality-wish): the duplication ladder (S/W ≤6th and other ≤5th
+non-prohibited, S/W ≤5th and other ≤4th even prohibited), undo of geas/quest and insanity,
+in-line power effects (auto-hit, −7 next save), duplicated saves at 7th-level DC, XP max(300,
+dup cost), material components >1,000 gp must be provided; kind=manual → duration=False.
+Permanency (op permanency): the three tables transcribed in full — 7 personal spells
+(arcane sight 11th/1,500 XP … tongues 11th/1,500 XP, not castable on others, dispellable
+only by a higher-level caster), 6 creature/object spells (enlarge person through Rary's
+telepathic bond 13th/2,500 XP with the two-creatures-only footnote), and 26 object/area-only
+spells (alarm 9th/500 XP through web 10th/1,000 XP); non-personal applications dispel as
+normal. Prestidigitation (op minor-tricks): 1 hour, lifts 1 lb slowly, colors/cleans/soils a
+1-ft cube per round, chills/warms/flavors 1 lb nonliving, never damage or concentration
+breaks, crude fragile creations unusable as tools/weapons/components, no spell duplication,
+real changes persist 1 hour. Wish (op reality-wish): the full effect list — S/W ≤8th and
+other ≤6th non-prohibited, S/W ≤7th and other ≤5th even prohibited, undo harmful effects,
+25,000 gp nonmagical item, magic item creation/improvement, +1 inherent ability bonus
+(two-to-five successive wishes for +2…+5, instantaneous/undispellable, max +5, non-stacking),
+affliction removal (one creature/CL, same affliction, never restores XP/level/Con
+loss), resurrection (two wishes for a destroyed body, level loss stands), planar transport
+(one creature/CL, unwilling Will negates + SR), and misfortune-undoing (reroll any roll from
+the last round, may be as bad or worse, unwilling Will negates + SR); over-reaching is
+dangerous (perverted or partial fulfillment); duplicated saves at 9th-level DC; XP minimum
+5,000, max(5,000, dup cost), double crafting cost +5,000 on items; components >10,000 gp
+provided. **SPELLBOOK COMPLETE: 611 spell effects typed, every registry spell covered,
+all nine schools shut.**
+
+Standing audit notes: shadow-family "See text" rows and the two wish rows are
+adjudicate-only (duration=False) by registry kind=manual; permanency tables are pinned
+spell-by-spell in tools/test_universal_spellbook_complete.py.
+
+#### Item slice: ring powers — 12 rings typed (2026-12-05)
+
+POTIONS RINGS AND RODS.txt's ring activation paragraph is the family baseline: "a command word
+(a standard action that does not provoke attacks of opportunity) or it works continually." That
+splits the typing recipe. Twelve of the 35 reference-only rings are now typed
+(`magic:rings:*`, resolution supported-workflow, ring slots, prose guards verbatim):
+
+- **At-will command rings** (on command, no daily cap) ride the timed-power transaction via a
+  new `atWill` profile mode — the per-activation cap is the compared spell's duration cap at
+  the ring's own CL, per-day usage still recorded for audit: animal friendship (charm animal,
+  3 h @ CL 3), blinking (7 rounds @ CL 7), invisibility (3 min @ CL 3), telekinesis (9 rounds
+  @ CL 9), and chameleon power's disguise self (30 min @ CL 3).
+- **Chameleon power** also carries the +10 Hide competence grant (free-action gain recorded in
+  `timedPowerNote`; the sheet applies it while worn with the toggle caller-adjudicated).
+- **Continual spell equivalence**: water walking rides an adaptation payload grant
+  (`waterSurfaceTravel`, comparable to water walk); freedom of movement rides a
+  `movement-freedom` payload grant matching the typed spell's operation.
+- **Energy resistance (minor/major/greater)**: payload grants at 10/20/30 points,
+  `energyTypeChosenByCreator` recorded (randomly determined when found); the sheet has no
+  energy-resistance grant consumer, so the shapes feed the damage adjudicator.
+- **Mind shielding**: three `immunity` grants with effect tags `thought-detection`,
+  `lie-detection`, `alignment-detection` — mirroring the typed divination operations where
+  they exist; the effect_state spell-blocking path activates once divination effects carry
+  the tags.
+- **Spell turning**: 3/day on command, `spellLevelOverride=9` (the ring's fixed nine levels
+  where the compared spell rolls 1d4+6), duration cap 130 minutes (10 min/level @ CL 13);
+  the override rides the effect and receipt so the adjudicator applies the item's number.
+
+Engine notes: `use_wondrous_timed_power` grew the `atWill` branch (skips budget and per-day
+checks, keeps the per-activation cap) and the conditional `spellLevelOverride` passthrough;
+both are pinned in `tools/test_ring_powers.py` (11 tests, first run clean). The 23 remaining
+reference-only rings and their family needs (recorded in ITEM-SYSTEM-AUDIT §5): reactive
+triggers (feather falling), toggle state machines (force shield), charge-attack profiles (ram,
+shooting stars), stored-spell instances (spell storing ×3, counterspells, three wishes),
+summon state machines plus the pending week-window decision (djinni calling, elemental
+command ×4), spell-slot doubling (wizardry I–IV), linked pairs (friend shield), and the
+missing-vocabulary stays (evasion — companion-side only, regeneration rate, sustenance,
+x-ray sense + exhaustion cost). UNTYPED-ENTRIES.md regenerated: 242 reference-only entries,
+rings section 23.
+
+#### Item slice: rod powers — 7 rods typed (2026-12-05)
+
+Rods activate under a new transcribed family policy in
+`activationTimingByMethodId.command-word.familyPoliciesById['rod']` — "Activation: Details
+relating to rod use vary from item to item. See the individual descriptions for specifics"
+(POTIONS RINGS AND RODS.txt line 290) — so like wondrous items, each rod activation's action
+and provocation are caller-confirmed prose facts, never defaults; the command-word engine's
+combined confirm blocker and proximity rules now cover rods. Seven of the 18 reference-only
+rods type (`resolution supported-workflow`, `family='rod'`):
+
+- **Possessed grants**: splendor (+4 Charisma enhancement for as long as the rod is held or
+  carried) and alertness (+1 insight initiative bonus).
+- **commandWordPowers payloads** (activation transaction + caller-side world resolution, the
+  blastProfile/hurl_bead precedent): alertness's eight held detection powers (standard each),
+  its planted prayer-alertness (1/day, 120-ft hostile-intent sensing, 20-ft prayer, 10
+  minutes) and planted animate objects (1/day, ≤11 Small objects, 11 rounds); enemy
+  detection's 3/day sweep (60 ft, direction-only, invisible/ethereal/hidden/disguised,
+  full-round pinpoint, 10-minute window); metal and mineral detection's unlimited full-round
+  sweeps (largest mass first, quantity known); the immovable rod's move-action anchor toggle
+  (defies gravity, 8,000 lb, DC 30 Strength to shove 10 feet); and thunder-and-lightning's
+  four daily powers — thunder strike (free, +3 mace, Fort DC 16 stun, 1-round window),
+  lightning spark (free, +2d6 electricity with the touch-attack rule), thunderclap (standard,
+  as shout, Fort DC 16 partial, 2d6 sonic, deafened 2d6 rounds), lightning stroke (standard,
+  9d6 electricity, Reflex DC 16 half, 200 ft, 5-ft line).
+- **Wonder**: the activation is a standard action and the full 22-row effect table
+  transcribes verbatim into the payload (caller rolls and adjudicates — the sheet has no
+  random-effect vocabulary).
+- **Week-window stays recorded in place**: splendor's once-per-week palatial tent and the
+  thunder-and-lightning once-per-week combo remain unwired pending the week-window decision
+  (pending-rules.md), alongside splendor's daily garb (creation transaction) and the
+  weapon-form relations.
+
+The other eleven rods stay reference-only with recorded family needs: spell-level bank
+(absorption), item drain (cancellation), weapon-form machines (flailing, lordly might, viper,
+withering — transform/toggle + on-hit riders), charge pool (flame extinguishing — charges ≠
+daily uses), item-dispel ray (negation), summon state machine (python), mass-charm consumable
+budget (rulership), and the demiplane (security). UNTYPED-ENTRIES.md regenerated: 235
+reference-only entries, rods section 11.
+
+#### Item slice: wondrous powers II — 11 items typed, 4 stays recorded (2026-12-05)
+
+Second slice over the wondrous adjudication tail. Eleven items type (resolution
+supported-workflow):
+
+- **timedPower transaction**: boots of levitation (on command, at-will levitate with the
+  spell's duration cap at CL 3rd — 3 minutes per activation) and slippers of spider climbing
+  (a pooled 10-minute daily budget, split as the wearer chooses; the spider-climb
+  climb-movement effect — 20-ft climb speed, hands free — rides the sheet input through
+  active_wondrous_effects; severely slippery surfaces defeat recorded).
+- **command-word payloads** (activation transaction + caller-side resolution): cape of the
+  mountebank (dimension door 1/day, smoke cloud), boots of teleportation and helm of
+  teleportation (teleport 3/day each), amulet of the planes (plane shift, no use cap, DC 15
+  Intelligence activation check with the 01–60/61–100 random-location/random-plane failure
+  table verbatim), lantern of revealing (a lit toggle that reveals invisibility as
+  invisibility purge within 25 feet), stone of alarm (affixes to an object; the screech
+  trigger — one hour, quarter-mile — rides the typed alarm operation), wind fan (gust of wind
+  1/day with no risk; the transcribed 20%-per-extra-use cumulative tear risk is a recorded
+  riskProfile for caller adjudication).
+- **immunity grants** (throat slot, worn): periapt of health (disease, including
+  supernatural) and periapt of proof against poison (poison, with the transcribed note that
+  poisons active when donned still run their course). The effect tags mirror the typed
+  condition families, so the block activates through effect_state once divination/condition
+  paths carry the tags.
+- **Recorded stays** (stayReason + source line): hat of disguise (no transcribed activation
+  cadence or duration cap), wings of flying (speed and maneuverability stated, no duration
+  cap or use limit), horseshoes of speed and horseshoes of a zephyr (mount footwear with no
+  hooves slot; the +30-ft enhancement and no-touch flight need a mount-equipment relation).
+
+UNTYPED-ENTRIES.md regenerated: 224 reference-only entries, wondrous section 160.
+
+#### Campaign ruling: rolling week windows — resolved (2026-12-05)
+
+The table resolved the deferred week-window question: "twice per week"-style limits run on a
+**rolling seven-day window** — each use records its campaign-clock position, and a use is
+available again once seven consecutive days (604,800 game seconds) have passed since it. No
+canonical week boundary is asserted; the source never defines one. Recorded as a Resolved
+decision in pending-rules.md (the row leaves the deferred table).
+
+Implementation: `speak_command_word`/`command_word_plan` gained a `weekly_limit` — the
+activation records `weekUses` timestamps on the instance, the plan prunes fully elapsed
+records, a still-live budget produces the `no-weekly-uses-remaining` blocker, and a recorded
+timestamp ahead of the clock refuses (the campaign clock cannot move backwards through a
+week-window use). The receipt carries the post-use `weekUsesRemaining`.
+
+Unblocked immediately: the rod of splendor's once-per-week **palatial tent** (silk pavilion
+60 feet across, furnishings and food for up to one hundred persons, lasts one day, vanishes
+with everything taken out) and the rod of thunder and lightning's once-per-week **combined
+power** (thunderclap within 10 feet of the bolt + 9d6 lightning stroke counting 1s and 2s as
+3s, 2d6 sonic, a single DC 16 Reflex save for both) — both wired as weekly command-word
+payloads with verbatim prose guards. The `unwiredAbilityText` stays on both rods now name
+only the weapon-form relation and the garb creation transaction. Items whose blockers were
+only partly the window (figurines, stone horse, bag of tricks, djinni calling, elemental
+command rings, shooting stars) still wait on their remaining family machinery — the summon
+state machine and activation conditions.
+
+## Summon machines typed: figurines, stone horses, bags of tricks (2026-12-05)
+
+Thirteen summon items moved to `supported-workflow` with the transform machine
+(`tools/item_summons.py`) behind them: nine figurines of wondrous power (bronze griffon,
+ebony fly, golden lions, ivory goats, obsidian steed, onyx dog, serpentine owl, silver
+raven), the two stone horses (courser, destrier), and the three bags of tricks. Profiles
+carry the verbatim mechanics — rolling weekly windows on the resolved ruling, per-use
+duration caps, pooled budgets (silver raven 24 h/wk, traveling goat 24 h/wk with its
+one-day statuette cooldown), the lions' full-week death lock, the owl's three-giant-form
+destruction, the bag's ten-draw weekly budget with its d% tables validated against
+`companions.creaturesById`. Creatures resolve as world state from the registry at
+animate time; receipts name the creature id and the caller builds it (the ebony fly
+carries a `statsFrom` pointer to hippogriff statistics and the goat of travail to
+nightmare statistics — neither creature is in the registry). Caller-side duties stay
+open where prose names them: the obsidian steed's 10%-per-use lower-planes transport for
+good riders, the goat of terror's fear aura, the stone horses' stone-to-flesh repair and
+gem feeding, the bag drawer rolling d% on its table.
+
+**Stays kept (2).** The marble elephant keeps `reference-only` with a recorded stay: its
+"four times per month" window needs the rolling convention extended to months, which
+awaits a table ruling — the engine refuses monthly windows. The goat of travail typed
+with its monthly window intact in the profile but refused at animate time for the same
+reason (a pending-rules row records the question: how many days is a month on the
+campaign clock?).
+
+## Container family typed: bags of holding, haversack, portable hole, quiver (2026-12-05)
+
+Seven containers moved to `supported-workflow` behind the container machine
+(`tools/item_containers.py`): the four bags of holding (stated weight/volume limits per
+type, fixed carried weight), the handy haversack (three compartments with per-compartment
+limits), the portable hole (6-ft-diameter, 10-ft-deep space; cloth stamps weight 0 — its
+own weight is unstated and "the cloth does not accumulate weight even if its hole is
+filled"), and the efficient quiver (per-compartment count limits by shape). The machine
+types placement (weight limits enforced against descendant content weight, scoped per
+compartment; count limits for the quiver's compartments) and retrieval — the bag of
+holding's retrieval goes full-round once contents exceed "an ordinary backpack," resolved
+against the ordinary backpack's stated 60 lb content limit in custodyRules rather than an
+invented number; the haversack is a move action that never provokes (its sought item is
+"always on top"); the quiver and hole record only comparables (no action stated in prose
+— receipts carry None for the caller). The bag's inside-out spill moves all contents out
+unharmed and gates reuse until the bag is put right.
+
+**The bag/hole rupture pair types as canon outcomes.** Hole placed within a bag of
+holding opens a gate to the Astral Plane: both containers and their contents are
+destroyed permanently and creatures within a 10-foot radius are drawn there (flagged on
+the receipt for caller adjudication). Bag placed within the hole tears a rift: both are
+sucked into the void and forever lost, with no radius effect. Overload rupture cannot
+happen through the engine — placements over the stated limit refuse before they land —
+so piercing/overload stays caller-adjudicated, alongside the volume limits (no ledger
+item carries volume data) and living-creature air (creatures are not ledger items): the
+bag's 10-minute suffocation clock and the hole's 10 minutes of air for one Medium or two
+Small creatures ride the profiles as facts.
+
+## Consumables typed: elixirs, tokens, gem, bead, candles, incense, glue, coatings (2026-12-05)
+
+Seventeen consumables moved to `supported-workflow`. The dose machine gained rolled
+durations (the elixir of love's 1d3 hours — the caller rolls and confirms the amount) and
+its receipt now surfaces the dose's compulsion facts (fire breath's three 4d6 blasts at
+25 feet with DC 13 Reflex half; love's charm-person equivalence with the Medium-or-
+smaller-humanoid drinker limit and Will DC 14; truth's 10-minute compulsion with per-
+question DC 13 secondary saves and one question per round). `use_consumable` fires the
+six feather tokens ("each token is usable once"), the elemental gem (its stated standard
+action is spent directly; the attunement — air/earth/fire/water by coloration — is
+confirmed at the crush, with the summon-nature's-ally-V equivalence and breaker control
+recorded), and the bead of force (60-foot throw, 5d6 force, resilient-sphere payload).
+The candle machine tracks the invocation candle's 4-hour burn pool across sessions
+(blowing it out pauses the burn; the gate consumes the taper immediately and requires a
+still-burning candle) with its alignment aura and clerical-boost facts, and the truth
+candle's snuff-early rule (effect canceled, candle ruined). The incense machine owns the
+8-hour meditation window and the 24-hour maximize-at-normal-level effect. Sovereign glue
+pours by the ounce recorded at the find (1d8–1); silversheen's stated standard action
+coats one weapon or 20 ammunition units; the pigments pot consumes on one 10-minute,
+DC 15 Craft (painting) creation.
+
+**Stays (7) on the salve-of-slipperiness ruling.** The five dusts (appearance,
+disappearance, dryness, illusion, tracelessness), universal solvent, and stone salve all
+state their per-application mechanics but no per-item dose count — a flask or packet's
+handfuls/ounces are unstated in prose, so the count is not invented and the items stay
+`reference-only` with recorded reasons.
+
+## Wondrous uniques typed; the remaining tail carries grouped needs (2026-12-05)
+
+Fifteen uniques moved to `supported-workflow` on existing machines, no engine changes:
+three carpets of flying and the broom of flying (command-word activations — the carpet's
+voice-range "whether the speaker is on the rug or not" and the broom's 300-yard recall;
+capacity/speed tables verbatim; the broom's pooled 9-hour flight day is caller-tracked;
+the transcribed capacity table lists three sizes, so the 6-ft-by-9-ft carpet stays with
+a recorded reason), the decanter of endless water (stream/fountain/geyser command words
+with the geyser's DC 12 Strength back-pressure and 1d4 single-target damage), the rope
+of climbing (animate at 10 feet per round, knot/unknot toggle with its Climb-DC trade,
+hold-one-end requirement), the instant fortress, the folding boat (three forms), the
+scabbard of keen edges (three per day on command, riding the typed keen edge), both
+cloaks of displacement (the minor's continual 20% miss chance as a defensive-concealment
+grant; the major's 15-rounds-per-day displacement as a pooled timed power), the amulet
+of proof against detection and location (a fixed-DC-19 divination-defense grant, the
+nondetection equivalence), the brooch of shielding (a new absorption machine — the pool
+drains by absorbed magic-missile damage and the brooch melts at 101 points), the efreeti
+bottle (a once-per-day opening against the recorded d% outcomes), and the bottle of air
+(stated standard-action breaths).
+
+**The remaining wondrous tail (≈85 singletons) stays by grouped audit need**, each
+recorded here and visible in UNTYPED-ENTRIES.md with its canon text:
+
+- **Creature-world machines** — the four elemental-command vessels (bowl, brazier,
+  censer, stone: summoning words, fill preconditions, one-at-a-time commandment) and the
+  horn of Valhalla need the summon machine extended to caller-rolled durations and
+  non-registry creatures; the robe of bones (skeleton/zombie pockets) likewise.
+- **World-effect payload machines** — the three mirrors (life trapping, opposition,
+  mental prowess), iron flask, iron bands of binding, well of many worlds, ring gates,
+  cubic gate, apparatus of the crab (ten-lever vehicle), chaos diamond, dimensional
+  shackles, rope of entanglement, gloves of arrow snaring, gauntlet of rust: transport,
+  capture, and polymorph effects the ledger cannot hold.
+- **Performance and gaze saves** — the harp of charming, drums of panic, four pipes,
+  four horns, and the three eyes families state performance actions, save DCs, and
+  frequency limits whose effects (suggestion, fear, blindness) resolve caller-side;
+  they await a performance-activation transaction (the command-word machine covers
+  frequency but not the play-and-maintain action chain).
+- **Charge-inventory combat items** — helm of brilliance, gem of brightness, gem of
+  seeing, deck of illusions, robe of stars: per-gem or per-card charges whose effects
+  are combat payloads; they await the charge-machine vocabulary the necklace of fireballs
+  beads use.
+- **Conditional wearables** — belt monk's (monk-level conditional), belt of dwarvenkind
+  (race conditional), bracers of archery lesser/greater (proficiency-gated competence),
+  robe of the archmagi (alignment coloration and arcane-caster condition), cloak of
+  arachnida (web-immunity vocabulary), vestment druid's (wild-shape budget extension),
+  phylacteries, hand of glory (ring-slot machine), hand of the mage (level-scaled
+  duration cap), periapt of wound closure (stabilize trigger), scarab golembane (DR
+  bypass vs creature types), helm of telepathy/underwater action, medallion of thoughts,
+  darkskull, blessed book, sustaining spoon, unguent of timelessness, eversmoking
+  bottle, cube of force, cube of frost resistance (hazard-collapse field), mask of the
+  skull, mattock/maul of the titans (battle forms), helm of brilliance, orb of storms,
+  chime of interruption, cloak of etherealness, bracelet of friends, winged/horseshoe
+  stays recorded earlier.
+
+The four previously-noted families (crystal balls, golem manuals, ioun stones, prayer
+beads) now carry their audit reasons as item stay reasons as well.
+
+## Form/template machinery: the layered override model implemented (2026-12-05)
+
+The milestone candidate (a) from the queue's sharpened list is delivered for its recorded
+priorities. `tools/creature_templates.py` implements the proposed override model from
+template-design.md as an active runtime: base creature → persistent template overrides →
+active form overrides → temporary effects, **derived at read time and never written onto
+a build** — so a removal or cure returns everything by construction and rebuilding the
+sheet can never re-charge a cost (the acquisition event stores the caller-confirmed cost
+once; re-acquiring refuses until removal, and removal records its own consequence, which
+the catalogue notes is not always a simple undo). The normalized standalone catalogue
+stays outside dnd-core.json; the engine reads `dnd35_templates.json` directly and fails
+closed on every gate it states.
+
+**Lycanthropy** (the recorded priority): `lycanthrope-common` acquires on a Humanoid or
+Giant base creature with an Animal base animal within one size category (the gate reads
+the shared size table's ranks); the three form records share one form group and the
+engine stores one active form per group in character state — switching forms recomposes
+the contributions and touches nothing else (no HP, equipment, or use counters live in
+template state, per the recorded requirement). The animal and hybrid forms carry the
+recorded base-animal rule: the contributions surface `formPhysicalScores` reading the
+base animal's physical scores recorded at acquisition, and the humanoid form does not.
+The lycanthropy block carries the shared facts (low-light vision and scent, Iron Will,
+the +4 racial animal-influence bonus, the standard-action change that leaves equipment
+alone and does not heal) verbatim as recheck rules.
+
+**Undead** (the recorded priority): skeleton and zombie compose their
+`coreV2Reference.effectiveContributions` (skeleton Dex +2; zombie Str +2, Dex −2) with
+the fixed and absent ability scores kept **explicit** as remove/set operations
+(Con and Int removed; Wis set 10, Cha set 1) — never disguised as adjustments or zeros,
+per the recorded rule. The Undead type change and the always-neutral-evil alignment
+surface as facts; eligibility refuses an undead base, an incorporeal base, and a base
+without a skeletal system. The recheck rules (BAB = HD/2, the base-save formulas, DR
+5/bludgeoning, cold immunity, Improved Initiative, the size-based claw table, loses all
+skills and feats) surface verbatim — the engine does not recompute a build it cannot see.
+
+**Composition rules** (recorded): ability adjustments sum across layers; darkvision and
+energy resistance take the greater per damage type; level adjustment sums and is never
+treated as Hit Dice (no racialHitDice is emitted); the layers and their order ride the
+contributions so the caller and sheet know what applied. Listing-only catalogue entries
+refuse acquisition; forms refuse selection without their owning template.
+
+**Still open on the form/template front**: monk perfect self's type shift and druid
+elemental wild shape are class-level features this engine does not touch; magic fang's
+natural-weapon sheet numbers wait one step behind as recorded; the wider catalogue
+families (half-*, draconic, vampire and their contextual modes) now have a machine to
+land on and stay unacquired until wanted.
