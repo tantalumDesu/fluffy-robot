@@ -903,18 +903,19 @@ def link_wondrous_powers(items, lines, source):
                    'mounts are world state, and no mount sheet consumes numbers',
         source=source(file, line=line))
 
-    # Recorded stays: the 6x9 carpet's missing capacity row.
+    # Recorded stays: the 6x9 carpet — flagged broken (a known edition mistake).
     _stays = (
         ('magic:wondrous:carpet-of-flying-6-ft-by-9-ft', 'Carpet of Flying',
-         'the transcribed capacity table lists three sizes; the 6-ft-by-9-ft carpet has '
-         'no capacity/speed row in the canon table — its stats await a source that '
-         'carries it'),
+         'flagged broken — a known mistake for this edition (owner ruling 2026-12-06): '
+         'the canon capacity table lists three sizes, so the 6-ft-by-9-ft market row '
+         'carries no capacity/speed row and none is awaited'),
     )
     for key, name, reason in _stays:
         item = items[key]
         if item.get('resolution') != 'reference-only':
             raise ValueError(f'Stay already typed: {key}')
         item['stayReason'] = reason
+        item['knownEditionMistake'] = True
         if item.get('descriptionFamilyId') is None:
             line, prose = entry(name, span=4)
             item['stayReasonSource'] = source(file, line=line)
@@ -1480,7 +1481,8 @@ def link_wondrous_uniques(items, lines, source):
     """Type the command-word uniques and the continual-defense wearables.
 
     Typed: three carpets of flying (the transcribed capacity table's three
-    sizes — the 6-ft-by-9-ft carpet has no row in the canon table and stays),
+    sizes — the 6-ft-by-9-ft market row is flagged broken: a known mistake for
+    this edition, per the owner's ruling),
     the broom of flying, the decanter of endless water, the rope of climbing,
     the instant fortress, the folding boat, the scabbard of keen edges, both
     cloaks of displacement (the minor's continual 20% miss chance rides the
@@ -1546,9 +1548,11 @@ def link_wondrous_uniques(items, lines, source):
     item = items['magic:wondrous:carpet-of-flying-6-ft-by-9-ft']
     if item.get('resolution') != 'reference-only':
         raise ValueError('Item already typed: 6x9 carpet')
-    item['stayReason'] = ('the transcribed capacity table lists three sizes; the '
-                          '6-ft-by-9-ft carpet has no capacity/speed row in the canon '
-                          'table — its stats await a source that carries it')
+    item['stayReason'] = ('flagged broken — a known mistake for this edition (owner '
+                          'ruling 2026-12-06): the canon capacity table lists three '
+                          'sizes, so the 6-ft-by-9-ft market row carries no '
+                          'capacity/speed row and none is awaited')
+    item['knownEditionMistake'] = True
 
     item, line = typed('magic:wondrous:broom-of-flying', 'Broom of Flying',
                        'up to 9 hours per day (split up as its owner desires)',

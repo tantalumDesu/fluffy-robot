@@ -27,10 +27,11 @@ and the tail dropped to 140 entries.
    artifacts 13 — the rings and rods families are typed through the 2026-12-06 remainder
    batch), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the
-   crystal ball's scrying sensor, the scabbard of keen
+   crystal ball's scrying sensor and the scabbard of keen
    edges' cross-item blade relation, the spell-storing store/expend machine (the three
-   spell-storing rings plus the vibrant purple ioun prism), and the 6-ft-by-9-ft carpet's
-   capacity row (stays until a source carries it). Spell and feat
+   spell-storing rings plus the vibrant purple ioun prism). The 6-ft-by-9-ft carpet is
+   flagged broken (2026-12-06: a known mistake for this edition — no capacity/speed row is
+   awaited). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
@@ -501,7 +502,8 @@ exception or policy change requires a new decision.
   in (footwear on `hooves`, caller-applied world statistics); the flight/glamer typings
   brought wings of flying (at-will fly at the CL 10th duration cap, 10 minutes) and the hat
   of disguise (at-will disguise self at the CL 1st cap) — the flight-item slice resolved to
-  those, the 6-ft-by-9-ft carpet still awaiting a source.
+  those, and the 6-ft-by-9-ft carpet is flagged broken (2026-12-06: a known mistake for
+  this edition).
   The 2026-12-06 prayer-beads slice typed the
   three strands (bead inventories, the activation machine, the reveal gate, per-bead daily
   windows, the once-ever summons bead) riding typed spells end to end; the resolved month
@@ -4332,3 +4334,13 @@ Pinned by `tools/test_ring_rod_remainder.py` (19 tests) plus the family count pi
 elemental-command compositions and the spell-storing rings stay reference on their machine
 needs. UNTYPED-ENTRIES.md regenerated: 132 → 105 (wondrous 87 → 85, rings 23 → 7,
 rods 11 → 0). Suite 2044 OK.
+
+## The 6-ft-by-9-ft carpet flagged broken (2026-12-06)
+
+The owner's research closed the carpet's pursuit: the 6-ft-by-9-ft carpet of flying is a
+known mistake for this edition — the canon capacity table lists exactly the three
+transcribed sizes, so the market table's fourth row has no capacity/speed row to
+transcribe and none is awaited. The item stays reference-only with a recorded
+`knownEditionMistake` flag and the ruling on its stay reason; the hunt-for-a-source need
+is retired from the audit's next-design lists. UNTYPED-ENTRIES.md regenerated (105 entries
+unchanged; the carpet's note now records the flag). Suite 2044 OK.

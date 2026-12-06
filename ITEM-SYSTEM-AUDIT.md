@@ -187,8 +187,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    next per-family designs: the
    scabbard of keen edges (a cross-item blade relation), the crystal ball's scrying sensor, the
    spell-storing store/expend machine (the three spell-storing rings plus the vibrant purple
-   ioun prism), and the 6-ft-by-9-ft carpet's capacity row (stays until a source carries it —
-   the mount-slot relation resolved 2026-12-06 and the horseshoes pair typed on it). The
+   ioun prism). The 6-ft-by-9-ft carpet is flagged broken (2026-12-06: a known mistake
+   for this edition — the market row carries no capacity/speed row and none is awaited;
+   the mount-slot relation resolved the same day and the horseshoes pair typed on it). The
    flight-item slice resolved 2026-12-06 to the
    two no-cadence typings (wings of flying, hat of disguise — at-will on each item's own CL
    duration cap); the slippers and the transcribed carpets were already typed. The

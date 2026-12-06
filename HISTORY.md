@@ -1497,3 +1497,12 @@ remainingCharges and usesEverUsed (depletion flips nonmagical). Stays: four elem
 compositions, three spell-storing rings (store/expend machine shared with the vibrant purple
 ioun prism). tools/test_ring_rod_remainder.py 19 tests. UNTYPED 132 → 105 (wondrous 85,
 rings 7, rods 0, artifacts 13). Suite 2044 OK. All --checks 0.
+
+## The 6-ft-by-9-ft carpet flagged broken (2026-12-06)
+
+The owner's research closed the carpet's pursuit: the 6-ft-by-9-ft carpet of flying is a
+known mistake for this edition — the canon capacity table lists exactly the three
+transcribed sizes, so the market table's fourth row has no capacity/speed row and none is
+awaited. The item stays reference-only with a recorded knownEditionMistake flag; the
+hunt-for-a-source need is retired from the audits' next-design lists. UNTYPED 105 unchanged
+(carpet note now records the flag). Suite 2044 OK. All --checks 0.

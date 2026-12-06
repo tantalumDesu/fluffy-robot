@@ -39,7 +39,8 @@ def carry(item_id, actor_id='hero'):
 
 
 class UniquesTypingTest(unittest.TestCase):
-    """Fifteen uniques type; the 6x9 carpet waits on a transcribed row."""
+    """Fifteen uniques type; the 6x9 carpet is flagged broken (a known edition
+    mistake per the owner's ruling)."""
 
     def test_the_typed_set(self):
         for slug in TYPED:
@@ -50,6 +51,7 @@ class UniquesTypingTest(unittest.TestCase):
         item = ITEMS['magic:wondrous:carpet-of-flying-6-ft-by-9-ft']
         self.assertEqual(item['resolution'], 'reference-only')
         self.assertIn('no capacity/speed row', item['stayReason'])
+        self.assertTrue(item['knownEditionMistake'])
 
     def test_the_carpet_table_transcribes(self):
         expected = {'5-ft-by-5-ft': 200, '5-ft-by-10-ft': 400, '10-ft-by-10-ft': 800}

@@ -161,7 +161,7 @@ _Note: competence bonus gated on pre-existing bow proficiency (audit)._
 > summoned at a time. A new elemental requires a new fire, which cannot be lit until after the first
 > elemental disappears (is dispelled, dismissed, or slain).
 
-_Note: compared spell (overland flight) is typed; awaiting its item slice (audit)._
+_Note: flagged broken — a known mistake for this edition (owner ruling 2026-12-06)._
 
 #### Carpet of flying, 6 ft. by 9 ft.
 
@@ -642,9 +642,6 @@ _Note: compared spell (overland flight) is typed; awaiting its item slice (audit
 > 76–90 — Bronze — 2d4, 4th level — Proficiency with all martial weapons or bardic music ability
 
 > 91–100 — Iron — 1d4+1, 5th level — Proficiency with all martial weapons or bardic music ability
-
-_Note: the vibrant purple prism alone stays reference — spell storing awaits the shared store/expend
-machine (the spell-storing rings stay reference with it)._
 
 #### Ioun stone, vibrant purple prism
 

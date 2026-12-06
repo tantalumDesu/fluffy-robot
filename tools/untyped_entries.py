@@ -43,8 +43,7 @@ SECTION_NOTES = {
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
     'crystal-ball': 'scrying is untyped (audit)',
-    'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
-    'ioun-stones': 'the vibrant purple prism alone stays reference — spell storing awaits the shared store/expend machine (the spell-storing rings stay reference with it)',
+    'carpet-of-flying': 'flagged broken — a known mistake for this edition (owner ruling 2026-12-06)',
     'salve-of-slipperiness': 'per-flask consumption is unstated in prose — not invented (audit)',
     'bracers-of-archery-lesser': 'competence bonus gated on pre-existing bow proficiency (audit)',
     'bracers-of-archery-greater': 'competence bonus gated on pre-existing bow proficiency (audit)',

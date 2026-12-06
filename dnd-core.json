@@ -259642,7 +259642,8 @@
           "line": 203
         },
         "descriptionFamilyId": "carpet-of-flying",
-        "stayReason": "the transcribed capacity table lists three sizes; the 6-ft-by-9-ft carpet has no capacity/speed row in the canon table — its stats await a source that carries it"
+        "stayReason": "flagged broken — a known mistake for this edition (owner ruling 2026-12-06): the canon capacity table lists three sizes, so the 6-ft-by-9-ft market row carries no capacity/speed row and none is awaited",
+        "knownEditionMistake": true
       },
       "magic:wondrous:amulet-of-mighty-fists-3": {
         "id": "magic:wondrous:amulet-of-mighty-fists-3",

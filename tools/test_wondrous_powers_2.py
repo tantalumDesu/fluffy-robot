@@ -43,7 +43,8 @@ class WondrousTypingTest(unittest.TestCase):
         # the family's only wondrous-powers stay is the 6x9 carpet's row.
         carpet = ITEMS['magic:wondrous:carpet-of-flying-6-ft-by-9-ft']
         self.assertEqual(carpet['resolution'], 'reference-only')
-        self.assertIn('capacity', carpet['stayReason'])
+        self.assertIn('a known mistake for this edition', carpet['stayReason'])
+        self.assertTrue(carpet['knownEditionMistake'])
 
 
 class TimedPowerTest(unittest.TestCase):
