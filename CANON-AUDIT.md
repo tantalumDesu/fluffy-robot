@@ -25,8 +25,10 @@ censer, stone — the vessel machine on the summon machinery's registry) and its
 slice (the five dusts, the salve of slipperiness, and the stone salve on the owner's
 item-as-unit ruling; the robe of bones on the registered undead registry; the chime of
 interruption's strike machine), then its instrument slice (sixteen sounded and played items
-on the command-word machine's pools), dropping the tail to 63 entries (wondrous 50,
-artifacts 13).
+on the command-word machine's pools), then its storage-and-scrying slice (the glove of
+storing on the container machinery, the blessed book on the spellbook machinery, and the
+spoon, medallion, helm, and mirror on the pooled activations), dropping the tail to 57
+entries (wondrous 44, artifacts 13).
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -39,12 +41,14 @@ artifacts 13).
    mount-slot relation, the spell-storing store/expend machine, the scabbard's cross-item
    blade relation, the crystal-ball scrying machine, and the four elemental-command rings
    closing the rings family; the five-stage all-machines integration pass (stages 1–5
-   landed 2026-12-06); and the reduction's first three slices — the elemental commanding
+   landed 2026-12-06); and the reduction's first four slices — the elemental commanding
    vessels, the consumable slice (the powders and salves on the item-as-unit ruling,
-   the robe of bones on the registered undead registry, the chime of interruption), and
-   the instrument slice (the horns, pipes, drums, harp, gems, eversmoking bottle, and
-   robe of scintillating colors on the command-word machine's pools). The
-   remaining reference-only item tail is 63 entries (wondrous 50,
+   the robe of bones on the registered undead registry, the chime of interruption), the
+   instrument slice (the horns, pipes, drums, harp, gems, eversmoking bottle, and
+   robe of scintillating colors on the command-word machine's pools), and the
+   storage-and-scrying slice (glove of storing, blessed book, sustaining spoon, medallion
+   of thoughts, helm of telepathy, mirror of mental prowess). The
+   remaining reference-only item tail is 57 entries (wondrous 44,
    artifacts 13 — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —

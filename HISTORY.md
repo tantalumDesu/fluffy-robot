@@ -1710,3 +1710,23 @@ DCs, the d% tables, Valhalla's prerequisite consequence, the summoned barbarians
 nature and hour limit, the fog and smoke and rat-swarm world resolutions). No new machine:
 the instruments are stamps + activation tests through speak_command_word. UNTYPED 79 → 63
 (wondrous 50, artifacts 13). Suite 2156 OK. All --checks 0.
+
+## The storage-and-scrying slice types: glove, blessed book, spoon, medallion, helm, mirror (2026-12-06)
+
+The reduction's fourth slice lands six items across three existing machineries. The glove of
+storing joins the container family — one palm compartment holding one one-hand item of at
+most 20 pounds, negligible stored weight, the free-action retrieval, and the stasis facts
+(durations continue to expire; the suppressed or dispelled item appears instantly) recorded
+on the profile, with the held-in-the-wearing-hand gate flagged for the caller. The blessed
+book opens through the spellbook machinery: spellbooks.open_blessed_book creates the book
+record (1,000 pages) with its own zero materials rate, and inscribe_understood_spell now
+honors a per-book rate against the standard books' transcribed 100 gp per page — the
+inscription day requirement unchanged. The sustaining spoon (one gruel-filled vessel per
+day, feeding up to four humans), the medallion of thoughts (detect thoughts at will), the
+helm of telepathy (detect thoughts and the telepathic message at will, the once-per-day
+suggestion at Will DC 14), and the mirror of mental prowess (reflected thoughts at 25 feet,
+clairvoyant viewing onto other planes, the step-through portal — invisible, closes on return,
+self-closes after 24 hours, Int-12 notice — and the once-per-week legend-lore question on the
+rolling seven-day window) all stamp onto the command-word machine's pools (tools/
+test_storage_scrying.py, 14 tests). The thoughts, views, portals, and gruel stay caller-side.
+UNTYPED 63 → 57 (wondrous 44, artifacts 13). Suite 2165 OK. All --checks 0.

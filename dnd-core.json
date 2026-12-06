@@ -255535,12 +255535,28 @@
         "name": "Sustaining spoon",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1176
         },
-        "descriptionFamilyId": "sustaining-spoon"
+        "descriptionFamilyId": "sustaining-spoon",
+        "commandWordPowers": [
+          {
+            "id": "fill-gruel",
+            "action": null,
+            "activation": "use",
+            "dailyLimit": 1,
+            "payload": {
+              "gruel": "a thick, pasty gruel",
+              "flavor": "similar to that of warm, wet cardboard",
+              "nourishing": true,
+              "sustains": "any herbivorous, omnivorous, or carnivorous creature",
+              "feeds": "up to four humans per day",
+              "requires": "an empty container"
+            }
+          }
+        ]
       },
       "magic:wondrous:necklace-of-fireballs-type-iv": {
         "id": "magic:wondrous:necklace-of-fireballs-type-iv",
@@ -257114,12 +257130,42 @@
         "name": "Glove of storing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 592
         },
-        "descriptionFamilyId": "glove-of-storing"
+        "descriptionFamilyId": "glove-of-storing",
+        "containerProfile": {
+          "compartments": [
+            {
+              "compartmentId": "palm",
+              "contentsCountLimit": 1,
+              "contentsWeightLimitLb": 20,
+              "itemShape": "able to be held in one hand",
+              "requiresHeldInWearingHand": true
+            }
+          ],
+          "contentsCountTowardCarriedWeight": false,
+          "retrieval": {
+            "action": "free",
+            "provokesAttackOfOpportunity": false,
+            "text": "Storing or retrieving the item is a free action",
+            "retrieveText": "With a snap of the fingers wearing the glove, the item reappears"
+          },
+          "stasis": {
+            "text": "The item is held in stasis and shrunk down so small within the palm of the glove that it cannot be seen",
+            "spellDurationsContinue": true,
+            "suppressedOrDispelled": "the stored item appears instantly"
+          },
+          "oneItemAtATimeText": "A glove can only store one item at a time",
+          "heldInWearingHand": "the caller adjudicates the held-in-the-wearing-hand gate from the prose",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 592
+          },
+          "resolution": "supported-workflow"
+        }
       },
       "magic:wondrous:ioun-stone-dark-blue-rhomboid": {
         "id": "magic:wondrous:ioun-stone-dark-blue-rhomboid",
@@ -257335,12 +257381,23 @@
         "name": "Medallion of thoughts",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 874
         },
-        "descriptionFamilyId": "medallion-of-thoughts"
+        "descriptionFamilyId": "medallion-of-thoughts",
+        "commandWordPowers": [
+          {
+            "id": "read-thoughts",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "detect-thoughts",
+              "atWill": true
+            }
+          }
+        ]
       },
       "magic:wondrous:pipes-of-pain": {
         "id": "magic:wondrous:pipes-of-pain",
@@ -257379,12 +257436,22 @@
         "name": "Blessed book",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 107
         },
-        "descriptionFamilyId": "blessed-book"
+        "descriptionFamilyId": "blessed-book",
+        "blessedBookProfile": {
+          "pages": 1000,
+          "waivesMaterialsGpPerPage": 100,
+          "neverFoundInscribed": true,
+          "bookRecord": "companions of the spellbook machinery open it via spellbooks.open_blessed_book",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 107
+          }
+        }
       },
       "magic:wondrous:belt-monk-s": {
         "id": "magic:wondrous:belt-monk-s",
@@ -259086,12 +259153,48 @@
         "name": "Helm of telepathy",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 685
         },
-        "descriptionFamilyId": "helm-of-telepathy"
+        "descriptionFamilyId": "helm-of-telepathy",
+        "commandWordPowers": [
+          {
+            "id": "detect-thoughts",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "detect-thoughts",
+              "atWill": true
+            }
+          },
+          {
+            "id": "telepathic-message",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "atWill": true,
+              "target": "anyone whose surface thoughts he is reading",
+              "twoWay": true
+            }
+          },
+          {
+            "id": "implant-suggestion",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "asSpell": "suggestion",
+              "save": {
+                "kind": "Will",
+                "dc": 14,
+                "mode": "negates"
+              },
+              "rides": "along with his telepathic message"
+            }
+          }
+        ]
       },
       "magic:wondrous:periapt-of-proof-against-poison": {
         "id": "magic:wondrous:periapt-of-proof-against-poison",
@@ -262370,12 +262473,69 @@
         "name": "Mirror of mental prowess",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 886
         },
-        "descriptionFamilyId": "mirror-of-mental-prowess"
+        "descriptionFamilyId": "mirror-of-mental-prowess",
+        "commandWordPowers": [
+          {
+            "id": "read-reflected-thoughts",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "detect-thoughts",
+              "rangeFt": 25,
+              "target": "any creature reflected therein",
+              "unknownLanguages": true
+            }
+          },
+          {
+            "id": "clairvoyant-viewing",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "clairaudience-clairvoyance",
+              "otherPlanes": "if the viewer is sufficiently familiar"
+            }
+          },
+          {
+            "id": "step-through",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "gate",
+              "requires": "the clairvoyance view first",
+              "portal": {
+                "invisible": true,
+                "closesOnReturn": true,
+                "selfClosesAfter": {
+                  "unit": "hour",
+                  "amount": 24
+                },
+                "trappedText": "trapping the user if she’s still in the other place",
+                "notice": {
+                  "intelligenceLimit": 12,
+                  "text": "might notice the portal just as they might notice a magical sensor from a scrying spell"
+                }
+              },
+              "arrival": "in front of the mirror",
+              "worldResolution": "caller-side travel"
+            }
+          },
+          {
+            "id": "legend-lore-question",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "legend-lore",
+              "question": "one short question",
+              "about": "a creature whose image is shown on its surface",
+              "weeklyWindowDays": 7
+            }
+          }
+        ]
       },
       "magic:wondrous:mirror-of-life-trapping": {
         "id": "magic:wondrous:mirror-of-life-trapping",
@@ -450284,6 +450444,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:sustaining-spoon",
         "sourcePath": "/inventory/itemsById/magic:wondrous:sustaining-spoon/source"
       },
+      "inventory.itemsById/magic:wondrous:sustaining-spoon/commandWordPowers/fill-gruel": {
+        "title": "Fill gruel",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:sustaining-spoon/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:sustaining-spoon/commandWordPowers/fill-gruel/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:sustaining-spoon/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-iv": {
         "title": "Necklace of fireballs type IV",
         "kind": "reference",
@@ -451072,6 +451242,24 @@
         "corePath": "/inventory/itemsById/magic:wondrous:glove-of-storing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:glove-of-storing/source"
       },
+      "inventory.itemsById/magic:wondrous:glove-of-storing/containerProfile": {
+        "title": "Container profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:glove-of-storing/containerProfile/retrieval": {
+        "title": "Retrieval",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile/retrieval",
+        "textPath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile/retrieval/text"
+      },
+      "inventory.itemsById/magic:wondrous:glove-of-storing/containerProfile/stasis": {
+        "title": "Stasis",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile/stasis",
+        "textPath": "/inventory/itemsById/magic:wondrous:glove-of-storing/containerProfile/stasis/text"
+      },
       "inventory.itemsById/magic:wondrous:ioun-stone-dark-blue-rhomboid": {
         "title": "Ioun stone, dark blue rhomboid",
         "kind": "reference",
@@ -451197,6 +451385,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:medallion-of-thoughts",
         "sourcePath": "/inventory/itemsById/magic:wondrous:medallion-of-thoughts/source"
       },
+      "inventory.itemsById/magic:wondrous:medallion-of-thoughts/commandWordPowers/read-thoughts": {
+        "title": "Read thoughts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:medallion-of-thoughts/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:medallion-of-thoughts/commandWordPowers/read-thoughts/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:medallion-of-thoughts/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:pipes-of-pain": {
         "title": "Pipes of pain",
         "kind": "reference",
@@ -451228,6 +451426,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:blessed-book",
         "sourcePath": "/inventory/itemsById/magic:wondrous:blessed-book/source"
+      },
+      "inventory.itemsById/magic:wondrous:blessed-book/blessedBookProfile": {
+        "title": "Blessed book profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:blessed-book/blessedBookProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:blessed-book/blessedBookProfile/source"
       },
       "inventory.itemsById/magic:wondrous:belt-monk-s": {
         "title": "Belt, monk’s",
@@ -452025,6 +452229,41 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy",
         "sourcePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/source"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/detect-thoughts": {
+        "title": "Detect thoughts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/detect-thoughts/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/telepathic-message": {
+        "title": "Telepathic message",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/telepathic-message/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/implant-suggestion": {
+        "title": "Implant suggestion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/implant-suggestion/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/implant-suggestion/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-telepathy/commandWordPowers/2/payload/save"
       },
       "inventory.itemsById/magic:wondrous:periapt-of-proof-against-poison": {
         "title": "Periapt of proof against poison",
@@ -453908,6 +454147,62 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess",
         "sourcePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/source"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/read-reflected-thoughts": {
+        "title": "Read reflected thoughts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/read-reflected-thoughts/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/clairvoyant-viewing": {
+        "title": "Clairvoyant viewing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/clairvoyant-viewing/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/step-through": {
+        "title": "Step through",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/step-through/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/step-through/payload/portal": {
+        "title": "Portal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2/payload/portal"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/step-through/payload/portal/selfClosesAfter": {
+        "title": "Self closes after",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2/payload/portal/selfClosesAfter"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/step-through/payload/portal/notice": {
+        "title": "Notice",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2/payload/portal/notice",
+        "textPath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/2/payload/portal/notice/text"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/legend-lore-question": {
+        "title": "Legend lore question",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/3"
+      },
+      "inventory.itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/legend-lore-question/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-mental-prowess/commandWordPowers/3/payload"
       },
       "inventory.itemsById/magic:wondrous:mirror-of-life-trapping": {
         "title": "Mirror of life trapping",

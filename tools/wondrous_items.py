@@ -1249,6 +1249,46 @@ def link_wondrous_containers(items, lines, source):
     and creatures are not ledger items. Canon: WONDROUS ITEMS.txt.
     """
     file = 'WONDROUS ITEMS.txt'
+
+    prefix = 'Glove of Storing:'
+    glove_line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+    glove_prose = ' '.join(lines(file)[glove_line - 1:glove_line + 4])
+    for phrase in ('On command, one item held in the hand wearing the glove disappears',
+                   'The item can weigh no more than 20 pounds and must be able to be '
+                   'held in one hand',
+                   'While stored, the item has negligible weight',
+                   'With a snap of the fingers wearing the glove, the item reappears',
+                   'A glove can only store one item at a time',
+                   'Storing or retrieving the item is a free action',
+                   'The item is held in stasis and shrunk down so small within the '
+                   'palm of the glove that it cannot be seen',
+                   'Spell durations are not suppressed, but continue to expire',
+                   'the stored item appears instantly'):
+        if phrase not in glove_prose:
+            raise ValueError(f'Glove of Storing source changed: missing {phrase!r}')
+    glove = items['magic:wondrous:glove-of-storing']
+    if glove.get('resolution') != 'reference-only':
+        raise ValueError('Item already typed or stayed: magic:wondrous:glove-of-storing')
+    glove['containerProfile'] = dict(
+        compartments=[dict(compartmentId='palm', contentsCountLimit=1,
+                           contentsWeightLimitLb=20,
+                           itemShape='able to be held in one hand',
+                           requiresHeldInWearingHand=True)],
+        contentsCountTowardCarriedWeight=False,
+        retrieval=dict(action='free', provokesAttackOfOpportunity=False,
+                       text='Storing or retrieving the item is a free action',
+                       retrieveText='With a snap of the fingers wearing the glove, '
+                                    'the item reappears'),
+        stasis=dict(text='The item is held in stasis and shrunk down so small within '
+                         'the palm of the glove that it cannot be seen',
+                    spellDurationsContinue=True,
+                    suppressedOrDispelled='the stored item appears instantly'),
+        oneItemAtATimeText='A glove can only store one item at a time',
+        heldInWearingHand='the caller adjudicates the held-in-the-wearing-hand gate '
+                          'from the prose',
+        source=source(PROSE, line=glove_line), resolution='supported-workflow')
+    glove['resolution'] = 'supported-workflow'
+
     prefix = 'Portable Hole:'
     line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
     prose = ' '.join(lines(file)[line - 1:line + 5])
@@ -2187,6 +2227,152 @@ def link_wondrous_instruments(items, lines, source):
                      illumination=dict(radiusFt=30, continuous=True),
                      poolNote='each round of scintillation counts one use of the '
                               'daily pool')))
+
+
+def link_wondrous_scrying(items, lines, source):
+    """Type the storage and scrying remainder on the pooled machines.
+
+    Typed: the sustaining spoon (one gruel-filled vessel per day), the
+    blessed book (its profile: 1,000 pages, the 100-gp-per-page cost
+    waived — the book record opens through the spellbook machinery), the
+    medallion of thoughts (detect thoughts at will), the helm of telepathy
+    (detect thoughts and the telepathic message at will, the once-per-day
+    suggestion), and the mirror of mental prowess (reflected thoughts at
+    25 feet, clairvoyant viewing onto other planes, the step-through
+    portal with its 24-hour close and its Intelligence-12 notice chance,
+    and the once-per-week legend-lore question on the rolling seven-day
+    window). The thoughts, views, portals, and answers stay caller-side;
+    the payloads record the prose facts. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def powers(item, line, *power_list):
+        item['commandWordPowers'] = list(power_list)
+        item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:sustaining-spoon', 'Sustaining Spoon',
+                       'If the spoon is placed in an empty container the vessel '
+                       'fills with a thick, pasty gruel',
+                       'flavor similar to that of warm, wet cardboard',
+                       'highly nourishing',
+                       'sustain any herbivorous, omnivorous, or carnivorous creature',
+                       'The spoon can produce sufficient gruel each day to feed up '
+                       'to four humans')
+    powers(item, line, dict(
+        id='fill-gruel', action=None, activation='use', dailyLimit=1,
+        payload=dict(gruel='a thick, pasty gruel',
+                     flavor='similar to that of warm, wet cardboard',
+                     nourishing=True,
+                     sustains='any herbivorous, omnivorous, or carnivorous creature',
+                     feeds='up to four humans per day',
+                     requires='an empty container')))
+
+    item, line = typed('magic:wondrous:blessed-book', 'Blessed Book',
+                       'A wizard can fill the 1,000 pages of a blessed book with '
+                       'spells without paying the 100 gp per page material cost',
+                       'never found as randomly generated treasure with spells '
+                       'already inscribed in it')
+    item['blessedBookProfile'] = dict(
+        pages=1000, waivesMaterialsGpPerPage=100,
+        neverFoundInscribed=True,
+        bookRecord='companions of the spellbook machinery open it via '
+                   'spellbooks.open_blessed_book',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:medallion-of-thoughts', 'Medallion of Thoughts',
+                       'allows the wearer to read the thoughts of others, as with '
+                       'the spell detect thoughts')
+    powers(item, line, dict(
+        id='read-thoughts', action=None, activation='command word',
+        payload=dict(asSpell='detect-thoughts', atWill=True)))
+
+    item, line = typed('magic:wondrous:helm-of-telepathy', 'Helm of Telepathy',
+                       'can use detect thoughts at will',
+                       'send a telepathic message to anyone whose surface thoughts '
+                       'he is reading',
+                       'allowing two-way communication',
+                       'Once per day, the wearer of the helm can implant a '
+                       'suggestion (as the spell, Will DC 14 negates) along with '
+                       'his telepathic message')
+    powers(item, line,
+           dict(id='detect-thoughts', action=None, activation='command word',
+                payload=dict(asSpell='detect-thoughts', atWill=True)),
+           dict(id='telepathic-message', action=None, activation='command word',
+                payload=dict(atWill=True,
+                             target='anyone whose surface thoughts he is reading',
+                             twoWay=True)),
+           dict(id='implant-suggestion', action=None, activation='command word',
+                dailyLimit=1,
+                payload=dict(asSpell='suggestion',
+                             save=dict(kind='Will', dc=14, mode='negates'),
+                             rides='along with his telepathic message')))
+
+    item, line = typed('magic:wondrous:mirror-of-mental-prowess',
+                       'Mirror of Mental Prowess',
+                       'Read the thoughts of any creature reflected therein',
+                       'as long as the owner is within 25 feet of the mirror',
+                       'even if those thoughts are in an unknown language',
+                       'View other places as if with clairvoyance',
+                       'vision extends even onto other planes if the viewer is '
+                       'sufficiently familiar',
+                       'The user first views the place with the clairvoyance '
+                       'function, then steps through the mirror to the place '
+                       'pictured',
+                       'An invisible portal remains on the other side where she '
+                       'arrives, and she can return through that portal',
+                       'Once she returns, the portal closes',
+                       'The portal closes on its own after 24 hours',
+                       'Creatures with Intelligence of 12 or higher might notice '
+                       'the portal',
+                       'Any creature who steps through the portal appears in front '
+                       'of the mirror',
+                       'Once per week the mirror accurately answers one short '
+                       'question',
+                       'giving answers similar to those from the legend lore spell',
+                       span=14)
+    powers(item, line,
+           dict(id='read-reflected-thoughts', action=None, activation='command word',
+                payload=dict(asSpell='detect-thoughts', rangeFt=25,
+                             target='any creature reflected therein',
+                             unknownLanguages=True)),
+           dict(id='clairvoyant-viewing', action=None, activation='command word',
+                payload=dict(asSpell='clairaudience-clairvoyance',
+                             otherPlanes='if the viewer is sufficiently familiar')),
+           dict(id='step-through', action=None, activation='command word',
+                payload=dict(asSpell='gate',
+                             requires='the clairvoyance view first',
+                             portal=dict(invisible=True, closesOnReturn=True,
+                                         selfClosesAfter=dict(unit='hour', amount=24),
+                                         trappedText='trapping the user if she’s '
+                                                     'still in the other place',
+                                         notice=dict(intelligenceLimit=12,
+                                                     text='might notice the portal '
+                                                          'just as they might '
+                                                          'notice a magical sensor '
+                                                          'from a scrying spell')),
+                             arrival='in front of the mirror',
+                             worldResolution='caller-side travel')),
+           dict(id='legend-lore-question', action=None, activation='command word',
+                payload=dict(asSpell='legend-lore',
+                             question='one short question',
+                             about='a creature whose image is shown on its surface',
+                             weeklyWindowDays=7)))
 
 
 def link_wondrous_uniques(items, lines, source):
