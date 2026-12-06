@@ -3926,3 +3926,50 @@ recorded here and visible in UNTYPED-ENTRIES.md with its canon text:
 
 The four previously-noted families (crystal balls, golem manuals, ioun stones, prayer
 beads) now carry their audit reasons as item stay reasons as well.
+
+## Form/template machinery: the layered override model implemented (2026-12-05)
+
+The milestone candidate (a) from the queue's sharpened list is delivered for its recorded
+priorities. `tools/creature_templates.py` implements the proposed override model from
+template-design.md as an active runtime: base creature → persistent template overrides →
+active form overrides → temporary effects, **derived at read time and never written onto
+a build** — so a removal or cure returns everything by construction and rebuilding the
+sheet can never re-charge a cost (the acquisition event stores the caller-confirmed cost
+once; re-acquiring refuses until removal, and removal records its own consequence, which
+the catalogue notes is not always a simple undo). The normalized standalone catalogue
+stays outside dnd-core.json; the engine reads `dnd35_templates.json` directly and fails
+closed on every gate it states.
+
+**Lycanthropy** (the recorded priority): `lycanthrope-common` acquires on a Humanoid or
+Giant base creature with an Animal base animal within one size category (the gate reads
+the shared size table's ranks); the three form records share one form group and the
+engine stores one active form per group in character state — switching forms recomposes
+the contributions and touches nothing else (no HP, equipment, or use counters live in
+template state, per the recorded requirement). The animal and hybrid forms carry the
+recorded base-animal rule: the contributions surface `formPhysicalScores` reading the
+base animal's physical scores recorded at acquisition, and the humanoid form does not.
+The lycanthropy block carries the shared facts (low-light vision and scent, Iron Will,
+the +4 racial animal-influence bonus, the standard-action change that leaves equipment
+alone and does not heal) verbatim as recheck rules.
+
+**Undead** (the recorded priority): skeleton and zombie compose their
+`coreV2Reference.effectiveContributions` (skeleton Dex +2; zombie Str +2, Dex −2) with
+the fixed and absent ability scores kept **explicit** as remove/set operations
+(Con and Int removed; Wis set 10, Cha set 1) — never disguised as adjustments or zeros,
+per the recorded rule. The Undead type change and the always-neutral-evil alignment
+surface as facts; eligibility refuses an undead base, an incorporeal base, and a base
+without a skeletal system. The recheck rules (BAB = HD/2, the base-save formulas, DR
+5/bludgeoning, cold immunity, Improved Initiative, the size-based claw table, loses all
+skills and feats) surface verbatim — the engine does not recompute a build it cannot see.
+
+**Composition rules** (recorded): ability adjustments sum across layers; darkvision and
+energy resistance take the greater per damage type; level adjustment sums and is never
+treated as Hit Dice (no racialHitDice is emitted); the layers and their order ride the
+contributions so the caller and sheet know what applied. Listing-only catalogue entries
+refuse acquisition; forms refuse selection without their owning template.
+
+**Still open on the form/template front**: monk perfect self's type shift and druid
+elemental wild shape are class-level features this engine does not touch; magic fang's
+natural-weapon sheet numbers wait one step behind as recorded; the wider catalogue
+families (half-*, draconic, vampire and their contextual modes) now have a machine to
+land on and stay unacquired until wanted.

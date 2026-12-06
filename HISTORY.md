@@ -1343,3 +1343,14 @@ pooled timed power), amulet of proof (fixed-DC divination defense), brooch of sh
 carpet stays (no transcribed row). The remaining ~85-item tail stays by grouped audit
 need (recorded in CANON-AUDIT). tools/test_wondrous_uniques.py 12 tests.
 UNTYPED 187→172 (wondrous 123→108). Suite 1889 OK. Gate 0. Bake --check 0.
+## Form/template machinery: layered override model (2026-12-05)
+
+`tools/creature_templates.py` implements template-design.md's proposed override model as
+an active runtime: read-time composition over the standalone catalogue (never written
+onto a build; costs charge once at the recorded acquisition event; one active form per
+form group in character state). Lycanthropy (base-animal one-size gate, the three-form
+group, animal/hybrid physical scores from the base animal) and undead (skeleton/zombie
+explicit remove/set ability overrides, Undead type, always-NE) are the first families.
+Composition: summed adjustments, greater-of darkvision/resistance, LA summed never as
+HD, verbatim recheck rules. tools/test_creature_templates.py 16 tests.
+Suite 1905 OK. Gate 0. Templates --check 0. Bake --check 0.
