@@ -139,8 +139,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 136 stay reference-only across all item
-   families (wondrous 89, rings 23, rods 11, artifacts 13).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 134 stay reference-only across all item
+   families (wondrous 87, rings 23, rods 11, artifacts 13).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -181,9 +181,12 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
    next per-family designs: the
-   scabbard of keen edges (a cross-item blade relation), the flight-item slice (carpet of flying,
-   wings of flying, horseshoes of a zephyr, slippers of spider climbing — their compared spells are
-   typed), and the crystal ball's scrying sensor. The
+   scabbard of keen edges (a cross-item blade relation), the crystal ball's scrying sensor, and
+   the mount-footwear relation for the two horseshoes items (a decision-queue question — add a
+   mount slot relation or keep the affixed record caller-side; the 6-ft-by-9-ft carpet stays
+   until a source carries its capacity row). The flight-item slice resolved 2026-12-06 to the
+   two no-cadence typings (wings of flying, hat of disguise — at-will on each item's own CL
+   duration cap); the slippers and the transcribed carpets were already typed. The
    campaign clock's month convention resolved 2026-12-06 as 30 fixed days (`day//30`): the
    marble elephant and the goat of travail animate on it (`tools/item_summons.py`).
 6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by

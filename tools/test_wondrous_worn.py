@@ -115,8 +115,9 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # of the archmagi, five golem manuals), the marble elephant (the
         # resolved month convention unblocked it), and the three strands of
         # prayer beads (the bead inventory landed with the activation
-        # machine).
-        self.assertEqual(len(reference), 89)
+        # machine), and the no-cadence flight/glamer items (wings of flying,
+        # hat of disguise — at-will on each item's own CL duration cap).
+        self.assertEqual(len(reference), 87)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

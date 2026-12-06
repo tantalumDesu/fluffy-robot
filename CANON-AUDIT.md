@@ -23,12 +23,12 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 136 entries (wondrous 89, rings 23,
+   machines. The remaining reference-only item tail is 134 entries (wondrous 87, rings 23,
    rods 11, artifacts 13), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the flight-item
-   slice (carpet of flying, wings of flying, horseshoes of a zephyr, slippers of spider climbing —
-   the compared spells are all typed), the crystal ball's scrying sensor, and the scabbard of keen
-   edges' cross-item blade relation. Spell and feat
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the
+   crystal ball's scrying sensor, the scabbard of keen
+   edges' cross-item blade relation, and the mount-footwear relation (the two horseshoes items —
+   see decision 6). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
@@ -57,6 +57,14 @@ and the tail dropped to 140 entries.
    bespoke for the individual creature; same size alone does not establish fit. Broader harness,
    draft-barding and body-plan classification is pinned for later, not an invitation to assume
    interchangeability. [Details](#open-creature-and-mounted-action-work).
+
+6. **Mount footwear equipment relation — open design choice.** The horseshoes of speed and
+   horseshoes of a zephyr need a way to affix footwear to a mount: the equipment-slot system is
+   humanoid-shaped (no hooves slot), and both items bind all four shoes to the same animal. The
+   engine could add a mount-footwear slot relation (slots for ridden actors) or keep the affixed
+   record caller-side. Decide before typing them; do not invent the relation. The 2026-12-06
+   flight/glamer typings (wings of flying, hat of disguise) rode the established at-will
+   precedent instead and needed no such relation.
 
 ### Flight source detail and resolved interactions
 
@@ -477,7 +485,11 @@ exception or policy change requires a new decision.
   consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
   sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
   ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
-  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 prayer-beads slice typed the
+  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 flight/glamer typings brought
+  wings of flying (at-will fly at the CL 10th duration cap, 10 minutes) and the hat of disguise
+  (at-will disguise self at the CL 1st cap) in — the flight-item slice resolved to those two,
+  the mount-footwear pair awaiting decision 6 and the 6-ft-by-9-ft carpet awaiting a source.
+  The 2026-12-06 prayer-beads slice typed the
   three strands (bead inventories, the activation machine, the reveal gate, per-bead daily
   windows, the once-ever summons bead) riding typed spells end to end; the resolved month
   convention (2026-12-06:
@@ -487,7 +499,7 @@ exception or policy change requires a new decision.
   absorption with the burn-out clock, immunity with the web-movement exception, language grants,
   trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
   arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
-  136 entries stay reference-only with recorded
+  134 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4232,3 +4244,16 @@ caller-side resolution, and the deity's punishment note verbatim. Per-bead once-
 windows track the campaign day; the profiles carry the removed-bead-loses-power rule and the
 price deductions (blessing 600 gp … wind walking 46,800 gp). UNTYPED-ENTRIES.md regenerated:
 139 → 136 (wondrous 92 → 89). Suite 2020 OK.
+
+## Flight/glamer items typed: wings of flying, hat of disguise (2026-12-06)
+
+The flight-item slice resolved to two typings: wings of flying (at-will fly — the per-activation
+cap is the fly spell's duration at the item's own CL 10th, 10 minutes, per the
+boots-of-levitation precedent; no daily cap is stated and none is invented) and the hat of
+disguise (at-will disguise self at the item's CL 1st cap, 10 minutes). The slippers of spider
+climbing and the three transcribed carpet sizes were already typed; the horseshoes pair needs
+the mount-footwear relation (new decision 6: add a mount slot relation or keep the affixed
+record caller-side — decide before typing) and the 6-ft-by-9-ft carpet keeps its stay awaiting
+a source that carries the capacity row. Pinned by the timed-power tests: the cap refusals, the
+catalog expiry, and the sheet consumption (the fly spell's aerial mode; the appearance-glamer
+effect). UNTYPED-ENTRIES.md regenerated: 136 → 134 (wondrous 89 → 87). Suite 2020 OK.

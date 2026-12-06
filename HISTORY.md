@@ -1450,3 +1450,15 @@ punishment note). Per-bead once-per-day windows track the campaign day. Profiles
 removed-bead-loses-power rule and the price deductions.
 tools/test_prayer_beads.py 14 tests. UNTYPED 139 → 136 (wondrous 92 → 89). Suite 2020 OK.
 All --checks 0.
+
+## Flight/glamer items typed: wings of flying + hat of disguise (2026-12-06)
+
+The flight-item slice resolved to two typings: wings of flying (at-will fly; per-activation
+cap = the fly spell duration at the item's CL 10th = 10 minutes, per the
+boots-of-levitation precedent; no daily cap stated, none invented) and the hat of disguise
+(at-will disguise self at the CL 1st cap = 10 minutes). Slippers and the three transcribed
+carpet sizes were already typed. The horseshoes pair awaits the mount-footwear relation
+(new CANON-AUDIT decision 6) and the 6-ft-by-9-ft carpet keeps its stay until a source
+carries the capacity row. Pinned: cap refusals, catalog expiry, sheet consumption (fly's
+aerial mode; appearance-glamer). UNTYPED 136 → 134 (wondrous 89 → 87). Suite 2020 OK.
+All --checks 0.

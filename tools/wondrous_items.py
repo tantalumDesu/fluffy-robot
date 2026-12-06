@@ -831,15 +831,39 @@ def link_wondrous_powers(items, lines, source):
                                     id='magic:wondrous:periapt-of-proof-against-poison:'
                                        'immunity')))
 
-    # Recorded stays: no transcribed cadence or cap (hat of disguise, wings
-    # of flying) and no hooves slot for mount footwear.
+    # Wings of flying: on command the cloak becomes wings granting fly at
+    # speed 60 (good). At will (no daily cap stated); the per-activation cap
+    # is the fly spell's duration at the item's own CL 10th — 10 minutes —
+    # per the boots-of-levitation precedent.
+    item, line = typed('magic:wondrous:wings-of-flying', 'Wings of Flying',
+                       'When the wearer speaks the command word, the cloak turns into a pair '
+                       'of bat or bird wings that empower her to fly with a speed of 60 feet '
+                       '(good maneuverability)', 'CL 10th')
+    item['allowedSlotIds'] = ['shoulders']
+    item['timedPower'] = dict(spellId='fly', atWill=True, unit='minute', maxDurationPerUse=10,
+                              capNote='the per-activation cap is the fly spell duration at '
+                                      'the item’s CL 10th (1 minute per level)',
+                              noConcentrationRequired=True,
+                              source=source(file, line=line))
+
+    # Hat of disguise: alter her appearance as with disguise self, at will;
+    # the per-activation cap is the disguise self spell duration at the
+    # item's own CL 1st — 10 minutes.
+    item, line = typed('magic:wondrous:hat-of-disguise', 'Hat of Disguise',
+                       'This apparently normal hat allows its wearer to alter her appearance '
+                       'as with a disguise self spell',
+                       'the hat can be changed to appear as a comb, ribbon, headband, cap, '
+                       'coif, hood, helmet, and so on', 'CL 1st')
+    item['allowedSlotIds'] = ['head']
+    item['timedPower'] = dict(spellId='disguise-self', atWill=True, unit='minute',
+                              maxDurationPerUse=10,
+                              capNote='the per-activation cap is the disguise self spell '
+                                      'duration at the item’s CL 1st (10 minutes per level)',
+                              source=source(file, line=line))
+
+    # Recorded stays: no hooves slot for mount footwear and the 6x9 carpet's
+    # missing capacity row.
     for key, name, reason in (
-            ('magic:wondrous:hat-of-disguise', 'Hat of Disguise',
-             'the prose states no activation cadence and no duration cap for the '
-             'disguise self equivalence'),
-            ('magic:wondrous:wings-of-flying', 'Wings of Flying',
-             'the prose states the fly speed and maneuverability but no duration '
-             'cap or use limit'),
             ('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
              'mount footwear: no hooves slot exists; the +30 ft enhancement '
              'needs a mount-equipment relation'),

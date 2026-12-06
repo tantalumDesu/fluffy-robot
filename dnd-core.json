@@ -253614,13 +253614,26 @@
         "name": "Hat of disguise",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 652
         },
         "descriptionFamilyId": "hat-of-disguise",
-        "stayReason": "the prose states no activation cadence and no duration cap for the disguise self equivalence"
+        "allowedSlotIds": [
+          "head"
+        ],
+        "timedPower": {
+          "spellId": "disguise-self",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 10,
+          "capNote": "the per-activation cap is the disguise self spell duration at the item’s CL 1st (10 minutes per level)",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 652
+          }
+        }
       },
       "magic:wondrous:pipes-of-sounding": {
         "id": "magic:wondrous:pipes-of-sounding",
@@ -259590,13 +259603,27 @@
         "name": "Wings of flying",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1222
         },
         "descriptionFamilyId": "wings-of-flying",
-        "stayReason": "the prose states the fly speed and maneuverability but no duration cap or use limit"
+        "allowedSlotIds": [
+          "shoulders"
+        ],
+        "timedPower": {
+          "spellId": "fly",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 10,
+          "capNote": "the per-activation cap is the fly spell duration at the item’s CL 10th (1 minute per level)",
+          "noConcentrationRequired": true,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1222
+          }
+        }
       },
       "magic:wondrous:cloak-of-etherealness": {
         "id": "magic:wondrous:cloak-of-etherealness",
@@ -446096,6 +446123,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:hat-of-disguise",
         "sourcePath": "/inventory/itemsById/magic:wondrous:hat-of-disguise/source"
       },
+      "inventory.itemsById/magic:wondrous:hat-of-disguise/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:hat-of-disguise/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:hat-of-disguise/timedPower/source"
+      },
       "inventory.itemsById/magic:wondrous:pipes-of-sounding": {
         "title": "Pipes of sounding",
         "kind": "reference",
@@ -448820,6 +448853,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:wings-of-flying",
         "sourcePath": "/inventory/itemsById/magic:wondrous:wings-of-flying/source"
+      },
+      "inventory.itemsById/magic:wondrous:wings-of-flying/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:wings-of-flying/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:wings-of-flying/timedPower/source"
       },
       "inventory.itemsById/magic:wondrous:cloak-of-etherealness": {
         "title": "Cloak of etherealness",
