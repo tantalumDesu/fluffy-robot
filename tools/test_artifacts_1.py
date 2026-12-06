@@ -55,12 +55,14 @@ class ArtifactStampTest(unittest.TestCase):
                       ITEMS['artifact:philosophers-stone']['machine'])
         self.assertIn('tools/moaning_diamond.py',
                       ITEMS['artifact:moaning-diamond']['machine'])
+        self.assertIn('project_searing_light',
+                      ITEMS['artifact:saints-mace']['machine'])
+        self.assertIn('use_shadowstaff_power',
+                      ITEMS['artifact:shadowstaff']['machine'])
         # The record layer stays a pure prose rebuild; the pointer lives on
-        # the item only.
-        # The mace, the Shadowstaff, and the shield have no engine machine —
-        # they ride the item-layer powers and passive records.
-        for key in ('saints-mace', 'shadowstaff', 'shield-of-the-sun'):
-            self.assertNotIn('machine', ITEMS['artifact:' + key])
+        # the item only. The shield of the sun has no engine machine — its
+        # effects are wielder-side conditionals on the passive records.
+        self.assertNotIn('machine', ITEMS['artifact:shield-of-the-sun'])
 
     def test_the_orb_passives(self):
         records = ITEMS['artifact:orbs-of-dragonkind']['passiveEffects']
@@ -73,23 +75,26 @@ class ArtifactStampTest(unittest.TestCase):
         self.assertTrue(immunity['text'])
 
     def test_the_saints_mace(self):
-        rows = ITEMS['artifact:saints-mace']['commandWordPowers']
-        self.assertEqual([row['id'] for row in rows], ['searing-light'])
-        self.assertTrue(rows[0]['payload']['atWill'])
-        self.assertEqual(rows[0]['payload']['casterLevel'], 20)
+        self.assertIn('project_searing_light',
+                      ITEMS['artifact:saints-mace']['machine'])
         record = ITEMS['artifact:saints-mace']['passiveEffects'][0]
         self.assertEqual(record['weapon']['enhancementBonus'], 5)
         self.assertEqual(record['weapon']['specialAbilities'],
                          ['holy', 'axiomatic', 'disruption'])
+        searing = ARTIFACTS['saints-mace']['profile']['searingLight']
+        self.assertTrue(searing['atWill'])
+        self.assertEqual(searing['casterLevel'], 20)
 
     def test_the_shadowstaff(self):
-        rows = ITEMS['artifact:shadowstaff']['commandWordPowers']
-        self.assertEqual([row['id'] for row in rows],
-                         ['summon-shadows', 'summon-nightshade', 'shadow-form',
-                          'shadow-bolt'])
-        self.assertEqual(rows[0]['payload']['callerDice'], '2d4')
-        self.assertEqual(rows[1]['payload']['window']['days'], 30)
-        self.assertEqual(rows[3]['payload']['damage'], '10d6')
+        self.assertIn('use_shadowstaff_power',
+                      ITEMS['artifact:shadowstaff']['machine'])
+        powers = ARTIFACTS['shadowstaff']['profile']['powers']
+        self.assertEqual(sorted(powers),
+                         ['Shadow Bolt', 'Shadow Form', 'Summon Nightshade',
+                          'Summon Shadows'])
+        self.assertIn('2d4 shadows', powers['Summon Shadows']['text'])
+        self.assertIn('Once per month', powers['Summon Nightshade']['text'])
+        self.assertIn('10d6 points of cold damage', powers['Shadow Bolt']['text'])
         record = ITEMS['artifact:shadowstaff']['passiveEffects'][0]
         self.assertEqual(record['shadowyWielder']['acBonus'], 4)
         self.assertEqual(record['lightPenalty']['amount'], -2)

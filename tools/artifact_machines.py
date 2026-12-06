@@ -748,3 +748,92 @@ def dominate_orb_possessor(core, inventory, encounter, actor_id, instance_id, *,
                    status='dominated' if not possessor_save_succeeded else 'resisted')
     _record(inventory, attempt_id, receipt)
     return inventory, receipt
+
+
+# --- the saint's mace and the Shadowstaff (the two with no engine machine) ---
+
+
+def project_searing_light(core, inventory, encounter, actor_id, instance_id, *,
+                          attempt_id, confirmed_action='standard'):
+    """The saint's mace projects searing light at will, at caster level 20th."""
+    _new_attempt(inventory, attempt_id)
+    _on_turn(encounter, actor_id)
+    _artifact(core, inventory, instance_id, 'saints-mace')
+    spend_action(encounter, confirmed_action)
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   asSpell='searing light', atWill=True, casterLevel=20,
+                   projectedFrom='the mace',
+                   worldResolution='caller-side searing light',
+                   status='projected')
+    _record(inventory, attempt_id, receipt)
+    return inventory, receipt
+
+
+_SHADOW_DAILY_LIMITS = {'Summon Shadows': 3, 'Shadow Form': 3, 'Shadow Bolt': 3}
+
+
+def _shadow_power_state(inventory, instance_id, power_id):
+    state = inventory['itemsByInstanceId'][instance_id].setdefault('state', {})
+    by_power = state.setdefault('shadowUsesByDayIdByPower', {})
+    by_power.setdefault(power_id, {})
+    return by_power[power_id]
+
+
+def use_shadowstaff_power(core, inventory, encounter, actor_id, instance_id, *,
+                          attempt_id, power_id, day_id, now_seconds=None,
+                          confirmed_action='standard'):
+    """The Shadowstaff's pooled powers: three per day, the nightshade monthly.
+
+    The shadow form, the shadow bolt, and the shadow summons each run on a
+    three-per-day ledger; the nightcrawler nightshade summons once per
+    month (the campaign's 30-day months). The summons' dice and the bolt's
+    attack stay caller-side.
+    """
+    _new_attempt(inventory, attempt_id)
+    _on_turn(encounter, actor_id)
+    _, record = _artifact(core, inventory, instance_id, 'shadowstaff')
+    profile = record['profile']
+    if power_id not in ('Summon Shadows', 'Summon Nightshade', 'Shadow Form',
+                        'Shadow Bolt'):
+        raise ValueError('Choose one of the Shadowstaff’s four powers')
+    if power_id in _SHADOW_DAILY_LIMITS:
+        used = _shadow_power_state(inventory, instance_id, power_id).get(day_id, 0)
+        limit = _SHADOW_DAILY_LIMITS[power_id]
+        if used >= limit:
+            raise ValueError(f'{power_id} is spent today ({limit} per day)')
+    updated = deepcopy(inventory)
+    if power_id == 'Summon Nightshade':
+        if now_seconds is None:
+            raise ValueError('The monthly nightshade needs the campaign seconds')
+        month_id = now_seconds // (30 * 24 * 3600)
+        months = updated['itemsByInstanceId'][instance_id]['state'].setdefault(
+            'nightshadeMonthsUsed', {})
+        if months.get(month_id):
+            raise ValueError('The nightcrawler nightshade is summoned once per '
+                             'month')
+        months[month_id] = True
+    else:
+        power_state = updated['itemsByInstanceId'][instance_id]['state'][
+            'shadowUsesByDayIdByPower']
+        power_state[power_id][day_id] = power_state[power_id].get(day_id, 0) + 1
+    spend_action(encounter, confirmed_action)
+    receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
+                   powerId=power_id, powerText=profile['powers'][power_id]['text'],
+                   status='invoked')
+    if power_id == 'Summon Shadows':
+        receipt.update(callerDice='2d4', asSpell='summon monster V', casterLevel=20,
+                       shadowsImmuneToTurning=True,
+                       worldResolution='caller-side summons')
+    elif power_id == 'Summon Nightshade':
+        receipt.update(summons='a nightcrawler nightshade', asSpell='summon monster IX',
+                       casterLevel=20, oncePerMonth=True,
+                       worldResolution='caller-side summons')
+    elif power_id == 'Shadow Form':
+        receipt.update(becomes='a living shadow',
+                       movementAs='the gaseous form spell',
+                       worldResolution='caller-side form')
+    else:
+        receipt.update(ray=True, damage='10d6', damageKind='cold', rangeFt=100,
+                       worldResolution='caller-side ray attack')
+    _record(updated, attempt_id, receipt)
+    return updated, receipt

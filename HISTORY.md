@@ -1866,3 +1866,21 @@ record_elemental_slain opens the 24-hour refractory window. UNTYPED 10 → 3: th
 reference-only tail is now exactly the three wondrous recorded stays — the flagged
 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness — and every named
 item in the corpus is typed. Suite 2234 OK. All --checks 0.
+
+## The artifact integration pass: the mace and the Shadowstaff get machines (2026-12-06)
+
+The owner's artifacts ruling called for another integration pass afterwards if needs be, and
+it was needed: the artifact family has no command-word activation policy in the activation
+table (by design — the family's own workflow is tools/artifact_machines.py), so the saint's
+mace and the Shadowstaff item-layer commandWordPowers from the first artifact slice were
+unreachable dead data. Two machines were added to tools/artifact_machines.py:
+project_searing_light (the mace's at-will searing light, caster level 20th, receipt
+caller-side) and use_shadowstaff_power (the four powers on their honest ledgers — summon
+shadows, shadow form, and shadow bolt each three per day, the nightcrawler nightshade once
+per month on the campaign's 30-day months keyed from the campaign seconds; the caller rolls
+the 2d4 shadows and the bolt's ray). The item layer dropped the dead powers and carries
+machine pointers instead (the shield of the sun keeps its passive records — its effects are
+wielder-side conditionals, no machine). Tests: test_artifacts_1 pins the pointers and the
+verbatim power texts; test_artifacts_2 exercises the six new machine transactions (the daily
+pools, the monthly window, the at-will receipt). UNTYPED stays 3 (the wondrous recorded
+stays). Suite 2238 OK. All --checks 0.

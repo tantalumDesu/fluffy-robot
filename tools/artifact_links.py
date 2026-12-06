@@ -49,10 +49,10 @@ MACHINES = {
     'philosophers-stone': 'tools/philosophers_stone.py break_open / transmute / '
                           'harvest_oil_of_life',
     'moaning-diamond': 'tools/moaning_diamond.py reshape_stone / summon_elemental',
-    # No engine machine: the saint's mace, the Shadowstaff, and the shield
-    # of the sun ride the item-layer pooled powers and passive records.
-    'saints-mace': None,
-    'shadowstaff': None,
+    'saints-mace': 'tools/artifact_machines.py project_searing_light',
+    'shadowstaff': 'tools/artifact_machines.py use_shadowstaff_power',
+    # No engine machine: the shield of the sun's effects are wielder-side
+    # conditionals recorded on the item's passive records.
     'shield-of-the-sun': None,
 }
 
@@ -68,11 +68,6 @@ def link_artifacts(items, artifact_records, source):
         if MACHINES[key] is not None:
             item['machine'] = MACHINES[key]
         return item, record
-
-    def powers(item, record, line, *power_list):
-        item['commandWordPowers'] = list(power_list)
-        for row in power_list:
-            row['source'] = source(ARTIFACT_FILE, line=line)
 
     def passive(item, record, line, *effects):
         item['passiveEffects'] = list(effects)
@@ -102,16 +97,10 @@ def link_artifacts(items, artifact_records, source):
                                   'profiting by the enslavement of one of their '
                                   'kin, even if she later loses the item')))
 
-    # --- the saint's mace: the weapon record and the at-will searing light ---
+    # --- the saint's mace: the weapon record; searing light rides the machine ---
     item, record = typed('saints-mace')
     profile = record['profile']
     line = profile['searingLight']['source']['line']
-    powers(item, record, line,
-           dict(id='searing-light', action=None, activation='command-word',
-                payload=dict(asSpell='searing light', atWill=True,
-                             casterLevel=20,
-                             projectedFrom='the mace',
-                             worldResolution='caller-side searing light')))
     passive(item, record, line,
             dict(weapon=dict(base=profile['weapon']['base'],
                              enhancementBonus=profile['weapon'][
@@ -123,34 +112,10 @@ def link_artifacts(items, artifact_records, source):
                                          'special abilities to the wielded '
                                          'weapon')))
 
-    # --- the Shadowstaff: four pooled powers and the shadowy wielder ---
+    # --- the Shadowstaff: the pooled powers ride the machine ---
     item, record = typed('shadowstaff')
     profile = record['profile']
     line = profile['powers']['Summon Shadows']['source']['line']
-    powers(item, record, line,
-           dict(id='summon-shadows', action=None, activation='command-word',
-                dailyLimit=3,
-                payload=dict(summons='2d4 shadows',
-                             callerDice='2d4',
-                             asSpell='summon monster V', casterLevel=20,
-                             shadowsImmuneToTurning=True,
-                             worldResolution='caller-side summons')),
-           dict(id='summon-nightshade', action=None, activation='command-word',
-                dailyLimit=1,
-                payload=dict(summons='a nightcrawler nightshade',
-                             asSpell='summon monster IX', casterLevel=20,
-                             window=dict(days=30, text='once per month'),
-                             worldResolution='caller-side summons')),
-           dict(id='shadow-form', action=None, activation='command-word',
-                dailyLimit=3,
-                payload=dict(becomes='a living shadow',
-                             movementAs='the gaseous form spell',
-                             worldResolution='caller-side form')),
-           dict(id='shadow-bolt', action=None, activation='command-word',
-                dailyLimit=3,
-                payload=dict(ray=True, damage='10d6', damageKind='cold',
-                             rangeFt=100,
-                             worldResolution='caller-side ray attack')))
     passive(item, record, line,
             dict(shadowyWielder=dict(
                 incorporeal='slightly shadowy and incorporeal',

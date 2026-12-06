@@ -265049,24 +265049,7 @@
           "line": 445
         },
         "resolution": "supported-workflow",
-        "commandWordPowers": [
-          {
-            "id": "searing-light",
-            "action": null,
-            "activation": "command-word",
-            "payload": {
-              "asSpell": "searing light",
-              "atWill": true,
-              "casterLevel": 20,
-              "projectedFrom": "the mace",
-              "worldResolution": "caller-side searing light"
-            },
-            "source": {
-              "file": "INTELLIGENT & ARTIFACTS.txt",
-              "line": 445
-            }
-          }
-        ],
+        "machine": "tools/artifact_machines.py project_searing_light",
         "passiveEffects": [
           {
             "weapon": {
@@ -265099,78 +265082,7 @@
           "line": 447
         },
         "resolution": "supported-workflow",
-        "commandWordPowers": [
-          {
-            "id": "summon-shadows",
-            "action": null,
-            "activation": "command-word",
-            "dailyLimit": 3,
-            "payload": {
-              "summons": "2d4 shadows",
-              "callerDice": "2d4",
-              "asSpell": "summon monster V",
-              "casterLevel": 20,
-              "shadowsImmuneToTurning": true,
-              "worldResolution": "caller-side summons"
-            },
-            "source": {
-              "file": "INTELLIGENT & ARTIFACTS.txt",
-              "line": 451
-            }
-          },
-          {
-            "id": "summon-nightshade",
-            "action": null,
-            "activation": "command-word",
-            "dailyLimit": 1,
-            "payload": {
-              "summons": "a nightcrawler nightshade",
-              "asSpell": "summon monster IX",
-              "casterLevel": 20,
-              "window": {
-                "days": 30,
-                "text": "once per month"
-              },
-              "worldResolution": "caller-side summons"
-            },
-            "source": {
-              "file": "INTELLIGENT & ARTIFACTS.txt",
-              "line": 451
-            }
-          },
-          {
-            "id": "shadow-form",
-            "action": null,
-            "activation": "command-word",
-            "dailyLimit": 3,
-            "payload": {
-              "becomes": "a living shadow",
-              "movementAs": "the gaseous form spell",
-              "worldResolution": "caller-side form"
-            },
-            "source": {
-              "file": "INTELLIGENT & ARTIFACTS.txt",
-              "line": 451
-            }
-          },
-          {
-            "id": "shadow-bolt",
-            "action": null,
-            "activation": "command-word",
-            "dailyLimit": 3,
-            "payload": {
-              "ray": true,
-              "damage": "10d6",
-              "damageKind": "cold",
-              "rangeFt": 100,
-              "worldResolution": "caller-side ray attack"
-            },
-            "source": {
-              "file": "INTELLIGENT & ARTIFACTS.txt",
-              "line": 451
-            }
-          }
-        ],
+        "machine": "tools/artifact_machines.py use_shadowstaff_power",
         "passiveEffects": [
           {
             "shadowyWielder": {
@@ -457395,72 +457307,11 @@
         "corePath": "/inventory/itemsById/artifact:saints-mace",
         "sourcePath": "/inventory/itemsById/artifact:saints-mace/source"
       },
-      "inventory.itemsById/artifact:saints-mace/commandWordPowers/searing-light": {
-        "title": "Searing light",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0",
-        "sourcePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0/source"
-      },
-      "inventory.itemsById/artifact:saints-mace/commandWordPowers/searing-light/payload": {
-        "title": "Payload",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0/payload"
-      },
       "inventory.itemsById/artifact:shadowstaff": {
         "title": "The Shadowstaff",
         "kind": "reference",
         "corePath": "/inventory/itemsById/artifact:shadowstaff",
         "sourcePath": "/inventory/itemsById/artifact:shadowstaff/source"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-shadows": {
-        "title": "Summon shadows",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0",
-        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0/source"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-shadows/payload": {
-        "title": "Payload",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0/payload"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade": {
-        "title": "Summon nightshade",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1",
-        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/source"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade/payload": {
-        "title": "Payload",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade/payload/window": {
-        "title": "Window",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload/window",
-        "textPath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload/window/text"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-form": {
-        "title": "Shadow form",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2",
-        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2/source"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-form/payload": {
-        "title": "Payload",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2/payload"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-bolt": {
-        "title": "Shadow bolt",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3",
-        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3/source"
-      },
-      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-bolt/payload": {
-        "title": "Payload",
-        "kind": "reference",
-        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3/payload"
       },
       "inventory.itemsById/artifact:shield-of-the-sun": {
         "title": "The Shield of the Sun",

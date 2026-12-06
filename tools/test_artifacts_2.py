@@ -14,6 +14,7 @@ ARTIFACTS.txt.
 """
 import unittest
 
+from tools.artifact_machines import project_searing_light, use_shadowstaff_power
 from tools.core_cache import load_core
 from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, new_inventory
@@ -153,6 +154,68 @@ class MoaningDiamondTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'No elemental is summoned'):
             record_elemental_slain(CORE, ledger2, key2, attempt_id='slain-2',
                                    now_seconds=9100 + 24 * 3600 + 6)
+
+
+class MaceAndShadowstaffMachineTest(unittest.TestCase):
+    """The at-will searing light and the Shadowstaff's pooled powers."""
+
+    def test_the_searing_light_at_will(self):
+        ledger, key = held('artifact:saints-mace')
+        ledger, receipt = project_searing_light(CORE, ledger, clock(), 'hero', key,
+                                                attempt_id='sl-1')
+        self.assertTrue(receipt['atWill'])
+        self.assertEqual(receipt['casterLevel'], 20)
+        ledger, receipt = project_searing_light(CORE, ledger, clock(9006), 'hero',
+                                                key, attempt_id='sl-2')
+        self.assertEqual(receipt['status'], 'projected')
+
+    def test_the_shadow_daily_pools(self):
+        ledger, key = held('artifact:shadowstaff')
+        for i, attempt in enumerate(('f1', 'f2', 'f3')):
+            ledger, receipt = use_shadowstaff_power(CORE, ledger, clock(9000 + i * 6),
+                                                    'hero', key, attempt_id=attempt,
+                                                    power_id='Shadow Form', day_id=0)
+            self.assertEqual(receipt['status'], 'invoked')
+        with self.assertRaisesRegex(ValueError, 'spent today'):
+            use_shadowstaff_power(CORE, ledger, clock(9018), 'hero', key,
+                                  attempt_id='f4', power_id='Shadow Form', day_id=0)
+        ledger, receipt = use_shadowstaff_power(CORE, ledger, clock(90000), 'hero',
+                                                key, attempt_id='f4',
+                                                power_id='Shadow Form', day_id=1)
+        self.assertEqual(receipt['powerText'],
+                         CORE['inventory']['artifactsById']['shadowstaff'][
+                             'profile']['powers']['Shadow Form']['text'])
+
+    def test_the_nightshade_monthly_window(self):
+        ledger, key = held('artifact:shadowstaff')
+        ledger, receipt = use_shadowstaff_power(CORE, ledger, clock(9000), 'hero',
+                                                key, attempt_id='n-1',
+                                                power_id='Summon Nightshade',
+                                                day_id=0, now_seconds=9000)
+        self.assertTrue(receipt['oncePerMonth'])
+        self.assertIn('nightcrawler', receipt['powerText'])
+        with self.assertRaisesRegex(ValueError, 'once per month'):
+            use_shadowstaff_power(CORE, ledger, clock(9006), 'hero', key,
+                                  attempt_id='n-2', power_id='Summon Nightshade',
+                                  day_id=1, now_seconds=9006)
+        month = 30 * 24 * 3600
+        ledger, receipt = use_shadowstaff_power(CORE, ledger,
+                                                clock(month + 9000), 'hero', key,
+                                                attempt_id='n-3',
+                                                power_id='Summon Nightshade',
+                                                day_id=2, now_seconds=month + 9000)
+        self.assertEqual(receipt['status'], 'invoked')
+        with self.assertRaisesRegex(ValueError, 'four powers'):
+            use_shadowstaff_power(CORE, ledger, clock(month + 9006), 'hero', key,
+                                  attempt_id='n-4', power_id='Shadow Cloud',
+                                  day_id=2, now_seconds=month + 9006)
+
+    def test_the_shadow_bolt_pool(self):
+        ledger, key = held('artifact:shadowstaff')
+        ledger, receipt = use_shadowstaff_power(CORE, ledger, clock(), 'hero', key,
+                                                attempt_id='b-1',
+                                                power_id='Shadow Bolt', day_id=0)
+        self.assertEqual((receipt['damage'], receipt['rangeFt']), ('10d6', 100))
 
 
 if __name__ == '__main__':

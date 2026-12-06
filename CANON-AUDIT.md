@@ -47,7 +47,13 @@ charge economy and retributive strike, the hammer's full effect and thunderclap,
 one-way paging, the talismans' flaming crack and touch outcomes, and the orbs' keyed powers,
 so the three duplicate machines built in the slice were removed and the item layer carries
 machine pointers instead (the saint's mace, the Shadowstaff, and the shield of the sun have
-no engine machine and ride the item-layer pooled powers and passive records). The second
+no engine machine and ride the item-layer pooled powers and passive records). The integration
+pass then closed the gap the first slice left: the artifact family has no command-word
+activation policy (the family's own workflow is tools/artifact_machines.py), so the mace's
+and the Shadowstaff's item-layer powers were unreachable — project_searing_light and
+use_shadowstaff_power were added to the artifact machines (the four powers on honest daily
+ledgers, the nightshade monthly on the campaign's 30-day months) and the item layer carries
+machine pointers. The second
 slice typed the remaining seven: the staff, the hammer, and the three talismans ride the
 existing artifact machines, and the philosopher's stone (break open, the 24-hour potency
 window, the two transmutations, the oil of life) and the Moaning Diamond (three-per-day
