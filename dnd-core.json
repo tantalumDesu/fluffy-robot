@@ -240186,6 +240186,9 @@
           "Animals & Related Gear",
           "2",
           "2"
+        ],
+        "allowedSlotIds": [
+          "bridle"
         ]
       },
       "gear:bullfrog-pair": {
@@ -240682,6 +240685,9 @@
           "20",
           "30"
         ],
+        "allowedSlotIds": [
+          "saddle"
+        ],
         "saddle": {
           "family": "standard",
           "purpose": "military",
@@ -240706,6 +240712,9 @@
           "Animals & Related Gear",
           "5",
           "15"
+        ],
+        "allowedSlotIds": [
+          "saddle"
         ],
         "saddle": {
           "family": "standard",
@@ -240732,6 +240741,9 @@
           "10",
           "25"
         ],
+        "allowedSlotIds": [
+          "saddle"
+        ],
         "saddle": {
           "family": "standard",
           "purpose": "riding",
@@ -240756,6 +240768,9 @@
           "Animals & Related Gear",
           "60",
           "40"
+        ],
+        "allowedSlotIds": [
+          "saddle"
         ],
         "saddle": {
           "family": "exotic",
@@ -240782,6 +240797,9 @@
           "15",
           "20"
         ],
+        "allowedSlotIds": [
+          "saddle"
+        ],
         "saddle": {
           "family": "exotic",
           "purpose": "pack",
@@ -240806,6 +240824,9 @@
           "Animals & Related Gear",
           "30",
           "30"
+        ],
+        "allowedSlotIds": [
+          "saddle"
         ],
         "saddle": {
           "family": "exotic",
@@ -248154,6 +248175,9 @@
           "450",
           "800"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248180,6 +248204,9 @@
           "Transport",
           "800",
           "1500"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248208,6 +248235,9 @@
           "750",
           "1500"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248234,6 +248264,9 @@
           "Transport",
           "1250",
           "2500"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248262,6 +248295,9 @@
           "100",
           "600"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248289,6 +248325,9 @@
           "15",
           "200"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248315,6 +248354,9 @@
           "Transport",
           "20",
           "300"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248415,6 +248457,9 @@
           "500",
           "600"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248441,6 +248486,9 @@
           "Transport",
           "800",
           "900"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248505,6 +248553,9 @@
           "650",
           "800"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248531,6 +248582,9 @@
           "Transport",
           "20",
           "300"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248559,6 +248613,9 @@
           "50",
           "400"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "runners",
@@ -248586,6 +248643,9 @@
           "85",
           "600"
         ],
+        "allowedSlotIds": [
+          "vehicle"
+        ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
           "runningGear": "wheeled",
@@ -248612,6 +248672,9 @@
           "Transport",
           "35",
           "400"
+        ],
+        "allowedSlotIds": [
+          "vehicle"
         ],
         "pulledVehicle": {
           "inventoryCarrier": "vehicle",
@@ -248657,6 +248720,9 @@
           "Transport",
           "2",
           "15"
+        ],
+        "allowedSlotIds": [
+          "yoke"
         ]
       },
       "armor:padded": {
@@ -254274,13 +254340,28 @@
         "name": "Horseshoes of speed",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 740
         },
         "descriptionFamilyId": "horseshoes-of-speed",
-        "stayReason": "mount footwear: no hooves slot exists; the +30 ft enhancement needs a mount-equipment relation"
+        "allowedSlotIds": [
+          "hooves"
+        ],
+        "mountWearerProfile": {
+          "slot": "hooves",
+          "shoeCount": 4,
+          "speedEnhancementBonus": 30,
+          "appliesTo": "the mount’s base land speed",
+          "bonusType": "enhancement",
+          "jumpingDistancesIncreaseProportionally": true,
+          "resolution": "caller applies the speed to the mount’s world statistics — mounts are world state, and no mount sheet consumes numbers",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 740
+          }
+        }
       },
       "magic:wondrous:rope-of-climbing": {
         "id": "magic:wondrous:rope-of-climbing",
@@ -255333,13 +255414,31 @@
         "name": "Horseshoes of a zephyr",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 744
         },
         "descriptionFamilyId": "horseshoes-of-a-zephyr",
-        "stayReason": "mount footwear: no hooves slot exists; the no-touch flight needs a mount-equipment relation"
+        "allowedSlotIds": [
+          "hooves"
+        ],
+        "mountWearerProfile": {
+          "slot": "hooves",
+          "shoeCount": 4,
+          "noTouchFlight": {
+            "inchesAboveSurface": 4,
+            "surface": "roughly horizontal",
+            "crossesNonsolidAndUnstableSurfaces": true,
+            "leavesNoTracks": true
+          },
+          "speed": "the mount’s normal base land speed",
+          "resolution": "caller applies the no-touch travel to the mount’s world statistics — mounts are world state, and no mount sheet consumes numbers",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 744
+          }
+        }
       },
       "magic:wondrous:pipes-of-haunting": {
         "id": "magic:wondrous:pipes-of-haunting",
@@ -312022,6 +312121,15 @@
         "back",
         "belt",
         "saddle"
+      ],
+      "mountSlotIds": [
+        "hooves",
+        "barding",
+        "saddle",
+        "bridle",
+        "harness",
+        "yoke",
+        "vehicle"
       ],
       "rangerTwoWeaponStyle": {
         "classId": "ranger",
@@ -446459,6 +446567,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-speed",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-speed/source"
       },
+      "inventory.itemsById/magic:wondrous:horseshoes-of-speed/mountWearerProfile": {
+        "title": "Mount wearer profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-speed/mountWearerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-speed/mountWearerProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:rope-of-climbing": {
         "title": "Rope of climbing",
         "kind": "reference",
@@ -446906,6 +447020,17 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-a-zephyr",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-a-zephyr/source"
+      },
+      "inventory.itemsById/magic:wondrous:horseshoes-of-a-zephyr/mountWearerProfile": {
+        "title": "Mount wearer profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-a-zephyr/mountWearerProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-a-zephyr/mountWearerProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:horseshoes-of-a-zephyr/mountWearerProfile/noTouchFlight": {
+        "title": "No touch flight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horseshoes-of-a-zephyr/mountWearerProfile/noTouchFlight"
       },
       "inventory.itemsById/magic:wondrous:pipes-of-haunting": {
         "title": "Pipes of haunting",

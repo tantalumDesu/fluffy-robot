@@ -407,6 +407,30 @@ def equipment():
         else:
             gear[key] = dict(id=key, name=name, kind='gear', category=category, priceCp=copper(price + ' gp'),
                              weightLb=number(weight), source=source(file, line=line), raw=row)
+    # Mount and vehicle slot stamping (campaign ruling, 2026-12-06): the tack
+    # and transport the corpus carries occupies the mount-slot relation —
+    # saddles and saddlebags on the mount's saddle, the bridle on 'bridle',
+    # the yoke on 'yoke', and the pulled vehicles on 'vehicle'. The hooves
+    # and barding slots exist for the magic footwear (the horseshoes) and
+    # for future barding composition.
+    mount_gear_slots = {
+        'gear:saddle-military': 'saddle', 'gear:saddle-pack': 'saddle',
+        'gear:saddle-riding': 'saddle', 'gear:saddle-exotic-military': 'saddle',
+        'gear:saddle-exotic-pack': 'saddle', 'gear:saddle-exotic-riding': 'saddle',
+        'gear:saddlebags': 'saddle', 'gear:bit-bridle': 'bridle',
+        'gear:yoke-and-accessories': 'yoke',
+        'gear:cage-wagon-common': 'vehicle', 'gear:cage-wagon-grand': 'vehicle',
+        'gear:caravan-wagon-common': 'vehicle', 'gear:caravan-wagon-fancy': 'vehicle',
+        'gear:carriage': 'vehicle', 'gear:cart': 'vehicle', 'gear:covered-cart': 'vehicle',
+        'gear:performer-s-cart-common': 'vehicle', 'gear:performer-s-cart-fancy': 'vehicle',
+        'gear:sideshow-cart': 'vehicle', 'gear:sled': 'vehicle',
+        'gear:sled-covered': 'vehicle', 'gear:tent-wagon': 'vehicle', 'gear:wagon': 'vehicle',
+    }
+    missing = sorted(key for key in mount_gear_slots if key not in gear)
+    if missing:
+        raise ValueError(f'Mount-slot stamping lost its corpus rows: {missing}')
+    for key, slot in mount_gear_slots.items():
+        gear[key]['allowedSlotIds'] = [slot]
     yield from gear.values()
     file = 'ARMOR.txt'
     for line, row in table(file, 'Table: Armor and Shields'):

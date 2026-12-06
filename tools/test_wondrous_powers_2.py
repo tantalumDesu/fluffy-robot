@@ -7,6 +7,7 @@ the wind fan's tear risk), and immunity grants (the two periapts). Items
 without a transcribed cadence or cap, and mount footwear without a hooves
 slot, stay reference-only with recorded reasons. Canon: WONDROUS ITEMS.txt.
 """
+import json
 import unittest
 
 from tools.core_cache import load_core
@@ -26,7 +27,7 @@ TYPED = ('boots-of-levitation', 'slippers-of-spider-climbing',
          'lantern-of-revealing', 'stone-of-alarm', 'wind-fan',
          'periapt-of-health', 'periapt-of-proof-against-poison',
          'wings-of-flying', 'hat-of-disguise')
-STAYS = ('horseshoes-of-speed', 'horseshoes-of-a-zephyr')
+STAYS = ()
 
 
 class WondrousTypingTest(unittest.TestCase):
@@ -38,10 +39,11 @@ class WondrousTypingTest(unittest.TestCase):
             self.assertEqual(item['resolution'], 'supported-workflow', slug)
 
     def test_the_recorded_stays(self):
-        for slug in STAYS:
-            item = ITEMS['magic:wondrous:' + slug]
-            self.assertEqual(item['resolution'], 'reference-only', slug)
-            self.assertIn('stayReason', item, slug)
+        # The no-cadence stays typed once the month/mount answers landed;
+        # the family's only wondrous-powers stay is the 6x9 carpet's row.
+        carpet = ITEMS['magic:wondrous:carpet-of-flying-6-ft-by-9-ft']
+        self.assertEqual(carpet['resolution'], 'reference-only')
+        self.assertIn('capacity', carpet['stayReason'])
 
 
 class TimedPowerTest(unittest.TestCase):
@@ -244,3 +246,60 @@ class PeriaptGrantTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MountFootwearTest(unittest.TestCase):
+    """The mount-slot relation: hooves wear on a recorded mount, refused elsewhere."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = CORE
+
+    def mount_ledger(self):
+        ledger = new_inventory()
+        ledger['mountCreatureIdByInstanceId'] = {'horse-1': 'horse-heavy'}
+        return ledger
+
+    def test_the_horseshoes_type_on_the_mount_slot_relation(self):
+        for slug, speed in (('horseshoes-of-speed', 30), ('horseshoes-of-a-zephyr', None)):
+            item = ITEMS['magic:wondrous:' + slug]
+            self.assertEqual(item['resolution'], 'supported-workflow', slug)
+            self.assertEqual(item['allowedSlotIds'], ['hooves'], slug)
+            profile = item['mountWearerProfile']
+            self.assertEqual((profile['slot'], profile['shoeCount']), ('hooves', 4), slug)
+            self.assertIn('mount’s world statistics', profile['resolution'], slug)
+        self.assertEqual(ITEMS['magic:wondrous:horseshoes-of-speed']['mountWearerProfile']
+                         ['speedEnhancementBonus'], 30)
+        self.assertEqual(ITEMS['magic:wondrous:horseshoes-of-speed']['mountWearerProfile']
+                         ['bonusType'], 'enhancement')
+        flight = ITEMS['magic:wondrous:horseshoes-of-a-zephyr']['mountWearerProfile']['noTouchFlight']
+        self.assertEqual((flight['inchesAboveSurface'], flight['leavesNoTracks']), (4, True))
+
+    def test_hooves_wear_needs_a_recorded_mount(self):
+        state, key = add_item(CORE, self.mount_ledger(), 'magic:wondrous:horseshoes-of-speed',
+                              dict(kind='carrier', actorId='horse-1'), owner_id='horse-1')
+        mounted = equip_item(CORE, state, 'horse-1', key, slotId='hooves')
+        self.assertIn(key, mounted['equipmentByActorId']['horse-1'])
+        humanoid, key2 = add_item(CORE, new_inventory(), 'magic:wondrous:horseshoes-of-speed',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'recorded as a mount'):
+            equip_item(CORE, humanoid, 'hero', key2, slotId='hooves')
+
+    def test_the_tack_and_transport_occupy_the_mount_slots(self):
+        expectations = {'gear:saddle-military': 'saddle', 'gear:saddlebags': 'saddle',
+                        'gear:bit-bridle': 'bridle', 'gear:yoke-and-accessories': 'yoke',
+                        'gear:wagon': 'vehicle', 'gear:cart': 'vehicle'}
+        for item_id, slot in expectations.items():
+            self.assertEqual(CORE['inventory']['itemsById'][item_id]['allowedSlotIds'],
+                             [slot], item_id)
+        self.assertEqual(CORE['inventory']['equipmentSlots']['mountSlotIds'],
+                         ['hooves', 'barding', 'saddle', 'bridle', 'harness', 'yoke',
+                          'vehicle'])
+        # The bridle and the yoke wear on the recorded mount like the saddle.
+        ledger = self.mount_ledger()
+        for item_id, slot in (('gear:bit-bridle', 'bridle'), ('gear:yoke-and-accessories', 'yoke')):
+            state, key = add_item(CORE, ledger, item_id,
+                                  dict(kind='carrier', actorId='horse-1'), owner_id='horse-1')
+            state = equip_item(CORE, state, 'horse-1', key, slotId=slot)
+            ledger = state
+        self.assertIn('bridle', json.dumps(ledger['equipmentByActorId']['horse-1']))

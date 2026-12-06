@@ -675,12 +675,12 @@ def link_wondrous(catalogue, items, lines, source, slug):
 def link_wondrous_powers(items, lines, source):
     """Type the wondrous powers the engine vocabulary supports (audit gap 5).
 
-    Second slice over the 171-item adjudication tail: twelve items whose
+    Second slice over the adjudication tail: items whose
     prose maps onto the timed-power transaction, command-word payloads, or
-    immunity grants. Items without a transcribed activation cadence or
-    duration cap (hat of disguise, wings of flying) and mount equipment
-    without a hooves slot (horseshoes of speed/zephyr) stay reference-only
-    with the reason recorded; UNTYPED-ENTRIES.md remains the adjudication
+    immunity grants, and — since the mount-slot relation resolved
+    (campaign ruling, 2026-12-06) — the horseshoes pair, whose footwear
+    occupies the recorded mount's 'hooves' slot with caller-applied world
+    statistics. UNTYPED-ENTRIES.md remains the adjudication
     list. Canon: WONDROUS ITEMS.txt.
     """
     file = 'WONDROUS ITEMS.txt'
@@ -861,15 +861,56 @@ def link_wondrous_powers(items, lines, source):
                                       'duration at the item’s CL 1st (10 minutes per level)',
                               source=source(file, line=line))
 
-    # Recorded stays: no hooves slot for mount footwear and the 6x9 carpet's
-    # missing capacity row.
-    for key, name, reason in (
-            ('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
-             'mount footwear: no hooves slot exists; the +30 ft enhancement '
-             'needs a mount-equipment relation'),
-            ('magic:wondrous:horseshoes-of-a-zephyr', 'Horseshoes of a Zephyr',
-             'mount footwear: no hooves slot exists; the no-touch flight needs '
-             'a mount-equipment relation')):
+    # The horseshoes type on the resolved mount-slot relation (campaign
+    # ruling, 2026-12-06): footwear occupies the recorded mount's 'hooves'
+    # slot, and the mount is world state — the profile carries the caller's
+    # application facts rather than sheet numbers no mount sheet consumes.
+    item, line = typed('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
+                       'These iron shoes come in sets of four like ordinary horseshoes',
+                       'When affixed to an animal’s hooves, they increase the animal’s base '
+                       'land speed by 30 feet; this counts as an enhancement bonus',
+                       'As with other effects that increase speed, jumping distances increase '
+                       'proportionally',
+                       'All four shoes must be worn by the same animal for the magic to be '
+                       'effective')
+    item['allowedSlotIds'] = ['hooves']
+    item['mountWearerProfile'] = dict(
+        slot='hooves', shoeCount=4,
+        speedEnhancementBonus=30, appliesTo='the mount’s base land speed',
+        bonusType='enhancement',
+        jumpingDistancesIncreaseProportionally=True,
+        resolution='caller applies the speed to the mount’s world statistics — mounts are '
+                   'world state, and no mount sheet consumes numbers',
+        source=source(file, line=line))
+
+    item, line = typed('magic:wondrous:horseshoes-of-a-zephyr', 'Horseshoes of a Zephyr',
+                       'These four iron shoes are affixed like normal horseshoes',
+                       'They allow a horse to travel without actually touching the ground',
+                       'The horse must still run above (always around 4 inches above) a '
+                       'roughly horizontal surface',
+                       'nonsolid or unstable surfaces can be crossed, and that movement is '
+                       'possible without leaving tracks on any sort of ground',
+                       'The horse moves at its normal base land speed',
+                       'All four shoes must be worn by the same animal for the magic to be '
+                       'effective')
+    item['allowedSlotIds'] = ['hooves']
+    item['mountWearerProfile'] = dict(
+        slot='hooves', shoeCount=4,
+        noTouchFlight=dict(inchesAboveSurface=4, surface='roughly horizontal',
+                           crossesNonsolidAndUnstableSurfaces=True, leavesNoTracks=True),
+        speed='the mount’s normal base land speed',
+        resolution='caller applies the no-touch travel to the mount’s world statistics — '
+                   'mounts are world state, and no mount sheet consumes numbers',
+        source=source(file, line=line))
+
+    # Recorded stays: the 6x9 carpet's missing capacity row.
+    _stays = (
+        ('magic:wondrous:carpet-of-flying-6-ft-by-9-ft', 'Carpet of Flying',
+         'the transcribed capacity table lists three sizes; the 6-ft-by-9-ft carpet has '
+         'no capacity/speed row in the canon table — its stats await a source that '
+         'carries it'),
+    )
+    for key, name, reason in _stays:
         item = items[key]
         if item.get('resolution') != 'reference-only':
             raise ValueError(f'Stay already typed: {key}')

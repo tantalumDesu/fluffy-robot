@@ -486,9 +486,12 @@ exception or policy change requires a new decision.
   sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
   ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
   (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 flight/glamer typings brought
-  wings of flying (at-will fly at the CL 10th duration cap, 10 minutes) and the hat of disguise
-  (at-will disguise self at the CL 1st cap) in — the flight-item slice resolved to those two,
-  the mount-footwear pair awaiting decision 6 and the 6-ft-by-9-ft carpet awaiting a source.
+  The resolved mount-slot relation (2026-12-06: `hooves`/`barding`/`saddle`/`bridle`/
+  `harness`/`yoke`/`vehicle` slots, recorded-mount wearers only) brought the horseshoes pair
+  in (footwear on `hooves`, caller-applied world statistics); the flight/glamer typings
+  brought wings of flying (at-will fly at the CL 10th duration cap, 10 minutes) and the hat
+  of disguise (at-will disguise self at the CL 1st cap) — the flight-item slice resolved to
+  those, the 6-ft-by-9-ft carpet still awaiting a source.
   The 2026-12-06 prayer-beads slice typed the
   three strands (bead inventories, the activation machine, the reveal gate, per-bead daily
   windows, the once-ever summons bead) riding typed spells end to end; the resolved month
@@ -499,7 +502,7 @@ exception or policy change requires a new decision.
   absorption with the burn-out clock, immunity with the web-movement exception, language grants,
   trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
   arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
-  134 entries stay reference-only with recorded
+  132 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The

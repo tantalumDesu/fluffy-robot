@@ -1462,3 +1462,16 @@ carpet sizes were already typed. The horseshoes pair awaits the mount-footwear r
 carries the capacity row. Pinned: cap refusals, catalog expiry, sheet consumption (fly's
 aerial mode; appearance-glamer). UNTYPED 136 → 134 (wondrous 89 → 87). Suite 2020 OK.
 All --checks 0.
+
+## Mount-slot relation resolved: horseshoes type + tack slots (2026-12-06)
+
+Decision 6 resolved per the ruling: equipmentSlots gains mountSlotIds (hooves, barding,
+saddle, bridle, harness, yoke, vehicle), each claimable only by an actor recorded as a mount
+in the ledger (saddlebags precedent generalized). Corpus tack stamps on: saddles + saddlebags
+→ saddle, bit & bridle → bridle, yoke → yoke, 14 pulled vehicles → vehicle. The horseshoes of
+speed (+30 ft enhancement, jumping distances proportionally) and horseshoes of a zephyr
+(4-inch no-touch travel, no tracks) type on hooves with mountWearerProfile caller-applied
+facts (mounts are world state). The "+8 ability-check bonus" audit question closed: no such
+row exists; the ability-check op stays generic. tools/test_wondrous_powers_2.py 15 tests
+(hooves gate both ways, stamps, profile facts). UNTYPED 134 → 132 (wondrous 87 → 85).
+Suite 2022 OK. All --checks 0.
