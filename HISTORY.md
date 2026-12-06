@@ -1420,3 +1420,15 @@ cl-check rows + the six-case misalignment profile), and the five golem manuals
 (craftingContext profiles). The vibrant purple prism stays reference (spell storing awaits
 the shared store/expend machine). UNTYPED 155 → 140 (wondrous 108 → 93).
 tools/test_vocab_items.py 21 tests. Suite 2003 OK. All --checks 0.
+
+## Month convention resolved: marble elephant + goat of travail animate (2026-12-06)
+
+pending-rules.md's month row resolved: a campaign month is a fixed 30-day span
+(`gameSeconds // 2,592,000` = `day//30`; deterministic, no DM input). Monthly item budgets
+count uses recorded in the current month; each use ages out entirely at the boundary.
+`tools/item_summons.py` implements it (`_live_month_uses`; receipts carry windowUnit +
+monthIndex). The marble elephant typed in `tools/wondrous_items.py` (4/month, 24 h cap,
+elephant resolves in companions.creaturesById) and the goat of travail unblocked (1/month,
+12 h cap, nightmare stats stay caller-supplied). tools/test_item_summons.py 17 tests
+(month cap, boundary frees, month-end use doesn't carry, backwards-clock refusal).
+UNTYPED 140 → 139 (wondrous 93 → 92). Suite 2003 OK. All --checks 0.

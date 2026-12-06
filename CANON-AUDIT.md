@@ -23,12 +23,12 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 140 entries (wondrous 93, rings 23,
+   machines. The remaining reference-only item tail is 139 entries (wondrous 92, rings 23,
    rods 11, artifacts 13), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the campaign
-   clock's month convention (resolved 2026-12-06 as 30 fixed days — the marble-elephant/goat
-   slice applies it), the
-   strand of prayer beads' bead inventory (plus typed karma/summons/wind walk), the flight-item
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the strand of
+   prayer beads' bead inventory (plus typed karma/summons/wind walk — the month convention
+   resolved 2026-12-06 as 30 fixed days and the marble elephant/goat of travail animate on
+   it), the flight-item
    slice (carpet of flying, wings of flying, horseshoes of a zephyr, slippers of spider climbing —
    the compared spells are all typed), the crystal ball's scrying sensor, and the scabbard of keen
    edges' cross-item blade relation. Spell and feat
@@ -480,12 +480,14 @@ exception or policy change requires a new decision.
   consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
   sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
   ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
-  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 vocabulary batch added the
+  (deck, staff, hammer, book, talismans, orbs). The resolved month convention (2026-12-06:
+  30 fixed days, `day//30`) brought the marble elephant in — fourteen summon machines now
+  type. The 2026-12-06 vocabulary batch added the
   generic grant vocabulary (sustenance, regeneration, feat grants, caster-level bonuses, spell
   absorption with the burn-out clock, immunity with the web-movement exception, language grants,
   trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
   arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
-  140 entries stay reference-only with recorded
+  139 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -3833,12 +3835,11 @@ open where prose names them: the obsidian steed's 10%-per-use lower-planes trans
 good riders, the goat of terror's fear aura, the stone horses' stone-to-flesh repair and
 gem feeding, the bag drawer rolling d% on its table.
 
-**Stays kept (2).** The marble elephant keeps `reference-only` with a recorded stay: its
-"four times per month" window needs the rolling convention extended to months, which
-awaits a table ruling — the engine refuses monthly windows. The goat of travail typed
-with its monthly window intact in the profile but refused at animate time for the same
-reason (a pending-rules row records the question: how many days is a month on the
-campaign clock?).
+**Stays kept (2).** Both since resolved: the marble elephant and the goat of travail's
+monthly window typed on 2026-12-06 when the month convention resolved (fixed 30-day months,
+see the dated entry below) — the summon family's stays are now zero. (At the 2026-12-05
+slice both had stayed: the elephant reference-only on its "four times per month" window, the
+travail typed but refused at animate time, pending a pending-rules month ruling.)
 
 ## Container family typed: bags of holding, haversack, portable hole, quiver (2026-12-05)
 
@@ -4193,3 +4194,18 @@ grant, the caster-level increase, the contained XP, spell-trigger-only activatio
 construction only, consumption to ashes animating the golem). The vibrant purple ioun prism
 stays reference — spell storing awaits the shared store/expend machine the spell-storing rings
 also await. UNTYPED-ENTRIES.md regenerated: 155 → 140 (wondrous 108 → 93). Suite 2003 OK.
+
+## Month convention resolved; marble elephant and goat of travail animate (2026-12-06)
+
+The pending-rules month row resolved: a campaign month is a fixed 30-day span — the month
+containing a game-second is `gameSeconds // 2,592,000` (`day // 30`), deterministic, no DM
+input. Monthly item budgets count the uses recorded within the current month, and every use
+ages out entirely at the next month boundary — "four times per month" never carries uses
+across months. `tools/item_summons.py` implements it (`_live_month_uses`, the same record
+validation as the rolling week window); monthly receipts carry `windowUnit` and `monthIndex`.
+The marble elephant typed (four uses per fixed month, up to 24 hours each, `creatureId`
+'elephant' resolving in the registry) and the goat of travail's function unblocked (once per
+month, up to 12 hours, nightmare statistics stay caller-supplied). Pinned by the summon
+machine tests (17): the four-use month cap, the boundary freeing the budget, a use at a
+month's end not carrying across, and the backwards-clock refusal. UNTYPED-ENTRIES.md
+regenerated: 140 → 139 (wondrous 93 → 92). Suite 2003 OK.

@@ -864,9 +864,9 @@ def link_summon_items(items, lines, source):
     destruction counter, and the bag's ten-draw weekly budget. Creature
     ids validate against companions.creaturesById; the ebony fly names the
     hippogriff statistics it borrows (not in the registry). The marble
-    elephant and the goat of travail carry monthly windows, which await a
-    table ruling — the elephant stays reference-only with that reason and
-    the trio types with travail's function blocked at animate time.
+    elephant and the goat of travail carry monthly windows on the resolved
+    month convention (pending-rules.md, 2026-12-06): fixed 30-day months,
+    uses counted within the current month.
     Canon: WONDROUS ITEMS.txt.
     """
     file = 'WONDROUS ITEMS.txt'
@@ -968,7 +968,7 @@ def link_summon_items(items, lines, source):
         metallicConsistency=dict(hardness=10), messageFlightComparableTo='animal-messenger',
         understandsCommon=True)
 
-    # --- ivory goats: the trio — travail stays blocked on months ---
+    # --- ivory goats: the trio — travail on the resolved month window ---
     item, line = typed('magic:wondrous:figurine-of-wondrous-power-ivory-goats',
                        'Ivory Goats', 'come in threes',
                        'a speedy and enduring mount equal to that of a heavy horse in every '
@@ -987,9 +987,7 @@ def link_summon_items(items, lines, source):
             statsFrom='nightmare (not in the creature registry — the caller supplies the '
                       'statistics) plus a pair of horns (1d8+4 each)',
             creatureFacts=dict(largerThanABull=True, hornsDamage='1d8+4',
-                               chargeHornsOnly=dict(extraDamagePerAttack=6)),
-            monthlyStay='the once-per-month window awaits the rolling-window ruling '
-                        'extension to months'),
+                               chargeHornsOnly=dict(extraDamagePerAttack=6))),
         'goat-of-terror': dict(
             creatureId='warhorse-light', appearsAs='a destrier-like mount',
             window=dict(uses=1, seconds=2 * W), maxDurationHours=3,
@@ -1045,21 +1043,17 @@ def link_summon_items(items, lines, source):
             note='the heavy warhorse appears with harness and tack and accepts the drawer '
                  'as a rider' if 'warhorse-heavy' in known else None)
 
-    # Marble elephant: four uses per month — the resolved rolling convention
-    # covers weeks; months await the table ruling. The stay carries the
-    # transcribed facts so the extension lands as one edit.
-    item = items['magic:wondrous:figurine-of-wondrous-power-marble-elephant']
-    if item.get('resolution') != 'reference-only':
-        raise ValueError('Stay already typed: marble elephant')
-    line, prose = entry('Marble Elephant', span=4)
-    for phrase in ('grows to the size and specifications of a true elephant',
-                   'fully obedient to the figurine’s owner, serving as a beast of burden, '
-                   'a mount, or a combatant',
-                   'used four times per month for up to 24 hours at a time'):
-        if phrase not in prose:
-            raise ValueError(f'marble elephant source changed: missing {phrase!r}')
-    item['stayReason'] = ('the once-per-month window awaits the rolling-window ruling '
-                          'extension to months (the engine refuses monthly windows)')
+    # Marble elephant: four uses per month for up to 24 hours each — the
+    # monthly window on the resolved month convention (fixed 30-day months).
+    item, line = typed('magic:wondrous:figurine-of-wondrous-power-marble-elephant',
+                       'Marble Elephant', 'the statuette being about the size of a human hand',
+                       'Upon utterance of the command word, a marble elephant grows to the '
+                       'size and specifications of a true elephant',
+                       'fully obedient to the figurine’s owner, serving as a beast of burden, '
+                       'a mount, or a combatant',
+                       'used four times per month for up to 24 hours at a time', span=4)
+    item['figurineProfile'] = figurine(
+        creatureId='elephant', window=dict(uses=4, unit='month'), maxDurationHours=24)
 
 
 def link_wondrous_containers(items, lines, source):

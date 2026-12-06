@@ -110,10 +110,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # Six worn items, ten pearls, five amulets, the gap-5 family slice
         # (gauntlets, circlet, lens, robe of eyes, mantle, pale green prism;
         # the haversack keeps reference-only with its profile), the summon,
-        # container, consumable, and unique slices, and the vocabulary batch
+        # container, consumable, and unique slices, the vocabulary batch
         # (seven ioun stones, cloak of arachnida, belt of dwarvenkind, robe
-        # of the archmagi, five golem manuals).
-        self.assertEqual(len(reference), 93)
+        # of the archmagi, five golem manuals), and the marble elephant (the
+        # resolved month convention unblocked it).
+        self.assertEqual(len(reference), 92)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

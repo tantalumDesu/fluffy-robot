@@ -42,7 +42,6 @@ SECTION_NOTES = {
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
-    'figurines-of-wondrous-power': 'the marble elephant alone stays reference — its four-times-per-month window awaits the campaign-clock month convention (pending rules; the transform machine exists)',
     'strand-of-prayer-beads': 'needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)',
     'crystal-ball': 'scrying is untyped (audit)',
     'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',

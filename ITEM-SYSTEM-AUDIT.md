@@ -139,8 +139,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 140 stay reference-only across all item
-   families (wondrous 93, rings 23, rods 11, artifacts 13).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 139 stay reference-only across all item
+   families (wondrous 92, rings 23, rods 11, artifacts 13).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -156,8 +156,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    the 35 reference-only rings, through the at-will timed-power mode and payload grants) and
    the rods family in the 2026-12-05 rod-powers slice (7 of 18, under a new transcribed 'rod'
    command-word policy with caller-confirmed actions and payload powers); the summon machines
-   (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant stays
-   reference for its monthly window), the container family (`tools/item_containers.py`, the
+   (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
+   joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
    bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
    specific cursed items, the intelligent-item rules, the fifteen artifacts, and the artifact
    machines (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
@@ -181,8 +181,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    scabbard of keen edges (a cross-item blade relation), the flight-item slice (carpet of flying,
    wings of flying, horseshoes of a zephyr, slippers of spider climbing — their compared spells are
    typed), and the crystal ball's scrying sensor. The
-   campaign clock's month convention (resolved 30 fixed days, `day//30`) unblocks the marble
-   elephant and the goat of travail's animate.
+   campaign clock's month convention resolved 2026-12-06 as 30 fixed days (`day//30`): the
+   marble elephant and the goat of travail animate on it (`tools/item_summons.py`).
 6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by
    `tools/test_scroll_inscriptions.py`, `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, and
    `tools/test_item_checkout.py`): multi-inscription scrolls with the transcribed mishap rules, the

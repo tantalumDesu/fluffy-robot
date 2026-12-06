@@ -257550,13 +257550,21 @@
         "name": "Figurine of wondrous power, marble elephant",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 524
         },
         "descriptionFamilyId": "figurines-of-wondrous-power",
-        "stayReason": "the once-per-month window awaits the rolling-window ruling extension to months (the engine refuses monthly windows)"
+        "figurineProfile": {
+          "kind": "figurine",
+          "creatureId": "elephant",
+          "window": {
+            "uses": 4,
+            "unit": "month"
+          },
+          "maxDurationHours": 24
+        }
       },
       "magic:wondrous:amulet-of-natural-armor-3": {
         "id": "magic:wondrous:amulet-of-natural-armor-3",
@@ -257878,8 +257886,7 @@
                 "chargeHornsOnly": {
                   "extraDamagePerAttack": 6
                 }
-              },
-              "monthlyStay": "the once-per-month window awaits the rolling-window ruling extension to months"
+              }
             },
             "goat-of-terror": {
               "creatureId": "warhorse-light",
@@ -447737,6 +447744,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant",
         "sourcePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant/source"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant/figurineProfile": {
+        "title": "Figurine profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant/figurineProfile"
+      },
+      "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant/figurineProfile/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:figurine-of-wondrous-power-marble-elephant/figurineProfile/window"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-natural-armor-3": {
         "title": "Amulet of natural armor +3",
