@@ -1884,3 +1884,35 @@ wielder-side conditionals, no machine). Tests: test_artifacts_1 pins the pointer
 verbatim power texts; test_artifacts_2 exercises the six new machine transactions (the daily
 pools, the monthly window, the at-will receipt). UNTYPED stays 3 (the wondrous recorded
 stays). Suite 2238 OK. All --checks 0.
+
+## The feat tail begins: the eight item-creation feats type on creation machines (2026-12-06)
+
+The feat-typing tail (85 feats with no typed effects) began under the owner's rulings: the
+item-creation feats first, new machines where needed, and machine-consumed feats flip to
+typed with a pointer naming the consuming function. The eight creation feats (Brew Potion,
+Scribe Scroll, Craft Wand, Craft Rod, Craft Staff, Forge Ring, Craft Wondrous Item, Craft
+Magic Arms and Armor) flip to automation='partial' with machine pointers. Craft Magic Arms
+and Armor rides the existing crafting-job machinery (recipes magic-weapon /
+magic-armor-shield) unchanged. The other seven ride a new sibling machine,
+tools/item_creation_jobs.py: quote_creation prices the potion, scroll, and wand from their
+feats' verbatim formulas (spell level x caster level x 50/25/750 gp) and the rod, staff,
+ring, and wondrous from creationPricingById — assembled from the accessory and wondrous
+tables' already-joined rows (484 priced items), the wondrous rows carrying the
+market-vs-base assumption the start transaction confirms. start_creation_job enforces the
+single-job discipline shared with the crafting machinery, the feat prerequisite caster
+levels, spell knowledge, the level caps (potions 3rd, wands 4th), the potion
+creature-targeting confirmation, the chosen caster level's ceiling, supplies paid from the
+purse, and the XP paid at the beginning; work and abandonment are the crafting-job module's
+own; completion materializes the catalog item into the creator's possession, wands and
+staffs with their 50 creation charges. A fractional days figure quotes the whole-day
+ceiling plus the final day's remaining hours and fails closed until the caller confirms
+the partial day. The mend path (ring, wondrous, arms and armor: half XP, half materials,
+half time) is quote-only — the engine carries no broken-item state. The audit's
+featsWithoutTypedEffects metric now counts automation=='reference' (the machine-pointer
+ruling), so the tail reads 77 after this slice. UNTYPED-ENTRIES.md stays at the three
+wondrous recorded stays. Suite 2258 OK. All --checks 0.
+
+Sandbox note: the recycle dropped the sandbox-local tools/__init__.py that made
+`unittest discover -s tools` import the tests in package mode; the suite runs with
+`python -m unittest discover -s tools -t .` (top level = the repository root), and the
+untracked tools/__init__.py stays out of Git per the standing rule.

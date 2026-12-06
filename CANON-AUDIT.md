@@ -93,7 +93,13 @@ new machines — leaving the reference-only tail at exactly three wondrous recor
    three talismans, the philosopher's stone, the Moaning Diamond). The
    remaining reference-only item tail is exactly the three wondrous recorded stays (the
    flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) — every
-   item family's recorded design need is now typed through the 2026-12-06
+   item family's recorded design need is now typed through the 2026-12-06. The feat tail
+   began the same day under the owner's rulings (creation feats first, new machines where
+   needed, machine-consumed flips carry pointers): the eight item-creation feats type on
+   the crafting-job machinery and the new item-creation jobs (tools/item_creation_jobs.py),
+   whose potion/scroll/wand quotes follow the feats' verbatim formulas and whose rod/staff/
+   ring/wondrous quotes join the accessory and wondrous tables' own rows (484 priced items);
+   the audit's feat count now tracks automation=='reference'.
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft

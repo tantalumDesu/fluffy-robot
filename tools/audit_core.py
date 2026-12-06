@@ -308,7 +308,11 @@ def audit(core):
     return {'errors': errors, 'adjudicationTextCoverage': {key: len(rows) - len(missing_text[key])
                     for key, (rows, _) in text_categories.items()}, 'rulesListedInCanonButAbsent': sorted(listed - rule_ids),
             'spellsWithoutTypedEffects': len(spell_ids - typed_spell_ids),
-            'featsWithoutTypedEffects': len(feats.keys() - effects['featEffectsByFeatId'].keys()),
+            # Typed feats carry effect rows or a machine pointer (the 2026-12-06
+            # ruling: machine-consumed feats flip to automation='partial' with a
+            # pointer naming the consuming function).
+            'featsWithoutTypedEffects': sum(feat['automation'] == 'reference'
+                                            for feat in feats.values()),
             'featsWithoutSelectionMetadata': sum('selection' not in feat for feat in feats.values())}
 
 

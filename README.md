@@ -63,9 +63,11 @@ Potential direction, roughly in impact order:
   to 10 — three wondrous recorded stays and seven artifacts. The full adjudication list with
   per-family notes lives in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md), generated from those
   definitions.
-- **The feat-typing tail.** The spell catalog is fully typed (611 of 611); 85 of 127 feats carry no
-  typed effects, and each family typed unlocks more sheet consumption (the `audit_core.py` count
-  tracks it).
+- **The feat-typing tail.** The spell catalog is fully typed (611 of 611); 77 of 127 feats still
+  carry automation='reference'. The eight item-creation feats are typed on the creation machines
+  (the crafting-job machinery plus the new item-creation jobs, formulas and table prices quoted, the
+  partial final day confirmed, mends quote-only), and each further family typed unlocks more sheet
+  consumption (the `audit_core.py` count tracks it).
 - **The later-source rule chapters.** Curse activation (the typed don and use triggers, consumable
   traps, and readers), the intelligent-item generation and ego machinery, the specific cursed items,
   all fifteen artifacts, and the artifact machines are delivered; the sources' remaining rule

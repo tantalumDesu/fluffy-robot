@@ -54,6 +54,7 @@ if __package__:
     from .timing_audit import catalog as timing_audit_catalog, usage_index
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
     from .artifact_links import link_artifacts
+    from .item_creation_feats import link_item_creation_feats
     from .vocab_items import link_vocab_items
     from .prayer_beads import link_strand_profiles
     from .cursed_items import link_cursed_items
@@ -109,6 +110,7 @@ else:
     from timing_audit import catalog as timing_audit_catalog, usage_index
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
     from artifact_links import link_artifacts
+    from item_creation_feats import link_item_creation_feats
     from vocab_items import link_vocab_items
     from prayer_beads import link_strand_profiles
     from cursed_items import link_cursed_items
@@ -2038,6 +2040,8 @@ def build(old):
                       [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')],
                       effects=groups["effects"]["spellEffectsBySpellId"])
     link_rod_powers(items, lines, source)
+    creation_rules = link_item_creation_feats(feat_records, lines, source, accessory_tables,
+                                              wondrous_tables, items)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']
     gauntlet['arcaneSpellFailurePercent'] = None  # Hand restriction, not a blanket caster penalty.
@@ -2202,7 +2206,7 @@ def build(old):
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
-                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': {**magic_item_creation_catalog(lines, source, slug, items), **creation_rules}, 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
