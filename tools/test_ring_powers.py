@@ -2,8 +2,10 @@
 
 The family baseline ("a command word ... or it works continually") types two
 ways: at-will command rings ride the timed-power transaction with no daily
-cap, and continual powers ride itemGrants. Twelve rings type; the rest stay
-reference-only with recorded family needs. Canon: POTIONS RINGS AND RODS.txt.
+cap, and continual powers ride itemGrants. Twenty-eight rings type (the
+2026-12-05 slice of twelve plus the remainder batch); the four elemental-
+command compositions and the three spell-storing rings stay reference-only
+with recorded machine needs. Canon: POTIONS RINGS AND RODS.txt.
 """
 import unittest
 
@@ -22,13 +24,9 @@ TYPED = ('chameleon-power', 'water-walking', 'energy-resistance-minor',
          'blinking', 'invisibility', 'telekinesis', 'spell-turning')
 # The 23 that stay reference-only (the `magic:rings:*` prefix; the 11 typed
 # skill/protection rings live under `magic:ring-*`).
-STAYS = ('counterspells', 'djinni-calling', 'evasion', 'feather-falling',
-         'force-shield', 'friend-shield-pair', 'regeneration', 'ram',
-         'shooting-stars', 'spell-storing', 'spell-storing-major',
-         'spell-storing-minor', 'sustenance', 'three-wishes', 'x-ray-vision',
+STAYS = ('spell-storing', 'spell-storing-major', 'spell-storing-minor',
          'elemental-command-air', 'elemental-command-earth',
-         'elemental-command-fire', 'elemental-command-water',
-         'wizardry-i', 'wizardry-ii', 'wizardry-iii', 'wizardry-iv')
+         'elemental-command-fire', 'elemental-command-water')
 
 
 class RingTypingTest(unittest.TestCase):
@@ -51,7 +49,7 @@ class RingTypingTest(unittest.TestCase):
         rings = [iid for iid in ITEMS if iid.startswith('magic:rings:')]
         self.assertEqual(len(rings), 35)
         self.assertEqual(sum(1 for iid in rings
-                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 12)
+                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 28)
 
 
 class ContinualGrantTest(unittest.TestCase):

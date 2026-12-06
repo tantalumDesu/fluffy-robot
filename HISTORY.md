@@ -1475,3 +1475,25 @@ facts (mounts are world state). The "+8 ability-check bonus" audit question clos
 row exists; the ability-check op stays generic. tools/test_wondrous_powers_2.py 15 tests
 (hooves gate both ways, stamps, profile facts). UNTYPED 134 → 132 (wondrous 87 → 85).
 Suite 2022 OK. All --checks 0.
+
+## Ring/rod remainder: both families close (2026-12-06)
+
+Largest-batch-first ruling: the last sixteen command rings type on the family baseline
+(standard-action command word that does not provoke) and the last eleven rods type with the
+day's ruling — prose-stated actions ride verbatim, physical manipulations (touches, button
+pushes, the pointed ray) default to a move action. Rings: payload grants (counterspell store,
+evasion, auto feather-fall, force shield, pair shield-other, regeneration, sustenance,
+wizardry I-IV slot doubling) and command rows (djinni calling, the ram's charged blow +
+door mode on the 50-charge pool, the six shooting-stars powers, three wishes on the uses-ever
+limiter, x-ray vision). Rods: absorption's passive 50-level pool, cancellation's one brittle
+move-action use, flailing's move transform + 1/day free burst, flame extinguishing's standard
+touch + daily-renewed 10-charge pool, lordly might (fear standard verbatim; hold person and
+vampiric touch on move; five button forms on move), negation's move-action ray 3/day,
+python's standard throw + full-round revert, rulership's standard activation + 500-minute
+consumable pool, security's standard activation on the once-per-week window, viper's
+caller-confirmed serpent head, withering's move-action touch. Engine: commandWordPowers rows
+resolve action/chargePool/chargeCost/usesEver with a payload fallback; item state tracks
+remainingCharges and usesEverUsed (depletion flips nonmagical). Stays: four elemental-command
+compositions, three spell-storing rings (store/expend machine shared with the vibrant purple
+ioun prism). tools/test_ring_rod_remainder.py 19 tests. UNTYPED 132 → 105 (wondrous 85,
+rings 7, rods 0, artifacts 13). Suite 2044 OK. All --checks 0.

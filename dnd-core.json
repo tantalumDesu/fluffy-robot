@@ -283364,7 +283364,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 145
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "feather-fall",
+              "spellLikeComparableTo": "feather-fall",
+              "trigger": "the wearer falls more than 5 feet",
+              "activation": "automatic — no action",
+              "id": "magic:rings:feather-falling:auto"
+            }
+          }
+        ]
       },
       "magic:rings:sustenance": {
         "id": "magic:rings:sustenance",
@@ -283375,7 +283391,27 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 250
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "nourishment",
+              "lifeSustaining": true,
+              "sleepHoursForFullRest": 2,
+              "fullRestHoursEquivalent": 8,
+              "attunement": {
+                "days": 7,
+                "breaksIfRemoved": true
+              },
+              "id": "magic:rings:sustenance:continual"
+            }
+          }
+        ]
       },
       "magic:rings:counterspells": {
         "id": "magic:rings:counterspells",
@@ -283386,7 +283422,26 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 64
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "counterspell-store",
+              "storedSpellLevelMin": 1,
+              "storedSpellLevelMax": 6,
+              "castOut": false,
+              "trigger": "the stored spell is cast upon the wearer",
+              "countersAction": "none — immediate, no knowledge required",
+              "oncePerStoredSpell": true,
+              "id": "magic:rings:counterspells:store"
+            }
+          }
+        ]
       },
       "magic:rings:mind-shielding": {
         "id": "magic:rings:mind-shielding",
@@ -283438,7 +283493,28 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 149
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "shield-ac",
+              "amount": 2,
+              "bonusType": "shield",
+              "toggle": {
+                "action": "free"
+              },
+              "armorCheckPenalty": 0,
+              "arcaneSpellFailureChance": "none",
+              "form": "shield-sized wall of force wielded as a heavy shield",
+              "id": "magic:rings:force-shield:wall"
+            }
+          }
+        ]
       },
       "magic:rings:ram": {
         "id": "magic:rings:ram",
@@ -283449,7 +283525,68 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 181
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "ram-blow",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "chargePool": {
+              "total": 50,
+              "depletesToNonmagical": true
+            },
+            "chargeCost": 1,
+            "payload": {
+              "rangedAttack": {
+                "maxRangeFt": 50,
+                "noPenaltiesForDistance": true,
+                "damageByChargeCost": {
+                  "1": "1d6",
+                  "2": "2d6",
+                  "3": "3d6"
+                },
+                "bullRush": {
+                  "strengthScore": 25,
+                  "size": "Large",
+                  "bonusByChargeCost": {
+                    "2": 1,
+                    "3": 2
+                  },
+                  "withinFt": 30
+                }
+              }
+            }
+          },
+          {
+            "id": "ram-doors",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "chargePool": {
+              "total": 50,
+              "depletesToNonmagical": true
+            },
+            "chargeCost": 1,
+            "payload": {
+              "doorOpening": {
+                "strengthScoreByChargeCost": {
+                  "1": 25,
+                  "2": 27,
+                  "3": 29
+                }
+              }
+            }
+          }
+        ]
       },
       "magic:rings:animal-friendship": {
         "id": "magic:rings:animal-friendship",
@@ -283623,7 +283760,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 274
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-slots-doubling",
+              "arcaneSpellLevelDoubled": 1,
+              "bonusSpellsNotDoubled": true,
+              "id": "magic:rings:wizardry-i:level-1"
+            }
+          }
+        ]
       },
       "magic:rings:evasion": {
         "id": "magic:rings:evasion",
@@ -283634,7 +283786,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 141
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "evasion",
+              "continuous": true,
+              "appliesTo": "reflex saves for half damage",
+              "successfulSave": "no damage instead of half",
+              "id": "magic:rings:evasion:evasion"
+            }
+          }
+        ]
       },
       "magic:rings:x-ray-vision": {
         "id": "magic:rings:x-ray-vision",
@@ -283645,7 +283813,36 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 278
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "x-ray-vision",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "visionRangeFt": 20,
+              "seesAsNormalLight": true,
+              "penetration": {
+                "stoneFt": 1,
+                "commonMetalIn": 1,
+                "woodOrDirtFt": 3
+              },
+              "leadBlocks": true,
+              "exhaustion": {
+                "constitutionDamage": 1,
+                "per": "minute",
+                "graceMinutesPerDay": 10
+              }
+            }
+          }
+        ]
       },
       "magic:rings:blinking": {
         "id": "magic:rings:blinking",
@@ -283716,7 +283913,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 274
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-slots-doubling",
+              "arcaneSpellLevelDoubled": 2,
+              "bonusSpellsNotDoubled": true,
+              "id": "magic:rings:wizardry-ii:level-2"
+            }
+          }
+        ]
       },
       "magic:rings:freedom-of-movement": {
         "id": "magic:rings:freedom-of-movement",
@@ -283787,8 +283999,30 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 157
         },
-        "resolution": "reference-only",
-        "reviewId": "linked-pair-instances-required"
+        "resolution": "supported-workflow",
+        "reviewId": "linked-pair-instances-required",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-like",
+              "spellId": "shield-other",
+              "activation": {
+                "action": "standard",
+                "familyBaseline": true
+              },
+              "target": "the wearer of the mated ring",
+              "rangeLimit": "none between the pair",
+              "pairOnly": true,
+              "mateless": "useless",
+              "id": "magic:rings:friend-shield-pair:shield-other"
+            }
+          }
+        ]
       },
       "magic:rings:shooting-stars": {
         "id": "magic:rings:shooting-stars",
@@ -283799,7 +284033,119 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 197
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "dancing-lights",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "cadence": {
+                "amount": 1,
+                "per": "hour"
+              },
+              "spellEffect": {
+                "spellId": "dancing-lights"
+              }
+            }
+          },
+          {
+            "id": "light",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": 2,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "spellEffect": {
+                "spellId": "light"
+              }
+            }
+          },
+          {
+            "id": "ball-lightning",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "cadence": {
+                "amount": 1,
+                "per": "night"
+              },
+              "rangedAttack": {
+                "maxRangeFt": 120,
+                "ballsChoice": "1 to 4, wearer’s choice",
+                "damagePerBall": {
+                  "4": "1d6",
+                  "3": "2d6",
+                  "2": "3d6",
+                  "1": "4d6"
+                }
+              }
+            }
+          },
+          {
+            "id": "shooting-stars",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "cadence": {
+                "amount": 3,
+                "per": "week"
+              },
+              "volley": {
+                "stars": 3,
+                "impactDamage": 12,
+                "fireSpread": {
+                  "radiusFt": 5,
+                  "damage": 24,
+                  "reflexDc": 13
+                }
+              }
+            }
+          },
+          {
+            "id": "faerie-fire",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": 2,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "spellEffect": {
+                "spellId": "faerie-fire"
+              }
+            }
+          },
+          {
+            "id": "spark-shower",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "arc": {
+                "lengthFt": 20,
+                "widthFt": 10,
+                "damageNonmetal": "2d8",
+                "damageMetal": "4d8"
+              }
+            }
+          }
+        ]
       },
       "magic:rings:spell-storing": {
         "id": "magic:rings:spell-storing",
@@ -283821,7 +284167,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 274
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-slots-doubling",
+              "arcaneSpellLevelDoubled": 3,
+              "bonusSpellsNotDoubled": true,
+              "id": "magic:rings:wizardry-iii:level-3"
+            }
+          }
+        ]
       },
       "magic:rings:telekinesis": {
         "id": "magic:rings:telekinesis",
@@ -283858,7 +284219,31 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 193
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "regeneration",
+              "hpPerLevel": {
+                "amount": 1,
+                "per": "hour"
+              },
+              "healSkillAided": false,
+              "nonlethalPerLevel": {
+                "amount": 1,
+                "per": "5-minutes"
+              },
+              "limbRegrowth": "as the regenerate spell",
+              "damageTakenWhileWornOnly": true,
+              "id": "magic:rings:regeneration:continual"
+            }
+          }
+        ]
       },
       "magic:rings:three-wishes": {
         "id": "magic:rings:three-wishes",
@@ -283869,7 +284254,29 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 266
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "wish",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "usesEver": 3,
+            "payload": {
+              "spellEffect": {
+                "spellId": "wish",
+                "rubyVanishesPerUse": true
+              },
+              "note": "a randomly generated ring holds 1d3 rubies"
+            }
+          }
+        ]
       },
       "magic:rings:spell-turning": {
         "id": "magic:rings:spell-turning",
@@ -283907,7 +284314,22 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 274
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "itemGrants": [
+          {
+            "scope": "worn",
+            "modifier": {
+              "operation": "spell-slots-doubling",
+              "arcaneSpellLevelDoubled": 4,
+              "bonusSpellsNotDoubled": true,
+              "id": "magic:rings:wizardry-iv:level-4"
+            }
+          }
+        ]
       },
       "magic:rings:djinni-calling": {
         "id": "magic:rings:djinni-calling",
@@ -283918,7 +284340,31 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 68
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "commandWordPowers": [
+          {
+            "id": "djinni-call",
+            "action": "standard",
+            "provokes": false,
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "gatesSpecificDjinni": true,
+              "djinniArrivesOn": "next-round",
+              "serviceMax": {
+                "amount": 1,
+                "unit": "hour",
+                "per": "day"
+              },
+              "ringDiesIfDjinniKilled": true
+            }
+          }
+        ]
       },
       "magic:rings:elemental-command-air": {
         "id": "magic:rings:elemental-command-air",
@@ -284046,8 +284492,34 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 318
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "drain-item",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "target": "a magic item touched",
+              "will": {
+                "dc": 23,
+                "mode": "prevents"
+              },
+              "holderSaveSubstitution": {
+                "betterBonus": true,
+                "meleeTouchAttack": true
+              },
+              "drain": "all magical properties",
+              "restoration": "wish or miracle only",
+              "chargePool": {
+                "total": 1,
+                "depletesTo": "brittle"
+              }
+            }
+          }
+        ]
       },
       "magic:rods:wonder": {
         "id": "magic:rods:wonder",
@@ -284107,8 +284579,50 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 416
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "itemGrants": [
+          {
+            "scope": "wielded",
+            "modifier": {
+              "operation": "weapon-form",
+              "form": "quarterstaff",
+              "attackBonus": "+1/+1",
+              "id": "magic:rods:python:staff"
+            }
+          }
+        ],
+        "commandWordPowers": [
+          {
+            "id": "animate",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "creatureId": "snake-giant-constrictor",
+              "arrivesOn": "by the end of the round",
+              "obeysOwner": true,
+              "retainsEnhancementBonus": 1
+            }
+          },
+          {
+            "id": "revert",
+            "action": "full-round",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "returnTriggers": [
+                "the wielder desires",
+                "moves farther than 100 feet from the owner"
+              ],
+              "deathCooldown": {
+                "days": 3
+              }
+            }
+          }
+        ]
       },
       "magic:rods:flame-extinguishing": {
         "id": "magic:rods:flame-extinguishing",
@@ -284119,8 +284633,53 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 332
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "touch-extinguish",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "target": "Medium or smaller nonmagical fires",
+              "chargeCost": 0,
+              "mode": "free of the charge pool"
+            }
+          },
+          {
+            "id": "extinguish",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "chargePool": {
+                "total": 10,
+                "renewal": "daily — up to 10 charges per 24-hour period"
+              },
+              "modes": {
+                "large-or-larger-nonmagical": {
+                  "cost": 1
+                },
+                "medium-or-smaller-magic": {
+                  "cost": 1
+                },
+                "large-or-larger-magic": {
+                  "cost": 2
+                },
+                "fire-creature": {
+                  "cost": 3,
+                  "meleeTouchAttack": true,
+                  "damage": {
+                    "dice": "6d6"
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "magic:rods:viper": {
         "id": "magic:rods:viper",
@@ -284131,8 +284690,54 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 458
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "itemGrants": [
+          {
+            "scope": "wielded",
+            "modifier": {
+              "operation": "weapon-form",
+              "form": "+2 heavy mace",
+              "id": "magic:rods:viper:mace"
+            }
+          }
+        ],
+        "commandWordPowers": [
+          {
+            "id": "serpent-head",
+            "action": null,
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "duration": {
+                "unit": "minute",
+                "amount": 10
+              },
+              "strikes": {
+                "poison": {
+                  "immediate": {
+                    "dice": "1d10",
+                    "damageType": "Constitution",
+                    "fort": {
+                      "dc": 14,
+                      "mode": "negates"
+                    }
+                  },
+                  "oneMinuteLater": {
+                    "dice": "1d10",
+                    "damageType": "Constitution",
+                    "fort": {
+                      "dc": 14,
+                      "mode": "negates"
+                    }
+                  }
+                }
+              },
+              "evilPossessorOnly": true
+            }
+          }
+        ]
       },
       "magic:rods:enemy-detection": {
         "id": "magic:rods:enemy-detection",
@@ -284259,8 +284864,48 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 462
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "itemGrants": [
+          {
+            "scope": "wielded",
+            "modifier": {
+              "operation": "weapon-form",
+              "form": "+1 light mace",
+              "dealsNoHitPointDamage": true,
+              "id": "magic:rods:withering:mace"
+            }
+          }
+        ],
+        "commandWordPowers": [
+          {
+            "id": "withering-touch",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "abilityDamage": {
+                "strength": {
+                  "dice": "1d4"
+                },
+                "constitution": {
+                  "dice": "1d4"
+                }
+              },
+              "delivery": {
+                "meleeTouchAttack": true
+              },
+              "critical": {
+                "permanentDrain": true
+              },
+              "fort": {
+                "dc": 17,
+                "mode": "negates"
+              }
+            }
+          }
+        ]
       },
       "magic:rods:thunder-and-lightning": {
         "id": "magic:rods:thunder-and-lightning",
@@ -284403,8 +285048,28 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 412
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "negate-item",
+            "action": "move",
+            "dailyLimit": 3,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "greater-dispel-magic",
+              "casterLevel": 15,
+              "itemsOnly": true,
+              "ray": {
+                "rangedTouchAttack": true,
+                "save": "none"
+              },
+              "instantaneousEffectsNeedReadyAction": true,
+              "artifacts": "cannot be negated"
+            }
+          }
+        ]
       },
       "magic:rods:absorption": {
         "id": "magic:rods:absorption",
@@ -284415,8 +285080,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 300
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "itemGrants": [
+          {
+            "scope": "possessed",
+            "modifier": {
+              "operation": "spell-absorption",
+              "trigger": "a single-target spell or ray directed at the possessor or her gear",
+              "absorbAction": "none if the rod is in hand",
+              "poolMax": 50,
+              "rechargeable": false,
+              "discharge": "cast a prepared spell without expending the preparation, levels <= stored",
+              "detectsSpellLevelOnAbsorb": true,
+              "id": "magic:rods:absorption:pool"
+            }
+          }
+        ]
       },
       "magic:rods:flailing": {
         "id": "magic:rods:flailing",
@@ -284427,8 +285107,49 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 326
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "flail-form",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "weaponForm": "+3 dire flail (double weapon)",
+              "extraAttackOption": {
+                "allAttacksPenalty": -2,
+                "twoWeaponFighting": true
+              }
+            }
+          },
+          {
+            "id": "defense-burst",
+            "action": "free",
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "duration": {
+                "unit": "minute",
+                "amount": 10
+              },
+              "bonuses": {
+                "ac": {
+                  "amount": 4,
+                  "bonusType": "deflection"
+                },
+                "saves": {
+                  "amount": 4,
+                  "bonusType": "resistance"
+                }
+              },
+              "note": "the rod need not be in weapon form"
+            }
+          }
+        ]
       },
       "magic:rods:rulership": {
         "id": "magic:rods:rulership",
@@ -284439,8 +285160,32 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 420
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "rulership",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "radiusFt": 120,
+              "hitDiceMax": 300,
+              "will": {
+                "dc": 16,
+                "mode": "negates",
+                "intScoreMin": 12
+              },
+              "obedience": "absolute sovereign; contrary commands break the magic",
+              "durationPool": {
+                "totalMinutes": 500,
+                "nonContinuous": true,
+                "crumblesWhenExhausted": true
+              }
+            }
+          }
+        ]
       },
       "magic:rods:security": {
         "id": "magic:rods:security",
@@ -284451,8 +285196,40 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 424
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "commandWordPowers": [
+          {
+            "id": "enter-paradise",
+            "action": "standard",
+            "dailyLimit": null,
+            "weeklyLimit": 1,
+            "activation": "command-word",
+            "payload": {
+              "capacity": {
+                "otherCreaturesMax": 199,
+                "daysPool": 200,
+                "dividedByCreatures": true,
+                "fractionsRoundedDown": true
+              },
+              "paradise": {
+                "noAging": true,
+                "naturalHealingRate": 2,
+                "foodAndWater": "fresh water and fruits and vegetables in abundance"
+              },
+              "transport": "the wielder plus every creature touching the rod",
+              "unwilling": {
+                "will": {
+                  "dc": 17,
+                  "mode": "negates"
+                },
+                "chainContinuesPastSaved": true
+              },
+              "returnTrip": "instant reappearance at activation locations when it expires or is dispelled",
+              "dismissal": "the possessor may dismiss it at any time"
+            }
+          }
+        ]
       },
       "magic:rods:lordly-might": {
         "id": "magic:rods:lordly-might",
@@ -284463,8 +285240,140 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 348
         },
-        "resolution": "reference-only",
-        "family": "rod"
+        "resolution": "supported-workflow",
+        "family": "rod",
+        "itemGrants": [
+          {
+            "scope": "wielded",
+            "modifier": {
+              "operation": "weapon-form",
+              "form": "+2 light mace",
+              "id": "magic:rods:lordly-might:mace"
+            }
+          }
+        ],
+        "commandWordPowers": [
+          {
+            "id": "hold-person",
+            "action": "move",
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "hold-person",
+              "will": {
+                "dc": 14,
+                "mode": "negates"
+              },
+              "meleeTouchAttack": true,
+              "lostIfAttackMisses": true
+            }
+          },
+          {
+            "id": "fear",
+            "action": "standard",
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "comparableTo": "fear",
+              "rangeFt": 10,
+              "will": {
+                "dc": 16,
+                "mode": "partial"
+              }
+            }
+          },
+          {
+            "id": "vampiric-touch",
+            "action": "move",
+            "dailyLimit": 1,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "damage": {
+                "dice": "2d4"
+              },
+              "cureWielderEqual": true,
+              "will": {
+                "dc": 17,
+                "mode": "half"
+              },
+              "meleeTouchAttack": true,
+              "chooseBeforeAttacking": true
+            }
+          },
+          {
+            "id": "flaming-sword",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "button": 1,
+              "weaponForm": "+1 flaming longsword",
+              "lengthFt": 4
+            }
+          },
+          {
+            "id": "battleaxe",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "button": 2,
+              "weaponForm": "+4 battleaxe"
+            }
+          },
+          {
+            "id": "spear",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "button": 3,
+              "weaponForm": "+3 shortspear or +3 longspear",
+              "lengthFt": {
+                "min": 6,
+                "max": 15,
+                "handleExtendsTo": 12
+              }
+            }
+          },
+          {
+            "id": "pole-ladder",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "button": 4,
+              "form": "climbing pole/ladder 5 to 50 feet",
+              "doorForcing": {
+                "strengthModifier": 12,
+                "rangeFt": 30
+              }
+            }
+          },
+          {
+            "id": "compass",
+            "action": "move",
+            "dailyLimit": null,
+            "weeklyLimit": null,
+            "activation": "command-word",
+            "payload": {
+              "toggle": true,
+              "button": 6,
+              "sense": "magnetic north plus approximate depth or height"
+            }
+          }
+        ]
       },
       "magic:rods:alertness": {
         "id": "magic:rods:alertness",
@@ -463277,6 +464186,66 @@
         "corePath": "/inventory/itemsById/magic:rings:ram",
         "sourcePath": "/inventory/itemsById/magic:rings:ram/source"
       },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow": {
+        "title": "Ram blow",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/chargePool"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/payload/rangedAttack": {
+        "title": "Ranged attack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/payload/rangedAttack"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/payload/rangedAttack/damageByChargeCost": {
+        "title": "Damage by charge cost",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/payload/rangedAttack/damageByChargeCost"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/payload/rangedAttack/bullRush": {
+        "title": "Bull rush",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/payload/rangedAttack/bullRush"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-blow/payload/rangedAttack/bullRush/bonusByChargeCost": {
+        "title": "Bonus by charge cost",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/0/payload/rangedAttack/bullRush/bonusByChargeCost"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-doors": {
+        "title": "Ram doors",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-doors/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/1/chargePool"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-doors/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-doors/payload/doorOpening": {
+        "title": "Door opening",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/1/payload/doorOpening"
+      },
+      "inventory.itemsById/magic:rings:ram/commandWordPowers/ram-doors/payload/doorOpening/strengthScoreByChargeCost": {
+        "title": "Strength score by charge cost",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:ram/commandWordPowers/1/payload/doorOpening/strengthScoreByChargeCost"
+      },
       "inventory.itemsById/magic:rings:animal-friendship": {
         "title": "Animal friendship",
         "kind": "reference",
@@ -463349,6 +464318,26 @@
         "corePath": "/inventory/itemsById/magic:rings:x-ray-vision",
         "sourcePath": "/inventory/itemsById/magic:rings:x-ray-vision/source"
       },
+      "inventory.itemsById/magic:rings:x-ray-vision/commandWordPowers/x-ray-vision": {
+        "title": "X ray vision",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:x-ray-vision/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rings:x-ray-vision/commandWordPowers/x-ray-vision/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:x-ray-vision/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rings:x-ray-vision/commandWordPowers/x-ray-vision/payload/penetration": {
+        "title": "Penetration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:x-ray-vision/commandWordPowers/0/payload/penetration"
+      },
+      "inventory.itemsById/magic:rings:x-ray-vision/commandWordPowers/x-ray-vision/payload/exhaustion": {
+        "title": "Exhaustion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:x-ray-vision/commandWordPowers/0/payload/exhaustion"
+      },
       "inventory.itemsById/magic:rings:blinking": {
         "title": "Blinking",
         "kind": "reference",
@@ -463397,6 +464386,121 @@
         "corePath": "/inventory/itemsById/magic:rings:shooting-stars",
         "sourcePath": "/inventory/itemsById/magic:rings:shooting-stars/source"
       },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/dancing-lights": {
+        "title": "Dancing lights",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/dancing-lights/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/dancing-lights/payload/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/0/payload/cadence"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/dancing-lights/payload/spellEffect": {
+        "title": "Spell effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/0/payload/spellEffect"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/light/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/light/payload/spellEffect": {
+        "title": "Spell effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/1/payload/spellEffect"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/ball-lightning": {
+        "title": "Ball lightning",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/ball-lightning/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/ball-lightning/payload/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/2/payload/cadence"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/ball-lightning/payload/rangedAttack": {
+        "title": "Ranged attack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/2/payload/rangedAttack"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/ball-lightning/payload/rangedAttack/damagePerBall": {
+        "title": "Damage per ball",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/2/payload/rangedAttack/damagePerBall"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/shooting-stars": {
+        "title": "Shooting stars",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/3"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/shooting-stars/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/3/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/shooting-stars/payload/cadence": {
+        "title": "Cadence",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/3/payload/cadence"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/shooting-stars/payload/volley": {
+        "title": "Volley",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/3/payload/volley"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/shooting-stars/payload/volley/fireSpread": {
+        "title": "Fire spread",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/3/payload/volley/fireSpread"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/faerie-fire": {
+        "title": "Faerie fire",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/4"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/faerie-fire/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/4/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/faerie-fire/payload/spellEffect": {
+        "title": "Spell effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/4/payload/spellEffect"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/spark-shower": {
+        "title": "Spark shower",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/5"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/spark-shower/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/5/payload"
+      },
+      "inventory.itemsById/magic:rings:shooting-stars/commandWordPowers/spark-shower/payload/arc": {
+        "title": "Arc",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:shooting-stars/commandWordPowers/5/payload/arc"
+      },
       "inventory.itemsById/magic:rings:spell-storing": {
         "title": "Spell storing",
         "kind": "reference",
@@ -463433,6 +464537,21 @@
         "corePath": "/inventory/itemsById/magic:rings:three-wishes",
         "sourcePath": "/inventory/itemsById/magic:rings:three-wishes/source"
       },
+      "inventory.itemsById/magic:rings:three-wishes/commandWordPowers/wish": {
+        "title": "Wish",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:three-wishes/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rings:three-wishes/commandWordPowers/wish/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:three-wishes/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rings:three-wishes/commandWordPowers/wish/payload/spellEffect": {
+        "title": "Spell effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:three-wishes/commandWordPowers/0/payload/spellEffect"
+      },
       "inventory.itemsById/magic:rings:spell-turning": {
         "title": "Spell turning",
         "kind": "reference",
@@ -463456,6 +464575,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:djinni-calling",
         "sourcePath": "/inventory/itemsById/magic:rings:djinni-calling/source"
+      },
+      "inventory.itemsById/magic:rings:djinni-calling/commandWordPowers/djinni-call": {
+        "title": "Djinni call",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:djinni-calling/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rings:djinni-calling/commandWordPowers/djinni-call/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:djinni-calling/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rings:djinni-calling/commandWordPowers/djinni-call/payload/serviceMax": {
+        "title": "Service max",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:djinni-calling/commandWordPowers/0/payload/serviceMax"
       },
       "inventory.itemsById/magic:rings:elemental-command-air": {
         "title": "Elemental command (air)",
@@ -463535,6 +464669,31 @@
         "corePath": "/inventory/itemsById/magic:rods:cancellation",
         "sourcePath": "/inventory/itemsById/magic:rods:cancellation/source"
       },
+      "inventory.itemsById/magic:rods:cancellation/commandWordPowers/drain-item": {
+        "title": "Drain item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:cancellation/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:cancellation/commandWordPowers/drain-item/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:cancellation/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:cancellation/commandWordPowers/drain-item/payload/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:cancellation/commandWordPowers/0/payload/will"
+      },
+      "inventory.itemsById/magic:rods:cancellation/commandWordPowers/drain-item/payload/holderSaveSubstitution": {
+        "title": "Holder save substitution",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:cancellation/commandWordPowers/0/payload/holderSaveSubstitution"
+      },
+      "inventory.itemsById/magic:rods:cancellation/commandWordPowers/drain-item/payload/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:cancellation/commandWordPowers/0/payload/chargePool"
+      },
       "inventory.itemsById/magic:rods:wonder": {
         "title": "Wonder",
         "kind": "reference",
@@ -463557,17 +464716,142 @@
         "corePath": "/inventory/itemsById/magic:rods:python",
         "sourcePath": "/inventory/itemsById/magic:rods:python/source"
       },
+      "inventory.itemsById/magic:rods:python/commandWordPowers/animate": {
+        "title": "Animate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:python/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:python/commandWordPowers/animate/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:python/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:python/commandWordPowers/revert": {
+        "title": "Revert",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:python/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rods:python/commandWordPowers/revert/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:python/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rods:python/commandWordPowers/revert/payload/deathCooldown": {
+        "title": "Death cooldown",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:python/commandWordPowers/1/payload/deathCooldown"
+      },
       "inventory.itemsById/magic:rods:flame-extinguishing": {
         "title": "Flame extinguishing",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing",
         "sourcePath": "/inventory/itemsById/magic:rods:flame-extinguishing/source"
       },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/touch-extinguish": {
+        "title": "Touch extinguish",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/touch-extinguish/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish": {
+        "title": "Extinguish",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/chargePool"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes": {
+        "title": "Modes",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes/large-or-larger-nonmagical": {
+        "title": "Large or larger nonmagical",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes/large-or-larger-nonmagical"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes/medium-or-smaller-magic": {
+        "title": "Medium or smaller magic",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes/medium-or-smaller-magic"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes/large-or-larger-magic": {
+        "title": "Large or larger magic",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes/large-or-larger-magic"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes/fire-creature": {
+        "title": "Fire creature",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes/fire-creature"
+      },
+      "inventory.itemsById/magic:rods:flame-extinguishing/commandWordPowers/extinguish/payload/modes/fire-creature/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flame-extinguishing/commandWordPowers/1/payload/modes/fire-creature/damage"
+      },
       "inventory.itemsById/magic:rods:viper": {
         "title": "Viper",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:viper",
         "sourcePath": "/inventory/itemsById/magic:rods:viper/source"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head": {
+        "title": "Serpent head",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/duration"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes": {
+        "title": "Strikes",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes/poison": {
+        "title": "Poison",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes/poison"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes/poison/immediate": {
+        "title": "Immediate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes/poison/immediate"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes/poison/immediate/fort": {
+        "title": "Fort",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes/poison/immediate/fort"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes/poison/oneMinuteLater": {
+        "title": "One minute later",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes/poison/oneMinuteLater"
+      },
+      "inventory.itemsById/magic:rods:viper/commandWordPowers/serpent-head/payload/strikes/poison/oneMinuteLater/fort": {
+        "title": "Fort",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:viper/commandWordPowers/0/payload/strikes/poison/oneMinuteLater/fort"
       },
       "inventory.itemsById/magic:rods:enemy-detection": {
         "title": "Enemy detection",
@@ -463656,6 +464940,46 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:withering",
         "sourcePath": "/inventory/itemsById/magic:rods:withering/source"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch": {
+        "title": "Withering touch",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/abilityDamage": {
+        "title": "Ability damage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/abilityDamage"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/abilityDamage/strength": {
+        "title": "Strength",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/abilityDamage/strength"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/abilityDamage/constitution": {
+        "title": "Constitution",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/abilityDamage/constitution"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/delivery": {
+        "title": "Delivery",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/delivery"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/critical": {
+        "title": "Critical",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/critical"
+      },
+      "inventory.itemsById/magic:rods:withering/commandWordPowers/withering-touch/payload/fort": {
+        "title": "Fort",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:withering/commandWordPowers/0/payload/fort"
       },
       "inventory.itemsById/magic:rods:thunder-and-lightning": {
         "title": "Thunder and lightning",
@@ -463809,6 +465133,21 @@
         "corePath": "/inventory/itemsById/magic:rods:negation",
         "sourcePath": "/inventory/itemsById/magic:rods:negation/source"
       },
+      "inventory.itemsById/magic:rods:negation/commandWordPowers/negate-item": {
+        "title": "Negate item",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:negation/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:negation/commandWordPowers/negate-item/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:negation/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:negation/commandWordPowers/negate-item/payload/ray": {
+        "title": "Ray",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:negation/commandWordPowers/0/payload/ray"
+      },
       "inventory.itemsById/magic:rods:absorption": {
         "title": "Absorption",
         "kind": "reference",
@@ -463821,11 +465160,76 @@
         "corePath": "/inventory/itemsById/magic:rods:flailing",
         "sourcePath": "/inventory/itemsById/magic:rods:flailing/source"
       },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/flail-form": {
+        "title": "Flail form",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/flail-form/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/flail-form/payload/extraAttackOption": {
+        "title": "Extra attack option",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/0/payload/extraAttackOption"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst": {
+        "title": "Defense burst",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1/payload/duration"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst/payload/bonuses": {
+        "title": "Bonuses",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1/payload/bonuses"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst/payload/bonuses/ac": {
+        "title": "Ac",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1/payload/bonuses/ac"
+      },
+      "inventory.itemsById/magic:rods:flailing/commandWordPowers/defense-burst/payload/bonuses/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:flailing/commandWordPowers/1/payload/bonuses/saves"
+      },
       "inventory.itemsById/magic:rods:rulership": {
         "title": "Rulership",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:rulership",
         "sourcePath": "/inventory/itemsById/magic:rods:rulership/source"
+      },
+      "inventory.itemsById/magic:rods:rulership/commandWordPowers/rulership": {
+        "title": "Rulership",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:rulership/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:rulership/commandWordPowers/rulership/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:rulership/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:rulership/commandWordPowers/rulership/payload/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:rulership/commandWordPowers/0/payload/will"
+      },
+      "inventory.itemsById/magic:rods:rulership/commandWordPowers/rulership/payload/durationPool": {
+        "title": "Duration pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:rulership/commandWordPowers/0/payload/durationPool"
       },
       "inventory.itemsById/magic:rods:security": {
         "title": "Security",
@@ -463833,11 +465237,151 @@
         "corePath": "/inventory/itemsById/magic:rods:security",
         "sourcePath": "/inventory/itemsById/magic:rods:security/source"
       },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise": {
+        "title": "Enter paradise",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise/payload/capacity": {
+        "title": "Capacity",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0/payload/capacity"
+      },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise/payload/paradise": {
+        "title": "Paradise",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0/payload/paradise"
+      },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise/payload/unwilling": {
+        "title": "Unwilling",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0/payload/unwilling"
+      },
+      "inventory.itemsById/magic:rods:security/commandWordPowers/enter-paradise/payload/unwilling/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:security/commandWordPowers/0/payload/unwilling/will"
+      },
       "inventory.itemsById/magic:rods:lordly-might": {
         "title": "Lordly might",
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rods:lordly-might",
         "sourcePath": "/inventory/itemsById/magic:rods:lordly-might/source"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/hold-person": {
+        "title": "Hold person",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/hold-person/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/hold-person/payload/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/0/payload/will"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/fear": {
+        "title": "Fear",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/fear/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/fear/payload/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/1/payload/will"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/vampiric-touch": {
+        "title": "Vampiric touch",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/vampiric-touch/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/vampiric-touch/payload/damage": {
+        "title": "Damage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/2/payload/damage"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/vampiric-touch/payload/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/2/payload/will"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/flaming-sword": {
+        "title": "Flaming sword",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/3"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/flaming-sword/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/3/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/battleaxe": {
+        "title": "Battleaxe",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/4"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/battleaxe/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/4/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/spear": {
+        "title": "Spear",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/5"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/spear/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/5/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/spear/payload/lengthFt": {
+        "title": "Length ft",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/5/payload/lengthFt"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/pole-ladder": {
+        "title": "Pole ladder",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/6"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/pole-ladder/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/6/payload"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/pole-ladder/payload/doorForcing": {
+        "title": "Door forcing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/6/payload/doorForcing"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/compass": {
+        "title": "Compass",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/7"
+      },
+      "inventory.itemsById/magic:rods:lordly-might/commandWordPowers/compass/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rods:lordly-might/commandWordPowers/7/payload"
       },
       "inventory.itemsById/magic:rods:alertness": {
         "title": "Alertness",

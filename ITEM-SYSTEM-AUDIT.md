@@ -139,8 +139,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 134 stay reference-only across all item
-   families (wondrous 87, rings 23, rods 11, artifacts 13).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 105 stay reference-only across the remaining
+   families (wondrous 85, rings 7, artifacts 13 — the rods family is fully typed).** The typed
+   set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -155,7 +156,10 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `UNTYPED-ENTRIES.md`. The rings family typed in the 2026-12-05 ring-powers slice (12 of
    the 35 reference-only rings, through the at-will timed-power mode and payload grants) and
    the rods family in the 2026-12-05 rod-powers slice (7 of 18, under a new transcribed 'rod'
-   command-word policy with caller-confirmed actions and payload powers); the summon machines
+   command-word policy with caller-confirmed actions and payload powers); the 2026-12-06
+   remainder batch closed both (rings 28 of 35 on the family baseline; rods 18 of 18, with
+   prose-stated actions riding verbatim and physical manipulations defaulting to a move
+   action per the ruling); the summon machines
    (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
    joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
    bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
@@ -181,10 +185,11 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
    next per-family designs: the
-   scabbard of keen edges (a cross-item blade relation), the crystal ball's scrying sensor, and
-   the mount-footwear relation for the two horseshoes items (a decision-queue question — add a
-   mount slot relation or keep the affixed record caller-side; the 6-ft-by-9-ft carpet stays
-   until a source carries its capacity row). The flight-item slice resolved 2026-12-06 to the
+   scabbard of keen edges (a cross-item blade relation), the crystal ball's scrying sensor, the
+   spell-storing store/expend machine (the three spell-storing rings plus the vibrant purple
+   ioun prism), and the 6-ft-by-9-ft carpet's capacity row (stays until a source carries it —
+   the mount-slot relation resolved 2026-12-06 and the horseshoes pair typed on it). The
+   flight-item slice resolved 2026-12-06 to the
    two no-cadence typings (wings of flying, hat of disguise — at-will on each item's own CL
    duration cap); the slippers and the transcribed carpets were already typed. The
    campaign clock's month convention resolved 2026-12-06 as 30 fixed days (`day//30`): the

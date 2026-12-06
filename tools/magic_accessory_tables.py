@@ -419,25 +419,33 @@ def link_ring_powers(items, lines, source, ring_slots):
     so each activation's cap is that spell's duration cap at the ring's CL.
     Payload grants (energy resistance, movement freedom, mind shielding)
     carry structured shapes for typed consumers without inventing sheet
-    mechanics. The rest of the rings stay reference-only with recorded
-    family needs; UNTYPED-ENTRIES.md remains the adjudication list.
+    mechanics. The 2026-12-06 remainder batch types sixteen more rings on the
+    same family baseline: payload grants (counterspell store, evasion,
+    auto-feather-fall, force shield, pair shield-other, regeneration,
+    sustenance, wizardry slot doubling) and engine-native command-word rows
+    (djinni calling, the ram's charged blow and door mode, the six shooting-
+    stars powers, three wishes via uses-ever, x-ray vision). The rest stay
+    reference-only with recorded family needs (the four elemental-command
+    compositions and the spell-storing store/expend machine);
+    UNTYPED-ENTRIES.md remains the adjudication list.
     """
     file = 'POTIONS RINGS AND RODS.txt'
     text = lines(file)
 
-    def entry(name):
+    def entry(name, span=3):
         """The heading line number and a prose window (the entry spans the
-        heading line plus the following construction line)."""
+        heading line plus the following construction line by default; long
+        entries widen the window with span)."""
         prefix = name + ':'
         line, = (i for i, row in enumerate(text, 1) if row.startswith(prefix))
-        window = ' '.join(text[line - 1:line + 3])
+        window = ' '.join(text[line - 1:line + span])
         return line, window
 
-    def typed(key, name, *phrases):
+    def typed(key, name, *phrases, span=3):
         item = items[key]
         if item.get('resolution') != 'reference-only':
             raise ValueError(f'Ring already typed: {key}')
-        line, window = entry(name)
+        line, window = entry(name, span=span)
         for phrase in phrases:
             if phrase not in window:
                 raise ValueError(f'{key} source changed: missing {phrase!r}')
@@ -445,6 +453,19 @@ def link_ring_powers(items, lines, source, ring_slots):
         item['allowedSlotIds'] = list(ring_slots)
         item['weightLb'] = 0
         return item, line
+
+    def ring_power(power_id, action, *, daily=None, weekly=None, charge_pool=None,
+                   charge_cost=None, uses_ever=None, **payload):
+        row = dict(id=power_id, action=action, provokes=False, dailyLimit=daily,
+                   weeklyLimit=weekly, activation='command-word')
+        if charge_pool is not None:
+            row['chargePool'] = charge_pool
+        if charge_cost is not None:
+            row['chargeCost'] = charge_cost
+        if uses_ever is not None:
+            row['usesEver'] = uses_ever
+        row['payload'] = payload
+        return row
 
     # Chameleon power: a free-action +10 competence bonus on Hide checks plus
     # an at-will disguise self as a standard action. The grant reads the
@@ -571,6 +592,239 @@ def link_ring_powers(items, lines, source, ring_slots):
                               unit='minute', maxDurationPerUse=130, spellLevelOverride=9,
                               source=source(file, line=line))
 
+    # ---- 2026-12-06 remainder batch: sixteen rings on the family baseline ----
+
+    # Counterspells: one spell of 1st-6th goes in and never comes out; when
+    # that spell is cast upon the wearer it is countered with no action and
+    # no knowledge on the wearer's part. Payload grant (the store/expend
+    # machine stays unwired — see the spell-storing family).
+    item, line = typed('magic:rings:counterspells', 'Counterspells',
+                       'a single spell of 1st through 6th level to be cast into it',
+                       'that spell cannot be cast out of the ring again',
+                       'the spell is immediately countered',
+                       'requiring no action (or even knowledge) on the wearer\u2019s part')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='counterspell-store',
+                                    storedSpellLevelMin=1, storedSpellLevelMax=6,
+                                    castOut=False,
+                                    trigger='the stored spell is cast upon the wearer',
+                                    countersAction='none — immediate, no knowledge required',
+                                    oncePerStoredSpell=True,
+                                    id='magic:rings:counterspells:store')))
+    item['source'] = source(file, line=line)
+
+    # Djinni calling: rubbing the ring is a standard action; the specific
+    # djinni gates in on the next round and serves at most 1 hour per day.
+    item, line = typed('magic:rings:djinni-calling', 'Djinni Calling',
+                       'special gate by means of which a specific djinni can be called '
+                       'from the Elemental Plane of Air',
+                       'When the ring is rubbed (a standard action)',
+                       'the djinni appears on the next round',
+                       'never for more than 1 hour per day',
+                       'the ring becomes nonmagical and worthless')
+    item['commandWordPowers'] = [ring_power(
+        'djinni-call', 'standard',
+        gatesSpecificDjinni=True, djinniArrivesOn='next-round',
+        serviceMax=dict(amount=1, unit='hour', per='day'),
+        ringDiesIfDjinniKilled=True)]
+    item['source'] = source(file, line=line)
+
+    # Evasion: continual — reflex saves for half damage succeed for no damage.
+    item, line = typed('magic:rings:evasion', 'Evasion',
+                       'continually grants the wearer the ability to avoid damage as if '
+                       'she had evasion',
+                       'a successful save results in no damage')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='evasion', continuous=True,
+                                    appliesTo='reflex saves for half damage',
+                                    successfulSave='no damage instead of half',
+                                    id='magic:rings:evasion:evasion')))
+    item['source'] = source(file, line=line)
+
+    # Feather falling: the feather fall equivalence fires itself — no action.
+    item, line = typed('magic:rings:feather-falling', 'Feather Falling',
+                       'acts exactly like a feather fall spell, activated immediately if '
+                       'the wearer falls more than 5 feet')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='feather-fall',
+                                    spellLikeComparableTo='feather-fall',
+                                    trigger='the wearer falls more than 5 feet',
+                                    activation='automatic — no action',
+                                    id='magic:rings:feather-falling:auto')))
+    item['source'] = source(file, line=line)
+
+    # Force shield: a free-action-toggleable wall-of-force heavy shield:
+    # +2 shield AC with no armor check penalty or arcane spell failure.
+    item, line = typed('magic:rings:force-shield', 'Force Shield',
+                       'shield-sized (and shield-shaped) wall of force',
+                       'as if it were a heavy shield (+2 AC)',
+                       'no armor check penalty or arcane spell failure chance')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='shield-ac', amount=2, bonusType='shield',
+                                    toggle=dict(action='free'),
+                                    armorCheckPenalty=0,
+                                    arcaneSpellFailureChance='none',
+                                    form='shield-sized wall of force wielded as a heavy shield',
+                                    id='magic:rings:force-shield:wall')))
+    item['source'] = source(file, line=line)
+
+    # Friend shield (pair): either wearer commands shield other at the mated
+    # wearer with no range limitation; the family baseline supplies the
+    # standard action (the prose states none). A lone ring is useless.
+    item, line = typed('magic:rings:friend-shield-pair', 'Friend Shield',
+                       'always come in pairs',
+                       'cast a shield other spell with the wearer of the mated ring as '
+                       'the recipient',
+                       'no range limitation')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='spell-like', spellId='shield-other',
+                                    activation=dict(action='standard', familyBaseline=True),
+                                    target='the wearer of the mated ring',
+                                    rangeLimit='none between the pair',
+                                    pairOnly=True, mateless='useless',
+                                    id='magic:rings:friend-shield-pair:shield-other')))
+    item['source'] = source(file, line=line)
+
+    # Ram: a charged force blow (1/2/3 charges → 1d6/2d6/3d6, ranged 50 ft,
+    # bull rush at Strength 25 Large with +1/+2 for 2/3 charges) and a door
+    # mode (Strength 25/27/29). The 50-charge pool depletes to nonmagical;
+    # the caller passes the per-use charge cost (chargeCost default 1).
+    item, line = typed('magic:rings:ram', 'Ram',
+                       '1d6 points of damage if 1 charge is expended',
+                       'The ram gains a +1 bonus on the bull rush attempt if 2 charges '
+                       'are expended',
+                       'as if it were a character with Strength 25',
+                       'A newly created ring has 50 charges',
+                       'the ring becomes a nonmagical item', span=10)
+    item['commandWordPowers'] = [
+        ring_power('ram-blow', 'standard',
+                   charge_pool=dict(total=50, depletesToNonmagical=True), charge_cost=1,
+                   rangedAttack=dict(maxRangeFt=50, noPenaltiesForDistance=True,
+                                     damageByChargeCost={'1': '1d6', '2': '2d6', '3': '3d6'},
+                                     bullRush=dict(strengthScore=25, size='Large',
+                                                   bonusByChargeCost={'2': 1, '3': 2},
+                                                   withinFt=30))),
+        ring_power('ram-doors', 'standard',
+                   charge_pool=dict(total=50, depletesToNonmagical=True), charge_cost=1,
+                   doorOpening=dict(strengthScoreByChargeCost={'1': 25, '2': 27, '3': 29}))]
+    item['source'] = source(file, line=line)
+
+    # Regeneration: continual fast healing and limb regrowth as the spell.
+    item, line = typed('magic:rings:regeneration', 'Regeneration',
+                       'heal 1 point of damage per level every hour rather than every day',
+                       '1 point of damage per level every 5 minutes',
+                       'the ring regenerates it as the spell')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='regeneration',
+                                    hpPerLevel=dict(amount=1, per='hour'),
+                                    healSkillAided=False,
+                                    nonlethalPerLevel=dict(amount=1, per='5-minutes'),
+                                    limbRegrowth='as the regenerate spell',
+                                    damageTakenWhileWornOnly=True,
+                                    id='magic:rings:regeneration:continual')))
+    item['source'] = source(file, line=line)
+
+    # Shooting stars: six powers across the two modes. The per-day powers
+    # ride the engine's daily limiter; the per-hour/night/week cadences are
+    # recorded payloads (the caller enforces until a cadence machine lands).
+    item, line = typed('magic:rings:shooting-stars', 'Shooting Stars',
+                       'Dancing lights (once per hour)',
+                       'Light (twice per night)',
+                       'Ball lightning (special, once per night)',
+                       'Shooting stars (special, three per week)',
+                       'Faerie fire (twice per day)',
+                       'Spark shower (special, once per day)',
+                       'take 2d8 points of damage each if not wearing metal armor',
+                       'Those wearing metal armor and/or carrying a metal weapon take '
+                       '4d8 points of damage', span=28)
+    item['commandWordPowers'] = [
+        ring_power('dancing-lights', 'standard', cadence=dict(amount=1, per='hour'),
+                   spellEffect=dict(spellId='dancing-lights')),
+        ring_power('light', 'standard', daily=2, spellEffect=dict(spellId='light')),
+        ring_power('ball-lightning', 'standard', cadence=dict(amount=1, per='night'),
+                   rangedAttack=dict(maxRangeFt=120,
+                                     ballsChoice='1 to 4, wearer’s choice',
+                                     damagePerBall={'4': '1d6', '3': '2d6', '2': '3d6',
+                                                    '1': '4d6'})),
+        ring_power('shooting-stars', 'standard', cadence=dict(amount=3, per='week'),
+                   volley=dict(stars=3, impactDamage=12,
+                               fireSpread=dict(radiusFt=5, damage=24, reflexDc=13))),
+        ring_power('faerie-fire', 'standard', daily=2,
+                   spellEffect=dict(spellId='faerie-fire')),
+        ring_power('spark-shower', 'standard', daily=1,
+                   arc=dict(lengthFt=20, widthFt=10, damageNonmetal='2d8',
+                            damageMetal='4d8'))]
+    item['source'] = source(file, line=line)
+
+    # Sustenance: continual nourishment; 2 hours of sleep serves as 8 after
+    # the week-long attunement, which breaks if the ring comes off.
+    item, line = typed('magic:rings:sustenance', 'Sustenance',
+                       'continually provides its wearer with life-sustaining nourishment',
+                       'needs only sleep 2 hours per day',
+                       'worn for a full week before it begins to work')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='worn', modifier=dict(operation='nourishment', lifeSustaining=True,
+                                    sleepHoursForFullRest=2, fullRestHoursEquivalent=8,
+                                    attunement=dict(days=7, breaksIfRemoved=True),
+                                    id='magic:rings:sustenance:continual')))
+    item['source'] = source(file, line=line)
+
+    # Three wishes: three rubies, each storing one wish; the engine's
+    # uses-ever limiter empties the ring to nonmagical at the third use.
+    item, line = typed('magic:rings:three-wishes', 'Three Wishes',
+                       'set with three rubies',
+                       'Each ruby stores a wish spell',
+                       'that ruby disappears',
+                       'the ring becomes a nonmagical item')
+    item['commandWordPowers'] = [ring_power(
+        'wish', 'standard', uses_ever=3,
+        spellEffect=dict(spellId='wish', rubyVanishesPerUse=True),
+        note='a randomly generated ring holds 1d3 rubies')]
+    item['source'] = source(file, line=line)
+
+    # Wizardry I-IV: the wearer's arcane spells per day for one level double;
+    # bonus spells from high scores or specialization are not doubled.
+    for key, level, guard in (
+            ('magic:rings:wizardry-i', 1, 'A ring of wizardry I doubles 1st-level spells'),
+            ('magic:rings:wizardry-ii', 2, 'a ring of wizardry II doubles 2nd-level spells'),
+            ('magic:rings:wizardry-iii', 3, 'a ring of wizardry III doubles 3rd-level spells'),
+            ('magic:rings:wizardry-iv', 4,
+             'and a ring of wizardry IV doubles 4th-level spells')):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Ring already typed: {key}')
+        line, window = entry('Wizardry')
+        if guard not in window:
+            raise ValueError(f'{key} source changed: missing {guard!r}')
+        item['resolution'] = 'supported-workflow'
+        item['allowedSlotIds'] = list(ring_slots)
+        item['weightLb'] = 0
+        item['source'] = source(file, line=line)
+        item.setdefault('itemGrants', []).append(dict(
+            scope='worn', modifier=dict(operation='spell-slots-doubling',
+                                        arcaneSpellLevelDoubled=level,
+                                        bonusSpellsNotDoubled=True,
+                                        id=key + f':level-{level}')))
+
+    # X-ray vision: on command (family baseline — the prose states no
+    # action type), 20-ft seeing-through with the stone/metal/wood-dirt
+    # penetration table, lead blocking, and the Con-damage exhaustion tax.
+    item, line = typed('magic:rings:x-ray-vision', 'X-Ray Vision',
+                       'see into and through solid matter',
+                       'Vision range is 20 feet',
+                       '1 foot of stone, 1 inch of common metal, or up to 3 feet of '
+                       'wood or dirt',
+                       'a thin sheet of lead blocks the vision',
+                       '1 point of Constitution damage per minute after the first 10 '
+                       'minutes of use in a single day')
+    item['commandWordPowers'] = [ring_power(
+        'x-ray-vision', 'standard',
+        visionRangeFt=20, seesAsNormalLight=True,
+        penetration=dict(stoneFt=1, commonMetalIn=1, woodOrDirtFt=3),
+        leadBlocks=True,
+        exhaustion=dict(constitutionDamage=1, per='minute', graceMinutesPerDay=10))]
+    item['source'] = source(file, line=line)
+
 
 def link_rod_powers(items, lines, source):
     """Type the rod powers the engine vocabulary supports (audit gap 5).
@@ -583,11 +837,17 @@ def link_rod_powers(items, lines, source):
     splendor and alertness carry possessed grants, enemy detection, metal
     and mineral detection, the immovable rod's anchor toggle, the wonder
     table, and thunder-and-lightning's four daily powers ride
-    commandWordPowers payloads with verbatim prose guards. Week-window
-    powers (splendor's palatial tent, the thunder-and-lightning combo) stay
-    unwired pending the recorded week-window decision. The other eleven
-    rods stay reference-only with recorded family needs; UNTYPED-ENTRIES.md
-    remains the adjudication list.
+    commandWordPowers payloads with verbatim prose guards. The 2026-12-06
+    remainder batch types the other eleven on the same transaction: prose-
+    stated actions ride verbatim (the flame rod's standard-action touch, the
+    python's standard throw and full-round revert, rulership's and
+    security's standard activations, flailing's move-action transform and
+    free-action burst, lordly might's standard-action fear); physical
+    manipulations (touches, button pushes, the pointed ray) default to a
+    move action per the 2026-12-06 ruling; charged pools (the flame rod's
+    daily-renewed 10, cancellation's single brittle use) and consumable
+    totals (rulership's 500 minutes) ride item-state depletions. UNTYPED-
+    ENTRIES.md remains the adjudication list.
     """
     file = 'POTIONS RINGS AND RODS.txt'
     text = lines(file)
@@ -778,3 +1038,253 @@ def link_rod_powers(items, lines, source):
                                                                   'rolls of 3 (27-54 points)')),
                             singleSave=dict(reflex=dict(dc=16, mode='half'),
                                             appliesTo='both effects')))]
+
+    # ---- 2026-12-06 remainder batch: the eleven remaining rods ----
+
+    # Absorption: a passive spell-level pool. Absorption itself requires no
+    # action if the rod is in hand; the discharge casts prepared spells
+    # without expending them. The pool cannot recharge past fifty levels.
+    item, line, prose = typed('magic:rods:absorption', 'Absorption',
+                              'Absorption requires no action on the part of the user if '
+                              'the rod is in hand at the time',
+                              'cast any spell she has prepared, without expending the '
+                              'preparation itself',
+                              'absorbs a maximum of fifty spell levels',
+                              'The rod cannot be recharged', span=6)
+    item.setdefault('itemGrants', []).append(dict(
+        scope='possessed', modifier=dict(operation='spell-absorption',
+                                         trigger='a single-target spell or ray directed at '
+                                                 'the possessor or her gear',
+                                         absorbAction='none if the rod is in hand',
+                                         poolMax=50, rechargeable=False,
+                                         discharge='cast a prepared spell without expending '
+                                                   'the preparation, levels <= stored',
+                                         detectsSpellLevelOnAbsorb=True,
+                                         id='magic:rods:absorption:pool')))
+    item['source'] = source(file, line=line)
+
+    # Cancellation: the touch attack is a physical manipulation — move
+    # action per the 2026-12-06 ruling. One use, then the rod is brittle.
+    item, line, prose = typed('magic:rods:cancellation', 'Cancellation',
+                              'for its touch drains an item of all magical properties',
+                              'DC 23 Will save to prevent the rod from draining it',
+                              'contact is made by making a melee touch attack roll',
+                              'the rod itself becomes brittle and cannot be used again',
+                              'Drained items are only restorable by wish or miracle')
+    item['commandWordPowers'] = [power(
+        'drain-item', 'move',
+        target='a magic item touched', will=dict(dc=23, mode='prevents'),
+        holderSaveSubstitution=dict(betterBonus=True, meleeTouchAttack=True),
+        drain='all magical properties', restoration='wish or miracle only',
+        chargePool=dict(total=1, depletesTo='brittle'))]
+    item['source'] = source(file, line=line)
+
+    # Flailing: the rod-to-flail transform is a move action (verbatim); the
+    # 1/day defense burst is a free action with a 10-minute window.
+    item, line, prose = typed('magic:rods:flailing', 'Flailing',
+                              'changing from a normal-seeming rod to a +3 dire flail',
+                              'Transforming it into a weapon or back into a rod is a move '
+                              'action',
+                              'use a free action to cause the rod to grant her a +4 '
+                              'deflection bonus to Armor Class and a +4 resistance bonus '
+                              'on saving throws for 10 minutes', span=6)
+    item['commandWordPowers'] = [
+        power('flail-form', 'move', toggle=True, weaponForm='+3 dire flail (double weapon)',
+              extraAttackOption=dict(allAttacksPenalty=-2, twoWeaponFighting=True)),
+        power('defense-burst', 'free', daily=1, duration=dict(unit='minute', amount=10),
+              bonuses=dict(ac=dict(amount=4, bonusType='deflection'),
+                           saves=dict(amount=4, bonusType='resistance')),
+              note='the rod need not be in weapon form')]
+    item['source'] = source(file, line=line)
+
+    # Flame extinguishing: the uncharged touch on Medium-or-smaller
+    # nonmagical fires is verbatim standard-action; the charged modes ride a
+    # 10-charge pool renewed every day (caller passes the per-use cost).
+    item, line, prose = typed('magic:rods:flame-extinguishing', 'Flame Extinguishing',
+                              'extinguish Medium or smaller nonmagical fires with simply '
+                              'a touch (a standard action)',
+                              'extinguishing the flames expends 2 charges from the rod',
+                              'it deals 6d6 points of damage to the creature',
+                              'has 10 charges when found',
+                              'Spent charges are renewed every day', span=10)
+    item['commandWordPowers'] = [
+        power('touch-extinguish', 'standard',
+              target='Medium or smaller nonmagical fires', chargeCost=0,
+              mode='free of the charge pool'),
+        power('extinguish', 'standard',
+              chargePool=dict(total=10, renewal='daily — up to 10 charges per '
+                                              '24-hour period'),
+              modes={'large-or-larger-nonmagical': dict(cost=1),
+                     'medium-or-smaller-magic': dict(cost=1),
+                     'large-or-larger-magic': dict(cost=2),
+                     'fire-creature': dict(cost=3, meleeTouchAttack=True,
+                                           damage=dict(dice='6d6'))})]
+    item['source'] = source(file, line=line)
+
+    # Lordly might: the three daily spell-like functions (fear verbatim
+    # standard; hold person and the vampiric touch are melee-touch physical
+    # acts, move action per the ruling) plus the button-driven weapon and
+    # tool forms (physical manipulations, move).
+    item, line, prose = typed('magic:rods:lordly-might', 'Lordly Might',
+                              'Hold person upon touch, if the wielder so commands',
+                              'Invoking this power is a standard action',
+                              'Deal 2d4 hit points of damage to an opponent on a '
+                              'successful touch attack',
+                              'the rod can be used as a +2 light mace',
+                              'the rod becomes a +1 flaming longsword',
+                              'the rod becomes a +4 battleaxe',
+                              'a spike that can anchor in granite',
+                              'a Strength modifier of +12',
+                              'indicates magnetic north', span=28)
+    item.setdefault('itemGrants', []).append(dict(
+        scope='wielded', modifier=dict(operation='weapon-form', form='+2 light mace',
+                                       id='magic:rods:lordly-might:mace')))
+    item['commandWordPowers'] = [
+        power('hold-person', 'move', daily=1, comparableTo='hold-person',
+              will=dict(dc=14, mode='negates'), meleeTouchAttack=True,
+              lostIfAttackMisses=True),
+        power('fear', 'standard', daily=1, comparableTo='fear', rangeFt=10,
+              will=dict(dc=16, mode='partial')),
+        power('vampiric-touch', 'move', daily=1, damage=dict(dice='2d4'),
+              cureWielderEqual=True, will=dict(dc=17, mode='half'),
+              meleeTouchAttack=True, chooseBeforeAttacking=True),
+        power('flaming-sword', 'move', toggle=True, button=1,
+              weaponForm='+1 flaming longsword', lengthFt=4),
+        power('battleaxe', 'move', toggle=True, button=2, weaponForm='+4 battleaxe'),
+        power('spear', 'move', toggle=True, button=3,
+              weaponForm='+3 shortspear or +3 longspear',
+              lengthFt=dict(min=6, max=15, handleExtendsTo=12)),
+        power('pole-ladder', 'move', toggle=True, button=4,
+              form='climbing pole/ladder 5 to 50 feet',
+              doorForcing=dict(strengthModifier=12, rangeFt=30)),
+        power('compass', 'move', toggle=True, button=6,
+              sense='magnetic north plus approximate depth or height')]
+    item['source'] = source(file, line=line)
+
+    # Negation: the pointed gray beam is a ranged touch — physical, move
+    # action per the ruling. Three per day; instantaneous effects need a
+    # ready action; artifacts are immune.
+    item, line, prose = typed('magic:rods:negation', 'Negation',
+                              'a pale gray beam shoots forth to touch the target device, '
+                              'attacking as a ray (a ranged touch attack)',
+                              'functions as a greater dispel magic spell, except it only '
+                              'affects magic items',
+                              'the rod wielder needs to have used a ready action',
+                              'the rod can’t negate artifacts',
+                              'can function three times per day')
+    item['commandWordPowers'] = [power(
+        'negate-item', 'move', daily=3,
+        comparableTo='greater-dispel-magic', casterLevel=15, itemsOnly=True,
+        ray=dict(rangedTouchAttack=True, save='none'),
+        instantaneousEffectsNeedReadyAction=True,
+        artifacts='cannot be negated')]
+    item['source'] = source(file, line=line)
+
+    # Python: the throw to the ground and the revert are verbatim standard
+    # and full-round actions; the snake form rides the typed giant constrictor.
+    item, line, prose = typed('magic:rods:python', 'Python',
+                              'It strikes as a +1/+1 quarterstaff',
+                              'If the user throws the rod to the ground (a standard '
+                              'action), it grows to become a giant constrictor snake by '
+                              'the end of the round',
+                              'The serpent returns to rod form (a full-round action)',
+                              'whenever it moves farther than 100 feet from the owner',
+                              'cannot be activated again for three days',
+                              'only functions if the possessor is good')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='wielded', modifier=dict(operation='weapon-form', form='quarterstaff',
+                                       attackBonus='+1/+1',
+                                       id='magic:rods:python:staff')))
+    item['commandWordPowers'] = [
+        power('animate', 'standard', creatureId='snake-giant-constrictor',
+              arrivesOn='by the end of the round', obeysOwner=True,
+              retainsEnhancementBonus=1),
+        power('revert', 'full-round',
+              returnTriggers=['the wielder desires', 'moves farther than 100 feet from '
+                              'the owner'],
+              deathCooldown=dict(days=3))]
+    item['source'] = source(file, line=line)
+
+    # Rulership: verbatim standard activation; the consumable is a 500-total-
+    # minute pool of rule (caller-tracked), crumbling when exhausted.
+    item, line, prose = typed('magic:rods:rulership', 'Rulership',
+                              'command the obedience and fealty of creatures within 120 '
+                              'feet when she activates the device (a standard action)',
+                              'Creatures totaling 300 Hit Dice can be ruled',
+                              'Intelligence scores of 12 or higher are entitled to a DC 16 '
+                              'Will save to negate the effect',
+                              'can be used for 500 total minutes before crumbling to dust',
+                              'This duration need not be continuous')
+    item['commandWordPowers'] = [power(
+        'rulership', 'standard', radiusFt=120, hitDiceMax=300,
+        will=dict(dc=16, mode='negates', intScoreMin=12),
+        obedience='absolute sovereign; contrary commands break the magic',
+        durationPool=dict(totalMinutes=500, nonContinuous=True,
+                          crumblesWhenExhausted=True))]
+    item['source'] = source(file, line=line)
+
+    # Security: verbatim standard activation; the pocket paradise carries
+    # the 200-days/creatures budget, the DC 17 Will for the unwilling, and
+    # the once-per-week reentry rule on the engine's week window.
+    item, line, prose = typed('magic:rods:security', 'Security',
+                              'as many as 199 other creatures can stay in complete safety',
+                              'up to 200 days divided by the number of creatures affected',
+                              'Activating the rod (a standard action)',
+                              'Unwilling creatures get a DC 17 Will save to negate the '
+                              'effect',
+                              'the rod can only be activated once per week', span=34)
+    item['commandWordPowers'] = [power(
+        'enter-paradise', 'standard', weekly=1,
+        capacity=dict(otherCreaturesMax=199, daysPool=200,
+                      dividedByCreatures=True, fractionsRoundedDown=True),
+        paradise=dict(noAging=True, naturalHealingRate=2,
+                      foodAndWater='fresh water and fruits and vegetables in abundance'),
+        transport='the wielder plus every creature touching the rod',
+        unwilling=dict(will=dict(dc=17, mode='negates'), chainContinuesPastSaved=True),
+        returnTrip='instant reappearance at activation locations when it expires or '
+                   'is dispelled',
+        dismissal='the possessor may dismiss it at any time')]
+    item['source'] = source(file, line=line)
+
+    # Viper: the serpent-head transformation is an on-command activation
+    # with no stated action (caller-confirmed per family policy); the 1/day
+    # poison rides the strikes for the 10-minute window.
+    item, line, prose = typed('magic:rods:viper', 'Viper',
+                              'This rod strikes as a +2 heavy mace',
+                              'Once per day, upon command, the head of the rod becomes '
+                              'that of an actual serpent for 10 minutes',
+                              'deals 1d10 points of Constitution damage immediately',
+                              'another 1d10 points of Constitution damage 1 minute later',
+                              'only functions if its possessor is evil')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='wielded', modifier=dict(operation='weapon-form', form='+2 heavy mace',
+                                       id='magic:rods:viper:mace')))
+    item['commandWordPowers'] = [power(
+        'serpent-head', None, daily=1, duration=dict(unit='minute', amount=10),
+        strikes=dict(poison=dict(immediate=dict(dice='1d10', damageType='Constitution',
+                                                fort=dict(dc=14, mode='negates')),
+                                oneMinuteLater=dict(dice='1d10', damageType='Constitution',
+                                                    fort=dict(dc=14, mode='negates')))),
+        evilPossessorOnly=True)]
+    item['source'] = source(file, line=line)
+
+    # Withering: the melee-touch delivery is physical — move action per the
+    # ruling; the mace deals no hit point damage, only the ability damage.
+    item, line, prose = typed('magic:rods:withering', 'Withering',
+                              'acts as a +1 light mace that deals no hit point damage',
+                              'deals 1d4 points of Strength damage and 1d4 points of '
+                              'Constitution damage',
+                              'by making a melee touch attack',
+                              'the damage from that hit is permanent ability drain',
+                              'the defender negates the effect with a DC 17 Fortitude save')
+    item.setdefault('itemGrants', []).append(dict(
+        scope='wielded', modifier=dict(operation='weapon-form', form='+1 light mace',
+                                       dealsNoHitPointDamage=True,
+                                       id='magic:rods:withering:mace')))
+    item['commandWordPowers'] = [power(
+        'withering-touch', 'move',
+        abilityDamage=dict(strength=dict(dice='1d4'), constitution=dict(dice='1d4')),
+        delivery=dict(meleeTouchAttack=True),
+        critical=dict(permanentDrain=True),
+        fort=dict(dc=17, mode='negates'))]
+    item['source'] = source(file, line=line)

@@ -23,12 +23,14 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 134 entries (wondrous 87, rings 23,
-   rods 11, artifacts 13), tracked with canon text in
+   machines. The remaining reference-only item tail is 105 entries (wondrous 85, rings 7,
+   artifacts 13 — the rings and rods families are typed through the 2026-12-06 remainder
+   batch), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the
    crystal ball's scrying sensor, the scabbard of keen
-   edges' cross-item blade relation, and the mount-footwear relation (the two horseshoes items —
-   see decision 6). Spell and feat
+   edges' cross-item blade relation, the spell-storing store/expend machine (the three
+   spell-storing rings plus the vibrant purple ioun prism), and the 6-ft-by-9-ft carpet's
+   capacity row (stays until a source carries it). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
@@ -58,13 +60,20 @@ and the tail dropped to 140 entries.
    draft-barding and body-plan classification is pinned for later, not an invitation to assume
    interchangeability. [Details](#open-creature-and-mounted-action-work).
 
-6. **Mount footwear equipment relation — open design choice.** The horseshoes of speed and
-   horseshoes of a zephyr need a way to affix footwear to a mount: the equipment-slot system is
-   humanoid-shaped (no hooves slot), and both items bind all four shoes to the same animal. The
-   engine could add a mount-footwear slot relation (slots for ridden actors) or keep the affixed
-   record caller-side. Decide before typing them; do not invent the relation. The 2026-12-06
-   flight/glamer typings (wings of flying, hat of disguise) rode the established at-will
-   precedent instead and needed no such relation.
+6. ~~**Mount footwear equipment relation**~~ — **resolved 2026-12-06: a general mount-slot
+   relation.** The ruling went past footwear: the slot catalog gains mount/vehicle slots
+   (`hooves`, `barding`, `saddle`, `bridle`, `harness`, `yoke`, `vehicle`), each claimable only
+   by an actor recorded as a mount in the ledger (the saddlebags precedent generalized). The
+   corpus tack stamps onto it (saddles and saddlebags on `saddle`, the bit & bridle on
+   `bridle`, the yoke on `yoke`, the pulled vehicles on `vehicle`); the `hooves` and `barding`
+   slots exist for the magic footwear and future barding composition. The horseshoes of speed
+   (+30 ft enhancement to the mount's base land speed) and horseshoes of a zephyr (no-touch
+   travel ~4 inches above a roughly horizontal surface, no tracks) type on `hooves` with
+   caller-applied world statistics (mounts are world state). The 2026-12-06 flight/glamer
+   typings (wings of flying, hat of disguise) rode the established at-will precedent and
+   needed no such relation. The same day, the audit question of a +8 bonus on ability checks
+   closed: no such row exists in the source corpus, so the sheet's generic `ability-check` op
+   stays generic with no source row to pin.
 
 ### Flight source detail and resolved interactions
 
@@ -478,8 +487,9 @@ exception or policy change requires a new decision.
   deployment. The whole composition — grants, identification and sharing, the delayed augury, an
   encounter on the clock, the economy, crafting on granted days, a timed power, and the boundary —
   is pinned end to end by `tools/test_session_scenario.py`.
-- **Item system:** The typed-family recipe has consumed the named-item sources: rings (12 of 35),
-  rods (7 of 18), wondrous powers, the summon family (figurines, stone horses, bags of tricks —
+- **Item system:** The typed-family recipe has consumed the named-item sources: rings (28 of 35),
+  rods (18 of 18 — the families closed with the 2026-12-06 remainder batch), wondrous powers,
+  the summon family (figurines, stone horses, bags of tricks —
   the marble elephant alone stays reference for its monthly window), the container family
   (bags of holding, haversack, portable hole, efficient quiver with the bag/hole rupture pair),
   consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
@@ -502,7 +512,18 @@ exception or policy change requires a new decision.
   absorption with the burn-out clock, immunity with the web-movement exception, language grants,
   trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
   arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
-  132 entries stay reference-only with recorded
+  The 2026-12-06 ring/rod remainder batch closed both families: sixteen more rings on the
+  family baseline (payload grants for the counterspell store, evasion, auto-feather-fall,
+  force shield, pair shield-other, regeneration, sustenance, and wizardry slot doubling;
+  command rows for djinni calling, the ram's charged blow and door mode, the six
+  shooting-stars powers, three wishes on the uses-ever limiter, and x-ray vision), and the
+  last eleven rods with prose-stated actions riding verbatim while physical manipulations
+  (touches, button pushes, the pointed ray) default to a move action per the ruling; charged
+  pools (the flame rod's daily-renewed 10, cancellation's one brittle use) and consumables
+  (three wishes' rubies, rulership's 500-minute pool) deplete item state. The four
+  elemental-command compositions and the spell-storing rings stay reference on their
+  recorded machine needs.
+  105 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4259,4 +4280,55 @@ the mount-footwear relation (new decision 6: add a mount slot relation or keep t
 record caller-side — decide before typing) and the 6-ft-by-9-ft carpet keeps its stay awaiting
 a source that carries the capacity row. Pinned by the timed-power tests: the cap refusals, the
 catalog expiry, and the sheet consumption (the fly spell's aerial mode; the appearance-glamer
-effect). UNTYPED-ENTRIES.md regenerated: 136 → 134 (wondrous 89 → 87). Suite 2020 OK.
+effect). UNTYPED-ENTRIES.md regenerated: 136 → 134 (wondrous 89 → 87). Suite 2022 OK.
+
+## Mount-slot relation resolved; horseshoes type; +8 question closed (2026-12-06)
+
+Decision 6 resolved as a general mount-slot relation, per the ruling ("add a hooves slot, but
+don't stop there — why not barding, bridle, yoke, saddle, harness, vehicle?"):
+`equipmentSlots.mountSlotIds` = hooves, barding, saddle, bridle, harness, yoke, vehicle; each
+is claimable only by an actor recorded as a mount in the ledger (`mountCreatureIdByInstanceId`
+— the saddlebags precedent generalized, same error shape). The corpus tack stamps onto the
+relation: saddles and saddlebags on `saddle` (saddlebags keeps its dedicated check), the bit &
+bridle on `bridle`, the yoke on `yoke`, the fourteen pulled vehicles on `vehicle`. The
+horseshoes of speed and horseshoes of a zephyr type on `hooves` with `mountWearerProfile`
+facts (the +30 ft enhancement; the 4-inch no-touch travel) applied by the caller to the
+mount's world statistics — mounts are world state and no mount sheet consumes numbers. The
+audit's "+8 bonus on ability checks" question closed: no such row exists in the source
+corpus, so the sheet's generic `ability-check` op stays generic (recorded on decision 6).
+Pinned by the mount-footwear tests (15 in the powers suite): the hooves wear gate both ways,
+the tack/vehicle stamps, and the profile facts. UNTYPED-ENTRIES.md regenerated:
+134 → 132 (wondrous 87 → 85). Suite 2022 OK.
+
+## Ring/rod remainder: both families close (2026-12-06)
+
+The largest-batch-first ruling types the last sixteen command rings and the last eleven rods in
+one slice; rings ride the family baseline (a standard-action command word that does not
+provoke, stated in POTIONS RINGS AND RODS.txt's activation paragraph), and rods keep the
+per-item prose policy with the day's ruling: activations whose prose states an action ride it
+verbatim, and physical manipulations — touch deliveries, button pushes, the pointed gray ray —
+default to a move action. Rings: payload grants (counterspell store 1st-6th with the no-action
+auto-counter, continual evasion, the auto-firing feather fall, the free-toggle +2 shield AC
+wall of force, the pair shield-other with no range limit, regeneration 1/level/hour plus limb
+regrowth, nourishment with the 2-hour sleep and week attunement, wizardry I-IV's per-level
+slot doubling with bonus spells excluded); command rows (djinni calling's standard rub with
+next-round arrival and the 1 hour/day service cap, the ram's charged blow 1d6/2d6/3d6 with the
+Strength 25 Large bull rush and the Strength 25/27/29 door mode on the 50-charge pool that
+depletes to nonmagical, the six shooting-stars powers across the two modes with the per-day
+limiter on light/faerie fire/spark shower and the recorded hour/night/week cadences, three
+wishes' three rubies on the uses-ever limiter that empties the ring, x-ray vision's 20-ft
+penetration table with the lead block and the Con-damage exhaustion tax). Rods: absorption's
+passive 50-level pool, cancellation's move-action touch with its single brittle use,
+flailing's verbatim move transform and 1/day free defense burst, flame extinguishing's
+verbatim standard touch plus the daily-renewed 10-charge pool, lordly might's three daily
+spell-likes (fear verbatim standard, hold person and the vampiric touch on move) and its five
+button forms on move, negation's move-action ray with the items-only greater dispel at CL 15th
+three per day, the python's verbatim standard throw and full-round revert onto the typed giant
+constrictor, rulership's verbatim standard activation with its 300-HD cap and 500-total-minute
+pool, security's verbatim standard activation with the 200-days/creatures budget on the
+once-per-week window, viper's caller-confirmed 1/day serpent head (no action stated — the
+family's caller-confirmation stands), and withering's move-action ability-damage touch.
+Pinned by `tools/test_ring_rod_remainder.py` (19 tests) plus the family count pins. The
+elemental-command compositions and the spell-storing rings stay reference on their machine
+needs. UNTYPED-ENTRIES.md regenerated: 132 → 105 (wondrous 87 → 85, rings 23 → 7,
+rods 11 → 0). Suite 2044 OK.
