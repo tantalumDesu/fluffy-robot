@@ -184,19 +184,39 @@ magical items list proceeds on the typed-family recipe, with the reference-only 
 [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). The whole composition — ledger custody and the clock,
 crafting on granted days, activation transactions, the player boundary — is pinned end to end by
 `tools/test_session_scenario.py`.
-7. **Intelligent items and artifacts** — **rules and catalogue landed 2026-12-05; machines per
-   item.** `inventory.intelligentItemRules` transcribes the user-supplied INTELLIGENT &
-   ARTIFACTS source (deliberately not committed; the owner supplies it — `.gitignore` records
-   this): the alignment/capabilities/lesser/greater/purpose/dedicated d% tables parse from the
-   file at bake time, the prose rules are verbatim-guarded, and the machine
+7. **Intelligent items and artifacts** — **rules, catalogue, and machines landed 2026-12-05.**
+   `inventory.intelligentItemRules` transcribes the user-supplied INTELLIGENT & ARTIFACTS
+   source (deliberately not committed; the owner supplies it — `.gitignore` records this): the
+   alignment/capabilities/lesser/greater/purpose/dedicated d% tables parse from the file at
+   bake time, the prose rules are verbatim-guarded, and the machine
    (`tools/intelligent_items.py`) scores ego from the parsed point table, resolves generation
-   rolls with count and duplicate-power checks, and carries the misalignment pickup levels
-   (1/2/3 by ego band, exact or starred-portion correspondence) and the dominance check
-   (Will DC = ego). `inventory.artifactsById` holds the fifteen artifacts; thirteen mint as
-   `artifact:*` items (reference-only profiles), while the sphere of annihilation and the
-   talisman of the sphere cross-reference their existing machines. Remaining machine work,
-   per artifact: the deck of many things (announce/draw/replacement state machine), staff of
-   the magi (charge economy + retributive strike), hammer of thunderbolts (belt/gauntlet
-   stacking), the book of infinite spells (page turning), the talismans' crack attacks, the
-   orbs' dominate/bestowal grants, and the intelligent-item dominance consequences (the
-   demands and harsher measures list stay prose — receipts name the facts).
+   rolls with count and duplicate-power checks, carries the misalignment pickup levels
+   (1/2/3 by ego band, exact or starred-portion correspondence), the dominance check
+   (Will DC = ego), and `dominance_consequences` (the dominant item's demanded concessions
+   and harsher measures parse from the prose bullet lists; the dedicated power's refusal
+   survives owner dominance; the 60-foot rivalry and never-silenced clauses ride the receipt).
+   `inventory.artifactsById` holds the fifteen artifacts; thirteen mint as `artifact:*` items,
+   while the sphere of annihilation and the talisman of the sphere cross-reference their
+   existing machines. `tools/artifact_machines.py` runs the per-artifact machines, all
+   pinned by `tools/test_artifact_machines.py`: the deck of many things (announce-before-draw,
+   the 1-hour draw window, replacement with fool/jester discard, the jester's elected two
+   extra draws, the fool's mandatory redraw, forced flip-outs, per-card structured facts
+   guarded against the verbatim effect text), the staff of the magi (0/1/2-charge power
+   activation with insufficient-charge refusal, spell-level absorption that never tells the
+   wielder the count and explodes past the 50-charge limit, the purposeful retributive strike
+   with its 8/6/4 damage bands, DC 17 Reflex half, and the d% plane-travel-or-destroyed
+   breaker), the hammer of thunderbolts (full effect gated on the equipped belt of giant
+   Strength + gauntlets of ogre power + known identity, the Fort 20 giant-death strike whose
+   damage applies regardless, the hurled thunderclap at Fort 15 within 90 feet), the book of
+   infinite spells (caller-inscribed page natures, the 1-or-4 casts-per-day caps by class-list
+   membership, the condition-keyed page-turn chances, the vanish when the last page turns),
+   the talismans of pure good / ultimate evil (the solid-ground gate, the purity rule that
+   grants the DC 19 Reflex save only when the wielder is impure, the 6-charge drain, the
+   6d6/8d6 touch damage by alignment kind), the talisman of reluctant wishes (the DC 15
+   Charisma touch with the natural-20 binding, the failed check's 5d6 discard, wishes drawing
+   down the owed count, expiry leaving the 10,000 gp diamond), and the orbs of dragonkind
+   (variety attunement, the keyed 500-foot dominate at Will 25 with SR useless, the 3/day
+   breath weapon, the once-per-round 10th-level individual powers, the gold Orb's once-per-day
+   borrowed powers and the Will 23 possessor domination). Shadowstaff and moaning-diamond
+   summons stay caller-adjudicated creatures; the shield's paladin spellcasting stays a
+   reference profile (no typed slot-grant vocabulary).

@@ -4104,3 +4104,42 @@ evil-or-chaotic wielders). Thirteen mint as `artifact:*` reference-only items; t
 of annihilation and the talisman of the sphere point at their existing machines
 (supported-workflow). UNTYPED-ENTRIES.md grows an Artifacts section — 142 reference-only
 entries become 155. tools/test_intelligent_items.py + tools/test_artifacts.py 30 tests.
+
+## Artifact machines (2026-12-05)
+
+`tools/artifact_machines.py` turns the artifact profiles into transactions, pinned by
+`tools/test_artifact_machines.py` (16 tests). The deck of many things announces before it
+draws, keeps draws within 1 hour of each other, replaces every drawn card except the
+discarded fool and jester, elects two more draws on the jester, marks the fool's redraw
+mandatory, and flips the announced-but-undrawn cards out on their own when the draw is
+refused; every draw's receipt carries the card's verbatim effect text plus structured facts
+(each guarded against that text — the fool's 10,000 XP, the moon's 1d4 wishes bounded by
+minutes equal to the number received, the skull's no-revival clause). The staff of the magi
+activates its 6/10/3 listed powers at their 0/1/2-charge costs (insufficient charges
+refuse), absorbs spell levels into charges without ever telling the wielder the count, and
+explodes as a retributive strike past the 50-charge limit; the purposeful retributive
+strike releases all charges in the 30-foot spread (8/6/4 times the charges by distance
+band, DC 17 Reflex half) and sends the breaker to another plane on 01–50 or destroys her
+on 51–100. The hammer of thunderbolts gates its full effect (+5 total, stacking belt and
+gauntlet bonuses, the Fort 20 giant-death strike whose damage applies regardless) on the
+equipped belt of giant Strength, gauntlets of ogre power, and known identity; the hurled
+thunderclap stuns within 90 feet at Fortitude 15. The book of infinite spells takes the
+caller's rolled page natures, caps casts at one per day (four on the class spell list),
+turns pages by the condition-keyed chances (10/20/25/30), and vanishes when the last page
+turns. The talismans of pure good and ultimate evil open their flaming crack only at the
+opposed divine spellcaster standing on solid ground — the DC 19 Reflex save appears only
+when the wielder is impure — and drain the six charges; the touch damage maps alignment
+kinds to 6d6/8d6 and leaves all others unaffected. The talisman of reluctant wishes binds
+on the DC 15 Charisma touch: a failed check makes it act as the loadstone with the 5d6
+harmful discard, success keeps it 5d6 hours or until a wish, a natural 20 binds it for as
+many months as the wielder has Charisma points with one wish per six points and the 20-foot
+trap warning; expiry or the success-band wish leaves the 10,000 gp diamond. The orbs of
+dragonkind attune to one of the ten keyed varieties, dominate only those dragons within
+500 feet (Will 25, SR useless, dragonkind's eternal enmity), spend the 3/day breath weapon,
+invoke the once-per-round 10th-level individual powers verbatim, and the gold Orb borrows
+another Orb's power once per day and dominates other possessors within 1 mile at Will 23.
+The dominance consequences machine (`intelligent_items.dominance_consequences`) parses the
+demanded concessions and harsher measures from the prose bullet lists — a dominant item
+names them; even a dominant owner faces the dedicated power's refusal; the rivalry facts
+ride every receipt. Shadowstaff and moaning-diamond summons stay caller-adjudicated
+creatures; the shield's paladin spellcasting stays a reference profile.

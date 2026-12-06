@@ -1390,3 +1390,15 @@ tools/artifacts.py: artifactsById with all 15 artifacts — 13 minted artifact:*
 machines. tools/test_intelligent_items.py 13 tests, tools/test_artifacts.py 17 tests.
 Suite 1966 OK. UNTYPED 142 -> 155 (new Artifacts (13) section). Untyped --check 0.
 Bake --check 0.
+## Artifact machines (2026-12-05)
+
+tools/artifact_machines.py: deck draw economy (announce/window/replacement/forced flips,
+per-card guarded facts), staff charge economy (activation, absorption that explodes past
+50, retributive strike bands + d% breaker), hammer full-effect gates + giant death +
+thunderclap, book of infinite spells paging (daily caps, condition chances, vanish),
+talisman crack pair (solid-ground/purity/charge gates + touch damage), reluctant-wishes
+touch outcomes (fail/success/natural 20, discard/wish/expire), orbs (attunement, keyed
+dominate, 3/day breath, once-per-round powers, gold borrow + possessor dominate).
+intelligent_items.dominance_consequences parses the demands/harsher-measures bullet lists.
+tools/test_artifact_machines.py 16 tests. Suite 1982 OK. All --checks 0.
+Per-artifact machine work from the audit's §7 list: complete.

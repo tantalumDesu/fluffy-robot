@@ -241,6 +241,14 @@ def catalog(lines, source):
            'most intelligent items try their best to mislead or distract their host')
     undaunted = line_of('Items with personalities are never totally controlled or silenced')
     verify(undaunted, 'They may be powerless to force their demands but remain undaunted')
+    # Both anchors tail paragraphs, not their own lines.
+    demands = _bullet_run(text, next(i for i, line in enumerate(text, 1)
+                                     if 'demands concessions such as any of the following.'
+                                     in line))
+    harsher = _bullet_run(text, next(i for i, line in enumerate(text, 1)
+                                     if 'the item can resort to even harsher measures' in line))
+    if len(demands) != 7 or len(harsher) != 5:
+        raise ValueError(f'{FILE} changed: dominance bullet lists {len(demands)}/{len(harsher)}')
 
     return dict(
         id='intelligent-item-rules',
@@ -291,10 +299,28 @@ def catalog(lines, source):
                        lasts='one day or until a critical situation',
                        ego20OrHigherAlwaysConsidersItselfSuperior=True,
                        source=anchor(dominance, None)),
+        dominanceConsequences=dict(demands=[dict(text=line) for line in demands],
+                                   harsherMeasures=[dict(text=line) for line in harsher],
+                                   source=anchor(dominance, None)),
         rivalry=dict(awareOfOtherIntelligentItemsWithinFt=60, rivalsEvenSameAlignment=True,
                      neverTotallyControlledOrSilenced=True,
                      source=anchor(rivalry, None)),
     )
+
+
+def _bullet_run(text, intro_line):
+    """The 4-space-indented bullet lines that follow an intro sentence.
+
+    The source separates the bullets with blank lines; the run ends at the
+    next non-blank, non-indented paragraph.
+    """
+    bullets = []
+    for line in text[intro_line:]:
+        if line.startswith('    '):
+            bullets.append(line.strip())
+        elif bullets and line.strip():
+            break
+    return bullets
 
 
 def _rules(core):
@@ -389,6 +415,27 @@ def dominance_check(core, *, item_ego, will_save_total):
                 dominant='possessor' if will_save_total >= item_ego else 'item',
                 lasts='one day or until a critical situation',
                 ego20OrHigherAlwaysConsidersItselfSuperior=item_ego >= 20)
+
+
+def dominance_consequences(core, *, item_ego, will_save_total):
+    """The dominance contest plus the prose consequences each side faces.
+
+    A dominant item names its demanded concessions and, in extreme
+    circumstances, its harsher measures; even a dominant possessor faces the
+    dedicated power's refusal. Items are rivals within 60 feet and are never
+    totally controlled or silenced.
+    """
+    rules = _rules(core)
+    receipt = dominance_check(core, item_ego=item_ego, will_save_total=will_save_total)
+    receipt['itemDominant'] = receipt.pop('dominant') == 'item'
+    receipt['demandsIfItemDominant'] = [entry['text'] for entry in
+                                        rules['dominanceConsequences']['demands']]
+    receipt['harsherMeasuresIfItemDominant'] = [entry['text'] for entry in
+                                                rules['dominanceConsequences']['harsherMeasures']]
+    receipt['dedicatedPowerRefusalEvenWhenOwnerDominant'] = \
+        rules['dedicatedPowers']['canRefuseEvenWhenOwnerDominant']
+    receipt['rivalry'] = dict(rules['rivalry'])
+    return receipt
 
 
 def resolve_generation(core, *, alignment_roll=None, capabilities_roll=None,

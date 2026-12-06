@@ -303506,6 +303506,52 @@
           "line": 171
         }
       },
+      "dominanceConsequences": {
+        "demands": [
+          {
+            "text": "Removal of associates or items whose alignment or personality is distasteful to the item."
+          },
+          {
+            "text": "The character divesting herself of all other magic items or items of a certain type."
+          },
+          {
+            "text": "Obedience from the character so the item can direct where they go for its own purposes."
+          },
+          {
+            "text": "Immediate seeking out and slaying of creatures hateful to the item."
+          },
+          {
+            "text": "Magical protections and devices to protect the item from molestation when it is not in use."
+          },
+          {
+            "text": "That the character carry the item with her on all occasions."
+          },
+          {
+            "text": "That the character relinquish the item in favor of a more suitable possessor due to alignment differences or conduct."
+          }
+        ],
+        "harsherMeasures": [
+          {
+            "text": "Force its possessor into combat."
+          },
+          {
+            "text": "Refuse to strike opponents."
+          },
+          {
+            "text": "Strike at its wielder or her associates."
+          },
+          {
+            "text": "Force its possessor to surrender to an opponent."
+          },
+          {
+            "text": "Cause itself to drop from the character’s grasp."
+          }
+        ],
+        "source": {
+          "file": "INTELLIGENT & ARTIFACTS.txt",
+          "line": 171
+        }
+      },
       "rivalry": {
         "awareOfOtherIntelligentItemsWithinFt": 60,
         "rivalsEvenSameAlignment": true,
@@ -475598,6 +475644,12 @@
         "kind": "reference",
         "corePath": "/inventory/intelligentItemRules/dominance",
         "sourcePath": "/inventory/intelligentItemRules/dominance/source"
+      },
+      "inventory.intelligentItemRules/dominanceConsequences": {
+        "title": "Dominance consequences",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/dominanceConsequences",
+        "sourcePath": "/inventory/intelligentItemRules/dominanceConsequences/source"
       },
       "inventory.intelligentItemRules/rivalry": {
         "title": "Rivalry",
