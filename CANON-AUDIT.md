@@ -24,7 +24,9 @@ The reference-only reduction resumed with the elemental commanding vessels (bowl
 censer, stone — the vessel machine on the summon machinery's registry) and its consumable
 slice (the five dusts, the salve of slipperiness, and the stone salve on the owner's
 item-as-unit ruling; the robe of bones on the registered undead registry; the chime of
-interruption's strike machine), dropping the tail to 79 entries (wondrous 66, artifacts 13).
+interruption's strike machine), then its instrument slice (sixteen sounded and played items
+on the command-word machine's pools), dropping the tail to 63 entries (wondrous 50,
+artifacts 13).
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -37,10 +39,12 @@ interruption's strike machine), dropping the tail to 79 entries (wondrous 66, ar
    mount-slot relation, the spell-storing store/expend machine, the scabbard's cross-item
    blade relation, the crystal-ball scrying machine, and the four elemental-command rings
    closing the rings family; the five-stage all-machines integration pass (stages 1–5
-   landed 2026-12-06); and the reduction's first two slices — the elemental commanding
-   vessels and the consumable slice (the powders and salves on the item-as-unit ruling,
-   the robe of bones on the registered undead registry, the chime of interruption). The
-   remaining reference-only item tail is 79 entries (wondrous 66,
+   landed 2026-12-06); and the reduction's first three slices — the elemental commanding
+   vessels, the consumable slice (the powders and salves on the item-as-unit ruling,
+   the robe of bones on the registered undead registry, the chime of interruption), and
+   the instrument slice (the horns, pipes, drums, harp, gems, eversmoking bottle, and
+   robe of scintillating colors on the command-word machine's pools). The
+   remaining reference-only item tail is 63 entries (wondrous 50,
    artifacts 13 — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —

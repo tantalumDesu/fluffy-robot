@@ -126,9 +126,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # five crystal balls (the scrying sensor machine), the four
         # elemental commanding vessels (the vessel machine), and the
         # consumable slice (the five dusts, the salve of slipperiness, the
-        # stone salve, the robe of bones, the chime of interruption).
-        self.assertEqual(len(reference), 66)
-        self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
+        # stone salve, the robe of bones, the chime of interruption), and
+        # the instrument slice (the horns, pipes, drums, harp, gems,
+        # eversmoking bottle, robe of scintillating colors).
+        self.assertEqual(len(reference), 50)
+        self.assertGreater(len(reference), 45, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':

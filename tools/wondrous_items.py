@@ -1805,6 +1805,390 @@ def link_wondrous_consumables(items, lines, source):
     chime['resolution'] = 'supported-workflow'
 
 
+def link_wondrous_instruments(items, lines, source):
+    """Type the sounded and played instruments on the command-word machine.
+
+    Typed: the two horns of blasting (the cone, the deafening, the
+    crystalline overkill, the cumulative 20% explosion), the horn of fog,
+    the horn of goodness/evil (the owner's alignment picks the circle;
+    once per day), the horn of the tritons (three functions; once per day,
+    three for a triton), the horn of Valhalla (four varieties on the d%
+    table, the once-every-seven-days window, the prerequisite consequence,
+    the summoned barbarians' construct nature and hour limit), the drums of
+    panic, the harp of charming, the gem of brightness (three command
+    words; the free light, the 1-charge ray, the 5-charge flare on the
+    50-charge pool), the gem of seeing (30 rounds per day), the four pipes
+    (haunting, pain, sewers, sounding), the eversmoking bottle (unstopper
+    and reseal), and the robe of scintillating colors (10 rounds per day).
+    Perform checks, the world effects (the fog, the summons, the sounds),
+    and the explosion rolls stay caller-side; the payload records the prose
+    facts the caller adjudicates from. Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def powers(item, line, *power_list):
+        item['commandWordPowers'] = list(power_list)
+        item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:horn-of-blasting', 'Horn of Blasting',
+                       'deals 5d6 points of sonic damage to creatures within a '
+                       '40-foot cone',
+                       'deafened for 2d6 rounds',
+                       'a DC 16 Fortitude save reduces the damage by half and negates '
+                       'the deafening',
+                       'Crystalline objects and creatures take 7d6 points of sonic '
+                       'damage',
+                       '(Will DC 16 negates)',
+                       '20% cumulative chance with each extra use',
+                       'explodes and deals 10d6 points of damage to the person '
+                       'sounding it',
+                       span=8)
+    powers(item, line, dict(
+        id='sonic-blast', action=None, activation='command word',
+        payload=dict(sonicDamage='5d6', coneFt=40,
+                     deafened=dict(text='deafened for 2d6 rounds'),
+                     save=dict(kind='Fortitude', dc=16,
+                               mode='reduces the damage by half and negates the '
+                                    'deafening'),
+                     crystalline=dict(damage='7d6', noSaveUnlessHeldWornOrCarried=True,
+                                      save=dict(kind='Will', dc=16, mode='negates')),
+                     cumulativeExplosion=dict(chancePct=20, perExtraUsePerDay=True,
+                                              damageToSounding='10d6'))))
+
+    item, line = typed('magic:wondrous:horn-of-blasting-greater',
+                       'Horn of Blasting, Greater',
+                       'deals 10d6 points of sonic damage',
+                       'stuns creatures for 1 round',
+                       'deafens them for 4d6 rounds',
+                       'a DC 19 Fortitude reduces the damage by half and negates the '
+                       'stunning and deafening',
+                       'Crystalline objects take 16d6 points of sonic damage',
+                       '20% cumulative chance of exploding')
+    powers(item, line, dict(
+        id='sonic-blast', action=None, activation='command word',
+        payload=dict(sonicDamage='10d6',
+                     stunned=dict(text='stuns creatures for 1 round'),
+                     deafened=dict(text='deafens them for 4d6 rounds'),
+                     save=dict(kind='Fortitude', dc=19,
+                               mode='reduces the damage by half and negates the '
+                                    'stunning and deafening'),
+                     crystalline=dict(damage='16d6', noSaveUnlessHeldWornOrCarried=True,
+                                      save=dict(kind='Will', dc=16, mode='negates')),
+                     cumulativeExplosion=dict(chancePct=20, perExtraUsePerDay=True))))
+
+    item, line = typed('magic:wondrous:horn-of-fog', 'Horn of Fog',
+                       'thick cloud of heavy fog similar to that of an obscuring '
+                       'mist spell',
+                       'The fog covers a 10-foot square next to the horn blower each '
+                       'round that the user continues to blow the horn',
+                       'fog clouds travel 10 feet each round in a straight line',
+                       'The fog dissipates after 3 minutes',
+                       'disperses the fog in 4 rounds',
+                       'disperses the fog in 1 round')
+    powers(item, line, dict(
+        id='blow-fog', action=None, activation='command word',
+        payload=dict(asSpell='obscuring-mist',
+                     coverage=dict(text='covers a 10-foot square next to the horn '
+                                        'blower each round that the user continues '
+                                        'to blow the horn', squareFt=10),
+                     travelFtPerRound=10, straightLine=True,
+                     dissipatesAfter=dict(unit='minute', amount=3),
+                     windDispersal=dict(moderate=dict(mph='11+', rounds=4),
+                                        strong=dict(mph='21+', rounds=1)),
+                     worldResolution='caller-side fog clouds')))
+
+    item, line = typed('magic:wondrous:horn-of-goodness-evil', 'Horn of Goodness/Evil',
+                       'produces either a good or an evil effect depending on the '
+                       'owner’s alignment',
+                       'the horn has no power whatsoever',
+                       'blowing the horn has the effect of a magic circle against evil',
+                       'blowing the horn has the effect of a magic circle against good',
+                       'this ward lasts for 1 hour',
+                       'The horn can be blown once per day')
+    powers(item, line, dict(
+        id='blow-ward', action=None, activation='command word', dailyLimit=1,
+        payload=dict(alignmentDependent=True,
+                     good='magic circle against evil',
+                     evil='magic circle against good',
+                     neutral='the horn has no power whatsoever',
+                     duration=dict(unit='hour', amount=1),
+                     callerConfirms='the owner’s alignment, which picks the circle')))
+
+    item, line = typed('magic:wondrous:horn-of-the-tritons', 'Horn of the Tritons',
+                       'can be blown once per day except by a triton which can sound '
+                       'it three times per day',
+                       'Calm rough waters in a 1-mile radius',
+                       'dispels a summoned water elemental if it fails a DC 16 Will '
+                       'save',
+                       '5d4 Large sharks', '5d6 Medium sharks', '1d10 sea lions',
+                       'The creatures are friendly and obey',
+                       'panicked as if they had been targeted by a fear spell',
+                       'Will DC 16 partial',
+                       'shaken for 3d6 rounds',
+                       'heard by all tritons within a 3-mile radius',
+                       span=12)
+    powers(item, line, dict(
+        id='blow', action=None, activation='command word',
+        payload=dict(baseDailyLimit=1, tritonDailyLimit=3,
+                     functionsById={
+                         'calm-waters': dict(
+                             text='Calm rough waters in a 1-mile radius',
+                             dispelsSummonedWaterElemental=dict(
+                                 save=dict(kind='Will', dc=16))),
+                         'attract-sharks': dict(
+                             d100=[dict(min=1, max=30, outcome='5d4 Large sharks'),
+                                   dict(min=31, max=80, outcome='5d6 Medium sharks'),
+                                   dict(min=81, max=100, outcome='1d10 sea lions')],
+                             friendly=True,
+                             requires='a body of water in which such creatures dwell',
+                             summonResolution='caller-side friendly creatures'),
+                         'panic-aquatic': dict(
+                             intelligenceLimit='1 or 2', rangeFt=500, asSpell='fear',
+                             save=dict(kind='Will', dc=16, mode='partial'),
+                             savedEffect='shaken for 3d6 rounds')},
+                     audibleByTritons=dict(radiusMiles=3))))
+
+    item, line = typed('magic:wondrous:horn-of-valhalla', 'Horn of Valhalla',
+                       'comes in four varieties',
+                       'the horn summons a number of human barbarians to fight for '
+                       'the character who summoned them',
+                       'Each horn can be blown just once every seven days',
+                       'Any character who uses a horn of Valhalla but doesn’t have '
+                       'the prerequisite is attacked by the barbarians she herself '
+                       'summoned',
+                       '01–40\tSilver\t2d4+2, 2nd level\tNone',
+                       '41–75\tBrass\t2d4+1, 3rd level\tSpellcaster level 1st',
+                       '76–90\tBronze\t2d4, 4th level\tProficiency with all martial '
+                       'weapons or bardic music ability',
+                       '91–100\tIron\t1d4+1, 5th level\tProficiency with all martial '
+                       'weapons or bardic music ability',
+                       'Summoned barbarians are constructs, not actual people',
+                       'until they or their opponents are slain or until 1 hour has '
+                       'elapsed, whichever comes first',
+                       span=14)
+    powers(item, line, dict(
+        id='summon-barbarians', action=None, activation='command word',
+        payload=dict(weeklyWindowDays=7,
+                     varietiesById={
+                         'silver': dict(d100='01–40', barbarians='2d4+2, 2nd level',
+                                        prerequisite='None'),
+                         'brass': dict(d100='41–75', barbarians='2d4+1, 3rd level',
+                                       prerequisite='Spellcaster level 1st'),
+                         'bronze': dict(d100='76–90', barbarians='2d4, 4th level',
+                                        prerequisite='Proficiency with all martial '
+                                                     'weapons or bardic music ability'),
+                         'iron': dict(d100='91–100', barbarians='1d4+1, 5th level',
+                                      prerequisite='Proficiency with all martial '
+                                                   'weapons or bardic music ability')},
+                     unqualified='attacked by the barbarians she herself summoned',
+                     constructs=True,
+                     startingEquipment='the starting equipment for barbarians',
+                     serviceLimit='until they or their opponents are slain or until '
+                                  '1 hour has elapsed, whichever comes first',
+                     summonResolution='caller-side — the human barbarian stat blocks '
+                                      'are not registered creatures',
+                     callerConfirms='the horn’s variety and the user’s prerequisite')))
+
+    item, line = typed('magic:wondrous:drums-of-panic', 'Drums of Panic',
+                       'They come in pairs',
+                       'If both of the pair are sounded',
+                       'all creatures within 120 feet',
+                       'those within a 20-foot-radius safe zone around the drums',
+                       'affected as by a fear spell',
+                       'Will DC 16 partial',
+                       'Drums of panic can be used once per day')
+    powers(item, line, dict(
+        id='sound-drums', action=None, activation='command word', dailyLimit=1,
+        payload=dict(asSpell='fear', radiusFt=120, safeZoneRadiusFt=20,
+                     requiresBothOfPair=True,
+                     save=dict(kind='Will', dc=16, mode='partial'))))
+
+    item, line = typed('magic:wondrous:harp-of-charming', 'Harp of Charming',
+                       'work one suggestion (as the spell, Will DC 14 negates) into '
+                       'the music for each 10 minutes of playing',
+                       'succeed on a DC 14 Perform (string instruments) check',
+                       'If the check fails, the audience cannot be affected by any '
+                       'further performances from the harpist for 24 hours')
+    powers(item, line, dict(
+        id='play', action=None, activation='command word',
+        payload=dict(asSpell='suggestion',
+                     save=dict(kind='Will', dc=14, mode='negates'),
+                     per=dict(unit='minute', amount=10),
+                     performCheck=dict(skill='Perform (string instruments)', dc=14),
+                     failureConsequence='the audience cannot be affected by any '
+                                        'further performances from the harpist for '
+                                        '24 hours')))
+
+    item, line = typed('magic:wondrous:gem-of-brightness', 'Gem of Brightness',
+                       'One command word causes the gem to shed light as a hooded '
+                       'lantern. This use of the gem does not expend any charges',
+                       'send out a bright ray 1 foot in diameter and 50 feet long',
+                       'strikes as a ranged touch attack',
+                       'blinded for 1d4 rounds unless it makes a DC 14 Fortitude save',
+                       'This use of the gem expends 1 charge',
+                       'flare in a blinding flash of light that fills a 30-foot cone',
+                       'DC 14 Fortitude save or be blinded for 1d4 rounds',
+                       'This use expends 5 charges',
+                       'A newly created gem of brightness has 50 charges',
+                       'the gem becomes nonmagical',
+                       span=10)
+    powers(item, line,
+           dict(id='hooded-lantern-light', action=None, activation='command word',
+                payload=dict(light='as a hooded lantern', chargesExpended=0)),
+           dict(id='blinding-ray', action=None, activation='command word',
+                chargePool=dict(total=50, depletesToNonmagical=True), chargeCost=1,
+                payload=dict(ray=dict(diameterFt=1, lengthFt=50),
+                             strikesAs='a ranged touch attack',
+                             blinded=dict(rounds='1d4',
+                                          save=dict(kind='Fortitude', dc=14)))),
+           dict(id='blinding-flare', action=None, activation='command word',
+                chargePool=dict(total=50, depletesToNonmagical=True), chargeCost=5,
+                payload=dict(coneFt=30,
+                             blinded=dict(rounds='1d4',
+                                          save=dict(kind='Fortitude', dc=14)))))
+
+    item, line = typed('magic:wondrous:gem-of-seeing', 'Gem of Seeing',
+                       'enables the user to see as though she were affected by the '
+                       'true seeing spell',
+                       'can be used for as much as 30 minutes a day',
+                       'divided up into periods of minutes or rounds as the user '
+                       'sees fit')
+    powers(item, line, dict(
+        id='gaze', action=None, activation='command word', dailyLimit=30,
+        payload=dict(asSpell='true-seeing',
+                     dailyPool='30 minutes a day',
+                     granularity='periods of minutes or rounds as the user sees fit',
+                     poolNote='each round of gazing counts one use of the daily '
+                              'pool')))
+
+    item, line = typed('magic:wondrous:pipes-of-haunting', 'Pipes of Haunting',
+                       'succeeds on a DC 15 Perform (wind instruments) check',
+                       'Those within 30 feet who hear the tune must succeed on a '
+                       'DC 13 Will save or become frightened for 4 rounds',
+                       'Creatures with 6 or more Hit Dice are unaffected',
+                       'Pipes of haunting can be sounded twice a day')
+    powers(item, line, dict(
+        id='play', action=None, activation='command word', dailyLimit=2,
+        payload=dict(performCheck=dict(skill='Perform (wind instruments)', dc=15),
+                     radiusFt=30,
+                     save=dict(kind='Will', dc=13,
+                               mode='become frightened for 4 rounds'),
+                     frightenedRounds=4,
+                     hdImmunity='Creatures with 6 or more Hit Dice are unaffected')))
+
+    item, line = typed('magic:wondrous:pipes-of-pain', 'Pipes of Pain',
+                       'succeeds on a DC 15 Perform (wind instruments) check',
+                       'All within 30 feet must make a DC 14 Will save or be '
+                       'fascinated by the sound',
+                       '(This is a mind-affecting sonic compulsion.)')
+    powers(item, line, dict(
+        id='play', action=None, activation='command word',
+        payload=dict(performCheck=dict(skill='Perform (wind instruments)', dc=15),
+                     radiusFt=30,
+                     save=dict(kind='Will', dc=14, mode='be fascinated by the sound'),
+                     mindAffectingSonicCompulsion=True)))
+
+    item, line = typed('magic:wondrous:pipes-of-the-sewers', 'Pipes of the Sewers',
+                       'attract 1d3 rat swarms if rats are within 400 feet',
+                       'For each 50-foot distance the rats have to travel, there is '
+                       'a 1-round delay',
+                       'the piper must make a DC 10 Perform (wind instruments) check',
+                       'they obey the piper’s telepathic commands so long as he '
+                       'continues to play',
+                       'Failure indicates that they turn on the piper',
+                       'the rats leave immediately',
+                       'the Perform check DC is 15',
+                       'add the HD of the controller to the Perform check DC',
+                       span=8)
+    powers(item, line, dict(
+        id='call-rats', action=None, activation='command word',
+        payload=dict(swarms='1d3 rat swarms', rangeFt=400,
+                     delayText='For each 50-foot distance the rats have to travel, '
+                               'there is a 1-round delay',
+                     performCheck=dict(skill='Perform (wind instruments)', dc=10,
+                                       secondCallWithinADayDC=15),
+                     control='they obey the piper’s telepathic commands so long as '
+                             'he continues to play',
+                     failure='they turn on the piper',
+                     ceasePlaying='the rats leave immediately',
+                     rivalControl='add the HD of the controller to the Perform '
+                                  'check DC',
+                     summonResolution='caller-side — rat swarms resolve caller-side')))
+
+    item, line = typed('magic:wondrous:pipes-of-sounding', 'Pipes of Sounding',
+                       'When played by a character who has the Perform (wind '
+                       'instruments) skill',
+                       'The figment sounds are the equivalent of ghost sound '
+                       '(caster level 2nd)')
+    powers(item, line, dict(
+        id='play', action=None, activation='command word',
+        payload=dict(asSpell='ghost-sound', casterLevel=2, figmentSounds=True,
+                     performSkill='Perform (wind instruments)')))
+
+    item, line = typed('magic:wondrous:eversmoking-bottle', 'Eversmoking Bottle',
+                       'The amount of smoke is great if the stopper is pulled out',
+                       'totally obscuring vision across a 50-foot spread in 1 round',
+                       'the smoke billows out another 10 feet per round until it has '
+                       'covered a 100-foot radius',
+                       'This area remains smoke-filled until the eversmoking bottle '
+                       'is stoppered',
+                       'The bottle must be resealed by a command word, after which '
+                       'the smoke dissipates normally',
+                       'disperses the smoke in 4 rounds',
+                       'disperses the smoke in 1 round')
+    powers(item, line,
+           dict(id='unstopper', action=None, activation='open',
+                payload=dict(smoke=dict(spreadFt=50, time=dict(unit='round', amount=1)),
+                             growthFtPerRound=10, fullRadiusFt=100,
+                             persistsUntil='the eversmoking bottle is stoppered',
+                             windDispersal=dict(moderate=dict(mph='11+', rounds=4),
+                                                strong=dict(mph='21+', rounds=1)),
+                             worldResolution='caller-side smoke fill')),
+           dict(id='reseal', action=None, activation='command word',
+                payload=dict(afterText='the smoke dissipates normally')))
+
+    item, line = typed('magic:wondrous:robe-of-scintillating-colors',
+                       'Robe of Scintillating Colors',
+                       'It takes 1 full round after the wearer speaks the command '
+                       'word for the colors to start flowing on the robe',
+                       'dazed for 1d4+1 rounds (Will DC 16 negates)',
+                       'mind-affecting pattern effect',
+                       'starts at 10% and increases by 10% each round until it '
+                       'reaches 50% (total concealment)',
+                       'illuminates a 30-foot radius continuously',
+                       'no more than a total of 10 rounds per day',
+                       span=10)
+    powers(item, line, dict(
+        id='scintillate', action=None, activation='command word', dailyLimit=10,
+        payload=dict(leadIn=dict(unit='round', amount=1,
+                                 text='It takes 1 full round after the wearer speaks '
+                                      'the command word for the colors to start '
+                                      'flowing on the robe'),
+                     gaze=dict(rangeFt=30,
+                               daze=dict(text='dazed for 1d4+1 rounds',
+                                         save=dict(kind='Will', dc=16, mode='negates')),
+                               mindAffectingPattern=True),
+                     concealment=dict(startPct=10, stepPct=10, maxPct=50),
+                     illumination=dict(radiusFt=30, continuous=True),
+                     poolNote='each round of scintillation counts one use of the '
+                              'daily pool')))
+
+
 def link_wondrous_uniques(items, lines, source):
     """Type the command-word uniques and the continual-defense wearables.
 

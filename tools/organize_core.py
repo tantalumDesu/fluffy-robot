@@ -52,7 +52,7 @@ if __package__:
     from .progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
-    from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_uniques
     from .vocab_items import link_vocab_items
     from .prayer_beads import link_strand_profiles
     from .cursed_items import link_cursed_items
@@ -106,7 +106,7 @@ else:
     from progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
-    from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_uniques
     from vocab_items import link_vocab_items
     from prayer_beads import link_strand_profiles
     from cursed_items import link_cursed_items
@@ -1996,6 +1996,7 @@ def build(old):
     link_summon_items(items, lines, source)
     link_wondrous_containers(items, lines, source)
     link_wondrous_consumables(items, lines, source)
+    link_wondrous_instruments(items, lines, source)
     link_wondrous_uniques(items, lines, source)
     link_vocab_items(items, lines, source)
     link_strand_profiles(items, lines, source)

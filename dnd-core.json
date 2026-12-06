@@ -253635,12 +253635,34 @@
         "name": "Pipes of the sewers",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 972
         },
-        "descriptionFamilyId": "pipes-of-the-sewers"
+        "descriptionFamilyId": "pipes-of-the-sewers",
+        "commandWordPowers": [
+          {
+            "id": "call-rats",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "swarms": "1d3 rat swarms",
+              "rangeFt": 400,
+              "delayText": "For each 50-foot distance the rats have to travel, there is a 1-round delay",
+              "performCheck": {
+                "skill": "Perform (wind instruments)",
+                "dc": 10,
+                "secondCallWithinADayDC": 15
+              },
+              "control": "they obey the piper’s telepathic commands so long as he continues to play",
+              "failure": "they turn on the piper",
+              "ceasePlaying": "the rats leave immediately",
+              "rivalControl": "add the HD of the controller to the Perform check DC",
+              "summonResolution": "caller-side — rat swarms resolve caller-side"
+            }
+          }
+        ]
       },
       "magic:wondrous:dust-of-illusion": {
         "id": "magic:wondrous:dust-of-illusion",
@@ -253854,12 +253876,25 @@
         "name": "Pipes of sounding",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 978
         },
-        "descriptionFamilyId": "pipes-of-sounding"
+        "descriptionFamilyId": "pipes-of-sounding",
+        "commandWordPowers": [
+          {
+            "id": "play",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "ghost-sound",
+              "casterLevel": 2,
+              "figmentSounds": true,
+              "performSkill": "Perform (wind instruments)"
+            }
+          }
+        ]
       },
       "magic:wondrous:efficient-quiver": {
         "id": "magic:wondrous:efficient-quiver",
@@ -253979,12 +254014,43 @@
         "name": "Horn of fog",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 707
         },
-        "descriptionFamilyId": "horn-of-fog"
+        "descriptionFamilyId": "horn-of-fog",
+        "commandWordPowers": [
+          {
+            "id": "blow-fog",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "obscuring-mist",
+              "coverage": {
+                "text": "covers a 10-foot square next to the horn blower each round that the user continues to blow the horn",
+                "squareFt": 10
+              },
+              "travelFtPerRound": 10,
+              "straightLine": true,
+              "dissipatesAfter": {
+                "unit": "minute",
+                "amount": 3
+              },
+              "windDispersal": {
+                "moderate": {
+                  "mph": "11+",
+                  "rounds": 4
+                },
+                "strong": {
+                  "mph": "21+",
+                  "rounds": 1
+                }
+              },
+              "worldResolution": "caller-side fog clouds"
+            }
+          }
+        ]
       },
       "magic:wondrous:elemental-gem": {
         "id": "magic:wondrous:elemental-gem",
@@ -255419,12 +255485,50 @@
         "name": "Eversmoking bottle",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 480
         },
-        "descriptionFamilyId": "eversmoking-bottle"
+        "descriptionFamilyId": "eversmoking-bottle",
+        "commandWordPowers": [
+          {
+            "id": "unstopper",
+            "action": null,
+            "activation": "open",
+            "payload": {
+              "smoke": {
+                "spreadFt": 50,
+                "time": {
+                  "unit": "round",
+                  "amount": 1
+                }
+              },
+              "growthFtPerRound": 10,
+              "fullRadiusFt": 100,
+              "persistsUntil": "the eversmoking bottle is stoppered",
+              "windDispersal": {
+                "moderate": {
+                  "mph": "11+",
+                  "rounds": 4
+                },
+                "strong": {
+                  "mph": "21+",
+                  "rounds": 1
+                }
+              },
+              "worldResolution": "caller-side smoke fill"
+            }
+          },
+          {
+            "id": "reseal",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "afterText": "the smoke dissipates normally"
+            }
+          }
+        ]
       },
       "magic:wondrous:sustaining-spoon": {
         "id": "magic:wondrous:sustaining-spoon",
@@ -255682,12 +255786,34 @@
         "name": "Pipes of haunting",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 962
         },
-        "descriptionFamilyId": "pipes-of-haunting"
+        "descriptionFamilyId": "pipes-of-haunting",
+        "commandWordPowers": [
+          {
+            "id": "play",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 2,
+            "payload": {
+              "performCheck": {
+                "skill": "Perform (wind instruments)",
+                "dc": 15
+              },
+              "radiusFt": 30,
+              "save": {
+                "kind": "Will",
+                "dc": 13,
+                "mode": "become frightened for 4 rounds"
+              },
+              "frightenedRounds": 4,
+              "hdImmunity": "Creatures with 6 or more Hit Dice are unaffected"
+            }
+          }
+        ]
       },
       "magic:wondrous:gloves-of-swimming-and-climbing": {
         "id": "magic:wondrous:gloves-of-swimming-and-climbing",
@@ -255808,12 +255934,31 @@
         "name": "Horn of goodness/evil",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 711
         },
-        "descriptionFamilyId": "horn-of-goodness-evil"
+        "descriptionFamilyId": "horn-of-goodness-evil",
+        "commandWordPowers": [
+          {
+            "id": "blow-ward",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "alignmentDependent": true,
+              "good": "magic circle against evil",
+              "evil": "magic circle against good",
+              "neutral": "the horn has no power whatsoever",
+              "duration": {
+                "unit": "hour",
+                "amount": 1
+              },
+              "callerConfirms": "the owner’s alignment, which picks the circle"
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-useful-items": {
         "id": "magic:wondrous:robe-of-useful-items",
@@ -256125,12 +256270,36 @@
         "name": "Harp of charming",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 648
         },
-        "descriptionFamilyId": "harp-of-charming"
+        "descriptionFamilyId": "harp-of-charming",
+        "commandWordPowers": [
+          {
+            "id": "play",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "suggestion",
+              "save": {
+                "kind": "Will",
+                "dc": 14,
+                "mode": "negates"
+              },
+              "per": {
+                "unit": "minute",
+                "amount": 10
+              },
+              "performCheck": {
+                "skill": "Perform (string instruments)",
+                "dc": 14
+              },
+              "failureConsequence": "the audience cannot be affected by any further performances from the harpist for 24 hours"
+            }
+          }
+        ]
       },
       "magic:wondrous:amulet-of-natural-armor-2": {
         "id": "magic:wondrous:amulet-of-natural-armor-2",
@@ -257178,12 +257347,32 @@
         "name": "Pipes of pain",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 966
         },
-        "descriptionFamilyId": "pipes-of-pain"
+        "descriptionFamilyId": "pipes-of-pain",
+        "commandWordPowers": [
+          {
+            "id": "play",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "performCheck": {
+                "skill": "Perform (wind instruments)",
+                "dc": 15
+              },
+              "radiusFt": 30,
+              "save": {
+                "kind": "Will",
+                "dc": 14,
+                "mode": "be fascinated by the sound"
+              },
+              "mindAffectingSonicCompulsion": true
+            }
+          }
+        ]
       },
       "magic:wondrous:blessed-book": {
         "id": "magic:wondrous:blessed-book",
@@ -257214,12 +257403,67 @@
         "name": "Gem of brightness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 568
         },
-        "descriptionFamilyId": "gem-of-brightness"
+        "descriptionFamilyId": "gem-of-brightness",
+        "commandWordPowers": [
+          {
+            "id": "hooded-lantern-light",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "light": "as a hooded lantern",
+              "chargesExpended": 0
+            }
+          },
+          {
+            "id": "blinding-ray",
+            "action": null,
+            "activation": "command word",
+            "chargePool": {
+              "total": 50,
+              "depletesToNonmagical": true
+            },
+            "chargeCost": 1,
+            "payload": {
+              "ray": {
+                "diameterFt": 1,
+                "lengthFt": 50
+              },
+              "strikesAs": "a ranged touch attack",
+              "blinded": {
+                "rounds": "1d4",
+                "save": {
+                  "kind": "Fortitude",
+                  "dc": 14
+                }
+              }
+            }
+          },
+          {
+            "id": "blinding-flare",
+            "action": null,
+            "activation": "command word",
+            "chargePool": {
+              "total": 50,
+              "depletesToNonmagical": true
+            },
+            "chargeCost": 5,
+            "payload": {
+              "coneFt": 30,
+              "blinded": {
+                "rounds": "1d4",
+                "save": {
+                  "kind": "Fortitude",
+                  "dc": 14
+                }
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:lyre-of-building": {
         "id": "magic:wondrous:lyre-of-building",
@@ -257489,12 +257733,70 @@
         "name": "Horn of the tritons",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 715
         },
-        "descriptionFamilyId": "horn-of-the-tritons"
+        "descriptionFamilyId": "horn-of-the-tritons",
+        "commandWordPowers": [
+          {
+            "id": "blow",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "baseDailyLimit": 1,
+              "tritonDailyLimit": 3,
+              "functionsById": {
+                "calm-waters": {
+                  "text": "Calm rough waters in a 1-mile radius",
+                  "dispelsSummonedWaterElemental": {
+                    "save": {
+                      "kind": "Will",
+                      "dc": 16
+                    }
+                  }
+                },
+                "attract-sharks": {
+                  "d100": [
+                    {
+                      "min": 1,
+                      "max": 30,
+                      "outcome": "5d4 Large sharks"
+                    },
+                    {
+                      "min": 31,
+                      "max": 80,
+                      "outcome": "5d6 Medium sharks"
+                    },
+                    {
+                      "min": 81,
+                      "max": 100,
+                      "outcome": "1d10 sea lions"
+                    }
+                  ],
+                  "friendly": true,
+                  "requires": "a body of water in which such creatures dwell",
+                  "summonResolution": "caller-side friendly creatures"
+                },
+                "panic-aquatic": {
+                  "intelligenceLimit": "1 or 2",
+                  "rangeFt": 500,
+                  "asSpell": "fear",
+                  "save": {
+                    "kind": "Will",
+                    "dc": 16,
+                    "mode": "partial"
+                  },
+                  "savedEffect": "shaken for 3d6 rounds"
+                }
+              },
+              "audibleByTritons": {
+                "radiusMiles": 3
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:pearl-of-the-sirines": {
         "id": "magic:wondrous:pearl-of-the-sirines",
@@ -258078,12 +258380,45 @@
         "name": "Horn of blasting",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 697
         },
-        "descriptionFamilyId": "horn-of-blasting"
+        "descriptionFamilyId": "horn-of-blasting",
+        "commandWordPowers": [
+          {
+            "id": "sonic-blast",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "sonicDamage": "5d6",
+              "coneFt": 40,
+              "deafened": {
+                "text": "deafened for 2d6 rounds"
+              },
+              "save": {
+                "kind": "Fortitude",
+                "dc": 16,
+                "mode": "reduces the damage by half and negates the deafening"
+              },
+              "crystalline": {
+                "damage": "7d6",
+                "noSaveUnlessHeldWornOrCarried": true,
+                "save": {
+                  "kind": "Will",
+                  "dc": 16,
+                  "mode": "negates"
+                }
+              },
+              "cumulativeExplosion": {
+                "chancePct": 20,
+                "perExtraUsePerDay": true,
+                "damageToSounding": "10d6"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:ioun-stone-pale-lavender-ellipsoid": {
         "id": "magic:wondrous:ioun-stone-pale-lavender-ellipsoid",
@@ -258789,12 +259124,49 @@
         "name": "Robe of scintillating colors",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1030
         },
-        "descriptionFamilyId": "robe-of-scintillating-colors"
+        "descriptionFamilyId": "robe-of-scintillating-colors",
+        "commandWordPowers": [
+          {
+            "id": "scintillate",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 10,
+            "payload": {
+              "leadIn": {
+                "unit": "round",
+                "amount": 1,
+                "text": "It takes 1 full round after the wearer speaks the command word for the colors to start flowing on the robe"
+              },
+              "gaze": {
+                "rangeFt": 30,
+                "daze": {
+                  "text": "dazed for 1d4+1 rounds",
+                  "save": {
+                    "kind": "Will",
+                    "dc": 16,
+                    "mode": "negates"
+                  }
+                },
+                "mindAffectingPattern": true
+              },
+              "concealment": {
+                "startPct": 10,
+                "stepPct": 10,
+                "maxPct": 50
+              },
+              "illumination": {
+                "radiusFt": 30,
+                "continuous": true
+              },
+              "poolNote": "each round of scintillation counts one use of the daily pool"
+            }
+          }
+        ]
       },
       "magic:wondrous:manual-of-bodily-health-1": {
         "id": "magic:wondrous:manual-of-bodily-health-1",
@@ -259032,12 +259404,31 @@
         "name": "Drums of panic",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 404
         },
-        "descriptionFamilyId": "drums-of-panic"
+        "descriptionFamilyId": "drums-of-panic",
+        "commandWordPowers": [
+          {
+            "id": "sound-drums",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "asSpell": "fear",
+              "radiusFt": 120,
+              "safeZoneRadiusFt": 20,
+              "requiresBothOfPair": true,
+              "save": {
+                "kind": "Will",
+                "dc": 16,
+                "mode": "partial"
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:ioun-stone-orange": {
         "id": "magic:wondrous:ioun-stone-orange",
@@ -259918,12 +260309,50 @@
         "name": "Horn of Valhalla",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 727
         },
-        "descriptionFamilyId": "horn-of-valhalla"
+        "descriptionFamilyId": "horn-of-valhalla",
+        "commandWordPowers": [
+          {
+            "id": "summon-barbarians",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "weeklyWindowDays": 7,
+              "varietiesById": {
+                "silver": {
+                  "d100": "01–40",
+                  "barbarians": "2d4+2, 2nd level",
+                  "prerequisite": "None"
+                },
+                "brass": {
+                  "d100": "41–75",
+                  "barbarians": "2d4+1, 3rd level",
+                  "prerequisite": "Spellcaster level 1st"
+                },
+                "bronze": {
+                  "d100": "76–90",
+                  "barbarians": "2d4, 4th level",
+                  "prerequisite": "Proficiency with all martial weapons or bardic music ability"
+                },
+                "iron": {
+                  "d100": "91–100",
+                  "barbarians": "1d4+1, 5th level",
+                  "prerequisite": "Proficiency with all martial weapons or bardic music ability"
+                }
+              },
+              "unqualified": "attacked by the barbarians she herself summoned",
+              "constructs": true,
+              "startingEquipment": "the starting equipment for barbarians",
+              "serviceLimit": "until they or their opponents are slain or until 1 hour has elapsed, whichever comes first",
+              "summonResolution": "caller-side — the human barbarian stat blocks are not registered creatures",
+              "callerConfirms": "the horn’s variety and the user’s prerequisite"
+            }
+          }
+        ]
       },
       "magic:wondrous:crystal-ball-with-detect-thoughts": {
         "id": "magic:wondrous:crystal-ball-with-detect-thoughts",
@@ -260448,12 +260877,46 @@
         "name": "Horn of blasting, greater",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 703
         },
-        "descriptionFamilyId": "horn-of-blasting-greater"
+        "descriptionFamilyId": "horn-of-blasting-greater",
+        "commandWordPowers": [
+          {
+            "id": "sonic-blast",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "sonicDamage": "10d6",
+              "stunned": {
+                "text": "stuns creatures for 1 round"
+              },
+              "deafened": {
+                "text": "deafens them for 4d6 rounds"
+              },
+              "save": {
+                "kind": "Fortitude",
+                "dc": 19,
+                "mode": "reduces the damage by half and negates the stunning and deafening"
+              },
+              "crystalline": {
+                "damage": "16d6",
+                "noSaveUnlessHeldWornOrCarried": true,
+                "save": {
+                  "kind": "Will",
+                  "dc": 16,
+                  "mode": "negates"
+                }
+              },
+              "cumulativeExplosion": {
+                "chancePct": 20,
+                "perExtraUsePerDay": true
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:pearl-of-power-two-spells": {
         "id": "magic:wondrous:pearl-of-power-two-spells",
@@ -260506,12 +260969,26 @@
         "name": "Gem of seeing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 580
         },
-        "descriptionFamilyId": "gem-of-seeing"
+        "descriptionFamilyId": "gem-of-seeing",
+        "commandWordPowers": [
+          {
+            "id": "gaze",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 30,
+            "payload": {
+              "asSpell": "true-seeing",
+              "dailyPool": "30 minutes a day",
+              "granularity": "periods of minutes or rounds as the user sees fit",
+              "poolNote": "each round of gazing counts one use of the daily pool"
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-the-archmagi": {
         "id": "magic:wondrous:robe-of-the-archmagi",
@@ -448775,6 +449252,21 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-the-sewers",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pipes-of-the-sewers/source"
       },
+      "inventory.itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/call-rats": {
+        "title": "Call rats",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/call-rats/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/call-rats/payload/performCheck": {
+        "title": "Perform check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-the-sewers/commandWordPowers/0/payload/performCheck"
+      },
       "inventory.itemsById/magic:wondrous:dust-of-illusion": {
         "title": "Dust of illusion",
         "kind": "reference",
@@ -448905,6 +449397,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-sounding",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pipes-of-sounding/source"
       },
+      "inventory.itemsById/magic:wondrous:pipes-of-sounding/commandWordPowers/play": {
+        "title": "Play",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-sounding/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-sounding/commandWordPowers/play/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-sounding/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:efficient-quiver": {
         "title": "Efficient quiver",
         "kind": "reference",
@@ -448951,6 +449453,42 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/source"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog": {
+        "title": "Blow fog",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload/coverage": {
+        "title": "Coverage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/coverage",
+        "textPath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/coverage/text"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload/dissipatesAfter": {
+        "title": "Dissipates after",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/dissipatesAfter"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/windDispersal"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload/windDispersal/moderate": {
+        "title": "Moderate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/windDispersal/moderate"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-fog/commandWordPowers/blow-fog/payload/windDispersal/strong": {
+        "title": "Strong",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-fog/commandWordPowers/0/payload/windDispersal/strong"
       },
       "inventory.itemsById/magic:wondrous:elemental-gem": {
         "title": "Elemental gem",
@@ -449695,6 +450233,51 @@
         "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle",
         "sourcePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/source"
       },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper": {
+        "title": "Unstopper",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload/smoke": {
+        "title": "Smoke",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload/smoke"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload/smoke/time": {
+        "title": "Time",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload/smoke/time"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload/windDispersal": {
+        "title": "Wind dispersal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload/windDispersal"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload/windDispersal/moderate": {
+        "title": "Moderate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload/windDispersal/moderate"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/unstopper/payload/windDispersal/strong": {
+        "title": "Strong",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/0/payload/windDispersal/strong"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/reseal": {
+        "title": "Reseal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/reseal/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eversmoking-bottle/commandWordPowers/1/payload"
+      },
       "inventory.itemsById/magic:wondrous:sustaining-spoon": {
         "title": "Sustaining spoon",
         "kind": "reference",
@@ -449791,6 +450374,26 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting/source"
       },
+      "inventory.itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/play": {
+        "title": "Play",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/play/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/play/payload/performCheck": {
+        "title": "Perform check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/0/payload/performCheck"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/play/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-haunting/commandWordPowers/0/payload/save"
+      },
       "inventory.itemsById/magic:wondrous:gloves-of-swimming-and-climbing": {
         "title": "Gloves of swimming and climbing",
         "kind": "reference",
@@ -449830,6 +450433,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-goodness-evil",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-goodness-evil/source"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/blow-ward": {
+        "title": "Blow ward",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/blow-ward/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/blow-ward/payload/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-goodness-evil/commandWordPowers/0/payload/duration"
       },
       "inventory.itemsById/magic:wondrous:robe-of-useful-items": {
         "title": "Robe of useful items",
@@ -449989,6 +450607,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming",
         "sourcePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/source"
+      },
+      "inventory.itemsById/magic:wondrous:harp-of-charming/commandWordPowers/play": {
+        "title": "Play",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:harp-of-charming/commandWordPowers/play/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:harp-of-charming/commandWordPowers/play/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:harp-of-charming/commandWordPowers/play/payload/per": {
+        "title": "Per",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/commandWordPowers/0/payload/per"
+      },
+      "inventory.itemsById/magic:wondrous:harp-of-charming/commandWordPowers/play/payload/performCheck": {
+        "title": "Perform check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:harp-of-charming/commandWordPowers/0/payload/performCheck"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-natural-armor-2": {
         "title": "Amulet of natural armor +2",
@@ -450560,6 +451203,26 @@
         "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain",
         "sourcePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain/source"
       },
+      "inventory.itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/play": {
+        "title": "Play",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/play/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/play/payload/performCheck": {
+        "title": "Perform check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/0/payload/performCheck"
+      },
+      "inventory.itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/play/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:pipes-of-pain/commandWordPowers/0/payload/save"
+      },
       "inventory.itemsById/magic:wondrous:blessed-book": {
         "title": "Blessed book",
         "kind": "reference",
@@ -450577,6 +451240,71 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness",
         "sourcePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/source"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/hooded-lantern-light": {
+        "title": "Hooded lantern light",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/hooded-lantern-light/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray": {
+        "title": "Blinding ray",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1/chargePool"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray/payload/ray": {
+        "title": "Ray",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1/payload/ray"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray/payload/blinded": {
+        "title": "Blinded",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1/payload/blinded"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-ray/payload/blinded/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/1/payload/blinded/save"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-flare": {
+        "title": "Blinding flare",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-flare/chargePool": {
+        "title": "Charge pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/2/chargePool"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-flare/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-flare/payload/blinded": {
+        "title": "Blinded",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/2/payload/blinded"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/blinding-flare/payload/blinded/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-brightness/commandWordPowers/2/payload/blinded/save"
       },
       "inventory.itemsById/magic:wondrous:lyre-of-building": {
         "title": "Lyre of building",
@@ -450643,6 +451371,57 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/source"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow": {
+        "title": "Blow",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById": {
+        "title": "Functions by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/calm-waters": {
+        "title": "Calm waters",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/calm-waters",
+        "textPath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/calm-waters/text"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/calm-waters/dispelsSummonedWaterElemental": {
+        "title": "Dispels summoned water elemental",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/calm-waters/dispelsSummonedWaterElemental"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/calm-waters/dispelsSummonedWaterElemental/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/calm-waters/dispelsSummonedWaterElemental/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/attract-sharks": {
+        "title": "Attract sharks",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/attract-sharks"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/panic-aquatic": {
+        "title": "Panic aquatic",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/panic-aquatic"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/functionsById/panic-aquatic/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/functionsById/panic-aquatic/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/blow/payload/audibleByTritons": {
+        "title": "Audible by tritons",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-the-tritons/commandWordPowers/0/payload/audibleByTritons"
       },
       "inventory.itemsById/magic:wondrous:pearl-of-the-sirines": {
         "title": "Pearl of the sirines",
@@ -450876,6 +451655,42 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/source"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast": {
+        "title": "Sonic blast",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload/deafened": {
+        "title": "Deafened",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/deafened",
+        "textPath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/deafened/text"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload/crystalline": {
+        "title": "Crystalline",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/crystalline"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload/crystalline/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/crystalline/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/sonic-blast/payload/cumulativeExplosion": {
+        "title": "Cumulative explosion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting/commandWordPowers/0/payload/cumulativeExplosion"
       },
       "inventory.itemsById/magic:wondrous:ioun-stone-pale-lavender-ellipsoid": {
         "title": "Ioun stone, pale lavender ellipsoid",
@@ -451223,6 +452038,48 @@
         "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors",
         "sourcePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/source"
       },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate": {
+        "title": "Scintillate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/leadIn": {
+        "title": "Lead in",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/leadIn",
+        "textPath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/leadIn/text"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/gaze": {
+        "title": "Gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/gaze"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/gaze/daze": {
+        "title": "Daze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/gaze/daze",
+        "textPath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/gaze/daze/text"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/gaze/daze/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/gaze/daze/save"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/concealment": {
+        "title": "Concealment",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/concealment"
+      },
+      "inventory.itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/scintillate/payload/illumination": {
+        "title": "Illumination",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:robe-of-scintillating-colors/commandWordPowers/0/payload/illumination"
+      },
       "inventory.itemsById/magic:wondrous:manual-of-bodily-health-1": {
         "title": "Manual of bodily health +1",
         "kind": "reference",
@@ -451411,6 +452268,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:drums-of-panic",
         "sourcePath": "/inventory/itemsById/magic:wondrous:drums-of-panic/source"
+      },
+      "inventory.itemsById/magic:wondrous:drums-of-panic/commandWordPowers/sound-drums": {
+        "title": "Sound drums",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:drums-of-panic/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:drums-of-panic/commandWordPowers/sound-drums/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:drums-of-panic/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:drums-of-panic/commandWordPowers/sound-drums/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:drums-of-panic/commandWordPowers/0/payload/save"
       },
       "inventory.itemsById/magic:wondrous:ioun-stone-orange": {
         "title": "Ioun stone, orange",
@@ -451756,6 +452628,41 @@
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/source"
       },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians": {
+        "title": "Summon barbarians",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload/varietiesById": {
+        "title": "Varieties by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload/varietiesById"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload/varietiesById/silver": {
+        "title": "Silver",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload/varietiesById/silver"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload/varietiesById/brass": {
+        "title": "Brass",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload/varietiesById/brass"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload/varietiesById/bronze": {
+        "title": "Bronze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload/varietiesById/bronze"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/summon-barbarians/payload/varietiesById/iron": {
+        "title": "Iron",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-valhalla/commandWordPowers/0/payload/varietiesById/iron"
+      },
       "inventory.itemsById/magic:wondrous:crystal-ball-with-detect-thoughts": {
         "title": "Crystal ball with detect thoughts",
         "kind": "reference",
@@ -452085,6 +452992,48 @@
         "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater",
         "sourcePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/source"
       },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast": {
+        "title": "Sonic blast",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/stunned": {
+        "title": "Stunned",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/stunned",
+        "textPath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/stunned/text"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/deafened": {
+        "title": "Deafened",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/deafened",
+        "textPath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/deafened/text"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/crystalline": {
+        "title": "Crystalline",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/crystalline"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/crystalline/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/crystalline/save"
+      },
+      "inventory.itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/sonic-blast/payload/cumulativeExplosion": {
+        "title": "Cumulative explosion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:horn-of-blasting-greater/commandWordPowers/0/payload/cumulativeExplosion"
+      },
       "inventory.itemsById/magic:wondrous:pearl-of-power-two-spells": {
         "title": "Pearl of power, two spells",
         "kind": "reference",
@@ -452117,6 +453066,16 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:gem-of-seeing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:gem-of-seeing/source"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-seeing/commandWordPowers/gaze": {
+        "title": "Gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-seeing/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:gem-of-seeing/commandWordPowers/gaze/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gem-of-seeing/commandWordPowers/0/payload"
       },
       "inventory.itemsById/magic:wondrous:robe-of-the-archmagi": {
         "title": "Robe of the archmagi",

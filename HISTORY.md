@@ -1693,3 +1693,20 @@ once-per-10-minutes cooldown gates against the game clock, the 3-minute resonanc
 its 30-foot verbal-component field (Concentration DC 15 + the spell's level) record on the
 receipt, the silencing caller-side. UNTYPED 88 → 79 (wondrous 66, artifacts 13). Suite 2145 OK.
 All --checks 0.
+
+## The instrument slice types: sixteen sounded and played items (2026-12-06)
+
+The reduction's third slice lands the command-word instruments — six horns (both blasts with
+their cumulative 20% explosion, fog, goodness/evil, the tritons' three functions, Valhalla's
+four varieties), four pipes (haunting, pain, sewers, sounding), the drums of panic, the harp
+of charming, both gems (brightness's three command words on the 50-charge pool — the free
+lantern light, the 1-charge ray, the 5-charge flare — and seeing's 30-rounds-per-day gaze),
+the eversmoking bottle (unstopper and reseal), and the robe of scintillating colors (10
+rounds per day) — all on the existing command-word machine (tools/instruments.py, 11 tests):
+daily pools gate on the campaign day, Valhalla's once-every-seven-days runs the campaign
+ruling's rolling seven-day window, the gem's charges deplete to nonmagical, and each power's
+payload records the prose facts the caller adjudicates from (the perform checks, the save
+DCs, the d% tables, Valhalla's prerequisite consequence, the summoned barbarians' construct
+nature and hour limit, the fog and smoke and rat-swarm world resolutions). No new machine:
+the instruments are stamps + activation tests through speak_command_word. UNTYPED 79 → 63
+(wondrous 50, artifacts 13). Suite 2156 OK. All --checks 0.
