@@ -18,11 +18,15 @@ unarmed strike) ride the maneuver-attempt machines in combat_maneuvers over
 their maneuverGrant and unarmedStrikeGrant stamps; the nine ranged feats
 (far shot, precise shot, improved precise shot, manyshot, rapid shot, shot
 on the run, deflect arrows, snatch arrows, quick draw) ride the ranged plan
-machines in ranged_attacks over their delivery and reaction stamps; and the
+machines in ranged_attacks over their delivery and reaction stamps; the
 five mounted feats (mounted combat, mounted archery, ride-by attack,
 spirited charge, trample) ride the mounted encounter machines and the
-overrun engine. The sheet-facing feats that remain untyped (the declared
-attack trades and attack-flow feats, the class-support feats) stay
+overrun engine; and the attack-trade family splits between the declared
+trade machines in attack_trades (power attack, combat expertise, cleave,
+great cleave, whirlwind attack, spring attack, mobility, weapon finesse)
+and the existing two-weapon and shield-bash machinery (two_weapon_routine's
+penalty table and off-hand attack steps, derived_stats' shield-bash
+suppression). The class-support and oddball feats remain
 automation='reference' until their slice.
 """
 
@@ -150,6 +154,50 @@ FEAT_MACHINES.update({
     'trample':
         'tools/combat_maneuvers.py resolve_overrun (record trampleGrant: a mounted overrun '
         'may not be avoided; the mount may hoof-attack a knocked-down target at +4)',
+    'power-attack':
+        'tools/attack_trades.py power_attack_trade (record powerAttackGrant: the BAB-capped '
+        'melee attack trade, doubled for two-handed grips, no light-weapon damage bonus '
+        'except unarmed strikes and natural weapons)',
+    'combat-expertise':
+        'tools/attack_trades.py combat_expertise_trade (record combatExpertiseGrant: up to '
+        '-5, never beyond BAB, on melee attacks for the same dodge bonus to AC)',
+    'cleave':
+        'tools/attack_trades.py cleave_plan (record cleaveGrant: one extra same-weapon, '
+        'same-bonus melee attack per round after dropping a creature; the mighty-cleaving '
+        'weapon trait keys on owning this feat)',
+    'great-cleave':
+        'tools/attack_trades.py cleave_plan (record cleaveGrant: as cleave with no '
+        'per-round limit)',
+    'whirlwind-attack':
+        'tools/attack_trades.py whirlwind_plan (record whirlwindGrant: a full-round action '
+        'making one full-BAB melee attack against each opponent in reach, forfeiting all '
+        'bonus or extra attacks)',
+    'spring-attack':
+        'tools/attack_trades.py spring_attack_plan (record springAttackGrant: move at least '
+        '5 feet before and after the melee attack, total within speed, no attack of '
+        'opportunity from the attacked defender, heavy armor blocks)',
+    'mobility':
+        'tools/attack_trades.py mobility_context (record mobilityGrant: a stacking +4 dodge '
+        'bonus to AC against movement-caused attacks of opportunity, lost when Dexterity '
+        'is denied)',
+    'weapon-finesse':
+        'tools/attack_trades.py finesse_applies, consumed by derived_stats — with a light '
+        'weapon, rapier, whip, or spiked chain made for the wielder\'s size, the melee '
+        'attack ability is Dexterity instead of Strength, and a carried shield\'s armor '
+        'check penalty still applies to the attack roll (record weaponFinesseGrant)',
+    'two-weapon-fighting':
+        'tools/equipment_slots.py two_weapon_routine (the baked two-weapon penalties table '
+        'row with the feat: main-hand -4, off-hand -4; consumed by derived_stats\' '
+        'full-attack routine and two-weapon defense)',
+    'improved-two-weapon-fighting':
+        'tools/equipment_slots.py two_weapon_routine (a second off-hand attack at -5 in '
+        'the full-attack routine)',
+    'greater-two-weapon-fighting':
+        'tools/equipment_slots.py two_weapon_routine (a third off-hand attack at -10 in '
+        'the full-attack routine)',
+    'improved-shield-bash':
+        'tools/derived_stats.py shield-bash suppression (the shield keeps its armor/shield '
+        'bonus to AC while being used to bash)',
 })
 
 EXPECTED_TAIL_REDUCTION = len(FEAT_MACHINES)

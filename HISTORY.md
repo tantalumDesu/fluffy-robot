@@ -2007,3 +2007,25 @@ straight-line legs within double mounted speed with no attack of opportunity fro
 opponent, and Trample bridges into the overrun engine — a mounted overrun may not be avoided, and
 the mount may hoof-attack a knocked-down target at the prone +4. The tail reads 31 of 127. Suite
 2321 OK. All --checks 0.
+## The attack trades: the declared trade machines and the existing two-weapon machinery (2026-12-06)
+
+Slice five of the feat tail, split per the owner's ruling: the declared attack trades get their own
+slice before the class-support oddballs. The new machines (tools/attack_trades.py) resolve the
+trades the prose caps: Power Attack's BAB-capped subtraction doubled on two-handed grips, nothing on
+light weapons (unarmed strikes and natural weapons excepted, the penalty applying either way) and
+lasting until the attacker's next turn; Combat Expertise's −5/BAB-capped attack penalty into the
+same dodge bonus to AC until the next action; the Cleave pair's extra same-weapon, same-bonus attack
+on a drop (once per round with no 5-foot step before it, unlimited for Great Cleave; the
+mighty-cleaving weapon trait keys on owning cleave); Whirlwind Attack's full-round
+one-attack-per-opponent sweep that forfeits every bonus or extra attack; Spring Attack's
+5-feet-each-side move-attack-move within speed, immune to the attacked defender's attack of
+opportunity and blocked in heavy armor; and Mobility's stacking +4 dodge bonus against
+movement-caused attacks of opportunity, lost when Dexterity is denied. Weapon Finesse integrates
+into the derived sheet (finesse_applies consumed at the melee attack lines): a light weapon, rapier,
+whip, or spiked chain made for the wielder's size swaps Strength for Dexterity, and a carried
+shield's armor check penalty still applies to the attack roll — natural weapons are always
+considered light. Four feats already ride existing machines and flip with pointers:
+two_weapon_routine's baked penalty table (−4/−4 with the feat) carries Two-Weapon Fighting with
+Improved's second off-hand attack at −5 and Greater's third at −10, and derived_stats' shield-bash
+suppression is exactly what Improved Shield Bash exists to skip. The tail reads 19 of 127. Suite
+2335 OK. All --checks 0.

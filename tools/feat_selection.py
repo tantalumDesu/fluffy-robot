@@ -193,6 +193,42 @@ def encode_feats(feats, maximum_casting_rows):
             record['trampleGrant'] = {'targetMayNotAvoid': True,
                                       'mountHoofAttackOnKnockdown': True,
                                       'proneAttackBonus': 4}
+        if key == 'power-attack':
+            record['powerAttackGrant'] = {'maximumTradeFromBab': True,
+                                          'twoHandedDamageMultiplier': 2,
+                                          'lightWeaponDamageBonus': 0,
+                                          'unarmedAndNaturalGetBonus': True,
+                                          'lastsUntilNextTurn': True}
+        if key == 'combat-expertise':
+            record['combatExpertiseGrant'] = {'maximumTrade': 5, 'maximumTradeFromBab': True,
+                                              'acBonusType': 'dodge',
+                                              'lastsUntilNextAction': True}
+        if key in ('cleave', 'great-cleave'):
+            record['cleaveGrant'] = {'extraMeleeAttackOnDrop': True,
+                                     'sameWeaponSameBonus': True,
+                                     'noFiveFootStepBefore': True,
+                                     'usesPerRound': 1 if key == 'cleave' else None}
+        if key == 'whirlwind-attack':
+            record['whirlwindGrant'] = {'action': 'full-round',
+                                        'oneAttackPerOpponentInReach': True,
+                                        'atFullBaseAttackBonus': True,
+                                        'forfeitsBonusAttacks': True}
+        if key == 'spring-attack':
+            record['springAttackGrant'] = {'moveAttackMove': True, 'totalWithinSpeed': True,
+                                           'minimumFiveFeetEachSide': True,
+                                           'noAoOFromAttackedDefender': True,
+                                           'heavyArmorBlocks': True}
+        if key == 'mobility':
+            record['mobilityGrant'] = {'dodgeAcVsMovementAoOs': 4,
+                                       'stacksWithOtherDodgeBonuses': True,
+                                       'lostWhenDexterityDenied': True}
+        if key == 'weapon-finesse':
+            record['weaponFinesseGrant'] = {'abilityId': 'dex',
+                                            'namedWeaponIds': ['weapon:rapier', 'weapon:whip',
+                                                               'weapon:chain-spiked'],
+                                            'madeForWielderSize': True,
+                                            'naturalWeaponsConsideredLight': True,
+                                            'shieldAcpStillApplies': True}
         if key == 'rapid-reload':
             record['reloadByWeaponId'] = {'weapon:crossbow-' + kind: dict(action=action, provokes=True)
                                           for kind, action in (('hand', 'free'), ('light', 'free'), ('heavy', 'move'))}

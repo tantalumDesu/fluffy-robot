@@ -30,6 +30,7 @@ from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
 from .weapon_focus import GRAPPLE, RAY, known_spell_entries, weapon_focus_choices, weapon_focus_grants
 from .familiar_spell import familiar_spell_choices, familiar_spell_grants
 from .equipment_slots import allocate_slots, fighting_feats, grip_adjustment, two_weapon_routine
+from .attack_trades import finesse_applies
 from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
 from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_roster, owned_types,
@@ -377,6 +378,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     load_rules = core['inventory']['encumbranceByBand']
     caps = []
     armor_check = 0
+    shield_check_penalty = 0
     nonproficient_check = 0
     armor_proficiencies = set()
     shield_proficient = tower_proficient = False
@@ -493,6 +495,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         if item['maxDexBonus'] is not None:
             caps.append(item['maxDexBonus'])
         armor_check += armor_penalty
+        if item['kind'] == 'shield':
+            shield_check_penalty = shield_check_penalty + armor_penalty
         band = item.get('effectiveArmorBand', item['category'].lower().split()[0])
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
@@ -747,9 +751,16 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                              if effect.get('id') in ('magic-enhancement:attack', 'magic-enhancement:weapon-damage')
                              else effect, needs)
                             for effect, needs in weapon_effects]
+            # Weapon Finesse: with a light weapon, rapier, whip, or spiked chain
+            # made for the wielder's size, Dexterity replaces Strength on the
+            # attack roll, and a carried shield's armor check penalty applies.
+            finesse = (not ranged and 'weapon-finesse' in feat_ids
+                       and finesse_applies(core, item, current, profile['sizeId']))
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
-                         ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
+                         ability=ability_mod['dex' if ranged or finesse else 'str'], sizeFit=line['sizeAttackPenalty'],
                          proficiency=line['nonproficiencyPenalty'], effects=bonus_total('attack', weapon_effects, attack_facts))
+            if finesse and shield_check_penalty:
+                parts['finesseShield'] = shield_check_penalty
             line['weaponDamageModifier'] = bonus_total('weapon-damage', weapon_effects, attack_facts)
             physical_state = physical_item_state(entry)
             line.update(weapon_ability_damage(weapon_rules, base_weapon_id, line, ability_mod['str'], ranged=ranged,

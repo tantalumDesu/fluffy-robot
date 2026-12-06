@@ -107,9 +107,10 @@ now carries the grant stamp its prose states — leaving the sheet-facing famili
 slices. The third feat slice landed the opposed maneuver machines
 (tools/combat_maneuvers.py): bull rush, disarm, feint, grapple, overrun, sunder, and trip
 resolve from caller-rolled d20s over confirmed facts, consuming the eight Improved feats'
-maneuverGrant and unarmedStrikeGrant stamps). The ranged and mounted slices landed the
-ranged plan machines (tools/ranged_attacks.py) and the mounted encounter machines — the
-tail reads 31. Once the feat transcription closes, a feat bugcheck sweep is pinned:
+maneuverGrant and unarmedStrikeGrant stamps). The ranged, mounted, and attack-trade slices landed the ranged plan machines
+(tools/ranged_attacks.py), the mounted encounter machines, and the declared-trade machines
+(tools/attack_trades.py) alongside the existing two-weapon and shield-bash machinery — the
+tail reads 19. Once the feat transcription closes, a feat bugcheck sweep is pinned:
 re-probe every typed feat machine end to end (selection gates, grants, stamps, sheet
 consumption, stacking and redundancy), rather than trusting each slice's own tests.
    machines, the rings family included), tracked with canon text in
@@ -118,7 +119,7 @@ consumption, stacking and redundancy), rather than trusting each slice's own tes
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
    gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
-   families beyond the 96 typed of 127 remain candidate (b) — pick a frequently used
+   families beyond the 108 typed of 127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -4738,3 +4739,25 @@ within double mounted speed with no attack of opportunity from the attacked oppo
 Charge doubles the melee charge damage and triples it with a lance; Trample bridges into the overrun
 engine — a mounted overrun may not be avoided and the mount may hoof-attack a knocked-down target at
 the prone +4. The tail reads 31 of 127. Suite 2321 OK. All --checks 0.
+## The attack trades: the declared trade machines and the existing two-weapon machinery (2026-12-06)
+
+The trades slice splits twelve feats. The declared trades land as machines (tools/attack_trades.py):
+Power Attack subtracts up to the base attack bonus from melee attack rolls and adds it to melee
+damage — doubled for a two-handed weapon or a one-handed weapon wielded in two hands, nothing on a
+light weapon (unarmed strikes and natural weapons excepted, the penalty applying either way),
+lasting until the attacker's next turn; Combat Expertise trades up to −5 (never beyond BAB) for the
+same dodge bonus to AC until the attacker's next action; Cleave's extra same-weapon, same-bonus
+attack after dropping a creature runs once per round with no 5-foot step before it, Great Cleave
+without limit, and the mighty-cleaving weapon trait keys on owning cleave itself; Whirlwind Attack
+spends the full-round action on one full-BAB attack against each opponent in reach, forfeiting every
+bonus or extra attack; Spring Attack moves at least 5 feet before and after the melee attack within
+speed, immune to the attacked defender's attack of opportunity and blocked in heavy armor; Mobility
+supplies its stacking +4 dodge bonus against movement-caused attacks of opportunity, lost when
+Dexterity is denied. Weapon Finesse integrates into the derived sheet: a light weapon, rapier, whip,
+or spiked chain made for the wielder's size uses Dexterity for its attack ability, and a carried
+shield's armor check penalty still applies to the attack roll (natural weapons are always considered
+light). The remaining four feats already ride existing machines and flip with pointers:
+two_weapon_routine's baked penalty table (−4/−4 with the feat) and its off-hand attack steps carry
+Two-Weapon Fighting, Improved (a second off-hand attack at −5), and Greater (a third at −10), and
+derived_stats' shield-bash suppression is what Improved Shield Bash exists to skip. The tail reads
+19 of 127. Suite 2335 OK. All --checks 0.

@@ -234269,7 +234269,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Str 13, Power Attack.\n\nBenefit: If you deal a creature enough damage to make it drop (typically by dropping it to below 0 hit points or killing it), you get an immediate, extra melee attack against another creature within reach. You cannot take a 5-foot step before making this extra attack. The extra attack is with the same weapon and at the same bonus as the attack that dropped the previous creature. You can use this ability once per round.\n\nSpecial: A fighter may select Cleave as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 71
@@ -234298,6 +234298,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "cleaveGrant": {
+          "extraMeleeAttackOnDrop": true,
+          "sameWeaponSameBonus": true,
+          "noFiveFootStepBefore": true,
+          "usesPerRound": 1
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -234309,7 +234315,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py cleave_plan (record cleaveGrant: one extra same-weapon, same-bonus melee attack per round after dropping a creature; the mighty-cleaving weapon trait keys on owning this feat)"
       },
       "combat-casting": {
         "id": "combat-casting",
@@ -234347,7 +234354,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Int 13.\n\nBenefit: When you use the attack action or the full attack action in melee, you can take a penalty of as much as –5 on your attack roll and add the same number (+5 or less) as a dodge bonus to your Armor Class. This number may not exceed your base attack bonus. The changes to attack rolls and Armor Class last until your next action.\n\nNormal: A character without the Combat Expertise feat can fight defensively while using the attack or full attack action to take a –4 penalty on attack rolls and gain a +2 dodge bonus to Armor Class.\n\nSpecial: A fighter may select Combat Expertise as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 81
@@ -234372,6 +234379,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "combatExpertiseGrant": {
+          "maximumTrade": 5,
+          "maximumTradeFromBab": true,
+          "acBonusType": "dodge",
+          "lastsUntilNextAction": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -234383,7 +234396,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py combat_expertise_trade (record combatExpertiseGrant: up to -5, never beyond BAB, on melee attacks for the same dodge bonus to AC)"
       },
       "combat-reflexes": {
         "id": "combat-reflexes",
@@ -235158,7 +235172,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Str 13, Cleave, Power Attack, base attack bonus +4.\n\nBenefit: This feat works like Cleave, except that there is no limit to the number of times you can use it per round.\n\nSpecial: A fighter may select Great Cleave as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 241
@@ -235196,6 +235210,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "cleaveGrant": {
+          "extraMeleeAttackOnDrop": true,
+          "sameWeaponSameBonus": true,
+          "noFiveFootStepBefore": true,
+          "usesPerRound": null
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235207,7 +235227,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py cleave_plan (record cleaveGrant: as cleave with no per-round limit)"
       },
       "great-fortitude": {
         "id": "great-fortitude",
@@ -235313,7 +235334,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 19, Improved Two-Weapon Fighting, Two-Weapon Fighting, base attack bonus +11.\n\nBenefit: You get a third attack with your off-hand weapon, albeit at a –10 penalty.\n\nSpecial: A fighter may select Greater Two-Weapon Fighting as one of his fighter bonus feats.\n\nAn 11th-level ranger who has chosen the two-weapon combat style is treated as having Greater Two-Weapon Fighting, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 265
@@ -235362,7 +235383,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/equipment_slots.py two_weapon_routine (a third off-hand attack at -10 in the full-attack routine)"
       },
       "greater-weapon-focus": {
         "id": "greater-weapon-focus",
@@ -236052,7 +236074,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Shield Proficiency.\n\nBenefit: When you perform a shield bash, you may still apply the shield’s shield bonus to your AC.\n\nNormal: Without this feat, a character who performs a shield bash loses the shield’s shield bonus to AC until his or her next turn.\n\nSpecial: A fighter may select Improved Shield Bash as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 427
@@ -236087,7 +236109,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/derived_stats.py shield-bash suppression (the shield keeps its armor/shield bonus to AC while being used to bash)"
       },
       "improved-sunder": {
         "id": "improved-sunder",
@@ -236238,7 +236261,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 17, Two-Weapon Fighting, base attack bonus +6.\n\nBenefit: In addition to the standard single extra attack you get with an off-hand weapon, you get a second attack with it, albeit at a –5 penalty.\n\nNormal: Without this feat, you can only get a single extra attack with an off-hand weapon.\n\nSpecial: A fighter may select Improved Two-Weapon Fighting as one of his fighter bonus feats.\n\nA 6th-level ranger who has chosen the two-weapon combat style is treated as having Improved Two-Weapon Fighting, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 465
@@ -236283,7 +236306,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/equipment_slots.py two_weapon_routine (a second off-hand attack at -5 in the full-attack routine)"
       },
       "improved-unarmed-strike": {
         "id": "improved-unarmed-strike",
@@ -236615,7 +236639,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 13, Dodge.\n\nBenefit: You get a +4 dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a threatened area. A condition that makes you lose your Dexterity bonus to Armor Class (if any) also makes you lose dodge bonuses.\n\nDodge bonuses stack with each other, unlike most types of bonuses.\n\nSpecial: A fighter may select Mobility as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 601
@@ -236644,6 +236668,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "mobilityGrant": {
+          "dodgeAcVsMovementAoOs": 4,
+          "stacksWithOtherDodgeBonuses": true,
+          "lostWhenDexterityDenied": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -236656,7 +236685,8 @@
           "combat",
           "fighter-bonus",
           "defense"
-        ]
+        ],
+        "machine": "tools/attack_trades.py mobility_context (record mobilityGrant: a stacking +4 dodge bonus to AC against movement-caused attacks of opportunity, lost when Dexterity is denied)"
       },
       "mounted-archery": {
         "id": "mounted-archery",
@@ -236934,7 +236964,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Str 13.\n\nBenefit: On your action, before making attack rolls for a round, you may choose to subtract a number from all melee attack rolls and add the same number to all melee damage rolls. This number may not exceed your base attack bonus. The penalty on attacks and bonus on damage apply until your next turn.\n\nSpecial: If you attack with a two-handed weapon, or with a one-handed weapon wielded in two hands, instead add twice the number subtracted from your attack rolls. You can’t add the bonus from Power Attack to the damage dealt with a light weapon (except with unarmed strikes or natural weapon attacks), even though the penalty on attack rolls still applies. (Normally, you treat a double weapon as a one-handed weapon and a light weapon. If you choose to use a double weapon like a two-handed weapon, attacking with only one end of it in a round, you treat it as a two-handed weapon.)\n\nA fighter may select Power Attack as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 645
@@ -236959,6 +236989,13 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "powerAttackGrant": {
+          "maximumTradeFromBab": true,
+          "twoHandedDamageMultiplier": 2,
+          "lightWeaponDamageBonus": 0,
+          "unarmedAndNaturalGetBonus": true,
+          "lastsUntilNextTurn": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -236970,7 +237007,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py power_attack_trade (record powerAttackGrant: the BAB-capped melee attack trade, doubled for two-handed grips, no light-weapon damage bonus except unarmed strikes and natural weapons)"
       },
       "precise-shot": {
         "id": "precise-shot",
@@ -237769,7 +237807,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 13, Dodge, Mobility, base attack bonus +4.\n\nBenefit: When using the attack action with a melee weapon, you can move both before and after the attack, provided that your total distance moved is not greater than your speed. Moving in this way does not provoke an attack of opportunity from the defender you attack, though it might provoke attacks of opportunity from other creatures, if appropriate. You can’t use this feat if you are wearing heavy armor.\n\nYou must move at least 5 feet both before and after you make your attack in order to utilize the benefits of Spring Attack.\n\nSpecial: A fighter may select Spring Attack as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 789
@@ -237807,6 +237845,13 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "springAttackGrant": {
+          "moveAttackMove": true,
+          "totalWithinSpeed": true,
+          "minimumFiveFeetEachSide": true,
+          "noAoOFromAttackedDefender": true,
+          "heavyArmorBlocks": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -237818,7 +237863,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py spring_attack_plan (record springAttackGrant: move at least 5 feet before and after the melee attack, total within speed, no attack of opportunity from the attacked defender, heavy armor blocks)"
       },
       "stealthy": {
         "id": "stealthy",
@@ -238141,7 +238187,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "You can fight with a weapon in each hand. You can make one extra attack each round with the second weapon.\n\nPrerequisite: Dex 15.\n\nBenefit: Your penalties on attack rolls for fighting with two weapons are reduced. The penalty for your primary hand lessens by 2 and the one for your off hand lessens by 6.\n\nNormal: If you wield a second weapon in your off hand, you can get one extra attack per round with that weapon. When fighting in this way you suffer a –6 penalty with your regular attack or attacks with your primary hand and a –10 penalty to the attack with your off hand. If your off-hand weapon is light the penalties are reduced by 2 each. (An unarmed strike is always considered light.)\n\nSpecial: A 2nd-level ranger who has chosen the two-weapon combat style is treated as having Two-Weapon Fighting, even if he does not have the prerequisite for it, but only when he is wearing light or no armor.\n\nA fighter may select Two-Weapon Fighting as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 893
@@ -238177,7 +238223,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/equipment_slots.py two_weapon_routine (the baked two-weapon penalties table row with the feat: main-hand -4, off-hand -4; consumed by derived_stats' full-attack routine and two-weapon defense)"
       },
       "weapon-finesse": {
         "id": "weapon-finesse",
@@ -238185,7 +238232,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Base attack bonus +1.\n\nBenefit: With a light weapon, rapier, whip, or spiked chain made for a creature of your size category, you may use your Dexterity modifier instead of your Strength modifier on attack rolls. If you carry a shield, its armor check penalty applies to your attack rolls.\n\nSpecial: A fighter may select Weapon Finesse as one of his fighter bonus feats.\n\nNatural weapons are always considered light weapons.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 906
@@ -238210,6 +238257,17 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "weaponFinesseGrant": {
+          "abilityId": "dex",
+          "namedWeaponIds": [
+            "weapon:rapier",
+            "weapon:whip",
+            "weapon:chain-spiked"
+          ],
+          "madeForWielderSize": true,
+          "naturalWeaponsConsideredLight": true,
+          "shieldAcpStillApplies": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -238221,7 +238279,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py finesse_applies, consumed by derived_stats — with a light weapon, rapier, whip, or spiked chain made for the wielder's size, the melee attack ability is Dexterity instead of Strength, and a carried shield's armor check penalty still applies to the attack roll (record weaponFinesseGrant)"
       },
       "weapon-focus": {
         "id": "weapon-focus",
@@ -238345,7 +238404,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 13, Int 13, Combat Expertise, Dodge, Mobility, Spring Attack, base attack bonus +4.\n\nBenefit: When you use the full attack action, you can give up your regular attacks and instead make one melee attack at your full base attack bonus against each opponent within reach.\n\nWhen you use the Whirlwind Attack feat, you also forfeit any bonus or extra attacks granted by other feats, spells, or abilities.\n\nSpecial: A fighter may select Whirlwind Attack as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 937
@@ -238396,6 +238455,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "whirlwindGrant": {
+          "action": "full-round",
+          "oneAttackPerOpponentInReach": true,
+          "atFullBaseAttackBonus": true,
+          "forfeitsBonusAttacks": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -238407,7 +238472,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/attack_trades.py whirlwind_plan (record whirlwindGrant: a full-round action making one full-BAB melee attack against each opponent in reach, forfeiting all bonus or extra attacks)"
       },
       "widen-spell": {
         "id": "widen-spell",
@@ -449386,6 +449452,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/cleave/selection"
       },
+      "feats.byId/cleave/cleaveGrant": {
+        "title": "Cleave grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/cleave/cleaveGrant"
+      },
       "feats.byId/cleave/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -449426,6 +449497,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/combat-expertise/selection"
+      },
+      "feats.byId/combat-expertise/combatExpertiseGrant": {
+        "title": "Combat expertise grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/combat-expertise/combatExpertiseGrant"
       },
       "feats.byId/combat-expertise/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -449864,6 +449940,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/great-cleave/selection"
+      },
+      "feats.byId/great-cleave/cleaveGrant": {
+        "title": "Cleave grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/great-cleave/cleaveGrant"
       },
       "feats.byId/great-cleave/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -450622,6 +450703,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/mobility/selection"
       },
+      "feats.byId/mobility/mobilityGrant": {
+        "title": "Mobility grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/mobility/mobilityGrant"
+      },
       "feats.byId/mobility/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -450795,6 +450881,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/power-attack/selection"
+      },
+      "feats.byId/power-attack/powerAttackGrant": {
+        "title": "Power attack grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/power-attack/powerAttackGrant"
       },
       "feats.byId/power-attack/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -451266,6 +451357,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/spring-attack/selection"
       },
+      "feats.byId/spring-attack/springAttackGrant": {
+        "title": "Spring attack grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/spring-attack/springAttackGrant"
+      },
       "feats.byId/spring-attack/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -451477,6 +451573,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/weapon-finesse/selection"
       },
+      "feats.byId/weapon-finesse/weaponFinesseGrant": {
+        "title": "Weapon finesse grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/weapon-finesse/weaponFinesseGrant"
+      },
       "feats.byId/weapon-finesse/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -451568,6 +451669,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/whirlwind-attack/selection"
+      },
+      "feats.byId/whirlwind-attack/whirlwindGrant": {
+        "title": "Whirlwind grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/whirlwind-attack/whirlwindGrant"
       },
       "feats.byId/whirlwind-attack/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
