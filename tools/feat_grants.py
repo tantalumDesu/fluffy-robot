@@ -17,6 +17,12 @@ def weapon_proficiency_grants(core, picks):
         grant = feat.get('weaponProficiencyGrant')
         if not grant:
             continue
+        if feat.get('selection', {}).get('choiceKey') is None:
+            # A whole-category grant (simple-weapon-proficiency's prose has no
+            # weapon choice): every catalogue weapon of that category is held.
+            result |= {item_id for item_id, item in items.items()
+                       if item.get('kind') == 'weapon' and item.get('proficiency') == grant['category']}
+            continue
         key = pick.get('choices', {}).get('weaponId')
         item = items.get(key, {})
         if item.get('kind') != 'weapon' or item.get('proficiency') != grant['category']:

@@ -76,6 +76,36 @@ class PointerFactsTest(unittest.TestCase):
         self.assertEqual(FEATS['exotic-weapon-proficiency']['weaponProficiencyGrant'],
                          {'category': 'exotic'})
 
+    def test_the_simple_grant_expands_its_whole_category(self):
+        """A choiceless category grant contributes every catalogue weapon of
+        that category instead of raising on a missing weaponId choice: before
+        the 2026-12-06 fix, owning simple-weapon-proficiency crashed
+        derive_sheet (ValueError 'must select a weapon of its category')."""
+        from tools.feat_grants import weapon_proficiency_grants
+        simple = {item_id for item_id, item in CORE['inventory']['itemsById'].items()
+                  if item.get('kind') == 'weapon' and item.get('proficiency') == 'simple'}
+        self.assertTrue(simple)
+        self.assertEqual(weapon_proficiency_grants(CORE, [dict(featId='simple-weapon-proficiency',
+                                                               choices={})]), simple)
+        # A per-weapon pick still validates its choice against the category...
+        self.assertEqual(weapon_proficiency_grants(CORE, [dict(featId='martial-weapon-proficiency',
+                                                               choices={'weaponId': 'weapon:rapier'})]),
+                         {'weapon:rapier'})
+        # ...and fails closed on a malformed or cross-category pick.
+        for pick in (dict(featId='martial-weapon-proficiency', choices={}),
+                     dict(featId='martial-weapon-proficiency', choices={'weaponId': 'weapon:club'})):
+            with self.assertRaisesRegex(ValueError, 'must select a weapon of its category'):
+                weapon_proficiency_grants(CORE, [pick])
+        # End to end: deriving a sheet whose owner holds the simple feat no
+        # longer crashes, and the class weapon lines stay proficient.
+        from tools.derived_stats import derive_sheet
+        from tools.level_history import replay_level_history
+        sheet = derive_sheet(CORE, replay_level_history(CORE, ['wizard']), 'human',
+                             dict(str=10, dex=14, con=12, int=16, wis=12, cha=10),
+                             feat_choices=[dict(featId='simple-weapon-proficiency', choices={})],
+                             inventory_state=None, actor_id='hero')
+        self.assertTrue(sheet['attacks'])
+
     def test_the_proficiency_prose(self):
         self.assertIn('You make attack rolls with simple weapons normally.',
                       FEATS['simple-weapon-proficiency']['text'])

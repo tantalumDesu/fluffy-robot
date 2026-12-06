@@ -321,6 +321,35 @@ def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_s
     if not selection['repeatable'] or selection['distinctChoice']:
         existing = owns(feat_id, choice_key if selection['distinctChoice'] else None, choice_value) if owns else None
         check(None if existing is None else not existing, 'Feat already possessed for this selection')
+    grant = feat.get('weaponProficiencyGrant')
+    if grant:
+        # Redundancy gate: a proficiency feat is ineligible when the character
+        # already holds what it grants (race/class grants and owned proficiency
+        # feats). Unknown proficiency facts stay review, never silently pass.
+        proficiencies = snapshot.get('weaponProficiencies')
+        per_weapon, category_granted = set(), False
+        for pick in owned or ():
+            pick_grant = feats.get(pick['featId'], {}).get('weaponProficiencyGrant')
+            if not pick_grant:
+                continue
+            if feats[pick['featId']].get('selection', {}).get('choiceKey') is None:
+                category_granted = True
+            elif pick.get('choices', {}).get('weaponId'):
+                per_weapon.add(pick['choices']['weaponId'])
+        if selection['choiceKey'] is None:
+            # The prose grants the whole category: redundant only when every
+            # weapon of that category is already held, not when one matches.
+            needed = (snapshot.get('weaponCatalogByCategory') or {}).get(grant['category'])
+            held = None if proficiencies is None else set(proficiencies) | per_weapon
+            known = category_granted or (bool(needed) and held is not None)
+            check(None if not known else not (category_granted or needed <= held),
+                  'You are already proficient with all ' + grant['category'] + ' weapons')
+        else:
+            known = proficiencies is not None or bool(per_weapon)
+            held = set(proficiencies or ()) | per_weapon
+            redundant = None if not known or not choice_value else choice_value not in held
+            check(redundant, 'You are already proficient with ' +
+                  (str(choice_value).split(':')[-1] if choice_value else 'the chosen weapon'))
     if selection['choiceNeedsReview']:
         verified = (snapshot.get('naturalAttackIds') if feat_id == 'improved-natural-attack' else
                     snapshot.get('eligibleChoiceIdsByFeat', {}).get(feat_id))

@@ -4672,3 +4672,19 @@ inside), pulls the cart at its world location through the vehicle-load resolutio
 the unrecorded actor's saddlebags wear is refused. Attempt-ID uniqueness across all five
 machines, the gapless entry counter, and the player-view allowlist hold. Suite 2104 OK.
 All --checks 0.
+## The proficiency redundancy gate: the drow's rapier refuses the redundant feat (2026-12-06)
+
+The double-proficiency question closed with two engine changes. First, the verification: the numeric
+layer was already deduplicated — derived_stats unions the per-weapon proficiency feat grants with
+the class and race proficiencies into one set, and each weapon line's nonproficiency penalty is
+binary, so a drow fighter with martial-weapon-proficiency (the rapier) on top of the racial grant
+scores exactly one proficiency credit, never two. Second, the enforcement gap: feat selection never
+asked whether the grant was already held, so a DM-confirmed redundant take could spend a feat for
+nothing. The selection checker now refuses martial and exotic weapon-proficiency when the chosen
+weapon is already proficient (the drow's racial rapier makes the feat ineligible, raised at level-up
+with or without DM confirmation), and refuses simple-weapon-proficiency only when the entire simple
+category is already held — the fighter's class grant qualifies, the drow's three racial weapons do
+not. The snapshot builder supplies the catalogue-per-category map the whole-category test reads. The
+same probe caught a crash: a character owning simple-weapon-proficiency could not derive a sheet at
+all (the grant resolver demanded a weaponId choice the choiceless category grant never has); it now
+expands the grant's whole category. Suite 2271 OK. All --checks 0.

@@ -144,3 +144,48 @@ class FeatSelectionTest(unittest.TestCase):
                                     dict(feats=[], classLevels={'monk': 2}, abilityScores={'dex': 13, 'wis': 13},
                                          baseAttackBonus=2))
         self.assertEqual(records[0]['status'], 'ineligible')
+
+    def test_proficiency_feats_fail_when_already_proficient(self):
+        """The 2026-12-06 ruling: a proficiency feat is ineligible when the
+        character already holds what it grants, so a drow cannot spend a feat
+        on the rapier proficiency the race already gave."""
+        from tools.class_abilities import feature_snapshot
+        from tools.level_history import replay_level_history
+        core = load_core()
+        drow = dict(feature_snapshot(core, replay_level_history(core, ['wizard']), race_id='drow'), feats=[])
+        fighter = dict(feature_snapshot(core, replay_level_history(core, ['fighter']), race_id='human'), feats=[])
+        result = check_feat_selection(self.feats, 'martial-weapon-proficiency', drow,
+                                      choices={'weaponId': 'weapon:rapier'})
+        self.assertEqual(result['status'], 'ineligible')
+        self.assertIn('You are already proficient with rapier', result['failed'])
+        # A martial weapon the drow lacks is not redundant: no proficiency label.
+        result = check_feat_selection(self.feats, 'martial-weapon-proficiency', drow,
+                                      choices={'weaponId': 'weapon:longsword'})
+        self.assertEqual(result['status'], 'needs-review')
+        self.assertFalse([label for label in result['failed'] if 'already proficient' in label])
+        # The fighter holds the whole martial category through the class grant.
+        result = check_feat_selection(self.feats, 'martial-weapon-proficiency', fighter,
+                                      choices={'weaponId': 'weapon:longsword'})
+        self.assertEqual(result['status'], 'ineligible')
+        self.assertIn('You are already proficient with longsword', result['failed'])
+        # The simple feat is redundant only when the whole category is held:
+        # the fighter's class grant covers every simple weapon.
+        result = check_feat_selection(self.feats, 'simple-weapon-proficiency', fighter)
+        self.assertEqual(result['status'], 'ineligible')
+        self.assertIn('You are already proficient with all simple weapons', result['failed'])
+        # The drow lacks the simple category, so the feat still buys something.
+        self.assertEqual(check_feat_selection(self.feats, 'simple-weapon-proficiency', drow)['status'],
+                         'eligible')
+        # An owned whole-category grant makes the same feat redundant outright.
+        owned = dict(drow, feats=[dict(featId='simple-weapon-proficiency', choices={})])
+        self.assertEqual(check_feat_selection(self.feats, 'simple-weapon-proficiency', owned),
+                         dict(status='ineligible',
+                              failed=['Feat already possessed for this selection',
+                                      'You are already proficient with all simple weapons'],
+                              needsReview=[]))
+        # Unknown proficiency facts stay review, never silently pass.
+        result = check_feat_selection(self.feats, 'exotic-weapon-proficiency',
+                                      {'feats': [], 'baseAttackBonus': 1, 'abilityScores': {'str': 13}},
+                                      choices={'weaponId': 'weapon:sword-bastard'})
+        self.assertEqual(result['status'], 'needs-review')
+        self.assertIn('You are already proficient with sword-bastard', result['needsReview'])

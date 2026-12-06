@@ -1938,3 +1938,24 @@ spell-knowledge's two learned spells point at the epic casting-feat machines
 (epic_slot_grants / epic_known_levels). The audit's feat count reads 53 (was 77): the
 remaining feats are the sheet-facing families — maneuvers, ranged, mounted, class-support —
 awaiting their slices. Suite 2269 OK. All --checks 0.
+## The proficiency redundancy gate: no double-dipping, and the simple-grant crash fix (2026-12-06)
+
+The double-proficiency question probed the numeric layer first and found it already sound:
+derived_stats unions the per-weapon feat grants with the class/race proficiencies into one set (a
+drow fighter's rapier line credits exactly one proficiency breakdown entry with the redundant
+martial-weapon-proficiency pick present or absent), and weapon_fit's nonproficiency penalty is
+binary per weapon line, so no double credit or doubled −4 can arise. The real gap was at selection
+time: nothing refused a proficiency feat whose grant the character already holds, and a DM-confirmed
+redundant take would spend the feat for nothing. check_feat_selection now carries the redundancy
+gate: martial and exotic weapon-proficiency fail with "You are already proficient with <weapon>"
+when the chosen weapon is already held (the drow's racial rapier refuses martial-weapon-proficiency
+with the rapier), and simple-weapon-proficiency — whose prose grants the whole category — fails only
+when every catalogue simple weapon is already held (the fighter's class grant covers it; the drow's
+three racial weapons do not). Owned picks contribute their own grants, so a take is redundant
+against prior takes as well as class/race grants; unknown proficiency facts stay review, never
+silent passes, and record_level_choices raises on the ineligible pick with or without DM
+confirmation. feature_snapshot builds the weaponCatalogByCategory map the whole-category test reads.
+The probe also caught a live crash: owning simple-weapon-proficiency raised ValueError in
+feat_grants.weapon_proficiency_grants, which demanded a weaponId choice the choiceless category
+grant never has — it now expands the grant's whole category (per-weapon picks still fail closed on
+malformed or cross-category choices). Suite 2271 OK. All --checks 0.

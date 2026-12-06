@@ -819,8 +819,9 @@ def feature_snapshot(core, history, *, race_id=None, owned_feats=(), feats_by_id
     """The class-derived fragment of a feat-prerequisite snapshot.
 
     Provides what evaluate_requirements reads: features (ability ids plus the
-    semantic aliases feat clauses use), feature-count keys, and class weapon
-    proficiencies including racial familiarity. The caller still owns ability
+    semantic aliases feat clauses use), feature-count keys, class weapon
+    proficiencies including racial familiarity, and the catalogue weapons per
+    proficiency category. The caller still owns ability
     scores and skill ranks.
     """
     class_levels = history['classLevels']
@@ -870,6 +871,14 @@ def feature_snapshot(core, history, *, race_id=None, owned_feats=(), feats_by_id
         snapshot['metamagicFeatCount'] = len({pick['featId'] for pick in owned_feats
                                               if feats_by_id.get(pick['featId'], {}).get('category', '').casefold() == 'metamagic'})
     snapshot['weaponProficiencies'] = class_weapon_proficiencies(core, class_levels, race_id=race_id)
+    items = core['inventory']['itemsById']
+    # The catalogue weapons per proficiency category: lets the selection checker
+    # test whether a whole-category proficiency feat (simple-weapon-proficiency)
+    # is already fully covered by held proficiencies.
+    snapshot['weaponCatalogByCategory'] = {category: {item_id for item_id, item in items.items()
+                                                     if item.get('kind') == 'weapon'
+                                                     and item.get('proficiency') == category}
+                                           for category in ('simple', 'martial', 'exotic')}
     return snapshot
 
 
