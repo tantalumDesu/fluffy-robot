@@ -2081,3 +2081,11 @@ locked with behavioral tests. The hunt's report (EXPLOIT-FINDINGS.md, now tracke
 decisions; the hireling economy and the combat-composition enforcement queue as deferred rules. A
 mid-turn sandbox recycle re-restored the stale base state; recovery preserved the session's edits
 and the worktree was verified clean before the commit. Suite 2330 OK. All --checks 0.
+## The campaign scenario binds the ledgers end to end (2026-12-07)
+
+tools/test_campaign_scenario.py plays the long-horizon campaign the owner asked for before new
+implementations: feats, advancement and the award cap, ledger-enforced crafting with
+caller-committed debits, the sale economy, combat on the clock, energy drain into two Restoration
+castings. The engine held at every seam; the pass's two surprises were the scenario's own
+assumptions, each verified against the corpus (Restoration's no-XP-cost text; the 24-hour drain-save
+window and the one-level-per-casting limit). Suite 2332 OK. All --checks 0.
