@@ -23,12 +23,9 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 139 entries (wondrous 92, rings 23,
+   machines. The remaining reference-only item tail is 136 entries (wondrous 89, rings 23,
    rods 11, artifacts 13), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the strand of
-   prayer beads' bead inventory (plus typed karma/summons/wind walk — the month convention
-   resolved 2026-12-06 as 30 fixed days and the marble elephant/goat of travail animate on
-   it), the flight-item
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the flight-item
    slice (carpet of flying, wings of flying, horseshoes of a zephyr, slippers of spider climbing —
    the compared spells are all typed), the crystal ball's scrying sensor, and the scabbard of keen
    edges' cross-item blade relation. Spell and feat
@@ -480,14 +477,17 @@ exception or policy change requires a new decision.
   consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
   sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
   ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
-  (deck, staff, hammer, book, talismans, orbs). The resolved month convention (2026-12-06:
+  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 prayer-beads slice typed the
+  three strands (bead inventories, the activation machine, the reveal gate, per-bead daily
+  windows, the once-ever summons bead) riding typed spells end to end; the resolved month
+  convention (2026-12-06:
   30 fixed days, `day//30`) brought the marble elephant in — fourteen summon machines now
   type. The 2026-12-06 vocabulary batch added the
   generic grant vocabulary (sustenance, regeneration, feat grants, caster-level bonuses, spell
   absorption with the burn-out clock, immunity with the web-movement exception, language grants,
   trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
   arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
-  139 entries stay reference-only with recorded
+  136 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4209,3 +4209,26 @@ month, up to 12 hours, nightmare statistics stay caller-supplied). Pinned by the
 machine tests (17): the four-use month cap, the boundary freeing the budget, a use at a
 month's end not carrying across, and the backwards-clock refusal. UNTYPED-ENTRIES.md
 regenerated: 140 → 139 (wondrous 93 → 92). Suite 2003 OK.
+
+## Prayer beads typed: the strand inventory and the bead machine (2026-12-06)
+
+`tools/prayer_beads.py` types the three strands of prayer beads with their bead inventories
+and the activation machine, pinned by `tools/test_prayer_beads.py` (14 tests). The queued
+"type karma/summons/wind walk first" resolved on recon: every bead-castable spell is already
+typed in the catalog (bless, cure serious wounds, remove blindness/deafness, remove disease,
+chaos hammer, holy smite, order's wrath, unholy blight, wind walk) — karma and summons are
+item effects, not spells, and the stale family note predating the transmutation slices fell
+away. The machine: the reveal gate (the strand's powers are known once the owner casts a
+divine spell while owning it — strand-wide, recorded once); spell-trigger beads (blessing,
+healing, smiting, wind walking) need the trigger capability confirmed and a caller-confirmed
+caster level (the prose states none), then apply the typed spell through the shared
+`apply_spell` machinery — bless's minute-per-level expiry rides the catalog, instantaneous
+cures/smites deliver caller-side like scrolls, and dice-bearing spells need a roll function;
+karma and summons are divine-caster-activated. Karma returns a `caster-level-bonus` +4 pair
+with a 10-minute expiry the sheet consumes into `itemGrantFacts` — the vocabulary batch's op
+working end to end from an activation. Summons works once ever: the bead flips nonmagical
+while the strand keeps working, and the receipt carries the day-long emissary window, the
+caller-side resolution, and the deity's punishment note verbatim. Per-bead once-per-day
+windows track the campaign day; the profiles carry the removed-bead-loses-power rule and the
+price deductions (blessing 600 gp … wind walking 46,800 gp). UNTYPED-ENTRIES.md regenerated:
+139 → 136 (wondrous 92 → 89). Suite 2020 OK.

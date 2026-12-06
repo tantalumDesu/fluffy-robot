@@ -1432,3 +1432,21 @@ elephant resolves in companions.creaturesById) and the goat of travail unblocked
 12 h cap, nightmare stats stay caller-supplied). tools/test_item_summons.py 17 tests
 (month cap, boundary frees, month-end use doesn't carry, backwards-clock refusal).
 UNTYPED 140 → 139 (wondrous 93 → 92). Suite 2003 OK. All --checks 0.
+
+## Prayer beads typed: strand inventory + bead machine (2026-12-06)
+
+tools/prayer_beads.py types the three strands with their bead inventories and the activation
+machine. Recon resolved the queued "type karma/summons/wind walk first": every
+bead-castable spell is already typed (bless, cure serious wounds, remove blindness/deafness,
+remove disease, chaos hammer, holy smite, order's wrath, unholy blight, wind walk) — karma
+and summons are item effects, not spells; the stale family note dropped. The machine: the
+strand-wide reveal gate (owner casts a divine spell while owning), spell-trigger beads ride
+the shared apply_spell machinery at a caller-confirmed caster level (bless expiry from the
+catalog; instantaneous cures/smites deliver caller-side like scrolls; dice spells need a
+roll function), karma returns a caster-level-bonus +4 pair with a 10-minute expiry the sheet
+consumes into itemGrantFacts, and the summons bead works once ever (bead flips nonmagical,
+strand keeps working; the receipt carries the day-long emissary window and the deity's
+punishment note). Per-bead once-per-day windows track the campaign day. Profiles carry the
+removed-bead-loses-power rule and the price deductions.
+tools/test_prayer_beads.py 14 tests. UNTYPED 139 → 136 (wondrous 92 → 89). Suite 2020 OK.
+All --checks 0.

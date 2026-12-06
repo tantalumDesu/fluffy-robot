@@ -112,9 +112,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # the haversack keeps reference-only with its profile), the summon,
         # container, consumable, and unique slices, the vocabulary batch
         # (seven ioun stones, cloak of arachnida, belt of dwarvenkind, robe
-        # of the archmagi, five golem manuals), and the marble elephant (the
-        # resolved month convention unblocked it).
-        self.assertEqual(len(reference), 92)
+        # of the archmagi, five golem manuals), the marble elephant (the
+        # resolved month convention unblocked it), and the three strands of
+        # prayer beads (the bead inventory landed with the activation
+        # machine).
+        self.assertEqual(len(reference), 89)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

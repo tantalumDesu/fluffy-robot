@@ -256453,13 +256453,44 @@
         "name": "Strand of prayer beads, lesser",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1157
         },
         "descriptionFamilyId": "strand-of-prayer-beads",
-        "stayReason": "needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)"
+        "beadProfile": {
+          "beadsById": {
+            "blessing": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast bless.",
+              "spells": [
+                "bless"
+              ]
+            },
+            "healing": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast his choice of cure serious wounds, remove blindness/deafness, or remove disease.",
+              "spells": [
+                "cure-serious-wounds",
+                "remove-blindness-deafness",
+                "remove-disease"
+              ]
+            }
+          },
+          "activation": "the beads of blessing, smiting, and wind walking function as spell trigger items; the beads of karma and summons can be activated by any character capable of casting divine spells",
+          "dailyRule": "each special bead can be used once per day, except for the bead of summons, which works only once and then becomes nonmagical",
+          "carriedAnywhereOnPerson": "the owner need not hold or wear the strand in any specific location, as long as he carries it somewhere on his person",
+          "removedBeadLosesPower": "the power of a special bead is lost if it is removed from the strand",
+          "priceDeductionsGpById": {
+            "blessing": 600,
+            "healing": 9000
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1157
+          }
+        }
       },
       "magic:wondrous:bag-of-holding-type-iv": {
         "id": "magic:wondrous:bag-of-holding-type-iv",
@@ -258233,13 +258264,60 @@
         "name": "Strand of prayer beads",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1157
         },
         "descriptionFamilyId": "strand-of-prayer-beads",
-        "stayReason": "needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)"
+        "beadProfile": {
+          "beadsById": {
+            "healing": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast his choice of cure serious wounds, remove blindness/deafness, or remove disease.",
+              "spells": [
+                "cure-serious-wounds",
+                "remove-blindness-deafness",
+                "remove-disease"
+              ]
+            },
+            "karma": {
+              "kind": "divine-activated",
+              "revealed": "Wearer casts his spells at +4 caster level. Effect lasts 10 minutes.",
+              "casterLevelBonus": {
+                "amount": 4,
+                "durationMinutes": 10
+              }
+            },
+            "smiting": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast chaos hammer, holy smite, order’s wrath, or unholy blight (Will DC 17 partial).",
+              "spells": [
+                "chaos-hammer",
+                "holy-smite",
+                "orders-wrath",
+                "unholy-blight"
+              ],
+              "willSave": {
+                "dc": 17,
+                "mode": "partial"
+              }
+            }
+          },
+          "activation": "the beads of blessing, smiting, and wind walking function as spell trigger items; the beads of karma and summons can be activated by any character capable of casting divine spells",
+          "dailyRule": "each special bead can be used once per day, except for the bead of summons, which works only once and then becomes nonmagical",
+          "carriedAnywhereOnPerson": "the owner need not hold or wear the strand in any specific location, as long as he carries it somewhere on his person",
+          "removedBeadLosesPower": "the power of a special bead is lost if it is removed from the strand",
+          "priceDeductionsGpById": {
+            "healing": 9000,
+            "karma": 20000,
+            "smiting": 16800
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1157
+          }
+        }
       },
       "magic:wondrous:cloak-of-the-bat": {
         "id": "magic:wondrous:cloak-of-the-bat",
@@ -260425,13 +260503,64 @@
         "name": "Strand of prayer beads, greater",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1157
         },
         "descriptionFamilyId": "strand-of-prayer-beads",
-        "stayReason": "needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)"
+        "beadProfile": {
+          "beadsById": {
+            "healing": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast his choice of cure serious wounds, remove blindness/deafness, or remove disease.",
+              "spells": [
+                "cure-serious-wounds",
+                "remove-blindness-deafness",
+                "remove-disease"
+              ]
+            },
+            "karma": {
+              "kind": "divine-activated",
+              "revealed": "Wearer casts his spells at +4 caster level. Effect lasts 10 minutes.",
+              "casterLevelBonus": {
+                "amount": 4,
+                "durationMinutes": 10
+              }
+            },
+            "summons": {
+              "kind": "divine-activated",
+              "revealed": "Summons a powerful creature of appropriate alignment from the Outer Planes (an angel, devil, etc.) to aid the wearer for one day.",
+              "usesEver": 1,
+              "emissary": {
+                "durationHours": 24,
+                "resolution": "caller-side powerful outsider of appropriate alignment from the Outer Planes",
+                "frivolousPunishment": "If the wearer uses the bead of summons to summon a deity’s emissary frivolously, the deity takes that character’s items and places a geas upon him as punishment in the very least."
+              }
+            },
+            "wind-walking": {
+              "kind": "spell-trigger",
+              "revealed": "Wearer can cast wind walk.",
+              "spells": [
+                "wind-walk"
+              ]
+            }
+          },
+          "activation": "the beads of blessing, smiting, and wind walking function as spell trigger items; the beads of karma and summons can be activated by any character capable of casting divine spells",
+          "dailyRule": "each special bead can be used once per day, except for the bead of summons, which works only once and then becomes nonmagical",
+          "carriedAnywhereOnPerson": "the owner need not hold or wear the strand in any specific location, as long as he carries it somewhere on his person",
+          "removedBeadLosesPower": "the power of a special bead is lost if it is removed from the strand",
+          "priceDeductionsGpById": {
+            "healing": 9000,
+            "karma": 20000,
+            "summons": 20000,
+            "wind-walking": 46800
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1157
+          }
+        }
       },
       "magic:wondrous:amulet-of-mighty-fists-4": {
         "id": "magic:wondrous:amulet-of-mighty-fists-4",
@@ -447275,6 +447404,32 @@
         "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser",
         "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/source"
       },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById": {
+        "title": "Beads by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById/blessing": {
+        "title": "Blessing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById/blessing"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById/healing": {
+        "title": "Healing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/beadsById/healing"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/priceDeductionsGpById": {
+        "title": "Price deductions gp by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-lesser/beadProfile/priceDeductionsGpById"
+      },
       "inventory.itemsById/magic:wondrous:bag-of-holding-type-iv": {
         "title": "Bag of holding type IV",
         "kind": "reference",
@@ -448068,6 +448223,47 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads",
         "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/source"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById": {
+        "title": "Beads by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/healing": {
+        "title": "Healing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/healing"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/karma": {
+        "title": "Karma",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/karma"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/karma/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/karma/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/smiting": {
+        "title": "Smiting",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/smiting"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/smiting/willSave": {
+        "title": "Will save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/beadsById/smiting/willSave"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/priceDeductionsGpById": {
+        "title": "Price deductions gp by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads/beadProfile/priceDeductionsGpById"
       },
       "inventory.itemsById/magic:wondrous:cloak-of-the-bat": {
         "title": "Cloak of the bat",
@@ -449129,6 +449325,52 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater",
         "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/source"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile": {
+        "title": "Bead profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById": {
+        "title": "Beads by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/healing": {
+        "title": "Healing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/healing"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/karma": {
+        "title": "Karma",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/karma"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/karma/casterLevelBonus": {
+        "title": "Caster level bonus",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/karma/casterLevelBonus"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/summons": {
+        "title": "Summons",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/summons"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/summons/emissary": {
+        "title": "Emissary",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/summons/emissary"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/wind-walking": {
+        "title": "Wind walking",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/beadsById/wind-walking"
+      },
+      "inventory.itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/priceDeductionsGpById": {
+        "title": "Price deductions gp by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:strand-of-prayer-beads-greater/beadProfile/priceDeductionsGpById"
       },
       "inventory.itemsById/magic:wondrous:amulet-of-mighty-fists-4": {
         "title": "Amulet of mighty fists +4",

@@ -42,7 +42,6 @@ SECTION_NOTES = {
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
-    'strand-of-prayer-beads': 'needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)',
     'crystal-ball': 'scrying is untyped (audit)',
     'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
     'ioun-stones': 'the vibrant purple prism alone stays reference — spell storing awaits the shared store/expend machine (the spell-storing rings stay reference with it)',

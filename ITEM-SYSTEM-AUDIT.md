@@ -139,8 +139,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 139 stay reference-only across all item
-   families (wondrous 92, rings 23, rods 11, artifacts 13).** The typed set: the
+5. **Remaining wondrous items** — **mostly typed; 136 stay reference-only across all item
+   families (wondrous 89, rings 23, rods 11, artifacts 13).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -162,7 +162,11 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    specific cursed items, the intelligent-item rules, the fifteen artifacts, and the artifact
    machines (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
    `tools/intelligent_items.py`, `tools/artifacts.py`, `tools/artifact_machines.py`) closed the
-   item sources. The 2026-12-06 vocabulary batch (`tools/vocab_items.py` + the
+   item sources. The 2026-12-06 prayer-beads slice (`tools/prayer_beads.py`) typed the three
+   strands with their bead inventories and the activation machine — every bead-castable spell
+   is typed (the queued "type karma/summons/wind walk first" resolved on recon: karma and
+   summons are item effects, not spells; wind walk typed with the transmutation slices).
+   The 2026-12-06 vocabulary batch (`tools/vocab_items.py` + the
    `wearerGate`/fact consumption in `tools/derived_stats.py`) typed seven more ioun stones
    (clear spindle, iridescent spindle, pearly white spindle, dark blue rhomboid, orange prism,
    and the two absorbing ellipsoids), the cloak of arachnida, the belt of dwarvenkind, the robe
@@ -176,8 +180,7 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    spell-storing rings stay reference with it), and eyes of petrification (untyped petrification
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
-   next per-family designs: the prayer beads (type the karma/summons/wind walk spells from
-   SPELLBOOK.txt first, then the beads ride them), the
+   next per-family designs: the
    scabbard of keen edges (a cross-item blade relation), the flight-item slice (carpet of flying,
    wings of flying, horseshoes of a zephyr, slippers of spider climbing — their compared spells are
    typed), and the crystal ball's scrying sensor. The
