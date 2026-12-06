@@ -404,7 +404,7 @@ def link_cursed_items(items, lines, source):
           'Constitution damage',
           span=6, activation='imbibed',
           effect=dict(saves=[dict(kind='Fortitude', dc=16, timing='on drinking',
-                                  failure='1d6 Constitution damage'.replace('1d6', '1d10')),
+                                  failure='1d10 Constitution damage'),
                              dict(kind='Fortitude', dc=16, timing='one minute later',
                                   failure='1d10 Constitution damage')]))
 

@@ -90,9 +90,10 @@ def don_cursed_item(core, inventory, encounter, actor_id, instance_id, *, attemp
                                                  'sequence')
         if trigger.get('oncePerWearer'):
             curse_state['functioned'] = True
+        state_row = updated['itemsByInstanceId'][instance_id].setdefault('state', {})
         if trigger.get('itemDiesAfterFunctioning') and save_succeeded is False:
-            updated['itemsByInstanceId'][instance_id]['state']['nonmagical'] = True
-        updated['itemsByInstanceId'][instance_id].setdefault('state', {})['curseState'] = curse_state
+            state_row['nonmagical'] = True
+        state_row['curseState'] = curse_state
         receipt['curseState'] = deepcopy(curse_state)
         receipt['status'] = 'curse-took-hold'
     else:
