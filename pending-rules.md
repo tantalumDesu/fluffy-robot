@@ -78,3 +78,27 @@ weapon proficiency ('crossbow (hand, light, or heavy)' includes the hand crossbo
 type)' includes the punching dagger). The DM confirmed the two readings the prose leaves implicit:
 bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, rogue, bard, druid)
 means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
+
+**Deferred (2026-12-07, the exploit hunt): a hireling and follower economy.** The Leadership
+machines hold the table's numbers (the cohort never exceeds level − 2, kills drag the score
+down), but the follower army the score yields at high Charisma — 163 followers at score 26+ —
+has no production, payroll, or upkeep machinery to exploit or to govern. When a hireling
+system is built, revisit the follower economy against the min-max forum patterns the exploit
+hunt recorded in EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the
+future.**
+
+**Deferred (2026-12-07, the exploit hunt): combat-composition enforcement on the encounter
+clock.** The machines gate their own facts but not their composition — Manyshot's
+standard-action rule, Deflect Arrows' once-per-round, Whirlwind plus Cleave chains — which
+matches the declared-trade design. A more robust combat system leveraging the already-
+implemented campaign clock can enforce action composition then (F7 in EXPLOIT-FINDINGS.md).
+
+**Resolved (2026-12-07): the exploit-hunt decisions.** F1 — every XP spender now enforces the
+character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG
+no-delevel rule shared with the restoration payment); the crafting machines take the creator's
+effective XP and character level and record the debit for the caller to commit. Levels already
+gate on XP through the advancement machinery. F2 — the epic feat rate bounds every per-take
+stack (`epic_take_cap`: one take at 21st and one more every three levels; the DC-118
+composition cannot be built). F3 — the level-21 epic prerequisite was already baked and
+hard-gating; locking tests added. F4, F5, F6 kept as recorded; F7 deferred to the combat-clock
+note above.

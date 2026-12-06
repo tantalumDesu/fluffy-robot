@@ -42,7 +42,7 @@ class StartJobTest(unittest.TestCase):
     def test_canon_quote_and_start_costs(self):
         state, base, spent_on_base = ledger_with_base()
         out = start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                                 creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                                 creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         job = out['craftingJob']
         # Effective bonus 2 (+1 enhancement + keen's +1 equivalent): magic base
         # 8,000 gp, market 8,315 gp; supplies half, XP 1/25, one day per 1,000 gp.
@@ -58,17 +58,17 @@ class StartJobTest(unittest.TestCase):
     def test_one_item_at_a_time_and_abandon_wastes(self):
         state, base, spent_on_base = ledger_with_base()
         out = start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                                 creator=CREATOR, glow=False, xp_paid=True, **SELECTION)
+                                 creator=CREATOR, glow=False, creator_xp=1000000, creator_character_level=20, **SELECTION)
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, out, 'smith', now=JOB_NOW, base_instance_id=base,
-                               creator=CREATOR, glow=False, xp_paid=True, **SELECTION)
+                               creator=CREATOR, glow=False, creator_xp=1000000, creator_character_level=20, **SELECTION)
         out, wasted = abandon_crafting_job(out)
         self.assertEqual((wasted['suppliesCp'], wasted['xp']), (400000, 320))
         # The waste is real: the purse is not refunded and a new job can start.
         self.assertEqual(out['balancesCp']['smith'], 100000000 - spent_on_base - 400000)
         self.assertNotIn('craftingJob', out)
         out = start_crafting_job(CORE, out, 'smith', now=JOB_NOW, base_instance_id=base,
-                                 creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                                 creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         self.assertEqual(out['craftingJob']['status'], 'in-progress')
 
     def test_fail_closed_before_any_spend(self):
@@ -78,15 +78,15 @@ class StartJobTest(unittest.TestCase):
                          availableSpellIds=['keen-edge'])
         no_spells = dict(casterLevel=10, featIds=['craft-magic-arms-and-armor'])
         cases = [
-            dict(glow=None, xp_paid=True),                    # undecided binding glow
-            dict(glow=True, xp_paid=False),                   # unpaid XP
-            dict(glow=True, xp_paid=True, effect_ids=('weapon-enhancement-1', 'weapon-enhancement-2')),
-            dict(glow=True, xp_paid=True, effect_ids=('weapon-dancing',)),
-            dict(glow=True, xp_paid=True, recipe_id='magic-armor-shield'),
-            dict(glow=False, xp_paid=True, creator=low_level),
-            dict(glow=True, xp_paid=True, creator=no_creator),
-            dict(glow=True, xp_paid=True, creator=no_spells),
-            dict(glow=True, xp_paid=True, base_facts={'masterwork': False}),
+            dict(glow=None, creator_xp=1000000, creator_character_level=20),                    # undecided binding glow
+            dict(glow=True),                                 # unpaid XP
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, effect_ids=('weapon-enhancement-1', 'weapon-enhancement-2')),
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, effect_ids=('weapon-dancing',)),
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, recipe_id='magic-armor-shield'),
+            dict(glow=False, creator_xp=1000000, creator_character_level=20, creator=low_level),
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, creator=no_creator),
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, creator=no_spells),
+            dict(glow=True, creator_xp=1000000, creator_character_level=20, base_facts={'masterwork': False}),
         ]
         for case in cases:
             kwargs = dict(SELECTION)
@@ -106,25 +106,25 @@ class StartJobTest(unittest.TestCase):
                                effect_ids=('armor-enhancement-1',), base_facts={'masterwork': True})
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=armor_base,
-                               creator=CREATOR, glow=True, xp_paid=True, **armor_selection)
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **armor_selection)
         started = start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=armor_base,
-                                     creator=CREATOR, glow=None, xp_paid=True, **armor_selection)
+                                     creator=CREATOR, glow=None, creator_xp=1000000, creator_character_level=20, **armor_selection)
         self.assertIsNone(started['craftingJob']['proposal']['glow'])
 
     def test_the_base_instance_must_be_held_by_the_creator(self):
         state, base, _ = ledger_with_base()
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id='no-such-instance',
-                               creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         state, other = register_magic_loot(CORE, state, dict(kind='carrier', actorId='ally'),
                                            owner_id='ally', base_item_id='weapon:mace-heavy',
                                            effect_ids=['weapon-enhancement-1'])
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=other,
-                               creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                               creator=CREATOR, glow=True, xp_paid=True,
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20,
                                base_item_id='weapon:mace-heavy', recipe_id='magic-weapon',
                                effect_ids=('weapon-enhancement-1',), base_facts={'masterwork': True})
 
@@ -132,7 +132,7 @@ class StartJobTest(unittest.TestCase):
         state, base, spent_on_base = ledger_with_base(purse_cp=1600)
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                               creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         self.assertNotIn('craftingJob', state)
 
     def test_fractional_quotes_refuse_rather_than_round(self):
@@ -154,7 +154,7 @@ class StartJobTest(unittest.TestCase):
             selection = dict(SELECTION, effect_ids=('weapon-enhancement-1', flat_effect))
             with self.assertRaises(ValueError):
                 start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                                   creator=CREATOR, glow=True, xp_paid=True, **selection)
+                                   creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **selection)
 
 
 class WorkTest(unittest.TestCase):
@@ -162,7 +162,7 @@ class WorkTest(unittest.TestCase):
         state, base, _ = ledger_with_base()
         self.base = base
         self.job = start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                                      creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                                      creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
 
     def test_days_accumulate_and_require_the_daily_slots(self):
         with self.assertRaises(ValueError):
@@ -194,7 +194,7 @@ class CompleteTest(unittest.TestCase):
     def setUp(self):
         self.state, self.base, self.spent_on_base = ledger_with_base()
         started = start_crafting_job(CORE, self.state, 'smith', now=JOB_NOW, base_instance_id=self.base,
-                                     creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                                     creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         self.worked = work_on_job(CORE, started, now=clock(9000), days=8,
                                   prerequisite_slots_expended=True)
 
@@ -216,7 +216,7 @@ class CompleteTest(unittest.TestCase):
     def test_completion_requires_finished_work(self):
         incomplete = start_crafting_job(CORE, self.state, 'smith', now=JOB_NOW,
                                         base_instance_id=self.base, creator=CREATOR, glow=True,
-                                        xp_paid=True, base_item_id='weapon:longsword',
+                                        creator_xp=1000000, creator_character_level=20, base_item_id='weapon:longsword',
                                         recipe_id='magic-weapon',
                                         effect_ids=('weapon-enhancement-1',),
                                         base_facts={'masterwork': True})
@@ -237,11 +237,11 @@ class EndToEndRegressionTest(unittest.TestCase):
         history = replay_level_history(CORE, ['fighter'] * 6)
         self.base = base
         started = start_crafting_job(CORE, state, 'smith', now=JOB_NOW, base_instance_id=base,
-                                     creator=CREATOR, glow=True, xp_paid=True, **SELECTION)
+                                     creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20, **SELECTION)
         # Incompatible selections are rejected before any work, spending nothing.
         with self.assertRaises(ValueError):
             start_crafting_job(CORE, started, 'smith', now=JOB_NOW, base_instance_id=base,
-                               creator=CREATOR, glow=True, xp_paid=True,
+                               creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20,
                                base_item_id='weapon:longsword', recipe_id='magic-weapon',
                                effect_ids=('weapon-enhancement-1', 'weapon-enhancement-3'),
                                base_facts={'masterwork': True})

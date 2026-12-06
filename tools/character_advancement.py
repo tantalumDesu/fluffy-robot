@@ -14,6 +14,37 @@ def minimum_xp(level, track):
     return formula['multiplier'] * level * (level - 1)
 
 
+def character_xp_track(core):
+    """The character-advancement XP track from the mechanics rules."""
+    for rule in core['mechanics']['rules']:
+        if rule['id'] == 'character-advancement':
+            return rule['mechanic']
+    raise ValueError('The character-advancement XP track is missing from the core')
+
+
+def enforce_xp_payment(core, character_level, xp, cost, *, payer='creator'):
+    """Enforce an XP expenditure against the character's own ledger.
+
+    The XP ledger lives on character records ('xp', or 'drainXpOverride'
+    while a drain is active — effective_xp in tools/drain_history.py reads
+    it). A payment may not drop the payer below the current level's minimum
+    XP (the DMG no-delevel rule; the same check
+    restore_character_drain applies for the restoration payment). Returns
+    the XP after the debit for the caller to commit to the character
+    record; the machine never mutates character state itself.
+    """
+    if type(xp) is not int or isinstance(xp, bool) or xp < 0:
+        raise ValueError('Supply the payer\'s effective XP as a non-negative integer')
+    if type(cost) is not int or isinstance(cost, bool) or cost < 0:
+        raise ValueError('The XP cost must be a non-negative integer')
+    if type(character_level) is not int or isinstance(character_level, bool) or character_level < 1:
+        raise ValueError('Supply the payer\'s character level')
+    floor = minimum_xp(character_level, character_xp_track(core))
+    if xp - cost < floor:
+        raise ValueError(f'{payer} cannot pay the {cost} XP without losing a level')
+    return xp - cost
+
+
 def level_for_xp(xp, track):
     """Return the highest threshold met, before any single-award cap."""
     xp = _integer(xp, 0, 'XP')

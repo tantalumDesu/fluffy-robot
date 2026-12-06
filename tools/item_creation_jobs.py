@@ -216,15 +216,20 @@ def _wand_item(core, spell_id, level):
 def start_creation_job(core, state, creator_id, *, now, feat_id, creator, item_id=None,
                        spell_id=None, caster_level=None, targets_creatures=None,
                        assumptions_confirmed=False, partial_final_day_confirmed=False,
-                       xp_paid=False):
+                       creator_xp=None, creator_character_level=None):
     """Open the single allowed creation job and spend supplies at start.
 
     Gates: no active job, a typed creation feat the creator owns, the
     creator's caster level at least the feat's prerequisite and at least
     the chosen caster level, spell knowledge for the formula feats, the
     confirmed creature-targeting for potions, the wondrous market-vs-base
-    assumption, the partial final day, and a purse that covers the
-    supplies with the XP paid at the beginning.
+    assumption, the partial final day, a purse that covers the supplies,
+    and the XP debit enforced against the creator's own ledger: pass the
+    creator's effective XP and character level; the machine refuses a
+    payment that would drop the creator below the current level's minimum
+    XP (the DMG no-delevel rule, shared with the restoration payment in
+    tools/drain_history.py) and records the debit for the caller to commit
+    to the character record.
     """
     if _active_job(state) is not None:
         raise ValueError('A character can work on only one item at a time; '
@@ -255,9 +260,14 @@ def start_creation_job(core, state, creator_id, *, now, feat_id, creator, item_i
     if quote.get('assumptionIds') and assumptions_confirmed is not True:
         raise ValueError('Confirm that the market price equals the base price for '
                          'this wondrous item')
-    if xp_paid is not True:
-        raise ValueError(f"Spend the {quote['xp']} XP at the beginning of "
-                         f'construction and confirm it')
+    xp_after_debit = None
+    if quote['xp']:
+        if creator_xp is None or creator_character_level is None:
+            raise ValueError(f"Spend the {quote['xp']} XP at the beginning of construction: "
+                             "supply the creator's effective XP and character level")
+        from .character_advancement import enforce_xp_payment
+        xp_after_debit = enforce_xp_payment(core, creator_character_level, creator_xp,
+                                            quote['xp'])
     supplies = quote['suppliesCp']
     balance = state['balancesCp'].get(creator_id, 0)
     if not isinstance(balance, int) or isinstance(balance, bool) or balance < supplies:
@@ -277,7 +287,9 @@ def start_creation_job(core, state, creator_id, *, now, feat_id, creator, item_i
                    finalDayHours=quote['finalDayHours'],
                    workHoursPerDay=quote['workHoursPerDay'],
                    obligations=quote['obligations']),
-        daysWorked=0, status='in-progress')
+        daysWorked=0, status='in-progress',
+        **({'xpDebit': quote['xp'], 'creatorXpAfterDebit': xp_after_debit}
+           if xp_after_debit is not None else {}))
     return out
 
 

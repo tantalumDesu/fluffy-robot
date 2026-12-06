@@ -160,15 +160,16 @@ class StackingBonusTest(unittest.TestCase):
     """The +1-per-take feats and the counterspell plan."""
 
     def test_the_favored_enemy_and_sneak_bonuses(self):
-        self.assertEqual(improved_favored_enemy_bonus(CORE, ['improved-favored-enemy'] * 3)
+        self.assertEqual(improved_favored_enemy_bonus(CORE, ["improved-favored-enemy"] * 3, character_level=30)
                          ['totalBonus'], 3)
         self.assertIn('damage', improved_favored_enemy_bonus(
-            CORE, ['improved-favored-enemy'])['appliesTo'])
-        dice = improved_sneak_attack_dice(CORE, ['improved-sneak-attack'] * 2, 8)
+            CORE, ['improved-favored-enemy'], character_level=21)['appliesTo'])
+        dice = improved_sneak_attack_dice(CORE, ["improved-sneak-attack"] * 2, 8, character_level=24)
         self.assertEqual(dice['totalDice'], 10)
         for caller in (improved_favored_enemy_bonus, improved_sneak_attack_dice):
             with self.assertRaisesRegex(ValueError, 'requires the improved-'):
-                caller(CORE, (), *(()) if caller is improved_favored_enemy_bonus else (0,))
+                caller(CORE, (), *(()) if caller is improved_favored_enemy_bonus else (0,),
+                       character_level=21)
 
     def test_the_counterspell_plan(self):
         improved = improved_counterspell_plan(CORE, ['improved-counterspell'])
@@ -215,9 +216,45 @@ class StunningFistTakesTest(unittest.TestCase):
         self.assertNotIn('improvedTakes', plain)
         self.assertEqual(plain['saveDc'], 19)
         taken = stunning_fist_profile(CORE, {'monk': 10}, ability_mod={'wis': 4},
-                                      improved_takes=2)
+                                      improved_takes=2, character_level=24)
         self.assertEqual(taken['improvedDcBonus'], 4)
-        self.assertEqual(taken['saveDc'], 23)
+        self.assertEqual(taken['saveDc'], 30)
+        baseline = stunning_fist_profile(CORE, {'monk': 10}, ability_mod={'wis': 4},
+                                         character_level=24)
+        self.assertEqual(baseline['saveDc'], 26)
+
+
+class EpicTakeCapTest(unittest.TestCase):
+    """The epic feat rate bounds every per-take stack: one take at 21st and
+    one more every three levels; DC 118 compositions cannot be built."""
+
+    def test_the_cap_rate(self):
+        from tools.class_abilities import epic_take_cap
+        self.assertEqual([epic_take_cap(level) for level in (1, 20, 21, 23, 24, 27, 30, 168)],
+                         [0, 0, 1, 1, 2, 3, 4, 50])
+
+    def test_stunning_fist_takes_cannot_exceed_the_rate(self):
+        ok = stunning_fist_profile(CORE, {'monk': 10}, ability_mod={'wis': 4},
+                                   improved_takes=1, character_level=21)
+        self.assertEqual(ok['saveDc'], 26)
+        with self.assertRaisesRegex(ValueError, 'exceed the epic feat rate'):
+            stunning_fist_profile(CORE, {'monk': 10}, ability_mod={'wis': 4},
+                                  improved_takes=1, character_level=20)
+        with self.assertRaisesRegex(ValueError, 'exceed the epic feat rate'):
+            stunning_fist_profile(CORE, {'monk': 10}, ability_mod={'wis': 4},
+                                  improved_takes=50, character_level=100)
+
+    def test_favored_enemy_and_sneak_takes_cannot_exceed_the_rate(self):
+        self.assertEqual(improved_favored_enemy_bonus(
+            CORE, ['improved-favored-enemy'] * 4, character_level=30)['totalBonus'], 4)
+        with self.assertRaisesRegex(ValueError, 'exceed the epic feat rate'):
+            improved_favored_enemy_bonus(CORE, ['improved-favored-enemy'] * 5,
+                                         character_level=30)
+        self.assertEqual(improved_sneak_attack_dice(
+            CORE, ['improved-sneak-attack'] * 50, 10, character_level=168)['totalDice'], 60)
+        with self.assertRaisesRegex(ValueError, 'exceed the epic feat rate'):
+            improved_sneak_attack_dice(CORE, ['improved-sneak-attack'] * 51, 10,
+                                       character_level=168)
 
 
 class CreatureOddballsTest(unittest.TestCase):

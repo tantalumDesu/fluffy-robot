@@ -4835,3 +4835,22 @@ tests replaced them, and the mount gate tests re-pointed at the structural audit
 the rest; the warpony's alias holds). The sandbox quarantine from the wedged-restore incident is
 cleared after its reconstruction proved byte-identical to the branch. Suite 2323 OK. Bake --check 0.
 Corpus audit --check 0.
+## The XP ledger closes the crafting hole; the epic rate bounds the epic stacks (2026-12-07)
+
+The exploit hunt's three actionable findings landed at the owner's ruling. Every XP spender now
+enforces the character's own ledger: enforce_xp_payment applies the DMG no-delevel rule (a payment
+may not drop the payer below the current level's minimum XP — the check the restoration payment
+already made), and the two crafting machines take the creator's effective XP and character level
+where the bare confirmation boolean stood, refusing a payment that would cost a level and recording
+the debit and post-debit XP for the caller to commit to the character record. Levels already gated
+on XP through the advancement machinery, and energy drain already dropped XP to the new level's
+floor — the crafting boolean was the one unwired consumer; a lying caller can no longer craft free
+of XP. The epic feat rate bounds every per-take stack: epic_take_cap grants one take at 21st level
+and one more every three levels, and the three stacking machines (improved-stunning-fist's DC takes,
+improved-favored-enemy's +1s, improved-sneak-attack's +1d6s) refuse takes beyond it — the
+save-DC-118 composition is unbuildable at any reachable level. The level-21 epic prerequisite proved
+already baked and hard-gating (the hunt's probe had under-specified its snapshot, and a missing fact
+reads as review); behavioral locking tests now hold the floor. The remaining findings stand as
+recorded: the ladder/pole transcription, the leadership tables, and the magic-sale asymmetry keep,
+and the hireling economy and combat-composition enforcement queue as deferred rules in
+pending-rules.md. Suite 2330 OK. All --checks 0.
