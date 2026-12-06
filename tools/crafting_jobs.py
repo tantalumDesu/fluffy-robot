@@ -15,9 +15,11 @@ to honor). The engine never rounds fractional crafting quantities — a quote
 with remainders is needs-review and refuses. Upgrade pricing has no local
 source text, so upgrades are not offered here.
 
-The XP ledger lives on character records, not in this state: the caller pays
-the XP cost and confirms it with xp_paid at start, and the job records the
-cost for audit. The mundane base instance is enchanted in place — completion
+The XP ledger lives on character records, not in this state: the job takes the
+creator's effective XP and character level, enforces the DMG no-delevel rule
+(the payment may not drop the creator below the current level's minimum XP),
+and records the debit and the post-debit XP for the caller to commit to the
+character record. The mundane base instance is enchanted in place — completion
 swaps that instance's itemId to the composed definition, preserving
 instanceId, ownership, custody and state.
 """
@@ -68,7 +70,8 @@ def _creator_has_access(state, creator_id, instance_id, base_item_id):
 
 def start_crafting_job(core, state, creator_id, *, now, base_instance_id, creator,
                        base_item_id, recipe_id, material_id=None, effect_ids=(),
-                       base_facts=None, property_choices=None, glow=None, xp_paid=False):
+                       base_facts=None, property_choices=None, glow=None,
+                       creator_xp=None, creator_character_level=None):
     """Open the single allowed crafting job and spend supplies at start.
 
     Fails closed on an active job, an ineligible composition, an unquotable or
@@ -93,8 +96,14 @@ def start_crafting_job(core, state, creator_id, *, now, base_instance_id, creato
             raise ValueError('Decide at creation whether the weapon glows; the decision is binding')
     elif glow is not None:
         raise ValueError('The glow decision applies only to weapons')
-    if xp_paid is not True:
-        raise ValueError(f'Spend the {quote["xp"]} XP at the beginning of construction and confirm it')
+    xp_after_debit = None
+    if quote['xp']:
+        if creator_xp is None or creator_character_level is None:
+            raise ValueError(f'Spend the {quote["xp"]} XP at the beginning of construction: '
+                             "supply the creator's effective XP and character level")
+        from .character_advancement import enforce_xp_payment
+        xp_after_debit = enforce_xp_payment(core, creator_character_level, creator_xp,
+                                            quote['xp'])
     _creator_has_access(state, creator_id, base_instance_id, base_item_id)
     supplies = quote['suppliesCp']
     balance = state['balancesCp'].get(creator_id, 0)
@@ -111,7 +120,9 @@ def start_crafting_job(core, state, creator_id, *, now, base_instance_id, creato
         quote=dict(marketPriceCp=quote['marketPriceCp'], suppliesCp=quote['suppliesCp'],
                    xp=quote['xp'], workDaysRequired=quote['workDays'],
                    workHoursPerDay=quote['workHoursPerDay']),
-        daysWorked=0, status='in-progress')
+        daysWorked=0, status='in-progress',
+        **({'xpDebit': quote['xp'], 'creatorXpAfterDebit': xp_after_debit}
+           if xp_after_debit is not None else {}))
     return out
 
 

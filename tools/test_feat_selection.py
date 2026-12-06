@@ -189,3 +189,37 @@ class FeatSelectionTest(unittest.TestCase):
                                       choices={'weaponId': 'weapon:sword-bastard'})
         self.assertEqual(result['status'], 'needs-review')
         self.assertIn('You are already proficient with sword-bastard', result['needsReview'])
+
+
+class EpicLevelFloorTest(unittest.TestCase):
+    """Every epic-flagged feat is hard-ineligible below character level 21
+    (the baked 'character >= 21' prerequisite row), whatever else qualifies."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.feats = load_core()['feats']['byId']
+
+    def test_epic_feats_are_ineligible_below_21(self):
+        facts = dict(characterLevel=10, classLevels={'barbarian': 10},
+                     abilityScores=dict(str=16, dex=14, con=14, wis=14, cha=14),
+                     skillRanks={'intimidate': 25}, feats=[dict(featId='rage')],
+                     rageUsesPerDay=5)
+        report = check_feat_selection(self.feats, 'terrifying-rage', facts)
+        self.assertEqual(report['status'], 'ineligible')
+        self.assertIn('character ≥ 21', report['failed'])
+        monk = dict(characterLevel=19, classLevels={'monk': 19},
+                    abilityScores=dict(str=14, dex=19, con=14, wis=19, cha=10),
+                    feats=[dict(featId='improved-unarmed-strike'),
+                           dict(featId='stunning-fist')])
+        report = check_feat_selection(self.feats, 'improved-stunning-fist', monk)
+        self.assertEqual(report['status'], 'ineligible')
+        self.assertIn('character ≥ 21', report['failed'])
+
+    def test_an_epic_feat_is_not_failed_on_level_at_24(self):
+        facts = dict(characterLevel=24, classLevels={'barbarian': 20, 'fighter': 4},
+                     abilityScores=dict(str=16, dex=14, con=14, wis=14, cha=14),
+                     skillRanks={'intimidate': 25}, feats=[dict(featId='rage')],
+                     rageUsesPerDay=5)
+        report = check_feat_selection(self.feats, 'terrifying-rage', facts)
+        self.assertNotEqual(report['status'], 'ineligible')
+        self.assertNotIn('character ≥ 21', report['failed'] + report['needsReview'])

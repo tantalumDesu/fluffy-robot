@@ -161,7 +161,7 @@ class SessionScenarioTest(unittest.TestCase):
         ledger['inventory'] = start_crafting_job(CORE, ledger['inventory'], 'hero',
                                                  now=ledger['clock'],
                                                  base_instance_id=sword_instance,
-                                                 creator=CREATOR, glow=True, xp_paid=True,
+                                                 creator=CREATOR, glow=True, creator_xp=1000000, creator_character_level=20,
                                                  **SELECTION)
         day_before_forge = campaign_day(ledger)
         # The forge days are a DM grant like any other: eight days of downtime,

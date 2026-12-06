@@ -173,7 +173,7 @@ class JobLifecycleTest(unittest.TestCase):
         facts = dict(now=NOW, feat_id='brew-potion',
                      creator=creator('brew-potion', spells=['cure-light-wounds']),
                      spell_id='cure-light-wounds', caster_level=1,
-                     targets_creatures=True, xp_paid=True)
+                     targets_creatures=True, creator_xp=1000000, creator_character_level=20)
         facts.update(overrides)
         return start_creation_job(CORE, state, 'creator', **facts)
 
@@ -205,7 +205,7 @@ class JobLifecycleTest(unittest.TestCase):
                                             spells=['cure-light-wounds']),
                             caster_level=4)
         with self.assertRaisesRegex(ValueError, 'Spend the 2 XP'):
-            self.potion_job(xp_paid=False)
+            self.potion_job(creator_xp=None, creator_character_level=None)
         with self.assertRaisesRegex(ValueError, 'purse cannot cover'):
             self.potion_job(purse=1000)
         with self.assertRaisesRegex(ValueError, 'one item at a time'):
@@ -216,7 +216,7 @@ class JobLifecycleTest(unittest.TestCase):
         facts = dict(now=clock(3600), feat_id='brew-potion',
                      creator=creator('brew-potion', spells=['cure-light-wounds']),
                      spell_id='cure-light-wounds', caster_level=1,
-                     targets_creatures=True, xp_paid=True)
+                     targets_creatures=True, creator_xp=1000000, creator_character_level=20)
         facts.update(overrides)
         return start_creation_job(CORE, state, 'creator', **facts)
 
@@ -225,10 +225,10 @@ class JobLifecycleTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'final partial day of 6.0 hours'):
             start_creation_job(CORE, state, 'creator', now=NOW, feat_id='craft-wand',
                                creator=creator('craft-wand', spells=['burning-hands']),
-                               spell_id='burning-hands', caster_level=5, xp_paid=True)
+                               spell_id='burning-hands', caster_level=5, creator_xp=1000000, creator_character_level=20)
         state = start_creation_job(CORE, state, 'creator', now=NOW, feat_id='craft-wand',
                                    creator=creator('craft-wand', spells=['burning-hands']),
-                                   spell_id='burning-hands', caster_level=5, xp_paid=True,
+                                   spell_id='burning-hands', caster_level=5, creator_xp=1000000, creator_character_level=20,
                                    partial_final_day_confirmed=True)
         state = work_on_job(CORE, state, now=clock(86400), days=4)
         state, key = complete_creation_job(CORE, state, 'creator', now=clock(90000))
@@ -242,12 +242,12 @@ class JobLifecycleTest(unittest.TestCase):
             start_creation_job(CORE, state, 'creator', now=NOW,
                                feat_id='craft-wondrous-item',
                                creator=creator('craft-wondrous-item'),
-                               item_id='magic:wondrous:universal-solvent', xp_paid=True)
+                               item_id='magic:wondrous:universal-solvent', creator_xp=1000000, creator_character_level=20)
         state = start_creation_job(CORE, state, 'creator', now=NOW,
                                    feat_id='craft-wondrous-item',
                                    creator=creator('craft-wondrous-item'),
                                    item_id='magic:wondrous:universal-solvent',
-                                   assumptions_confirmed=True, xp_paid=True)
+                                   assumptions_confirmed=True, creator_xp=1000000, creator_character_level=20)
         state = work_on_job(CORE, state, now=clock(86400), days=1)
         state, key = complete_creation_job(CORE, state, 'creator', now=clock(90000))
         self.assertEqual(state['itemsByInstanceId'][key]['itemId'],
@@ -258,7 +258,7 @@ class JobLifecycleTest(unittest.TestCase):
         state = start_creation_job(CORE, state, 'creator', now=NOW,
                                    feat_id='craft-staff',
                                    creator=creator('craft-staff', caster_level=12),
-                                   item_id='magic:staff-fire', xp_paid=True,
+                                   item_id='magic:staff-fire', creator_xp=1000000, creator_character_level=20,
                                    partial_final_day_confirmed=True)
         self.assertEqual(state['balancesCp']['creator'], 2000000 - 887500)
         state = work_on_job(CORE, state, now=clock(86400), days=18)
@@ -274,13 +274,28 @@ class JobLifecycleTest(unittest.TestCase):
         self.assertEqual((wasted['suppliesCp'], wasted['xp']), (2500, 2))
         self.assertIsNone(state.get('craftingJob'))
 
+    def test_the_xp_debit_is_enforced_against_the_ledger(self):
+        # Level 7 floor is 500 * 7 * 6 = 21000 XP; paying 2 from 21001 would
+        # drop below it, so the machine refuses (the DMG no-delevel rule).
+        with self.assertRaisesRegex(ValueError, 'cannot pay the 2 XP without losing a level'):
+            self.potion_job(creator_xp=21001, creator_character_level=7)
+        with self.assertRaisesRegex(ValueError, 'cannot pay the 2 XP'):
+            self.potion_job(creator_xp=500, creator_character_level=3)
+        state = self.potion_job(creator_xp=21003, creator_character_level=7)
+        job = state['craftingJob']
+        self.assertEqual((job['xpDebit'], job['creatorXpAfterDebit']), (2, 21001))
+
+    def test_the_xp_ledger_arguments_are_required_when_the_quote_costs_xp(self):
+        with self.assertRaisesRegex(ValueError, "supply the creator's effective XP"):
+            self.potion_job(creator_xp=None, creator_character_level=None)
+
     def test_the_arms_and_armor_feat_routes_to_the_other_machine(self):
         state = funded(new_inventory(), 100000)
         with self.assertRaisesRegex(ValueError, 'enchants a mundane base'):
             start_creation_job(CORE, state, 'creator', now=NOW,
                                feat_id='craft-magic-arms-and-armor',
                                creator=creator('craft-magic-arms-and-armor'),
-                               item_id='magic:wondrous:universal-solvent', xp_paid=True)
+                               item_id='magic:wondrous:universal-solvent', creator_xp=1000000, creator_character_level=20)
 
 
 class MendQuoteTest(unittest.TestCase):

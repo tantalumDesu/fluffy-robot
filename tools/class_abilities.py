@@ -613,6 +613,22 @@ def defensive_stance_sheet_effects(core, class_levels, *, stance=False, ability_
     ]
 
 
+def epic_take_cap(character_level):
+    """The epic feat selections a character could have made, at the general
+    rate: one at 21st level and one more every three levels after
+    ((level - 18) // 3; zero below 21st). Any per-take stack of an epic feat
+    (improved-stunning-fist, improved-favored-enemy, improved-sneak-attack)
+    may not exceed this rate; a class whose epic bonus feats arrive faster
+    than the general rate (the epic fighter's every two levels) may spend
+    those selections on other feats, so the general rate bounds a single
+    stacked feat under the standard reading. Canon: EPIC LEVEL HANDBOOK
+    progression as recorded in EPIC FEATS.txt's level-21 prerequisite.
+    """
+    if type(character_level) is not int or isinstance(character_level, bool) or character_level < 1:
+        raise ValueError('Character level must be a positive integer')
+    return max(0, (character_level - 18) // 3)
+
+
 def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None,
                           improved_takes=0):
     """Typed Stunning Fist summary from the feat's corpus row; None below 1st.
@@ -645,6 +661,13 @@ def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_lev
                    requiresUnarmedDamage=bool(row['requiresUnarmedDamage']),
                    oncePerRound=bool(row.get('oncePerRound')))
     if improved_takes:
+        cap = epic_take_cap(character_level)
+        if improved_takes > cap:
+            raise ValueError(
+                f'improved-stunning-fist takes exceed the epic feat rate: '
+                f'{improved_takes} takes need {21 + 3 * (improved_takes - 1)} '
+                f'character levels at one epic feat every three levels; '
+                f'the character is {character_level}')
         profile['improvedTakes'] = improved_takes
         profile['improvedDcBonus'] = improved_takes * 2
     if ability_mod is not None:

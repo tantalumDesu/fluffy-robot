@@ -196,21 +196,35 @@ def planar_turning_facts(core, feat_ids, *, turning_undead=True):
 
 # ------------------------------------------------------ The stacking +1s
 
-def improved_favored_enemy_bonus(core, feat_ids):
+def improved_favored_enemy_bonus(core, feat_ids, *, character_level):
     """Add +1 to the favored-enemy skill bonuses and damage rolls per take."""
     takes = _takes(core, feat_ids, 'improved-favored-enemy')
     if not takes:
         raise ValueError('improved-favored-enemy requires the improved-favored-enemy feat')
+    from .class_abilities import epic_take_cap
+    cap = epic_take_cap(character_level)
+    if takes > cap:
+        raise ValueError(
+            f'improved-favored-enemy takes exceed the epic feat rate: '
+            f'{takes} takes need {21 + 3 * (takes - 1)} character levels at one '
+            f'epic feat every three levels; the character is {character_level}')
     return dict(bonusPerTake=1, takes=takes, totalBonus=takes,
                 appliesTo=('bluff', 'listen', 'sense-motive', 'spot', 'survival', 'damage'),
                 appliesToAllFavoredEnemies=True)
 
 
-def improved_sneak_attack_dice(core, feat_ids, class_dice):
+def improved_sneak_attack_dice(core, feat_ids, class_dice, *, character_level):
     """Add +1d6 per take to the sneak-attack damage (improved-sneak-attack)."""
     takes = _takes(core, feat_ids, 'improved-sneak-attack')
     if not takes:
         raise ValueError('improved-sneak-attack requires the improved-sneak-attack feat')
+    from .class_abilities import epic_take_cap
+    cap = epic_take_cap(character_level)
+    if takes > cap:
+        raise ValueError(
+            f'improved-sneak-attack takes exceed the epic feat rate: '
+            f'{takes} takes need {21 + 3 * (takes - 1)} character levels at one '
+            f'epic feat every three levels; the character is {character_level}')
     return dict(classDice=class_dice, takes=takes, totalDice=class_dice + takes,
                 stacks=True)
 

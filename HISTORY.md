@@ -2072,3 +2072,12 @@ gate over its own 181 blocks, the mount tests re-pointed, thirty-one mirror test
 self-contained ones; the wedge-incident quarantine (stash, patch, quarantine directory) cleared once
 the reconstruction proved byte-identical to the branch. Suite 2323 OK. Bake --check 0. Corpus audit
 --check 0.
+## The XP ledger closes the crafting hole; the epic rate bounds the epic stacks (2026-12-07)
+
+The owner ruled on the exploit hunt: the XP ledger became real enforcement (the crafting machines
+take the creator's XP and level and refuse de-leveling payments; the boolean is gone), the epic take
+rate caps the three stacking machines, and the level-21 epic floor was verified pre-existing and
+locked with behavioral tests. The hunt's report (EXPLOIT-FINDINGS.md, now tracked) carries the full
+decisions; the hireling economy and the combat-composition enforcement queue as deferred rules. A
+mid-turn sandbox recycle re-restored the stale base state; recovery preserved the session's edits
+and the worktree was verified clean before the commit. Suite 2330 OK. All --checks 0.
