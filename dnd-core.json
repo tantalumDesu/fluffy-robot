@@ -259426,13 +259426,25 @@
         "name": "Crystal ball",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 292
         },
         "descriptionFamilyId": "crystal-ball",
-        "stayReason": "scrying is untyped (audit)"
+        "weightLb": 7,
+        "scryingProfile": {
+          "casterLevel": 10,
+          "willDc": 16,
+          "durationMinutesPerLevel": 1,
+          "successfulSaveLockoutHours": 24,
+          "sensorEffectId": "scrying",
+          "variantPowersById": {},
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 292
+          }
+        }
       },
       "magic:wondrous:golem-manual-greater-stone": {
         "id": "magic:wondrous:golem-manual-greater-stone",
@@ -259628,13 +259640,29 @@
         "name": "Crystal ball with see invisibility",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 292
         },
         "descriptionFamilyId": "crystal-ball",
-        "stayReason": "scrying is untyped (audit)"
+        "weightLb": 7,
+        "scryingProfile": {
+          "casterLevel": 10,
+          "willDc": 16,
+          "durationMinutesPerLevel": 1,
+          "successfulSaveLockoutHours": 24,
+          "sensorEffectId": "scrying",
+          "variantPowersById": {
+            "see_invisibility": {
+              "spellId": "see-invisibility"
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 292
+          }
+        }
       },
       "magic:wondrous:horn-of-valhalla": {
         "id": "magic:wondrous:horn-of-valhalla",
@@ -259653,13 +259681,33 @@
         "name": "Crystal ball with detect thoughts",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 292
         },
         "descriptionFamilyId": "crystal-ball",
-        "stayReason": "scrying is untyped (audit)"
+        "weightLb": 7,
+        "scryingProfile": {
+          "casterLevel": 10,
+          "willDc": 16,
+          "durationMinutesPerLevel": 1,
+          "successfulSaveLockoutHours": 24,
+          "sensorEffectId": "scrying",
+          "variantPowersById": {
+            "detect_thoughts": {
+              "spellId": "detect-thoughts",
+              "will": {
+                "dc": 13,
+                "mode": "negates"
+              }
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 292
+          }
+        }
       },
       "magic:wondrous:carpet-of-flying-6-ft-by-9-ft": {
         "id": "magic:wondrous:carpet-of-flying-6-ft-by-9-ft",
@@ -260114,13 +260162,37 @@
         "name": "Crystal ball with telepathy",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 292
         },
         "descriptionFamilyId": "crystal-ball",
-        "stayReason": "scrying is untyped (audit)"
+        "weightLb": 7,
+        "scryingProfile": {
+          "casterLevel": 10,
+          "willDc": 16,
+          "durationMinutesPerLevel": 1,
+          "successfulSaveLockoutHours": 24,
+          "sensorEffectId": "scrying",
+          "variantPowersById": {
+            "telepathy": {
+              "channel": "send and receive silent mental messages with the person appearing in the crystal ball"
+            },
+            "suggestion": {
+              "spellId": "suggestion",
+              "will": {
+                "dc": 14,
+                "mode": "negates"
+              },
+              "oncePerDay": true
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 292
+          }
+        }
       },
       "magic:wondrous:horn-of-blasting-greater": {
         "id": "magic:wondrous:horn-of-blasting-greater",
@@ -260382,13 +260454,29 @@
         "name": "Crystal ball with true seeing",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 292
         },
         "descriptionFamilyId": "crystal-ball",
-        "stayReason": "scrying is untyped (audit)"
+        "weightLb": 7,
+        "scryingProfile": {
+          "casterLevel": 10,
+          "willDc": 16,
+          "durationMinutesPerLevel": 1,
+          "successfulSaveLockoutHours": 24,
+          "sensorEffectId": "scrying",
+          "variantPowersById": {
+            "true_seeing": {
+              "spellId": "true-seeing"
+            }
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 292
+          }
+        }
       },
       "magic:wondrous:pearl-of-power-9th-level-spell": {
         "id": "magic:wondrous:pearl-of-power-9th-level-spell",
@@ -449853,6 +449941,17 @@
         "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball",
         "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball/source"
       },
+      "inventory.itemsById/magic:wondrous:crystal-ball/scryingProfile": {
+        "title": "Scrying profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball/scryingProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball/scryingProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball/scryingProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball/scryingProfile/variantPowersById"
+      },
       "inventory.itemsById/magic:wondrous:golem-manual-greater-stone": {
         "title": "Golem manual, greater stone",
         "kind": "reference",
@@ -449952,6 +450051,22 @@
         "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility",
         "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility/source"
       },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile": {
+        "title": "Scrying profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile/variantPowersById/see_invisibility": {
+        "title": "See_invisibility",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-see-invisibility/scryingProfile/variantPowersById/see_invisibility"
+      },
       "inventory.itemsById/magic:wondrous:horn-of-valhalla": {
         "title": "Horn of Valhalla",
         "kind": "reference",
@@ -449963,6 +450078,27 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts",
         "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile": {
+        "title": "Scrying profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById/detect_thoughts": {
+        "title": "Detect_thoughts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById/detect_thoughts"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById/detect_thoughts/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-detect-thoughts/scryingProfile/variantPowersById/detect_thoughts/will"
       },
       "inventory.itemsById/magic:wondrous:carpet-of-flying-6-ft-by-9-ft": {
         "title": "Carpet of flying, 6 ft. by 9 ft.",
@@ -450234,6 +450370,32 @@
         "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy",
         "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/source"
       },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile": {
+        "title": "Scrying profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/telepathy": {
+        "title": "Telepathy",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/telepathy"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/suggestion": {
+        "title": "Suggestion",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/suggestion"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/suggestion/will": {
+        "title": "Will",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-telepathy/scryingProfile/variantPowersById/suggestion/will"
+      },
       "inventory.itemsById/magic:wondrous:horn-of-blasting-greater": {
         "title": "Horn of blasting, greater",
         "kind": "reference",
@@ -450295,6 +450457,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing",
         "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile": {
+        "title": "Scrying profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile/variantPowersById": {
+        "title": "Variant powers by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile/variantPowersById"
+      },
+      "inventory.itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile/variantPowersById/true_seeing": {
+        "title": "True_seeing",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:crystal-ball-with-true-seeing/scryingProfile/variantPowersById/true_seeing"
       },
       "inventory.itemsById/magic:wondrous:pearl-of-power-9th-level-spell": {
         "title": "Pearl of power, 9th-level spell",

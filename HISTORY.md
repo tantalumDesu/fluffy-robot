@@ -1536,3 +1536,19 @@ day boundary). Sheet consumption was already owned: the held weapon's threat ran
 while the instance is live (longsword 19-20 → 17-20), never past doubled, piercing/slashing
 only, reverting at expiry. UNTYPED unchanged at 101 (the scabbard never carried a stay).
 Suite 2068 OK. All --checks 0.
+
+## The crystal ball's scrying sensor (2026-12-06)
+
+The last open design need on the item tail resolves: the five crystal balls type on the
+scrying sensor machine (tools/crystal_ball.py, 12 tests). The machine rides the typed
+scrying spell's sensor payload at the ball's CL 10th and the prose's DC 16: scry requires
+the 1-hour ritual confirmed (caller-timed), computes the typed save modifier
+(knowledge/connection/other plane; none requires a connection), and takes the
+caller-resolved outcome — a successful save locks the target out for 24 hours; a failed
+save puts a one-per-target sensor live for 10 minutes with the sensor facts and counter
+tasks on the receipt. use_ball_power works the variant powers through the ball on the
+target viewed while a sensor is live (see invisibility; detect thoughts DC 13; telepathy;
+the telepathy ball's once-per-day suggestion DC 14; true seeing) — recorded payloads the
+caller adjudicates (targets are world state). UNTYPED 101 → 96 (wondrous 79, rings 4,
+artifacts 13); the tail's only recorded design need left is the four elemental-command
+rings' composition. Suite 2080 OK. All --checks 0.

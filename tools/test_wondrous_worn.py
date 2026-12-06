@@ -95,11 +95,13 @@ class WornWondrousGrantsTest(unittest.TestCase):
         item = self.core['inventory']['itemsById']['magic:wondrous:robe-of-blending']
         self.assertNotIn('timedPower', item)
         self.assertNotIn('timedDose', item)
-        # The crystal ball carries its scrying stay; the vibrant purple prism
-        # typed on the shared store/expend machine (tools/spell_storing.py).
-        state, key = self.carried('magic:wondrous:crystal-ball')
+        # Eyes of petrification keeps its recorded stay; the crystal balls
+        # typed on the scrying sensor machine (tools/crystal_ball.py) and the
+        # vibrant purple prism on the store/expend machine
+        # (tools/spell_storing.py).
+        state, key = self.carried('magic:wondrous:eyes-of-petrification')
         self.assertEqual(self.core['inventory']['itemsById']
-                         ['magic:wondrous:crystal-ball']['resolution'],
+                         ['magic:wondrous:eyes-of-petrification']['resolution'],
                          'reference-only')
         sheet = self.sheet(state)
         plain = self.sheet(new_inventory())
@@ -119,9 +121,10 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # prayer beads (the bead inventory landed with the activation
         # machine), the no-cadence flight/glamer items (wings of flying,
         # hat of disguise — at-will on each item's own CL duration cap), and
-        # the horseshoes pair (the resolved mount-slot relation), and the
-        # vibrant purple prism (the shared store/expend machine).
-        self.assertEqual(len(reference), 84)
+        # the horseshoes pair (the resolved mount-slot relation), the
+        # vibrant purple prism (the shared store/expend machine), and the
+        # five crystal balls (the scrying sensor machine).
+        self.assertEqual(len(reference), 79)
         self.assertGreater(len(reference), 60, 'a large wondrous corpus remains prose-only by design')
 
 

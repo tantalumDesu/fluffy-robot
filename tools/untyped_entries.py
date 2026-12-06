@@ -42,7 +42,6 @@ SECTION_NOTES = {
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
-    'crystal-ball': 'scrying is untyped (audit)',
     'carpet-of-flying': 'flagged broken — a known mistake for this edition (owner ruling 2026-12-06)',
     'salve-of-slipperiness': 'per-flask consumption is unstated in prose — not invented (audit)',
     'bracers-of-archery-lesser': 'competence bonus gated on pre-existing bow proficiency (audit)',

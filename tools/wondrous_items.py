@@ -1748,9 +1748,54 @@ def link_wondrous_uniques(items, lines, source):
         'ability', meltedState='useless', source=source(PROSE, line=line))
     item['resolution'] = 'supported-workflow'
 
-    # The four audit-noted families keep their recorded needs.
+    # The crystal balls: the scrying sensor machine (tools/crystal_ball.py).
+    # The device rule ("as with the spell scrying (Will DC 16 negates)")
+    # rides the typed scrying spell's sensor payload at the ball's CL 10th;
+    # the 1-hour casting is a caller-timed ritual, the target's Will save
+    # carries the typed knowledge/connection modifiers (caller-resolved —
+    # targets are world state), a successful save locks the scryer out for
+    # 24 hours, and the variant powers work through the ball on the target
+    # viewed while a sensor is live.
+    line, prose = entry('Crystal Ball', span=10)
+    for phrase in ('see over virtually any distance or into other planes of existence',
+                   'as with the spell scrying (Will DC 16 negates)',
+                   'Certain crystal balls have additional powers that can be used '
+                   'through the crystal ball on the target viewed',
+                   'Crystal ball with detect thoughts (Will DC 13 negates)',
+                   'send and receive silent mental messages with the person appearing '
+                   'in the crystal ball',
+                   'implant a suggestion (as the spell, Will DC 14 negates)'):
+        if phrase not in prose:
+            raise ValueError(f'crystal ball source changed: missing {phrase!r}')
+    telepathy = dict(
+        telepathy=dict(channel='send and receive silent mental messages with the '
+                             'person appearing in the crystal ball'),
+        suggestion=dict(spellId='suggestion', will=dict(dc=14, mode='negates'),
+                        oncePerDay=True))
+    ball_powers = {
+        'magic:wondrous:crystal-ball': {},
+        'magic:wondrous:crystal-ball-with-see-invisibility':
+            dict(see_invisibility=dict(spellId='see-invisibility')),
+        'magic:wondrous:crystal-ball-with-detect-thoughts':
+            dict(detect_thoughts=dict(spellId='detect-thoughts',
+                                      will=dict(dc=13, mode='negates'))),
+        'magic:wondrous:crystal-ball-with-telepathy': telepathy,
+        'magic:wondrous:crystal-ball-with-true-seeing':
+            dict(true_seeing=dict(spellId='true-seeing')),
+    }
+    for key, powers_by_id in ball_powers.items():
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Ball already typed: {key}')
+        item['resolution'] = 'supported-workflow'
+        item['weightLb'] = 7
+        item['scryingProfile'] = dict(
+            casterLevel=10, willDc=16, durationMinutesPerLevel=1,
+            successfulSaveLockoutHours=24, sensorEffectId='scrying',
+            variantPowersById=powers_by_id, source=source(file, line=line))
+
+    # The audit-noted families keep their recorded needs.
     stays = {
-        'crystal-ball': 'scrying is untyped (audit)',
         'golem-manual': 'crafting-context bonus (audit)',
         'ioun-stones': 'orbit-confirmed grants stay recorded with the remaining stones '
                        'kept reference (audit)',

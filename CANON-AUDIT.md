@@ -23,13 +23,12 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 101 entries (wondrous 84, rings 4,
-   artifacts 13 — the rings and rods families are typed through the 2026-12-06 remainder
-   batch and the store/expend machine), tracked with canon text in
-   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped need is concrete: the
-   crystal ball's scrying sensor (the scabbard's cross-item blade relation landed
-   2026-12-06; the spell-storing store/expend machine landed the same day with the three
-   rings and the vibrant purple ioun prism). The 6-ft-by-9-ft
+   machines. The remaining reference-only item tail is 96 entries (wondrous 79, rings 4,
+   artifacts 13 — the rods, spell-storing, scabbard, and crystal-ball needs are all typed
+   through the 2026-12-06 machines), tracked with canon text in
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); the only recorded design need left in the
+   tail is the four elemental-command rings' composition (their per-element power sets);
+   the 6-ft-by-9-ft
    carpet is flagged broken (2026-12-06: a known mistake for this edition — no
    capacity/speed row is awaited). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
@@ -537,8 +536,16 @@ exception or policy change requires a new decision.
   the scabbard's CL 5th with the blade's item instance pinned as the effect's itemInstanceId
   — the sheet doubles that weapon's threat range while the instance is live, never past
   doubled, only piercing or slashing; the entry carries no after-draw clause, so the spell's
-  own duration governs.
-  101 entries stay reference-only with recorded
+  own duration governs. The five crystal balls type on the scrying sensor machine
+  (`tools/crystal_ball.py`): the device rule rides the typed scrying spell's sensor payload
+  at the ball's CL 10th — the 1-hour casting is a caller-timed ritual, the target's Will
+  save (DC 16) carries the typed knowledge/connection/other-plane modifiers with the caller
+  resolving it (targets are world state), a successful save locks the scryer out for 24
+  hours, a failed save puts a one-per-target sensor on the target for 10 minutes, and the
+  variant powers (see invisibility; detect thoughts DC 13; telepathy with its once-per-day
+  suggestion DC 14; true seeing) work through the ball on the target viewed while a sensor
+  is live, resolving caller-side as recorded payloads.
+  96 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4403,3 +4410,28 @@ stamp, the placement gates, the draw bookkeeping, the confirmation gates, the da
 the double-active refusal, and the sheet consumption with its expiry revert. The scabbard
 stays typed (it never carried a stay); UNTYPED-ENTRIES.md is unchanged at 101 entries.
 Suite 2068 OK.
+
+## The crystal ball's scrying sensor (2026-12-06)
+
+The last open design need on the item tail resolves as the scrying sensor machine
+(`tools/crystal_ball.py`, 12 tests) — the five crystal balls type. The scrying spell's
+typed `scrying-sensor` payload already carried everything the world side needs (the
+knowledge/connection/other-plane save modifiers, the 10-foot sensor surroundings, the
+150-foot follow speed, full visual acuity, the through-sensor spell list at 5% per caster
+level, the 24-hour successful-save lockout, and the counter tasks); the machine rides it at
+the ball's CL 10th and the prose's DC 16. `scry` requires the 1-hour ritual confirmed
+(caller-timed — it sits outside the round machinery), computes the target's typed save
+modifier (familiar + body part + other plane = −10; none requires a connection), and takes
+the caller-resolved outcome: a successful save locks that target out for 24 hours; a failed
+save puts a sensor on the target for 10 minutes, one per target, with the typed sensor facts
+and counter tasks on the receipt for the target's caller-side adjudication.
+`use_ball_power` works a variant power through the ball on the target viewed — see
+invisibility, detect thoughts (Will DC 13 negates), telepathy (the silent mental-messages
+channel), the telepathy ball's once-per-day suggestion (Will DC 14 negates), and true
+seeing — recorded payloads resolving caller-side (targets are world state, no sheet
+consumes numbers). Pinned by the profile stamps, the modifier table, the ritual and
+lockout gates, the one-sensor-per-target rule, the expiry pruning, the sensor-first power
+gate, and the suggestion's daily budget. The reference-only tail drops to 96 entries
+(wondrous 79, rings 4, artifacts 13); its only recorded design need left is the four
+elemental-command rings' composition. UNTYPED-ENTRIES.md regenerated: 101 → 96
+(wondrous 84 → 79). Suite 2080 OK.
