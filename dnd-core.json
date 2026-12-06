@@ -235504,7 +235504,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Str 13, Power Attack.\n\nBenefit: When you perform a bull rush you do not provoke an attack of opportunity from the defender. You also gain a +4 bonus on the opposed Strength check you make to push back the defender.\n\nSpecial: A fighter may select Improved Bull Rush as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 301
@@ -235533,6 +235533,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "noAoOFromDefender": true,
+          "checkBonus": 4,
+          "maneuver": "bull-rush"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235544,7 +235549,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_bull_rush (record maneuverGrant: no attack of opportunity from the defender, +4 on the opposed Strength check)"
       },
       "improved-counterspell": {
         "id": "improved-counterspell",
@@ -235634,7 +235640,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Int 13, Combat Expertise.\n\nBenefit: You do not provoke an attack of opportunity when you attempt to disarm an opponent, nor does the opponent have a chance to disarm you. You also gain a +4 bonus on the opposed attack roll you make to disarm your opponent.\n\nNormal: See the normal disarm rules.\n\nSpecial: A fighter may select Improved Disarm as one of his fighter bonus feats.\n\nA monk may select Improved Disarm as a bonus feat at 6th level, even if she does not meet the prerequisites.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 326
@@ -235663,6 +235669,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "noAoO": true,
+          "noCounterDisarm": true,
+          "attackRollBonus": 4,
+          "maneuver": "disarm"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235674,7 +235686,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_disarm (record maneuverGrant: no attack of opportunity, no defender counter-disarm, +4 on the opposed attack roll)"
       },
       "improved-familiar": {
         "id": "improved-familiar",
@@ -235726,7 +235739,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Int 13, Combat Expertise.\n\nBenefit: You can make a Bluff check to feint in combat as a move action.\n\nNormal: Feinting in combat is a standard action.\n\nSpecial: A fighter may select Improved Feint as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 368
@@ -235755,6 +235768,10 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "action": "move",
+          "maneuver": "feint"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235766,7 +235783,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_feint (record maneuverGrant: the Bluff check is a move action instead of a standard action)"
       },
       "improved-grapple": {
         "id": "improved-grapple",
@@ -235774,7 +235792,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Dex 13, Improved Unarmed Strike.\n\nBenefit: You do not provoke an attack of opportunity when you make a touch attack to start a grapple. You also gain a +4 bonus on all grapple checks, regardless of whether you started the grapple.\n\nNormal: Without this feat, you provoke an attack of opportunity when you make a touch attack to start a grapple.\n\nSpecial: A fighter may select Improved Grapple as one of his fighter bonus feats.\n\nA monk may select Improved Grapple as a bonus feat at 1st level, even if she does not meet the prerequisites.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 377
@@ -235803,6 +235821,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "noAoO": true,
+          "grappleCheckBonus": 4,
+          "maneuver": "grapple"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235814,7 +235837,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py start_grapple (record maneuverGrant: no attack of opportunity on the starting touch attack, +4 on all grapple checks)"
       },
       "improved-initiative": {
         "id": "improved-initiative",
@@ -235898,7 +235922,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Str 13, Power Attack.\n\nBenefit: When you attempt to overrun an opponent, the target may not choose to avoid you. You also gain a +4 bonus on your Strength check to knock down your opponent.\n\nNormal: Without this feat, the target of an overrun can choose to avoid you or to block you.\n\nSpecial: A fighter may select Improved Overrun as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 405
@@ -235927,6 +235951,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "targetMayNotAvoid": true,
+          "checkBonus": 4,
+          "maneuver": "overrun"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -235938,7 +235967,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_overrun (record maneuverGrant: the target may not choose to avoid, +4 on the Strength check to knock down)"
       },
       "improved-precise-shot": {
         "id": "improved-precise-shot",
@@ -236046,7 +236076,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Str 13, Power Attack.\n\nBenefit: When you strike at an object held or carried by an opponent (such as a weapon or shield), you do not provoke an attack of opportunity (see Sunder).\n\nYou also gain a +4 bonus on any attack roll made to attack an object held or carried by another character.\n\nNormal: Without this feat, you provoke an attack of opportunity when you strike at an object held or carried by another character.\n\nSpecial: A fighter may select Improved Sunder as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 436
@@ -236075,6 +236105,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "noAoO": true,
+          "attackRollBonus": 4,
+          "maneuver": "sunder"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -236086,7 +236121,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_sunder (record maneuverGrant: no attack of opportunity, +4 on attacks against held or carried objects)"
       },
       "improved-trip": {
         "id": "improved-trip",
@@ -236094,7 +236130,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Int 13, Combat Expertise.\n\nBenefit: You do not provoke an attack of opportunity when you attempt to trip an opponent while you are unarmed. You also gain a +4 bonus on your Strength check to trip your opponent.\n\nIf you trip an opponent in melee combat, you immediately get a melee attack against that opponent as if you hadn’t used your attack for the trip attempt.\n\nNormal: Without this feat, you provoke an attack of opportunity when you attempt to trip an opponent while you are unarmed.\n\nSpecial: At 6th level, a monk may select Improved Trip as a bonus feat, even if she does not have the prerequisites.\n\nA fighter may select Improved Trip as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 447
@@ -236123,6 +236159,12 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "maneuverGrant": {
+          "noAoO": true,
+          "checkBonus": 4,
+          "followUpAttackOnWin": true,
+          "maneuver": "trip"
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -236134,7 +236176,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py resolve_trip (record maneuverGrant: no attack of opportunity, +4 on the Strength check, immediate follow-up attack on a win)"
       },
       "improved-turning": {
         "id": "improved-turning",
@@ -236229,7 +236272,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: You are considered to be armed even when unarmed —that is, you do not provoke attacks of opportunity from armed opponents when you attack them while unarmed. However, you still get an attack of opportunity against any opponent who makes an unarmed attack on you.\n\nIn addition, your unarmed strikes can deal lethal or nonlethal damage, at your option.\n\nNormal: Without this feat, you are considered unarmed when attacking with an unarmed strike, and you can deal only nonlethal damage with such an attack.\n\nSpecial: A monk automatically gains Improved Unarmed Strike as a bonus feat at 1st level. She need not select it.\n\nA fighter may select Improved Unarmed Strike as one of his fighter bonus feats.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 476
@@ -236248,6 +236291,11 @@
           "evidence": null,
           "choiceNeedsReview": false
         },
+        "unarmedStrikeGrant": {
+          "armedWhileUnarmed": true,
+          "lethalAtOption": true,
+          "keepsAoOAgainstUnarmedAttackers": true
+        },
         "fighterBonusEligibility": {
           "eligible": true,
           "source": {
@@ -236259,7 +236307,8 @@
         "categoryIds": [
           "combat",
           "fighter-bonus"
-        ]
+        ],
+        "machine": "tools/combat_maneuvers.py unarmed_strike_profile (record unarmedStrikeGrant: armed while unarmed, lethal damage at option; resolve_trip reads the grant's provocation removal for unarmed trip attempts)"
       },
       "investigator": {
         "id": "investigator",
@@ -449892,6 +449941,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-bull-rush/selection"
       },
+      "feats.byId/improved-bull-rush/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-bull-rush/maneuverGrant"
+      },
       "feats.byId/improved-bull-rush/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -449962,6 +450016,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-disarm/selection"
       },
+      "feats.byId/improved-disarm/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-disarm/maneuverGrant"
+      },
       "feats.byId/improved-disarm/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -450010,6 +450069,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-feint/selection"
       },
+      "feats.byId/improved-feint/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-feint/maneuverGrant"
+      },
       "feats.byId/improved-feint/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -450033,6 +450097,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-grapple/selection"
+      },
+      "feats.byId/improved-grapple/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-grapple/maneuverGrant"
       },
       "feats.byId/improved-grapple/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -450098,6 +450167,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-overrun/selection"
+      },
+      "feats.byId/improved-overrun/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-overrun/maneuverGrant"
       },
       "feats.byId/improved-overrun/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -450171,6 +450245,11 @@
         "kind": "reference",
         "corePath": "/feats/byId/improved-sunder/selection"
       },
+      "feats.byId/improved-sunder/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-sunder/maneuverGrant"
+      },
       "feats.byId/improved-sunder/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
         "kind": "reference",
@@ -450194,6 +450273,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-trip/selection"
+      },
+      "feats.byId/improved-trip/maneuverGrant": {
+        "title": "Maneuver grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-trip/maneuverGrant"
       },
       "feats.byId/improved-trip/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",
@@ -450259,6 +450343,11 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-unarmed-strike/selection"
+      },
+      "feats.byId/improved-unarmed-strike/unarmedStrikeGrant": {
+        "title": "Unarmed strike grant",
+        "kind": "reference",
+        "corePath": "/feats/byId/improved-unarmed-strike/unarmedStrikeGrant"
       },
       "feats.byId/improved-unarmed-strike/fighterBonusEligibility": {
         "title": "Fighter bonus eligibility",

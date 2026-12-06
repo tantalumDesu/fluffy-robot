@@ -12,9 +12,13 @@ the armor and shield proficiencies waive the nonproficiency penalties in
 derived_stats; improved-critical's doubled threat range and rapid reload's
 per-crossbow actions ride their record stamps; spell mastery and familiar
 spell ride their selection grants; improved spell capacity and spell
-knowledge ride the epic casting-feat machines. The sheet-facing feats that
-remain untyped (the maneuvers, the ranged and mounted families, the
-class-support feats) stay automation='reference' until their slice.
+knowledge ride the epic casting-feat machines; and the eight opposed
+maneuver feats (bull rush, disarm, feint, grapple, overrun, sunder, trip,
+unarmed strike) ride the maneuver-attempt machines in combat_maneuvers over
+their maneuverGrant and unarmedStrikeGrant stamps. The sheet-facing feats
+that remain untyped (the declared attack trades and attack-flow feats, the
+ranged and mounted families, the class-support feats) stay
+automation='reference' until their slice.
 """
 
 METAMAGIC = ('empower-spell', 'enlarge-spell', 'extend-spell', 'heighten-spell',
@@ -71,6 +75,31 @@ FEAT_MACHINES.update({
     'spell-knowledge':
         'tools/epic_spell_feats.py epic_known_levels — two new arcane spells per take '
         'up to the maximum castable level, no additional slots',
+    'improved-bull-rush':
+        'tools/combat_maneuvers.py resolve_bull_rush (record maneuverGrant: no attack of '
+        'opportunity from the defender, +4 on the opposed Strength check)',
+    'improved-disarm':
+        'tools/combat_maneuvers.py resolve_disarm (record maneuverGrant: no attack of '
+        'opportunity, no defender counter-disarm, +4 on the opposed attack roll)',
+    'improved-feint':
+        'tools/combat_maneuvers.py resolve_feint (record maneuverGrant: the Bluff check '
+        'is a move action instead of a standard action)',
+    'improved-grapple':
+        'tools/combat_maneuvers.py start_grapple (record maneuverGrant: no attack of '
+        'opportunity on the starting touch attack, +4 on all grapple checks)',
+    'improved-overrun':
+        'tools/combat_maneuvers.py resolve_overrun (record maneuverGrant: the target may '
+        'not choose to avoid, +4 on the Strength check to knock down)',
+    'improved-sunder':
+        'tools/combat_maneuvers.py resolve_sunder (record maneuverGrant: no attack of '
+        'opportunity, +4 on attacks against held or carried objects)',
+    'improved-trip':
+        'tools/combat_maneuvers.py resolve_trip (record maneuverGrant: no attack of '
+        'opportunity, +4 on the Strength check, immediate follow-up attack on a win)',
+    'improved-unarmed-strike':
+        'tools/combat_maneuvers.py unarmed_strike_profile (record unarmedStrikeGrant: '
+        'armed while unarmed, lethal damage at option; resolve_trip reads the grant\'s '
+        'provocation removal for unarmed trip attempts)',
 })
 
 EXPECTED_TAIL_REDUCTION = len(FEAT_MACHINES)

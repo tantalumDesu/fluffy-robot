@@ -104,14 +104,20 @@ twenty-four machine-consumed feats (metamagic ×10, weapon/armor/shield proficie
 improved-critical, rapid-reload, spell-mastery, familiar-spell, improved-spell-capacity,
 spell-knowledge) to machine pointers via tools/feat_machines.py — simple-weapon-proficiency
 now carries the grant stamp its prose states — leaving the sheet-facing families for their
-slices.
+slices. The third feat slice landed the opposed maneuver machines
+(tools/combat_maneuvers.py): bull rush, disarm, feint, grapple, overrun, sunder, and trip
+resolve from caller-rolled d20s over confirmed facts, consuming the eight Improved feats'
+maneuverGrant and unarmedStrikeGrant stamps, and the tail reads 45. Once the feat
+transcription closes, a feat bugcheck sweep is pinned: re-probe every typed feat machine
+end to end (selection gates, grants, stamps, sheet consumption, stacking and redundancy),
+rather than trusting each slice's own tests.
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
    gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
-   families beyond the 42 typed of 127 remain candidate (b) — pick a frequently used
+   families beyond the 82 typed of 127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -4688,3 +4694,24 @@ not. The snapshot builder supplies the catalogue-per-category map the whole-cate
 same probe caught a crash: a character owning simple-weapon-proficiency could not derive a sheet at
 all (the grant resolver demanded a weaponId choice the choiceless category grant never has); it now
 expands the grant's whole category. Suite 2271 OK. All --checks 0.
+## The opposed maneuver machines: the eight Improved feats type on the attempt engine (2026-12-06)
+
+Slice three of the feat tail: the opposed melee maneuvers land as an attempt engine
+(tools/combat_maneuvers.py) over the SPECIAL ATTACKS.txt skeleton. Each resolver computes every
+side's modifier stack from confirmed facts and resolves the outcome from caller-rolled d20s — dice,
+table-facing choices, and movement limits stay caller-side, an illegal attempt raises, and an
+attempt whose outcome depends on an undetermined table fact returns a needs-review receipt that
+keeps the computed stack. Bull rush and overrun share the ±4 per-size-category Strength check with
+the +4 stability bonus (more than two legs); trip uses the same check against the defender's better
+of Dexterity or Strength, with the touch attack, the armed-only provocation (Improved Trip or
+Improved Unarmed Strike removes it; a weapon trip never provokes and may drop the weapon to dodge
+the counter-trip), the mounted Ride substitution, and Improved Trip's immediate follow-up attack;
+disarm and sunder are opposed attack rolls with the two-handed +4 and light −4 grip modifiers and
+the +4-per-size-difference bonus (spiked gauntlets cannot be disarmed, a locked gauntlet adds +10,
+the defender's attack of opportunity interrupts a disarm that wounds, and sunder applies the
+hardness and hit-point table with per-size scaling); feint is Bluff against Sense Motive plus base
+attack with the −4 nonhumanoid and −8 animal-Intelligence penalties and Impossible against
+nonintelligent creatures; the grapple start uses the special size column (Fine −16 … Colossal +16)
+after the touch attack, auto-grabbing an already-grappling target. The eight Improved feats carry
+their verbatim benefits as maneuverGrant and unarmedStrikeGrant stamps and flip to pointers naming
+the consuming resolvers; the tail reads 45 of 127. Suite 2300 OK. All --checks 0.

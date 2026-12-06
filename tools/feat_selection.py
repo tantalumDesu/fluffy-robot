@@ -19,6 +19,17 @@ CHOICES = {
 # These choices have constraints beyond simply supplying an ID.
 CHOICE_REVIEW = {'exotic-weapon-proficiency', 'martial-weapon-proficiency', 'improved-critical',
                  'rapid-reload', 'improved-natural-attack', 'overwhelming-critical', 'familiar-spell'}
+# The opposed maneuver feats (SPECIAL ATTACKS.txt): the exact benefit prose each
+# stamp states. tools/combat_maneuvers.py consumes these attempt by attempt.
+MANEUVER_GRANTS = {
+    'improved-bull-rush': {'noAoOFromDefender': True, 'checkBonus': 4},
+    'improved-disarm': {'noAoO': True, 'noCounterDisarm': True, 'attackRollBonus': 4},
+    'improved-feint': {'action': 'move'},
+    'improved-grapple': {'noAoO': True, 'grappleCheckBonus': 4},
+    'improved-overrun': {'targetMayNotAvoid': True, 'checkBonus': 4},
+    'improved-sunder': {'noAoO': True, 'attackRollBonus': 4},
+    'improved-trip': {'noAoO': True, 'checkBonus': 4, 'followUpAttackOnWin': True},
+}
 
 
 def _field(text, label):
@@ -129,6 +140,14 @@ def encode_feats(feats, maximum_casting_rows):
             # simple weapons normally"); druids, monks, rogues, and wizards are the
             # characters who need the feat.
             record['weaponProficiencyGrant'] = {'category': key.split('-', 1)[0]}
+        if key in MANEUVER_GRANTS:
+            # The opposed maneuver feats (SPECIAL ATTACKS.txt is the engine
+            # baseline): each stamp is the exact benefit the prose states and
+            # combat_maneuvers consumes it attempt by attempt.
+            record['maneuverGrant'] = dict(MANEUVER_GRANTS[key], maneuver=key.removeprefix('improved-'))
+        if key == 'improved-unarmed-strike':
+            record['unarmedStrikeGrant'] = {'armedWhileUnarmed': True, 'lethalAtOption': True,
+                                            'keepsAoOAgainstUnarmedAttackers': True}
         if key == 'rapid-reload':
             record['reloadByWeaponId'] = {'weapon:crossbow-' + kind: dict(action=action, provokes=True)
                                           for kind, action in (('hand', 'free'), ('light', 'free'), ('heavy', 'move'))}

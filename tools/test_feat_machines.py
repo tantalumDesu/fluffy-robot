@@ -1,7 +1,7 @@
 """The machine-pointer flips: feats the typed machinery already consumes.
 
 The 2026-12-06 ruling types a machine-consumed feat with a pointer naming
-the consuming function. This module pins the flip table's 24 feats and
+the consuming function. This module pins the flip table's 32 feats and
 their pointers, the simple-weapon grant stamp its prose states, and the
 deep facts each pointer relies on: the metamagic catalog's ten
 regex-verified slot increases (quicken's action economy, improved
@@ -21,10 +21,10 @@ MM = CORE['magic']['metamagicByFeatId']
 
 
 class FlipTableTest(unittest.TestCase):
-    """The 24 machine-consumed feats flip typed with pointers."""
+    """The 32 machine-consumed feats flip typed with pointers."""
 
-    def test_the_table_covers_exactly_the_24(self):
-        self.assertEqual(len(FEAT_MACHINES), 24)
+    def test_the_table_covers_exactly_the_32(self):
+        self.assertEqual(len(FEAT_MACHINES), 32)
         for key in FEAT_MACHINES:
             self.assertEqual(FEATS[key]['automation'], 'partial', key)
             self.assertEqual(FEATS[key]['machine'], FEAT_MACHINES[key], key)
@@ -46,7 +46,7 @@ class FlipTableTest(unittest.TestCase):
                                  'still-spell', 'widen-spell')))
 
     def test_the_tail(self):
-        self.assertEqual(sum(f['automation'] == 'reference' for f in FEATS.values()), 53)
+        self.assertEqual(sum(f['automation'] == 'reference' for f in FEATS.values()), 45)
 
 
 class PointerFactsTest(unittest.TestCase):

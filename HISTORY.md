@@ -1959,3 +1959,29 @@ The probe also caught a live crash: owning simple-weapon-proficiency raised Valu
 feat_grants.weapon_proficiency_grants, which demanded a weaponId choice the choiceless category
 grant never has — it now expands the grant's whole category (per-weapon picks still fail closed on
 malformed or cross-category choices). Suite 2271 OK. All --checks 0.
+## The opposed maneuver machines: the eight Improved feats type on the attempt engine (2026-12-06)
+
+Slice three of the feat tail: the opposed melee maneuvers land as an attempt engine
+(tools/combat_maneuvers.py) over the SPECIAL ATTACKS.txt skeleton. Each resolver computes every
+side's modifier stack from confirmed facts and resolves the outcome from caller-rolled d20s — dice,
+table-facing choices, and movement limits stay caller-side, an illegal attempt raises (a bull rush
+against a target two sizes larger, feinting at a nonintelligent creature, sundering with the wrong
+weapon, disarming spiked gauntlets), and an attempt whose outcome depends on an undetermined table
+fact returns a needs-review receipt that keeps the computed stack. Bull rush and overrun share the
+±4 per-size-category Strength check with the +4 stability bonus (more than two legs); trip uses the
+same check against the defender's better of Dexterity or Strength, with the touch attack, the
+armed-only provocation (Improved Trip or Improved Unarmed Strike removes it; a weapon trip never
+provokes and may drop the weapon to dodge the counter-trip), the mounted Ride substitution, and
+Improved Trip's immediate follow-up attack; disarm and sunder are opposed attack rolls with the
+two-handed +4 and light −4 grip modifiers and the +4-per-size-difference bonus (spiked gauntlets
+cannot be disarmed, a locked gauntlet adds +10, the defender's attack of opportunity interrupts a
+disarm that wounds, the disarm's counter and the overrun's counter-knockdown resolve with size-only
+modifiers, and sunder applies the hardness and hit-point table with per-size scaling); feint is
+Bluff against Sense Motive plus base attack with the −4 nonhumanoid and −8 animal-Intelligence
+penalties and Impossible against nonintelligent creatures; the grapple start uses the special size
+column (Fine −16 … Colossal +16) after the touch attack, auto-grabbing an already-grappling target.
+The eight Improved feats carry their verbatim benefits as maneuverGrant and unarmedStrikeGrant
+stamps (feat_selection.MANEUVER_GRANTS) and flip to pointers naming the consuming resolvers; the
+tail reads 45 of 127. The owner pinned the feat bugcheck sweep: once the transcription closes, every
+typed feat machine is re-probed end to end rather than trusting each slice's own tests. Suite 2300
+OK. All --checks 0.
