@@ -259246,14 +259246,31 @@
         "name": "Ioun stone, vibrant purple prism",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 777
         },
         "descriptionFamilyId": "ioun-stones",
         "variantText": "Stores three levels of spells, as a ring of spell storing",
-        "stayReason": "spell storing needs the shared store/expend machine (the three spell-storing rings stay reference with it) — a vocabulary row would be an unowned grant"
+        "orbitProfile": {
+          "maxDistanceFt": 3,
+          "requiresActiveOrbit": true
+        },
+        "spellStoringProfile": {
+          "capacityLevels": 3,
+          "placedBySpellcaster": true,
+          "usedByAnyone": true,
+          "asItem": "ring of spell storing (minor capacity)",
+          "casterLevel": "the minimum level needed to cast that spell",
+          "activation": "the stored spell’s casting time, with a minimum of 1 standard action",
+          "componentless": true,
+          "noXpCost": true,
+          "noArcaneSpellFailure": true,
+          "storingRule": "a spellcaster casts the spell into the stone — total stored levels <= capacity; a scroll works too (as the minor ring)",
+          "metamagicStorage": "levels modified by the metamagic feat",
+          "impartsStoredNames": true
+        }
       },
       "magic:wondrous:pearl-of-power-6th-level-spell": {
         "id": "magic:wondrous:pearl-of-power-6th-level-spell",
@@ -283724,7 +283741,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 228
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "spellStoringProfile": {
+          "capacityLevels": 3,
+          "casterLevel": "the minimum level needed to cast that spell",
+          "activation": "the stored spell’s casting time, with a minimum of 1 standard action",
+          "componentless": true,
+          "noXpCost": true,
+          "noArcaneSpellFailure": true,
+          "storingRule": "a spellcaster casts the spell into the ring — total stored levels <= capacity; a scroll works too",
+          "metamagicStorage": "levels modified by the metamagic feat",
+          "impartsStoredNames": true,
+          "randomGeneration": "treat as a scroll to determine the stored spells"
+        }
       },
       "magic:rings:invisibility": {
         "id": "magic:rings:invisibility",
@@ -284157,7 +284190,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 238
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "spellStoringProfile": {
+          "capacityLevels": 5,
+          "casterLevel": "the minimum level needed to cast that spell",
+          "activation": "the stored spell’s casting time, with a minimum of 1 standard action",
+          "componentless": true,
+          "noXpCost": true,
+          "noArcaneSpellFailure": true,
+          "storingRule": "a spellcaster casts the spell into the ring — total stored levels <= capacity; a scroll works too (as the minor ring)",
+          "metamagicStorage": "levels modified by the metamagic feat",
+          "impartsStoredNames": true,
+          "inherits": "magic:rings:spell-storing-minor"
+        }
       },
       "magic:rings:wizardry-iii": {
         "id": "magic:rings:wizardry-iii",
@@ -284420,7 +284469,23 @@
           "file": "POTIONS RINGS AND RODS.txt",
           "line": 242
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "spellStoringProfile": {
+          "capacityLevels": 10,
+          "casterLevel": "the minimum level needed to cast that spell",
+          "activation": "the stored spell’s casting time, with a minimum of 1 standard action",
+          "componentless": true,
+          "noXpCost": true,
+          "noArcaneSpellFailure": true,
+          "storingRule": "a spellcaster casts the spell into the ring — total stored levels <= capacity; a scroll works too (as the minor ring)",
+          "metamagicStorage": "levels modified by the metamagic feat",
+          "impartsStoredNames": true,
+          "inherits": "magic:rings:spell-storing-minor"
+        }
       },
       "magic:rods:immovable": {
         "id": "magic:rods:immovable",
@@ -449703,6 +449768,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism/source"
       },
+      "inventory.itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism/orbitProfile": {
+        "title": "Orbit profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism/orbitProfile"
+      },
+      "inventory.itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism/spellStoringProfile": {
+        "title": "Spell storing profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ioun-stone-vibrant-purple-prism/spellStoringProfile"
+      },
       "inventory.itemsById/magic:wondrous:pearl-of-power-6th-level-spell": {
         "title": "Pearl of power, 6th-level spell",
         "kind": "reference",
@@ -464289,6 +464364,11 @@
         "corePath": "/inventory/itemsById/magic:rings:spell-storing-minor",
         "sourcePath": "/inventory/itemsById/magic:rings:spell-storing-minor/source"
       },
+      "inventory.itemsById/magic:rings:spell-storing-minor/spellStoringProfile": {
+        "title": "Spell storing profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:spell-storing-minor/spellStoringProfile"
+      },
       "inventory.itemsById/magic:rings:invisibility": {
         "title": "Invisibility",
         "kind": "reference",
@@ -464508,6 +464588,11 @@
         "corePath": "/inventory/itemsById/magic:rings:spell-storing",
         "sourcePath": "/inventory/itemsById/magic:rings:spell-storing/source"
       },
+      "inventory.itemsById/magic:rings:spell-storing/spellStoringProfile": {
+        "title": "Spell storing profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:spell-storing/spellStoringProfile"
+      },
       "inventory.itemsById/magic:rings:wizardry-iii": {
         "title": "Wizardry (III)",
         "kind": "reference",
@@ -464621,6 +464706,11 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:rings:spell-storing-major",
         "sourcePath": "/inventory/itemsById/magic:rings:spell-storing-major/source"
+      },
+      "inventory.itemsById/magic:rings:spell-storing-major/spellStoringProfile": {
+        "title": "Spell storing profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:spell-storing-major/spellStoringProfile"
       },
       "inventory.itemsById/magic:rods:immovable": {
         "title": "Immovable",

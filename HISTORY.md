@@ -1506,3 +1506,17 @@ transcribed sizes, so the market table's fourth row has no capacity/speed row an
 awaited. The item stays reference-only with a recorded knownEditionMistake flag; the
 hunt-for-a-source need is retired from the audits' next-design lists. UNTYPED 105 unchanged
 (carpet note now records the flag). Suite 2044 OK. All --checks 0.
+
+## The store/expend machine: the spell-storing family closes (2026-12-06)
+
+The three spell-storing rings (minor 3 / normal 5 / major 10 spell levels) and the vibrant
+purple ioun prism type on the shared store/expend machine (tools/spell_storing.py).
+store_spell records a stored spell at the minimum caster level needed to cast it (lowest
+class-list level; metamagic at the modified level with feat provenance) within capacity;
+the storing cast or scroll is expended caller-side. cast_stored_spell gates on the wearer
+(anyone for the orbiting prism, confirmed per activation), resolves the activation as the
+stored spell's casting time with a minimum of 1 standard action (longer casting times
+confirm caller-side), applies the typed effects at the stored level componentless
+(no components/XP, no ASF), and expends the stored spell on use. The rings and prism leave
+the stays: UNTYPED 105 → 101 (wondrous 84, rings 4, artifacts 13). tools/test_spell_storing.py
+13 tests. Suite 2057 OK. All --checks 0.

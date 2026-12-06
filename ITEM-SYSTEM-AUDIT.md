@@ -139,9 +139,9 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    `specificItemsById` rows compose with recorded price divergences, never reconciled. Four
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
-5. **Remaining wondrous items** — **mostly typed; 105 stay reference-only across the remaining
-   families (wondrous 85, rings 7, artifacts 13 — the rods family is fully typed).** The typed
-   set: the
+5. **Remaining wondrous items** — **mostly typed; 101 stay reference-only across the remaining
+   families (wondrous 84, rings 4, artifacts 13 — the rods and spell-storing families are
+   fully typed).** The typed set: the
    worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
    single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
    mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
@@ -159,7 +159,8 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    command-word policy with caller-confirmed actions and payload powers); the 2026-12-06
    remainder batch closed both (rings 28 of 35 on the family baseline; rods 18 of 18, with
    prose-stated actions riding verbatim and physical manipulations defaulting to a move
-   action per the ruling); the summon machines
+   action per the ruling); the same day's store/expend machine typed the three
+   spell-storing rings and the vibrant purple prism (`tools/spell_storing.py`); the summon machines
    (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
    joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
    bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
@@ -180,14 +181,15 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    and the wearer-race / wearer-tradition gates. See the CANON-AUDIT entries. Deliberately kept reference, with reasons: bracers of archery (competence
    gated on pre-existing bow proficiency the bracers themselves grant), salve of slipperiness
    (per-flask consumption unstated — not invented), unguent of timelessness (object-targeted),
-   the vibrant purple ioun prism (spell storing awaits the shared store/expend machine — the
-   spell-storing rings stay reference with it), and eyes of petrification (untyped petrification
+   the spell-storing family (typed 2026-12-06 on the shared store/expend machine,
+   `tools/spell_storing.py`), and eyes of petrification (untyped petrification
    gaze). The containers are typed; volume limits, living-creature air, and
    overload piercing stay caller-adjudicated by design (recorded in the container slice). The
    next per-family designs: the
-   scabbard of keen edges (a cross-item blade relation), the crystal ball's scrying sensor, the
-   spell-storing store/expend machine (the three spell-storing rings plus the vibrant purple
-   ioun prism). The 6-ft-by-9-ft carpet is flagged broken (2026-12-06: a known mistake
+   scabbard of keen edges (a cross-item blade relation) and the crystal ball's scrying
+   sensor (the spell-storing store/expend machine landed 2026-12-06 — the three rings and
+   the vibrant purple prism type on it). The 6-ft-by-9-ft carpet is flagged broken
+   (2026-12-06: a known mistake
    for this edition — the market row carries no capacity/speed row and none is awaited;
    the mount-slot relation resolved the same day and the horseshoes pair typed on it). The
    flight-item slice resolved 2026-12-06 to the

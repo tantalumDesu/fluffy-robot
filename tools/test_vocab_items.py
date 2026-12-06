@@ -57,12 +57,10 @@ class VocabLinkingTest(unittest.TestCase):
     """The vocabulary batch: fifteen items type, the vibrant purple stays reference."""
 
     def test_fifteen_items_type_and_one_stays_reference(self):
+        # The vibrant purple prism joined the typed set on the shared
+        # store/expend machine (tools/spell_storing.py).
         for item_id in VOCAB_IDS:
-            if item_id == 'magic:wondrous:ioun-stone-vibrant-purple-prism':
-                self.assertEqual(ITEMS[item_id]['resolution'], 'reference-only')
-                self.assertIn('spell storing', ITEMS[item_id]['stayReason'])
-            else:
-                self.assertEqual(ITEMS[item_id]['resolution'], 'supported-workflow', item_id)
+            self.assertEqual(ITEMS[item_id]['resolution'], 'supported-workflow', item_id)
 
     def test_the_orbiting_stones_carry_the_confirmed_orbit_gate(self):
         for item_id in STONE_IDS:

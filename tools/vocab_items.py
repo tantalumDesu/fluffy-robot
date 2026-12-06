@@ -6,10 +6,10 @@ feat grant (the dark blue rhomboid), a caster-level bonus (the orange ioun
 prism), spell absorption with the burn-out clock (the two lavender
 ellipsoids), an immunity fold with web movement (the cloak of arachnida), a
 language grant with wearer-race gates (the belt of dwarvenkind), and the
-wearer-tradition gate (the robe of the archmagi). The vibrant purple stone
-stays reference: spell storing is a machine the three spell-storing rings
-share, not a vocabulary row. Each typing is guarded against the prose.
-Canon: WONDROUS ITEMS.txt.
+wearer-tradition gate (the robe of the archmagi). The vibrant purple prism
+types on the shared store/expend machine (tools/spell_storing.py) the three
+spell-storing rings ride — a machine, not a vocabulary row. Each typing is
+guarded against the prose. Canon: WONDROUS ITEMS.txt.
 """
 
 FILE = 'WONDROUS ITEMS.txt'
@@ -117,13 +117,27 @@ def link_vocab_items(items, lines, source):
             maxSpellLevel=max_level, burnOutAfterSpellLevels=burn_out,
             requiresReadiedAction=True, cannotEmpower=True)
 
-    # --- the vibrant purple prism stays reference ---
+    # --- the vibrant purple prism: the shared store/expend machine ---
+    # The stone stores three levels "as a ring of spell storing"; the shared
+    # paragraph pins the placement and use gates (placed by a spellcaster,
+    # used by anyone — see ring of minor spell storing). The machine is
+    # tools/spell_storing.py, not a vocabulary row.
     item = items['magic:wondrous:ioun-stone-vibrant-purple-prism']
     if item.get('variantText') != 'Stores three levels of spells, as a ring of spell storing':
         raise ValueError(f'{item["id"]} source changed: variant {item.get("variantText")!r}')
-    item['stayReason'] = ('spell storing needs the shared store/expend machine (the three '
-                          'spell-storing rings stay reference with it) — a vocabulary row '
-                          'would be an unowned grant')
+    item['orbitProfile'] = dict(maxDistanceFt=3, requiresActiveOrbit=True)
+    item['spellStoringProfile'] = dict(
+        capacityLevels=3, placedBySpellcaster=True, usedByAnyone=True,
+        asItem='ring of spell storing (minor capacity)',
+        casterLevel='the minimum level needed to cast that spell',
+        activation='the stored spell’s casting time, with a minimum of 1 standard action',
+        componentless=True, noXpCost=True, noArcaneSpellFailure=True,
+        storingRule='a spellcaster casts the spell into the stone — total stored levels '
+                    '<= capacity; a scroll works too (as the minor ring)',
+        metamagicStorage='levels modified by the metamagic feat',
+        impartsStoredNames=True)
+    item.pop('stayReason', None)
+    item['resolution'] = 'supported-workflow'
 
     # --- cloak of arachnida ---
     item, line = typed('magic:wondrous:cloak-of-arachnida', 'Cloak of Arachnida',

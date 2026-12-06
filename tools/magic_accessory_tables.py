@@ -426,8 +426,9 @@ def link_ring_powers(items, lines, source, ring_slots):
     (djinni calling, the ram's charged blow and door mode, the six shooting-
     stars powers, three wishes via uses-ever, x-ray vision). The rest stay
     reference-only with recorded family needs (the four elemental-command
-    compositions and the spell-storing store/expend machine);
-    UNTYPED-ENTRIES.md remains the adjudication list.
+    compositions); the three spell-storing rings type on the shared
+    store/expend machine (tools/spell_storing.py). UNTYPED-ENTRIES.md
+    remains the adjudication list.
     """
     file = 'POTIONS RINGS AND RODS.txt'
     text = lines(file)
@@ -824,6 +825,61 @@ def link_ring_powers(items, lines, source, ring_slots):
         leadBlocks=True,
         exhaustion=dict(constitutionDamage=1, per='minute', graceMinutesPerDay=10))]
     item['source'] = source(file, line=line)
+
+    # Spell storing (minor / normal / major): the shared store/expend
+    # machine (tools/spell_storing.py). The minor ring's entry carries the
+    # full storing rules; the other two inherit them "as the minor ring,
+    # except" their larger capacity.
+    item, line = typed('magic:rings:spell-storing-minor', 'Spell Storing, Minor',
+                       'contains up to three levels of spells that the wearer can cast',
+                       'Each spell has a caster level equal to the minimum level needed '
+                       'to cast that spell',
+                       'The user need not provide any material components or focus, or '
+                       'pay an XP cost to cast the spell',
+                       'there is no arcane spell failure chance for wearing armor',
+                       'The activation time for the ring is same as the casting time for '
+                       'the relevant spell, with a minimum of 1 standard action',
+                       'A spellcaster can cast any spells into the ring, so long as the '
+                       'total spell levels do not add up to more than three',
+                       'Metamagic versions of spells take up storage space equal to '
+                       'their spell level modified by the metamagic feat',
+                       'A spellcaster can use a scroll to put a spell into the minor '
+                       'ring of spell storing',
+                       'The ring magically imparts to the wearer the names of all spells '
+                       'currently stored within it',
+                       'treat it as a scroll to determine what spells are stored in it',
+                       span=9)
+    item['spellStoringProfile'] = dict(
+        capacityLevels=3,
+        casterLevel='the minimum level needed to cast that spell',
+        activation='the stored spell’s casting time, with a minimum of 1 standard action',
+        componentless=True, noXpCost=True, noArcaneSpellFailure=True,
+        storingRule='a spellcaster casts the spell into the ring — total stored levels '
+                    '<= capacity; a scroll works too',
+        metamagicStorage='levels modified by the metamagic feat',
+        impartsStoredNames=True,
+        randomGeneration='treat as a scroll to determine the stored spells')
+    item['source'] = source(file, line=line)
+    for key, name, capacity, guard in (
+            ('magic:rings:spell-storing', 'Spell Storing', 5,
+             'As the minor ring of spell storing, except it holds up to five levels of '
+             'spells'),
+            ('magic:rings:spell-storing-major', 'Spell Storing, Major', 10,
+             'As the minor ring of spell storing, except it holds up to ten levels of '
+             'spells')):
+        item, line = typed(key, name, guard)
+        item['spellStoringProfile'] = dict(
+            capacityLevels=capacity,
+            casterLevel='the minimum level needed to cast that spell',
+            activation='the stored spell’s casting time, with a minimum of 1 standard '
+                       'action',
+            componentless=True, noXpCost=True, noArcaneSpellFailure=True,
+            storingRule='a spellcaster casts the spell into the ring — total stored '
+                        'levels <= capacity; a scroll works too (as the minor ring)',
+            metamagicStorage='levels modified by the metamagic feat',
+            impartsStoredNames=True,
+            inherits='magic:rings:spell-storing-minor')
+        item['source'] = source(file, line=line)
 
 
 def link_rod_powers(items, lines, source):

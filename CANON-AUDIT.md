@@ -23,15 +23,15 @@ and the tail dropped to 140 entries.
    chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
    machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
    specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
-   machines. The remaining reference-only item tail is 105 entries (wondrous 85, rings 7,
+   machines. The remaining reference-only item tail is 101 entries (wondrous 84, rings 4,
    artifacts 13 — the rings and rods families are typed through the 2026-12-06 remainder
-   batch), tracked with canon text in
+   batch and the store/expend machine), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); its grouped needs are concrete: the
    crystal ball's scrying sensor and the scabbard of keen
-   edges' cross-item blade relation, the spell-storing store/expend machine (the three
-   spell-storing rings plus the vibrant purple ioun prism). The 6-ft-by-9-ft carpet is
-   flagged broken (2026-12-06: a known mistake for this edition — no capacity/speed row is
-   awaited). Spell and feat
+   edges' cross-item blade relation (the spell-storing store/expend machine landed
+   2026-12-06 with the three rings and the vibrant purple ioun prism). The 6-ft-by-9-ft
+   carpet is flagged broken (2026-12-06: a known mistake for this edition — no
+   capacity/speed row is awaited). Spell and feat
    families beyond the typed 532/611 and 92/127 remain candidate (b) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
@@ -522,10 +522,16 @@ exception or policy change requires a new decision.
   last eleven rods with prose-stated actions riding verbatim while physical manipulations
   (touches, button pushes, the pointed ray) default to a move action per the ruling; charged
   pools (the flame rod's daily-renewed 10, cancellation's one brittle use) and consumables
-  (three wishes' rubies, rulership's 500-minute pool) deplete item state. The four
-  elemental-command compositions and the spell-storing rings stay reference on their
-  recorded machine needs.
-  105 entries stay reference-only with recorded
+  (three wishes' rubies, rulership's 500-minute pool) deplete item state. The
+  spell-storing family types on the new shared store/expend machine (`tools/spell_storing.py`
+  — the three rings at 3/5/10 spell levels and the vibrant purple prism: storing records a
+  spell at the minimum level needed to cast it within capacity (metamagic at its modified
+  level), the storing cast or scroll is spent caller-side, and casting out applies the typed
+  effects at that level with no components, no XP, and no arcane spell failure, expends the
+  stored spell, and rides the stored spell's casting time with a minimum of 1 standard
+  action; longer casting times confirm caller-side). The four elemental-command
+  compositions stay reference on their recorded needs.
+  101 entries stay reference-only with recorded
   reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
   inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
@@ -4230,8 +4236,8 @@ profile records the six negative-level cases as caller-adjudicated data. The fiv
 carry `craftingContext` profiles (the +5 competence craft bonus, the effective Craft Construct
 grant, the caster-level increase, the contained XP, spell-trigger-only activation assisting
 construction only, consumption to ashes animating the golem). The vibrant purple ioun prism
-stays reference — spell storing awaits the shared store/expend machine the spell-storing rings
-also await. UNTYPED-ENTRIES.md regenerated: 155 → 140 (wondrous 108 → 93). Suite 2003 OK.
+typed later the same day on the shared store/expend machine (see the store/expend entry).
+UNTYPED-ENTRIES.md regenerated: 155 → 140 (wondrous 108 → 93). Suite 2003 OK.
 
 ## Month convention resolved; marble elephant and goat of travail animate (2026-12-06)
 
@@ -4344,3 +4350,29 @@ transcribe and none is awaited. The item stays reference-only with a recorded
 `knownEditionMistake` flag and the ruling on its stay reason; the hunt-for-a-source need
 is retired from the audit's next-design lists. UNTYPED-ENTRIES.md regenerated (105 entries
 unchanged; the carpet's note now records the flag). Suite 2044 OK.
+
+## The store/expend machine: the spell-storing family closes (2026-12-06)
+
+The largest remaining batch types the three spell-storing rings and the vibrant purple ioun
+prism on a shared store/expend machine (`tools/spell_storing.py`, 13 tests). Storing
+(`store_spell`): a spellcaster casts the spell into the item — or uses a scroll — and the
+machine records the stored spell at the minimum caster level needed to cast it (its lowest
+class-list level), within the capacity (minor 3 / normal 5 / major 10 spell levels; the
+prism 3 "as a ring of spell storing"); metamagic versions store at their modified level with
+the feat IDs for provenance; the storing cast's slot or the storing scroll is expended
+caller-side, like the bead machines' caller-side gates. The receipt carries the stored
+spell's name — the item magically imparts the names of everything stored. Casting out
+(`cast_stored_spell`): the wearer casts (the prism "can be used by anyone" while it orbits
+its owner, confirmed per activation); the activation is the stored spell's casting time with
+a minimum of 1 standard action (a standard-or-shorter casting time resolves to standard, a
+full-round confirmation covers it, and a longer casting time — rounds/minutes/hours —
+confirms caller-side like the scroll/staff long-activation boundary); provocation stays
+caller-confirmed; the cast needs no material components, focus, or XP, and no arcane spell
+failure from armor; delivery applies the typed spell effects at the stored caster level via
+the same apply_spell path the bead and trigger machines ride; the stored spell is expended
+on use. Storing does not require typed effects (any catalog spell stores); casting out does
+(all 611 spells are typed, so the guard is future-proofing). Pinned by the profile tests and
+the machine tests (capacity refusals, the wearer and orbit gates, the standard minimum, the
+long-cast confirmation, the componentless receipt, the expenditure). The rings and prism
+leave the stays: UNTYPED-ENTRIES.md regenerated 105 → 101 (wondrous 85 → 84, rings 7 → 4).
+Suite 2057 OK.
