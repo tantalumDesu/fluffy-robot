@@ -154,28 +154,28 @@ class PaladinApprovalSemanticsTest(unittest.TestCase):
 
 
 class BeastSheetGateTest(unittest.TestCase):
-    """The SRD cross-audit covers the beast and war-mount sheets: every
-    sheet matched (ox recorded absent), every diff adjudicated."""
+    """The structural intake gate covers the beast and war-mount sheets:
+    every sheet parses through the shared fail-closed reader, aliases held."""
 
     def test_the_sheet_files_are_in_the_gate(self):
         for file_name in mount_audit.SHEET_FILES:
             self.assertIn(file_name, srd_audit.FILES)
             self.assertIn(file_name, srd_audit.MOUNT_SHEET_FILES)
 
-    def test_the_beast_sheets_are_fully_adjudicated(self):
+    def test_the_beast_sheets_parse_clean(self):
         report = srd_audit.run_audit()
         for file_name in mount_audit.SHEET_FILES:
-            self.assertEqual(report['unmatched'][file_name], [], file_name)
-            self.assertEqual(report['diffs'][file_name], {}, file_name)
+            self.assertIn('blocks', report[file_name], file_name)
+            self.assertNotIn('error', report[file_name], file_name)
 
-    def test_the_ox_is_recorded_absent_with_its_reason(self):
-        report = srd_audit.run_audit()
-        self.assertIn('ox', report['absent']['BEASTS OF BURDEN.txt'])
+    def test_the_ox_sheet_parses_like_the_rest(self):
+        blocks = srd_audit.mount_sheet_blocks('BEASTS OF BURDEN.txt')
+        self.assertIn('ox', blocks)
+        self.assertIn('Size/Type', blocks['ox']['fields'])
 
-    def test_the_warpony_resolves_through_its_mirror_alias(self):
-        report = srd_audit.run_audit()
-        key = report['matched']['WAR MOUNTS.txt']['warpony']
-        self.assertTrue(key.startswith('Pony, War'), key)
+    def test_the_warpony_resolves_through_its_alias(self):
+        blocks = srd_audit.mount_sheet_blocks('WAR MOUNTS.txt')
+        self.assertEqual(blocks['warpony']['alternateName'], 'Pony, War')
 
 
 class CapacityDerivationTest(unittest.TestCase):

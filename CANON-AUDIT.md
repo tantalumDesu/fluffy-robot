@@ -4819,3 +4819,19 @@ automation. The sweep corrected seven of its own probe expectations against the 
 off-hand table, the fighter's native armor proficiency, the dodge opponent parameter, the heighten
 stacking, the charge-pace precondition, the double-move pace name, and the plain-ranged comparison)
 and found no engine defect. Suite 2354 OK. All --checks 0.
+## The corpus audit stands alone; the source file joins the repository (2026-12-07)
+
+The standing operational defects closed. `INTELLIGENT & ARTIFACTS.txt` — the owner-supplied source
+whose absence from the repository made every fresh checkout's bake fail — now rides the repository
+tracked, per the owner's explicit direction superseding the earlier keep-out note; the normalized
+transcription (the footnote marker on the 80–91 capabilities row restored, whitespace canonical) is
+what the committed bake reproduces exactly, and the `.gitignore` entry is gone. The SRD mirror
+dependency is retired entirely at the owner's direction: `tools/srd_audit.py` is re-tooled as the
+corpus's structural intake gate — every file in FILES parses through the shared fail-closed readers
+(181 blocks across the eight monster files), any unreadable line is the `--check` finding and the
+intake work list, and no tool or test references an external clone. The mirror-side parsers, the
+EXPECTED_DIFFS adjudication ledger, and thirty-one mirror tests retired with it; ten self-contained
+tests replaced them, and the mount gate tests re-pointed at the structural audit (the ox parses like
+the rest; the warpony's alias holds). The sandbox quarantine from the wedged-restore incident is
+cleared after its reconstruction proved byte-identical to the branch. Suite 2323 OK. Bake --check 0.
+Corpus audit --check 0.
