@@ -1838,3 +1838,31 @@ levels that stay while the shield is in hand and vanish when it is stowed). UNTY
 16 → 10: three wondrous recorded stays and seven artifacts (hammer of thunderbolts,
 philosopher's stone, staff of the magi, the three talismans, moaning diamond) await the
 new-machine slices. Suite 2238 OK. All --checks 0.
+
+## The second artifact slice types seven: the machine-backed tail closes (2026-12-06)
+
+A correction first: the first artifact slice had rebuilt three machines the repo already
+owned — tools/artifact_machines.py (the 2026-12-05 artifact append) already implements the
+deck of many things' announced-draw economy with verbatim-guarded card facts, the staff of
+the magi's charge economy (activate_staff_power, absorb_spell_levels, retributive_strike),
+the hammer of thunderbolts' full-effect gates and thunderclap, the book of infinite spells'
+one-way paging, the talismans' flaming crack and touch damage, and the orbs of dragonkind's
+keyed powers including the gold orbs' borrowing. Those duplicates (book_of_infinite_spells,
+deck_of_many_things, orbs_of_dragonkind) were removed; the item layer now carries machine
+pointers instead, and the saint's mace, the Shadowstaff, and the shield of the sun — which
+have no engine machine — keep the item-layer pooled powers and passive records.
+
+The second slice types the remaining seven. The staff of the magi, the hammer of
+thunderbolts, and the three talismans ride the existing artifact machines (machine pointers
+on the item and the record). Two machines were built where none existed. The philosopher's
+stone (tools/philosophers_stone.py, 3 tests): break_open records the break DC 20 success,
+opens the cavity, and starts the 24-hour potency window; transmute converts iron to silver
+(up to 5,000 pounds) or lead to gold (up to 1,000 pounds) for an arcane spellcaster within
+the window; harvest_oil_of_life mixes the quicksilver with a cure potion into the true
+resurrection oil. The Moaning Diamond (tools/moaning_diamond.py, 4 tests): reshape_stone
+spends the three-per-day stone-shape pool (5,000 cubic feet, caller-side); summon_elemental
+fills the single elder-earth-elemental slot (maximum hit points, serves until slain);
+record_elemental_slain opens the 24-hour refractory window. UNTYPED 10 → 3: the
+reference-only tail is now exactly the three wondrous recorded stays — the flagged
+6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness — and every named
+item in the corpus is typed. Suite 2234 OK. All --checks 0.

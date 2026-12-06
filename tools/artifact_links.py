@@ -1,29 +1,72 @@
 """Stamp the thirteen artifacts onto the typed machines and the power pool.
 
-The artifact catalogue (tools/artifacts.py) already byte-verifies every
-prose line of INTELLIGENT & ARTIFACTS.txt and parses each record's
-profile; this link pass copies those verified pieces onto the item
-records and types each artifact where machinery exists. The book of
-infinite spells and the deck of many things ride their own new machines
-(tools/book_of_infinite_spells.py, tools/deck_of_many_things.py), the
-orbs of dragonkind ride theirs (tools/orbs_of_dragonkind.py), and the
-saint's mace, the Shadowstaff, and the shield of the sun ride the pooled
-command-word powers and passive records. Gaps stay caller-side by design:
-every world-moving card effect, the breath weapon's damage, and the
-orb powers resolve from the caller's dice, never invented here.
+The artifact catalogue (tools/artifacts.py) byte-verifies every prose
+line of INTELLIGENT & ARTIFACTS.txt and parses each record's profile, and
+the transaction layer already exists: tools/artifact_machines.py owns the
+deck of many things' announced-draw economy, the staff of the magi's
+charge economy and retributive strike, the hammer of thunderbolts' full
+effect and thunderclap, the book of infinite spells' one-way paging, the
+talismans' flaming crack and touch outcomes, and the orbs of dragonkind's
+keyed powers — each resolves the item instance through its artifactId and
+the artifactsById record. This link pass flips each item's resolution to
+supported-workflow with a machine pointer, keeps the wielder-facing
+passive records (and the powers for the artifacts with no machine: the
+saint's mace's at-will searing light, the Shadowstaff's four pooled
+powers, the shield of the sun's caller-side burden), and names the two
+new machines built where none existed (tools/philosophers_stone.py,
+tools/moaning_diamond.py). The dice stay caller-side; nothing is
+invented.
 """
 
 ARTIFACT_FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
+MACHINES = {
+    'book-of-infinite-spells':
+        'tools/artifact_machines.py prepare_book_of_infinite_spells / '
+        'cast_from_book_of_infinite_spells',
+    'deck-of-many-things':
+        'tools/artifact_machines.py announce_deck_draws / '
+        'draw_from_deck_of_many_things / force_remaining_cards',
+    'orbs-of-dragonkind':
+        'tools/artifact_machines.py attune_orb_of_dragonkind / '
+        'dominate_dragon_with_orb / use_orb_breath_weapon / invoke_orb_power / '
+        'borrow_orb_power / dominate_orb_possessor',
+    'staff-of-the-magi':
+        'tools/artifact_machines.py activate_staff_power / absorb_spell_levels / '
+        'retributive_strike',
+    'hammer-of-thunderbolts':
+        'tools/artifact_machines.py wield_hammer_of_thunderbolts / '
+        'strike_giant_with_hammer / hurl_hammer_of_thunderbolts',
+    'talisman-of-pure-good':
+        'tools/artifact_machines.py open_flaming_crack / touch_talisman',
+    'talisman-of-ultimate-evil':
+        'tools/artifact_machines.py open_flaming_crack / touch_talisman',
+    'talisman-of-reluctant-wishes':
+        'tools/artifact_machines.py touch_talisman_of_reluctant_wishes / '
+        'discard_failed_talisman_of_reluctant_wishes / '
+        'wish_upon_talisman_of_reluctant_wishes / '
+        'expire_talisman_of_reluctant_wishes',
+    'philosophers-stone': 'tools/philosophers_stone.py break_open / transmute / '
+                          'harvest_oil_of_life',
+    'moaning-diamond': 'tools/moaning_diamond.py reshape_stone / summon_elemental',
+    # No engine machine: the saint's mace, the Shadowstaff, and the shield
+    # of the sun ride the item-layer pooled powers and passive records.
+    'saints-mace': None,
+    'shadowstaff': None,
+    'shield-of-the-sun': None,
+}
+
 
 def link_artifacts(items, artifact_records, source):
-    """Type the artifacts that ride existing machinery; leave true stays."""
+    """Type the artifacts that ride machinery; the stays stay prose-only."""
     def typed(key):
         record = artifact_records[key]
         item = items[record['itemId']]
         if item.get('resolution') != 'reference-only':
             raise ValueError(f'Artifact already typed: {key}')
         item['resolution'] = 'supported-workflow'
+        if MACHINES[key] is not None:
+            item['machine'] = MACHINES[key]
         return item, record
 
     def powers(item, record, line, *power_list):
@@ -36,83 +79,17 @@ def link_artifacts(items, artifact_records, source):
         for row in effects:
             row['source'] = source(ARTIFACT_FILE, line=line)
 
-    # --- the book of infinite spells: the page ledger and daily castings ---
+    # --- the book of infinite spells: one-way paging on the book machine ---
     item, record = typed('book-of-infinite-spells')
     profile = record['profile']
-    line = profile['use']['source']['line']
-    item['bookProfile'] = dict(
-        castsPerDay=profile['use']['castsPerDay'],
-        onClassListCastsPerDay=profile['use']['castsPerDayIfOnClassSpellList'],
-        pagesText=profile['pages']['dice'],
-        pageNature=profile['pages']['pageNature'],
-        spellDeterminedBy=profile['pages']['spellDeterminedBy'],
-        oneWayPaging=profile['pages']['paging'],
-        reopensToSamePage=profile['pages']['reopensToSamePage'],
-        vanishesWhenLastPageTurned=profile['pages']['vanishesWhenLastPageTurned'],
-        pageTurnChanceByCondition=[dict(condition=row['condition'],
-                                        percent=row['percent'],
-                                        source=row['source'])
-                                   for row in profile['pageTurnChanceByCondition']],
-        castAsScrollText=profile['scrollEquivalence'],
-        pagesCannotBeRippedOut=profile['use'][
-            'pagesCannotBeRippedOutWithoutDestroyingTheBook'],
-        cannotBeCastAsScrollSpells=profile['use']['cannotBeCastAsScrollSpells'],
-        cannotBeCopiedIntoASpellbook=profile['use']['cannotBeCopiedIntoASpellbook'],
-        ownerNeedNotCarry=profile['use']['bookNeedNotBeOnPerson'],
-        negativeLevel=dict(gainsFor=profile['negativeLevel']['gainsFor'],
-                           whileCondition=profile['negativeLevel']['whileCondition']),
-        source=source(ARTIFACT_FILE, line=profile['pages']['source']['line']))
 
-    # --- the deck of many things: announced draws over the 22 plaques ---
+    # --- the deck of many things: the announced-draw economy ---
     item, record = typed('deck-of-many-things')
-    profile = record['profile']
-    item['deckProfile'] = dict(
-        deckSize=profile['deckSize'],
-        cardsById=profile['cardsById'],
-        effectsByCardId=profile['effectsByCardId'],
-        draw=profile['draw'],
-        replacement=profile['replacement'],
-        source=source(ARTIFACT_FILE, line=profile['draw']['source']['line']))
 
-    # --- the orbs of dragonkind: keyed varieties and dragon powers ---
+    # --- the orbs of dragonkind: keyed varieties on the orb machine ---
     item, record = typed('orbs-of-dragonkind')
     profile = record['profile']
     line = profile['dominate']['source']['line']
-    item['orbProfile'] = dict(
-        orbCount=profile['orbCount'],
-        keyedVarieties=sorted(profile['individualPowers']['byOrb']),
-        breathUsesPerDay=3,
-        dominate=profile['dominate'],
-        individualPowers=profile['individualPowers'],
-        communication=profile['communication'],
-        bestowal=profile['bestowal'],
-        source=source(ARTIFACT_FILE, line=line))
-    powers(item, record, line,
-           dict(id='dominate-dragon', action='standard',
-                activation='command-word',
-                payload=dict(asSpell='dominate monster', withinFt=500,
-                             keyedVarietyOnly=True,
-                             save=dict(kind='Will', dc=25,
-                                       spellResistanceUseless=True),
-                             dominationResolution='caller-side dominate monster '
-                                                  'adjudication of the keyed '
-                                                  'dragon')),
-           dict(id='breath-weapon', action=None, activation='command-word',
-                dailyLimit=3,
-                payload=dict(breathOf='the keyed dragon',
-                             worldResolution='the caller adjudicates the keyed '
-                                             'dragon’s breath weapon damage and '
-                                             'shape',
-                             ownerIsImmune='to the keyed dragon’s breath weapon '
-                                           '(only the breath weapon)')),
-           dict(id='individual-power', action=None, activation='command-word',
-                payload=dict(oncePerRound=True,
-                             casterLevel=10,
-                             byOrbTexts={variety: row['text'] for variety, row
-                                         in profile['individualPowers'][
-                                             'byOrb'].items()},
-                             worldResolution='caller-side adjudication of the '
-                                             'verbatim power text')))
     passive(item, record, line,
             dict(bestowal=dict(text=profile['bestowal']['acAndSaveBonuses']),
                  breathImmunity=dict(text=profile['bestowal']['breathImmunity']),
@@ -214,3 +191,19 @@ def link_artifacts(items, artifact_records, source):
                 cannotBeOvercome=profile['misalignedWielder'][
                     'cannotBeOvercome'],
                 disappearWhen=profile['misalignedWielder']['disappearWhen'])))
+
+    # --- the staff of the magi: the charge economy on the staff machine ---
+    item, record = typed('staff-of-the-magi')
+    profile = record['profile']
+
+    # --- the hammer of thunderbolts: full effect and thunderclap ---
+    item, record = typed('hammer-of-thunderbolts')
+
+    # --- the talismans: the flaming crack and the touch outcomes ---
+    item, record = typed('talisman-of-pure-good')
+    item, record = typed('talisman-of-ultimate-evil')
+    item, record = typed('talisman-of-reluctant-wishes')
+
+    # --- the philosopher's stone and the Moaning Diamond: the new machines ---
+    item, record = typed('philosophers-stone')
+    item, record = typed('moaning-diamond')

@@ -137,8 +137,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # row, universal solvent, and the unguent. The artifact stamps'
         # first slice (book of infinite spells, deck of many things, orbs
         # of dragonkind, saint's mace, Shadowstaff, shield of the sun)
-        # rides the artifact machinery and the pooled powers; the
-        # wondrous-only tail stays three.
+        # rides the artifact machinery and the pooled powers; the second
+        # artifact slice types the seven machine-backed artifacts (staff,
+        # hammer, talismans, philosopher's stone, Moaning Diamond), so the
+        # reference-only tail is exactly the three wondrous stays: the
+        # flagged carpet row, universal solvent, and the unguent.
         self.assertEqual(len(reference), 3)
         self.assertGreater(len(reference), 1, 'a large wondrous corpus remains prose-only by design')
 

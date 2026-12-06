@@ -41,11 +41,18 @@ opposition, cubic gate, frost cube, the well of many worlds, the apparatus of th
 dropping the tail to 16 entries (three wondrous recorded stays and the thirteen artifacts).
 The artifacts phase then began under the owner's ruling — type where machinery exists, build
 new machines where needed, another integration pass afterwards if needs be — with its first
-slice typing six artifacts on new artifact machines and the pooled powers (the book of
-infinite spells' page ledger and daily castings, the deck of many things' announced draws
-over the 22 plaques, the orbs of dragonkind's keyed varieties, three daily breaths, and the
-once-per-round power, plus the saint's mace, the Shadowstaff, and the shield of the sun),
-leaving seven artifacts for the new-machine slices.
+slice typing six artifacts — discovering that tools/artifact_machines.py (the 2026-12-05
+artifact append) already owns the deck's announced-draw economy, the staff of the magi's
+charge economy and retributive strike, the hammer's full effect and thunderclap, the book's
+one-way paging, the talismans' flaming crack and touch outcomes, and the orbs' keyed powers,
+so the three duplicate machines built in the slice were removed and the item layer carries
+machine pointers instead (the saint's mace, the Shadowstaff, and the shield of the sun have
+no engine machine and ride the item-layer pooled powers and passive records). The second
+slice typed the remaining seven: the staff, the hammer, and the three talismans ride the
+existing artifact machines, and the philosopher's stone (break open, the 24-hour potency
+window, the two transmutations, the oil of life) and the Moaning Diamond (three-per-day
+stone shape, the single elder-earth-elemental summon slot with its 24-hour refractory) got
+new machines — leaving the reference-only tail at exactly three wondrous recorded stays.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -76,11 +83,11 @@ leaving seven artifacts for the new-machine slices.
    opposition, the cubic gate, the cube of frost resistance, the well of many worlds, the
    apparatus of the crab), and the artifacts' first slice (the book of infinite spells, the
    deck of many things, the orbs of dragonkind, the saint's mace, the Shadowstaff, the shield
-   of the sun). The
-   remaining reference-only item tail is 10 entries: three wondrous recorded stays (the
-   flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) and seven
-   artifacts (hammer of thunderbolts, philosopher's stone, staff of the magi, the three
-   talismans, moaning diamond) — every item family's recorded design need is now typed through the 2026-12-06
+   of the sun), and the second slice (the staff of the magi, the hammer of thunderbolts, the
+   three talismans, the philosopher's stone, the Moaning Diamond). The
+   remaining reference-only item tail is exactly the three wondrous recorded stays (the
+   flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) — every
+   item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft

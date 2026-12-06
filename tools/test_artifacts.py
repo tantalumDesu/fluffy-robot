@@ -34,12 +34,16 @@ class ArtifactCatalogTest(unittest.TestCase):
         minted = {key for key, record in ARTIFACTS.items()
                   if record['itemId'].startswith('artifact:')}
         self.assertEqual(len(minted), 13)
-        # Six artifacts are typed onto the artifact machines and the pooled
-        # powers (the book, the deck, the orbs, the mace, the Shadowstaff,
-        # the shield); the remaining seven await the new-machine slices.
+        # All thirteen are typed: six on the item-layer powers and passive
+        # records (the book, the deck, the orbs, the mace, the Shadowstaff,
+        # the shield) and the rest machine-backed — the staff, the hammer,
+        # the three talismans, the philosopher's stone, the Moaning Diamond.
         typed = {'book-of-infinite-spells', 'deck-of-many-things',
                  'orbs-of-dragonkind', 'saints-mace', 'shadowstaff',
-                 'shield-of-the-sun'}
+                 'shield-of-the-sun', 'staff-of-the-magi',
+                 'hammer-of-thunderbolts', 'talisman-of-pure-good',
+                 'talisman-of-ultimate-evil', 'talisman-of-reluctant-wishes',
+                 'philosophers-stone', 'moaning-diamond'}
         for key in minted:
             item = ITEMS[ARTIFACTS[key]['itemId']]
             self.assertEqual((item['family'], item['artifactId'], item['resolution']),
