@@ -1,8 +1,8 @@
 """Mount-system audit: the beast/mount sheets, role flags, acquisition paths,
 and the paladin mount service, checked against each other.
 
-Where tools/srd_audit.py checks the mount sheets against the SRD mirror
-(the transcription gate), this tool checks the mount system's internal
+Where tools/srd_audit.py structurally gates the mount sheets'
+transcription through the shared fail-closed readers, this tool checks the mount system's internal
 coherence on the organized core: role flags against acquisition modes,
 purchase records against the sheets' price prose, the campaign ruling's
 deferral against the roles table, training purposes against the working-stock

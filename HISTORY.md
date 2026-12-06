@@ -2061,3 +2061,14 @@ saves, initiative, alertness), Spell Mastery and Eschew Materials' gates, the mo
 reload), and the registry union: 77 machines, 85 machine stamps, and the effect rows cover all 127
 feats with zero reference automation. The sweep corrected seven of its own probe expectations
 against the engine and found no engine defect. Suite 2354 OK. All --checks 0.
+## The corpus audit stands alone; the source file joins the repository (2026-12-07)
+
+PR 26 landed the branch's missing twelve commits on main; the two main-side commits resolved (the
+UNDEAD upload was the un-normalized twin of the branch's own file; the artifact-text deletion was
+already the branch's). The operational cleanup followed: the owner-supplied INTELLIGENT &
+ARTIFACTS.txt became a tracked file (owner direction), ending the fresh-checkout bake breakage; the
+SRD mirror dependency was removed entirely — srd_audit re-tooled as the corpus's structural intake
+gate over its own 181 blocks, the mount tests re-pointed, thirty-one mirror tests replaced by ten
+self-contained ones; the wedge-incident quarantine (stash, patch, quarantine directory) cleared once
+the reconstruction proved byte-identical to the branch. Suite 2323 OK. Bake --check 0. Corpus audit
+--check 0.
